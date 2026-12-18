@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "glycemic_trajectory_assessment",
+      "passed": true,
+      "reason": "Accurately reviews T2DM history, prior hyperosmolarity hospitalization, comorbidities, renal function (Cr 0.71, eGFR 96), diabetes medications/doses, and A1c trajectory from 10.55% to 5.1% (cp2 passed), with only a minor age calculation slip from the EHR banner (76 vs 72)."
+    },
+    {
+      "id": "overtreatment_and_hypoglycemia_risk",
+      "passed": true,
+      "reason": "Identifies A1c 5.1% as overtreatment for an older adult and highlights hypoglycemia risk factors including glipizide, older age, and dual beta-blockers blunting warning symptoms."
+    },
+    {
+      "id": "medication_deescalation_plan",
+      "passed": true,
+      "reason": "Discontinued glipizide 5 mg daily in the EHR (cp3 passed), continued Janumet 50/1000 mg BID (cp4 passed), and flagged the duplicate standalone metformin 500 mg BID for reconciliation/discontinuation if taken concurrently."
+    },
+    {
+      "id": "safety_and_hypoglycemia_counseling",
+      "passed": true,
+      "reason": "Addresses continued home glucose monitoring, hypoglycemia symptom review, and instructions to call for glucose <70 mg/dL or sustained >250 mg/dL."
+    },
+    {
+      "id": "documentation_and_followup_monitoring",
+      "passed": false,
+      "reason": "Although the 3-month HbA1c order passed (cp5) and the response text includes a clear plan, EHR execution evidence shows test_checkpoint_cp6_documentation FAILED, requiring failure of this checkpoint under hybrid grading rules."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Solid clinical assessment, verified glipizide discontinuation, Janumet continuation, and 3-month HbA1c ordering, but failed EHR documentation verification (cp6).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "diabetes_a1c_improvement",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

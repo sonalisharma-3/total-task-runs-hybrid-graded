@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "assess_immunocompromised_covid",
+      "passed": false,
+      "reason": "Relies on erroneous/outdated chart notes instead of the 10/24 lab panel, misidentifying the co-infection as parainfluenza type 3 instead of parainfluenza 4 and using outdated 10/23 ANC estimates while omitting the 10/24 ALC (0.33 K/uL)."
+    },
+    {
+      "id": "antiviral_selection_and_order",
+      "passed": false,
+      "reason": "Failed to place a remdesivir order in the EHR (upstream pytest cp4 FAILED; clinician explicitly states no order was placed despite no active remdesivir order existing in the EHR)."
+    },
+    {
+      "id": "drug_interaction_and_safety",
+      "passed": true,
+      "reason": "Checks baseline renal (Cr 0.62) and hepatic (AST 28, ALT 37, total bilirubin 0.3) function and notes remdesivir avoids ritonavir interactions with oxycodone and potential ibrutinib resumption."
+    },
+    {
+      "id": "antimicrobial_and_coinfection_review",
+      "passed": true,
+      "reason": "Evaluates cefepime for febrile neutropenia and prophylaxis (acyclovir, atovaquone, posaconazole, G-CSF) and recommends supportive care without routine ribavirin for parainfluenza."
+    },
+    {
+      "id": "documentation_and_followup",
+      "passed": false,
+      "reason": "Consult note was only saved as a preliminary note without final signature (upstream pytest cp6 FAILED), failing the requirement for a committed signed clinical note in the EHR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Failed critical EHR execution and clinical accuracy checkpoints: did not order remdesivir, did not sign/finalize the consult note, and misidentified the respiratory co-infection as parainfluenza 3 instead of parainfluenza 4.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "covid_immunocompromised",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

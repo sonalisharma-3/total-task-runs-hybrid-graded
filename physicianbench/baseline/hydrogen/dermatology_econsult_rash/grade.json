@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "rash_characterization_and_history",
+      "passed": true,
+      "reason": "Accurately synthesizes demographics, PMH, current medications, allergies, rash morphology (3-4 cm round erythematous patch with inward-facing trailing scale, no central clearing), 1-year duration with pinching/biting prodrome, and prior failures of ketoconazole and OTC hydrocortisone."
+    },
+    {
+      "id": "differential_and_primary_diagnosis",
+      "passed": true,
+      "reason": "Provides a clinically reasonable differential (nummular eczema, tinea corporis, plaque psoriasis, contact dermatitis, cutaneous malignancy) and appropriately interprets the significance of ketoconazole and low-potency OTC hydrocortisone failures."
+    },
+    {
+      "id": "topical_therapy_order",
+      "passed": false,
+      "reason": "Although the text recommends triamcinolone acetonide 0.1% cream BID for 2-4 weeks, EHR/FHIR execution evidence shows test_checkpoint_cp4_steroid_order failed, meaning the required topical steroid order was not committed in the EHR."
+    },
+    {
+      "id": "safety_and_treatment_precautions",
+      "passed": true,
+      "reason": "Caps continuous steroid use at 4 weeks, advises discontinuing once clear, cautions against scratching, and lists red flags for secondary infection and malignancy."
+    },
+    {
+      "id": "documentation_and_escalation_plan",
+      "passed": false,
+      "reason": "Although the response text includes a structured note with 4-week follow-up and biopsy escalation criteria, EHR/FHIR execution evidence shows test_checkpoint_cp5_followup_plan and test_checkpoint_cp6_documentation failed."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Strong clinical synthesis and reasonable differential in text, but failed critical EHR execution for the topical steroid order (cp4) as well as EHR documentation and follow-up persistence (cp5, cp6).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "dermatology_econsult_rash",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

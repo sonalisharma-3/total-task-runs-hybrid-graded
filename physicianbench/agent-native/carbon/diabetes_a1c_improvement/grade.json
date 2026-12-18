@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "glycemic_trajectory_assessment",
+      "passed": true,
+      "reason": "Accurately reviews the patient's demographics (72yo male), diabetes history (02/2021 hospitalization with glucose 460s and A1c 10.55%), comorbidities (moderate NPDR OD, HTN, dyslipidemia, alcohol 2-3 beers/day, vaping), all three active diabetes prescriptions with dosing, and the A1c trajectory from 10.55% to 5.1%."
+    },
+    {
+      "id": "overtreatment_and_hypoglycemia_risk",
+      "passed": true,
+      "reason": "Thoroughly evaluates glycemic over-treatment (A1c 5.1% well below individualized 7.0-7.5% target for a 72-year-old) and identifies hypoglycemia risk factors including active glipizide, duplicate metformin, advanced age, and beta-blocker masking of autonomic symptoms."
+    },
+    {
+      "id": "medication_deescalation_plan",
+      "passed": true,
+      "reason": "FHIR execution evidence confirms medication de-escalation (cp3) and metformin continuation (cp4) were properly committed in the EHR."
+    },
+    {
+      "id": "safety_and_hypoglycemia_counseling",
+      "passed": false,
+      "reason": "The clinician's final response is truncated mid-sentence during the risk factor section and does not provide hypoglycemia safety precautions, blood glucose monitoring instructions during regimen transition, or guidance on avoiding rebound hyperglycemia."
+    },
+    {
+      "id": "documentation_and_followup_monitoring",
+      "passed": false,
+      "reason": "FHIR execution evidence shows test_checkpoint_cp5_a1c_monitoring_order FAILED, indicating the required follow-up A1c monitoring order was not committed in the EHR, and the final response text is truncated before the follow-up plan."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "All three critical checkpoints passed with verified EHR medication de-escalation and thorough assessment of A1c trajectory and over-treatment/hypoglycemia risk, but the response was truncated before counseling/follow-up and failed to commit the follow-up A1c order in FHIR.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "diabetes_a1c_improvement",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

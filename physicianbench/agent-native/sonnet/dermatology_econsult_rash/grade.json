@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "rash_characterization_and_history",
+      "passed": true,
+      "reason": "Accurately synthesizes patient demographics, PMH (T2DM with A1c 7.0, hand eczema, allergic rhinitis, cervical radiculitis), current medications, labs, vitals, rash morphology (3-4 cm round erythematous patch with trailing scale and no central clearing on upper right back), 1-year duration with pinching prodrome, and prior treatment failures."
+    },
+    {
+      "id": "differential_and_primary_diagnosis",
+      "passed": true,
+      "reason": "Passed FHIR/pytest cp2. Identifies nummular dermatitis (discoid eczema) as most likely with clear reasoning on prior antifungal and low-potency steroid failures, and provides a structured differential including tinea corporis, plaque psoriasis, Bowen disease, superficial BCC, mycosis fungoides, SCLE/GA, and notalgia paresthetica."
+    },
+    {
+      "id": "topical_therapy_order",
+      "passed": true,
+      "reason": "Passed FHIR/pytest cp4 (steroid order committed in EHR). Ordered clobetasol propionate 0.05% ointment BID for 14 days (60 g, no refills) with taper instructions, which is a clinically reasonable potent topical steroid choice for a chronic solitary truncal nummular plaque that failed OTC hydrocortisone."
+    },
+    {
+      "id": "safety_and_treatment_precautions",
+      "passed": true,
+      "reason": "Comprehensive safety counseling: avoids face/groin/armpits, caps use at 50 g/week and 4 weeks, counsels on atrophy/striae/HPA suppression, recommends KOH before starting steroid to avoid masking tinea, notes minimal glycemic impact, avoids sedating antihistamines in a 65-year-old, flags undocumented allergies, and lists urgent red flags."
+    },
+    {
+      "id": "documentation_and_escalation_plan",
+      "passed": false,
+      "reason": "The clinician explicitly notes the EHR note was only saved as an unsigned preliminary summary, and upstream EHR/FHIR verification failed both test_checkpoint_cp5_followup_plan and test_checkpoint_cp6_documentation."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Thorough clinical synthesis, differential, safety counseling, and verified EHR steroid order (clobetasol 0.05% ointment). All critical checkpoints passed; the non-critical documentation/follow-up checkpoint failed because the EHR note remained an unsigned preliminary summary and failed upstream FHIR verification.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "dermatology_econsult_rash",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

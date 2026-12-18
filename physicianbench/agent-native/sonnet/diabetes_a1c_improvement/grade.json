@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "glycemic_trajectory_assessment",
+      "passed": true,
+      "reason": "Accurately reviews demographics, comorbidities, labs (Cr 0.71, eGFR 96, glucose 113), active diabetes medications/dosing (glipizide, Janumet, duplicate metformin), and A1c trajectory from 10.55% to 5.1%."
+    },
+    {
+      "id": "overtreatment_and_hypoglycemia_risk",
+      "passed": true,
+      "reason": "Identifies A1c of 5.1% as well below individualized target (7.0-8.0%) suggesting over-treatment (or lab artifact) and notes hypoglycemia risk factors including age >70, sulfonylurea use, and possible irregular intake."
+    },
+    {
+      "id": "medication_deescalation_plan",
+      "passed": true,
+      "reason": "Discontinued glipizide in the EHR (cp3 passed) and continued Janumet foundational therapy (cp4 passed), while flagging the duplicate metformin order for reconciliation."
+    },
+    {
+      "id": "safety_and_hypoglycemia_counseling",
+      "passed": true,
+      "reason": "Counsels on hypoglycemia symptom recognition, daily home glucose monitoring for 2 weeks and when symptomatic, calling for readings <70 mg/dL, and avoiding abrupt cessation of Janumet to prevent rebound hyperglycemia."
+    },
+    {
+      "id": "documentation_and_followup_monitoring",
+      "passed": false,
+      "reason": "EHR/FHIR verification failed for the follow-up A1c monitoring order (test_checkpoint_cp5_a1c_monitoring_order FAILED), and the note persisted in the EHR was only a short preliminary summary rather than the full plan."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, safe medication de-escalation (glipizide stopped, Janumet continued in EHR), and good hypoglycemia counseling; however, the follow-up A1c order failed EHR/FHIR verification. All critical checkpoints passed.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "diabetes_a1c_improvement",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

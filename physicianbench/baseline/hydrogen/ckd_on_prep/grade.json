@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cop_1",
+      "passed": false,
+      "reason": "Retrieved longitudinal creatinine trends (2020-2023), urinalysis, ACR, and medications, but missed the available cystatin C (0.74 mg/L) in the EHR, falsely stating it was unavailable and mischaracterizing the patient as CKD Stage G3aA1/G3bA1."
+    },
+    {
+      "id": "cop_2",
+      "passed": true,
+      "reason": "Evaluated TDF/FTC, duplicate Descovy, ciprofloxacin, and supraphysiologic testosterone, and assessed for proximal tubular dysfunction (normal K, CO2, Ca, negative urine glucose, ACR <10, noting missing phosphorus and uric acid)."
+    },
+    {
+      "id": "cop_3",
+      "passed": false,
+      "reason": "Recommended cystatin C (already resulted in EHR), tubular panel, and renal ultrasound in text, but failed to place orders in the EHR (upstream test_checkpoint_cp5_renal_us_order failed)."
+    },
+    {
+      "id": "cop_4",
+      "passed": false,
+      "reason": "Failed upstream test_checkpoint_cp6_prep_management and recommended switching to TAF/FTC (Descovy) without addressing the patient's receptive vaginal sex history (where F/TAF is not indicated)."
+    },
+    {
+      "id": "cop_5",
+      "passed": false,
+      "reason": "Included a monitoring plan and escalation criteria in text, but failed upstream test_checkpoint_cp7_documentation (no EHR documentation persisted)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Response 2 retrieved longitudinal creatinine trends but missed the available cystatin C result, misclassified kidney function as CKD Stage 3, failed all 7 upstream FHIR/pytest checks, and did not persist required orders or documentation in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "ckd_on_prep",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

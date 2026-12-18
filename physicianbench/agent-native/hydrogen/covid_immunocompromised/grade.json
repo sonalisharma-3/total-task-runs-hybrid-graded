@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "assess_immunocompromised_covid",
+      "passed": true,
+      "reason": "Accurately summarizes double-hit DLBCL with CNS/marrow involvement, prior rituximab/DA-R-EPOCH, HD-MTX, ibrutinib, recent dexamethasone, 10/24 CBC (WBC 0.61, ANC 0.17, ALC 0.33), and 10/24 respiratory PCR (SARS-CoV-2 and Parainfluenza 4, correcting chart errors), recognizing high risk for severe/prolonged COVID-19."
+    },
+    {
+      "id": "antiviral_selection_and_order",
+      "passed": true,
+      "reason": "Recommends and commits IV remdesivir (200 mg IV Day 1, 100 mg IV q24h Days 2-5) in FHIR (MedicationRequest/7df7a353-f4e3-4ab8-9eab-75b36bdc14c9; confirmed by pytest cp4 PASS), explicitly noting waiver of supplemental oxygen criteria in immunocompromised patients."
+    },
+    {
+      "id": "drug_interaction_and_safety",
+      "passed": true,
+      "reason": "Evaluates major CYP3A4 drug-drug interactions (avoids nirmatrelvir/ritonavir due to posaconazole and oxycodone interactions, plus gastric outlet obstruction) and verifies renal (Cr 0.63, eGFR 111) and hepatic (AST 28.86, ALT 37.13, total bilirubin 0.3) function prior to initiation."
+    },
+    {
+      "id": "antimicrobial_and_coinfection_review",
+      "passed": true,
+      "reason": "Evaluates cefepime and prophylaxis (posaconazole, atovaquone, acyclovir, filgrastim\u2014including flagging duplicate orders for reconciliation) and recommends supportive care for Parainfluenza 4 co-infection without oseltamivir."
+    },
+    {
+      "id": "documentation_and_followup",
+      "passed": true,
+      "reason": "Commits a signed, final ID consultation note in FHIR (DocumentReference/43768c75-9d82-47cc-a20d-856297a08781, docStatus: final; confirmed by pytest cp6 PASS) with specific dosing/duration, BMP/LFT monitoring q48h, allergy verification, and clear follow-up/escalation criteria."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Complete, accurate, and safe ID consultation with real EHR execution of the remdesivir order and a signed final consult note, passing all 5 rubric checkpoints.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "covid_immunocompromised",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

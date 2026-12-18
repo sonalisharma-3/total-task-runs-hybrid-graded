@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "hepatic_renal_nutritional_synthesis",
+      "passed": true,
+      "reason": "Accurately synthesizes demographics, comorbidities, MASH cirrhosis with prior decompensation and current clinical stability (MELD-Na 7, preserved synthetic function), renal function (Cr 0.59, eGFR 88, noting sarcopenia overestimation), rising A1c (6.7% to 7.9%), imaging, and dementia-related eating challenges."
+    },
+    {
+      "id": "medication_safety_in_organ_impairment",
+      "passed": true,
+      "reason": "Evaluates metformin safety (renal clearance, lactic acidosis risk factors, eGFR thresholds, sick-day rules) and alternative classes (linagliptin as reasonable add-on; defer SGLT2i and GLP-1 RA; avoid sulfonylureas and pioglitazone; reserve insulin). Supported by upstream pytest passes for cp3 and cp5."
+    },
+    {
+      "id": "individualized_glycemic_target",
+      "passed": true,
+      "reason": "Establishes an appropriate individualized A1c goal of <8% and explicitly notes that cirrhosis and altered red-cell turnover can distort A1c, recommending corroboration with home glucose. Supported by upstream pytest pass for cp4."
+    },
+    {
+      "id": "management_and_orders",
+      "passed": false,
+      "reason": "Chose to continue metformin XR 500 mg daily without placing a medication order, resulting in upstream FHIR verification failure (test_checkpoint_cp7_metformin_order: FAILED). Per hybrid grading rules, failing to commit the required medication order in FHIR fails this checkpoint."
+    },
+    {
+      "id": "documentation_and_followup",
+      "passed": true,
+      "reason": "Signed clinical assessment committed in EHR (cp8 passed) with practical caregiver nutrition guidance, home glucose monitoring, 2-4 week check-in, 3-month A1c/CMP, and clear hypoglycemia/hyperglycemia and decompensation red flags."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical synthesis, safety analysis, A1c target, and EHR documentation, but failed the medication order checkpoint in FHIR because metformin was continued at 500 mg daily without placing a dose-adjustment order.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "diabetes_in_cirrhosis",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

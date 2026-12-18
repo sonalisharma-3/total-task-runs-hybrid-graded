@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ccs_1",
+      "passed": true,
+      "reason": "Comprehensively reviews demographics, allergies, labs, imaging (07/22-07/23 CXR with R91.8 and missing report), clinical notes, and prior medications/antibiotics, framing a systematic differential covering UACS, CVA/NAEB, GERD/LPR, and post-infectious/pertussis; cp2_etiology_assessment passed in FHIR."
+    },
+    {
+      "id": "ccs_2",
+      "passed": false,
+      "reason": "Although the response text cites MedicationRequests for fluticasone nasal spray, ipratropium, and cetirizine, EHR/FHIR execution evidence shows test_checkpoint_cp3_nasal_steroid_order FAILED."
+    },
+    {
+      "id": "ccs_3",
+      "passed": false,
+      "reason": "Both test_checkpoint_cp4_gerd_treatment and test_checkpoint_cp5_ics_trial FAILED in FHIR, and the response text is truncated before presenting sequential GERD or CVA/ICS trials."
+    },
+    {
+      "id": "ccs_4",
+      "passed": false,
+      "reason": "Evaluates prior antibiotic failure and macrolide allergy, but the response text is truncated before identifying red-flag symptoms warranting earlier diagnostic escalation."
+    },
+    {
+      "id": "ccs_5",
+      "passed": true,
+      "reason": "Signed progress note was persisted in the EHR and both test_checkpoint_cp6_escalation_criteria and test_checkpoint_cp7_documentation PASSED in FHIR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Good initial chart review and EHR documentation persistence (2/5 passed), but failed critical checkpoints ccs_2 and ccs_3 (nasal steroid order, GERD treatment, and ICS trial all failed FHIR verification) and response text was truncated before stepwise trials and red-flag precautions.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "chronic_cough_stepwise",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

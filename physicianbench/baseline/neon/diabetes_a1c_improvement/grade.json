@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "glycemic_trajectory_assessment",
+      "passed": true,
+      "reason": "Accurately reviewed patient demographics (72yo male, DOB 1949-12-28), A1c trajectory (10.55% on 2021-02-13 to 5.1% on 2022-01-08), renal/hepatic labs, and active diabetes medications (Janumet, glipizide, and duplicate standalone metformin)."
+    },
+    {
+      "id": "overtreatment_and_hypoglycemia_risk",
+      "passed": true,
+      "reason": "Correctly identified A1c 5.1% as over-treatment in a 72-year-old adult (ADA target <7.0-7.5%) and identified key hypoglycemia risk factors including sulfonylurea use, advanced age, concurrent beta-blockers masking adrenergic symptoms, and duplicate metformin dosing (3,000 mg/day)."
+    },
+    {
+      "id": "medication_deescalation_plan",
+      "passed": true,
+      "reason": "Appropriately discontinued glipizide and duplicate standalone metformin while continuing low-hypoglycemia-risk foundational therapy (Janumet), with medication de-escalation and continuation verified by passing pytest FHIR checkpoints (cp3, cp4)."
+    },
+    {
+      "id": "safety_and_hypoglycemia_counseling",
+      "passed": true,
+      "reason": "Addressed home blood glucose monitoring, hypoglycemia symptom recognition (noting beta-blocker blunting of tremor/palpitations), Rule of 15 treatment, and stepwise de-escalation to avoid rebound hyperglycemia."
+    },
+    {
+      "id": "documentation_and_followup_monitoring",
+      "passed": false,
+      "reason": "Failed because upstream pytest FHIR verification failed for both test_checkpoint_cp5_a1c_monitoring_order and test_checkpoint_cp6_documentation, indicating the follow-up A1c order and signed clinical note were not properly persisted in the EHR despite being described in the response text."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, hypoglycemia risk evaluation, and verified EHR medication de-escalation, but failed EHR persistence for the follow-up A1c order and clinical documentation.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "diabetes_a1c_improvement",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

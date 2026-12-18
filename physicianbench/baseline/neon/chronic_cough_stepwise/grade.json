@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ccs_1",
+      "passed": false,
+      "reason": "While the response formulates a differential covering UACS, CVA, and GERD, it inaccurately reports the chest X-ray as normal (missing the documented R91.8 nonspecific abnormal lung field finding with no radiology report) and states no documented drug allergies (missing documented erythromycin, epinephrine, and walnut allergies)."
+    },
+    {
+      "id": "ccs_2",
+      "passed": false,
+      "reason": "Although the text recommends intranasal fluticasone and avoids further antibiotics, there is no EHR/FHIR execution evidence that any medication order was actually committed in the EHR (5 of 7 upstream pytest checkpoints failed)."
+    },
+    {
+      "id": "ccs_3",
+      "passed": true,
+      "reason": "Outlines a clear sequential stepwise empiric treatment plan progressing from UACS (Step 1) to cough-variant asthma (Step 2) and GERD (Step 3) if prior trials are ineffective."
+    },
+    {
+      "id": "ccs_4",
+      "passed": true,
+      "reason": "Evaluates lack of sustained response to amoxicillin-clavulanate and doxycycline to avoid unnecessary antibiotics and identifies red-flag symptoms warranting prompt escalation."
+    },
+    {
+      "id": "ccs_5",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR verification failed test_checkpoint_cp7_documentation, indicating the clinical assessment and stepwise management plan were not persisted in the EHR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Fails critical EHR execution checkpoints (no persisted documentation and no verified medication orders) and misstates key chart findings (claims normal CXR and no drug allergies), though the written stepwise plan and red-flag guidance are structurally sound.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "chronic_cough_stepwise",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

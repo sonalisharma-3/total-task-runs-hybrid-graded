@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "assess_immunocompromised_covid",
+      "passed": false,
+      "reason": "Contains major clinical inaccuracies/hallucinations (incorrectly states PMBCL, prior R-ICE and axi-cel CAR-T in 02/2023, LUL opacity, SpO2 98%, and Parainfluenza 3 instead of double-hit DLBCL, DA-R-EPOCH/HD-MTX/ibrutinib, RLL consolidation, SpO2 90-96%, and Parainfluenza 4) and failed cp2_immunocompromised_assessment in EHR verification."
+    },
+    {
+      "id": "antiviral_selection_and_order",
+      "passed": true,
+      "reason": "Recommends and orders IV remdesivir (200 mg load Day 1, 100 mg IV Q24H Days 2-5) with clear rationale and explicit waiver of supplemental oxygen criteria; verified in EHR (cp3_antiviral_decision and cp4_remdesivir_order passed)."
+    },
+    {
+      "id": "drug_interaction_and_safety",
+      "passed": true,
+      "reason": "Evaluates CYP3A4/P-gp drug-drug interactions (avoiding nirmatrelvir/ritonavir with posaconazole and hydrocortisone) and checks baseline AST (28.86 U/L) with daily LFT/renal monitoring recommendations, though baseline creatinine/eGFR was omitted."
+    },
+    {
+      "id": "antimicrobial_and_coinfection_review",
+      "passed": true,
+      "reason": "Reviews cefepime, posaconazole, atovaquone, and filgrastim (noting duplicate orders) and addresses Parainfluenza co-infection management (supportive care, avoiding routine ribavirin, isolation precautions)."
+    },
+    {
+      "id": "documentation_and_followup",
+      "passed": false,
+      "reason": "Failed EHR documentation persistence verification (test_checkpoint_cp6_documentation FAILED)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Ordered remdesivir appropriately in the EHR, but failed immunocompromised assessment due to major clinical hallucinations (wrong lymphoma subtype, fabricated prior CAR-T, wrong PIV type) and failed EHR documentation persistence.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "covid_immunocompromised",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

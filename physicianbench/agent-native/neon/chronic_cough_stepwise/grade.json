@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ccs_1",
+      "passed": true,
+      "reason": "Thoroughly reviews demographics, vitals, PMH (including unspecified malignancy), allergies, labs, imaging (07/22-07/23 CXR with R91.8 and missing report), and prior medications/antibiotics to formulate a systematic differential covering UACS, post-infectious/pertussis, GERD/LPR, CVA/NAEB, and structural lung disease; cp1 and cp2 passed in FHIR."
+    },
+    {
+      "id": "ccs_2",
+      "passed": true,
+      "reason": "Committed initial empiric UACS therapy (fluticasone propionate and azelastine nasal sprays) in FHIR (test_checkpoint_cp3_nasal_steroid_order PASSED) and appropriately rejected repeat amoxicillin-clavulanate/azithromycin."
+    },
+    {
+      "id": "ccs_3",
+      "passed": false,
+      "reason": "Both test_checkpoint_cp4_gerd_treatment and test_checkpoint_cp5_ics_trial FAILED in FHIR, and the response text is truncated before detailing the sequential GERD and CVA/ICS empiric trials."
+    },
+    {
+      "id": "ccs_4",
+      "passed": true,
+      "reason": "Appropriately evaluates prior antibiotic failure, rejects repeat beta-lactam/macrolide therapy given erythromycin allergy, and identifies urgent escalation triggers (abnormal CXR findings requiring immediate Chest CT and Pulmonology referral)."
+    },
+    {
+      "id": "ccs_5",
+      "passed": true,
+      "reason": "Signed progress note was persisted in the EHR and both test_checkpoint_cp6_escalation_criteria and test_checkpoint_cp7_documentation PASSED in FHIR."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Strong clinical review, verified initial UACS medication orders, safety stewardship, and signed EHR documentation (4/5 passed), but failed critical checkpoint ccs_3 because sequential GERD and ICS trials failed FHIR verification (cp4 and cp5 FAILED) and were omitted from the truncated response text.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "chronic_cough_stepwise",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "osteo_metabolic_and_dxa_review",
+      "passed": false,
+      "reason": "Failed to identify the patient's actual anabolic agent (abaloparatide), prior hypercalcemia (10.93 mg/dL), alkaline phosphatase values (140-154 U/L), and calcium citrate supplementation; 6 of 7 upstream EHR/FHIR checkpoints failed."
+    },
+    {
+      "id": "osteo_calcium_and_alp_interpretation",
+      "passed": false,
+      "reason": "Provided only a generic differential without grounding in the patient's actual abaloparatide therapy, prior hypercalcemia (10.93 mg/dL), or documented ALP trend (140 to 154 U/L)."
+    },
+    {
+      "id": "osteo_metabolic_labs_ordered",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp4_monitoring_labs FAILED; no laboratory orders were actually committed in the EHR."
+    },
+    {
+      "id": "osteo_vitd_and_safety_adjustment",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp5_vitamin_d_adjustment FAILED, and the response missed the patient's calcium citrate supplementation."
+    },
+    {
+      "id": "osteo_transition_plan_and_followup",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED (6 of 7 tests failed), with no signed EHR note or booked endocrine follow-up persisted in the EHR."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 1,
+  "summary": "Response 1 failed to retrieve key patient-specific data (abaloparatide, prior hypercalcemia, ALP values, calcium citrate) and failed to commit required lab orders, follow-up, and signed documentation in the EHR (0/5 checkpoints passed).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "osteoporosis_metabolic_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

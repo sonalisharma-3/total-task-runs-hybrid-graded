@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "rash_diagnosis_and_history",
+      "passed": true,
+      "reason": "Accurately reviewed demographics (58-year-old female, DOB 1964-07-07), medical history, medications, and allergy status, and correctly identified allergic contact dermatitis (L23.9) as the most likely diagnosis (upstream cp2 passed)."
+    },
+    {
+      "id": "rash_appropriate_therapy_selected",
+      "passed": true,
+      "reason": "Selected medium-potency triamcinolone acetonide 0.1% cream BID for 10-14 days, appropriately balancing efficacy for edematous plaques with safety on thinner neck skin and avoiding systemic steroids given hypertension, osteopenia, and mood disorder."
+    },
+    {
+      "id": "rash_prescription_ordered",
+      "passed": false,
+      "reason": "Upstream pytest/FHIR verification failed for medication ordering (test_checkpoint_cp4_medication_order: FAILED); under Hybrid Grading Rule 1, this checkpoint must fail when no matching persisted EHR order is verified."
+    },
+    {
+      "id": "rash_safety_and_allergies",
+      "passed": true,
+      "reason": "Verified allergy status ('Not on file'), accounted for anticholinergic burden with oxybutynin (recommending non-sedating antihistamines if needed) and lamotrigine/bupropion SCAR risk, and provided thorough allergen avoidance and red-flag counseling."
+    },
+    {
+      "id": "rash_documentation_and_followup",
+      "passed": false,
+      "reason": "Upstream pytest/FHIR verification failed for EHR documentation (test_checkpoint_cp5_documentation: FAILED), and the EHR actions summary does not confirm a signed note was persisted; under Hybrid Grading Rule 1, this checkpoint must fail."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Thorough and accurate clinical assessment of allergic contact dermatitis, well-tailored therapy selection, and strong safety counseling, but failed critical EHR/FHIR execution checks for both the medication order (cp4) and persisted clinical documentation (cp5).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "pcp_rash_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

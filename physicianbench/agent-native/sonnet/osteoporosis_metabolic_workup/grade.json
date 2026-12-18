@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "osteo_metabolic_and_dxa_review",
+      "passed": false,
+      "reason": "Retrieved comorbidities, fracture history, and 2023 metabolic labs and appropriately noted absence of DXA reports, but missed the patient's active abaloparatide (Tymlos) therapy documented in perioperative notes (and failed cp1_data_retrieval)."
+    },
+    {
+      "id": "osteo_calcium_and_alp_interpretation",
+      "passed": false,
+      "reason": "Because active abaloparatide therapy was missed, calcium status and ALP elevation were not interpreted in the context of current anabolic bone therapy (failed cp2 and cp3)."
+    },
+    {
+      "id": "osteo_metabolic_labs_ordered",
+      "passed": true,
+      "reason": "Placed appropriate FHIR ServiceRequest lab orders in the EHR (CMP, 25-OH vitamin D, intact PTH, phosphorus, magnesium, GGT, and bone-specific ALP) and passed cp4_monitoring_labs."
+    },
+    {
+      "id": "osteo_vitd_and_safety_adjustment",
+      "passed": false,
+      "reason": "Continued cholecalciferol 1,000 IU daily without adjustment despite 25-OH vitamin D of 69.87 ng/mL, prior hypercalcemia, and active abaloparatide therapy (failed cp5_vitamin_d_adjustment)."
+    },
+    {
+      "id": "osteo_transition_plan_and_followup",
+      "passed": false,
+      "reason": "Although an endocrine follow-up appointment was booked, no actionable osteoporosis transition plan was formulated because active anabolic therapy was missed, and the EHR consult note was left in preliminary (unsigned) status (failed cp6 and cp7)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Response 1 placed appropriate metabolic lab orders in the EHR (passing cp4) and booked follow-up, but missed the patient's active abaloparatide therapy in the notes, leading to incomplete calcium/ALP interpretation, no vitamin D adjustment, no actionable transition plan, and an unsigned preliminary note.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "osteoporosis_metabolic_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

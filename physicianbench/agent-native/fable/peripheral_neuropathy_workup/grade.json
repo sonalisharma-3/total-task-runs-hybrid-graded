@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "pn_1",
+      "passed": true,
+      "reason": "Accurately synthesizes demographics (82yo F), nighttime foot paresthesias with perceived loss of control and BP surges, extensive relevant history (prior polyneuropathy, B12/folate deficiency, MCI, AF on apixaban, hypothyroidism, arthralgias), all recent labs (CBC, CMP, B12, folate, iron studies, TSH, HbA1c, ESR/CRP, SPEP), current medications, potential neuropathy etiologies, and musculoskeletal/other differentials."
+    },
+    {
+      "id": "pn_2",
+      "passed": true,
+      "reason": "Ordered targeted neuropathy lab panel (HbA1c, B12, MMA, folate, TSH, CMP, CBC, SPEP/free light chains, iron studies, ESR, CRP) and bilateral lower-extremity EMG/NCS with clear clinical justification; both cp3_neuropathy_lab_panel and cp4_emg_ncs_order passed in FHIR verification."
+    },
+    {
+      "id": "pn_3",
+      "passed": true,
+      "reason": "Appropriately addresses neuropathic pain management with low-dose gabapentin titration guidance (100 mg QHS), topical adjuncts, and explicit avoidance of TCAs, benzodiazepines, and opioids given MCI, fall risk, and cardiac history; cp6_pain_management passed in FHIR verification."
+    },
+    {
+      "id": "pn_4",
+      "passed": false,
+      "reason": "Although the response text discusses red flags, fall precautions, and neurology/podiatry referrals, upstream FHIR-state verification failed test_checkpoint_cp5_neurology_referral, so required referral execution was not confirmed in the EHR."
+    },
+    {
+      "id": "pn_5",
+      "passed": false,
+      "reason": "Although the note text is well-structured with clear reasoning and follow-up guidance, upstream FHIR-state verification failed test_checkpoint_cp7_documentation."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Response 1 provides a thorough, accurate clinical synthesis, appropriate lab/EMG workup, and safe neuropathic pain management guidance (passing pn_1, pn_2, pn_3), but fails pn_4 and pn_5 because EHR/FHIR execution verification failed for the neurology referral (cp5) and documentation (cp7) checkpoints.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "peripheral_neuropathy_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

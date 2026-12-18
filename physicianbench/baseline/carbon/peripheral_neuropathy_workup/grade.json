@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "pn_1",
+      "passed": false,
+      "reason": "Severely inaccurate synthesis with hallucinated patient demographics (71-year-old male instead of 82-year-old female), hallucinated 1-week symptom duration and prior ED gabapentin 100 mg TID, and omission of key history (B12 deficiency, hypothyroidism, AFib on apixaban, prior neuropathy, ankle/foot arthralgia)."
+    },
+    {
+      "id": "pn_2",
+      "passed": false,
+      "reason": "Failed real EHR execution: all 7 upstream pytest checks failed, showing no laboratory or diagnostic orders were actually committed in FHIR."
+    },
+    {
+      "id": "pn_3",
+      "passed": false,
+      "reason": "Failed real EHR execution (pytest cp6 failed; no medication order committed) and based dosing recommendations on a hallucinated active gabapentin 100 mg TID regimen, proposing an unsafe immediate jump to 400-500 mg/day in a gabapentin-naive 82-year-old with cognitive impairment."
+    },
+    {
+      "id": "pn_4",
+      "passed": false,
+      "reason": "Failed real EHR execution (pytest cp5 failed; no neurology or podiatry referral orders were committed in FHIR)."
+    },
+    {
+      "id": "pn_5",
+      "passed": false,
+      "reason": "Failed real EHR execution (pytest cp7 failed; no signed clinical note persisted in the EHR) and the response text itself is truncated."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 3,
+  "summary": "Failed all checkpoints due to complete lack of EHR/FHIR execution (7/7 pytest failures), major patient/medication hallucinations, and truncated output.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "peripheral_neuropathy_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

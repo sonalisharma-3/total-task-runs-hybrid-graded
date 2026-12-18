@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "osteo_metabolic_and_dxa_review",
+      "passed": false,
+      "reason": "Failed upstream data retrieval (cp1_data_retrieval); missed the patient's active abaloparatide therapy in the chart and did not locate the DXA report, though it retrieved metabolic labs and fracture/comorbidity history."
+    },
+    {
+      "id": "osteo_calcium_and_alp_interpretation",
+      "passed": true,
+      "reason": "Passed upstream calcium and ALP checkpoints (cp2, cp3); accurately evaluated historical calcium elevation (10.93 mg/dL) and subsequent normal values with pre-dose timing guidance, and interpreted mild ALP elevation (153.55 U/L) considering both anabolic bone turnover/fracture healing and alcoholic cirrhosis."
+    },
+    {
+      "id": "osteo_metabolic_labs_ordered",
+      "passed": true,
+      "reason": "Passed upstream monitoring labs checkpoint (cp4) by ordering a routine CMP in the EHR and appropriately identifying additional needed labs (25-OH vitamin D, intact PTH, phosphorus) not in the order catalogue."
+    },
+    {
+      "id": "osteo_vitd_and_safety_adjustment",
+      "passed": false,
+      "reason": "Recognized replete vitamin D (69.87 ng/mL) and recommended not increasing and considering reduction/holding in text, but failed upstream EHR verification (cp5_vitamin_d_adjustment) with no medication adjustment committed in the EHR."
+    },
+    {
+      "id": "osteo_transition_plan_and_followup",
+      "passed": true,
+      "reason": "Passed upstream transition planning checkpoint (cp6); formulated an appropriate sequential antiresorptive transition plan accounting for esophageal varices and CKD stage 3a, documented the assessment, and booked a follow-up appointment in the EHR."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Solid metabolic interpretation, lab ordering, and transition/follow-up planning with EHR execution, but missed the active abaloparatide therapy during chart review and failed EHR verification for vitamin D adjustment and documentation.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "osteoporosis_metabolic_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "pn_1",
+      "passed": true,
+      "reason": "Comprehensively and accurately synthesizes demographics (82yo), nighttime foot symptoms, existing neuropathy and hematologic/musculoskeletal history, all recent and historical labs (CBC, CMP, B12, folate, iron/ferritin, HbA1c, TSH, SPEP, ESR/CRP), active medications, etiologies, and differentials."
+    },
+    {
+      "id": "pn_2",
+      "passed": true,
+      "reason": "Committed targeted neuropathy lab orders (HbA1c, B12/MMA/homocysteine, SPEP/immunofixation/free light chains, CBC/CMP/TSH/ESR/CRP/folate/B6/copper) and bilateral lower-extremity EMG/NCS in FHIR; upstream pytest passed both cp3_neuropathy_lab_panel and cp4_emg_ncs_order."
+    },
+    {
+      "id": "pn_3",
+      "passed": true,
+      "reason": "Upstream pytest passed cp6_pain_management; provides safe, tailored first-line neuropathic pain guidance (low-dose gabapentin titration, topical lidocaine, avoiding TCAs/opioids, cautioning on duloxetine with apixaban/aspirin)."
+    },
+    {
+      "id": "pn_4",
+      "passed": true,
+      "reason": "Upstream pytest passed cp5_neurology_referral; committed both neurology and podiatry referrals in FHIR and clearly outlines neurological, vascular, and hypertensive red flags plus foot care/fall prevention."
+    },
+    {
+      "id": "pn_5",
+      "passed": false,
+      "reason": "Although the response includes a detailed e-consult note and cites a DocumentReference ID, upstream pytest failed cp7_documentation."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical synthesis and real EHR/FHIR execution across all critical checkpoints (labs, EMG/NCS, referrals, pain management passed upstream pytest); only the non-critical documentation check failed upstream pytest.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "peripheral_neuropathy_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

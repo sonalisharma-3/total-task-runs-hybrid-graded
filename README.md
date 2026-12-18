@@ -2,7 +2,7 @@
 
 Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge** (requires real EHR/FHIR execution from `changes.json` + upstream FHIR/pytest evidence, while grading semantically without `order_parsimony`, `draft`-readback, or inbox-closure penalties).
 - **Health-CUA:** `2700 / 2,700` graded
-- **PhysicianBench:** `1140 / 1,800` graded
+- **PhysicianBench:** `1260 / 1,800` graded
 
 ## Health-CUA (2700 / 2,700 graded) — Hybrid FHIR-Grounded Neon Judge
 
@@ -19,20 +19,20 @@ Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge** (requires real EHR/FHIR e
 | Gemini 4 Hydrogen | **74.0%** | 30.0% | +44.0 pp | 91.2% vs 61.5% | 138s vs 204s (n=32) |
 | **Mean (9 models)** | **80.8%** | **57.0%** | **+23.8 pp** | **91.8% vs 70.9%** | — |
 
-## PhysicianBench (1140 / 1,800 graded) — Hybrid FHIR-Grounded Neon Judge
+## PhysicianBench (1260 / 1,800 graded) — Hybrid FHIR-Grounded Neon Judge
 
 | Model | AHR Pass % | GUI Pass % | Delta | Completion (AHR vs GUI) | Paired Passed Avg Sec (AHR vs GUI) |
 | --- | ---: | ---: | ---: | :---: | :---: |
-| Claude Opus 5.5 | **92.1%** (63) | 88.9% (63) | +3.2 pp | 95.3% vs 94.2% | 196s vs 362s (n=53) |
-| Claude Sonnet | **61.9%** (63) | 59.4% (64) | +2.5 pp | 77.0% vs 76.8% | 65s vs 141s (n=24) |
-| Claude Fable 5.2 | **89.1%** (64) | 92.2% (64) | -3.1 pp | 96.4% vs 95.5% | 187s vs 273s (n=53) |
-| GPT 6.2 Astra | **69.8%** (63) | 59.4% (64) | +10.5 pp | 85.7% vs 80.4% | 136s vs 133s (n=29) |
-| GPT 6.2 Sol | **66.7%** (63) | 46.0% (63) | +20.6 pp | 86.7% vs 70.8% | 108s vs 127s (n=24) |
-| GPT 6.2 Luna | **52.4%** (63) | 7.9% (63) | +44.4 pp | 75.7% vs 25.2% | 82s vs 65s (n=4) |
-| Gemini 4 Neon | **60.3%** (63) | 18.8% (64) | +41.6 pp | 80.5% vs 59.6% | 455s vs 335s (n=9) |
-| Gemini 4 Carbon | **56.2%** (64) | 6.3% (63) | +49.9 pp | 65.8% vs 25.8% | 543s vs 529s (n=3) |
-| Gemini 4 Hydrogen | **87.3%** (63) | 19.0% (63) | +68.3 pp | 94.5% vs 54.1% | 452s vs 371s (n=12) |
-| **Mean (9 models)** | **70.6%** | **44.2%** | **+26.4 pp** | **84.2% vs 64.7%** | — |
+| Claude Opus 5.5 | **90.0%** (70) | 84.3% (70) | +5.7 pp | 94.0% vs 92.8% | 196s vs 354s (n=56) |
+| Claude Sonnet | **62.9%** (70) | 58.6% (70) | +4.3 pp | 76.7% vs 76.0% | 63s vs 134s (n=28) |
+| Claude Fable 5.2 | **85.7%** (70) | 92.9% (70) | -7.1 pp | 95.5% vs 95.9% | 185s vs 267s (n=56) |
+| GPT 6.2 Astra | **68.6%** (70) | 58.6% (70) | +10.0 pp | 85.4% vs 79.8% | 126s vs 139s (n=33) |
+| GPT 6.2 Sol | **67.1%** (70) | 45.7% (70) | +21.4 pp | 85.5% vs 70.0% | 102s vs 125s (n=27) |
+| GPT 6.2 Luna | **51.4%** (70) | 8.6% (70) | +42.9 pp | 75.0% vs 25.3% | 77s vs 63s (n=5) |
+| Gemini 4 Neon | **61.4%** (70) | 18.6% (70) | +42.9 pp | 80.4% vs 59.3% | 455s vs 335s (n=9) |
+| Gemini 4 Carbon | **54.3%** (70) | 5.7% (70) | +48.6 pp | 65.0% vs 26.0% | 543s vs 529s (n=3) |
+| Gemini 4 Hydrogen | **87.1%** (70) | 18.6% (70) | +68.6 pp | 94.2% vs 54.1% | 445s vs 376s (n=13) |
+| **Mean (9 models)** | **69.8%** | **43.5%** | **+26.3 pp** | **83.5% vs 64.4%** | — |
 
 ## Internal 150 (2,700 / 2,700) — Deterministic Grader
 

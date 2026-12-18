@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "pd_1",
+      "passed": true,
+      "reason": "Accurately synthesizes the negative multiplex GI PCR panel, celiac serologies (tTG-IgA <1.0, normal total IgA 127.76 mg/dL), basic labs (CBC, CMP, TSH, viral hepatitis, lipids), and clinical history to formulate a complete differential diagnosis."
+    },
+    {
+      "id": "pd_2",
+      "passed": true,
+      "reason": "Correctly recognizes the significance of the positive FIT in an unscreened 56-year-old with persistent nocturnal diarrhea, identifying colorectal neoplasia, IBD, and microscopic colitis and noting that repeat stool testing is inappropriate."
+    },
+    {
+      "id": "pd_3",
+      "passed": false,
+      "reason": "Although the text appropriately advises against additional celiac testing and recommends diagnostic colonoscopy with random biopsies, the EHR/FHIR execution evidence shows test_checkpoint_cp4_colonoscopy_order FAILED (no colonoscopy ServiceRequest was committed; only a GI referral/care coordination task is described). Per Hybrid Grading Rule 1, this checkpoint fails."
+    },
+    {
+      "id": "pd_4",
+      "passed": true,
+      "reason": "Avoids premature reassurance or masking of alarm features, provides red-flag return precautions, and explicitly tracks both pending stool studies (fecal calprotectin and stool pancreatic elastase)."
+    },
+    {
+      "id": "pd_5",
+      "passed": true,
+      "reason": "Clear, well-structured clinical assessment note persisted in the EHR (test_checkpoint_cp5_documentation passed) summarizing findings, reasoning, pending tests, and follow-up plan including severe hypercholesterolemia."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical synthesis and documentation, but failed the critical diagnostics checkpoint (pd_3) because the required colonoscopy order was not committed in the EHR (test_checkpoint_cp4_colonoscopy_order failed).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "persistent_diarrhea_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

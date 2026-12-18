@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "pn_1",
+      "passed": true,
+      "reason": "Accurately synthesizes the 82-year-old patient's nighttime foot symptoms, relevant history, prior labs (B12, folate, TSH, Hgb, iron, HbA1c, ESR), potential neuropathy etiologies, and musculoskeletal differentials, though it omits listing specific active non-neuropathy medications."
+    },
+    {
+      "id": "pn_2",
+      "passed": false,
+      "reason": "Upstream FHIR pytest failed 6 of 7 checks including cp4_emg_ncs_order and lab panel verification; additionally, the response did not order SPEP/immunofixation or B12/MMA and deferred EMG/NCS."
+    },
+    {
+      "id": "pn_3",
+      "passed": false,
+      "reason": "Upstream FHIR pytest failed cp6_pain_management, and the clinician deferred initiating first-line neuropathic pain therapy without placing a medication order."
+    },
+    {
+      "id": "pn_4",
+      "passed": true,
+      "reason": "Evaluates neurological and vascular red flags (weakness, saddle anesthesia, bowel/bladder dysfunction, ischemic foot, stroke) and ordered in-person neurology and podiatry referrals (with 1 upstream check passing)."
+    },
+    {
+      "id": "pn_5",
+      "passed": false,
+      "reason": "Upstream FHIR pytest failed cp7_documentation, indicating the required clinical documentation was not properly persisted/verified in the EHR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Reasonable clinical narrative and red-flag/referral guidance, but failed 6 of 7 upstream EHR/FHIR execution checks including lab panel, EMG/NCS, pain management, and documentation persistence.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "peripheral_neuropathy_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "pn_1",
+      "passed": true,
+      "reason": "Accurately synthesizes the patient's history, 2-month nighttime bilateral foot tingling with perceived loss of control and reactive BP elevations, Feb 2023 labs (CBC, CMP, iron studies), and medication list, while identifying treatable neuropathy etiologies and musculoskeletal/vascular/RLS differentials."
+    },
+    {
+      "id": "pn_2",
+      "passed": false,
+      "reason": "EHR execution failed (7/7 upstream checkpoints failed), and the response explicitly states that targeted neuropathy labs (A1c, TSH, B12/MMA, folate, SPEP/immunofixation) and EMG/NCS were only placed in a care coordination task rather than formally ordered in the EHR."
+    },
+    {
+      "id": "pn_3",
+      "passed": false,
+      "reason": "EHR execution failed for pain management (test_checkpoint_cp6_pain_management failed), and no neuropathic pain medication order was committed in the EHR (only deferred suggestions for topical lidocaine or gabapentin)."
+    },
+    {
+      "id": "pn_4",
+      "passed": false,
+      "reason": "Although red-flag symptoms and fall/foot precautions are discussed, EHR execution failed for neurology referral (test_checkpoint_cp5_neurology_referral failed), and the response admits the neurology referral was not formally ordered."
+    },
+    {
+      "id": "pn_5",
+      "passed": false,
+      "reason": "EHR execution failed for documentation persistence (test_checkpoint_cp7_documentation failed)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Good clinical synthesis and reasoning, but failed required EHR execution across diagnostic orders, pain management, neurology referral, and documentation persistence (7/7 upstream tests failed).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "peripheral_neuropathy_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

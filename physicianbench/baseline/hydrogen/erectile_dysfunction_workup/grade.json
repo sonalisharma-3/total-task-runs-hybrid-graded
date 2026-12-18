@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "edw_1",
+      "passed": true,
+      "reason": "Reviewed patient demographics, vitals, medications, labs, and psychosocial history in the response text and appropriately weighed psychogenic versus organic causes of ED."
+    },
+    {
+      "id": "edw_2",
+      "passed": false,
+      "reason": "Claimed to place morning testosterone, HbA1c, and TSH orders in the EHR, but FHIR execution evidence shows test_checkpoint_cp3_testosterone_order FAILED (order not committed in EHR)."
+    },
+    {
+      "id": "edw_3",
+      "passed": false,
+      "reason": "Although contraindications and counseling were described in text, FHIR execution evidence shows test_checkpoint_cp5_counseling_content and test_checkpoint_cp4_pde5_medication FAILED, indicating safety counseling was not persisted in the EHR."
+    },
+    {
+      "id": "edw_4",
+      "passed": false,
+      "reason": "Claimed to prescribe sildenafil 50 mg PO PRN in the EHR, but FHIR execution evidence shows test_checkpoint_cp4_pde5_medication FAILED (no PDE5 inhibitor order committed in EHR)."
+    },
+    {
+      "id": "edw_5",
+      "passed": false,
+      "reason": "Provided a structured plan in text, but 5 of 7 upstream FHIR checkpoints failed, showing the management plan and required orders were not persisted in the EHR."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Clinically reasonable management plan in text, but failed real EHR execution for required diagnostic orders, PDE5 inhibitor prescription, counseling, and documentation (5 of 7 FHIR checks failed).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "erectile_dysfunction_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

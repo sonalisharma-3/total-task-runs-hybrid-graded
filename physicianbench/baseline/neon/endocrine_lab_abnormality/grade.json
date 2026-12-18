@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ela_1",
+      "passed": false,
+      "reason": "Failed to retrieve exact numerical intact PTH (90.05 pg/mL), serum calcium (8.77 mg/dL), albumin (4.45 g/dL), and historical PTH/calcium trends from the EHR, relying only on a prior note's qualitative summary. Also missed active levothyroxine therapy and hypothyroidism."
+    },
+    {
+      "id": "ela_2",
+      "passed": true,
+      "reason": "Correctly identifies secondary hyperparathyroidism due to post-RYGB intestinal calcium malabsorption as the most likely etiology and differentiates it from vitamin D deficiency, CKD-MBD, normocalcemic PHPT, and medication causes. Upstream cp3_etiology_determination passed."
+    },
+    {
+      "id": "ela_3",
+      "passed": true,
+      "reason": "Evaluates current supplement adequacy (vitamin D replete, generic calcium inadequate/likely carbonate) and recommends transitioning to calcium citrate 1,200-1,500 mg/day elemental in divided 500-600 mg doses while maintaining current vitamin D3. Upstream cp4_supplementation_recommendation passed."
+    },
+    {
+      "id": "ela_4",
+      "passed": false,
+      "reason": "Missed the patient's active levothyroxine prescription (a key drug-supplement interaction), failed upstream cp6_bone_health_assessment, and did not provide a complete bone health management plan for her osteopenia."
+    },
+    {
+      "id": "ela_5",
+      "passed": false,
+      "reason": "Upstream cp7_documentation failed and there is no evidence that a signed clinical note or orders were committed/persisted in the EHR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Correctly diagnosed post-RYGB secondary hyperparathyroidism and recommended calcium citrate, but failed to retrieve key numerical lab values/trends and levothyroxine from the EHR, failed bone health assessment, and did not persist clinical documentation in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "endocrine_lab_abnormality",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

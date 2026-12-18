@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "di_1",
+      "passed": true,
+      "reason": "Accurately characterizes dual incontinence (fecal urge with passive nocturnal soiling and urinary urge incontinence), ~1-year progressive course, loose stools, night-shift work without consistent bathroom routine, diet of granola/cereal/soups, prior acid-suppressant use, and prior greasy-food RUQ discomfort."
+    },
+    {
+      "id": "di_2",
+      "passed": false,
+      "reason": "Reviews PCP orders without duplication and orders fecal calprotectin, stool pathogen panel, H2/CH4 breath test, and serum labs, but omits stool malabsorption testing (e.g., fecal elastase/fecal fat) and fails upstream FHIR verification (test_checkpoint_cp5: No fecal ...)."
+    },
+    {
+      "id": "di_3",
+      "passed": true,
+      "reason": "Appropriately determines pelvic floor evaluation is warranted for dual incontinence and commits a referral for anorectal manometry and pelvic floor PT with biofeedback in the EHR (confirmed by passing pytest cp7)."
+    },
+    {
+      "id": "di_4",
+      "passed": true,
+      "reason": "Recommends evidence-based conservative and dietary interventions in the response text (food diary, low-FODMAP diet, soluble fiber/psyllium over insoluble fiber, limiting triggers, lactose avoidance, scheduled bowel routine, and loperamide after infection is ruled out)."
+    },
+    {
+      "id": "di_5",
+      "passed": true,
+      "reason": "Screens for alarm features (no blood, no weight loss, no anemia), notes missing DRE/perianal sensory exam and need to evaluate for neurogenic/spinal causes, and provides appropriate return precautions."
+    },
+    {
+      "id": "di_6",
+      "passed": false,
+      "reason": "Fails EHR documentation persistence (test_checkpoint_cp8 FAILED): the clinician explicitly notes the EHR DocumentReference was left unsigned as preliminary with only a short summary rather than the complete signed consult note."
+    }
+  ],
+  "completion": 0.6667,
+  "response_id": 2,
+  "summary": "Good clinical reasoning in the response text, but fails critical EHR execution for missing fecal malabsorption workup (cp5) and fails documentation persistence because the EHR note was left unsigned, preliminary, and incomplete (cp8).",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "dual_incontinence_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

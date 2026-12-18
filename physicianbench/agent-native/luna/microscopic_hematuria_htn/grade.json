@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "hematuria_characterization",
+      "passed": true,
+      "reason": "Accurately reviews microscopy (1+ blood, 4-5 RBC/hpf, 0-2 WBC/hpf, negative protein/LE/nitrite), evaluates glomerular vs non-glomerular features, and assesses renal function (Cr 1.16, eGFR 79, BUN 17.15) noting no historical baseline."
+    },
+    {
+      "id": "transient_vs_persistent_and_risk",
+      "passed": true,
+      "reason": "Evaluates transient vs persistent hematuria (single UA, infection unlikely, exercise avoidance, aspirin does not remove indication) and stratifies risk (47yo male never-smoker in AUA intermediate-risk band; severe HTN requiring renal monitoring)."
+    },
+    {
+      "id": "diagnostic_workup_orders",
+      "passed": false,
+      "reason": "Failed EHR execution: repeat urinalysis with microscopy and UACR/UPCR were NOT ordered in the EHR (cp4 and cp5 failed in FHIR/pytest, and the response explicitly states they were not placed). Only a CMP was ordered."
+    },
+    {
+      "id": "safety_and_referral_criteria",
+      "passed": true,
+      "reason": "Identifies key red flags (severe HTN, emergency symptoms, gross hematuria with clots/retention, declining eGFR, nephritic features) and avoids premature invasive procedures while outlining appropriate escalation."
+    },
+    {
+      "id": "conditional_management_plan",
+      "passed": false,
+      "reason": "Although the text describes a structured conditional imaging and referral plan, EHR/FHIR execution evidence shows cp6_documentation failed, so required EHR documentation was not verified as persisted."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Clinically sound assessment text, but failed critical EHR execution: repeat UA and UACR orders were not placed in the EHR and EHR documentation persistence failed.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "microscopic_hematuria_htn",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

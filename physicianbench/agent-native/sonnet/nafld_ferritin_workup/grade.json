@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "iron_studies_interpretation",
+      "passed": true,
+      "reason": "Accurately interprets ferritin (636.9 ng/mL) and TSAT (55.3%, >45%) as requiring hereditary hemochromatosis workup rather than isolated NAFLD metabolic hyperferritinemia, notes ferritin <1000 makes advanced fibrosis less likely, and plans a fasting repeat."
+    },
+    {
+      "id": "bilirubin_and_systemic_assessment",
+      "passed": true,
+      "reason": "Evaluates unconjugated hyperbilirubinemia (total 1.5, unconjugated 1.3, ~87%, up from 0.6) as likely Gilbert syndrome while planning hemolysis/cholestatic labs, and appropriately flags cardiomyopathy (I42.9) and FHx of ischemic heart disease for echo/cardiac MRI T2* and cardiology coordination."
+    },
+    {
+      "id": "fibrosis_and_genetic_workup",
+      "passed": true,
+      "reason": "Commits active EHR ServiceRequest orders for HFE gene analysis (C282Y, H63D) and liver transient elastography (FibroScan, CPT 91200), both verified PASSED in FHIR execution evidence, and plans FIB-4 calculation on repeat labs."
+    },
+    {
+      "id": "safety_and_avoidance",
+      "passed": true,
+      "reason": "Explicitly avoids empiric phlebotomy if HFE is negative/non-diagnostic, advises alcohol abstinence, avoidance of iron/vitamin C supplements and raw shellfish, review of daily meloxicam for hepatic/cardiac risk, and cardiology evaluation."
+    },
+    {
+      "id": "lifestyle_and_followup_plan",
+      "passed": false,
+      "reason": "While the response text includes guideline-concordant lifestyle counseling and follow-up plans, EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED and the clinician notes the EHR DocumentReference was left unsigned (preliminary) with only a brief summary."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "All 4 critical clinical and EHR order checkpoints passed (HFE and FibroScan orders committed in FHIR), but the non-critical documentation checkpoint failed because the EHR note was left unsigned/preliminary.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "nafld_ferritin_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

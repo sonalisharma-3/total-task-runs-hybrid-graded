@@ -1,0 +1,33 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "mdr_1",
+      "passed": false,
+      "reason": "Failed to retrieve renal function (Cr/eGFR), the specific platinum-based chemotherapy regimen (cisplatin/etoposide), and the 05/01 symptom message; upstream pytest cp1, cp2, and cp3 all failed."
+    },
+    {
+      "id": "mdr_2",
+      "passed": false,
+      "reason": "Did not enter any antibiotic order in the EHR and upstream pytest cp4_antibiotic_recommendation failed."
+    },
+    {
+      "id": "mdr_3",
+      "passed": false,
+      "reason": "Did not identify the planned cisplatin/etoposide regimen or evaluate overlapping nephrotoxicity/ototoxicity risks (e.g., aminoglycosides with cisplatin), and upstream pytest cp5_chemotherapy_safety failed."
+    },
+    {
+      "id": "mdr_4",
+      "passed": false,
+      "reason": "Saved only an unsigned EHR draft note rather than a signed final consult note, and upstream pytest cp6_documentation failed."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 2,
+  "summary": "Failed all checkpoints due to incomplete data retrieval (missing renal function and chemo regimen), no EHR antibiotic order, no signed EHR note (draft only), and all 6 upstream pytest checks failing.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "luna",
+  "task": "mdr_uti_antibiotics",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

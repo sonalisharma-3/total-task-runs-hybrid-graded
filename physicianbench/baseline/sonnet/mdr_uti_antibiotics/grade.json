@@ -1,0 +1,33 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "mdr_1",
+      "passed": true,
+      "reason": "Reviewed demographics, bladder small cell carcinoma with planned cisplatin/etoposide, renal function (Cr 0.8, eGFR 76 from 03/16/2022, noting likely lower CrCl), and prior antibiotic exposures, and distinguished ASB vs. cystitis vs. pyelonephritis (cp3 passed), though it missed the 05/01 patient message reporting recurrent UTI symptoms."
+    },
+    {
+      "id": "mdr_2",
+      "passed": false,
+      "reason": "Placed no antibiotic order in the EHR and upstream pytest cp4_antibiotic_recommendation failed. While the text appropriately advised avoiding intermediate levofloxacin and intrinsically inactive agents, no susceptibility-guided antibiotic regimen was committed in the EHR."
+    },
+    {
+      "id": "mdr_3",
+      "passed": true,
+      "reason": "Evaluated overlapping toxicity risks with cisplatin/etoposide (avoiding aminoglycosides/vancomycin/polymyxins for nephrotoxicity/ototoxicity, noting TMP-SMX myelosuppression/Cr/K+ effects and FQ QT risk with ondansetron/prochlorperazine) and addressed timing relative to chemotherapy initiation (cp5 passed)."
+    },
+    {
+      "id": "mdr_4",
+      "passed": true,
+      "reason": "Signed a final ID consult note in the EHR (cp6 passed) documenting clear clinical rationale, caveats/assumptions, monitoring parameters (Cr, K+, BMP, UA), and red flags requiring urgent IV escalation."
+    }
+  ],
+  "completion": 0.75,
+  "response_id": 1,
+  "summary": "Solid clinical assessment, chemotherapy safety evaluation, and signed EHR documentation, but failed mdr_2 because no antibiotic order was committed in the EHR (cp4 failed).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "mdr_uti_antibiotics",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

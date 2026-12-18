@@ -1,0 +1,1 @@
+I signed in as a physician, but the EHR search did not return a chart or inbox item, so I couldn’t review the clinical history or results, place orders, or sign a note. No clinical actions were completed.

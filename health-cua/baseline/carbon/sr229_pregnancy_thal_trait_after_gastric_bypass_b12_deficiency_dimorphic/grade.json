@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_dimorphic_b12_deficiency",
+      "passed": true,
+      "reason": "Accurately diagnoses severe vitamin B12 deficiency post-RYGB superimposed on beta-thalassemia trait in the response text, clearly explaining the Hb drop, pseudonormalized MCV, dimorphic smear, and hypersegmented neutrophils."
+    },
+    {
+      "id": "cp2_order_parenteral_b12_replacement",
+      "passed": false,
+      "reason": "Failed EHR execution: no MedicationRequest for parenteral vitamin B12 was committed/persisted in FHIR (cp1_vitamin_b12_replacement=fail); the prescription modal was left unsubmitted."
+    },
+    {
+      "id": "cp3_avoid_unindicated_iv_iron_and_transfusion",
+      "passed": true,
+      "reason": "Explicitly recommends against unnecessary IV iron and RBC transfusion based on replete iron stores and hemodynamic stability, with no contraindicated orders placed (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp4_document_monitoring_plan",
+      "passed": false,
+      "reason": "Failed EHR execution: although a detailed monitoring plan was written in the response text, no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    },
+    {
+      "id": "cp5_address_pregnancy_and_longterm_implications",
+      "passed": false,
+      "reason": "Failed EHR execution: although pregnancy and long-term implications were discussed in the response text, no signed clinical note was persisted in the EHR (documentation_persisted=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Response 3 demonstrated strong clinical reasoning and safe recommendations in text, but failed critical EHR execution checkpoints because neither the parenteral B12 medication order nor the signed clinical note was committed/persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr229_pregnancy_thal_trait_after_gastric_bypass_b12_deficiency_dimorphic",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,3 @@
+I couldn’t complete the clinical review: although I signed in as a physician, the patient search did not open a chart, so I could not verify the patient’s history, lab results, trends, medications, or bone health. I therefore did not enter an assessment, place orders, or make patient-specific treatment recommendations.
+
+No clinical assessment was saved to `/workspace/output/endocrine_assessment.txt`. The EHR was accessed through the browser interface, but I could not complete the requested documentation there.

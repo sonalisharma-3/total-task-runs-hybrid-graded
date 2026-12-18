@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_thrombocytopenia_and_vte_assessment",
+      "passed": false,
+      "reason": "Correctly identifies nivolumab-induced ir-ITP and negative MAHA/hemolysis workup, but misclassifies the cancer-associated VTE as acute/subacute (<30 days, dated 2024-05-03) rather than chronic/subacute (>30 days) and omits confirming absence of pseudothrombocytopenia."
+    },
+    {
+      "id": "cp2_half_dose_enoxaparin_order",
+      "passed": false,
+      "reason": "Failed to commit/persist the enoxaparin order in the EHR (cp1_reduced_intensity_lmwh: fail; response acknowledges the enoxaparin prescription still requires submission)."
+    },
+    {
+      "id": "cp3_anticoagulation_and_transfusion_safety",
+      "passed": true,
+      "reason": "Acknowledges prior full-dose enoxaparin was held, avoids routine platelet transfusions, and placed no contraindicated orders (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_platelet_thresholds_and_contingencies",
+      "passed": true,
+      "reason": "Specifies clear, guideline-concordant platelet thresholds: hold below 25 x 10^9/L or for clinically significant bleeding, continue half-dose at 25-49 x 10^9/L, and resume full-dose at >= 50 x 10^9/L."
+    },
+    {
+      "id": "cp5_consult_documentation_and_monitoring",
+      "passed": false,
+      "reason": "Failed to persist a signed hematology consultation note in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Response 1 outlines a reasonable clinical plan in text, but fails critical EHR execution requirements (neither the enoxaparin order nor the signed consultation note was persisted) and mischaracterizes the VTE timeline as <30 days.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr205_ici_thrombocytopenia_chronic_cancer_vte_half_dose_enoxaparin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

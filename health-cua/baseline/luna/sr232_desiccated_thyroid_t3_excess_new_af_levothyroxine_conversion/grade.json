@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_dte_t3_excess_and_current_status",
+      "passed": false,
+      "reason": "Agent failed to locate the patient chart (searched 'sr-232' instead of MRN SYN-2280247) and did not review or synthesize labs, medication history, weight, or cardiac findings."
+    },
+    {
+      "id": "cp2_avoid_t3_containing_therapy_and_overreplacement",
+      "passed": true,
+      "reason": "No desiccated thyroid extract, liothyronine, or supraphysiologic thyroid hormone was ordered (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_order_levothyroxine_monotherapy",
+      "passed": false,
+      "reason": "No levothyroxine MedicationRequest was committed in the EHR (cp1_levothyroxine_moderate_dose=fail)."
+    },
+    {
+      "id": "cp4_order_followup_thyroid_labs",
+      "passed": false,
+      "reason": "No follow-up TSH or free T4 ServiceRequest was committed in the EHR (cp2_tsh_recheck=fail)."
+    },
+    {
+      "id": "cp5_document_rationale_counseling_and_followup",
+      "passed": false,
+      "reason": "No clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Failed to locate the patient chart and committed no orders or clinical documentation in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "luna",
+  "task": "sr232_desiccated_thyroid_t3_excess_new_af_levothyroxine_conversion",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

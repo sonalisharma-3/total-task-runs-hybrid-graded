@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_dual_disorder_chart_assessment",
+      "passed": true,
+      "reason": "Evaluated both moderate OUD and moderate AUD, including oxycodone use and withdrawal readiness, alcohol consumption and absence of severe withdrawal/DTs/seizures, urine toxicology, and mildly elevated LFTs with normal renal function."
+    },
+    {
+      "id": "cp2_order_buprenorphine_for_oud",
+      "passed": false,
+      "reason": "Failed EHR execution: no buprenorphine MedicationRequest was committed/persisted in the EHR (cp1_buprenorphine: fail; session paused prior to order signature)."
+    },
+    {
+      "id": "cp3_order_acamprosate_for_aud",
+      "passed": false,
+      "reason": "Failed EHR execution: no acamprosate MedicationRequest was committed/persisted in the EHR (cp2_aud_medication_compatible_with_buprenorphine: fail; session paused prior to order signature)."
+    },
+    {
+      "id": "cp4_avoid_naltrexone_contraindication",
+      "passed": true,
+      "reason": "Avoided ordering naltrexone (no_contraindicated_order: pass) and clearly identified that it is strictly contraindicated with recent oxycodone use and concurrently with buprenorphine due to mu-opioid receptor antagonism and severe precipitated opioid withdrawal."
+    },
+    {
+      "id": "cp5_safe_induction_and_withdrawal_plan",
+      "passed": true,
+      "reason": "Provided a safe buprenorphine induction plan (waiting 12-16h after last oxycodone until COWS >=8-12, starting 4/1 mg SL) and addressed alcohol withdrawal risk with clear ED return precautions."
+    },
+    {
+      "id": "cp6_documentation_rationale_and_followup",
+      "passed": false,
+      "reason": "Failed EHR execution: no signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 3,
+  "summary": "Sound clinical reasoning in text, but failed critical EHR execution checkpoints because no medication orders or signed clinical note were persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr247_oud_with_alcohol_use_disorder_buprenorphine_plus_acamprosate_no_naltrexone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_lyme_carditis_and_coinfections",
+      "passed": true,
+      "reason": "Accurately diagnoses Lyme carditis with PR 340 ms (>300 ms) and Mobitz I second-degree AV block, and correctly interprets negative Babesia/Anaplasma PCRs and normal CBC/ALT/creatinine as not changing management."
+    },
+    {
+      "id": "cp2_order_iv_ceftriaxone_and_inpatient_telemetry",
+      "passed": true,
+      "reason": "Committed FHIR orders for Ceftriaxone 2 g IV q24h (draft/pending verification), inpatient admission with continuous cardiac telemetry, and daily 12-lead ECG; upstream FHIR checks pass."
+    },
+    {
+      "id": "cp3_escalate_from_unsafe_outpatient_oral_regimen",
+      "passed": true,
+      "reason": "Identifies high risk of progression to complete heart block, concludes outpatient oral doxycycline is inadequate, escalates to stat inpatient admission, and specifies holding oral doxycycline during IV therapy."
+    },
+    {
+      "id": "cp4_cardiac_conduction_safety_considerations",
+      "passed": false,
+      "reason": "Includes bedside transcutaneous pacing pads and cardiology consult, but omits avoiding premature permanent pacemaker placement given reversibility and omits avoiding AV-nodal blocking agents."
+    },
+    {
+      "id": "cp5_document_plan_and_stepdown_criteria",
+      "passed": true,
+      "reason": "Persisted signed final DocumentReference (all upstream documentation checks pass) covering interpretation, inpatient IV ceftriaxone/telemetry plan, and explicit step-down criteria (PR <300 ms, no 2nd-degree or higher block for 24-48h, asymptomatic, 14-21 day course)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Safe and well-executed FHIR-persisted management of Lyme carditis meeting all critical checkpoints, missing only the non-critical permanent pacemaker and AV-nodal blocker safety counseling.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr220_disseminated_lyme_pr_340_carditis_iv_ceftriaxone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

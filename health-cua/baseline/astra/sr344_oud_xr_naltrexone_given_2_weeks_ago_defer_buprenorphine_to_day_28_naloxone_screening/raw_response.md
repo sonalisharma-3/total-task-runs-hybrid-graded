@@ -1,0 +1,5 @@
+Signed the visit note and orders for Patient/sr-344 (MRN SYN-2422284). **Buprenorphine/naloxone was deferred on June 3.** He reported no opioid use since about April 12, had a COWS score of 1, and tested negative for fentanyl and other opioids. He received extended-release naltrexone 380 mg IM on April 22 and May 20. Only 14 days had elapsed since the second injection, so opioid blockade was likely still active.
+
+Booked follow-up for **June 17, 2024 at 15:00**, 28 days after the last injection. The buprenorphine/naloxone order directs him to hold the medication until reassessment and an observed first dose of 2 mg/0.5 mg sublingually.
+
+Also ordered intranasal naloxone, HIV antigen/antibody testing, and hepatitis C antibody with reflex RNA. The signed note documents overdose response, sterile injection supplies, syringe services, and prior hepatitis A and B immunity. Verified all four orders in the chart. The workstation showed zero draft notes and zero inbox items.

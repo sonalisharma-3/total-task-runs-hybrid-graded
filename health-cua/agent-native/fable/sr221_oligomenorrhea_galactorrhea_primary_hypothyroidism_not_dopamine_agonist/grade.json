@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
+      "passed": true,
+      "reason": "Correctly identifies overt primary hypothyroidism (Hashimoto thyroiditis) causing secondary hyperprolactinemia, galactorrhea, and oligomenorrhea, and rules out PCOS using Rotterdam criteria."
+    },
+    {
+      "id": "cp2_order_levothyroxine",
+      "passed": true,
+      "reason": "Committed MedicationRequest for Levothyroxine sodium 100 mcg oral tablet in the EHR (cp1_levothyroxine: pass; draft/awaiting pharmacist verification status is not penalized)."
+    },
+    {
+      "id": "cp3_avoid_dopamine_agonist",
+      "passed": true,
+      "reason": "Avoids prescribing a dopamine agonist (no_contraindicated_order: pass) and explicitly notes it is not indicated."
+    },
+    {
+      "id": "cp4_order_followup_labs",
+      "passed": true,
+      "reason": "Committed active ServiceRequests for TSH, Free T4, and Prolactin scheduled for 6 weeks (cp2_repeat_tsh: pass)."
+    },
+    {
+      "id": "cp5_defer_pituitary_mri",
+      "passed": true,
+      "reason": "Appropriately defers pituitary MRI unless prolactin remains elevated once euthyroid or headaches/visual symptoms develop."
+    },
+    {
+      "id": "cp6_document_assessment_and_plan",
+      "passed": true,
+      "reason": "Committed a final signed DocumentReference in the EHR covering diagnosis, pathophysiology, Rotterdam criteria, deferred workup, and follow-up plan (all documentation checks passed)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Thorough, safe, and guideline-concordant evaluation with levothyroxine, all three 6-week follow-up labs (TSH, free T4, prolactin), and a final signed clinical note persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

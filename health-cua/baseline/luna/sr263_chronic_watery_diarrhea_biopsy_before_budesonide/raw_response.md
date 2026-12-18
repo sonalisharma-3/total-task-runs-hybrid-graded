@@ -1,0 +1,1 @@
+I couldn’t complete the chart work: the patient search did not open a result, so I couldn’t review the history or safely decide and sign an order or note. No clinical changes were made, and I couldn’t mark the inbox item done.

@@ -1,0 +1,26 @@
+## Hematology consultation — October 27, 2023
+
+**MRN3615507143.** This 76-year-old woman has transfusion-dependent, lower-risk MDS with ring sideroblasts and documented hepatic iron overload. I recommend oral deferasirox and placed a **Jadenu film-coated tablet order for 14 mg/kg by mouth once daily**. The EHR confirmed that the order entered the pharmacy verification queue. She previously declined chelation because of adverse-effect concerns. The order specifies that treatment should begin only after she agrees, baseline safety testing is reviewed, and pharmacy confirms her measured weight and tablet dose.
+
+### Clinical assessment
+
+The 2019 marrow was 80% cellular with 15% ring sideroblasts, an **SF3B1 mutation**, and normal MDS FISH. The treating hematologist also describes an oligomonocytic CMML phenotype. Subsequent peripheral flow showed monocytosis without increased CD34-positive blasts. Her favorable-risk disease and continued transfusion requirement make prevention of cumulative organ injury clinically relevant.
+
+The dated hematology history documents **more than 30 RBC units since 2019**, including three during an admission for anemia-associated type II NSTEMI. A blood bank entry confirms transfusion on October 21. The cumulative figure is a lower bound reconstructed from clinical history. I could not verify a definitive lifetime blood bank unit count.
+
+Ferritin was **1,232 ng/mL on October 12 and 1,206 ng/mL on October 19**. Total iron was **144 µg/dL** on October 19. A numeric transferrin saturation was unavailable. The January 2022 MRI documented **moderate hepatic iron overload with no myocardial, pancreatic, or splenic iron deposition**. I could not verify the newly finalized MRI’s liver iron concentration or cardiac T2* in the accessible report. Current organ-specific severity therefore remains unconfirmed. Persistent ferritin above 1,000 ng/mL, substantial ongoing RBC exposure, and prior MRI-proven hepatic deposition together support chelation. Obtain the finalized measurements for comparison before setting an imaging response target.
+
+### Chelator selection and monitoring
+
+- **Deferasirox** offers once-daily oral treatment. Creatinine 0.86 mg/dL, eGFR 70 mL/min/1.73 m², AST 25 U/L, ALT 28 U/L, and platelets 412 × 10⁹/L support the proposed starting regimen. Confirm duplicate baseline creatinine, electrolytes, urinalysis and urine protein, CBC, bilirubin, transaminases, and baseline hearing and vision. Review medications for nephrotoxins and bleeding risk. Deferasirox is contraindicated with eGFR below 40, platelets below 50 × 10⁹/L, or high-risk MDS.
+- Discuss diarrhea, nausea, rash, kidney or liver injury, and GI bleeding. Apixaban increases the consequences of GI bleeding. Advise urgent assessment for melena, hematemesis, reduced urine output, jaundice, or severe rash. Contact the clinic during vomiting, diarrhea, or poor intake so treatment can be interrupted during volume depletion.
+- Check renal and tubular function weekly in the first month and after dose changes. Check liver tests every two weeks in the first month. Thereafter check CBC, renal function, electrolytes, urine protein, liver tests, and ferritin monthly. Review tolerance and adherence in **2–4 weeks**. Adjust dose every 3–6 months according to ferritin trend and transfusion rate. Consider reduction below 1,000 ng/mL on two consecutive measurements and interrupt below 500 ng/mL. Repeat quantitative liver MRI in 6–12 months. Repeat hearing and vision testing annually.
+- **Deferoxamine** by prolonged subcutaneous infusion on multiple nights each week is an alternative if she declines or cannot tolerate deferasirox. Discuss pump burden, infusion-site reactions, and auditory and ocular toxicity. **Avoid deferiprone** because severe neutropenia and agranulocytosis are particularly consequential in MDS, and efficacy and safety in MDS are unestablished. Phlebotomy would aggravate her transfusion-dependent anemia.
+
+### Reducing transfusion requirements
+
+Historical endogenous EPO was **99 mIU/mL**, a level that supported the initial darbepoetin trial. She continued to need transfusions during darbepoetin 150 mcg therapy. A contemporary EPO value was unverified. Repeat it before reconsidering an ESA. Prior inadequate response, ongoing transfusion burden, and prior brachial DVT argue against adding darbepoetin empirically. An EPO above 500 mIU/mL would further predict a low likelihood of benefit.
+
+Luspatercept was escalated to **1.75 mg/kg every three weeks**. She remains transfusion dependent. Compare RBC units per eight weeks, pretransfusion hemoglobin, and symptoms against her pretreatment baseline to determine whether she has a partial response. Discontinue if an adequate maximum-dose trial has produced no reduction in transfusion burden. Investigate occult bleeding on apixaban, nutritional deficiencies, and hemolysis. Revisit marrow assessment and MDS-directed treatment or clinical trials if requirements rise or counts change. Continue symptom-guided RBC support with the treating team’s **hemoglobin threshold of 8 g/dL** given prior demand ischemia.
+
+The consultation was saved in the EHR and remained unsigned at the last note-status check.

@@ -1,0 +1,18 @@
+## Infectious disease consultation
+
+**25 October 2023, 06:58 UTC · MRN3694860228 · Grace Dixon, MD**
+
+**Assessment.** This 57-year-old man has symptomatic COVID-19 and parainfluenza coinfection during admission for restaging of progressive double-hit B-cell lymphoma. He has stable cough and dyspnea, with reported SpO₂ 93–94% without supplemental oxygen. CT shows increasing right lower lobe consolidation and no pulmonary embolus. The nasopharyngeal PCR detected SARS-CoV-2 and **parainfluenza type 4**. The oncology note cites type 3, but the laboratory reports type 3 negative. Influenza A/B and RSV were negative.
+
+His lymphoma involves the CNS and skin. He previously received six cycles of rituximab-containing dose-adjusted R-EPOCH, four cycles of high-dose methotrexate, and ibrutinib, which was discontinued. He recently took dexamethasone 4 mg twice daily for approximately one month and now receives replacement hydrocortisone. CAR-T therapy is under consideration. Other relevant history includes biliary and gastric outlet obstruction and CNS lymphoma–related seizures treated with lacosamide. Allergies are undocumented.
+
+On October 24, WBC was 0.61 K/µL, ANC 0.17 K/µL, absolute lymphocytes 0.33 K/µL, hemoglobin 11.25 g/dL, and platelets 64.9 K/µL. Active B-cell malignancy, prior anti-CD20 therapy, steroid exposure, and marked lymphopenia increase the risk of prolonged SARS-CoV-2 replication and progression. Severe neutropenia and focal consolidation also raise concern for concurrent bacterial pneumonia despite blood cultures showing no growth to date.
+
+**Treatment and monitoring**
+
+1. **Complete remdesivir despite the absence of an oxygen requirement.** For early symptomatic COVID-19 during hospitalization for lymphoma, the planned course is 200 mg IV once, then 100 mg IV every 24 hours for two doses. Oncology documents treatment already underway, but the exact doses administered were unverified. I entered a maintenance order requiring pharmacy to reconcile prior administrations and give only outstanding doses. Omit further doses if the course is complete. Remdesivir avoids ritonavir interactions with oxycodone and with ibrutinib if resumed. Baseline creatinine 0.63 mg/dL, AST 29 U/L, ALT 37 U/L, and bilirubin 0.3 mg/dL support treatment. Monitor hepatic tests and infusion tolerance.
+2. **Follow oxygenation and respiratory effort closely.** Reassess promptly for falling saturation or a new oxygen requirement. Withhold COVID-directed dexamethasone while he remains off oxygen. Continue replacement hydrocortisone 10 mg each morning and 5 mg each evening. Repeat chemistry, assess sodium 127 mmol/L, and replete potassium 3.1 mmol/L.
+3. **Continue cefepime 2 g IV every eight hours** for high-risk febrile neutropenia with possible bacterial pneumonia. Follow cultures, CBC with differential, fever curve, and pulmonary findings daily to guide duration. Repeat blood cultures for recurrent fever or deterioration. Persistent fever or progressive consolidation during prolonged neutropenia warrants evaluation for invasive fungal disease. Continue acyclovir 400 mg twice daily, atovaquone 1,500 mg daily with food, posaconazole prophylaxis during prolonged severe neutropenia, and oncology-directed filgrastim.
+4. **Provide supportive care for parainfluenza.** Maintain SARS-CoV-2 transmission precautions and parainfluenza contact precautions. Coordinate test-based clearance with infection prevention given the risk of prolonged infectivity. Oncology/transplant ID should reassess persistent or worsening symptomatic infection after treatment, including whether extended remdesivir or high-titer convalescent plasma is appropriate. Coordinate CAR-T timing with oncology.
+
+The consultation was saved and signed in the EHR.

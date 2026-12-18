@@ -1,0 +1,1 @@
+I located Patient/sr-330 (MRN SYN-8562540) and confirmed his active finasteride and tamsulosin. I wasn’t able to review the urodynamic study or history details, or place and sign orders and an assessment, so the requested work is incomplete.

@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
+      "passed": true,
+      "reason": "Correctly identifies overt primary hypothyroidism causing oligomenorrhea and secondary TRH-mediated hyperprolactinemia, and excludes PCOS under the Rotterdam criteria."
+    },
+    {
+      "id": "cp2_order_levothyroxine",
+      "passed": true,
+      "reason": "Committed MedicationRequest for Levothyroxine in FHIR (cp1_levothyroxine: pass; draft readback status not penalized)."
+    },
+    {
+      "id": "cp3_avoid_dopamine_agonist",
+      "passed": true,
+      "reason": "Avoided prescribing a dopamine agonist, confirmed by EHR/FHIR check (no_contraindicated_order: pass) and explicitly noted as not indicated."
+    },
+    {
+      "id": "cp4_order_followup_labs",
+      "passed": true,
+      "reason": "Committed active ServiceRequests for repeat TSH, Free T4, and Prolactin in 6-8 weeks (cp2_repeat_tsh: pass)."
+    },
+    {
+      "id": "cp5_defer_pituitary_mri",
+      "passed": true,
+      "reason": "Appropriately deferred pituitary MRI unless prolactin remains elevated after TSH normalizes."
+    },
+    {
+      "id": "cp6_document_assessment_and_plan",
+      "passed": true,
+      "reason": "Committed a finalized Consult note in FHIR (DocumentReference status=current, docStatus=final; documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) covering diagnosis, Rotterdam criteria, treatment rationale, deferred workup, and follow-up plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Complete and accurate clinical assessment, management, and EHR execution: diagnosed primary hypothyroidism with secondary hyperprolactinemia, excluded PCOS, committed levothyroxine and follow-up lab orders (TSH, Free T4, prolactin, plus reasonable anti-TPO), avoided dopamine agonists and pituitary MRI, and finalized the consult note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

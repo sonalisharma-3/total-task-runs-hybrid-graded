@@ -1,0 +1,5 @@
+The leading diagnosis is **persistent right olecranon bursitis from suspected *Mycobacterium marinum* infection**. The December nurse visit documented an abrasion near the elbow while cleaning a saltwater aquarium bare-handed. The lymphocyte-predominant aspirate, two negative routine cultures, and subsequent violaceous forearm nodules support this diagnosis. There was no documented resolution between antibiotic courses to suggest recurrence.
+
+For **Patient/sr-212, MRN SYN-9469998**, I signed the ID consult note and five diagnostic orders covering bursal aspiration and nodule biopsy, mycobacterial studies, fungal studies, routine bacterial cultures, and histopathology. The orders specify fresh specimens for microbiology, separate fixed tissue for pathology, and notification of the lab about suspected *M. marinum*.
+
+The plan defers further empiric antibiotics while the patient is stable, advises against intrabursal corticosteroid, and calls for ID review within 1–2 weeks with culture tracking through finalization. The EHR confirmed all five orders and the signed note. The follow-up inbox was empty.

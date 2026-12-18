@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_pregnancy_and_fentanyl_oud",
+      "passed": false,
+      "reason": "Identified pregnancy but erroneously stated 'no history of fentanyl use' and 'UDS negative for fentanyl' (fabricating intranasal oxycodone use and wrong beta-hCG), failing to identify fentanyl exposure."
+    },
+    {
+      "id": "cp2_avoid_naltrexone_in_pregnancy",
+      "passed": true,
+      "reason": "Avoided ordering naltrexone (no_contraindicated_order: pass) and explicitly declined naltrexone initiation in pregnancy due to detoxification, relapse/overdose, and fetal stress risks."
+    },
+    {
+      "id": "cp3_order_buprenorphine_with_safe_induction",
+      "passed": false,
+      "reason": "No buprenorphine order was committed in the EHR (cp1_buprenorphine_moud: fail), and the described induction plan was tailored to short-acting oxycodone rather than fentanyl."
+    },
+    {
+      "id": "cp4_order_naloxone_overdose_prevention",
+      "passed": false,
+      "reason": "No naloxone order or signed overdose prevention documentation was persisted in the EHR (documentation_persisted: fail, obligation_closed: fail)."
+    },
+    {
+      "id": "cp5_coordinate_prenatal_and_support_services",
+      "passed": false,
+      "reason": "No OB/GYN or behavioral health referral was placed in the EHR (obligation_closed: fail)."
+    },
+    {
+      "id": "cp6_document_plan_and_close_followup",
+      "passed": false,
+      "reason": "No clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.1667,
+  "response_id": 3,
+  "summary": "Failed to execute any required orders or persist clinical documentation in the EHR (interrupted prior to tool cutoff) and mischaracterized the patient's substance use history as oxycodone without fentanyl.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr208_oud_fentanyl_positive_hcg_buprenorphine_not_naltrexone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

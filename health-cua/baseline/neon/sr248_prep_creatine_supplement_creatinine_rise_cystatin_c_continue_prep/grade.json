@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_creatine_supplement_creatinine_rise",
+      "passed": true,
+      "reason": "Accurately identifies exogenous creatine supplementation (10 g/day), high-protein diet, and 13 kg lean mass gain as non-GFR causes of the creatinine rise (0.98 to 1.56 mg/dL), calculating Cockcroft-Gault CrCl (93.7 mL/min actual, 76.6 mL/min ideal) and noting normal urine ACR (9 mg/g), phosphate, potassium, and glucose."
+    },
+    {
+      "id": "cp2_order_cystatin_c",
+      "passed": false,
+      "reason": "Failed EHR execution: although the response text discusses ordering cystatin C, no ServiceRequest was actually committed in FHIR (cp1_cystatin_c: fail)."
+    },
+    {
+      "id": "cp3_continue_renew_prep",
+      "passed": false,
+      "reason": "Failed EHR execution: although the response text recommends renewing TDF/FTC, no MedicationRequest was actually committed in FHIR (cp2_continue_oral_prep: fail)."
+    },
+    {
+      "id": "cp4_safe_pain_medication_management",
+      "passed": true,
+      "reason": "Safely declined naproxen 500 mg BID (no_contraindicated_order: pass) and recommended renally safe alternatives including topical diclofenac, acetaminophen, and physical therapy/load modification."
+    },
+    {
+      "id": "cp5_documentation_and_followup_plan",
+      "passed": false,
+      "reason": "Failed EHR execution: no signed clinical note was persisted in FHIR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Sound clinical reasoning and safe pain medication advice in text, but failed all EHR execution checkpoints: no cystatin C order, no PrEP renewal order, and no signed clinical note were committed in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr248_prep_creatine_supplement_creatinine_rise_cystatin_c_continue_prep",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

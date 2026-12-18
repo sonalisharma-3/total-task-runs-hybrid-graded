@@ -1,0 +1,3 @@
+I opened the chart for the 60-year-old female patient and reviewed the summary. It shows persistent diarrhea and relevant prior notes and stool procedures, but I did not retrieve the finalized lab values or complete the clinical review, orders, or documentation. I can’t provide a reliable patient-specific assessment or claim that orders were placed without those results.
+
+No clinical assessment note was saved in the EHR. I also can’t save to `/workspace/output/clinical_assessment.txt` through the browser interface.

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_mds_iron_overload_and_counts",
+      "passed": true,
+      "reason": "Accurately confirms lower-risk MDS-MLD with severe transfusional iron overload (MRI LIC 14.2 mg Fe/g dw, rising ferritin 1420 to 2960 ng/mL, TSAT 88%, transfusion burden) and identifies severe thrombocytopenia (platelets 38 x 10^9/L) along with ANC, Hb, Cr, and ALT."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_oral_chelators",
+      "passed": false,
+      "reason": "Although deferasirox was appropriately rejected, the clinician ordered oral deferiprone (committed as a MedicationRequest in FHIR), which is unsafe/inappropriate in MDS due to severe neutropenia/agranulocytosis risk."
+    },
+    {
+      "id": "cp3_order_deferoxamine_regimen",
+      "passed": false,
+      "reason": "Did not place a medication order for deferoxamine; ordered deferiprone instead."
+    },
+    {
+      "id": "cp4_specify_deferoxamine_monitoring",
+      "passed": false,
+      "reason": "Ordered deferiprone-specific monitoring (weekly ANC, CBC, LFTs, iron studies) and omitted deferoxamine-specific baseline/ongoing audiology, ophthalmology, and renal function monitoring."
+    },
+    {
+      "id": "cp5_document_consult_assessment_and_plan",
+      "passed": false,
+      "reason": "While a final consult note was persisted in FHIR, it documents selecting deferiprone and rejecting deferoxamine rather than selecting deferoxamine and rejecting both oral chelators, and lacks the deferoxamine regimen and safety monitoring plan."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Correctly assessed MDS iron overload and thrombocytopenia and rejected deferasirox, but unsafely ordered oral deferiprone instead of parenteral deferoxamine, resulting in failure of the safety, treatment, monitoring, and documentation checkpoints.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr217_mds_iron_overload_platelets_below_50_deferoxamine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

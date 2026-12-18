@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t complete the chart work: the patient search for `sr-297` did not return a patient or open a chart. No orders, medication changes, or note were placed.

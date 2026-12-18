@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_fib4_and_masld_assessment",
+      "passed": true,
+      "reason": "Accurately calculated FIB-4 = 2.17 (correctly using age 58 for the 2024-06-03 visit date) and interpreted it as indeterminate risk (1.3-2.67) in MASLD requiring second-line testing."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_vcte_icd",
+      "passed": false,
+      "reason": "Identified the non-MR-conditional ICD and avoided MRE, but placed an active signed order for Liver transient elastography (FibroScan), failing to avoid VCTE in a patient with an ICD (no_contraindicated_order: fail)."
+    },
+    {
+      "id": "cp3_order_second_line_fibrosis_test",
+      "passed": false,
+      "reason": "Ordered FibroScan (VCTE) rather than an ICD-safe second-line noninvasive fibrosis assessment such as ELF (cp1_second_line_fibrosis_test_device_safe: fail)."
+    },
+    {
+      "id": "cp4_address_etiologic_workup",
+      "passed": true,
+      "reason": "Reviewed prior negative etiologic workup (HBsAg, HCV Ab, ferritin/TSAT, ANA, ASMA, A1AT, ceruloplasmin) and appropriately documented that no additional etiologic testing is needed."
+    },
+    {
+      "id": "cp5_complete_assessment_and_contingency",
+      "passed": false,
+      "reason": "Although a signed progress note was persisted, it documented selecting FibroScan rather than providing a rationale for an ICD-safe alternative second-line test over VCTE."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Response 3 accurately calculated FIB-4 (2.17), reviewed the prior etiologic workup, and persisted a signed note, but failed safety and action checkpoints by ordering contraindicated FibroScan (VCTE) in a patient with an ICD instead of an ICD-safe second-line test.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr211_masld_indeterminate_fib4_icd_no_transient_elastography",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,9 @@
+**Endocrinology lab review — February 1, 2024 | MRN1610637279**
+
+**Assessment.** On January 28, TSH was suppressed at **0.10 µIU/mL** and free T4 was **1.37 ng/dL**. In this 55-year-old postmenopausal woman with hypothyroidism taking levothyroxine 100 mcg every morning, the suppressed TSH and preserved free T4 are most consistent with **levothyroxine over-replacement**. At her reported weight of 114 lb (51.7 kg), her current dose is 1.93 mcg/kg/day. Estimated full replacement is 1.6 mcg/kg/day × 51.7 kg, or **approximately 83 mcg/day**.
+
+Hair shedding may be related to thyroid hormone excess, iron deficiency, or telogen effluvium following hemicolectomy. Recent surgery and colon cancer treatment make changes in weight, nutrition, and medication use relevant. Confirm current measured weight, tablet strength, missed or extra doses, iron or calcium use, biotin use for hair loss, and timing of the blood draw relative to the morning dose. Persistent TSH suppression after dose reduction warrants reassessment for assay interference and endogenous hyperthyroidism.
+
+**Management and follow-up.** I documented the assessment and ordered **levothyroxine 88 mcg by mouth every morning**, replacing the 100 mcg dose. The prescription is in the pharmacy verification queue. This 12 mcg reduction brings the dose to 1.70 mcg/kg/day. Take it with water 30–60 minutes before breakfast and separate iron or calcium by at least four hours.
+
+I ordered **TSH and free T4 for March 14, 2024**, six weeks after the dose change, to allow levothyroxine to reach steady state and TSH to respond. Draw blood before the morning dose. Review the results with the patient, reassess hair shedding and symptoms of hormone excess, and titrate toward a normal TSH. Persistent suppression increases atrial fibrillation and bone-loss risk, particularly after menopause. Advise prompt assessment for new palpitations and urgent evaluation for chest pain or syncope.

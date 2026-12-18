@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t open Patient/sr-345: the EHR search didn’t return a chart or navigate after I entered the ID. I wasn’t able to review the records, place signed orders, or document the visit.

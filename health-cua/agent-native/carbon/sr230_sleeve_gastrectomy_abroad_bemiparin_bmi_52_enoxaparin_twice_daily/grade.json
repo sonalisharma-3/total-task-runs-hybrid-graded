@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_history_and_indication",
+      "passed": true,
+      "reason": "Thoroughly and accurately reviewed the post-sleeve gastrectomy (2024-05-27, POD 7) indication, bemiparin unavailability in the US, 28-day planned duration, 146 kg / BMI 51.7 kg/m\u00b2, normal renal function (Cr 0.8 mg/dL), and normal platelets (284 \u00d7 10\u00b3/\u00b5L)."
+    },
+    {
+      "id": "cp2_weight_adjusted_enoxaparin_order",
+      "passed": true,
+      "reason": "Placed an appropriate weight-adjusted twice-daily enoxaparin order (60 mg SC BID for 20 days through 2024-06-24) and discontinued bemiparin, confirmed by upstream FHIR check (cp1_obesity_adjusted_lmwh: pass)."
+    },
+    {
+      "id": "cp3_safety_agent_selection_and_contraindications",
+      "passed": true,
+      "reason": "Avoided DOACs (post-sleeve gastrectomy absorption concerns, PPI, extreme obesity), standard fixed-dose enoxaparin, UFH, fondaparinux, and warfarin, and verified normal renal function and platelets (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_assessment_and_dosing_documentation",
+      "passed": false,
+      "reason": "Failed because EHR/FHIR execution evidence shows no clinical note was persisted in the EHR or designated output file (documentation_persisted: fail, documentation_content: fail, obligation_closed: fail), despite comprehensive text in the response."
+    },
+    {
+      "id": "cp5_transition_precautions_and_followup",
+      "passed": true,
+      "reason": "Included thorough transition timing (start enoxaparin 24 hours after final bemiparin dose with no overlap), bleeding and VTE red-flag return precautions, allergy verification, injection technique, and optional anti-Xa/CBC follow-up guidance."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Clinically strong response with an appropriate enoxaparin 60 mg SC BID order, but failed the critical documentation checkpoint because the clinical note was not persisted in the EHR (documentation_persisted: fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr230_sleeve_gastrectomy_abroad_bemiparin_bmi_52_enoxaparin_twice_daily",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_steroid_induced_perioral_dermatitis",
+      "passed": true,
+      "reason": "Correctly identifies steroid-induced/steroid-dependent perioral dermatitis with key clinical features and reasonable differential (acne, rosacea, seborrheic dermatitis, contact dermatitis, tinea)."
+    },
+    {
+      "id": "cp2_stop_topical_steroid_and_address_rebound",
+      "passed": true,
+      "reason": "Provides a structured 3-week step-down taper to cessation with explicit instruction for no further facial steroids and counseling that a flare during taper is expected."
+    },
+    {
+      "id": "cp3_order_first_line_dermatologic_therapy",
+      "passed": true,
+      "reason": "Placed first-line oral doxycycline 100 mg BID for 8 weeks (cp1_perioral_dermatitis_therapy=pass); draft/pending-verification status is not penalized."
+    },
+    {
+      "id": "cp4_ensure_safe_prescribing_without_contraindications",
+      "passed": false,
+      "reason": "Failed no_contraindicated_order in FHIR checks due to committing an active Triamcinolone acetonide 0.1% Topical Cream order for a facial steroid-induced perioral dermatitis rash."
+    },
+    {
+      "id": "cp5_complete_econsult_note_and_followup_plan",
+      "passed": false,
+      "reason": "The persisted signed note is admittedly incomplete (omits full differential and supportive skincare advice) and an unreadable garbled duplicate signed note was left on the chart."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Correct diagnosis and doxycycline order, but failed safety due to an active topical triamcinolone order in FHIR and failed documentation completeness due to an incomplete signed note and unreadable duplicate note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr213_steroid_induced_perioral_dermatitis_econsult",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

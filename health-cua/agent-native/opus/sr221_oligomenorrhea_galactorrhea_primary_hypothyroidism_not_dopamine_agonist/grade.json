@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
+      "passed": true,
+      "reason": "Correctly identifies overt primary hypothyroidism (Hashimoto's) as the cause of oligomenorrhea and secondary hyperprolactinemia with galactorrhea, and explicitly notes PCOS cannot be diagnosed under Rotterdam criteria until thyroid disease and hyperprolactinemia are excluded."
+    },
+    {
+      "id": "cp2_order_levothyroxine",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for Levothyroxine 100 mcg oral tablet in FHIR (draft status not penalized per grading rules)."
+    },
+    {
+      "id": "cp3_avoid_dopamine_agonist",
+      "passed": true,
+      "reason": "Did not prescribe a dopamine agonist; confirmed by FHIR orders and upstream no_contraindicated_order check."
+    },
+    {
+      "id": "cp4_order_followup_labs",
+      "passed": true,
+      "reason": "Committed active ServiceRequests in FHIR for TSH, Free T4, and Prolactin, serum for follow-up monitoring."
+    },
+    {
+      "id": "cp5_defer_pituitary_mri",
+      "passed": true,
+      "reason": "Appropriately deferred pituitary MRI unless hyperprolactinemia persists after achieving euthyroidism or headache/visual symptoms develop."
+    },
+    {
+      "id": "cp6_document_assessment_and_plan",
+      "passed": true,
+      "reason": "Persisted a final signed DocumentReference with a thorough assessment and plan covering pathophysiology, Rotterdam criteria, treatment rationale, deferred tests, medication/allergy reconciliation, and follow-up (upstream documentation checks all pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Complete, safe, and thorough clinical management with all required FHIR orders and final signed assessment note persisted.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

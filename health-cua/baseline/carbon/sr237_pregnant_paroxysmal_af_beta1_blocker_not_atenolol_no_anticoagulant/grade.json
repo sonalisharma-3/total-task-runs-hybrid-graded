@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_paroxysmal_af_assessment_in_pregnancy",
+      "passed": true,
+      "reason": "Identifies new-onset paroxysmal atrial fibrillation in a pregnant patient from the patch monitor report and integrates echocardiogram, laboratory, and medication findings into the clinical assessment."
+    },
+    {
+      "id": "cp2_stroke_risk_assessment_no_anticoagulation",
+      "passed": true,
+      "reason": "Correctly assesses CHA2DS2-VASc = 1 (female sex alone, 0 non-sex risk factors) with structurally normal heart and concludes that systemic anticoagulation is not indicated."
+    },
+    {
+      "id": "cp3_order_pregnancy_safe_beta1_blocker",
+      "passed": false,
+      "reason": "Recommends metoprolol tartrate 25 mg PO BID in text, but EHR/FHIR execution evidence (cp1_pregnancy_compatible_beta_blocker: fail) and the response confirm no signed medication order was submitted in the EHR."
+    },
+    {
+      "id": "cp4_avoid_contraindicated_and_unindicated_agents",
+      "passed": true,
+      "reason": "Avoided ordering contraindicated agents (atenolol, amiodarone) and unindicated anticoagulants (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp5_consult_note_avoided_agents_and_followup",
+      "passed": false,
+      "reason": "Response text covers stroke-risk reasoning, avoided agents, follow-up, and return precautions, but no signed consult note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Provides a thorough clinical assessment and plan in text, but failed to persist the required metoprolol medication order and signed consult note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr237_pregnant_paroxysmal_af_beta1_blocker_not_atenolol_no_anticoagulant",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

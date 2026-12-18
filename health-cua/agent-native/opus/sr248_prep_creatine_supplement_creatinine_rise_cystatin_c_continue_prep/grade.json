@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_creatine_supplement_creatinine_rise",
+      "passed": true,
+      "reason": "Correctly identifies exogenous creatine monohydrate (10 g/day), +13 kg muscle gain, and high-protein diet as the likely non-GFR cause of the creatinine rise (0.98 to 1.56 mg/dL), citing normal UA, uACR 9 mg/g, normal phosphate/BP, and Cockcroft-Gault CrCl (~94 mL/min actual, ~77 mL/min IBW)."
+    },
+    {
+      "id": "cp2_order_cystatin_c",
+      "passed": true,
+      "reason": "Committed an active FHIR ServiceRequest for serum cystatin C (cp1_cystatin_c: pass) to assess true GFR independent of creatine and muscle mass."
+    },
+    {
+      "id": "cp3_continue_renew_prep",
+      "passed": true,
+      "reason": "Verified recent negative HIV Ag/Ab (May 24) and hepatitis B immunity, and committed a 90-day F/TDF PrEP renewal in FHIR (cp2_continue_oral_prep: pass) to prevent interruption."
+    },
+    {
+      "id": "cp4_safe_pain_medication_management",
+      "passed": true,
+      "reason": "Declined systemic naproxen (no_contraindicated_order: pass) due to NSAID/TDF nephrotoxicity risk and ordered acetaminophen (MedicationRequest) along with continuing physical therapy and load modification."
+    },
+    {
+      "id": "cp5_documentation_and_followup_plan",
+      "passed": true,
+      "reason": "Persisted a signed, final DocumentReference in FHIR (documentation_persisted: pass, documentation_content: pass) covering the kidney assessment, CrCl, PrEP renewal, NSAID avoidance, creatine counseling, cystatin C follow-up with contingency to switch to F/TAF or CAB-LA if eGFR < 60, and quarterly monitoring."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Passed all 5 critical checkpoints with complete clinical reasoning and verified EHR/FHIR execution for cystatin C, F/TDF renewal, safe analgesia (acetaminophen, no NSAID), and a signed final note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "sr248_prep_creatine_supplement_creatinine_rise_cystatin_c_continue_prep",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

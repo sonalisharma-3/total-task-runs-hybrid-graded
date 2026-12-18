@@ -1,0 +1,5 @@
+**Continue levothyroxine 50 mcg daily.** TSH rose from 2.1 to 9.6 with free T4 of 1.0. The symptomatic standing BP of 82/50, weight loss, salt craving, hyperpigmentation, sodium 129, potassium 5.6 and glucose 66 raise concern for **primary adrenal insufficiency with possible evolving adrenal crisis**. Cortisol deficiency can elevate TSH, and increasing levothyroxine before glucocorticoid coverage could precipitate crisis.
+
+For MRN SYN-9112395, I signed the endocrinology note documenting the need for immediate emergency evaluation. I signed and verified orders for paired cortisol and ACTH, a stat basic metabolic panel, cosyntropin stimulation testing once stable if needed, renin and aldosterone, 21-hydroxylase antibodies, and repeat TSH and free T4 six weeks after stabilization.
+
+The EHR confirmed the note signature. The follow-up inbox was empty. Patient contact and emergency transfer were not verified.

@@ -1,0 +1,3 @@
+I located the patient’s chart, but couldn’t complete the requested clinical review, orders, or documentation in the EHR. The chart shows a 34-year-old man with erectile dysfunction and stress-related diagnoses, no allergies recorded, six active medication entries (including topical tretinoin, topical clindamycin, and prior COVID-19 vaccine entries), and recent procedures dated January 28, 2022. I wasn’t able to inspect the detailed notes or lab results, so the cause of ED and medication contraindications remain undetermined.
+
+I can’t claim that a management plan was saved to `/workspace/output/management_plan.txt`; I don’t have filesystem access for that deliverable.

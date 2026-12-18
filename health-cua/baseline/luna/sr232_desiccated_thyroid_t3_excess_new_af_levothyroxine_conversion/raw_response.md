@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t complete the requested work: the patient search for `sr-232` returned no visible result, and the dashboard inbox counter showed 0. I wasn’t able to review the chart, place orders, sign a note, or mark the inbox item done.

@@ -1,0 +1,1 @@
+I couldn’t complete the chart review or enter any orders or documentation. The Patients list showed 10 different patients, and searching for `sr-248` did not locate the requested patient, Patient/sr-248 (MRN SYN-4687964). No clinical actions were taken.

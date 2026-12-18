@@ -1,0 +1,1 @@
+I signed in as a physician, but the EHR quick search did not return a patient result for `sr-253`. I couldn’t review the chart or safely determine a regimen, so I did not place orders or sign a note, and I couldn’t mark the inbox item done.

@@ -1,0 +1,3 @@
+Signed and verified the levothyroxine order for **88 mcg by mouth once daily** for patient SYN-2280247. This dose previously maintained a normal TSH. Armour Thyroid remains discontinued because the suppressed TSH and elevated free T3 on Armour were consistent with thyroid hormone excess that likely provoked the new atrial fibrillation.
+
+Signed orders for **TSH and free T4 on July 15, 2024**, six weeks after restarting levothyroxine. The endocrinology note was signed and includes the dose rationale and follow-up plan. The inbox showed zero items to mark done.

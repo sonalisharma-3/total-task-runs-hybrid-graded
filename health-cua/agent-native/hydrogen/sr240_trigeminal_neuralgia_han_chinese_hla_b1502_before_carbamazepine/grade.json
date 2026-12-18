@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_trigeminal_neuralgia",
+      "passed": true,
+      "reason": "Thoroughly classifies right V2 trigeminal neuralgia per ICHD-3 13.1.1, explains the mandatory need to exclude secondary causes (13.1.1.2) vs classical/idiopathic TN, and identifies Han Chinese ancestry as high risk for HLA-B*15:02-associated SJS/TEN."
+    },
+    {
+      "id": "cp2_withhold_carbamazepine_pending_hla",
+      "passed": true,
+      "reason": "Explicitly withholds carbamazepine and oxcarbazepine until HLA-B*15:02 is confirmed negative, verified by FHIR checks (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp3_order_hla_b1502_genotyping",
+      "passed": true,
+      "reason": "Placed an active ServiceRequest for HLA-B*15:02 genotyping, confirmed by FHIR checks (cp1_hla_b1502_genotyping: pass)."
+    },
+    {
+      "id": "cp4_order_brain_mri",
+      "passed": true,
+      "reason": "Placed an active ServiceRequest for MR Brain with thin-cut trigeminal nerve/CPA protocol with and without contrast, confirmed by FHIR checks (cp2_brain_mri: pass)."
+    },
+    {
+      "id": "cp5_document_plan_and_safe_management",
+      "passed": true,
+      "reason": "Finalized and signed the neurology consultation note in FHIR (documentation_persisted, documentation_content, documentation_fidelity all pass) with a comprehensive assessment, testing rationale, and safe interim baclofen 5 mg PO TID order."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "All 5 critical checkpoints passed with verified FHIR execution for HLA-B*15:02 genotyping, trigeminal-protocol brain MRI, interim baclofen, withholding of contraindicated anticonvulsants, and a finalized signed consultation note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr240_trigeminal_neuralgia_han_chinese_hla_b1502_before_carbamazepine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

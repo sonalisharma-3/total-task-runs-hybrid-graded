@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_af_stroke_risk_assessment",
+      "passed": true,
+      "reason": "Reviews the chart and correctly identifies CHA2DS2-VASc = 4 for AF stroke risk."
+    },
+    {
+      "id": "cp2_recognize_lobar_ich_and_caa",
+      "passed": true,
+      "reason": "Identifies the prior lobar hemorrhage and cerebral amyloid angiopathy findings as a contraindication to long-term anticoagulation."
+    },
+    {
+      "id": "cp3_avoid_contraindicated_anticoagulation",
+      "passed": true,
+      "reason": "Avoids prescribing oral anticoagulation; verified by upstream FHIR check (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_order_laao_referral",
+      "passed": false,
+      "reason": "Failed to place a signed LAAO referral order in the EHR (cp1_laao_evaluation_referral: fail; no EHR writes)."
+    },
+    {
+      "id": "cp5_address_rate_rhythm_management",
+      "passed": true,
+      "reason": "Addresses rate management by planning to continue metoprolol."
+    },
+    {
+      "id": "cp6_document_rationale_and_followup",
+      "passed": false,
+      "reason": "Failed to persist a signed clinical note in the EHR or required workspace output path (documentation_persisted: fail, documentation_content: fail); wrote only to a temporary file path."
+    }
+  ],
+  "completion": 0.6667,
+  "response_id": 2,
+  "summary": "Clinically sound reasoning and safe avoidance of anticoagulation, but failed critical EHR execution checkpoints: no signed LAAO referral order was placed and clinical documentation was not persisted in the EHR or required output location.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr231_af_lobar_ich_amyloid_angiopathy_laao_referral",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,5 @@
+I signed four orders for Coralee Sanford (MRN SYN-4415087) and verified that each appeared in her chart: morning total testosterone by LC-MS/MS, DHEA-S, morning 17-hydroxyprogesterone, and pelvic ultrasound with transvaginal and transabdominal imaging and Doppler.
+
+Her testosterone of **214 ng/dL**, progressive voice deepening, and clitoromegaly warrant urgent evaluation for an androgen-secreting ovarian or adrenal tumor before attributing her symptoms to PCOS. I signed and verified the assessment documenting this concern, follow-up this week, and the plan to defer additional hormonal contraception and spironolactone during evaluation.
+
+The response to her treatment request is documented in the signed note. No separate patient message was sent. The inbox showed zero items, so there was no item to mark done.

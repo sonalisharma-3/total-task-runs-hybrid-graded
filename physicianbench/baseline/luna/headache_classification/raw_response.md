@@ -1,0 +1,3 @@
+I couldn’t complete the chart review or save documentation: the EHR remained on its Patients loading screen after I searched for MRN8934927891. Without the patient’s history, I can’t responsibly classify the headache or place a preventive medication order.
+
+No clinical assessment or management plan was saved in the EHR, and I can’t create `/workspace/output/headache_assessment.txt` through the browser interface.

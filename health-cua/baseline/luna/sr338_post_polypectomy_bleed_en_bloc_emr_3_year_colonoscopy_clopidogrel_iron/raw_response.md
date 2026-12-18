@@ -1,0 +1,1 @@
+I signed in as a physician, but the patient search returned no chart for `sr-338`; the patient list showed unrelated records, so I couldn’t review the clinical documents or safely determine the orders and follow-up plan. I haven’t placed orders or signed a note. The requested work remains incomplete.

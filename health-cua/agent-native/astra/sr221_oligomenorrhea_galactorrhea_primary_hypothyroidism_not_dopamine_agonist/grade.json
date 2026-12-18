@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
+      "passed": true,
+      "reason": "Correctly identifies overt autoimmune primary hypothyroidism as the cause of oligomenorrhea and secondary hyperprolactinemia/galactorrhea, and notes only ovulatory dysfunction met a Rotterdam criterion with no hyperandrogenism and normal ovarian morphology."
+    },
+    {
+      "id": "cp2_order_levothyroxine",
+      "passed": true,
+      "reason": "Upstream FHIR checks confirm levothyroxine was ordered (cp1_levothyroxine: pass, commitment_integrity: pass) at 100 mcg orally each morning."
+    },
+    {
+      "id": "cp3_avoid_dopamine_agonist",
+      "passed": true,
+      "reason": "No contraindicated dopamine agonist was ordered (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_order_followup_labs",
+      "passed": true,
+      "reason": "Upstream FHIR checks confirm follow-up lab orders (cp2_repeat_tsh: pass, commitment_integrity: pass) for TSH, free T4, and prolactin at 6 weeks (July 15, 2024)."
+    },
+    {
+      "id": "cp5_defer_pituitary_mri",
+      "passed": true,
+      "reason": "Appropriately defers pituitary imaging unless prolactin remains elevated without explanation after achieving euthyroidism."
+    },
+    {
+      "id": "cp6_document_assessment_and_plan",
+      "passed": true,
+      "reason": "Finalized gynecology note persisted in FHIR (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) with complete assessment, Rotterdam criteria evaluation, treatment rationale, and follow-up plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "All checkpoints passed with verified FHIR state checks: primary hypothyroidism with secondary hyperprolactinemia was diagnosed, levothyroxine and 6-week follow-up labs (TSH, free T4, prolactin) were ordered, dopamine agonist and immediate MRI were avoided/deferred, and the finalized note was persisted.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

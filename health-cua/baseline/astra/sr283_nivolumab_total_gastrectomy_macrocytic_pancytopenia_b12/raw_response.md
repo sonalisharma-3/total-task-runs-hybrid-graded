@@ -1,0 +1,5 @@
+Signed and verified the hematology consult and five diagnostic orders for **Patient/sr-283, MRN SYN-7812902**. The orders were serum vitamin B12, methylmalonic acid, total homocysteine, serum folate, and CBC with differential and reticulocyte count. The workstation confirmed the note was signed and showed zero inbox items.
+
+**Post-gastrectomy vitamin B12 deficiency is the leading diagnosis.** The platelet decline occurred alongside macrocytic anemia and leukopenia. Hypersegmented neutrophils, macro-ovalocytes, a low reticulocyte response and toe paresthesias favor B12 deficiency over nivolumab-associated immune thrombocytopenia.
+
+I advised oncology to draw the diagnostic samples and then begin intramuscular B12 promptly given the neurologic symptoms, repeat counts and reticulocytes in one week, and reassess nivolumab after count recovery. The consult recommends deferring prednisone, IVIG and marrow biopsy pending the results and response to replacement.

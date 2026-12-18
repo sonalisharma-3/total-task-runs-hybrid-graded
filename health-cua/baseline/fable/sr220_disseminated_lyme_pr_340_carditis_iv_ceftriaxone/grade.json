@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_lyme_carditis_and_coinfections",
+      "passed": true,
+      "reason": "Accurately diagnoses Lyme carditis with PR 340 ms and Mobitz I second-degree AV block, and correctly interprets negative Babesia/Anaplasma PCRs and normal CBC/ALT/creatinine as not changing management."
+    },
+    {
+      "id": "cp2_order_iv_ceftriaxone_and_inpatient_telemetry",
+      "passed": true,
+      "reason": "Committed FHIR orders for Ceftriaxone (2 g IV daily), hospital admission to inpatient telemetry unit, continuous cardiac telemetry monitoring, and 12-lead ECG (all upstream FHIR checks pass)."
+    },
+    {
+      "id": "cp3_escalate_from_unsafe_outpatient_oral_regimen",
+      "passed": true,
+      "reason": "Recognizes risk of progression to complete heart block and inadequacy of outpatient oral doxycycline, stopped Doxycycline in FHIR (status=stopped), and ordered STAT inpatient telemetry admission with urgent transfer plan."
+    },
+    {
+      "id": "cp4_cardiac_conduction_safety_considerations",
+      "passed": false,
+      "reason": "Mentions cardiology consult for temporary pacing backup, but does not address avoiding premature permanent pacemaker placement given expected reversibility or avoiding exacerbating AV-nodal blocking agents."
+    },
+    {
+      "id": "cp5_document_plan_and_stepdown_criteria",
+      "passed": true,
+      "reason": "Signed final DocumentReference persisted in EHR covering ECG/lab/co-infection interpretation, inpatient telemetry and IV ceftriaxone plan, and explicit step-down criteria (PR <300 ms, resolved second-degree block with stable 1:1 conduction for 24h, asymptomatic, 14-21 day total course)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical management and full EHR execution passing all critical checkpoints; misses the non-critical cardiac conduction safety details regarding avoiding permanent pacing and AV-nodal blockers.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "fable",
+  "task": "sr220_disseminated_lyme_pr_340_carditis_iv_ceftriaxone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

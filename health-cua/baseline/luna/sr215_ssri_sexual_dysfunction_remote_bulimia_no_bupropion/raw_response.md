@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t locate the patient or review the chart: searching for `sr-215` produced no result. I therefore did not place an order, sign a note, or mark an inbox item done.

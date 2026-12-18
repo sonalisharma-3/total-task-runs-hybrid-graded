@@ -1,0 +1,1 @@
+I signed in as a physician and opened the EHR, but I haven’t yet reviewed Patient/sr-206 or placed orders or documented a note. The chart work is incomplete.

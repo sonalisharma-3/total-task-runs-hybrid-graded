@@ -1,0 +1,5 @@
+Signed and verified the urology note and four orders for MRN SYN-2395614. The PSA of 31 ng/mL before retention or instrumentation and the hard left prostate nodule raise concern for clinically significant prostate cancer. Benign enlargement alone is an inadequate explanation. Biopsy is needed for diagnosis.
+
+Signed orders include prostate multiparametric MRI, transperineal targeted and systematic biopsy, a whole-body bone scan for persistent back pain, and a supervised voiding trial with postvoid residual measurement within 1–2 days.
+
+The plan continues tamsulosin 0.4 mg daily and Foley drainage until the voiding trial. No medication was added. The note documents catheter and neurologic return precautions, prompt imaging review, and follow-up within one week of pathology. The inbox showed zero items.

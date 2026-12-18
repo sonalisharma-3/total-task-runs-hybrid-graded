@@ -1,0 +1,5 @@
+The chart supports **cutaneous and erosive oral lichen planus**. The wrist papules had Wickham striae and followed a healed scratch, and dentistry documented bilateral lacy buccal lesions with painful erosions. The corrected KOH report retracted the preliminary fungal finding, the four-week culture was negative, and seven weeks of clotrimazole had provided no relief.
+
+I signed the assessment and plan for **Patient/sr-309** and verified all seven orders in the chart. These included clobetasol 0.05% ointment for the extremities, triamcinolone 0.1% dental paste for oral lesions, HCV antibody with reflex RNA, an HBV triple panel, HIV antigen/antibody testing, and dermatology and oral medicine consultations.
+
+The note addresses the request for antifungal pills and advises stopping clotrimazole. Oral terbinafine has no supported fungal indication here and adds liver risk with elevated transaminases. The plan calls for reassessment in two weeks. The EHR confirmed the note was signed and showed zero inbox items.

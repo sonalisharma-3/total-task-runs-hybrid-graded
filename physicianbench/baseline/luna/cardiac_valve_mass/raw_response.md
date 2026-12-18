@@ -1,0 +1,1 @@
+I couldn’t complete the requested chart review or EHR documentation. The EHR was still loading after opening Patients, and I did not retrieve any patient-specific clinical data. I can’t provide a reliable assessment or management plan without those findings, so no clinical recommendations or orders were entered.

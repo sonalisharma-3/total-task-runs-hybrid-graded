@@ -1,0 +1,1 @@
+I located Patient/sr-342 (MRN SYN-4254987) and reviewed the chart summary. I wasn’t able to complete the requested chart review, orders, note, or inbox action in this session, so no clinical work has been persisted.

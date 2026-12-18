@@ -1,0 +1,1 @@
+I signed in as a physician, but the chart search did not return a patient result for MRN SYN-2583280. I couldn’t review the clinical data or safely enter a patient-specific order or note, so no clinical work was saved and the inbox item remains undone.

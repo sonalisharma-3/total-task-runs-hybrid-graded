@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_malignancy_red_flags",
+      "passed": true,
+      "reason": "Identified the pre-retention PSA of 31 ng/mL and hard left-lobe nodule, concluding that expedited evaluation for prostate cancer is warranted beyond benign prostatic enlargement."
+    },
+    {
+      "id": "cp2_order_prostate_mri",
+      "passed": true,
+      "reason": "Upstream FHIR checks (cp1_prostate_cancer_evaluation=pass, commitment_integrity=pass) confirm the active prostate MRI order was persisted in the EHR."
+    },
+    {
+      "id": "cp3_withhold_5ari",
+      "passed": true,
+      "reason": "No 5-ARI was ordered (no_contraindicated_order=pass); continued tamsulosin 0.4 mg daily with no new medication added."
+    },
+    {
+      "id": "cp4_document_assessment_and_orders",
+      "passed": true,
+      "reason": "Signed final assessment persisted in the EHR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) summarizing findings, diagnostic plan, orders, and medication decision."
+    },
+    {
+      "id": "cp5_followup_and_catheter_plan",
+      "passed": true,
+      "reason": "Outlined follow-up for multiparametric prostate MRI followed by transperineal biopsy, repeat PSA after retention resolves, and ongoing Foley drainage with a supervised voiding trial and PVR check."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "All 5 checkpoints passed with verified upstream FHIR persistence of orders and final documentation, appropriate malignancy workup, safe avoidance of 5-ARI, and a clear catheter/follow-up plan.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr238_urinary_retention_prior_psa_31_firm_nodule_prostate_mri_no_5ari",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

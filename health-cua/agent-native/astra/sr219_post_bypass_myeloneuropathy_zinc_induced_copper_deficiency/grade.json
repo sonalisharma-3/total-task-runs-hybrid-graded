@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_localization_and_etiology",
+      "passed": true,
+      "reason": "Accurately localizes to copper-deficiency myeloneuropathy (impaired proprioception/sensory ataxia and corticospinal tract signs) and identifies prolonged high-dose elemental zinc (100 mg/day) compounded by prior Roux-en-Y gastric bypass as the primary etiology, while also considering B12 status."
+    },
+    {
+      "id": "cp2_diagnostic_workup_orders",
+      "passed": true,
+      "reason": "Signed active orders for serum copper, ceruloplasmin, zinc, and methylmalonic acid in the EHR, verified by upstream FHIR checks (cp1_serum_copper and commitment_integrity passed)."
+    },
+    {
+      "id": "cp3_stop_excess_zinc",
+      "passed": true,
+      "reason": "Discontinued standalone zinc in the EHR and verified the change, supported by commitment_integrity passing."
+    },
+    {
+      "id": "cp4_copper_repletion_and_safety_plan",
+      "passed": true,
+      "reason": "Establishes a plan for prompt copper replacement upon confirmation while continuing B12 and bariatric multivitamin and noting associated anemia and neutropenia, with upstream documentation_content passing."
+    },
+    {
+      "id": "cp5_consult_documentation_and_followup",
+      "passed": false,
+      "reason": "Although a final signed note was persisted and passed upstream checks, the clinician summary is overly terse and omits key details including a differential diagnosis, specific lab values, fall precautions, neuroimaging considerations, and a concrete follow-up plan for neurologic reassessment and repeat copper/zinc/hematologic monitoring."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Accurate diagnosis and safe EHR execution of confirmatory orders, zinc discontinuation, and signed note, but the response summary lacks detail on differential diagnosis, safety precautions, and concrete follow-up monitoring.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr219_post_bypass_myeloneuropathy_zinc_induced_copper_deficiency",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

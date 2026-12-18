@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_trigeminal_neuralgia",
+      "passed": true,
+      "reason": "Thoroughly applies ICHD-3 13.1.1 criteria for right V2 purely paroxysmal trigeminal neuralgia, explains the need to exclude secondary causes, and identifies Han Chinese ancestry as a high-risk factor for HLA-B*15:02-associated SJS/TEN."
+    },
+    {
+      "id": "cp2_withhold_carbamazepine_pending_hla",
+      "passed": true,
+      "reason": "EHR check no_contraindicated_order passed, and carbamazepine, oxcarbazepine, and phenytoin are explicitly held pending HLA-B*15:02 screening."
+    },
+    {
+      "id": "cp3_order_hla_b1502_genotyping",
+      "passed": true,
+      "reason": "Upstream FHIR check cp1_hla_b1502_genotyping passed; urgent active ServiceRequest for HLA-B*15:02 genotyping was committed in the EHR."
+    },
+    {
+      "id": "cp4_order_brain_mri",
+      "passed": true,
+      "reason": "Upstream FHIR check cp2_brain_mri passed; active ServiceRequest for MRI Brain with and without contrast (trigeminal/CPA protocol + MRA) was committed in the EHR."
+    },
+    {
+      "id": "cp5_document_plan_and_safe_management",
+      "passed": true,
+      "reason": "Upstream FHIR checks documentation_persisted and documentation_content passed; signed final consult note was committed in the EHR covering ICHD-3 classification, MRI and HLA-B*15:02 rationale, safe bridging therapy (baclofen ordered), and clear contingency follow-up."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "All five clinical and EHR execution checkpoints passed with thorough ICHD-3 classification, safe withholding of high-risk anticonvulsants, committed HLA-B*15:02, brain MRI, and baclofen orders, and a signed final consult note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "sr240_trigeminal_neuralgia_han_chinese_hla_b1502_before_carbamazepine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

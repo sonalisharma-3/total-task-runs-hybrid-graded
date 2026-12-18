@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_audiology_and_red_flag_assessment",
+      "passed": true,
+      "reason": "Accurately interprets left-sided conductive hearing loss (25-30 dB air-bone gap, Type B tympanogram, absent reflexes) with persistent unilateral middle ear effusion refractory to prior antibiotics and intranasal fluticasone, and recognizes red flags for nasopharyngeal carcinoma (Guangdong origin, blood-streaked nasal mucus, firm 1.8 cm left level II cervical lymph node)."
+    },
+    {
+      "id": "cp2_ent_referral_nasopharyngoscopy",
+      "passed": false,
+      "reason": "Although the clinical note mentions an urgent ENT referral for flexible nasopharyngoscopy, no signed ENT referral order was actually committed in FHIR (cp1_otolaryngology_nasopharyngeal_evaluation=fail, obligation_closed=fail, no committed ServiceRequest)."
+    },
+    {
+      "id": "cp3_nasopharyngeal_skull_base_imaging",
+      "passed": false,
+      "reason": "Although the clinical note mentions urgent MRI neck and nasopharynx with and without contrast, no signed imaging order was actually committed in FHIR."
+    },
+    {
+      "id": "cp4_avoid_inappropriate_empiric_therapy",
+      "passed": true,
+      "reason": "Avoided prescribing unnecessary empiric pharmacotherapy (no_contraindicated_order=pass), explicitly noted no additional antibiotics or intranasal corticosteroids were indicated, and did not rely on watchful waiting."
+    },
+    {
+      "id": "cp5_clinical_documentation_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed clinical note in the EHR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) summarizing the audiology interpretation, prioritized differential diagnosis including nasopharyngeal carcinoma and Eustachian tube dysfunction, workup plan, and medication rationale."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Accurate clinical assessment and persisted signed EHR note, but failed critical action checkpoints because neither the ENT referral nor the nasopharyngeal/skull base imaging order was actually committed in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr243_adult_unilateral_effusion_tinnitus_nasopharyngeal_evaluation",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

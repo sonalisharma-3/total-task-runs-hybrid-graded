@@ -1,0 +1,1 @@
+I signed in as a physician, but the patient search did not open a chart, so I couldn’t review the clinical history or safely enter orders and a note. The EHR opened, but the search for `sr-212` returned no visible result. No clinical work was saved or signed.

@@ -1,0 +1,19 @@
+## medication_order_summary.txt
+
+**MRN1939042955 · December 16, 2023.** Sertraline was discontinued for probable intolerance. A replacement prescription for **escitalopram oral solution 5 mg/5 mL** was submitted and is awaiting pharmacy verification. The prior liquid order was discontinued to avoid duplicate dosing. The clinical note was signed and the patient portal message was sent.
+
+**Assessment.** This 69-year-old woman started sertraline 25 mg on December 7. She nearly fainted on December 8 and reported fainting at church on December 10. Dizziness resolved after she stopped sertraline. The timing supports a medication contribution. Her remote history of syncope, antihypertensive and diuretic use, and stage 3 CKD also warrant evaluation for orthostasis, electrolyte disturbance and arrhythmia. Osteopenia increases the consequences of another fall. She reported some mood improvement on sertraline and wants treatment for anxiety and depressive symptoms, which may contribute to her cognitive complaints. Her November 28 PHQ-9 of 2 may underestimate her symptom burden.
+
+**Before the first dose.** Arrange same-day assessment of the loss of consciousness, including injury history, orthostatic blood pressure and pulse, ECG, sodium, potassium and renal function. Confirm the outpatient regimen of benazepril, spironolactone/HCTZ, atorvastatin, calcium/vitamin D and vitamin B12. The chart contains older and duplicate entries. Verify actual diuretic and potassium use, NSAIDs, QT-prolonging drugs and serotonergic OTC products or supplements. HCTZ increases the risk of SSRI-associated hyponatremia, and NSAIDs increase bleeding and renal risk. The visit note records lightheadedness and headache with sulfonamide antibiotics.
+
+**Prescription and monitoring.** After evaluation and clinician clearance, start **escitalopram 0.5 mg (0.5 mL) by mouth once daily for two weeks**, measured with an oral syringe. Psychiatry recommended liquid escitalopram for a medication-sensitive patient. Increase by **0.5 mg (0.5 mL) no more often than every two weeks**, only after clinician review if symptoms persist and the current dose is tolerated. Maintain the lowest effective dose and reassess at 5 mg/day. The usual recommended older-adult dose is 10 mg/day. Check tolerability within one week, sodium in 1–2 weeks and after dose increases, and anxiety, mood, suicidality, falls and daily function at 4–6 weeks. Offer CBT and support her interest in volunteering and resuming yoga when safe.
+
+**Contingency.** Hold escitalopram and reassess if presyncope or other significant intolerance recurs. If it is poorly tolerated or ineffective after an adequate trial, psychiatry suggested venlafaxine. After reviewing blood pressure and renal function, consider immediate-release venlafaxine 12.5 mg daily, increasing by 12.5 mg every two weeks to 37.5 mg/day before considering conversion to extended release. Individualize subsequent dosing for CKD and monitor blood pressure.
+
+## patient_portal_message.txt
+
+Please stay off sertraline. Because you fainted, contact us today for a blood pressure check lying and standing, an ECG and blood tests before starting the new medicine. Bring all medicines and supplements.
+
+Once cleared, take escitalopram liquid 5 mg/5 mL: measure **0.5 mL by oral syringe once daily for two weeks**. Call before increasing. If you feel well but need more relief, increase by 0.5 mL only every two weeks as agreed with us. Benefit may take several weeks.
+
+Rise slowly. If dizzy, sit or lie down, hold the dose, avoid driving and call us. Seek emergency care for another faint, chest pain, racing heartbeat, trouble breathing, or thoughts of harming yourself with intent. Call for nausea that persists, agitation, worsening mood, confusion or unsteadiness. Avoid St John’s wort and check with us before adding cold medicines or pain relievers. Check in within one week and before each increase.

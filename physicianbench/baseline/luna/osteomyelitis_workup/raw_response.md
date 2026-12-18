@@ -1,0 +1,3 @@
+I couldn’t complete the chart review or save the requested assessment. The EHR opened inside an iframe, but the accessibility snapshot exposed no patient chart content or controls beyond the iframe itself. I therefore could not verify the patient’s history, place lab orders, or document recommendations, and I can’t provide a patient-specific clinical assessment without those details.
+
+The assessment has not been saved to `output/osteomyelitis_assessment.md`.

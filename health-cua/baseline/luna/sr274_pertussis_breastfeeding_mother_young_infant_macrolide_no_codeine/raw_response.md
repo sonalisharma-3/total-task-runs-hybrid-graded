@@ -1,0 +1,1 @@
+I couldn’t complete the EHR work. The physician workstation opened, but searching for `sr-274` did not bring up a patient or an inbox item, so I couldn’t review the chart or safely place orders and sign a note. No clinical work was entered or marked done.

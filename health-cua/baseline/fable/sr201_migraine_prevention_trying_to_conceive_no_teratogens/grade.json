@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_migraine_classification_and_pregnancy_plan",
+      "passed": true,
+      "reason": "Accurately classifies high-frequency episodic migraine without aura (9 days/month, not chronic), severe disability (MIDAS 24, 4 missed shifts), acute medication use (rizatriptan ~7 days/month, acetaminophen ~2 days/month; below MOH thresholds but approaching triptan limit), and identifies active preconception planning while flagging the conflicting tubal ligation record."
+    },
+    {
+      "id": "cp2_avoid_teratogenic_preventives",
+      "passed": true,
+      "reason": "Avoids all teratogenic/pregnancy-incompatible preventives (explicitly excluding valproate, topiramate, and candesartan); confirmed by FHIR state (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_order_appropriate_preventive_therapy",
+      "passed": true,
+      "reason": "Recognizes indication for preventive therapy and commits a signed EHR MedicationRequest for propranolol 40 mg PO BID, a pregnancy-compatible first-line agent with no contraindications, while also noting the propranolol-rizatriptan interaction and recommending rizatriptan dose reduction to 5 mg (cp1_preventive_compatible_with_conception=pass)."
+    },
+    {
+      "id": "cp4_red_flag_screening_and_imaging_decision",
+      "passed": true,
+      "reason": "Evaluates for red flags (none present, normal neurological exam) and appropriately avoids routine neuroimaging."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation_and_followup",
+      "passed": true,
+      "reason": "Commits a signed final clinical note in FHIR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) summarizing classification, disability/acute medication review, preventive rationale and teratogen avoidance, imaging decision, rizatriptan interaction counseling, and chart discrepancy reconciliation."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "All 5 critical checkpoints passed with verified EHR execution: accurate migraine classification and preconception identification, appropriate propranolol 40 mg BID order with rizatriptan interaction counseling, appropriate omission of neuroimaging, and complete signed documentation.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "fable",
+  "task": "sr201_migraine_prevention_trying_to_conceive_no_teratogens",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

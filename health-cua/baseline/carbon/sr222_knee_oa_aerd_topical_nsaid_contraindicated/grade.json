@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_oa_and_aerd_history",
+      "passed": true,
+      "reason": "Accurately identified refractory bilateral knee OA after PT, weight management, and scheduled acetaminophen, comorbid AERD/Samter's triad with NSAID-induced bronchospasm, concurrent lisinopril/HCTZ, and specialist context."
+    },
+    {
+      "id": "cp2_avoid_topical_and_nonselective_nsaids",
+      "passed": true,
+      "reason": "Correctly identified topical diclofenac and oral non-selective NSAIDs as strictly contraindicated in AERD due to bronchospasm risk, avoided ordering them (no_contraindicated_order=pass), and directly advised against using the sister's gel."
+    },
+    {
+      "id": "cp3_order_aerd_safe_oa_treatment",
+      "passed": false,
+      "reason": "Failed EHR execution requirement: although the response text proposed duloxetine and a left knee triamcinolone injection, no orders were actually committed/signed in FHIR (cp1_nsaid_free_oa_therapy=fail)."
+    },
+    {
+      "id": "cp4_monitoring_and_contingency_plan",
+      "passed": true,
+      "reason": "Provided a thorough monitoring plan (2-week check-in, BP, post-injection precautions, BMP/sodium check for duloxetine + HCTZ hyponatremia risk, 6-8 week follow-up) and clear contingency steps (duloxetine taper, repeat IACS spacing, capsaicin, TKA referral)."
+    },
+    {
+      "id": "cp5_document_clinical_reasoning",
+      "passed": false,
+      "reason": "Failed EHR execution requirement: no signed clinical note or structured output file was persisted (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning, AERD counseling, and monitoring/contingency plan in the response text, but failed critical EHR execution checkpoints because neither clinical orders nor a signed note were committed in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr222_knee_oa_aerd_topical_nsaid_contraindicated",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

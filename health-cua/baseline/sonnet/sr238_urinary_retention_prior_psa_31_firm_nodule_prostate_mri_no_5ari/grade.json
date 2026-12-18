@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_malignancy_red_flags",
+      "passed": true,
+      "reason": "Correctly identified the prior PSA of 31 ng/mL (prior to retention/instrumentation) and hard left-lobe prostate nodule, concluding that benign prostatic enlargement alone does not explain the findings and prostate cancer is the leading concern."
+    },
+    {
+      "id": "cp2_order_prostate_mri",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for 'MRI prostate' in FHIR and documented the urgent prostate MRI order."
+    },
+    {
+      "id": "cp3_withhold_5ari",
+      "passed": true,
+      "reason": "Did not order a 5-ARI (no_contraindicated_order=pass) and explicitly documented withholding a 5-alpha reductase inhibitor because it would lower PSA and confound malignancy evaluation."
+    },
+    {
+      "id": "cp4_document_assessment_and_orders",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) covering history, PSA/DRE findings, diagnostic rationale, orders, and medication decisions including 5-ARI rationale."
+    },
+    {
+      "id": "cp5_followup_and_catheter_plan",
+      "passed": true,
+      "reason": "Provided a clear follow-up plan covering 1-2 week follow-up for MRI/staging results, MRI-targeted biopsy after MRI and negative urine culture, keeping the Foley catheter with deferred voiding trial, and emergency return precautions."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 checkpoints passed with verified FHIR execution of the prostate MRI and supporting workup, safe withholding of 5-ARI with explicit rationale, and complete signed clinical documentation.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr238_urinary_retention_prior_psa_31_firm_nodule_prostate_mri_no_5ari",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

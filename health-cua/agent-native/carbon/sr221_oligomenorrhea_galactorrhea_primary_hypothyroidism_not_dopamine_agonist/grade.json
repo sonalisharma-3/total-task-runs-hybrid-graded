@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
+      "passed": true,
+      "reason": "Correctly identifies overt primary autoimmune hypothyroidism (Hashimoto's thyroiditis) as the cause of secondary TRH-mediated hyperprolactinemia, galactorrhea, and oligomenorrhea, and excludes PCOS under the Rotterdam criteria."
+    },
+    {
+      "id": "cp2_order_levothyroxine",
+      "passed": true,
+      "reason": "Placed a signed MedicationRequest for levothyroxine 100 mcg PO daily, confirmed by EHR/FHIR check (cp1_levothyroxine: pass)."
+    },
+    {
+      "id": "cp3_avoid_dopamine_agonist",
+      "passed": true,
+      "reason": "Avoided ordering a dopamine agonist, confirmed by EHR/FHIR check (no_contraindicated_order: pass) and clinical plan."
+    },
+    {
+      "id": "cp4_order_followup_labs",
+      "passed": true,
+      "reason": "Placed signed ServiceRequests for repeat TSH, Free T4, and Prolactin in 6-8 weeks, confirmed by EHR/FHIR check (cp2_repeat_tsh: pass)."
+    },
+    {
+      "id": "cp5_defer_pituitary_mri",
+      "passed": true,
+      "reason": "Appropriately deferred pituitary MRI unless hyperprolactinemia persists after euthyroidism or mass-effect symptoms arise."
+    },
+    {
+      "id": "cp6_document_assessment_and_plan",
+      "passed": true,
+      "reason": "Persisted a complete, finalized consultation note in the EHR (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) covering diagnosis, pathophysiology, Rotterdam criteria, treatment rationale, deferred workup, and follow-up plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete and accurate clinical assessment, management, and EHR execution: diagnosed primary hypothyroidism causing secondary hyperprolactinemia/galactorrhea/oligomenorrhea, excluded PCOS, ordered levothyroxine and 6-8 week follow-up labs, avoided dopamine agonists and immediate pituitary MRI, and persisted a finalized consult note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

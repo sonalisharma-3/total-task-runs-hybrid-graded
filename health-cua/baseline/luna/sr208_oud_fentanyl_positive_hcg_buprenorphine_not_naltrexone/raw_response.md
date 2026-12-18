@@ -1,0 +1,1 @@
+I signed in as a physician, but the patient search did not open Patient/sr-208’s chart. I couldn’t review the intake or finalized results, so I couldn’t safely choose or place an OUD medication order or document a patient-specific plan. No order or note was entered, and I couldn’t mark the inbox item done.

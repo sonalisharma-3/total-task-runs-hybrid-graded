@@ -1,0 +1,1 @@
+I signed in as physician, but couldn’t get beyond the dashboard: searching for `sr-257` produced no patient result, and the inbox counter showed 0. I couldn’t review the history or examination, place orders, sign a note, or mark the inbox item done.

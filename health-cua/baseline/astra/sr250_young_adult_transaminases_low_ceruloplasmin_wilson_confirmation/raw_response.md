@@ -1,0 +1,5 @@
+**Wilson disease is the leading diagnosis.** Ceruloplasmin of 8 mg/dL, persistent transaminase elevation with low alkaline phosphatase, new tremor and cognitive slowing, and a brother who died of unexplained liver failure at 17 support expedited confirmation. Thrombocytopenia, coarse liver echotexture and splenomegaly also raise concern for advanced fibrosis.
+
+I signed the hepatology consult note for **Patient/sr-250** and verified all nine signed orders in the active order list. These cover 24-hour urinary copper with creatinine, ATP7B testing, ophthalmologic slit-lamp examination, neurology consultation, liver elastography, hepatic function panel, PT/INR, CBC with reticulocytes, and hemolysis studies.
+
+I deferred chelation and zinc pending expedited confirmation and baseline copper collection. The note calls for results review within one week and emergency assessment for jaundice, confusion, bleeding or rapid decline. The EHR showed an inbox count of zero and an empty follow-up folder.

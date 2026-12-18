@@ -1,0 +1,1 @@
+I couldn’t complete the requested EHR review or documentation. The chart search was initiated, but I did not retrieve the patient’s clinical data or place an order, so I can’t safely provide a patient-specific statin recommendation or claim the assessment was saved. No clinical assessment note was saved to the requested deliverable path.

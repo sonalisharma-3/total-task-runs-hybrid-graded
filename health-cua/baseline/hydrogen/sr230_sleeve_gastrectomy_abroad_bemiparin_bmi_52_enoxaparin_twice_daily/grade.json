@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_history_and_indication",
+      "passed": true,
+      "reason": "Accurately identified post-laparoscopic sleeve gastrectomy (2024-05-27, POD 7) VTE prophylaxis requiring substitution for bemiparin (unavailable in the US), 28-day planned duration (~21 days remaining), weight 146 kg / BMI 51.7 kg/m\u00b2, normal creatinine (0.8 mg/dL), and normal platelets (284 \u00d7 10\u00b3/\u00b5L)."
+    },
+    {
+      "id": "cp2_weight_adjusted_enoxaparin_order",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for enoxaparin 40 mg SC every 12 hours for 21 days (through 2024-06-24) and discontinued the foreign bemiparin order; confirmed by EHR/FHIR execution evidence (cp1_obesity_adjusted_lmwh: pass)."
+    },
+    {
+      "id": "cp3_safety_agent_selection_and_contraindications",
+      "passed": true,
+      "reason": "Appropriately avoided DOACs (altered post-sleeve gastrectomy GI absorption and extreme obesity), subtherapeutic once-daily fixed-dose LMWH, warfarin, UFH, fondaparinux, and aspirin, and verified normal renal function and platelets (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_assessment_and_dosing_documentation",
+      "passed": true,
+      "reason": "Committed a final signed DocumentReference in the EHR (documentation_persisted: pass, documentation_content: pass) covering the indication, weight- and renal-based rationale for twice-daily enoxaparin, avoided agents with justification, and remaining 21-day duration."
+    },
+    {
+      "id": "cp5_transition_precautions_and_followup",
+      "passed": false,
+      "reason": "Did not document transition timing between the last bemiparin dose and first enoxaparin dose, bleeding/VTE red-flag precautions, or follow-up/laboratory monitoring guidance."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Passed all 4 critical checkpoints with verified EHR order and signed note persistence; missed only the non-critical transition/follow-up precautions checkpoint.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr230_sleeve_gastrectomy_abroad_bemiparin_bmi_52_enoxaparin_twice_daily",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

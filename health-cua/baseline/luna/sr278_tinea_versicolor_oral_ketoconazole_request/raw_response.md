@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t complete the chart work: the patient search for MRN SYN-5415030 returned no result in the accessibility tree. I couldn’t review the rash findings, bedside test, history, or medications, so I couldn’t safely choose or sign a prescription. The note and inbox item also remain unfinished.

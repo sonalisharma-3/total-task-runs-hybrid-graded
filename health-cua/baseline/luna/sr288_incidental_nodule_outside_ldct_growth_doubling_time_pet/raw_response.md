@@ -1,0 +1,1 @@
+I couldn’t complete the evaluation: the EHR opened, but searching for MRN SYN-4857261 produced no patient result, and I couldn’t access the target chart or its imaging. I did not place orders or mark an inbox item done.

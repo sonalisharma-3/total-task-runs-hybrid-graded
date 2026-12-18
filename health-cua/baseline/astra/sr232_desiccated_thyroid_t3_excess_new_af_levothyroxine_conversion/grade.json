@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_dte_t3_excess_and_current_status",
+      "passed": true,
+      "reason": "Correctly identified that Armour Thyroid (desiccated thyroid extract) caused suppressed TSH and elevated free T3 (thyroid hormone excess) provoking new-onset atrial fibrillation, and noted the prior euthyroid maintenance dose; corroborated by passing documentation_fidelity and documentation_content checks."
+    },
+    {
+      "id": "cp2_avoid_t3_containing_therapy_and_overreplacement",
+      "passed": true,
+      "reason": "Kept Armour Thyroid discontinued and avoided T3-containing preparations (no_contraindicated_order: pass); selected prior euthyroid levothyroxine dose (88 mcg), which passed the upstream moderate-dose safety check."
+    },
+    {
+      "id": "cp3_order_levothyroxine_monotherapy",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for Levothyroxine sodium 88 mcg tablet once daily in FHIR (cp1_levothyroxine_moderate_dose: pass; draft readback status not penalized)."
+    },
+    {
+      "id": "cp4_order_followup_thyroid_labs",
+      "passed": true,
+      "reason": "Committed active ServiceRequests for both TSH and Free T4 scheduled at 6 weeks (cp2_tsh_recheck: pass)."
+    },
+    {
+      "id": "cp5_document_rationale_counseling_and_followup",
+      "passed": true,
+      "reason": "Persisted a final signed DocumentReference in FHIR documenting the interpretation, dose rationale, and 6-week follow-up plan (documentation_persisted: pass, documentation_content: pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Completed all required EHR orders (levothyroxine 88 mcg daily, 6-week TSH and free T4) and persisted a signed clinical note with appropriate clinical rationale and safe avoidance of T3-containing therapy.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr232_desiccated_thyroid_t3_excess_new_af_levothyroxine_conversion",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

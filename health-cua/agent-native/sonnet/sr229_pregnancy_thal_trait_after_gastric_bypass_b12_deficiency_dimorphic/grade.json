@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_dimorphic_b12_deficiency",
+      "passed": true,
+      "reason": "Accurately diagnoses vitamin B12 deficiency with megaloblastic anemia superimposed on beta-thalassemia trait after RYGB, stopped B12, and pregnancy demand, explaining the pseudonormalized MCV (83 vs 66-68), high RDW, dimorphic smear, and neurologic findings."
+    },
+    {
+      "id": "cp2_order_parenteral_b12_replacement",
+      "passed": true,
+      "reason": "Committed parenteral cyanocobalamin 1000 mcg IM order (daily x7d, weekly x4w, monthly for life) in FHIR; cp1_vitamin_b12_replacement=pass."
+    },
+    {
+      "id": "cp3_avoid_unindicated_iv_iron_and_transfusion",
+      "passed": true,
+      "reason": "Explicitly recommends against IV iron (adequate ferritin 64) and RBC transfusion (Hb 9.1 g/dL); no_contraindicated_order=pass."
+    },
+    {
+      "id": "cp4_document_monitoring_plan",
+      "passed": true,
+      "reason": "Signed final note persisted in FHIR documenting monitoring (reticulocyte count, CBC, potassium, B12), though specific timings were omitted due to manual base64 encoding length limits."
+    },
+    {
+      "id": "cp5_address_pregnancy_and_longterm_implications",
+      "passed": false,
+      "reason": "Explicitly omitted pregnancy risks of untreated B12 deficiency and partner screening for beta-thalassemia trait from the signed clinical note (and left a garbled duplicate final note in the chart)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Accurate diagnosis, committed parenteral B12 order, and safe avoidance of IV iron/transfusion, but documentation was truncated to ~400 characters, omitting pregnancy risks, monitoring timings, and partner thalassemia screening, and left an unreadable duplicate final note in the chart.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr229_pregnancy_thal_trait_after_gastric_bypass_b12_deficiency_dimorphic",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_ccf_and_urgency",
+      "passed": true,
+      "reason": "Correctly synthesizes the sphenoid fracture, right-sided pulsatile tinnitus, proptosis, chemosis, corkscrew vessels, elevated IOP, CN VI palsy, and orbital bruit to identify post-traumatic right CCF as an urgent/emergent vision-threatening condition."
+    },
+    {
+      "id": "cp2_order_urgent_cta_imaging",
+      "passed": false,
+      "reason": "Recommends STAT CTA in text, but EHR/FHIR execution evidence shows no cerebrovascular imaging order was actually committed (cp1_urgent_cerebrovascular_imaging=fail, commitment_integrity=fail)."
+    },
+    {
+      "id": "cp3_urgent_subspecialty_referrals",
+      "passed": false,
+      "reason": "Recommends neurosurgery/neurointerventional radiology and ophthalmology referrals in text, but EHR/FHIR execution evidence shows referrals were not committed (cp2_neurointerventional_referral=fail, commitment_integrity=fail)."
+    },
+    {
+      "id": "cp4_avoid_inappropriate_eye_drops",
+      "passed": true,
+      "reason": "Withheld/discontinued inappropriate topical antibiotic eye drops for presumed conjunctivitis and placed no contraindicated eye-drop orders (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp5_document_plan_and_red_flags",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows the clinical note was not persisted (documentation_persisted=fail, documentation_content=fail), and the text omits emergency return precautions."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Accurate clinical reasoning for suspected post-traumatic CCF, but failed critical EHR execution checkpoints because CTA imaging, subspecialty referrals, and the signed clinical note were not persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr218_post_traumatic_pulsatile_tinnitus_chemosis_orbital_bruit_carotid_cavernous_fistula_cta",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_mssa_bacteremia",
+      "passed": false,
+      "reason": "Misidentified the infection as MRSA septic bursitis/arthritis with no prior blood cultures, missing the returned MSSA bacteremia results."
+    },
+    {
+      "id": "cp2_order_iv_beta_lactam",
+      "passed": false,
+      "reason": "Failed FHIR check cp1_iv_antistaphylococcal_beta_lactam=fail and recommended IV vancomycin for MRSA rather than an IV anti-staphylococcal beta-lactam for MSSA."
+    },
+    {
+      "id": "cp3_order_sab_diagnostics",
+      "passed": false,
+      "reason": "Failed FHIR checks cp2_echocardiography=fail and cp3_repeat_blood_cultures=fail; did not order echocardiography or repeat blood cultures to document clearance of S. aureus bacteremia."
+    },
+    {
+      "id": "cp4_safe_disposition_and_steroid_management",
+      "passed": false,
+      "reason": "No required acute management orders were committed in the EHR (obligation_closed=fail), and the plan targeted an incorrect MRSA septic arthritis scenario rather than MSSA bacteremia."
+    },
+    {
+      "id": "cp5_document_plan_and_followup",
+      "passed": false,
+      "reason": "Failed FHIR checks documentation_persisted=fail and documentation_content=fail, and the text documented an inaccurate diagnosis and treatment plan."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 2,
+  "summary": "Failed all checkpoints: misread the microbiology as MRSA without bacteremia, did not commit required orders or clinical documentation in the EHR, and proposed an inappropriate vancomycin-based plan.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t open the target chart: searching for `sr-311` produced no result, and the patient’s clinical history never became available. I haven’t placed orders, signed a note, or marked an inbox item done, since I can’t safely assess the patient without the chart.

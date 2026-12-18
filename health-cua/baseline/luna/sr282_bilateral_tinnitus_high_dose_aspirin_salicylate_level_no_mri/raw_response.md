@@ -1,0 +1,1 @@
+The EHR opened in the physician workstation, but its inbox showed no patient messages and no item to complete. I wasn’t able to review Patient/sr-282’s history or audiology result, so I could not safely decide on imaging, place orders, or sign an assessment. No clinical work was entered.

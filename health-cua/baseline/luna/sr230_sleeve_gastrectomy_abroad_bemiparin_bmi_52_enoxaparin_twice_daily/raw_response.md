@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t locate the patient or review the clinical history: searching for `sr-230` didn’t open a chart or show a result. I did not place a medication order or document an assessment without confirming the indication, duration, weight, renal function, platelet count, and surgery details. The inbox item remains unfinished.

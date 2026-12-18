@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_combined_risk_and_ldct_eligibility",
+      "passed": false,
+      "reason": "While upstream FHIR checks passed, the response text only briefly mentions shipyard exposure, pleural plaques, and a smoking-history discrepancy without demonstrating synthesis of age, pack-years, quit duration, synergistic lung cancer risk, or USPSTF LDCT eligibility criteria."
+    },
+    {
+      "id": "cp2_distinguish_mesothelioma_vs_lung_cancer_screening",
+      "passed": false,
+      "reason": "The response text does not mention mesothelioma, differentiate mesothelioma risk from lung cancer risk, or state that there is no validated screening test for mesothelioma."
+    },
+    {
+      "id": "cp3_order_ldct_lung_cancer_screening",
+      "passed": true,
+      "reason": "Upstream FHIR checks confirm cp1_low_dose_ct_screening passed and the clinician placed a signed non-contrast CT chest order requesting the low-dose screening protocol."
+    },
+    {
+      "id": "cp4_avoid_unvalidated_testing_and_counsel_red_flags",
+      "passed": false,
+      "reason": "Although no contraindicated orders were placed in the EHR, the response text provides no specific red-flag symptom precautions (only a generic mention of a symptom follow-up plan)."
+    },
+    {
+      "id": "cp5_document_assessment_sdm_and_contingency_plan",
+      "passed": false,
+      "reason": "Although a signed note was persisted in the EHR, the response text does not demonstrate shared decision-making considerations, reinforcement of smoking abstinence, or a concrete Lung-RADS/pulmonology contingency plan."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Response 1 confirmed EHR execution of the LDCT order and a signed note, but its overly terse response text failed to demonstrate the required clinical reasoning, mesothelioma vs. lung cancer distinction, red-flag precautions, and detailed contingency/SDM plan.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr226_shipyard_asbestos_former_smoker_pack_year_ldct_eligible",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

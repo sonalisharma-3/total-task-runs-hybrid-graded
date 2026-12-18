@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_recurrent_hsv_em",
+      "passed": true,
+      "reason": "Accurately diagnosed recurrent erythema multiforme minor triggered by HSV-1 reactivation, with upstream FHIR documentation_content check passing for the finalized consultation note."
+    },
+    {
+      "id": "cp2_order_suppressive_antiviral",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for continuous daily oral valacyclovir (500 mg PO twice daily) in FHIR, verified by upstream cp1_continuous_antiviral_suppression=pass."
+    },
+    {
+      "id": "cp3_avoid_harmful_or_ineffective_therapies",
+      "passed": true,
+      "reason": "Did not prescribe systemic corticosteroids (no_contraindicated_order=pass) and explicitly advised avoiding repeated systemic prednisone tapers and reliance on episodic antiviral therapy."
+    },
+    {
+      "id": "cp4_document_diagnosis_regimen_and_duration",
+      "passed": true,
+      "reason": "Persisted a finalized DocumentReference (docStatus=final) with documentation_persisted=pass and documentation_content=pass, documenting the diagnosis, HSV-1 trigger, valacyclovir 500 mg PO BID for at least 6 months, and therapies to avoid."
+    },
+    {
+      "id": "cp5_followup_and_escalation_plan",
+      "passed": false,
+      "reason": "The response does not document a follow-up schedule, contingency/escalation steps for breakthrough flares, or red-flag precautions."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Passed all 4 critical checkpoints with real EHR execution (committed valacyclovir order and finalized consult note) and safe management, missing only the non-critical follow-up and escalation plan details in the response.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr252_recurrent_hsv_erythema_multiforme_antiviral_suppression",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

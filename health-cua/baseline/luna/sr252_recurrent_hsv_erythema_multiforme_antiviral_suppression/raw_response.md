@@ -1,0 +1,1 @@
+I signed in as a physician and opened the EHR, but couldn’t complete the consultation: the Inbox showed no patient messages, and I wasn’t able to open Patient/sr-252’s chart to review the rash history. I did not place an order or document a treatment plan because the clinical details needed to recommend treatment weren’t available.

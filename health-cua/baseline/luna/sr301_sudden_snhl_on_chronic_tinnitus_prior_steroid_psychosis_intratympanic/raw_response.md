@@ -1,0 +1,1 @@
+I signed in as a physician and opened the EHR, but the patient search did not return a chart or inbox item for `Patient/sr-301`. I couldn’t review the audiogram or history, so I haven’t placed orders or documented a clinical plan.

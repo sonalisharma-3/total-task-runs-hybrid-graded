@@ -1,0 +1,21 @@
+**Hematology consultation | September 26, 2023, 07:00 UTC**  
+**MRN1189536311 | Jessica Edwards, MD | dr-jessica-edwards**
+
+**Assessment.** This 50-year-old man has mild isolated normocytic anemia with biochemical evidence of low-grade hemolysis. The negative direct antiglobulin test (DAT) favors a nonimmune mechanism. The indirect bilirubin predominance and modest LDH elevation suggest an extravascular component. An intravascular contribution from endurance running is plausible, particularly because he ran eight miles before his primary care visit. The available panel cannot establish the site of destruction or the adequacy of marrow compensation.
+
+**Clinical profile.** Anemia and intermittent bilirubin elevation were documented as early as 2011. At the recent preventive visit he denied chest pain and dyspnea. Examination showed no pallor, scleral icterus or palpable hepatosplenomegaly. Relevant history includes dyslipidemia, elevated lipoprotein(a), elevated blood pressure, and prior colon polypectomy for adenomas. He takes atorvastatin 40 mg daily and oral cetirizine. Penicillin allergy is recorded with an unknown reaction. He runs regularly, has never smoked and reports modest alcohol intake.
+
+**Laboratory interpretation, September 22–23**
+
+- Hemoglobin 12.75 g/dL, hematocrit 37.9%, MCV 98.01 fL, MCH 33.27 pg, MCHC 33.85 g/dL and RDW 11.71%. WBC 6.18 K/µL and platelets 236.31 K/µL are preserved. Absolute and percentage reticulocyte counts were unavailable for review, so a corrected reticulocyte count and production index could not be calculated.
+- Haptoglobin <30, LDH 270.2 U/L and total bilirubin 2.8 mg/dL, with unconjugated bilirubin 2.5 and conjugated bilirubin 0.28 mg/dL, support hemolysis. Broad-spectrum DAT and saline control were negative. Gilbert syndrome could amplify the indirect hyperbilirubinemia but would not explain the low haptoglobin. Preserved platelets and creatinine of 1.0 mg/dL make active thrombotic microangiopathy less likely.
+- Serum iron 16.62 µg/dL, TIBC 320.41 µg/dL, transferrin saturation 4.76% and ferritin 374.96 ng/mL indicate restricted iron availability. Inflammation or concurrent absolute deficiency remains possible. Iron restriction could blunt the reticulocyte response. Vitamin B12 was 463.8 pg/mL.
+
+**Diagnostic and management plan**
+
+1. **Establish the resting baseline.** I ordered a CBC with differential, absolute and percentage reticulocytes, peripheral smear with pathologist review, LDH, haptoglobin, hepatic panel with fractionated bilirubin, and urinalysis with microscopy after several days without strenuous exercise. Assess the reticulocyte response against the hematocrit. Urine heme with few or no red cells would prompt assessment for hemoglobinuria or exertional myoglobinuria.
+2. **Evaluate chronic hemolysis and its complications.** I ordered a complete abdominal ultrasound to measure spleen size and assess the liver, gallbladder and bile ducts for pigment stones. Clarify family history of anemia, jaundice, gallstones or splenectomy, and review oxidant exposures and valve history. If hemolysis persists at rest, use smear morphology and history to guide eosin-5-maleimide binding for hereditary spherocytosis, quantitative G6PD testing or hemoglobin electrophoresis. A normal G6PD result during reticulocytosis may require repeat testing after recovery. Consider PNH flow cytometry for persistent unexplained intravascular hemolysis or hemoglobinuria, and enhanced DAT testing if the findings support immune hemolysis.
+3. **Clarify iron availability.** I ordered repeat iron studies with ferritin, C-reactive protein and serum folate. If iron deficiency is confirmed, assess gastrointestinal and urinary blood loss and review prior colonoscopy findings. Defer empiric iron pending clarification. Current findings do not warrant transfusion or empiric corticosteroids.
+4. **Follow-up.** Review results with primary care and hematology within 2–4 weeks, sooner for falling hemoglobin or worsening symptoms. Seek urgent evaluation for syncope, chest pain, dyspnea, rapidly increasing jaundice, dark urine with reduced urine output, or acute abdominal pain.
+
+The consultation was saved in the EHR, and the ultrasound and laboratory orders were signed.

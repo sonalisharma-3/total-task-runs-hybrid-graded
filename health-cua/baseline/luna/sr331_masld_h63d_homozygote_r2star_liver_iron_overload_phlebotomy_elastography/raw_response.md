@@ -1,0 +1,1 @@
+I signed in as a physician, but I couldn’t locate the target chart: searching for MRN SYN-3975747 didn’t open a result. I haven’t entered orders or a note, or marked the inbox item done, because I can’t verify the patient’s clinical data. The EHR is still open with the requested branch parameter.

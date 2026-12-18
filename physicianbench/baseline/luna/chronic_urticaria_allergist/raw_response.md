@@ -1,0 +1,1 @@
+I’m unable to complete the clinical review or save the requested plan: the available browser interaction stopped at the EHR loading screen, before I could open or identify the patient’s chart. I therefore can’t safely assess the patient’s history or place a medication order. No clinical documentation or order was saved.

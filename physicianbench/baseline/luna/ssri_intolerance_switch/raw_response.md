@@ -1,0 +1,3 @@
+I signed in as a physician, but couldn’t complete the requested chart review or enter orders and documentation: the EHR view only showed the workstation dock, and I wasn’t able to reach the patient chart through the available interface.
+
+I also couldn’t save the two requested files. The medication choice and dosing depend on the patient’s reaction, medication list, allergies, and specialist guidance, which I could not review; I can’t responsibly invent those details or provide a patient-specific plan without them.

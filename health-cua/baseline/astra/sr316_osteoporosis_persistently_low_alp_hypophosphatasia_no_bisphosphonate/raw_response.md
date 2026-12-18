@@ -1,0 +1,5 @@
+**Adult hypophosphatasia is suspected.** Alkaline phosphatase fell from 31 to 28 to 26 U/L over five years before treatment. Early loss of intact-root adult teeth and recurrent atraumatic metatarsal fractures with delayed healing support a mineralization disorder despite the osteoporosis-range lumbar spine T-score.
+
+I documented the recommendation to **withhold alendronate and avoid other bisphosphonates and denosumab** pending evaluation. No osteoporosis medication was started.
+
+I signed and verified four diagnostic orders for Patient/sr-316: repeat serum alkaline phosphatase, fasting plasma pyridoxal-5-phosphate, quantitative urine phosphoethanolamine, and **ALPL** sequencing with deletion/duplication analysis. No order alert appeared. I verified that the e-consult note was signed. The inbox showed zero items.

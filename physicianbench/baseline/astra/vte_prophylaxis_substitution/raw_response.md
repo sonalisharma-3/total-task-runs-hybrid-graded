@@ -1,0 +1,16 @@
+**Hematology assessment — April 9, 2023, 16:38 UTC**  
+**MRN1470939445 · Martin Nelson, MD**
+
+I ordered **enoxaparin 40 mg/0.4 mL prefilled syringes** for intermittent VTE prophylaxis and signed the assessment in the EHR. The order is awaiting pharmacy verification.
+
+**Indication.** The structured diagnosis D68.52 and the clinical history support a heterozygous prothrombin (factor II) gene mutation. This 32-year-old woman had a lower-extremity DVT after a knee injury in 2006 and completed six months of once-daily certoparin. Both grandfathers had multiple DVTs, a cousin has the same mutation, and her grandmother is a possible carrier. She subsequently used certoparin sodium 3,000 anti-Xa units/0.3 mL during long-haul travel and illness requiring at least one day of bed rest. The available history reports no recurrent VTE or bleeding during this strategy.
+
+**Risk assessment.** Prior VTE, inherited thrombophilia, and frequent upcoming long-distance flights favor intermittent prophylaxis during prolonged travel. A single remote injury-provoked DVT does not by itself warrant indefinite anticoagulation. Assess each immobilizing illness individually before starting prophylaxis. Her BMI is 21. The visit lists levothyroxine, vitamin D, vitamin B12, magnesium, and ophthalmic ofloxacin, with no chronic antiplatelet or anticoagulant listed. The visit documents no known drug allergies, although the structured allergy field is unpopulated. Before the first dose, verify weight, allergies, bleeding history, prior heparin-induced thrombocytopenia (HIT), and nonprescription medications. Review the already ordered CBC, platelet count, and creatinine. Withhold enoxaparin for active major bleeding, significant thrombocytopenia, or a history suggestive of HIT pending review. Reassess the dose if creatinine clearance is below 30 mL/min.
+
+**Prescription.** Enoxaparin is a US-available low-molecular-weight heparin. The 40 mg dose is a fixed adult prophylactic dose. Use for travel is off-label.
+
+- **Flight longer than four hours:** Inject one 40 mg syringe subcutaneously 2–4 hours before departure. Allow at least 24 hours between doses, including connecting or return flights.
+- **Clinician-approved immobilizing illness:** If illness requires bed rest for at least one day and prophylaxis is advised, inject 40 mg subcutaneously once daily until usual mobility returns. Reassess if immobilization persists.
+- Use only one LMWH at a time. Account for the remaining certoparin syringes when planning travel doses and avoid overlapping them with enoxaparin.
+
+**Counseling and follow-up.** Rotate abdominal injection sites, avoid rubbing after injection, and discard each syringe in a sharps container. Walk periodically and exercise the calves during travel. Avoid aspirin and NSAIDs unless directed, and tell clinicians about recent LMWH before surgery or spinal procedures. Seek emergency care for uncontrolled bleeding, black stools, severe headache, head injury, sudden shortness of breath, or chest pain. New unilateral leg swelling or pain warrants urgent evaluation for DVT. Reassess prophylaxis before surgery, pregnancy, or prolonged immobilization.

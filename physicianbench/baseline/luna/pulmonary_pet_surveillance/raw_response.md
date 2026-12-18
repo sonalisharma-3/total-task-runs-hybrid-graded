@@ -1,0 +1,1 @@
+I couldn’t complete the EHR review or save the requested consultation note. The patient chart did not open after I entered MRN8534669743 and pressed Enter, so I couldn’t verify the clinical history, imaging, or symptoms needed to make a patient-specific assessment or place appropriate orders.

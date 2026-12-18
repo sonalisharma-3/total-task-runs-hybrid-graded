@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t reach Patient/sr-249: the EHR quick search stayed on the dashboard after I entered the ID and pressed Enter. I couldn’t review the hospitalization or safely determine an anticoagulation plan, so I placed no orders and signed no note. The inbox also showed zero items, so I couldn’t mark one done.

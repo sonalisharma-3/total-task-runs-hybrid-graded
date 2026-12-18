@@ -1,0 +1,1 @@
+I signed in as a physician, but could not reach the patient chart: entering MRN6241752544 in the EHR search did not open a result. I therefore could not review the clinical history or specialist recommendation, place a medication order, or save a treatment plan note. I can’t provide a patient-specific assessment or claim that the requested deliverable was saved.

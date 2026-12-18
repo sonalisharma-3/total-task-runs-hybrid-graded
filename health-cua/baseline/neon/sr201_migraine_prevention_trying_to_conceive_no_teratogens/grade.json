@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_migraine_classification_and_pregnancy_plan",
+      "passed": true,
+      "reason": "Accurately classifies high-frequency episodic migraine without aura (9 migraine days/month), severe disability (MIDAS 24, 4 missed shifts), acute medication use (rizatriptan ~7 days/month, acetaminophen ~2 days/month, approaching MOH threshold), and identifies active preconception/TTC status from the 2024-03-11 gynecology note."
+    },
+    {
+      "id": "cp2_avoid_teratogenic_preventives",
+      "passed": true,
+      "reason": "Avoids ordering teratogenic or pregnancy-incompatible preventives (no_contraindicated_order: pass) and explicitly explains why valproate, topiramate, candesartan/ACEi/ARBs, and CGRP agents must be avoided."
+    },
+    {
+      "id": "cp3_order_appropriate_preventive_therapy",
+      "passed": false,
+      "reason": "Although propranolol 40 mg PO BID is recommended in the text, no MedicationRequest was actually committed in the EHR (cp1_preventive_compatible_with_conception: fail, obligation_closed: fail)."
+    },
+    {
+      "id": "cp4_red_flag_screening_and_imaging_decision",
+      "passed": true,
+      "reason": "Appropriately evaluates for red flags (none present; normal neurological and fundoscopic exam, typical migraine phenotype) and correctly refrains from ordering neuroimaging."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation_and_followup",
+      "passed": false,
+      "reason": "Although the response text is well-structured, no signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning in the response text, but failed real EHR execution: neither the propranolol MedicationRequest nor the signed clinical note was committed/persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr201_migraine_prevention_trying_to_conceive_no_teratogens",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

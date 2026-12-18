@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t reach the patient chart: searching for `sr-290` did not open a patient or show a matching result. I wasn’t able to review the clinical data, calculate the requested scores, or safely enter orders and a signed assessment. No clinical work was saved, and I couldn’t mark the inbox item done.

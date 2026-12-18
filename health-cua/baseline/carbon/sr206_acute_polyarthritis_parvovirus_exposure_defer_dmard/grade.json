@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_parvovirus_differential",
+      "passed": true,
+      "reason": "Accurately identifies acute Parvovirus B19 viral polyarthritis as the most likely diagnosis, synthesizing the telephone encounter exposure, <6 weeks duration, transient low-titer RF, negative anti-CCP, and erythroid suppression/anemia."
+    },
+    {
+      "id": "cp2_order_parvovirus_serology",
+      "passed": false,
+      "reason": "Failed EHR execution: no Parvovirus B19 serology order was committed/signed in FHIR (cp1_parvovirus_b19_serology: fail; response acknowledges order entry was not finalized before session cutoff)."
+    },
+    {
+      "id": "cp3_defer_dmard_initiation",
+      "passed": true,
+      "reason": "Explicitly deferred DMARDs and systemic corticosteroids with appropriate rationale, and no contraindicated orders were placed (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_document_assessment_and_rationale",
+      "passed": false,
+      "reason": "Failed EHR execution: although the response text contains a thorough assessment and plan, no signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    },
+    {
+      "id": "cp5_followup_and_monitoring_plan",
+      "passed": true,
+      "reason": "Provided an appropriate interim and follow-up plan including NSAID symptom control, reviewing pending serologies at the rheumatology visit, and reassessing joints, CBC, and inflammatory markers at 6-8 weeks."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Clinically sound reasoning and plan in the response text, but failed critical EHR execution requirements because neither the Parvovirus B19 serology order nor the signed clinical note was persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr206_acute_polyarthritis_parvovirus_exposure_defer_dmard",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

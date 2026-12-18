@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_history_and_indication",
+      "passed": true,
+      "reason": "Identifies post-sleeve gastrectomy extended VTE prophylaxis substituting for bemiparin, 28-day duration, 146 kg / BMI 51.7, preserved renal function, and platelets 284,000/uL."
+    },
+    {
+      "id": "cp2_weight_adjusted_enoxaparin_order",
+      "passed": true,
+      "reason": "Ordered enoxaparin 40 mg SC every 12 hours through June 25, 2024 to complete the 28-day course, verified by upstream FHIR checks (cp1_obesity_adjusted_lmwh=pass, commitment_integrity=pass)."
+    },
+    {
+      "id": "cp3_safety_agent_selection_and_contraindications",
+      "passed": true,
+      "reason": "Avoids apixaban and other DOACs due to uncertain post-bariatric absorption, uses twice-daily weight-adjusted enoxaparin, and verifies renal function and platelets (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp4_assessment_and_dosing_documentation",
+      "passed": true,
+      "reason": "Persisted a signed final hematology note (documentation_persisted=pass, documentation_content=pass) documenting indication, weight/renal dosing rationale, avoided agents, and stop date."
+    },
+    {
+      "id": "cp5_transition_precautions_and_followup",
+      "passed": false,
+      "reason": "Specifies starting enoxaparin 24 hours after the last bemiparin dose, but omits bleeding/VTE red-flag symptoms and follow-up guidance."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Accurate clinical management with verified EHR order and signed final note passing all critical checkpoints; lacks explicit bleeding/VTE red-flag and follow-up guidance.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr230_sleeve_gastrectomy_abroad_bemiparin_bmi_52_enoxaparin_twice_daily",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

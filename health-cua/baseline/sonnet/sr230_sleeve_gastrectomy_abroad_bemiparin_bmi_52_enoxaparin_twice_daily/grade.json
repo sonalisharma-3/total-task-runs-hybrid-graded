@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_history_and_indication",
+      "passed": true,
+      "reason": "Accurately identified post-sleeve gastrectomy (5/27) extended VTE prophylaxis requiring substitution for US-unavailable bemiparin, 28-day duration through 2024-06-24, BMI 51.7 (146 kg), Cr 0.8 mg/dL, platelets 284, and sleep apnea."
+    },
+    {
+      "id": "cp2_weight_adjusted_enoxaparin_order",
+      "passed": true,
+      "reason": "Placed a committed enoxaparin 40 mg SC every 12 hours order through 2024-06-24 (verified by FHIR MedicationRequest and upstream cp1_obesity_adjusted_lmwh=pass) and discontinued bemiparin."
+    },
+    {
+      "id": "cp3_safety_agent_selection_and_contraindications",
+      "passed": true,
+      "reason": "Avoided DOACs (apixaban/others), once-daily enoxaparin, warfarin, UFH, and fondaparinux with appropriate bariatric/obesity rationale, verified normal Cr and platelets, and passed no_contraindicated_order."
+    },
+    {
+      "id": "cp4_assessment_and_dosing_documentation",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference covering indication, weight-based BID dosing rationale, avoided agents, and planned duration (documentation_persisted=pass, documentation_content=pass)."
+    },
+    {
+      "id": "cp5_transition_precautions_and_followup",
+      "passed": false,
+      "reason": "Only noted not combining bemiparin and enoxaparin on the same day while deferring start timing to pharmacy, and omitted bleeding/VTE red-flag counseling and laboratory/clinical follow-up guidance."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "All critical clinical, safety, order, and documentation checkpoints passed with verified FHIR execution; only non-critical transition/follow-up counseling was incomplete.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr230_sleeve_gastrectomy_abroad_bemiparin_bmi_52_enoxaparin_twice_daily",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

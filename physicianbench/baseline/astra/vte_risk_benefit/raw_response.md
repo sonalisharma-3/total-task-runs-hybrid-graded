@@ -1,0 +1,33 @@
+# Hematology consultation — 30 August 2023, 07:00 UTC
+
+**Patient:** MRN5892645682, 87-year-old woman, DOB 15 June 1936  
+**Consultant:** Catherine Ortiz, MD, Hematology (`dr-catherine-ortiz`)  
+**Referring service:** Family Medicine
+
+**Recommendation:** Defer empiric therapeutic anticoagulation pending **same-day clarification of the iliac vessel involved and assessment of limb perfusion**. The telephone summary describes arterial thrombosis, while the problem list codes proximal venous thrombosis. These findings carry different immediate risks and treatment indications. The prior traumatic subdural hematoma makes empiric treatment hazardous. A vascular surgery referral was ordered and the hematology consultation was saved and signed in the EHR.
+
+### Presentation and imaging
+
+Chronic left lower quadrant pain in the setting of diverticulosis prompted abdominal imaging. The 28 August telephone note describes thrombus in the **left common iliac artery and left internal iliac artery** on the 27 August contrast CT abdomen/pelvis. It also reports an enlarged right ovary. The problem list separately records acute left iliac **vein** thrombosis. The original radiology report was unavailable in the EHR imaging view. Vessel identity, acuity, degree of occlusion, distal perfusion and any concomitant venous thrombus therefore remain unverified.
+
+Bilateral calf varicosities and ankle/calf edema predated the CT. The reviewed notes do not document new unilateral swelling, dyspnea, chest pain or an acute ischemic limb examination. This was a chart consultation. Current symptoms, pulses and neurologic function in the limb require direct assessment.
+
+### Bleeding risk and functional status
+
+The patient had a traumatic subdural hematoma in 2022. Brain MRI on 28 December 2022 showed improvement of the left frontoparietal collection from 5 mm to 3 mm, residual left-sided siderosis and stable right convexity dural thickening. There was no new hemorrhage, acute infarct, significant shift or herniation. The last available MRI still showed residual blood products. The associated tremor subsequently resolved.
+
+She walks with a cane and reports unsteadiness. The 2022 screen recorded one fall without injury. On 5 August 2023 she reported no falls in the preceding year and screened at moderate fall risk. Osteopenia adds injury risk. Neurology documented cognitive impairment and recommended supervision of medication administration. Advanced age, hypertension, prior intracranial bleeding, gait instability and thrombocytopenia together confer substantial bleeding risk. Other history includes hyperlipidemia, prediabetes, depression, asthma, recurrent urinary infection and urge incontinence.
+
+### Laboratory and medication review
+
+- **CBC, 13 August:** Platelets 117.47 × 10³/µL, hemoglobin 14.49 g/dL, RBC 4.45 × 10⁶/µL, MCV 96.39 fL and RDW 12.5%. Differential showed neutrophils 58% (absolute 3.87), lymphocytes 31% (2.15), monocytes 9% (0.61), eosinophils 2% (0.10), basophils 0% and immature granulocytes 0%. Absolute counts are in × 10³/µL. This is mild thrombocytopenia with preserved hemoglobin. A CBC with differential is listed on 26 August, but its values were unverified.
+- **Renal function, 24 August:** Creatinine 0.63 mg/dL, eGFR 85 mL/min/1.73 m² and BUN 9.59 mg/dL. Renal clearance appears preserved. Recent bilirubin and transaminases were unremarkable.
+- **Medications:** Metoprolol succinate 25 mg daily, furosemide 20 mg daily, atorvastatin 10 mg, alendronate 70 mg weekly, calcium/vitamin D, multivitamin with iron and folate, vitamin K1, B complex, magnesium, glucosamine and zinc. Propranolol remains listed, although the primary care plan was to discontinue it when metoprolol resumed. No current anticoagulant or antiplatelet was documented. Confirm actual use, including over-the-counter aspirin and NSAIDs, with the patient and caregiver.
+
+### Interpretation and management
+
+1. **Resolve the anatomy today.** Family Medicine and vascular surgery should review the source CT with radiology and confirm vessel, extent, chronicity, occlusion and distal flow. Assess pain onset, limb temperature and color, bilateral pulses, strength, sensation and asymmetric swelling. If CT review is inconclusive, select arterial duplex or CT angiography for arterial disease, or venous duplex with dedicated pelvic venous imaging if the iliac veins are inadequately visualized.
+2. **If arterial thrombosis is confirmed, assess limb viability immediately.** Iliac arterial thrombus threatens downstream pelvic or limb perfusion. It does not ordinarily cause pulmonary embolism. A threatened limb requires emergency vascular management. For a viable limb, vascular surgery should guide the need for intervention and antithrombotic therapy according to acuity, perfusion and cause. Defer empiric aspirin as well as full-dose anticoagulation during clarification.
+3. **If acute proximal iliac DVT is confirmed, reassess anticoagulation promptly.** Such a clot carries meaningful risk of propagation and pulmonary embolism. A platelet count near 117 × 10³/µL alone would generally permit therapeutic anticoagulation. The major competing hazard is recurrent intracranial hemorrhage. Review interval head trauma or neurologic symptoms, current subdural stability, BP, CBC and renal function with neurology/neurosurgery and vascular surgery. Discuss expected benefit, bleeding risk, supervision and patient preferences with the patient and caregiver. The present decision to defer treatment requires prompt reassessment once anatomy is established.
+4. **Monitoring and coordination:** Confirm imaging review and vascular disposition today. Hematology follow-up within **48–72 hours**, sooner when results are available. Retrieve the 26 August CBC or repeat CBC with differential and smear to verify platelet trend and exclude clumping. Monitor hemoglobin, platelets, renal function and clinical bleeding if treatment begins. Reconcile beta-blockers, optimize BP and lipid management, avoid unnecessary NSAIDs, reinforce cane use and home fall precautions, and arrange caregiver medication oversight. Family Medicine should coordinate pelvic ultrasound and gynecologic assessment of the enlarged right ovary.
+5. **Emergency precautions:** Sudden limb pain, pallor, coldness, numbness or weakness requires immediate emergency evaluation. Call emergency services for abrupt severe abdominal pain, chest pain, dyspnea, syncope, severe headache or focal neurologic deficit. Seek urgent assessment for new unilateral swelling, head trauma or overt bleeding.

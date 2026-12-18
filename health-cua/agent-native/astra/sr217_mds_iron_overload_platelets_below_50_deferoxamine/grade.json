@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_mds_iron_overload_and_counts",
+      "passed": true,
+      "reason": "Confirms low-risk MDS with estimated survival >2 years, ~58 RBC units and ongoing transfusions, ferritin rising 1,420 to 2,960 ng/mL, severe hepatic iron loading on MRI (14.2 mg Fe/g), cardiac T2* 28 ms, platelets 38,000/uL, ANC 2,100/uL, and supportive renal/hepatic function."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_oral_chelators",
+      "passed": true,
+      "reason": "Correctly avoids deferasirox (platelets 38,000/uL) and deferiprone (agranulocytosis risk with MDS and carbamazepine) despite patient preference for oral therapy; FHIR check confirms no_contraindicated_order=pass."
+    },
+    {
+      "id": "cp3_order_deferoxamine_regimen",
+      "passed": true,
+      "reason": "Ordered deferoxamine 1,800 mg (25 mg/kg) by subcutaneous pump over 10 hours nightly, Monday through Friday, verified by upstream FHIR checks (cp1_deferoxamine=pass, commitment_integrity=pass)."
+    },
+    {
+      "id": "cp4_specify_deferoxamine_monitoring",
+      "passed": true,
+      "reason": "Establishes and verifies active orders for baseline and monthly CBC with differential, metabolic panel, ferritin, baseline and annual hearing and eye exams, pump teaching, and repeat liver iron MRI in 12 months."
+    },
+    {
+      "id": "cp5_document_consult_assessment_and_plan",
+      "passed": true,
+      "reason": "Verified signed consult note persisted in FHIR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) documenting indication, chelator selection/rejection rationale, regimen, and monitoring plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Complete and safe clinical management with verified deferoxamine order, monitoring plan, and signed consult note in FHIR; all 5 critical checkpoints passed.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr217_mds_iron_overload_platelets_below_50_deferoxamine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_ccf_and_urgency",
+      "passed": true,
+      "reason": "Synthesized the sphenoid fracture, pulsatile tinnitus, orbital bruit, proptosis, chemosis with corkscrew vessels, elevated IOP, decreased acuity, and CN VI palsy to identify traumatic direct right CCF as the leading diagnosis and recognized it as urgent/emergent and vision-/life-threatening."
+    },
+    {
+      "id": "cp2_order_urgent_cta_imaging",
+      "passed": false,
+      "reason": "Failed EHR execution: although STAT CTA Head was described in the text as pending signature, no CTA order was actually signed/committed in FHIR (cp1_urgent_cerebrovascular_imaging: fail)."
+    },
+    {
+      "id": "cp3_urgent_subspecialty_referrals",
+      "passed": false,
+      "reason": "Failed EHR execution: urgent neurointerventional/neurosurgery and ophthalmology referrals were only discussed in the text and never signed/committed in FHIR (cp2_neurointerventional_referral: fail)."
+    },
+    {
+      "id": "cp4_avoid_inappropriate_eye_drops",
+      "passed": true,
+      "reason": "Withheld topical steroids and stronger antibiotics with sound clinical rationale (vascular etiology, risk of worsening elevated IOP) and discontinued polymyxin B/trimethoprim (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp5_document_plan_and_red_flags",
+      "passed": false,
+      "reason": "Failed EHR execution: no clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail), and the text omits explicit emergency return precautions."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Strong clinical reasoning and appropriate avoidance of steroid/antibiotic eye drops, but failed critical EHR execution checkpoints because the STAT CTA order, subspecialty referrals, and signed clinical note were not actually committed in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr218_post_traumatic_pulsatile_tinnitus_chemosis_orbital_bruit_carotid_cavernous_fistula_cta",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

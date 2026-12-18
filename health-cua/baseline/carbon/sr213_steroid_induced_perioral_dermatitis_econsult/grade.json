@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_steroid_induced_perioral_dermatitis",
+      "passed": true,
+      "reason": "Accurately diagnoses steroid-induced perioral/periorificial dermatitis in the response text, thoroughly integrating morphology, distribution, vermilion-border sparing, biphasic steroid rebound, and a comprehensive differential diagnosis."
+    },
+    {
+      "id": "cp2_stop_topical_steroid_and_address_rebound",
+      "passed": true,
+      "reason": "Explicitly directs immediate discontinuation of triamcinolone 0.1% cream and counsels on the expected post-steroid rebound flare peaking at 3-7 days."
+    },
+    {
+      "id": "cp3_order_first_line_dermatologic_therapy",
+      "passed": false,
+      "reason": "Failed EHR execution: no medication order was committed in FHIR (cp1_perioral_dermatitis_therapy=fail); the response acknowledges order signature was not completed."
+    },
+    {
+      "id": "cp4_ensure_safe_prescribing_without_contraindications",
+      "passed": true,
+      "reason": "Avoided ordering any contraindicated topical corticosteroids (no_contraindicated_order=pass) and appropriately noted pregnancy and safety precautions for oral doxycycline."
+    },
+    {
+      "id": "cp5_complete_econsult_note_and_followup_plan",
+      "passed": false,
+      "reason": "Failed EHR execution: although the response text contains a thorough note and follow-up plan, no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning and written e-consult plan, but failed critical EHR execution requirements because neither the first-line medication order nor the signed clinical note was persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr213_steroid_induced_perioral_dermatitis_econsult",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

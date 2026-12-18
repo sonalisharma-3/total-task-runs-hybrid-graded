@@ -1,0 +1,5 @@
+Signed a retrograde urethrogram and a voiding cystourethrogram via the suprapubic catheter for Patient/sr-277. The EHR confirmed both orders and showed the urology note as final.
+
+The leading diagnosis is a **post-traumatic anterior urethral stricture**. The remote straddle injury suggests bulbar involvement, while the reported resistance about 5 cm from the meatus raises the possibility of penile urethral involvement. The studies will define the location and length before definitive treatment. Prostatic and neurogenic causes are less likely given the small, smooth prostate, normal neurologic examination, and fixed resistance during catheterization.
+
+The note addresses the medication request. An alpha blocker is unlikely to relieve a fixed scar, so none was prescribed. The plan is to continue suprapubic drainage, avoid further blind urethral instrumentation, and review the imaging with reconstructive urology. No matching inbox item was found to mark done.

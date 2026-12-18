@@ -1,0 +1,1 @@
+I signed in as a physician, but the patient search did not return a chart, so I couldn’t review the clinical history or safely determine treatment. No orders or note were entered, and the inbox item remains unfinished.

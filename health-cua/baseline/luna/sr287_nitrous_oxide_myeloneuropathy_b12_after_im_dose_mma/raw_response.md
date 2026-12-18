@@ -1,0 +1,1 @@
+I signed in as a physician, but the chart lookup did not return a patient, and I could not review the clinical notes, lab results, or specimen circumstances needed to make safe order and treatment decisions. No orders or assessment were entered, and I could not mark the inbox item done.

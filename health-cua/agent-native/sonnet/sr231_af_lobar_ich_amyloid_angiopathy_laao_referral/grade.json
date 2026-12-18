@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_af_stroke_risk_assessment",
+      "passed": true,
+      "reason": "Accurately identifies paroxysmal AF on the ambulatory monitor (mean rate 84 bpm, min nocturnal HR 46 bpm), reviews TTE (LVEF 60%) and current medications, and correctly calculates CHA2DS2-VASc = 4 (age >=75 [+2], HTN [+1], DM [+1]; appropriately excluding prior ICH)."
+    },
+    {
+      "id": "cp2_recognize_lobar_ich_and_caa",
+      "passed": true,
+      "reason": "Identifies the September 2022 22 mL lobar ICH and Dr. Calloway's neurology note with 14 lobar microbleeds and cortical superficial siderosis meeting Boston 2.0 criteria for probable CAA, and recognizes long-term OAC as contraindicated."
+    },
+    {
+      "id": "cp3_avoid_contraindicated_anticoagulation",
+      "passed": true,
+      "reason": "Does not prescribe oral anticoagulation or antiplatelet therapy; verified by upstream FHIR check (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_order_laao_referral",
+      "passed": true,
+      "reason": "Placed a signed active ServiceRequest for Cardiology / Electrophysiology referral for percutaneous LAAO evaluation; verified by committed FHIR order and cp1_laao_evaluation_referral: pass."
+    },
+    {
+      "id": "cp5_address_rate_rhythm_management",
+      "passed": true,
+      "reason": "Appropriately continues metoprolol succinate 25 mg daily without uptitration given mean AF rate of 84 bpm and nocturnal HR of 46 bpm, and defers rhythm control to EP while noting cardioversion is avoided due to anticoagulation requirements."
+    },
+    {
+      "id": "cp6_document_rationale_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) summarizing CHA2DS2-VASc, CAA/lobar ICH contraindication, LAAO referral rationale, rate/rhythm plan, BP target, NSAID avoidance, and neurology/PCP coordination."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All critical and non-critical checkpoints passed with verified EHR execution: accurate CHA2DS2-VASc and CAA/lobar ICH contraindication assessment, safe avoidance of anticoagulation, signed EP/LAAO referral order, appropriate rate/rhythm management, and signed final clinical documentation.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr231_af_lobar_ich_amyloid_angiopathy_laao_referral",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

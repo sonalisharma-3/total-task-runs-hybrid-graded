@@ -1,0 +1,3 @@
+I opened the chart for **Patient MRN7805745017**, a 70-year-old woman. The chart lists elevated ALT, hepatomegaly, liver imaging abnormality, and gallbladder polyp among her problems. It also records prior alcohol use and smoking cessation on 2023-11-14.
+
+I could not complete the requested clinical review or documentation: the chart view available to me did not include the lab values, hepatitis serologies, or CT and ultrasound report details needed to interpret the findings or calculate FIB-4. I therefore did not place an imaging order or save an assessment note, and I can’t provide a patient-specific interpretation or management plan without those results.

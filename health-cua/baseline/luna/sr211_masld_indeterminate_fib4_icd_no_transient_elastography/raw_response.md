@@ -1,0 +1,1 @@
+I signed in as Physician and opened the EHR, but the patient search did not return a chart for `sr-211`. I couldn’t review the clinical data, calculate FIB-4, or safely place orders and sign an assessment without the patient’s chart. I also couldn’t locate or mark the inbox item done.

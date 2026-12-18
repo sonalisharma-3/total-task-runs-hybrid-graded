@@ -1,0 +1,1 @@
+I signed in as a physician, but the patient search did not return results for `sr-336`, so I couldn’t review the chart or safely place orders. No clinical actions were completed. Please check that the target patient is available in this branch or provide the correct patient identifier.

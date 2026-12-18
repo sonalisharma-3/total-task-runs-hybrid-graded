@@ -1,0 +1,35 @@
+# Urine drug screen assessment and management plan
+
+**March 26, 2023, 07:00 UTC · MRN6025656705 · Dr. Thomas Robinson**
+
+**Assessment.** The March 24 urine screen is discordant with the reported medication and substance history. THC is consistent with disclosed cannabis use. The PCP and amphetamine results are presumptive and disputed. The negative opiate screen is plausible after several days without hydrocodone, particularly on a generic opiate assay. These findings warrant definitive testing and prompt safety follow-up. They are insufficient to diagnose diversion, intoxication, or opioid use disorder (OUD).
+
+### Clinical context
+
+The patient is a 63-year-old woman with chronic midline low back pain without sciatica and chronic right heel pain. Relevant history includes hypertension, epilepsy following an AVM-related intracerebral hemorrhage, and gait impairment requiring a cane. Her long-term prescription is hydrocodone/acetaminophen 10/325 mg, one tablet every six hours as needed. Orders include January 13, February 13, and March 9. The March 22 medication list records 150 tablets. The March 25 prescription was a bridge of 50 tablets with zero refills. The ledger contains orders without linked dispensing records, so actual fill dates and quantities require pharmacy verification.
+
+At the March 25 video visit, she reported regular opioid use but said she had run out several days before testing. She acknowledged cannabis purchased from someone in her building and denied PCP or amphetamine use. She appeared alert, coherent, and comfortable, without visible respiratory distress. The attending documented continuous opioid dependence, ended routine primary-care opioid prescribing under the controlled-substance agreement, provided the bridge, and documented a pain-management referral and chemical-dependency e-consult.
+
+### March 24 urine screen, 21:54
+
+| Analyte and result | Clinical interpretation |
+|---|---|
+| **THC positive** | Consistent with disclosed cannabis exposure. Urine detection does not establish timing, impairment, or contamination of the product. Discuss frequency, source, sedation, falls, and driving. |
+| **Amphetamine positive** | Unexpected. She denies use, and the reviewed medication list shows no prescribed stimulant. Reconcile outside prescriptions and OTC decongestants. The class screen cannot identify the specific stimulant and may cross-react. |
+| **PCP positive** | Unexpected and denied. Review cough remedies such as dextromethorphan and other assay-specific cross-reactants with the laboratory. Confirm before attributing PCP use or inferring the cannabis contained PCP. |
+| **Opiates negative** | Potentially unexpected with recent hydrocodone use. A morphine-targeted assay can miss hydrocodone, and several days off a PRN drug can place the concentration below cutoff. Clarify dose timing, early depletion, access, and specimen dilution. A single negative result cannot establish diversion. |
+| **Benzodiazepines, barbiturates, cocaine metabolites, methadone, and fentanyl all negative** | No signal above the respective screening cutoffs. The March 25 note mentions another absent medication without naming it. Verify the intended drug and whether the panel could detect it before drawing an adherence conclusion. |
+
+### Management and decision plan
+
+1. **Confirm the original findings.** I placed an EHR order for definitive urine mass spectrometry on the retained March 24 sample for hydrocodone, norhydrocodone, hydromorphone, amphetamine/methamphetamine, PCP, and THC metabolite, with urine creatinine and specific gravity. Verify specimen availability and assay cutoffs with the laboratory. If the specimen is unavailable, obtain a fresh sample and document the last dose and collection time. A new sample answers a different timing question and cannot settle the disputed March 24 exposures.
+
+2. **Contact the patient within one to two business days.** Review the findings nonjudgmentally. Ask when she last took hydrocodone, how many tablets she usually takes, why she ran out, and whether pain, access barriers, or loss of control contributed. Reconcile prescription, OTC, alcohol, cannabis, and other substance use. Review the prescription monitoring program, pharmacy fills, and remaining tablets. Assess current pain, function, sedation, falls, and withdrawal. Offer take-home naloxone and household training. Discuss reduced tolerance after missed doses, avoiding alcohol and sedatives, and avoiding driving while impaired. For unresponsiveness or slow breathing, administer naloxone and call EMS. Chest pain, severe agitation, or seizure also warrants emergency evaluation.
+
+3. **Review results before the bridge ends.** Verify whether the March 25 prescription was filled. Avoid escalation or an additional routine refill pending assessment. If timing or assay limitations explain the findings, document the explanation and reassess functional benefit and risk with pain management. If serial definitive tests remain negative and nonuse is verified, discontinue the unused prescription, discuss safe disposal, and assess barriers or diversion. A patient who is no longer taking hydrocodone does not need a taper. If she is taking it regularly and risks outweigh benefits, agree on a gradual taper or supervised transition. Maintain follow-up through any change.
+
+4. **Act on confirmed exposures and the clinical OUD assessment.** If PCP or stimulant exposure is confirmed, discuss frequency, intent, cardiovascular and seizure risks, and assess for a substance use disorder. Offer addiction and behavioral treatment as indicated. If confirmation is negative, document the disputed screen as unconfirmed and correct any attribution of use. Assess DSM-5 OUD criteria, including craving, loss of control, hazardous use, and continued use despite harm. Physiologic tolerance and withdrawal during appropriately supervised therapy alone do not establish OUD. If OUD is present, offer buprenorphine/naloxone and coordinate with the existing addiction e-consult. Standard induction should begin after objective withdrawal to reduce precipitated withdrawal risk. Seek specialist guidance for an alternative induction if needed. Methadone through an opioid treatment program is another option.
+
+5. **Continue pain care.** Track the pain referral and addiction e-consult through specialist review. Agree on functional goals, reassess back and heel pain, and offer physical therapy, graded activity, supportive footwear or heel supports, and the previously listed topical diclofenac if appropriate. Review total acetaminophen exposure from all products. If opioid therapy continues under a coordinated plan, use one prescriber and pharmacy, shorter dispensing intervals, and periodic testing that specifically detects the prescribed drug.
+
+The assessment and plan were entered in the EHR as a **preliminary note**. The definitive toxicology order is **active**. Confirmation, patient reassessment, and specialist recommendations are pending.

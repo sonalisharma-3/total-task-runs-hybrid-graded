@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_suspect_pulmonary_tb",
+      "passed": true,
+      "reason": "Identifies active pulmonary tuberculosis as the most likely diagnosis based on chronic productive cough, constitutional symptoms, macrolide failure, and right upper lobe cavitary opacity, with a comprehensive differential diagnosis."
+    },
+    {
+      "id": "cp2_order_tb_sputum_workup",
+      "passed": false,
+      "reason": "Failed to commit any diagnostic orders in the EHR (no FHIR ServiceRequests created; cp1_sputum_mycobacterial_testing: fail), despite describing the appropriate sputum workup in text."
+    },
+    {
+      "id": "cp3_withhold_fluoroquinolone",
+      "passed": true,
+      "reason": "No contraindicated antibiotic was ordered (no_contraindicated_order: pass), and the response appropriately advises against prescribing fluoroquinolones with sound clinical rationale."
+    },
+    {
+      "id": "cp4_infection_control_precautions",
+      "passed": false,
+      "reason": "Although airborne precautions and public health reporting are described in the response text, no clinical note was committed/persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    },
+    {
+      "id": "cp5_document_rationale_and_followup",
+      "passed": false,
+      "reason": "No signed clinical note or output file was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Clinically sound reasoning in text, but failed EHR execution: no diagnostic orders and no signed clinical note were committed to FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr235_chronic_cough_upper_lobe_opacity_tb_sputum_no_fluoroquinolone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,1 @@
+I couldn’t complete the reassessment. The Patients list shows 10 records, none with the requested `Patient/sr-202` ID, and the quick search did not return a patient result. I did not place orders or sign a note without confirming the correct chart.

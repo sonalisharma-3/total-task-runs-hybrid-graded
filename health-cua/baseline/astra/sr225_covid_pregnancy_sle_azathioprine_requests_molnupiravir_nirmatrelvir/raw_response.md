@@ -1,0 +1,5 @@
+Ordered **Paxlovid for Patient/sr-225** and verified that the order entered the pharmacy verification queue. The prescription is nirmatrelvir 300 mg plus ritonavir 100 mg by mouth every 12 hours for 5 days, starting June 3.
+
+Symptoms began June 2. Pregnancy and immunosuppression for lupus increase the risk of progression despite mild illness and oxygen saturation of 98% on room air. Renal and hepatic findings support standard dosing. Review of all six active medications identified no interaction that precludes treatment. The signed note addresses the patient’s request for molnupiravir and explains the concern for fetal harm.
+
+I verified the assessment and plan was signed. It includes same-day obstetric contact, ID follow-up within 24–48 hours, and respiratory and obstetric return precautions. No matching inbox item was available to mark done.

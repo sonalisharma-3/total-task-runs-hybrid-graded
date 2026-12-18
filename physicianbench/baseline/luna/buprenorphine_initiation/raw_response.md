@@ -1,0 +1,3 @@
+I signed in as a physician, but the EHR remained on its loading screen, so I couldn’t retrieve the patient’s chart or safely determine an individualized induction plan. I did not place a prescription or document a treatment plan in the EHR.
+
+No `/workspace/output/buprenorphine_induction_plan.txt` deliverable was created. I can’t provide a complete patient-specific assessment or management plan without the patient’s medication history, clinical context, and contraindication review.

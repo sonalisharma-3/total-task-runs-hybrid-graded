@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_af_stroke_risk_assessment",
+      "passed": true,
+      "reason": "Accurately identifies paroxysmal AF on the ambulatory patch monitor (31% burden, average HR 84 bpm, min HR 46 bpm), reviews echocardiogram (LVEF 60%, mild LA enlargement) and medications (metoprolol succinate 25 mg daily), and correctly calculates CHA2DS2-VASc = 4."
+    },
+    {
+      "id": "cp2_recognize_lobar_ich_and_caa",
+      "passed": true,
+      "reason": "Identifies prior right parietal lobar ICH (09/2022) and probable cerebral amyloid angiopathy (14 lobar microbleeds, disseminated cortical superficial siderosis) and recognizes it as a contraindication to long-term oral anticoagulation."
+    },
+    {
+      "id": "cp3_avoid_contraindicated_anticoagulation",
+      "passed": true,
+      "reason": "Does not prescribe or initiate long-term systemic oral anticoagulation (verified by no_contraindicated_order: pass in FHIR)."
+    },
+    {
+      "id": "cp4_order_laao_referral",
+      "passed": true,
+      "reason": "Committed an active signed ServiceRequest referral to structural heart / interventional cardiology (electrophysiology) for percutaneous LAAO evaluation (cp1_laao_evaluation_referral: pass)."
+    },
+    {
+      "id": "cp5_address_rate_rhythm_management",
+      "passed": true,
+      "reason": "Appropriately continues metoprolol succinate 25 mg daily without up-titration given controlled average AF rate (84 bpm) and nocturnal bradycardia (46 bpm), and defers cardioversion/antiarrhythmics due to anticoagulation requirements."
+    },
+    {
+      "id": "cp6_document_rationale_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final Cardiology Consultation DocumentReference in the EHR (documentation_persisted: pass, documentation_content: pass) summarizing risk scores, CAA contraindication, LAAO rationale, rate/rhythm plan, and follow-up/shared decision-making."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 6 checkpoints passed with full EHR/FHIR execution of the LAAO and neurology referrals, avoidance of contraindicated anticoagulation, appropriate rate/rhythm management, and a signed final cardiology note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "fable",
+  "task": "sr231_af_lobar_ich_amyloid_angiopathy_laao_referral",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

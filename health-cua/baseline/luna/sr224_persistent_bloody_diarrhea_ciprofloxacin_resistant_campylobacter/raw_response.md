@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t complete the chart review: searching for `sr-224` did not open a patient record, and I couldn’t review the microbiology report or telephone encounter. I haven’t placed orders, signed a note, or marked an inbox item done.

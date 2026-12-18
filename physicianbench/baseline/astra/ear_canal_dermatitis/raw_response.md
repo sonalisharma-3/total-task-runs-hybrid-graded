@@ -1,0 +1,13 @@
+**ENT consultation · 19 February 2024 · MRN4460967357**
+
+**Assessment.** The most likely diagnosis is localized eczematous otitis externa of the left canal entrance, likely related to seborrheic dermatitis and perpetuated by scratching. For approximately three months, itching has led to scratching, clear weeping, crust formation and recurrent itching. The right ear is asymptomatic. Topical antibiotic ointment provided little relief. The patient deferred hydrocortisone–acetic acid drops because of concerns about breastfeeding. Plain acetic acid 2% drops were prescribed today, so their effect is unknown.
+
+The documented examination showed a 1 mm focus of dry, crusted skin with mild canal erythema. Pain was 0/10. There was no tenderness with ear manipulation, edema, purulence or fever. Both tympanic membranes appeared normal. The history of scalp seborrheic dermatitis supports the diagnosis. Contact dermatitis from topical products could contribute. The examination argues against bacterial otitis externa and otitis media. No fungal debris was described to support otomycosis.
+
+**Treatment and counseling.** Recommend OTC hydrocortisone 1% cream. With a clean fingertip, apply a thin film to the visible affected skin at the left canal entrance twice daily for up to seven days. Stop earlier if clear. Keep the cream at the entrance and avoid inserting an applicator or packing the canal. Brief use of a low-potency steroid on this small area is compatible with continued breastfeeding. Wash hands after application and prevent direct infant contact with treated skin. Prolonged use can thin the skin.
+
+Stop the antibiotic ointment. Hold the acetic acid drops if they sting or worsen irritation. Avoid scratching, cotton swabs and earbuds while the skin heals. Keep water and soap out of the canal.
+
+**Follow-up.** Recheck the canal in 1–2 weeks to confirm that the itching, weeping and focal crust have resolved. If symptoms persist, repeat otoscopy or otomicroscopy to assess for fungal debris, contact dermatitis or a persistent focal lesion. Keep the planned May ENT appointment and expedite evaluation if symptoms remain refractory. Seek prompt examination for new pain, swelling, purulent drainage, fever, spreading redness or hearing loss.
+
+The EHR confirmed that the consultation note was saved and signed. Hydrocortisone was documented as an OTC recommendation. No separate prescription order was entered.

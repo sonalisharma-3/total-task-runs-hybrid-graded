@@ -1,0 +1,1 @@
+I signed in as physician and opened the EHR, but the patient search did not return results for `sr-312`. I could not review the chart or safely determine the diagnosis and dose, so I did not place orders or sign a note, and I could not mark the inbox item done.

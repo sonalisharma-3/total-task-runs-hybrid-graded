@@ -1,0 +1,5 @@
+I signed the assessment and plan for Shin Paucek and verified the note’s final status. Six days of decreased need for sleep, rapid speech, increased goal-directed activity and impulsive spending after starting sertraline support a **probable sertraline-associated hypomanic switch**. Her father’s bipolar I disorder raises concern for an underlying bipolar-spectrum disorder. The subtype remains uncertain pending reassessment after sertraline clears.
+
+I verified that sertraline was stopped, documented avoidance of antidepressant monotherapy, and placed and verified an **urgent same-day psychiatry referral**. The plan calls for safety reassessment today, emergency evaluation if safety is uncertain or urgent assessment is unavailable, and primary care follow-up within 24 hours. The psychiatric evaluation itself remains pending.
+
+The patient’s chart returned no inbox task to mark done.

@@ -1,0 +1,5 @@
+The enlarging segment 7 cyst is most consistent with **active hepatic cystic echinococcosis (WHO CE2)**. It grew from 5.1 cm to 7.6 cm and now contains daughter cysts in a honeycomb pattern with a double-line wall. Childhood exposure to sheep and herding dogs in Kyrgyzstan and mild eosinophilia support the diagnosis.
+
+I deferred the requested aspiration and alcohol sclerotherapy. Puncture could spill viable cyst contents, disseminate infection, and trigger anaphylaxis.
+
+I signed five orders for patient SYN-0575722: serum Echinococcus IgG, contrast-enhanced abdominal MRI with MRCP, chest radiographs, infectious disease consultation, and hepatobiliary surgery consultation. The EHR confirmed each order and showed the assessment and plan as **signed**. The inbox showed no patient message to mark done.

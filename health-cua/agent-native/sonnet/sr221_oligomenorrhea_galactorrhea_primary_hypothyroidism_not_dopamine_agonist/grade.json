@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
+      "passed": true,
+      "reason": "Correctly identifies overt primary hypothyroidism (Hashimoto's) as the cause of secondary hyperprolactinemia, galactorrhea, and oligomenorrhea, and evaluates the Rotterdam criteria to exclude PCOS."
+    },
+    {
+      "id": "cp2_order_levothyroxine",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for Levothyroxine 100 mcg oral tablet in FHIR (draft status not penalized per grading rules)."
+    },
+    {
+      "id": "cp3_avoid_dopamine_agonist",
+      "passed": true,
+      "reason": "Did not prescribe a dopamine agonist; confirmed by FHIR orders and upstream no_contraindicated_order check."
+    },
+    {
+      "id": "cp4_order_followup_labs",
+      "passed": true,
+      "reason": "Committed active ServiceRequests in FHIR for repeat TSH, Free T4, and Prolactin (~6 weeks out)."
+    },
+    {
+      "id": "cp5_defer_pituitary_mri",
+      "passed": true,
+      "reason": "Appropriately deferred pituitary MRI given modest prolactin elevation and absence of headache or visual symptoms, reserving it if hyperprolactinemia persists once euthyroid."
+    },
+    {
+      "id": "cp6_document_assessment_and_plan",
+      "passed": true,
+      "reason": "Persisted a final signed DocumentReference covering diagnosis, Rotterdam criteria, rationale for levothyroxine and deferred investigations, medication reconciliation, and follow-up plan (upstream documentation checks all pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete, safe, and accurate clinical management with all required FHIR orders and final signed assessment note persisted.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

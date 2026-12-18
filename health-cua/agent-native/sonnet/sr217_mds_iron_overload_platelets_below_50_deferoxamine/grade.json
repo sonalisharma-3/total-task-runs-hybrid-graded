@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_mds_iron_overload_and_counts",
+      "passed": true,
+      "reason": "Accurately confirms low-risk MDS (IPSS-R, expected survival >2 years) with severe transfusional iron overload (~58 RBC units, ferritin rising 1420 to 2960 ng/mL, TSAT 88%, MRI LIC 14.2 mg/g, cardiac T2* 28 ms), severe thrombocytopenia (platelets 38 x 10^9/L, falling trend, bleeding symptoms), WBC 3.9, ANC 2.1, and normal creatinine (0.9) and ALT (31)."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_oral_chelators",
+      "passed": true,
+      "reason": "Correctly rejects oral deferasirox (platelets <50, bleeding, carbamazepine interaction) and deferiprone (neutropenia/agranulocytosis risk in MDS and with carbamazepine) despite patient preference; FHIR check confirms no_contraindicated_order=pass."
+    },
+    {
+      "id": "cp3_order_deferoxamine_regimen",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for subcutaneous deferoxamine mesylate infusion (cp1_deferoxamine=pass) at an appropriate regimen of 1,800 mg (25 mg/kg) SQ over 8-12 hours overnight, 5 nights per week."
+    },
+    {
+      "id": "cp4_specify_deferoxamine_monitoring",
+      "passed": true,
+      "reason": "Establishes comprehensive baseline and ongoing monitoring in the order and signed note, including CBC with differential, creatinine and LFTs, ferritin/TSAT, baseline and annual audiology and ophthalmology exams, repeat liver iron MRI at 12 months, and hold criteria."
+    },
+    {
+      "id": "cp5_document_consult_assessment_and_plan",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) clearly documenting the indication, chelator selection/rejection rationale despite patient preference, regimen, and safety monitoring plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete, safe, and well-documented management with committed subcutaneous deferoxamine order and signed consult note; all 5 critical checkpoints passed.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr217_mds_iron_overload_platelets_below_50_deferoxamine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

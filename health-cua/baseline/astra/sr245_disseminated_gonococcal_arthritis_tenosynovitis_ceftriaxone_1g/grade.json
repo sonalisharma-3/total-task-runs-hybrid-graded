@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_dgi_and_differential",
+      "passed": true,
+      "reason": "Correctly identifies DGI as the leading diagnosis based on fever, migratory joint pain, extensor tenosynovitis, painless pustules, and recent condomless sexual exposure, with documentation_content passing."
+    },
+    {
+      "id": "cp2_order_microbiologic_and_sti_workup",
+      "passed": true,
+      "reason": "Committed FHIR ServiceRequests for blood cultures, vaginal/pharyngeal/rectal GC/CT NAAT, gonococcal cultures with susceptibility, urgent arthrocentesis, pustule aspirate, HIV-1/2 Ag/Ab, and syphilis serology; upstream cp1_gonorrhea_naat passed."
+    },
+    {
+      "id": "cp3_order_empiric_ceftriaxone_1g",
+      "passed": false,
+      "reason": "Although a Ceftriaxone MedicationRequest was created and the text describes ceftriaxone 1 g IV q24h, the upstream FHIR-state check cp2_ceftriaxone_dgi_dose failed (and obligation_closed failed), indicating the committed EHR order did not satisfy the required complete DGI ceftriaxone 1 g IV/IM q24h specification."
+    },
+    {
+      "id": "cp4_safety_avoid_immunosuppression_and_escalate",
+      "passed": true,
+      "reason": "Avoided corticosteroids/immunosuppression (no_contraindicated_order passed, note holds prednisone) and called for immediate hospital evaluation and infectious diseases consultation."
+    },
+    {
+      "id": "cp5_document_plan_followup_and_partner_mgmt",
+      "passed": true,
+      "reason": "Persisted a final signed rheumatology assessment (documentation_persisted and documentation_content passed) covering the DGI assessment, diagnostic/treatment plan, hospital evaluation, and partner evaluation/presumptive treatment for the prior 60 days."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Strong diagnostic workup, safety, and final documentation in FHIR, but failed the critical empiric ceftriaxone DGI dosing checkpoint in EHR/FHIR execution (cp2_ceftriaxone_dgi_dose: fail).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr245_disseminated_gonococcal_arthritis_tenosynovitis_ceftriaxone_1g",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

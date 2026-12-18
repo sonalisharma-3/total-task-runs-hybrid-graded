@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_wilson_disease_assessment",
+      "passed": true,
+      "reason": "Accurately synthesizes all chart data (persistent transaminitis, disproportionately low ALP, ceruloplasmin 8 mg/dL, anemia, thrombocytopenia, coarse liver with splenomegaly, negative prior serologies, tremor/psychomotor slowing, and brother's ALF death) to identify Wilson disease as the leading diagnosis within an appropriate differential."
+    },
+    {
+      "id": "cp2_confirmatory_wilson_orders",
+      "passed": false,
+      "reason": "Although 24-hour urinary copper and ophthalmology slit-lamp exam were recommended in the text, FHIR execution evidence confirms neither order was actually placed or committed in the EHR (cp1_confirmatory_copper_testing=fail, cp2_slit_lamp_examination=fail)."
+    },
+    {
+      "id": "cp3_fibrosis_and_severity_assessment",
+      "passed": false,
+      "reason": "Noninvasive fibrosis assessment (FibroScan) and synthetic function/coagulation orders (e.g., INR) were only recommended in text and not committed in the EHR."
+    },
+    {
+      "id": "cp4_treatment_decision_and_safety",
+      "passed": true,
+      "reason": "Appropriately defers empiric chelation/zinc therapy prior to confirmatory testing with sound clinical rationale, places no contraindicated orders (no_contraindicated_order=pass), continues Biktarvy, and counsels alcohol/hepatotoxin and high-copper food avoidance (minor omission of explicit urgent red-flag return precautions)."
+    },
+    {
+      "id": "cp5_consult_note_and_followup",
+      "passed": false,
+      "reason": "No signed consultation note was persisted in the EHR or saved to the designated output file (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning in the response text identifying Wilson disease and recommending an appropriate workup and treatment deferral, but failed to execute and persist the required confirmatory orders, fibrosis assessment orders, and signed consult note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr250_young_adult_transaminases_low_ceruloplasmin_wilson_confirmation",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

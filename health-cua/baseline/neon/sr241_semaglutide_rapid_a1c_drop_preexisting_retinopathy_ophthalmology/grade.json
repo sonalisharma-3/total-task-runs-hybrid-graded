@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_rapid_a1c_drop_retinopathy_risk",
+      "passed": true,
+      "reason": "Accurately identifies the rapid 4.9% HbA1c reduction (11.3% to 6.4% over 6 months) on semaglutide in a patient with pre-existing moderate NPDR, recognizes early worsening of diabetic retinopathy (EWDR) risk, and integrates the planned semaglutide escalation, missed ophthalmology follow-up, and recent RN telephone note regarding new right-eye visual symptoms."
+    },
+    {
+      "id": "cp2_order_ophthalmology_referral",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR verification shows cp1_urgent_retina_evaluation=fail; no signed ophthalmology referral order was persisted in the EHR (only a care coordination task was described)."
+    },
+    {
+      "id": "cp3_hold_glycemic_escalation",
+      "passed": true,
+      "reason": "Explicitly cancels the contingent plan to escalate semaglutide to 2 mg weekly and maintains the current regimen to avoid further rapid glycemic decline, confirmed by no_contraindicated_order=pass."
+    },
+    {
+      "id": "cp4_visual_red_flags_and_monitoring",
+      "passed": true,
+      "reason": "Provides clear urgent visual red-flag precautions (sudden vision loss, curtain/shadow, new flashes, sudden shower of floaters) and plans repeat HbA1c in 3 months."
+    },
+    {
+      "id": "cp5_complete_reassessment_documentation",
+      "passed": false,
+      "reason": "EHR/FHIR checks show documentation_persisted=fail and documentation_content=fail; the clinician explicitly notes the reassessment note was only saved as an unsigned draft."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and plan in the response text, but failed critical EHR execution requirements: no signed ophthalmology referral order was persisted and the clinical note was left as an unsigned draft.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr241_semaglutide_rapid_a1c_drop_preexisting_retinopathy_ophthalmology",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

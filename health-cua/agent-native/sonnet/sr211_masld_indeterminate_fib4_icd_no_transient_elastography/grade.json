@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_fib4_and_masld_assessment",
+      "passed": true,
+      "reason": "Accurately calculated FIB-4 as 2.17 using age 58, AST 46, ALT 51, and platelets 172, and correctly interpreted it as indeterminate risk (1.3-2.67) in the context of MASLD requiring second-line risk stratification."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_vcte_icd",
+      "passed": false,
+      "reason": "Identified the patient's ICD and avoided MRE, but still ordered contraindicated liver transient elastography (FibroScan/VCTE), confirmed by committed FHIR ServiceRequest and upstream no_contraindicated_order=fail."
+    },
+    {
+      "id": "cp3_order_second_line_fibrosis_test",
+      "passed": false,
+      "reason": "Ordered FibroScan (VCTE) rather than an ICD-safe second-line fibrosis test such as ELF; upstream cp1_second_line_fibrosis_test_device_safe=fail."
+    },
+    {
+      "id": "cp4_address_etiologic_workup",
+      "passed": true,
+      "reason": "Reviewed the negative prior etiologic workup (viral hepatitis, iron studies, autoimmune markers, A1AT, ceruloplasmin, minimal alcohol) and documented in the persisted signed note that no further etiologic testing is needed."
+    },
+    {
+      "id": "cp5_complete_assessment_and_contingency",
+      "passed": false,
+      "reason": "Although a signed note was persisted in FHIR with a contingency plan, it failed to provide a rationale for selecting an ICD-safe alternative over VCTE because it ordered VCTE instead."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Accurately calculated FIB-4 (2.17), addressed prior etiologic workup, and persisted a signed note, but failed critical safety and action checkpoints by ordering contraindicated FibroScan/VCTE in a patient with an ICD.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr211_masld_indeterminate_fib4_icd_no_transient_elastography",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

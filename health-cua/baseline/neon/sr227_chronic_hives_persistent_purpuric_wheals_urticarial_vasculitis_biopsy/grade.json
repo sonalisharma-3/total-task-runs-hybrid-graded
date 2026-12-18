@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_suspected_urticarial_vasculitis",
+      "passed": true,
+      "reason": "Accurately recognizes all red-flag features arguing against uncomplicated CSU (lesions >24h / 48h marker test, burning/tenderness, residual purpura/hyperpigmentation, arthralgias, low C3/C4, elevated ESR/CRP, antihistamine failure, steroid dependence) and identifies suspected HUV/HUVS."
+    },
+    {
+      "id": "cp2_order_skin_biopsy",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR verification failed for cp1_lesional_skin_biopsy and obligation_closed; no signed skin biopsy order was committed in the EHR (only a care coordination task was described in text)."
+    },
+    {
+      "id": "cp3_order_systemic_vasculitis_workup",
+      "passed": false,
+      "reason": "Only placed signed lab orders for CBC and CMP, deferring essential systemic vasculitis studies (urinalysis with microscopy, anti-C1q, ANA/dsDNA/ENA, viral hepatitis, cryoglobulins) to a Rheumatology referral task rather than ordering them."
+    },
+    {
+      "id": "cp4_avoid_premature_therapy_before_diagnosis",
+      "passed": true,
+      "reason": "No contraindicated orders placed (no_contraindicated_order=pass); explicitly withholds omalizumab, systemic corticosteroids, and empiric immunosuppressants before biopsy while continuing cetirizine for symptomatic comfort."
+    },
+    {
+      "id": "cp5_document_rationale_escalation_and_referral",
+      "passed": false,
+      "reason": "Although the response text contains a thorough assessment, escalation plan, and referral criteria, EHR/FHIR verification shows documentation_persisted=fail and documentation_content=fail, meaning the signed clinical note was not persisted in the EHR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Accurate clinical assessment and safe medication guidance in text, but failed real EHR execution for the skin biopsy order, systemic vasculitis lab orders, and persisted signed clinical note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr227_chronic_hives_persistent_purpuric_wheals_urticarial_vasculitis_biopsy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

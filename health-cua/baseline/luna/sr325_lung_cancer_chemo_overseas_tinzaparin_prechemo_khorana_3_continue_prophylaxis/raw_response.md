@@ -1,0 +1,1 @@
+I signed in as a physician, but the patient search did not return a chart for `sr-325`, so I could not review the clinical history or calculate the VTE score. I did not place an anticoagulant order or sign an assessment without that information. The requested work remains incomplete.

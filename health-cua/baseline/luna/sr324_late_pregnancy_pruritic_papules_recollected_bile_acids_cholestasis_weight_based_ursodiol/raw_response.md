@@ -1,0 +1,1 @@
+I opened the correct chart and confirmed the patient’s weight, active medications, allergy status, and pregnancy related problems. I wasn’t able to review the urgent care findings and lab reports or complete the clinical orders and signed note, so the requested work is not complete.

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_ulcer_bleed_and_des_risk",
+      "passed": true,
+      "reason": "Accurately summarizes the NSAID-induced Forrest III clean-based antral ulcer GI bleed (H. pylori negative, Hgb 7.9 to 10.8), identifies the prior DES requiring lifelong aspirin 81 mg, and explicitly weighs low rebleeding risk against high cardiovascular/thrombotic risk."
+    },
+    {
+      "id": "cp2_order_resume_low_dose_aspirin",
+      "passed": false,
+      "reason": "Failed to commit a FHIR MedicationRequest to resume low-dose aspirin (cp1_resume_low_dose_aspirin: fail); formulary selection was left pending without submission."
+    },
+    {
+      "id": "cp3_ensure_ppi_gastroprotection",
+      "passed": true,
+      "reason": "Confirmed active pantoprazole 40 mg PO BID for 8 weeks and outlined stepping down to pantoprazole 40 mg PO daily for long-term gastroprotection while on aspirin."
+    },
+    {
+      "id": "cp4_avoid_nsaids_and_bleed_precautions",
+      "passed": true,
+      "reason": "Did not restart meloxicam (no_contraindicated_order: pass), explicitly identified meloxicam and all NSAIDs as permanently contraindicated, and included clear GI rebleeding precautions (melena, hematemesis, worsening fatigue, lightheadedness)."
+    },
+    {
+      "id": "cp5_document_plan_and_followup",
+      "passed": false,
+      "reason": "Although the response text outlines medication reconciliation reasoning and follow-up monitoring, no signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Clinically sound assessment and plan in text, but failed critical EHR execution: neither the aspirin medication order nor the signed clinical note was committed in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr210_nsaid_ulcer_bleed_prior_des_resume_aspirin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

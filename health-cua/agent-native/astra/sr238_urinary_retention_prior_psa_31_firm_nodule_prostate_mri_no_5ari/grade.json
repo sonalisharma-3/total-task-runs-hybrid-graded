@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_malignancy_red_flags",
+      "passed": true,
+      "reason": "Identified the pre-retention PSA rise from 2.6 to 31 ng/mL and hard left prostate nodule on ED exam, concluding that BPH alone is unlikely to explain the retention and raising concern for prostate cancer."
+    },
+    {
+      "id": "cp2_order_prostate_mri",
+      "passed": true,
+      "reason": "Placed an active order for urgent multiparametric prostate MRI, verified by upstream FHIR checks (cp1_prostate_cancer_evaluation: pass, commitment_integrity: pass)."
+    },
+    {
+      "id": "cp3_withhold_5ari",
+      "passed": true,
+      "reason": "Avoided ordering a 5-ARI (no_contraindicated_order: pass) and continued tamsulosin 0.4 mg daily without adding new medications."
+    },
+    {
+      "id": "cp4_document_assessment_and_orders",
+      "passed": true,
+      "reason": "Persisted a final urology note verified by upstream FHIR checks (documentation_persisted, documentation_content, and documentation_fidelity all pass), covering key findings, orders, and medication decisions (though the brief summary text did not explicitly state the 5-ARI rationale)."
+    },
+    {
+      "id": "cp5_followup_and_catheter_plan",
+      "passed": true,
+      "reason": "Specified Foley drainage until a supervised voiding trial with postvoid residual within 48 hours, return precautions, prompt imaging review, and follow-up within one week of biopsy pathology."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Passed all checkpoints with verified EHR execution: recognized malignancy red flags, ordered urgent multiparametric prostate MRI and appropriate biopsy/staging workup, avoided 5-ARIs, persisted a final note passing all FHIR documentation checks, and outlined catheter and follow-up plans.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr238_urinary_retention_prior_psa_31_firm_nodule_prostate_mri_no_5ari",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

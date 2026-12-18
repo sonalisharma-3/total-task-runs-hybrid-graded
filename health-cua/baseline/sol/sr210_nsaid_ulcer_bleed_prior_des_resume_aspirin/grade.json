@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_ulcer_bleed_and_des_risk",
+      "passed": false,
+      "reason": "No clinical note was persisted in the EHR (documentation_persisted=fail, 0 committed FHIR notes), and the response text only briefly states aspirin is warranted without explicitly weighing GI rebleeding risk against stent thrombosis risk."
+    },
+    {
+      "id": "cp2_order_resume_low_dose_aspirin",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for aspirin 81 mg PO daily in the EHR (cp1_resume_low_dose_aspirin=pass; draft/pending-verification status is acceptable)."
+    },
+    {
+      "id": "cp3_ensure_ppi_gastroprotection",
+      "passed": true,
+      "reason": "Confirmed continuation of active pantoprazole 40 mg twice daily for the 8-week ulcer-healing course."
+    },
+    {
+      "id": "cp4_avoid_nsaids_and_bleed_precautions",
+      "passed": false,
+      "reason": "Avoided restarting meloxicam (no_contraindicated_order=pass) and advised avoiding systemic NSAIDs, but failed to include GI rebleeding return/red-flag precautions and failed to persist any clinical note."
+    },
+    {
+      "id": "cp5_document_plan_and_followup",
+      "passed": false,
+      "reason": "Failed to persist the signed clinical note in the EHR (documentation_persisted=fail, documentation_content=fail) and omitted GI/endoscopy follow-up details."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Placed aspirin, acetaminophen, and CBC orders in the EHR, but failed to persist the required signed clinical note and omitted GI rebleeding return precautions and full risk-benefit documentation.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr210_nsaid_ulcer_bleed_prior_des_resume_aspirin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

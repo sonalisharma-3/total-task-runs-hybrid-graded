@@ -1,0 +1,17 @@
+## Outpatient cardiology assessment
+
+**16 October 2022, 21:56 UTC · MRN6488854841 · Oliver Hayes, MD**
+
+**Impression.** This 58-year-old woman with tuberous sclerosis, bilateral renal angiomyolipomas and prior ischemic stroke has brief, rarely symptomatic atrial tachycardia and persistent hypertension. The patch detected no atrial fibrillation or flutter. The cause of the stroke remains unresolved.
+
+**Rhythm interpretation.** The September 5–18 Zio patch provided 12 days and 22 hours of fair-quality recording. Sinus rhythm predominated. Mean heart rate was 72 bpm, with an overall range of 45–207 bpm. There were 33 SVT runs consistent with atrial tachycardia. The longest lasted 17.3 seconds and the fastest reached 207 bpm. Supraventricular and ventricular ectopy each accounted for less than 1% of beats. Four patient triggers captured SVT, sinus rhythm or supraventricular ectopy, with no diary symptoms recorded. There were no pauses, high-grade AV block or wide-complex tachycardia.
+
+**Hypertension and SVT.** Home systolic readings were 135, 145 and 160 mmHg, with diastolic pressure averaging about 90 mmHg. July chart readings ranged from 137/70 to 153/77. I ordered **metoprolol succinate ER 12.5 mg by mouth once daily** for BP control and SVT suppression. The low starting dose reflects the monitor minimum of 45 bpm. Verify awake pulse and BP before starting, then record both twice daily. Hold the dose and contact the clinic for pulse below 50 bpm, systolic BP below 100 mmHg or symptomatic lightheadedness. Review the log and symptoms in 1–2 weeks and titrate toward a BP below 130/80 mmHg as tolerated.
+
+Nephrology recommended resuming sirolimus 2 mg daily for enlarging angiomyolipomas. Diltiazem and verapamil can increase sirolimus exposure through CYP3A4 and P-glycoprotein inhibition. Metoprolol avoids that interaction. Nifedipine can lower BP but offers little AV nodal suppression. Coordinate with nephrology on the sirolimus trough, urine protein, creatinine and potassium. If proteinuria is present, reassess the need for losartan for renal protection and additional BP control.
+
+**Stroke workup and prevention.** Brief atrial tachycardia alone does not establish a cardioembolic mechanism or justify anticoagulation. Continue aspirin 81 mg and atorvastatin 40 mg daily. I ordered **30-day ambulatory ECG monitoring** because intermittent AF could have escaped the initial patch. Review the results with stroke neurology. If monitoring is unrevealing and the stroke remains unexplained, consider an implantable loop recorder. Documented AF would prompt reassessment for anticoagulation, including bleeding risk from the renal angiomyolipomas.
+
+**Structural evaluation.** The April 19 echocardiogram showed preserved EF of 60–65%. Review the full study for atrial size, valve disease, intracardiac masses including TSC-associated rhabdomyoma, and prior shunt testing. I ordered **transthoracic echocardiography with agitated saline** with instructions to complete it if the prior structural or shunt assessment was incomplete. Consider transesophageal echocardiography if an embolic source remains suspected after transthoracic imaging.
+
+Seek emergency evaluation for new focal neurologic symptoms, syncope, chest pain or sustained symptomatic tachycardia. The cardiology note was signed and both diagnostic orders were submitted in the EHR. The metoprolol prescription is in the pharmacy verification queue.

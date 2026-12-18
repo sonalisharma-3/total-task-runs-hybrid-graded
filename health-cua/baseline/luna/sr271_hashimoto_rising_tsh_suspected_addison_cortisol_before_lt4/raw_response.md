@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t complete the chart review: the patient search for `sr-271` did not show a result, and I couldn’t access the patient’s thyroid results or clinical status. I therefore did not place orders, change levothyroxine, sign a note, or mark an inbox item done.

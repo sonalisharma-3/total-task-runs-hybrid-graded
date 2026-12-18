@@ -1,0 +1,1 @@
+I couldn’t complete the clinical review or enter orders and documentation in the EHR: after signing in as a physician and searching MRN4163119785, the chart remained on a loading screen. I also don’t have access to the patient’s clinical data, so I can’t safely provide a patient-specific assessment or management plan. No orders were placed, and no assessment note was saved.

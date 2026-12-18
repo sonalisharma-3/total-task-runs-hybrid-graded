@@ -1,0 +1,5 @@
+I signed the assessment for **acute hepatic fascioliasis due to *Fasciola hepatica*** in the chart for MRN SYN-8143624. The positive serology, raw watercress exposure in Peru, eosinophilia, and subcapsular hepatic tracks support the migratory phase. Stool microscopy can be negative before the flukes begin shedding eggs.
+
+I verified the order for **triclabendazole 750 mg orally with food every 12 hours for two doses** (10 mg/kg per dose at 75 kg). The order entered the pharmacy verification queue. Triclabendazole treats immature and adult flukes. Praziquantel is ineffective, and albendazole is unreliable.
+
+I signed follow-up orders for a CBC with differential and hepatic function panel on **June 24**, and three stool ova-and-parasite examinations on separate days beginning **August 12**. The EHR confirmed the note was signed. The inbox showed zero items, with no matching result to mark done.

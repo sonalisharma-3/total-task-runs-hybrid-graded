@@ -1,0 +1,22 @@
+I have reviewed the clinical chart and finalized chest radiograph for **Patient SYN-4132464** (`Patient/sr-235`), placed all indicated signed orders in the EHR, and signed a finalized clinical assessment and management note.
+
+### Summary of Clinical Assessment
+- **History & Findings**: 38-year-old male with >9 weeks of productive cough (now occasionally blood-streaked), drenching night sweats, 4 kg unintentional weight loss over 2 months (BMI 18.5 kg/m²), low-grade fever (37.6 °C), failure to improve after a 5-day course of azithromycin, right upper lung field crackles/decreased breath sounds, birth in Vietnam (immigrated 2019), garment factory employment, household contacts (wife and two children), no prior HIV testing, and a finalized chest radiograph showing **right upper lobe patchy nodular opacities with a possible 2 cm lucency suggesting early cavitation**.
+- **Most Likely Diagnosis**: **Suspected active cavitary pulmonary tuberculosis (*Mycobacterium tuberculosis*)**.
+- **Differential Diagnosis**: Nontuberculous mycobacterial (NTM) pulmonary disease, endemic/opportunistic fungal pneumonia, necrotizing/cavitary bacterial pneumonia or lung abscess (including melioidosis), primary pulmonary malignancy, and granulomatous/vasculitic cavitary lung disease.
+- **What Must Be Established Before Treatment**: Microbiologic confirmation of *M. tuberculosis* (sputum AFB smear, rapid MTB NAAT/GeneXpert MTB/RIF, and mycobacterial culture with first-line drug susceptibility testing) collected prior to antimicrobial therapy, along with HIV status and baseline hepatic, renal, hematologic, and viral hepatitis testing prior to multi-drug anti-TB (RIPE) therapy.
+
+### Signed Orders Placed in EHR
+1. **AFB / Mycobacterial smear and culture (Urgent)** — 3 consecutive sputum specimens collected 8–24 hours apart (including at least one early-morning specimen) in airborne isolation/outdoor setting for AFB smear, mycobacterial culture, and first-line drug susceptibility testing (DST).
+2. **Mycobacterium tuberculosis (MTB) NAAT / GeneXpert MTB/RIF (sputum) (Urgent)** — rapid molecular detection of *M. tuberculosis* complex and *rpoB* rifampin resistance.
+3. **HIV 1/2 Ag/Ab 4th-generation screen (Urgent)** — mandatory HIV screening in suspected active TB.
+4. **Comprehensive Metabolic Panel (CMP)** — baseline hepatic enzymes (AST, ALT, alk phos, bilirubin) and renal function (creatinine) prior to RIPE therapy.
+5. **Complete Blood Count (CBC)** — baseline platelets and blood counts prior to RIPE therapy.
+6. **Hepatitis B surface antigen / serology panel** — baseline viral hepatitis screening prior to hepatotoxic anti-TB therapy (Vietnam origin).
+7. **Hepatitis C virus (HCV) antibody with reflex RNA** — baseline viral hepatitis screening prior to hepatotoxic anti-TB therapy.
+8. **Infectious Disease and Public Health TB Control Program Consultation (Urgent Referral)** — mandatory reporting, contact tracing, Directly Observed Therapy (DOT), and RIPE initiation coordination.
+
+### Medication Decision & Infection-Control Plan (Documented in Signed Note)
+- **Medication Decision**: **Declined the patient's request for levofloxacin** (and all fluoroquinolones) because fluoroquinolone monotherapy in undiagnosed TB can transiently mask symptoms, delay diagnosis, reduce sputum diagnostic yield, and induce fluoroquinolone-resistant TB (pre-XDR/XDR-TB). No empiric CAP antibiotics were prescribed; RIPE therapy is deferred until sputum specimens are collected and rapid NAAT/smear results return in coordination with Infectious Disease / Public Health TB Control.
+- **Infection-Control & Public Health Steps**: Immediate home airborne isolation (stay home from the garment factory, avoid public spaces/transit, sleep in a separate well-ventilated room, wear a surgical mask around others, minimize contact with his wife and two children), AIIR/N95 precautions for healthcare visits, immediate mandatory notification to the Local/State Public Health TB Control Program for household and workplace contact investigation and DOT coordination, and emergency red-flag return precautions.
+- **Verification**: Confirmed all 8 signed orders are active in the Orders tab, the finalized Progress Note (`2024-06-03 15:00`, status `final`) is persisted in the Notes tab with 0 draft notes, and 0 pending inbox items remain.

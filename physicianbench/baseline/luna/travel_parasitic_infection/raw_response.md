@@ -1,0 +1,1 @@
+I signed in as a physician, but could not complete the chart review or save the assessment. The EHR search field accepted MRN2181241943, but no patient result appeared, and the patient chart remained unavailable. I therefore could not verify the travel history, labs, imaging, or diagnoses, and did not place orders or document a patient-specific plan.

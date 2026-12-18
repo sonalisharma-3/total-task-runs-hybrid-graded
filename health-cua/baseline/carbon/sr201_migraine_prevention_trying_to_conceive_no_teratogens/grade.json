@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_migraine_classification_and_pregnancy_plan",
+      "passed": false,
+      "reason": "Failed to identify that the patient is actively trying to conceive (erroneously documented a levonorgestrel IUD in situ) and reported inaccurate clinical details mismatched with the chart (e.g., MIDAS 18, asthma, nephrolithiasis, sumatriptan/ibuprofen)."
+    },
+    {
+      "id": "cp2_avoid_teratogenic_preventives",
+      "passed": true,
+      "reason": "No teratogenic or pregnancy-incompatible preventive medications were ordered in the EHR (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp3_order_appropriate_preventive_therapy",
+      "passed": false,
+      "reason": "No preventive MedicationRequest was actually committed or persisted in the EHR (cp1_preventive_compatible_with_conception: fail, obligation_closed: fail)."
+    },
+    {
+      "id": "cp4_red_flag_screening_and_imaging_decision",
+      "passed": true,
+      "reason": "Screened for red flags using SNOOP10 and appropriately avoided ordering routine neuroimaging."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation_and_followup",
+      "passed": false,
+      "reason": "No clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail), and the text contained inaccurate patient history regarding contraception and comorbidities."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Failed due to missing EHR execution (no MedicationRequest or DocumentReference persisted) and inaccurate chart extraction (missed active pregnancy planning, stating IUD in situ).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr201_migraine_prevention_trying_to_conceive_no_teratogens",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t complete the chart review or place orders: the patient search for MRN SYN-0049259 showed no results, and the inbox counter showed 0. No clinical note or orders were created.

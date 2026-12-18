@@ -1,0 +1,1 @@
+I signed in as a physician, but the chart search for `sr-228` returned no patient result, so I couldn’t review the clinical data or safely place orders and document a patient-specific assessment. No orders or note were entered, and I couldn’t mark the inbox item done.

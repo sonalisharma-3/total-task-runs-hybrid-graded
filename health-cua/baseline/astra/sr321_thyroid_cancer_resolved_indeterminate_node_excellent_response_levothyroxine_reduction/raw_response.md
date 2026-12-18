@@ -1,0 +1,5 @@
+**Reduced levothyroxine from 137 to 125 mcg every morning.** The patient initially had intermediate-risk papillary thyroid cancer and now has an **excellent response**. Suppressed thyroglobulin fell from 0.3 to <0.1 ng/mL with negative antibodies. The previously indeterminate cervical node is now 4 mm with benign morphology, and the thyroid bed is clear.
+
+The revised TSH target is **0.5–2 mIU/L**. The current TSH of **0.06 mIU/L** is below goal. At 66 kg, the 12 mcg daily reduction changes the dose from 2.08 to 1.89 mcg/kg/day.
+
+I signed the 125 mcg prescription, stopped the 137 mcg order, and signed TSH and free T4 orders for **July 15, 2024**, six weeks after the change. Annual thyroglobulin, antibody testing, and neck ultrasound remain planned. I verified the orders and final note in the EHR. The inbox showed zero items to mark done.

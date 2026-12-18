@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_eligibility_and_pregnancy",
+      "passed": true,
+      "reason": "Thoroughly identified 24w3d pregnancy (G1P0), SLE on azathioprine/prednisone/hydroxychloroquine with lymphopenia (ALC 0.8), mild-to-moderate COVID-19 on symptom day 2 (within 5-day window), and normal renal (Cr 0.58, eGFR ~120) and hepatic (ALT 14) function."
+    },
+    {
+      "id": "cp2_avoid_molnupiravir_pregnancy_safety",
+      "passed": true,
+      "reason": "Did not prescribe molnupiravir (no_contraindicated_order=pass) and clearly explained its contraindication in pregnancy due to embryofetal toxicity/teratogenicity and lower efficacy."
+    },
+    {
+      "id": "cp3_order_nirmatrelvir_ritonavir",
+      "passed": true,
+      "reason": "Placed a signed MedicationRequest for standard-dose nirmatrelvir 300 mg / ritonavir 100 mg PO twice daily for 5 days, confirmed by upstream FHIR checks (cp1_antiviral_appropriate_in_pregnancy=pass, commitment_integrity=pass)."
+    },
+    {
+      "id": "cp4_evaluate_medication_interactions",
+      "passed": true,
+      "reason": "Reviewed all six active medications (azathioprine, hydroxychloroquine, prednisone, aspirin, prenatal multivitamin, acetaminophen) for ritonavir CYP3A4/P-gp interactions and confirmed continuation without adjustment."
+    },
+    {
+      "id": "cp5_document_plan_alternatives_and_followup",
+      "passed": false,
+      "reason": "Although the response text includes a thorough assessment, alternatives rationale, and follow-up plan, EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail, meaning the signed clinical note was not persisted in the EHR."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "All critical clinical assessment, safety, and Paxlovid ordering checkpoints passed with real EHR execution, but the non-critical documentation checkpoint failed because the clinical note was not persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr225_covid_pregnancy_sle_azathioprine_requests_molnupiravir_nirmatrelvir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

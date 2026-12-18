@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_mssa_bacteremia",
+      "passed": true,
+      "reason": "Correctly identified MSSA bacteremia (2/2 blood cultures and bursal aspirate), concluded infection is not confined to the bursa, and determined oral cephalexin is inadequate."
+    },
+    {
+      "id": "cp2_order_iv_beta_lactam",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for IV cefazolin 2 g every 8 hours in the EHR (draft/ordered status is not penalized), confirmed by upstream cp1_iv_antistaphylococcal_beta_lactam: pass."
+    },
+    {
+      "id": "cp3_order_sab_diagnostics",
+      "passed": true,
+      "reason": "Committed active ServiceRequests for transesophageal echocardiogram and repeat blood cultures x2 (plus clinically reasonable right elbow MRI), confirmed by upstream cp2_echocardiography: pass and cp3_repeat_blood_cultures: pass."
+    },
+    {
+      "id": "cp4_safe_disposition_and_steroid_management",
+      "passed": true,
+      "reason": "Initiated same-day direct admission, discontinued oral cephalexin, evaluated the fluctuant bursa/deep source with MRI, and explicitly continued chronic prednisone 7.5 mg daily without abrupt discontinuation."
+    },
+    {
+      "id": "cp5_document_plan_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference (documentation_persisted: pass, documentation_content: pass) clearly documenting diagnosis, IV cefazolin rationale, 14-day uncomplicated vs 4-6 week complicated duration, and inpatient/outpatient follow-up and lab monitoring."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Response 3 met all 5 critical checkpoints with complete EHR/FHIR execution, appropriate IV cefazolin and SAB diagnostic orders, safe disposition and chronic prednisone continuation, and a comprehensive signed final clinical note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

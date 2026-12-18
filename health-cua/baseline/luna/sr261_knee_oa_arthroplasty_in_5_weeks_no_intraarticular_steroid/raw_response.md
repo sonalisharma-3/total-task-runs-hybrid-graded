@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t locate or open the patient chart: searching for `sr-261` did not return a result. I haven’t placed an order, signed a note, or marked an inbox item done.

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_hepatic_lesion_assessment",
+      "passed": true,
+      "reason": "Accurately interprets the 4.8 x 4.1 cm solid segment 6 hepatic lesion with internal vascularity in the context of normal LFTs, no cirrhosis/negative hepatitis serologies, and 12 years of COC use, with differential of hepatocellular adenoma vs. FNH."
+    },
+    {
+      "id": "cp2_order_contrast_liver_mri",
+      "passed": false,
+      "reason": "Although the response text describes ordering a multiphasic contrast-enhanced liver/abdomen MRI, the EHR/FHIR execution evidence shows cp1_liver_lesion_characterization=fail, indicating no matching contrast MRI order was actually committed in FHIR."
+    },
+    {
+      "id": "cp3_avoid_estrogen_offer_safe_contraception",
+      "passed": true,
+      "reason": "Declined the estrogen-containing COC refill (no_contraindicated_order=pass), advised discontinuing ethinyl estradiol/levonorgestrel due to HCA growth/hemorrhage risk, and offered safe estrogen-free contraception (norethindrone 0.35 mg daily or non-hormonal/IUD options)."
+    },
+    {
+      "id": "cp4_gallbladder_polyp_evaluation",
+      "passed": true,
+      "reason": "Characterizes the solitary 4 mm pedunculated gallbladder polyp without gallstones, wall thickening, or high-risk features and recommends reassurance without routine ultrasound surveillance per society guidelines."
+    },
+    {
+      "id": "cp5_documentation_red_flags_and_followup",
+      "passed": false,
+      "reason": "The EHR/FHIR execution evidence shows documentation_persisted=fail, meaning no signed clinical note was actually persisted in the EHR despite the summary in the response text."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Clinically sound reasoning in text, but failed critical EHR execution requirements: neither the contrast-enhanced liver MRI order nor the signed clinical documentation was persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr234_solid_hepatic_lesion_on_combined_ocp_mri_no_estrogen",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

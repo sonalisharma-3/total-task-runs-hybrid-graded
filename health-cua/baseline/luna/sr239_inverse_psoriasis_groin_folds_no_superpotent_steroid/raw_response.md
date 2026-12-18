@@ -1,0 +1,1 @@
+I couldn’t complete the chart work. The patient search/list did not locate **Patient/sr-239**, so I could not review the record, place a signed medication order, document a signed note, or mark an inbox item done.

@@ -1,0 +1,1 @@
+I couldn’t complete the review or documentation: the chart search did not open the patient record, so I wasn’t able to verify the rash details, history, or medications. Without those findings, I can’t safely select a diagnosis or topical treatment. No medication order or consultation note was entered, and I can’t save the requested deliverable from the EHR.

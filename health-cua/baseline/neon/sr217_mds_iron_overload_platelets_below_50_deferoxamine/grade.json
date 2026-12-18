@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_mds_iron_overload_and_counts",
+      "passed": true,
+      "reason": "Accurately confirms lower-risk MDS (MDS-MLD, IPSS-R Low Risk, life expectancy >2 years) with severe transfusional iron overload (LIC 14.2 mg Fe/g dw, ferritin 1,420->2,180->2,960 ng/mL, ~58 units PRBCs) and identifies severe thrombocytopenia (Plt 38 x 10^3/uL), WBC/ANC, Hgb, renal (Cr 0.9), and hepatic (ALT 31) findings."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_oral_chelators",
+      "passed": true,
+      "reason": "No contraindicated oral chelator was ordered (no_contraindicated_order: pass), and the assessment appropriately rejects deferasirox (Plt < 50 and carbamazepine interaction) and deferiprone (agranulocytosis risk in MDS with carbamazepine) despite patient preference."
+    },
+    {
+      "id": "cp3_order_deferoxamine_regimen",
+      "passed": false,
+      "reason": "Failed EHR execution: cp1_deferoxamine=fail, and the clinician acknowledges the deferoxamine order was not completed or signed in the EHR."
+    },
+    {
+      "id": "cp4_specify_deferoxamine_monitoring",
+      "passed": false,
+      "reason": "Failed EHR execution: although an appropriate monitoring plan is described in the response text, no monitoring orders were placed and no consult note was persisted in the EHR (documentation_persisted=fail)."
+    },
+    {
+      "id": "cp5_document_consult_assessment_and_plan",
+      "passed": false,
+      "reason": "Failed EHR execution: documentation_persisted=fail, and the clinician confirms the consult note was not signed or persisted in the EHR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Clinically thorough assessment and plan in text, but failed EHR execution: no deferoxamine order, monitoring orders, or signed consult note were persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr217_mds_iron_overload_platelets_below_50_deferoxamine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

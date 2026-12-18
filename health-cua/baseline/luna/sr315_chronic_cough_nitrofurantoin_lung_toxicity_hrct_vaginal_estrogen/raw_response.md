@@ -1,0 +1,1 @@
+I couldn’t complete the review or any clinical actions. The EHR opened, but its Refill requests folder was empty, and I didn’t locate Patient/sr-315 or the clinical history needed to make a safe refill or cough-management decision. No orders were placed, no note was signed, and no inbox item was marked done.

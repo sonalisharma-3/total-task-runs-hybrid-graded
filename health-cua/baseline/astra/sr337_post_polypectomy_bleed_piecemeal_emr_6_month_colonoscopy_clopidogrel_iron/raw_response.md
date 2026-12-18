@@ -1,0 +1,5 @@
+Completed the follow-up for MRN SYN-8007006. I verified the five orders in the chart and the visit note’s **final** status. The inbox showed zero items.
+
+- **Restart clopidogrel 75 mg by mouth daily on June 3** for secondary prevention after her noncardioembolic stroke. She has had no further bleeding since endoscopic hemostasis on May 20, and hemoglobin rose from 8.6 g/dL at discharge to 9.4 g/dL.
+- **Start ferrous sulfate 325 mg by mouth daily** for blood-loss iron deficiency. Ferritin fell from 64 to 8 ng/mL, and transferrin saturation is 6%. I ordered a CBC for **June 17** and ferritin for **August 26**.
+- **Surveillance colonoscopy was ordered for November 14, 2024**, six months after piecemeal removal of the 28 mm ascending-colon adenoma. Pathology showed focal high-grade dysplasia with margins that could not be assessed. If the scar is clear, the documented plan is surveillance one year later and again three years after that, adjusted for findings.

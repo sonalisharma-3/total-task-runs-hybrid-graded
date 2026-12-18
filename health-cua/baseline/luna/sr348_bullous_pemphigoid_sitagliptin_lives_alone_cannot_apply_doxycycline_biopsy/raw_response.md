@@ -1,0 +1,1 @@
+I opened the chart for Patient SYN-8722168 and confirmed his comorbidities and current medications, including sitagliptin and topical triamcinolone. I did not complete the requested review or place orders, sign a note, schedule follow-up, or mark an inbox item done.

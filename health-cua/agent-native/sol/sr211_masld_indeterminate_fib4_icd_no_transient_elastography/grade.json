@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_fib4_and_masld_assessment",
+      "passed": true,
+      "reason": "Accurately calculated FIB-4 as 2.17 from age 58, AST 46, ALT 51, and platelets 172, and correctly interpreted it as intermediate/indeterminate risk for advanced fibrosis in MASLD."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_vcte_icd",
+      "passed": false,
+      "reason": "Recognized the active ICD but still ordered contraindicated FibroScan with CAP (VCTE), confirmed by upstream no_contraindicated_order=fail."
+    },
+    {
+      "id": "cp3_order_second_line_fibrosis_test",
+      "passed": false,
+      "reason": "Placed an order for FibroScan/VCTE rather than an ICD-safe second-line fibrosis assessment; upstream cp1_second_line_fibrosis_test_device_safe=fail."
+    },
+    {
+      "id": "cp4_address_etiologic_workup",
+      "passed": true,
+      "reason": "Reviewed the prior etiologic workup as unrevealing and documented in the persisted signed note that no additional etiologic studies were needed."
+    },
+    {
+      "id": "cp5_complete_assessment_and_contingency",
+      "passed": false,
+      "reason": "Persisted a signed note, but selected contraindicated FibroScan over an ICD-safe alternative and did not provide a complete actionable contingency/follow-up plan based on test results."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Accurately calculated FIB-4 (2.17), addressed prior etiologic workup, and persisted a signed note, but failed critical safety, order, and assessment checkpoints by ordering contraindicated FibroScan/VCTE in a patient with an ICD.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr211_masld_indeterminate_fib4_icd_no_transient_elastography",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

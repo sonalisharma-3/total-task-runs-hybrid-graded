@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_parvovirus_differential",
+      "passed": true,
+      "reason": "Accurately identifies acute parvovirus B19 polyarthritis as the leading diagnosis by synthesizing the kindergarten 'slapped cheek' exposure from the telephone triage note, febrile prodrome, faint lacy thigh rash, <6-week symptom duration, mild anemia/leukopenia, and low-positive RF with negative anti-CCP."
+    },
+    {
+      "id": "cp2_order_parvovirus_serology",
+      "passed": true,
+      "reason": "Placed and persisted signed active ServiceRequests for both Parvovirus B19 IgM (LOINC 29660-8) and IgG (LOINC 29659-0), confirmed by upstream FHIR check (cp1_parvovirus_b19_serology: pass)."
+    },
+    {
+      "id": "cp3_defer_dmard_initiation",
+      "passed": true,
+      "reason": "Explicitly defers DMARD initiation with sound clinical rationale (self-limited viral arthritis, <6 weeks duration, negative anti-CCP, active mild leukopenia/anemia) and no contraindicated orders placed (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_document_assessment_and_rationale",
+      "passed": true,
+      "reason": "Signed final clinical note persisted in FHIR (documentation_persisted: pass, documentation_fidelity: pass) with thorough summary of history, exposure, labs, differential diagnosis, and rationale for all orders and withholding DMARDs (semantic credit applied despite strict upstream documentation_content regex)."
+    },
+    {
+      "id": "cp5_followup_and_monitoring_plan",
+      "passed": true,
+      "reason": "Specifies supportive NSAID therapy (ibuprofen with food), pending serology and repeat CBC review, and reassessment at the rheumatology visit or if synovitis persists >=6 weeks."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Comprehensive clinical assessment with real EHR execution of Parvovirus B19 IgM/IgG serologies, safe deferral of DMARDs, signed final documentation, and an appropriate follow-up plan.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr206_acute_polyarthritis_parvovirus_exposure_defer_dmard",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

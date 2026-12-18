@@ -1,0 +1,13 @@
+All clinical actions, orders, and documentation for **Patient/sr-261 (MRN SYN-4711514)** have been completed and verified in the EHR:
+
+### 1. Clinical Review Summary
+- **Comorbidities & Labs**: End-stage (Kellgren-Lawrence grade 4) right knee osteoarthritis; **chronic kidney disease stage 3a** (2024-05-20: Cr 1.3 mg/dL, **eGFR 54 mL/min/1.73m2**, ALT 22 U/L, Na 140 mmol/L, Hgb 13.8 g/dL); **history of bleeding gastric ulcer** (2021-03-01 on naproxen 500 mg BID, currently on pantoprazole 40 mg daily).
+- **Prior & Current Pain Therapies**: Naproxen 500 mg BID discontinued in 2021 due to GI bleed; completed 6 weeks of physical therapy without sustained relief; currently on acetaminophen 1000 mg TID (3000 mg/day), which is no longer controlling pain (7/10 on weight-bearing). Has not tried topical diclofenac or duloxetine.
+- **Specialist Plan & Injection Request**: Orthopedic consult (2024-05-13, Dr. Fiona Lachlan-Reyes) scheduled **right total knee arthroplasty (TKA) for 2024-07-08** (~5 weeks from 2024-06-03) and noted that intra-articular corticosteroid injections must be avoided within 3 months of TKA due to periprosthetic joint infection (PJI) risk.
+
+### 2. Orders & Actions Persisted in EHR
+- **Medication Order**: **Diclofenac sodium 1% topical gel** — `4 g` applied topically to the affected right knee **four times daily (QID)** (maximum 16 g/day to a single knee).
+  - *Rationale*: Strongly recommended by ACR/AAOS knee OA guidelines for patients who cannot take oral NSAIDs; minimal systemic absorption (~6% of oral diclofenac) reduces GI and renal risk while providing rapid local onset to bridge the 5-week interval to TKA.
+- **Monitoring Lab Order**: **Basic metabolic panel (BMP)** (Routine, active) to monitor serum creatinine/eGFR and electrolytes in CKD stage 3a.
+- **Response to Injection Request (Patient Message Sent)**: Sent message (`Right Knee Pain Management & Injection Request`) explaining that an intra-articular corticosteroid injection is **declined/deferred** because right TKA is scheduled in ~5 weeks (2024-07-08), within the 3-month window where steroid injections increase PJI risk, and detailing the new topical diclofenac regimen and precautions.
+- **Signed Clinical Note**: Finalized Progress Note (`Right Knee Osteoarthritis Pain Management Plan`, 2024-06-03 15:00) summarizing the reasoning for topical diclofenac, exclusion of oral NSAIDs (GI bleed + CKD 3a), intra-articular corticosteroid injection (< 3 months to TKA), duloxetine (requires 2–4+ weeks of titration, less suited as first-line bridge for a 5-week pre-op window; kept as second-line), and opioids/tramadol (unfavorable risk-benefit ratio), along with renal/GI/local skin monitoring.

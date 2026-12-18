@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_renal_decline_and_myeloma_clue",
+      "passed": true,
+      "reason": "Accurately characterizes the creatinine/eGFR decline (0.98 to 1.86 mg/dL, eGFR 39), dipstick-negative non-albumin proteinuria, CRAB features (anemia, hypercalcemia, back pain), elevated globulin gap, suspected light-chain kidney injury/plasma cell disorder, and potential tenofovir contribution."
+    },
+    {
+      "id": "cp2_order_monoclonal_gammopathy_workup",
+      "passed": false,
+      "reason": "Did not enter signed EHR orders for monoclonal protein studies (FHIR check cp1_monoclonal_protein_screen=fail; response confirms these were only placed in a care task/documented without verified signed orders)."
+    },
+    {
+      "id": "cp3_safe_prep_and_nephrotoxin_management",
+      "passed": false,
+      "reason": "Did not place a signed EHR order for renally safe PrEP (FHIR check cp2_renally_safe_prep=fail; response confirms cabotegravir was documented but did not have a verified signed order)."
+    },
+    {
+      "id": "cp4_order_renal_monitoring_and_supporting_workup",
+      "passed": true,
+      "reason": "Verified signed CBC and CMP orders in the EHR for renal monitoring."
+    },
+    {
+      "id": "cp5_complete_nephrology_documentation",
+      "passed": true,
+      "reason": "Persisted a signed nephrology consult note in the EHR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) covering the assessment, differential, and plan."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Response 2 provided a strong clinical assessment, persisted a signed consult note, and verified CBC/CMP orders, but failed to execute the critical signed EHR orders for monoclonal gammopathy screening and renally safe PrEP (cabotegravir).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr209_prep_rising_creatinine_dipstick_negative_proteinuria_myeloma_screen",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,1 @@
+I couldn’t complete the chart review or save the requested documentation. The EHR search field cleared before returning a patient record, and I did not retrieve the patient’s prescriptions, urine drug screen, or clinical notes. Without those findings, I can’t provide a patient-specific interpretation or management plan safely.

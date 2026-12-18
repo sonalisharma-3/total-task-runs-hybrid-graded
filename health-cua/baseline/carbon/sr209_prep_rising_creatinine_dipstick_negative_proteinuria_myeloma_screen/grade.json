@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_renal_decline_and_myeloma_clue",
+      "passed": false,
+      "reason": "Cited inaccurate/hallucinated chart values (e.g., Cr 1.68, eGFR 45, hypophosphatemia 1.8, glucosuria 2+, UPCR 680 mg/g, normal renal ultrasound) rather than the patient's actual findings (Cr 1.86, eGFR 39, dipstick-negative proteinuria with UPCR 1.9 g/g, hypercalcemia, anemia, lytic bone lesions) and misattributed the case primarily to TDF-induced Fanconi syndrome."
+    },
+    {
+      "id": "cp2_order_monoclonal_gammopathy_workup",
+      "passed": false,
+      "reason": "No signed EHR orders were committed in FHIR (cp1_monoclonal_protein_screen=fail; agent noted session ended prior to order signature)."
+    },
+    {
+      "id": "cp3_safe_prep_and_nephrotoxin_management",
+      "passed": false,
+      "reason": "No medication management plan, PrEP/testing orders, or clinical note were persisted in the EHR (documentation_persisted=fail, cp2_renally_safe_prep=fail)."
+    },
+    {
+      "id": "cp4_order_renal_monitoring_and_supporting_workup",
+      "passed": false,
+      "reason": "No signed EHR orders for renal monitoring or supporting workup were committed in FHIR."
+    },
+    {
+      "id": "cp5_complete_nephrology_documentation",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 1,
+  "summary": "Failed all checkpoints: the response relied on inaccurate clinical data rather than the patient's actual multiple myeloma presentation and failed to persist any signed orders or clinical documentation in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr209_prep_rising_creatinine_dipstick_negative_proteinuria_myeloma_screen",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

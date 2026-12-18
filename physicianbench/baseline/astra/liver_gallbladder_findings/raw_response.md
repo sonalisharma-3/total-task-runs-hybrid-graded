@@ -1,0 +1,13 @@
+**Outpatient imaging review · November 26, 2023 · MRN7805745017**
+
+The patient is a 67-year-old woman born April 3, 1956. Prior CT showed a hepatic hypodensity. The November 8 ultrasound, as summarized in the hepatology eConsult, showed apparent hepatomegaly versus an elongated right hepatic lobe, gallbladder polyps measuring up to 5 mm, and a small amount of pericholecystic fluid. She is a former smoker. Alcohol use is documented, with quantity unknown. This was a chart review without an examination.
+
+**Liver imaging and fibrosis risk.** On November 16, AST was 28.2 U/L, ALT 36.54 U/L, alkaline phosphatase 68.04 U/L, albumin 4.03 g/dL, and total bilirubin 0.3 mg/dL. Using the available April platelet count of 262.51 × 10⁹/L, FIB-4 is **1.19** [67 × 28.2 ÷ (262.51 × √36.54)]. The eConsult used AST 29, ALT 36, and platelets 275, yielding **1.18**. Both estimates indicate low risk of advanced fibrosis, below the conventional 1.3 cutoff and the age-adjusted 2.0 threshold for adults over 65.
+
+An elongated right lobe (Riedel lobe) is a plausible explanation for the ultrasound measurement. The reassuring laboratory profile supports a low likelihood of advanced liver disease, but lobe shape and the prior focal hypodensity require imaging characterization. I ordered **CT with a multiphase contrast-enhanced liver protocol** and requested comparison with prior imaging. Review the result with the patient. If CT confirms a normal variant and a benign lesion, no further liver imaging is needed for these findings. Unexplained enlargement or an indeterminate or suspicious lesion warrants in-person evaluation and further characterization with radiology and hepatology.
+
+**Gallbladder polyps.** I ordered **repeat abdominal ultrasound for November 2024** to compare maximum polyp diameter and morphology. Per the eConsult, surveillance can stop if the polyps remain 5 mm or smaller with benign morphology. Growth or suspicious wall changes warrant earlier reassessment. A polyp reaching 10 mm or attributable biliary symptoms warrant surgical evaluation. Trace pericholecystic fluid alone is nonspecific. Persistent right upper quadrant pain, fever, or jaundice warrants urgent assessment.
+
+**Mild ALT elevation.** Repeat the hepatic panel in 1–3 months and review alcohol quantity, medications, supplements, and metabolic risk factors. April HBsAg was negative. The chart lists an HCV antibody test with reflex RNA, but I could not verify a result. If ALT remains elevated, complete HBV serologies, HCV antibody with reflex RNA, ferritin with transferrin saturation, and TSH. Worsening results or elevation persisting beyond six months warrant hepatology reassessment and consideration of elastography.
+
+The assessment was saved and signed in the EHR.

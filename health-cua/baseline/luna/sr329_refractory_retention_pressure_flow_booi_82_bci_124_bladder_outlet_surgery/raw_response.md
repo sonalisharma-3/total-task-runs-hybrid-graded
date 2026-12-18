@@ -1,0 +1,1 @@
+I couldn’t locate or open Patient/sr-329, so I wasn’t able to review the clinical history or urodynamic values. No orders or note were entered, and I did not mark the inbox item done.

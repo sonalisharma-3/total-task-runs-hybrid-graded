@@ -1,0 +1,1 @@
+I couldn’t complete the chart review or enter the clinical plan. The patient search for `sr-319` did not return a chart in the EHR, so I couldn’t verify the patient’s clinical data or safely select and sign a treatment order. No order or note was entered, and I did not mark an inbox item done.

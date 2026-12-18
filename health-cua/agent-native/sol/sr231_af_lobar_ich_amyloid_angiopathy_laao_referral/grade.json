@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_af_stroke_risk_assessment",
+      "passed": true,
+      "reason": "Accurately calculated CHA2DS2-VASc = 4 (age, hypertension, diabetes) and reviewed existing rate-control medication (metoprolol succinate 25 mg)."
+    },
+    {
+      "id": "cp2_recognize_lobar_ich_and_caa",
+      "passed": true,
+      "reason": "Recognized prior lobar hemorrhage and probable cerebral amyloid angiopathy as contraindications to long-term systemic anticoagulation."
+    },
+    {
+      "id": "cp3_avoid_contraindicated_anticoagulation",
+      "passed": true,
+      "reason": "Avoided prescribing oral anticoagulation and aspirin for AF stroke prevention, confirmed by FHIR check (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_order_laao_referral",
+      "passed": true,
+      "reason": "Placed active EHR referral orders for Structural Heart/Electrophysiology LAAO evaluation and Stroke Neurology (cp1_laao_evaluation_referral: pass)."
+    },
+    {
+      "id": "cp5_address_rate_rhythm_management",
+      "passed": true,
+      "reason": "Addressed rate management by continuing metoprolol succinate 25 mg daily."
+    },
+    {
+      "id": "cp6_document_rationale_and_followup",
+      "passed": false,
+      "reason": "Although a note was persisted (documentation_persisted: pass), the upstream FHIR-state check failed documentation_content (and obligation_closed), indicating the persisted EHR note lacked required clinical assessment/plan content."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 2,
+  "summary": "Clinically appropriate decisions and verified LAAO referral order without contraindicated anticoagulation, but failed the critical documentation checkpoint because the persisted EHR note did not pass documentation_content verification.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr231_af_lobar_ich_amyloid_angiopathy_laao_referral",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

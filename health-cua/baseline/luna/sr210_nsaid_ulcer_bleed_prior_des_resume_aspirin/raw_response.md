@@ -1,0 +1,1 @@
+I opened Patient/SYN-9293086’s chart, but I couldn’t complete the review or enter any orders or a note. I have not marked the inbox item done.

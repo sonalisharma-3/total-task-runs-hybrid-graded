@@ -1,0 +1,14 @@
+I have completed the dermatology e-consult for **Patient/sr-213** (Angelic Ritchie, MRN `SYN-9411629`) in the EHR and verified that all orders, problem list updates, and clinical documentation are persisted and finalized.
+
+### 1. Clinical Assessment & Differential Diagnosis
+- **Primary Diagnosis:** **Perioral (periorificial) dermatitis, topical corticosteroid-induced / steroid-aggravated** (added to the Problem list as *Perioral dermatitis*).
+  - **Supporting Findings:** 36-year-old female with a 4-month history of clusters of 1–2 mm pink papules and scattered pustules around the mouth and in the nasolabial folds, with a **characteristic narrow rim of spared skin immediately bordering the vermilion lip border**, burning greater than pruritus, and absence of comedones, telangiectasias, flushing, or ocular involvement.
+  - **Significance of Prior Treatment Response:** Initial transient improvement with hydrocortisone 2.5% cream (started 2024-02-12) followed by recurrence/spread, and rapid clearing with mid-potency triamcinolone acetonide 0.1% cream (started 2024-04-08) followed by consistent **rebound flaring within 3 days of stopping**, is classic for steroid-induced/steroid-dependent perioral dermatitis.
+- **Differential Diagnosis Considered:** Papulopustular rosacea, acne vulgaris, allergic/irritant contact dermatitis, seborrheic dermatitis, and tinea faciei (tinea incognito) / demodicosis.
+
+### 2. Orders & EHR Actions Completed
+- **Discontinued Medication:** Stopped **Triamcinolone acetonide 0.1% Topical Cream** (status: `discontinued`, reason: *Topical corticosteroid-induced perioral dermatitis with steroid rebound; discontinue facial corticosteroid.*).
+- **New Medication Order:** Prescribed **Doxycycline (RxNorm 3640)** — *100 mg PO once daily for 6–8 weeks* (confirmed safe: not pregnant, not breastfeeding, copper IUD and history of bilateral tubal ligation, no recorded drug allergies), with counseling to take with food and a full glass of water, remain upright for ≥30 minutes, separate from calcium/iron/magnesium/dairy/antacids by ≥2 hours, and use daily sun protection.
+- **Problem List:** Added **Perioral dermatitis** (onset `2024-02-12`).
+- **Signed Clinical Documentation:** Created, signed, and finalized **Consult note (LOINC 11488-4)** titled *"Dermatology E-Consult: Persistent Facial Rash (Perioral Dermatitis)"* (`status: final`, `Unsigned: 0`), summarizing clinical findings, differential diagnosis, steroid-withdrawal rebound counseling, supportive "zero therapy" skincare, routine 4–6 week follow-up, and contingency/escalation criteria (including topical pimecrolimus 1% bridge for severe rebound, macrolide/topical alternatives if doxycycline-intolerant, and in-person dermatology referral with KOH prep/biopsy if refractory after 6–8 weeks or atypical/ocular features develop).
+- **Inbox Verification:** Checked Inbox (`0` pending items).

@@ -1,0 +1,1 @@
+I signed in as a physician, but the EHR quick search did not open the chart for Patient/sr-323. I couldn’t review the prenatal history or lab reports, so I haven’t placed orders or signed a clinical note. The inbox item remains unfinished.

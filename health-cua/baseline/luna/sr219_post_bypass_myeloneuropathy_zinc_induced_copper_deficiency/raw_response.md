@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t complete the chart work: the patient search for `sr-219` returned no visible result, and I couldn’t access the patient’s chart to review records, place orders, or write a note. I did not mark the inbox item done.

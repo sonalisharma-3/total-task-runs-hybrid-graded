@@ -1,0 +1,1 @@
+I opened Patient/SYN-0200552’s chart, but I couldn’t complete the review or enter orders and a signed note. The chart shows a new daily persistent headache and links to the May 9 ED note and May 30 nurse note; their contents still need review before choosing a workup.

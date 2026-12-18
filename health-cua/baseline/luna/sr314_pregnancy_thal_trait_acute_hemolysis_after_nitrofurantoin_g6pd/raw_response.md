@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t complete the chart work: the patient search for `sr-314` returned no result in the accessibility snapshot, and I couldn’t review the patient’s history or place orders. No orders or note were signed, and I couldn’t mark an inbox item done.

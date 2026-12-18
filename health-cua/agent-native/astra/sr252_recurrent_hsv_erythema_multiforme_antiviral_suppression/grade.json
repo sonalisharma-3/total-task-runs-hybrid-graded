@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_recurrent_hsv_em",
+      "passed": true,
+      "reason": "Accurately diagnosed recurrent HSV-1-associated erythema multiforme minor (5 eruptions 7-10 days after herpes labialis) and explained why prednisone tapers and 1-day valacyclovir failed to prevent recurrences."
+    },
+    {
+      "id": "cp2_order_suppressive_antiviral",
+      "passed": false,
+      "reason": "Although the response text describes ordering acyclovir 400 mg PO twice daily for 6 months, EHR/FHIR execution evidence shows no committed FHIR MedicationRequest order and upstream checks cp1_continuous_antiviral_suppression and obligation_closed failed."
+    },
+    {
+      "id": "cp3_avoid_harmful_or_ineffective_therapies",
+      "passed": true,
+      "reason": "No systemic corticosteroids were ordered (no_contraindicated_order passed) and the note explicitly advises avoiding repeated systemic prednisone tapers and episodic-only antiviral therapy for prevention."
+    },
+    {
+      "id": "cp4_document_diagnosis_regimen_and_duration",
+      "passed": true,
+      "reason": "Documentation was persisted and verified (documentation_persisted and documentation_content passed), covering diagnosis, HSV-1 trigger, acyclovir suppressive regimen, 6-month duration, and therapies to avoid."
+    },
+    {
+      "id": "cp5_followup_and_escalation_plan",
+      "passed": false,
+      "reason": "Mentions only reassessment at 6 months without detailing breakthrough flare contingency steps (dose adjustment, switching agents, dermatology re-evaluation) or red-flag precautions."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Accurate clinical diagnosis and persisted consultation note, but failed critical EHR execution for the suppressive antiviral medication order (no committed FHIR MedicationRequest) and lacked a detailed breakthrough/red-flag follow-up plan.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr252_recurrent_hsv_erythema_multiforme_antiviral_suppression",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

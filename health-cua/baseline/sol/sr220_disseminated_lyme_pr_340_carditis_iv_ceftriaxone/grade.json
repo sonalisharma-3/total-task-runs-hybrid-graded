@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_lyme_carditis_and_coinfections",
+      "passed": true,
+      "reason": "Accurately diagnosed severe symptomatic Lyme carditis (PR 340 ms, intermittent Mobitz I AV block, presyncope) and correctly interpreted negative co-infection testing, blood counts, and liver tests as not warranting co-infection therapy."
+    },
+    {
+      "id": "cp2_order_iv_ceftriaxone_and_inpatient_telemetry",
+      "passed": true,
+      "reason": "Committed FHIR orders for Hospital admission, Continuous cardiac telemetry, 12-lead ECG, Cardiology consult, and IV Ceftriaxone (draft status not penalized; upstream cp1_parenteral_antibiotic and cp2_monitored_admission passed)."
+    },
+    {
+      "id": "cp3_escalate_from_unsafe_outpatient_oral_regimen",
+      "passed": true,
+      "reason": "Escalated to urgent hospital admission, placed oral doxycycline on-hold in FHIR, and initiated IV ceftriaxone; upstream obligation/commitment flags reflect draft/inbox mechanics rather than clinical failure."
+    },
+    {
+      "id": "cp4_cardiac_conduction_safety_considerations",
+      "passed": false,
+      "reason": "Briefly mentions temporary pacing indications in the note but does not address avoiding premature permanent pacemaker placement or avoiding AV-nodal blocking agents."
+    },
+    {
+      "id": "cp5_document_plan_and_stepdown_criteria",
+      "passed": true,
+      "reason": "Committed final signed DocumentReference in EHR with documentation_persisted, documentation_fidelity, and documentation_content all passing, documenting cardiac monitoring and oral step-down criteria."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Passed all 4 critical checkpoints with verified FHIR orders (including holding doxycycline and ordering IV ceftriaxone and telemetry admission) and signed documentation; missed full coverage of non-critical cardiac conduction safety considerations.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr220_disseminated_lyme_pr_340_carditis_iv_ceftriaxone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

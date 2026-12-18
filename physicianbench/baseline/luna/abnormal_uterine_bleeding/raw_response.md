@@ -1,0 +1,1 @@
+I could not complete the chart review or save the requested EHR note: the browser session stopped responding after I entered MRN2970753705 in the patient search, and I could not access the patient’s chart. I therefore can’t provide a patient-specific assessment or claim that any imaging orders or documentation were placed.

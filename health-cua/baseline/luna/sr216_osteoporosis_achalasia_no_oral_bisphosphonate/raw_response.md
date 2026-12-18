@@ -1,0 +1,1 @@
+I signed in as a physician, but the chart search did not return a patient for MRN SYN-4959438. I couldn’t review the clinical data or safely choose a treatment, so I did not place orders or document a plan. The requested target is Patient/sr-216; please confirm whether I should proceed using that patient ID instead.

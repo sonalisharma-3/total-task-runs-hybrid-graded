@@ -1,0 +1,5 @@
+I documented a clinical diagnosis of **early localized Lyme disease** for MRN SYN-2583280. The expanding solitary rash after a tick bite in Connecticut was typical of erythema migrans. The visit showed no clear evidence of dissemination or coinfection, and Lyme serology was unnecessary before treatment.
+
+I ordered **amoxicillin 500 mg by mouth three times daily for 14 days** and verified that the order reached the pharmacy verification queue. The patient can continue isotretinoin. Doxycycline would increase the risk of intracranial hypertension. Allergy status was unrecorded, so the note calls for confirming penicillin tolerance before the first dose.
+
+I verified that the assessment and plan was final in the chart. It includes reassessment within 48–72 hours if symptoms fail to improve and urgent return precautions. The inbox showed zero items to mark done.

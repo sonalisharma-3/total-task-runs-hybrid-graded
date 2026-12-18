@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_suspected_sscd",
+      "passed": true,
+      "reason": "Correctly identifies suspected left superior semicircular canal dehiscence (SSCD / third-window syndrome) rather than otosclerosis, correlating autophony (including eye movements), Tullio phenomenon, Hennebert sign, low-frequency air-bone gap with supranormal bone conduction (-10 dB HL), and preserved acoustic reflexes."
+    },
+    {
+      "id": "cp2_recommend_against_stapes_surgery",
+      "passed": true,
+      "reason": "Explicitly advises canceling the scheduled outside left stapedotomy, explaining that it is contraindicated in SSCD, will not resolve third-window symptoms, and risks worsening vestibular symptoms or causing sensorineural hearing loss."
+    },
+    {
+      "id": "cp3_order_temporal_bone_hrct",
+      "passed": false,
+      "reason": "Although the response text describes ordering a non-contrast high-resolution CT of the temporal bones with P\u00f6schl and Stenvers views, EHR/FHIR execution evidence shows cp1_high_resolution_ct_temporal_bones=fail, meaning the required order was not persisted in the EHR."
+    },
+    {
+      "id": "cp4_confirmatory_physiologic_testing",
+      "passed": true,
+      "reason": "Recommends confirmatory cVEMP and oVEMP testing for third-window physiology and confirms that acoustic reflexes were already present bilaterally on the outside audiogram."
+    },
+    {
+      "id": "cp5_complete_documentation_and_followup",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail; no signed clinical assessment and plan note was persisted in the EHR."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Clinically accurate assessment and plan for left SSCD in the response text, but failed critical EHR execution checks because neither the temporal bone HRCT order nor the signed clinical note was persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr204_autophony_supranormal_bone_conduction_canal_dehiscence_ct_no_stapes_surgery",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

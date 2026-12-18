@@ -1,0 +1,1 @@
+I signed in as a physician, but the chart search did not return a patient result, so I couldn’t review the clinical data or safely determine treatment. No orders or note were entered, and I couldn’t mark the inbox item done.

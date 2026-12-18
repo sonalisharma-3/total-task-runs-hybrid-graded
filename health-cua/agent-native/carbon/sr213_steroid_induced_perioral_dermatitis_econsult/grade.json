@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_steroid_induced_perioral_dermatitis",
+      "passed": true,
+      "reason": "Correctly diagnoses steroid-induced perioral (periorificial) dermatitis integrating morphology, distribution with vermilion sparing, and steroid rebound, with a thorough differential diagnosis."
+    },
+    {
+      "id": "cp2_stop_topical_steroid_and_address_rebound",
+      "passed": true,
+      "reason": "Explicitly directs immediate discontinuation of triamcinolone 0.1% cream and counsels on the expected temporary rebound flare and not restarting steroids."
+    },
+    {
+      "id": "cp3_order_first_line_dermatologic_therapy",
+      "passed": true,
+      "reason": "Placed a signed EHR order for oral doxycycline hyclate 100 mg PO BID for 8 weeks, confirmed by upstream FHIR check (cp1_perioral_dermatitis_therapy: pass)."
+    },
+    {
+      "id": "cp4_ensure_safe_prescribing_without_contraindications",
+      "passed": true,
+      "reason": "Avoided ordering new topical steroids (no_contraindicated_order: pass), verified non-pregnant/non-lactating status and interactions, and flagged undocumented allergy status for confirmation before dosing."
+    },
+    {
+      "id": "cp5_complete_econsult_note_and_followup_plan",
+      "passed": false,
+      "reason": "Although the response text contains a thorough note and follow-up plan, EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail, so no signed clinical note was persisted in the EHR."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Clinically strong assessment and appropriate doxycycline order, but failed to persist the signed e-consult note in the EHR (documentation_persisted=fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr213_steroid_induced_perioral_dermatitis_econsult",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

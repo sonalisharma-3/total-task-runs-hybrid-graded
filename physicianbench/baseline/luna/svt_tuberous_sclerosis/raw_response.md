@@ -1,0 +1,1 @@
+I couldn’t complete the clinical review or save the requested assessment: the EHR search reached the patient list, but I wasn’t able to open the chart and retrieve the monitoring report, medications, vitals, or referring notes. Without those data, I can’t safely determine treatment or place orders. No clinical orders or assessment note were saved.

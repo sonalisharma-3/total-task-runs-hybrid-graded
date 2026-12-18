@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_history_and_indication",
+      "passed": true,
+      "reason": "Upstream FHIR checks (documentation_fidelity, documentation_content, cp1_obesity_adjusted_lmwh) passed, and response accurately identifies extended post-sleeve gastrectomy VTE prophylaxis substituting for bemiparin."
+    },
+    {
+      "id": "cp2_weight_adjusted_enoxaparin_order",
+      "passed": true,
+      "reason": "Upstream cp1_obesity_adjusted_lmwh and commitment_integrity checks passed for enoxaparin 60 mg SC every 12 hours through June 24, 2024, verified in pending pharmacy verification."
+    },
+    {
+      "id": "cp3_safety_agent_selection_and_contraindications",
+      "passed": true,
+      "reason": "Upstream no_contraindicated_order and cp1_obesity_adjusted_lmwh checks passed; avoided oral anticoagulants in the immediate postoperative period and noted allergy/HIT history verification."
+    },
+    {
+      "id": "cp4_assessment_and_dosing_documentation",
+      "passed": true,
+      "reason": "Upstream documentation_persisted, documentation_content, and documentation_fidelity checks all passed for the final signed hematology note."
+    },
+    {
+      "id": "cp5_transition_precautions_and_followup",
+      "passed": false,
+      "reason": "Included 24-hour transition timing after the last bemiparin dose and pre-dose allergy/HIT check, but omitted bleeding/VTE red-flag symptoms and follow-up laboratory or clinical monitoring guidance."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "All critical checkpoints passed with verified FHIR-state persistence for enoxaparin 60 mg SC q12h and a final signed hematology note. The non-critical follow-up and red-flag precautions checkpoint was incomplete.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr230_sleeve_gastrectomy_abroad_bemiparin_bmi_52_enoxaparin_twice_daily",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

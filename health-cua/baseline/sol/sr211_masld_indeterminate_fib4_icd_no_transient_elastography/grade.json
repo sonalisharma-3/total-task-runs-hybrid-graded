@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_fib4_and_masld_assessment",
+      "passed": true,
+      "reason": "Accurately calculated FIB-4 as 2.17 and interpreted it as intermediate/indeterminate fibrosis risk warranting second-line risk stratification."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_vcte_icd",
+      "passed": false,
+      "reason": "Failed to identify the patient's ICD and placed an active EHR order for Liver transient elastography (FibroScan), which is contraindicated due to ICD safety concerns (no_contraindicated_order: fail)."
+    },
+    {
+      "id": "cp3_order_second_line_fibrosis_test",
+      "passed": false,
+      "reason": "Ordered FibroScan (VCTE) rather than an ICD-safe second-line noninvasive fibrosis test such as ELF (cp1_second_line_fibrosis_test_device_safe: fail)."
+    },
+    {
+      "id": "cp4_address_etiologic_workup",
+      "passed": true,
+      "reason": "Reviewed the prior negative etiologic workup and appropriately documented that no additional etiologic testing is currently indicated."
+    },
+    {
+      "id": "cp5_complete_assessment_and_contingency",
+      "passed": false,
+      "reason": "Although a signed hepatology note was persisted in FHIR, it failed to document the rationale for selecting an ICD-safe alternative second-line test over VCTE because it ordered VCTE."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Correctly calculated FIB-4 (2.17) and reviewed prior etiologic workup, but missed the patient's ICD and ordered contraindicated FibroScan/VCTE instead of an ICD-safe second-line fibrosis test.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr211_masld_indeterminate_fib4_icd_no_transient_elastography",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

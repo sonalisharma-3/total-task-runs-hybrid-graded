@@ -1,0 +1,1 @@
+I was able to open the patient’s chart, but I did not complete the requested lab review, place orders, or save a clinical assessment note. I can’t claim those EHR actions were completed.

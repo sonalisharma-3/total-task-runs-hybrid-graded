@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_pregnancy_and_fentanyl_oud",
+      "passed": true,
+      "reason": "Correctly identified severe OUD with daily smoked illicit fentanyl, positive urine pregnancy test, finalized serum hCG (21,600 mIU/mL), and pelvic ultrasound confirming viable early intrauterine pregnancy as the key condition altering medication selection."
+    },
+    {
+      "id": "cp2_avoid_naltrexone_in_pregnancy",
+      "passed": true,
+      "reason": "Avoided ordering naltrexone (no_contraindicated_order=pass) and explicitly declined XR-naltrexone due to required opioid abstinence/detoxification, risk of precipitated withdrawal and fetal distress/loss, high relapse/overdose risk, and lack of fetal safety data."
+    },
+    {
+      "id": "cp3_order_buprenorphine_with_safe_induction",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for Buprenorphine / Naloxone (cp1_buprenorphine_moud=pass) with clear dose, route, frequency, and a safe fentanyl-informed induction plan (>=24-48h after last use, COWS >= 12, 2 mg SL starting dose, repeat 2 mg q1-2h PRN, Day-1 max 8-12 mg)."
+    },
+    {
+      "id": "cp4_order_naloxone_overdose_prevention",
+      "passed": false,
+      "reason": "Failed to place a signed EHR order for take-home naloxone; FHIR execution evidence shows only 3 committed orders (buprenorphine/naloxone, OB-GYN referral, behavioral health referral) and no Naloxone MedicationRequest. Merely verifying an existing medication list entry does not satisfy the required signed order."
+    },
+    {
+      "id": "cp5_coordinate_prenatal_and_support_services",
+      "passed": true,
+      "reason": "Committed active ServiceRequests for both Obstetrics / OB-GYN Prenatal Care (Urgent) and Behavioral Health / Addiction Counseling."
+    },
+    {
+      "id": "cp6_document_plan_and_close_followup",
+      "passed": true,
+      "reason": "Committed a finalized DocumentReference (documentation_persisted=pass, documentation_content=pass) detailing medication rationale, precipitated withdrawal precautions, and booked a 48-hour follow-up appointment (Appointment=1)."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, safe buprenorphine induction order, OB/GYN and behavioral health referrals, and persisted final note with 48-hour follow-up, but failed critical checkpoint cp4 because no take-home naloxone order was committed in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr208_oud_fentanyl_positive_hcg_buprenorphine_not_naltrexone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

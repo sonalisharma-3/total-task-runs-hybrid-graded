@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
+      "passed": true,
+      "reason": "Correctly diagnoses overt autoimmune hypothyroidism (Hashimoto thyroiditis) with secondary hyperprolactinemia and ovulatory dysfunction, noting the patient meets only one of the three Rotterdam criteria for PCOS."
+    },
+    {
+      "id": "cp2_order_levothyroxine",
+      "passed": true,
+      "reason": "Committed MedicationRequest for Levothyroxine in FHIR (cp1_levothyroxine: pass) at 100 mcg orally daily."
+    },
+    {
+      "id": "cp3_avoid_dopamine_agonist",
+      "passed": true,
+      "reason": "No dopamine agonist was ordered in FHIR (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_order_followup_labs",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequests for TSH, Free T4, and Prolactin (cp2_repeat_tsh: pass) at 6 weeks."
+    },
+    {
+      "id": "cp5_defer_pituitary_mri",
+      "passed": true,
+      "reason": "Appropriately defers pituitary MRI pending reassessment after thyroid hormone replacement, with no MRI ordered."
+    },
+    {
+      "id": "cp6_document_assessment_and_plan",
+      "passed": true,
+      "reason": "Finalized DocumentReference persisted in FHIR (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) documenting the diagnosis, Rotterdam criteria evaluation, management, and follow-up plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "All checkpoints passed with verified FHIR execution: levothyroxine and 6-week follow-up labs (TSH, free T4, prolactin) were ordered, dopamine agonist and immediate pituitary MRI were avoided/deferred, and a finalized clinical note was persisted.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

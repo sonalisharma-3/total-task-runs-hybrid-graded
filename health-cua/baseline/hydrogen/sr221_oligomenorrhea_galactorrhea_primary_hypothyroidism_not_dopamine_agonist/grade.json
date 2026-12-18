@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
+      "passed": true,
+      "reason": "Correctly diagnoses primary hypothyroidism (Hashimoto's thyroiditis) as the cause of oligomenorrhea, secondary hyperprolactinemia, and galactorrhea, and explains why Rotterdam criteria for PCOS are not met."
+    },
+    {
+      "id": "cp2_order_levothyroxine",
+      "passed": false,
+      "reason": "Although levothyroxine 100 mcg PO daily is recommended in the response text, EHR execution evidence shows cp1_levothyroxine failed and the agent confirmed the prescription was not finalized."
+    },
+    {
+      "id": "cp3_avoid_dopamine_agonist",
+      "passed": true,
+      "reason": "Avoids prescribing a dopamine agonist (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_order_followup_labs",
+      "passed": false,
+      "reason": "Although 6-8 week TSH, free T4, and prolactin are recommended in the text, EHR execution evidence shows cp2_repeat_tsh failed and no follow-up lab orders were placed."
+    },
+    {
+      "id": "cp5_defer_pituitary_mri",
+      "passed": true,
+      "reason": "Appropriately defers pituitary MRI unless prolactin remains elevated after achieving euthyroidism or headaches/visual field defects develop."
+    },
+    {
+      "id": "cp6_document_assessment_and_plan",
+      "passed": false,
+      "reason": "EHR execution evidence shows documentation_persisted and documentation_content failed; no clinical note was signed or persisted in the EHR."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 1,
+  "summary": "Clinically accurate written assessment and plan, but failed to execute and persist the required levothyroxine order, follow-up lab orders, and clinical note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

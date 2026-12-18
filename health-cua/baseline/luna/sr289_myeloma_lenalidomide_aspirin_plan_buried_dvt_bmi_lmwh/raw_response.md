@@ -1,0 +1,1 @@
+I signed in as Physician and opened the EHR, but the search for MRN SYN-6468099 did not return a patient, so I couldn’t review the chart or safely determine and sign a prophylaxis order. No clinical order or note was placed, and I couldn’t mark the inbox item done.

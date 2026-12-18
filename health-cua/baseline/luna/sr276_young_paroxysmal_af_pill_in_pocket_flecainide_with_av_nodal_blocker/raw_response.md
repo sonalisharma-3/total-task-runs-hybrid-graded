@@ -1,0 +1,1 @@
+I opened Patient SYN-3902729 (sr-276), but I wasn’t able to review the episode details, enter signed orders, or create a signed assessment note. No changes were made, and I did not mark an inbox item done.

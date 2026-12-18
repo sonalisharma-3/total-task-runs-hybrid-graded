@@ -1,0 +1,23 @@
+## Chronic cough evaluation and plan
+
+**July 24, 2022 · MRN4404414916 · Family medicine**
+
+**Assessment.** This 62-year-old woman has approximately four weeks of dry cough following a household respiratory illness. The cough is worse at night and has caused two weeks of throat irritation and one episode of post-tussive vomiting. Earlier in the illness she described congestion, maxillary pain and postnasal drainage that triggered coughing. She now denies drainage, heartburn, regurgitation, wheezing, dyspnea, chest pain and fever. She has never smoked or vaped, has no known asthma and takes no listed ACE inhibitor. Oxygen saturation was 98%, pulse 65, and lungs were clear. COVID testing was negative. Although the problem list calls this chronic cough, the reported duration is currently subacute.
+
+**Postinfectious cough with an upper airway contribution is most likely.** The earlier drainage-triggered cough and inflamed nasal turbinates support rhinitis. An allergic component is possible, although she has no established seasonal allergy history. Cough persisted after amoxicillin-clavulanate June 30–July 7 and doxycycline July 8–15. Nasal spray, Mucinex DM and lozenges provided little relief. She also tried saline irrigation and intermittent cetirizine. Albuterol and codeine-guaifenesin are listed, with no documented sustained benefit. The clinical course, normal oxygenation and clear examination make active pneumonia less likely. Further empiric antibiotics are unwarranted. Erythromycin caused rash and pruritus.
+
+**Imaging requires reconciliation.** The EHR lists completed two-view chest radiograph entries on July 22–23 and a diagnosis of “other nonspecific abnormal finding of lung field.” The imaging tab contained no report, and the procedure entries did not establish the finding, its location or the radiologist’s recommendation. Retrieve the signed report promptly and compare with prior films. A focal or suspicious finding would change the plan and warrants directed follow-up without waiting for the empiric trials to finish. Clarify the charted history of malignancy when interpreting the films.
+
+### Stepwise management
+
+1. **Treat the upper airway first.** I placed an EHR order for fluticasone propionate 50 mcg/spray, two sprays in each nostril once daily for four weeks. The order entered the pharmacy verification queue. Use saline irrigation first and aim the spray away from the septum. If sneezing, itching or other allergic symptoms recur, resume cetirizine 10 mg daily. The previously prescribed nasal ipratropium may help if watery drainage returns. Track nighttime awakenings and cough frequency. Reassess in **2–4 weeks**, sooner if symptoms worsen.
+
+2. **If cough persists, evaluate for cough-variant asthma.** Check adherence and spray technique, review the chest radiology report and obtain spirometry before and after bronchodilator. Nocturnal cough can be the sole asthma symptom even with clear lungs. If suspicion remains, consider a 2–4-week inhaled corticosteroid trial, such as budesonide 200 mcg twice daily with mouth rinsing. Record the response and discontinue an ineffective trial. If spirometry is normal and the diagnosis remains uncertain, consider bronchoprovocation testing.
+
+3. **Assess for reflux according to symptoms.** Ask whether coughing follows meals or lying down. If that pattern occurs, avoid meals for three hours before bed and elevate the head of the bed. If heartburn or regurgitation develops, consider omeprazole 20 mg daily before breakfast for eight weeks, then reassess. With isolated cough and no typical reflux symptoms, consider objective reflux testing before prolonged acid suppression. Introduce drug trials sequentially so the response can be interpreted.
+
+4. **Escalate for persistence or concerning findings.** If cough reaches eight weeks despite directed treatment, refer to pulmonology for full pulmonary function testing and consideration of cough-variant asthma, eosinophilic bronchitis or structural lung disease. If the radiograph report cannot be recovered and symptoms persist, obtain PA and lateral chest films. Consider chest CT for an abnormal or unresolved radiographic finding or unexplained refractory cough. Persistent sinonasal or laryngeal symptoms warrant ENT evaluation. Recurrent coughing fits with post-tussive vomiting should also prompt reassessment for pertussis and relevant exposures.
+
+**Return precautions.** Seek prompt assessment for hemoptysis, recurrent fever, weight loss or worsening breathlessness. Severe dyspnea, hypoxemia or acute chest pain warrants emergency evaluation.
+
+I signed the assessment and sequential treatment plan in the EHR. The chest radiograph interpretation remains unverified.

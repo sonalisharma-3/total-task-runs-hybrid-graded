@@ -1,0 +1,1 @@
+I signed in as Physician, but the patient search did not open a chart, so I couldn’t review the referral or history, place signed orders, or document the assessment. No clinical work was completed.

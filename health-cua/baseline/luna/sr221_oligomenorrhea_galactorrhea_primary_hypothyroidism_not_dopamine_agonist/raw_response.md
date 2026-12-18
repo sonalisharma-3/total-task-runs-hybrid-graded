@@ -1,0 +1,1 @@
+I opened Patient SYN-2252745’s chart, but the task was interrupted before I could review the menstrual history, labs, or imaging, or enter and sign orders and a note. No clinical work has been completed.

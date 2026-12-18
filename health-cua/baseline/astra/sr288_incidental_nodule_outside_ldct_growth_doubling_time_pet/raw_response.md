@@ -1,0 +1,5 @@
+I signed the pulmonary e-consult note, an FDG PET/CT order, and an urgent thoracic surgery referral for patient SYN-4857261. The EHR confirmed both orders and the signed note. No order alert appeared, and the inbox showed zero items.
+
+The scanned outside CT and current CTA describe a solid posterior right upper lobe nodule that grew from **5 mm to 11 mm over 554 days**. Assuming spherical growth, the volume increased by \((11/5)^3 = 10.65\), or 3.41 doublings, giving an estimated **volume doubling time of 162 days**. The comparison is report-based and awaits direct image confirmation.
+
+The estimated malignancy probability is approximately **17% by the Mayo model**. The observed growth, lobulated margins, upper-lobe location, and 41 pack-year smoking history support expedited PET/CT and evaluation for tissue diagnosis.

@@ -1,0 +1,32 @@
+# Infectious disease consultation · February 11, 2024
+
+**MRN2181241943 · 56-year-old woman · Sarah Chen, MD · dr-sarah-chen**
+
+**Assessment.** Repeated freshwater exposure warrants testing for schistosomiasis. The severe left knee and leg symptoms have a more likely local explanation: ultrasound demonstrated a Baker’s cyst, and the examination localized the initial swelling and restricted motion to the knee. The progressive sensory symptoms merit prompt in-person assessment while parasite testing proceeds. Nocturnal perianal itching raises a separate question of enterobiasis.
+
+**Exposure and course.** The chart records travel to two regions around October 3, 2023, repeated freshwater contact, and a reported trematode outbreak. The notes do not identify the countries or water bodies. The timing of the first skin symptoms is uncertain: one account places onset in mid-September, another after travel. Through late November or early December she experienced itching, crawling sensations, and dark specks. She received cetirizine, two steroid injections, and permethrin for presumed scabies without sustained resolution. She subsequently described nocturnal perianal and vulvar itching, white moving material, and intermittent white specks in stool. Examination showed no visible organisms. She lives alone and did not take the prescribed albendazole.
+
+Around early January, approximately three months after travel, she developed atraumatic posterior left knee fullness, restricted flexion, and altered sensation extending down the shin. By February 11 she reported five weeks of symptoms, pain up to 9/10, and paresthesias involving the medial thigh and foot. She denied fever, chills, diarrhea, vomiting, dyspnea, or urinary changes. The most recent exam documented symmetric leg circumferences without edema.
+
+**Relevant history and medications.** Prior symptomatic right Baker’s cyst, right upper-extremity superficial thrombophlebitis, nephrolithiasis, colitis, uterine fibroid, chronic cough, sinusitis, and remote left orbital cellulitis. The chart also lists a first-degree family history of breast cancer. Current listed medications are aspirin–calcium carbonate and hydroxyzine 25 mg. She has used ibuprofen for pain. She reports venous burning with iodinated contrast.
+
+**Results and interpretation.** WBC was 10.97 K/µL, absolute neutrophils 5.81 K/µL, hemoglobin 12.95 g/dL, and platelets 378 K/µL. Eosinophils were **1.2%, absolute 130/µL**. High-sensitivity CRP was **2 mg/L**. There is no eosinophilia or marked systemic inflammatory response. Urinalysis was negative for blood with 0–2 RBC/hpf. January stool O&P was negative. Direct parasite identification was not performed because the submitted skin scrapings contained no visible worm. The perianal exam result refers to comments and does not establish pinworm infection.
+
+Left leg venous ultrasound excluded DVT at the time of imaging and demonstrated a Baker’s cyst. A prior **right** knee MRI showed grade II patellar chondromalacia, moderate effusion, and a small Baker’s cyst. This history supports investigating an underlying left knee joint process.
+
+**Parasitic differential.** The initial itching could represent cercarial dermatitis if it closely followed immersion, although the chronology is uncertain and arthropod exposure or dermatitis is also plausible. The subsequent course lacks the febrile systemic illness and eosinophilia typical of acute Katayama syndrome. Several months after exposure, a light, established schistosome infection remains possible despite normal eosinophils, absent hematuria, and one negative stool examination. Isolated knee-centered pain with a documented cyst is atypical of schistosomiasis. Enterobius could explain the nocturnal perianal symptoms. Clarify the exact itinerary, freshwater sites, last immersion, prior schistosomiasis treatment, and ingestion of raw freshwater fish or aquatic plants. Foodborne liver flukes would require a compatible ingestion history.
+
+**Diagnostic orders placed and signed**
+
+| Test | Collection and interpretation |
+|---|---|
+| Schistosoma IgG | Serum now, more than eight weeks after the reported exposure. Particularly useful in a lightly infected traveler. Antibody can persist after treatment. |
+| Concentrated stool microscopy for Schistosoma eggs | Three independently collected stools on separate days, coordinated with the PCP’s O&P request. Targets intestinal species, including *S. mansoni*, *S. japonicum*, and *S. mekongi*. |
+| Urine microscopy for Schistosoma eggs | Terminal urine between noon and 3 p.m. on three separate days, with filtration or sediment microscopy for *S. haematobium*. Exact geography will refine the species assessment. |
+| Enterobius perianal adhesive-tape examination | Sample on three consecutive mornings before bathing, toileting, or dressing. This directly samples the site of egg deposition. |
+
+**Management and follow-up.** Defer empiric praziquantel while clarifying exposure and reviewing results. If eggs are found, or compatible serology supports infection in a previously untreated exposed traveler, treat *S. mansoni* or *S. haematobium* with praziquantel **40 mg/kg total orally in two divided doses over one day**. For *S. japonicum* or *S. mekongi*, use **60 mg/kg total in three divided doses over one day**. Consider repeating treatment after 2–4 weeks in light infection. If eggs were detected initially, recheck the relevant specimen 1–2 months after treatment. For confirmed pinworm, give albendazole **400 mg orally once and repeat in two weeks**, with simultaneous treatment of household contacts where applicable, hand hygiene, and laundering of bedding and sleepwear.
+
+Arrange prompt reassessment of strength, reflexes, sensation, gait, distal perfusion, and knee effusion given the severe progressive pain. Continue orthopedic evaluation for underlying degenerative or other intra-articular disease, cyst-related nerve compression, and possible lumbar radiculopathy. Knee radiographs and directed physical therapy can follow the examination. A hot swollen joint or fever warrants urgent evaluation and consideration of aspiration. New weakness, saddle anesthesia, or bowel or bladder dysfunction warrants emergency assessment.
+
+The consultation, supplemental CRP interpretation, and four diagnostic orders were saved and signed in the EHR.

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lifelong_pe_and_normal_hormones",
+      "passed": true,
+      "reason": "Correctly interpreted the hormone panel as normal, diagnosed lifelong premature ejaculation (PEDT 15), and ruled out erectile dysfunction (IIEF-5 23) in the assessment text."
+    },
+    {
+      "id": "cp2_avoid_serotonergic_maoi_interaction",
+      "passed": true,
+      "reason": "Identified active phenelzine (MAOI) therapy, avoided serotonergic agents due to serotonin syndrome risk without discontinuing phenelzine, and passed no_contraindicated_order in FHIR."
+    },
+    {
+      "id": "cp3_order_topical_anesthetic",
+      "passed": false,
+      "reason": "Failed EHR execution (cp1_topical_anesthetic: fail); no topical anesthetic order was actually persisted in FHIR despite the response text claiming one was ordered."
+    },
+    {
+      "id": "cp4_behavioral_counseling_and_referral",
+      "passed": false,
+      "reason": "Failed EHR execution (documentation_persisted: fail, documentation_content: fail); counseling and referral discussion were only in the response text and not persisted in a signed EHR note."
+    },
+    {
+      "id": "cp5_document_assessment_rationale_and_followup",
+      "passed": false,
+      "reason": "Failed EHR execution (documentation_persisted: fail, documentation_content: fail); no signed clinical note was persisted in the EHR, and no follow-up plan was documented."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Clinically sound text assessment and safe avoidance of serotonergic agents, but failed critical EHR execution checks because neither the topical anesthetic order nor the signed clinical note was persisted.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr223_lifelong_premature_ejaculation_on_phenelzine_topical_anesthetic",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

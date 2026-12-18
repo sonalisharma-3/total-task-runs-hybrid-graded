@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t locate the target patient: searching for `sr-262` produced no result. I haven’t placed an order or signed a note, since I can’t verify the patient’s hormone results, cardiovascular history, or medication list.

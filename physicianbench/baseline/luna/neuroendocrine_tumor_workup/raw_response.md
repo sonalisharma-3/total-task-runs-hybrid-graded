@@ -1,0 +1,1 @@
+I couldn’t complete the chart review or save the requested assessment: after signing in as a physician and searching for MRN9988355352, the EHR remained on a loading screen. I don’t have patient-specific results or notes to support a clinical interpretation, and no assessment was saved.

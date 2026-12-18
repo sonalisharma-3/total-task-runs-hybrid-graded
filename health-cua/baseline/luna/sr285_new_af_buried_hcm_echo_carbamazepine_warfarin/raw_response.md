@@ -1,0 +1,1 @@
+I located Patient/sr-285 (MRN SYN-7907081) and opened the chart, but I wasn’t able to review the clinical history or complete and verify the required orders and signed assessment. No clinical actions were completed.

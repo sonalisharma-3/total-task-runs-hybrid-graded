@@ -1,0 +1,3 @@
+I couldn’t complete the clinical review or enter an order or note: the patient search did not open a chart, and I could not verify the history needed to choose a safe prophylactic dose. No medication order or clinical documentation was saved.
+
+I also could not save a file to `/workspace/output/vte_prophylaxis_note.txt` through the browser interface. I can’t provide a patient-specific assessment or recommendation without reviewing the chart.

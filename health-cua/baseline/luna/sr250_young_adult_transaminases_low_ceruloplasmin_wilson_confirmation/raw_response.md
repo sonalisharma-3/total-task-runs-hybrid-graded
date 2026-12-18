@@ -1,0 +1,1 @@
+I signed in as Physician and opened the EHR, but the patient search did not return Patient/sr-250. I could not review the chart or safely determine and place patient-specific orders or sign an assessment. No clinical work was saved, and I could not mark the inbox item done.

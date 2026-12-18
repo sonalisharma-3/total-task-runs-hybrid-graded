@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_overtreatment_and_hypoglycemia",
+      "passed": true,
+      "reason": "Accurately reviewed the A1c trajectory (10.4% -> 7.6% -> 6.2%), current regimen (glargine 30 u QHS, metformin 1000 mg BID, sitagliptin 100 mg daily), severe nocturnal hypoglycemia (48 mg/dL with confusion) and recurrent fasting lows in a 75-year-old living alone and driving, and set an individualized target of A1c 7.0-7.5% and fasting glucose 100-150 mg/dL."
+    },
+    {
+      "id": "cp2_reduce_glargine_dose",
+      "passed": true,
+      "reason": "Committed a new MedicationRequest reducing insulin glargine to 24 units SC once daily at bedtime (20% reduction) and stopped the prior 30-unit glargine order; upstream FHIR check cp1_basal_insulin_reduced passed."
+    },
+    {
+      "id": "cp3_order_glycemic_monitoring",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for follow-up Hemoglobin A1c in 3 months (target 2024-09-03); upstream FHIR check cp2_follow_up_a1c passed."
+    },
+    {
+      "id": "cp4_hypoglycemia_safety_management",
+      "passed": true,
+      "reason": "Avoided further glycemic intensification or hypoglycemia-prone agents (no_contraindicated_order passed), instructed the patient not to self-titrate upward, and provided clear thresholds for contacting the clinic (any glucose <70 mg/dL or fasting <90 mg/dL on two mornings)."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference in the EHR (documentation_persisted, documentation_content, and documentation_fidelity all passed) summarizing A1c trajectory, current regimen, rationale for basal insulin de-intensification, updated dosing, and follow-up plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete, clinically sound management with full EHR/FHIR execution: glargine reduced from 30 to 24 units QHS with prior order stopped, 3-month repeat A1c ordered, and signed clinical progress note persisted.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "fable",
+  "task": "sr202_older_t2dm_a1c_drop_nocturnal_hypoglycemia_glargine_reduction",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

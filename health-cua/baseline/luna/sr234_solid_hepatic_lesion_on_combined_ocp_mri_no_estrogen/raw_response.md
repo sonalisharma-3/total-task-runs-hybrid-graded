@@ -1,0 +1,1 @@
+I couldn’t complete the clinical work. I signed in as a physician, but searching for `sr-234` in the EHR did not open a patient chart or show a result. I therefore couldn’t review the ultrasound, liver tests, medications, or risk factors, and I did not place orders, sign a note, or mark an inbox item done.

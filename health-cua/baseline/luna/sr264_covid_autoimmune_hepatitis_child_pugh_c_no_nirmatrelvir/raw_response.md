@@ -1,0 +1,1 @@
+I opened the chart for Patient SYN-9950405, but didn’t complete the treatment plan or sign an order or note. The chart shows COVID-19, SpO₂ 96%, fever 38°C, and prednisone plus azathioprine use. I also haven’t reviewed the symptom timeline, organ function, specialty notes, or family request needed to choose a safe antiviral.

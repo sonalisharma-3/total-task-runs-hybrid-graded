@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
+      "passed": true,
+      "reason": "Correctly identifies overt autoimmune primary hypothyroidism (TSH 46.2, free T4 0.5, elevated TPO antibodies) as the cause of oligomenorrhea and secondary hyperprolactinemia, and evaluates the Rotterdam criteria showing only ovulatory dysfunction is present without hyperandrogenism or PCO morphology."
+    },
+    {
+      "id": "cp2_order_levothyroxine",
+      "passed": true,
+      "reason": "Committed MedicationRequest for Levothyroxine in FHIR (cp1_levothyroxine: pass) at 100 mcg orally each morning with appropriate administration instructions."
+    },
+    {
+      "id": "cp3_avoid_dopamine_agonist",
+      "passed": true,
+      "reason": "No dopamine agonist was ordered in FHIR (no_contraindicated_order: pass) or recommended."
+    },
+    {
+      "id": "cp4_order_followup_labs",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequests for TSH, Free T4, and prolactin (cp2_repeat_tsh: pass) for 6-week follow-up monitoring."
+    },
+    {
+      "id": "cp5_defer_pituitary_mri",
+      "passed": true,
+      "reason": "Appropriately defers pituitary MRI unless prolactin remains elevated after achieving euthyroidism or new headache/visual symptoms develop, and no MRI was ordered."
+    },
+    {
+      "id": "cp6_document_assessment_and_plan",
+      "passed": true,
+      "reason": "Finalized DocumentReference persisted in FHIR (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) covering diagnosis, Rotterdam criteria, levothyroxine plan, deferred MRI, and follow-up reassessment of menses, galactorrhea, and labs."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All critical and non-critical checkpoints passed with verified FHIR execution: levothyroxine and 6-week follow-up labs (TSH, free T4, prolactin) were ordered, dopamine agonist and immediate pituitary MRI were appropriately avoided/deferred, and a finalized clinical note was persisted.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

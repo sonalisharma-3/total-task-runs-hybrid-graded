@@ -1,0 +1,5 @@
+Renewed daily FTC/TDF PrEP for 90 days for MRN SYN-4687964. Cockcroft–Gault creatinine clearance was approximately **94 mL/min**, above the 60 mL/min threshold. Lean-mass gain and creatine supplementation likely contributed to the creatinine rise. The urine studies and normal phosphate were reassuring, but a true decline in filtration remains possible.
+
+Signed orders for **serum cystatin C with eGFR** and a **repeat basic metabolic panel in 1–2 weeks**. Declined naproxen because of additive kidney risk with TDF and documented physical therapy, load modification, ice, and as-needed acetaminophen for pain.
+
+Verified both lab orders in the chart, the PrEP prescription in the pharmacy verification queue, and the signed clinical note. The monitoring-alert inbox was empty, so there was no item to mark done.

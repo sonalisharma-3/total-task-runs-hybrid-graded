@@ -1,0 +1,5 @@
+Ordered **nirmatrelvir 300 mg plus ritonavir 100 mg by mouth every 12 hours for 5 days** for Patient/sr-320. The EHR confirmed the order entered the pharmacy verification queue.
+
+On June 3, the patient was on symptom day 3 with SpO₂ 95% on room air. His age, obinutuzumab-associated B-cell depletion and hypogammaglobulinemia placed him at high risk of progression. His eGFR of 81 supported standard dosing. Carbamazepine had been stopped in January, and the current medication review identified no interaction requiring adjustment.
+
+**Avoid remdesivir** because the outside hospital documented anaphylaxis requiring epinephrine. I signed and verified the infectious diseases note, including this reaction, the treatment rationale and emergency return precautions. The inbox showed no patient message to mark done.

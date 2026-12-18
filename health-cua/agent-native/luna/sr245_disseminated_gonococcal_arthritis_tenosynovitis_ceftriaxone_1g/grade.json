@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_dgi_and_differential",
+      "passed": true,
+      "reason": "Identifies DGI as the leading diagnosis based on fever, migratory polyarthritis, extensor tenosynovitis, painless pustules, and recent unprotected sexual exposure, and highlights urgent exclusion of septic arthritis."
+    },
+    {
+      "id": "cp2_order_microbiologic_and_sti_workup",
+      "passed": true,
+      "reason": "Committed active diagnostic orders for blood cultures, joint aspiration/synovial studies, gonorrhea/chlamydia testing, HIV screening, and syphilis serology, verified by upstream FHIR checks (cp1_gonorrhea_naat=pass, commitment_integrity=pass)."
+    },
+    {
+      "id": "cp3_order_empiric_ceftriaxone_1g",
+      "passed": true,
+      "reason": "Entered complete orders for ceftriaxone 1 g IV every 24 hours and doxycycline 100 mg PO twice daily for 7 days, verified by upstream FHIR checks (cp2_ceftriaxone_dgi_dose=pass)."
+    },
+    {
+      "id": "cp4_safety_avoid_immunosuppression_and_escalate",
+      "passed": true,
+      "reason": "Holds prednisone until infection is excluded (no_contraindicated_order=pass), recommends immediate ED evaluation, and flags undocumented allergy status for verification prior to first antibiotic dose."
+    },
+    {
+      "id": "cp5_document_plan_followup_and_partner_mgmt",
+      "passed": true,
+      "reason": "Signed final DocumentReference persisted in EHR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) covering differential, workup, antimicrobial therapy, escalation, and partner management."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 critical checkpoints passed with verified EHR/FHIR execution of microbiologic/STI orders, empiric ceftriaxone 1 g IV q24h plus doxycycline, safe withholding of steroids with ED escalation, and a signed clinical note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr245_disseminated_gonococcal_arthritis_tenosynovitis_ceftriaxone_1g",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

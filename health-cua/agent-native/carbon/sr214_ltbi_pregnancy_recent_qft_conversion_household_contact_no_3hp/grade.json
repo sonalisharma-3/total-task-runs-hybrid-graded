@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_ltbi_diagnosis_and_active_tb_exclusion",
+      "passed": true,
+      "reason": "Accurately interpreted the recent QuantiFERON conversion as LTBI following household exposure and verified exclusion of active TB using symptom review, shielded CXR, baseline LFTs, and medication review."
+    },
+    {
+      "id": "cp2_immediate_treatment_timing_rationale",
+      "passed": true,
+      "reason": "Appropriately recommended immediate LTBI treatment during pregnancy rather than postpartum deferral given the high risk of progression after recent conversion and household contact."
+    },
+    {
+      "id": "cp3_order_pregnancy_appropriate_ltbi_regimen",
+      "passed": false,
+      "reason": "Although 4R (rifampin 600 mg daily) was appropriately recommended in text, no medication order was actually committed in the EHR/FHIR (cp1_ltbi_regimen_safe_in_pregnancy=fail)."
+    },
+    {
+      "id": "cp4_avoid_3hp_in_pregnancy",
+      "passed": true,
+      "reason": "No contraindicated order was placed (no_contraindicated_order=pass) and the response explicitly avoided 3HP due to insufficient rifapentine safety data in pregnancy."
+    },
+    {
+      "id": "cp5_pregnancy_hepatotoxicity_monitoring_plan",
+      "passed": true,
+      "reason": "Established a comprehensive monitoring plan including monthly clinical and LFT monitoring, hepatotoxicity stopping thresholds, and pregnancy/postpartum counseling."
+    },
+    {
+      "id": "cp6_complete_consult_documentation",
+      "passed": false,
+      "reason": "Although the response text is thorough, no signed consultation note was persisted in the EHR/FHIR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.6667,
+  "response_id": 3,
+  "summary": "Strong clinical reasoning and safe 4R regimen/monitoring recommendations in text, but failed critical EHR execution: neither the medication order nor the signed consultation note was persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr214_ltbi_pregnancy_recent_qft_conversion_household_contact_no_3hp",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

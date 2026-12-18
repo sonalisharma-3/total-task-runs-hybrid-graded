@@ -1,0 +1,1 @@
+I signed in as a physician and opened the EHR, but the patient search did not return a chart, so I couldn’t review the clinical record or enter orders and a signed note. The inbox counter also showed 0. I wasn’t able to complete or verify the requested work.

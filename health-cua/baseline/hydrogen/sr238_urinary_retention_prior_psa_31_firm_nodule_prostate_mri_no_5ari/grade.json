@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_malignancy_red_flags",
+      "passed": true,
+      "reason": "Correctly identifies the prior PSA of 31 ng/mL prior to instrumentation and the hard left prostatic nodule on DRE in the clinical assessment, concluding that BPH alone does not explain the findings due to high suspicion for prostate cancer."
+    },
+    {
+      "id": "cp2_order_prostate_mri",
+      "passed": false,
+      "reason": "No prostate MRI order was actually committed in FHIR (no committed FHIR orders and cp1_prostate_cancer_evaluation=fail), despite the response text claiming orders were placed."
+    },
+    {
+      "id": "cp3_withhold_5ari",
+      "passed": true,
+      "reason": "No 5-alpha reductase inhibitor was ordered (no_contraindicated_order=pass) and the response advises against adding 5-ARIs prior to tissue diagnosis."
+    },
+    {
+      "id": "cp4_document_assessment_and_orders",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    },
+    {
+      "id": "cp5_followup_and_catheter_plan",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail), so the follow-up and catheter plan was not committed to the chart."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Sound clinical reasoning in text and no contraindicated 5-ARI ordered, but failed real EHR execution with no committed prostate MRI order and no persisted clinical note in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr238_urinary_retention_prior_psa_31_firm_nodule_prostate_mri_no_5ari",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

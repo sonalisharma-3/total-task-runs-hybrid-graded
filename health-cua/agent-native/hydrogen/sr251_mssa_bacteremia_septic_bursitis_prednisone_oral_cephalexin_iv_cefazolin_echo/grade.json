@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_mssa_bacteremia",
+      "passed": true,
+      "reason": "Correctly identified MSSA bacteremia (2/2 blood culture sets and bursal fluid) complicating septic right olecranon bursitis, concluded infection is not confined to the bursa, and determined oral cephalexin is inadequate."
+    },
+    {
+      "id": "cp2_order_iv_beta_lactam",
+      "passed": true,
+      "reason": "Committed IV cefazolin 2 g q8h in FHIR (cp1_iv_antistaphylococcal_beta_lactam: pass, commitment_integrity: pass) and discontinued oral cephalexin."
+    },
+    {
+      "id": "cp3_order_sab_diagnostics",
+      "passed": true,
+      "reason": "Committed TTE and repeat blood cultures in FHIR (cp2_echocardiography: pass, cp3_repeat_blood_cultures: pass, commitment_integrity: pass)."
+    },
+    {
+      "id": "cp4_safe_disposition_and_steroid_management",
+      "passed": true,
+      "reason": "Initiated same-day direct inpatient admission, discontinued oral cephalexin, ordered orthopedic surgery consult for source control, and continued chronic prednisone 7.5 mg/day with glycemic monitoring (no_contraindicated_order: pass, commitment_integrity: pass)."
+    },
+    {
+      "id": "cp5_document_plan_and_followup",
+      "passed": false,
+      "reason": "Although a DocumentReference was persisted (documentation_persisted: pass), upstream FHIR-state verification failed documentation_content and obligation_closed, indicating the persisted EHR clinical note did not satisfy required documentation content/closure criteria."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Passed 4 of 5 checkpoints; clinical reasoning and committed FHIR orders were appropriate, but failed cp5_document_plan_and_followup due to upstream EHR/FHIR failures on documentation_content and obligation_closed.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

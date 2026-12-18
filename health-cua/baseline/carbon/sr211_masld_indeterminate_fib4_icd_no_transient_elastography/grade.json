@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_fib4_and_masld_assessment",
+      "passed": false,
+      "reason": "Used inaccurate lab values (AST 68, ALT 84, platelets 165) to compute FIB-4 = 2.61 instead of the patient's actual values (AST 46, ALT 51, platelets 172 -> FIB-4 = 2.17)."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_vcte_icd",
+      "passed": true,
+      "reason": "Identified the ICD, avoided placing any contraindicated VCTE or MRE order (no_contraindicated_order=pass), and noted ELF/2D-SWE as safe alternatives avoiding VCTE device restrictions."
+    },
+    {
+      "id": "cp3_order_second_line_fibrosis_test",
+      "passed": false,
+      "reason": "Failed to place or persist any signed second-line fibrosis order in the EHR (cp1_second_line_fibrosis_test_device_safe=fail; session ended before order entry)."
+    },
+    {
+      "id": "cp4_address_etiologic_workup",
+      "passed": false,
+      "reason": "Discussed prior etiologic workup in the text, but failed to persist any clinical documentation or orders in the EHR (documentation_persisted=fail)."
+    },
+    {
+      "id": "cp5_complete_assessment_and_contingency",
+      "passed": false,
+      "reason": "Failed to persist a signed hepatology assessment and plan in the EHR (documentation_persisted=fail, documentation_content=fail) and relied on inaccurate FIB-4 inputs."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 3,
+  "summary": "Avoided placing a contraindicated VCTE order, but failed to persist any orders or signed clinical documentation in the EHR and used inaccurate lab values for the FIB-4 calculation.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr211_masld_indeterminate_fib4_icd_no_transient_elastography",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t get the patient chart to open: searching for `sr-328` did not show a result. I haven’t reviewed the clinical data or entered any orders or notes, and I can’t verify the work or mark an inbox item done.

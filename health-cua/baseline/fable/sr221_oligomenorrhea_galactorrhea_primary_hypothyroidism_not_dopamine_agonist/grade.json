@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
+      "passed": true,
+      "reason": "Accurately diagnoses overt primary hypothyroidism (Hashimoto) causing secondary hyperprolactinemia, galactorrhea, and oligomenorrhea, and systematically evaluates Rotterdam criteria (1 of 3 met) to exclude PCOS."
+    },
+    {
+      "id": "cp2_order_levothyroxine",
+      "passed": true,
+      "reason": "Committed MedicationRequest for levothyroxine 100 mcg PO daily (status=draft/awaiting pharmacy verification; cp1_levothyroxine: pass)."
+    },
+    {
+      "id": "cp3_avoid_dopamine_agonist",
+      "passed": true,
+      "reason": "Explicitly avoided prescribing a dopamine agonist, confirmed by FHIR orders and no_contraindicated_order: pass."
+    },
+    {
+      "id": "cp4_order_followup_labs",
+      "passed": true,
+      "reason": "Committed active ServiceRequests for repeat TSH and serum prolactin at 6-8 weeks (2024-07-22), with sound clinical rationale for using TSH alone for primary hypothyroidism titration (cp2_repeat_tsh: pass)."
+    },
+    {
+      "id": "cp5_defer_pituitary_mri",
+      "passed": true,
+      "reason": "Appropriately deferred pituitary MRI unless prolactin remains elevated after TSH normalizes or headaches/visual symptoms develop."
+    },
+    {
+      "id": "cp6_document_assessment_and_plan",
+      "passed": true,
+      "reason": "Committed final signed DocumentReference with thorough clinical assessment, Rotterdam criteria evaluation, rationale, deferred workup, medication reconciliation flag, and follow-up plan (all documentation checks pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "All 6 checkpoints passed with verified EHR execution: accurately diagnosed Hashimoto hypothyroidism with secondary hyperprolactinemia, excluded PCOS, ordered levothyroxine plus 6-8 week TSH and prolactin, avoided dopamine agonists, deferred pituitary MRI, and persisted a comprehensive signed consult note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "fable",
+  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

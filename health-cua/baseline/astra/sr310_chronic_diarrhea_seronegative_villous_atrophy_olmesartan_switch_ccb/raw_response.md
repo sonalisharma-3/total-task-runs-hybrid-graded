@@ -1,0 +1,5 @@
+Signed the GI e-consult for MRN SYN-2858391. The biopsy findings, negative pre-diet tTG-IgA with normal total IgA, and continued diarrhea and weight loss despite verified gluten avoidance favor **olmesartan-associated sprue-like enteropathy**.
+
+I declined the refill, verified that olmesartan was discontinued, and placed an order for **amlodipine 5 mg orally once daily**. The EHR confirmed that the prescription entered the pharmacy verification queue. I also signed the **HLA-DQ2/DQ8 genotyping** order. A negative result would strongly argue against celiac disease. The note documents follow-up for electrolyte losses, blood pressure, symptom response after withdrawal, and repeat duodenal biopsy to assess recovery.
+
+The EHR confirmed the note was signed. Both the patient-message and refill-request folders were empty, so there was no inbox item to mark done.

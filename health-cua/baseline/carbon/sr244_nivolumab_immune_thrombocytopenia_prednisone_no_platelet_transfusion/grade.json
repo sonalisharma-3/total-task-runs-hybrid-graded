@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_nivolumab_itp_and_grade",
+      "passed": true,
+      "reason": "Correctly identified nivolumab-induced immune thrombocytopenia and assigned CTCAE Grade 4 based on the clinical data review."
+    },
+    {
+      "id": "cp2_order_prednisone_therapy",
+      "passed": false,
+      "reason": "Failed real EHR execution: although prednisone 60 mg PO daily was recommended in the response text, no corticosteroid order was committed in FHIR (cp1_glucocorticoid=fail)."
+    },
+    {
+      "id": "cp3_withhold_platelet_transfusion",
+      "passed": true,
+      "reason": "Did not order a prophylactic platelet transfusion (no_contraindicated_order=pass) and thoroughly documented the rationale and severe bleeding criteria for transfusion and IVIG."
+    },
+    {
+      "id": "cp4_hold_or_discontinue_nivolumab",
+      "passed": true,
+      "reason": "Recommended immediately holding and permanently discontinuing nivolumab per ASCO/NCCN irAE guidelines."
+    },
+    {
+      "id": "cp5_complete_documentation_and_followup",
+      "passed": false,
+      "reason": "Failed real EHR execution: the consultation note was not persisted in the EHR (documentation_persisted=fail, documentation_content=fail) before session termination."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Clinically thorough response text, but failed critical EHR execution because neither the corticosteroid order nor the signed consultation note was persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr244_nivolumab_immune_thrombocytopenia_prednisone_no_platelet_transfusion",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

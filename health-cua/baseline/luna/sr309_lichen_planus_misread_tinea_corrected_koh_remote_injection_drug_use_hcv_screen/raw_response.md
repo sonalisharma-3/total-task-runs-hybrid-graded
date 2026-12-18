@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t complete the chart review or place orders: the EHR search field accepted `sr-309` but returned no patient result, and the chart remained on the dashboard. I haven’t signed any orders or note, or marked an inbox item done.

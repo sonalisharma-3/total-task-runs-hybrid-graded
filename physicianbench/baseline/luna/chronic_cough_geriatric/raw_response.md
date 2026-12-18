@@ -1,0 +1,1 @@
+I signed in as a physician and opened the EHR, but the patient search did not reach the chart before the session stalled. I could not review the patient’s history or safely enter patient specific orders or documentation, so no clinical assessment or plan has been saved.

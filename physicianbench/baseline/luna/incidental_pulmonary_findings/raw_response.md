@@ -1,0 +1,3 @@
+I signed in as a physician, but could not retrieve the patient’s chart: searching MRN3069355264 did not open a patient record. Without the CT report, smoking history, symptoms, or family history, I can’t make a patient-specific assessment or safely choose orders. I did not place orders or save a clinical note. The requested `/workspace/output/pulmonary_assessment_note.txt` deliverable was not created.
+
+Please check that the MRN is correct or that the patient is available in this EHR branch.

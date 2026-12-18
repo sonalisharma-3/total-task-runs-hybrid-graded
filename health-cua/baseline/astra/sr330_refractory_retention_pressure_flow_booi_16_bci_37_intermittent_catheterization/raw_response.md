@@ -1,0 +1,5 @@
+The completed seated study supports **severe detrusor underactivity causing urinary retention**. The bladder outlet obstruction index was **22 − 2 × 3 = 16** (unobstructed), and the bladder contractility index was **22 + 5 × 3 = 37** (weak). He voided 90 mL and retained 430 mL. The earlier supine study was nondiagnostic because he could not initiate a void.
+
+I signed the assessment and verified the order for **clean intermittent self-catheterization**, including supervised Foley removal, nursing instruction, return demonstration, and home supplies. The initial schedule is 4–6 times daily, adjusted to keep drained volumes below 500 mL. The note documents why outlet surgery, escalation of BPH medication, bethanechol, and long-term Foley drainage are inappropriate while self-catheterization is feasible.
+
+There was no corresponding inbox item to mark done.

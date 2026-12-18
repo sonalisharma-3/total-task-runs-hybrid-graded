@@ -1,0 +1,1 @@
+I signed in as a physician, but the EHR inbox shows no patient messages, so I couldn’t find the oncology eConsult. I haven’t reviewed the chart or entered any orders or recommendations. The inbox item remains unmarked as done.

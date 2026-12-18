@@ -1,0 +1,5 @@
+Ordered **enoxaparin 40 mg subcutaneously once daily** for Patient/sr-269 and verified that the order entered the pharmacy verification queue. The prescription directs her to start when the next nadroparin dose would be due after her supply ends June 8, without overlapping the medications.
+
+Her prior estrogen-associated left femoral-popliteal DVT warrants prophylaxis throughout pregnancy and for six weeks postpartum. At 13 weeks’ gestation, her weight was 71 kg, with recent creatinine 0.6 mg/dL and platelets 248,000/µL. The signed hematology note addresses her request to resume rivaroxaban, explains why injectable LMWH is preferred during pregnancy, and documents the need to coordinate dosing around delivery.
+
+The EHR confirmed the note was signed. The patient-message, refill, follow-up, and pharmacy inbox folders had no matching item to mark done.

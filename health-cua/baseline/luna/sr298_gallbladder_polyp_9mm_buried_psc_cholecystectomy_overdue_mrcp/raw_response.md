@@ -1,0 +1,1 @@
+I found Patient SYN-7367065 (Patient/sr-298), but haven’t yet reviewed the imaging and GI history or entered the orders and signed e-consult note. The requested work is incomplete.

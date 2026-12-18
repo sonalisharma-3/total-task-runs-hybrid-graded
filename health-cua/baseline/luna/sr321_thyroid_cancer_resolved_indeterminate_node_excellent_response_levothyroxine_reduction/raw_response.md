@@ -1,0 +1,1 @@
+I couldn’t complete the chart review or save any orders or documentation. The EHR search field accepted MRN **SYN-3178675**, but no patient result appeared, and the requested chart ID **Patient/sr-321** wasn’t opened. I did not change the levothyroxine dose or mark the inbox item done.

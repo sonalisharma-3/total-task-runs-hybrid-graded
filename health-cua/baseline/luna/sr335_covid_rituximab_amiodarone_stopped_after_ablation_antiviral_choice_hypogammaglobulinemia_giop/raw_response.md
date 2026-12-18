@@ -1,0 +1,1 @@
+I opened Patient SYN-2584442’s chart and confirmed the medication list includes amiodarone and simvastatin, which are important interaction checks for COVID-19 treatment. I haven’t completed the requested review, signed orders, or visit note, so the task remains unfinished.

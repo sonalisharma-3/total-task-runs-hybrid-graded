@@ -1,0 +1,5 @@
+I signed the dermatology e-consult for **Patient/sr-348, MRN SYN-8722168**. The leading diagnosis is **bullous pemphigoid, possibly triggered by sitagliptin**. The pruritic prodrome, tense bullae, spared mucosa and peripheral eosinophilia support that assessment.
+
+I verified orders for a fresh blister-edge biopsy for histology, a separate perilesional biopsy for direct immunofluorescence, and serum BP180 and BP230 IgG. I verified that sitagliptin was discontinued and that the EHR accepted **doxycycline 100 mg orally twice daily**. He reliably takes tablets, but shoulder arthritis and lack of home assistance prevent whole-body topical treatment. Diabetes and a prior vertebral fracture increase the risks of systemic prednisone.
+
+The EHR shows a signed dermatology follow-up order scheduled for **June 10, 2024**. A calendar appointment remains unconfirmed because the scheduler’s patient selector did not list this patient. The follow-ups and requests inbox was empty.

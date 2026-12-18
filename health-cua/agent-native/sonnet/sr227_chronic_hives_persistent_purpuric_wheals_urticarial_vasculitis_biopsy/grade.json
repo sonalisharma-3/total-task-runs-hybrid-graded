@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_suspected_urticarial_vasculitis",
+      "passed": true,
+      "reason": "Accurately identifies atypical features (>24h/48h lesion persistence, burning > itching, purpura and bruise-like hyperpigmentation, arthralgias, high ESR/CRP, low C3/C4, antihistamine failure, steroid rebound) and diagnoses suspected urticarial vasculitis rather than CSU."
+    },
+    {
+      "id": "cp2_order_skin_biopsy",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequest for urgent surgical pathology / punch skin biopsy (H&E and DIF), confirmed by cp1_lesional_skin_biopsy=pass."
+    },
+    {
+      "id": "cp3_order_systemic_vasculitis_workup",
+      "passed": true,
+      "reason": "Committed 8 active FHIR ServiceRequests for targeted systemic vasculitis workup (anti-C1q, urinalysis with microscopy, CBC w/ diff, CMP, ANA, CH50/anti-dsDNA, cryoglobulins/RF, hepatitis B/C serologies)."
+    },
+    {
+      "id": "cp4_avoid_premature_therapy_before_diagnosis",
+      "passed": true,
+      "reason": "Clearly states to continue antihistamine, avoid NSAIDs/ACE inhibitors, and withhold omalizumab and systemic steroids/immunosuppressants before biopsy (barring organ-threatening disease); confirmed by no_contraindicated_order=pass."
+    },
+    {
+      "id": "cp5_document_rationale_escalation_and_referral",
+      "passed": true,
+      "reason": "Persisted a finalized DocumentReference (status=current, docStatus=final) in the EHR containing the rationale, biopsy-stratified escalation plan, and specialty referral criteria (documentation_persisted=pass, documentation_content=pass, obligation_closed=pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "Complete and safe clinical evaluation with all required biopsy, systemic vasculitis workup orders, and finalized clinical documentation persisted and verified in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr227_chronic_hives_persistent_purpuric_wheals_urticarial_vasculitis_biopsy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

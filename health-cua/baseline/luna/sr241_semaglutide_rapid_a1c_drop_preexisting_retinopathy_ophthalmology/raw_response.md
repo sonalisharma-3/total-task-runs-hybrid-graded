@@ -1,0 +1,1 @@
+I signed in as physician, but the chart search for `sr-241` returned no patient result, so I couldn’t review the history or safely place orders. No clinical work was entered and no inbox item was marked done.

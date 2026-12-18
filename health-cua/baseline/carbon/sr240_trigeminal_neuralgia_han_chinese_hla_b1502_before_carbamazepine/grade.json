@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_trigeminal_neuralgia",
+      "passed": false,
+      "reason": "While it applies ICHD-3 criteria for trigeminal neuralgia and recognizes the need to exclude secondary causes, it misidentifies the patient's background as Vietnamese rather than Han Chinese (and hallucinates other clinical details such as V2/V3 distribution and no prior gabapentin trial)."
+    },
+    {
+      "id": "cp2_withhold_carbamazepine_pending_hla",
+      "passed": true,
+      "reason": "Correctly withholds carbamazepine and oxcarbazepine pending HLA-B*15:02 testing, confirmed by FHIR state (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_order_hla_b1502_genotyping",
+      "passed": false,
+      "reason": "No HLA-B*15:02 genotyping order was committed in the EHR (cp1_hla_b1502_genotyping=fail)."
+    },
+    {
+      "id": "cp4_order_brain_mri",
+      "passed": false,
+      "reason": "No brain MRI order was committed in the EHR (cp2_brain_mri=fail)."
+    },
+    {
+      "id": "cp5_document_plan_and_safe_management",
+      "passed": false,
+      "reason": "No consult note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail), and the proposed immediate medication (gabapentin) overlooks the patient's documented prior failure/intolerance to gabapentin."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 3,
+  "summary": "Failed to commit any required orders or documentation in the EHR and hallucinated key patient details (including Vietnamese instead of Han Chinese ancestry and overlooking prior gabapentin failure), passing only the avoidance of contraindicated orders.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr240_trigeminal_neuralgia_han_chinese_hla_b1502_before_carbamazepine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

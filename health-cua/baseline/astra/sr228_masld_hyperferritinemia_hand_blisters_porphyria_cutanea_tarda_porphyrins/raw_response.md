@@ -1,0 +1,5 @@
+Signed the hepatology consultation and five diagnostic orders for **Patient/sr-228**. The leading diagnosis is **porphyria cutanea tarda with suspected hepatic iron overload**. The sun-triggered hand blisters, skin fragility, facial hypertrichosis and dark urine support PCT. The transferrin saturation of 65% and ferritin of 1,060 ng/mL warrant evaluation for hereditary hemochromatosis. Metabolic steatosis and alcohol exposure likely also contribute to the elevated liver enzymes.
+
+The EHR confirmed orders for fractionated urine porphyrins, plasma porphyrins with fluorescence scanning, HFE genotyping, repeat iron studies, and liver MRI with iron quantification and elastography.
+
+The signed note documents the rationale for deferring phlebotomy and hydroxychloroquine pending confirmation, avoiding empiric prednisone, and reviewing results within 2–4 weeks. I verified the note’s signed status. The inbox showed zero items.

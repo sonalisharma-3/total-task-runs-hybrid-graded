@@ -1,0 +1,5 @@
+Signed the rheumatology assessment for **Patient/sr-245 (MRN SYN-9980680)** and verified that the note was final. The leading diagnosis is **disseminated gonococcal infection** given the fever, migratory joint pain, extensor tenosynovitis, painless pustules and recent condomless exposure.
+
+Signed orders for blood cultures, mucosal gonorrhea and chlamydia testing, gonococcal cultures with susceptibility testing, pustule sampling, aspiration of any joint effusion, and HIV and syphilis screening. Ordered **ceftriaxone 1 g IV every 24 hours starting now** and **doxycycline 100 mg orally twice daily for 7 days**. Both medication orders reached the pharmacy verification queue.
+
+The note calls for immediate hospital evaluation and infectious diseases consultation, holding prednisone, and evaluation and presumptive treatment of sexual partners from the preceding 60 days. Hospital transfer and medication administration were not verified. The follow-up inbox contained no item to mark done.

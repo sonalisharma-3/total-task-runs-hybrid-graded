@@ -1,0 +1,5 @@
+The signed ID consult documents **latent tuberculosis infection** for MRN SYN-4343747. The QuantiFERON was positive, the patient denied cough, fever, night sweats and weight loss, and the chest radiograph showed no evidence of active TB.
+
+I ordered **rifampin 600 mg by mouth once daily for 4 months (120 doses)**. The patient’s F3 alcohol-associated liver fibrosis and elevated baseline transaminases favor this regimen over isoniazid-containing alternatives. The prescription specifies starting after baseline liver tests are reviewed with hepatology.
+
+I verified the rifampin order, the baseline hepatic panel, the standing hepatic panel at 2 weeks and monthly thereafter, and the note’s signed status. The note includes liver toxicity precautions and blood pressure monitoring because rifampin can reduce amlodipine exposure. The physician inbox showed zero items to mark done.

@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t complete the chart review: the patient search did not return a result for `sr-341`, and I couldn’t open the patient’s chart. No orders, note, or follow-up actions were entered.

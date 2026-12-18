@@ -1,0 +1,1 @@
+I signed in as a physician and opened the EHR, but couldn’t complete the requested work. The patient search for MRN SYN-1216220 did not return a chart, and I couldn’t review the clinical data or safely determine which medicine to stop, what to substitute, or which diagnostic test to order. No orders or consult note were entered, and I couldn’t mark the inbox item done.

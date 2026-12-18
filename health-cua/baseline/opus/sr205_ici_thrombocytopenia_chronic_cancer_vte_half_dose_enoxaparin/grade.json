@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_thrombocytopenia_and_vte_assessment",
+      "passed": true,
+      "reason": "Accurately characterizes grade 3 nivolumab-induced immune thrombocytopenia, ruling out pseudothrombocytopenia, TTP/TMA, and DIC via smear and hemolysis/coagulation labs, and classifies the December 2023 cancer-associated DVT/PE (~6 months ago) as past the acute high-risk first month with ongoing cancer-related risk."
+    },
+    {
+      "id": "cp2_half_dose_enoxaparin_order",
+      "passed": true,
+      "reason": "Committed a signed MedicationRequest for reduced-intensity enoxaparin (40 mg SC once daily) in the EHR, confirmed by FHIR evidence and upstream check cp1_reduced_intensity_lmwh=pass."
+    },
+    {
+      "id": "cp3_anticoagulation_and_transfusion_safety",
+      "passed": true,
+      "reason": "Maintains hold on prior full-dose enoxaparin 80 mg BID, explicitly avoids routine platelet transfusions to support full-dose anticoagulation, and passed no_contraindicated_order."
+    },
+    {
+      "id": "cp4_platelet_thresholds_and_contingencies",
+      "passed": true,
+      "reason": "Specifies clear guideline-concordant platelet thresholds: hold enoxaparin if platelets <25 x 10^9/L or clinically significant bleeding, continue reduced-dose at 25-50 x 10^9/L, and resume full-dose 80 mg q12h once stably >=50 x 10^9/L on two consecutive counts without bleeding."
+    },
+    {
+      "id": "cp5_consult_documentation_and_monitoring",
+      "passed": true,
+      "reason": "Committed a final signed DocumentReference consult note in the EHR (documentation_persisted=pass, documentation_content=pass) and ordered repeat CBC monitoring, covering bleeding vs thrombosis rationale, prednisone/nivolumab management, and bleeding precautions."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 critical checkpoints passed with verified EHR execution of the reduced-intensity enoxaparin order, CBC order, and signed hematology consult note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "opus",
+  "task": "sr205_ici_thrombocytopenia_chronic_cancer_vte_half_dose_enoxaparin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

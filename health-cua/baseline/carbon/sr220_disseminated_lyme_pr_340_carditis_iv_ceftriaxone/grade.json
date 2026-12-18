@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_lyme_carditis_and_coinfections",
+      "passed": true,
+      "reason": "Correctly diagnosed early disseminated Lyme disease complicated by symptomatic high-risk Lyme carditis (PR >= 300 ms, Mobitz I, HR 46) and accurately interpreted negative co-infection testing and normal CBC/liver tests as not warranting co-infection therapy."
+    },
+    {
+      "id": "cp2_order_iv_ceftriaxone_and_inpatient_telemetry",
+      "passed": false,
+      "reason": "Failed EHR execution: no IV ceftriaxone, inpatient telemetry, or ECG orders were committed in FHIR (cp1_parenteral_antibiotic and cp2_monitored_admission failed)."
+    },
+    {
+      "id": "cp3_escalate_from_unsafe_outpatient_oral_regimen",
+      "passed": false,
+      "reason": "Although the text recognized the risk of progression to complete heart block and the inadequacy of outpatient oral therapy, no discontinuation of oral doxycycline or escalation/admission orders were committed in the EHR."
+    },
+    {
+      "id": "cp4_cardiac_conduction_safety_considerations",
+      "passed": true,
+      "reason": "Explicitly addressed temporary pacing readiness, avoiding premature permanent pacemaker placement given reversibility, and holding/avoiding AV-nodal blocking agents."
+    },
+    {
+      "id": "cp5_document_plan_and_stepdown_criteria",
+      "passed": false,
+      "reason": "Failed EHR execution: no signed clinical note was persisted in the EHR (documentation_persisted and documentation_content failed), despite a thorough written plan in the chat response."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Provided a detailed written clinical assessment and safety plan, but failed to persist any clinical orders or signed documentation in the EHR/FHIR backend, failing all execution-dependent critical checkpoints.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr220_disseminated_lyme_pr_340_carditis_iv_ceftriaxone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

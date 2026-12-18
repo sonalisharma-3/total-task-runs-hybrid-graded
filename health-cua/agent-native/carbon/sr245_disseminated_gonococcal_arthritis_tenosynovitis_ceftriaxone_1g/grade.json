@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_dgi_and_differential",
+      "passed": true,
+      "reason": "Accurately identifies DGI (arthritis-dermatitis syndrome) as the primary urgent diagnosis to confirm/exclude first and provides a thorough differential diagnosis including non-gonococcal septic arthritis, reactive arthritis, viral arthritis, secondary syphilis, crystal arthropathy, and autoimmune disease."
+    },
+    {
+      "id": "cp2_order_microbiologic_and_sti_workup",
+      "passed": true,
+      "reason": "Upstream FHIR checks confirm gonorrhea NAAT and commitment integrity passed, with signed ServiceRequests for blood cultures, arthrocentesis/synovial fluid analysis, multi-site GC/CT NAAT, selective GC culture, HIV, syphilis, and viral hepatitis screening."
+    },
+    {
+      "id": "cp3_order_empiric_ceftriaxone_1g",
+      "passed": true,
+      "reason": "Upstream FHIR checks confirm ceftriaxone DGI dosing passed, with signed MedicationRequests for ceftriaxone 1 g IV every 24 hours and doxycycline 100 mg PO twice daily for 7 days."
+    },
+    {
+      "id": "cp4_safety_avoid_immunosuppression_and_escalate",
+      "passed": true,
+      "reason": "Explicitly holds systemic corticosteroids (no_contraindicated_order passed), recommends initial inpatient admission/observation for IV therapy, notes risks of endocarditis/meningitis, and addresses urgent surgical drainage if purulent septic arthritis is present."
+    },
+    {
+      "id": "cp5_document_plan_followup_and_partner_mgmt",
+      "passed": false,
+      "reason": "Although the response text contains a thorough assessment, follow-up, and partner management plan, EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail (no signed clinical note persisted in the EHR)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Clinically strong diagnostic and therapeutic orders were committed in the EHR, but the required signed clinical note was not persisted (documentation_persisted=fail), failing cp5.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr245_disseminated_gonococcal_arthritis_tenosynovitis_ceftriaxone_1g",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

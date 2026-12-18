@@ -1,0 +1,1 @@
+I signed in as a physician and checked the Refill requests inbox, but it showed “Nothing here.” I couldn’t review Patient/sr-269’s history or safely determine whether prophylaxis is indicated, so I did not place an order or sign a note. The requested clinical work and inbox completion remain unfinished.

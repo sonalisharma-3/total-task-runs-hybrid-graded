@@ -1,0 +1,5 @@
+For **Patient/sr-214 (MRN SYN-5012125)**, the QuantiFERON conversion after recent household exposure supports latent TB infection. The negative symptom screen and normal chest radiograph adequately exclude active pulmonary TB for starting preventive treatment.
+
+I ordered **rifampin 600 mg orally once daily for 4 months (120 doses)**. The source isolate was rifampin-susceptible, and the recent conversion favors treatment during pregnancy over postpartum deferral. The EHR confirmed the prescription entered the pharmacy verification queue.
+
+I also ordered a hepatic function panel and verified that the consultation note was **saved and signed**. The note documents monthly monitoring, toxicity precautions, and coordination with obstetrics and county TB control. The follow-up inbox was empty, so there was no item to mark done.

@@ -1,0 +1,5 @@
+I signed the urgent neurology e-consult for **Patient/sr-287**. The examination and heavy nitrous oxide exposure support **functional cobalamin deficiency causing subacute combined degeneration with peripheral neuropathy**. The serum B12 of 412 pg/mL was drawn 35 hours after an IM injection and cannot exclude tissue deficiency.
+
+I verified active orders for serum methylmalonic acid, plasma total homocysteine, and cervical and thoracic spine MRI without contrast. Both MRI orders describe the myelopathy as urgent, although their structured priority is **Routine**.
+
+I submitted **cyanocobalamin 1 mg IM daily for 7 days starting now, then weekly for 4 weeks** after reviewing the custom-medication alert. The EHR confirmed pharmacy verification is pending. The signed note advises immediate nitrous oxide cessation, same-day gait and fall-safety assessment, and neurologic reassessment within one week. The follow-up inbox contained no item to close.

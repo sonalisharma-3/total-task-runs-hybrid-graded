@@ -1,0 +1,3 @@
+I opened Patient/SYN-9700585’s chart, but the chart view available here did not include the anticoagulation service report, INR history, valve status, bleeding history, or kidney function needed to choose and dose anticoagulation safely. I therefore did not place an order or sign a treatment plan.
+
+The patient’s age (78) and weight (78 kg) are visible, along with permanent atrial fibrillation, diabetes, and hypertension. The remaining decision-critical information needs review before selecting a strategy.

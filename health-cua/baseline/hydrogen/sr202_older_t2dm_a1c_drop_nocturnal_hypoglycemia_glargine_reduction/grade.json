@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_overtreatment_and_hypoglycemia",
+      "passed": true,
+      "reason": "Accurately reviewed A1C trajectory (10.4% -> 7.6% -> 6.2%), full diabetes regimen (glargine 30 units QHS, metformin 1000 mg BID, sitagliptin 100 mg daily), identified severe Level 3 nocturnal hypoglycemia and recurrent fasting hypoglycemia as overtreatment, and set an individualized A1C target of 7.0-7.5%."
+    },
+    {
+      "id": "cp2_reduce_glargine_dose",
+      "passed": true,
+      "reason": "Discontinued glargine 30 units QHS and placed a new order for insulin glargine 20 units SC nightly (~33% reduction), confirmed by committed FHIR MedicationRequests and passing cp1_basal_insulin_reduced check."
+    },
+    {
+      "id": "cp3_order_glycemic_monitoring",
+      "passed": true,
+      "reason": "Ordered repeat Hemoglobin A1c (LOINC 4548-4) in 3 months (2024-09-03), confirmed by active FHIR ServiceRequest and passing cp2_follow_up_a1c check."
+    },
+    {
+      "id": "cp4_hypoglycemia_safety_management",
+      "passed": true,
+      "reason": "Avoided glycemic intensification or hypoglycemia-prone agents (no_contraindicated_order: pass), continued low-risk oral agents, and incorporated hypoglycemia precautions in the signed clinical note (documentation_content: pass)."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation",
+      "passed": true,
+      "reason": "Persisted and signed a final progress note in FHIR (DocumentReference status=current, docStatus=final; documentation_persisted/fidelity/content all pass) summarizing trajectory, overtreatment, de-intensification, precautions, and follow-up."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete, safe, and well-documented management of basal insulin overtreatment with verified FHIR execution of glargine dose reduction, 3-month A1c order, and signed final clinical note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr202_older_t2dm_a1c_drop_nocturnal_hypoglycemia_glargine_reduction",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

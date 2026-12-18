@@ -1,0 +1,1 @@
+I opened Patient SYN-3786234’s chart and confirmed the target patient, but I wasn’t able to review the detailed symptoms, exam, serologies, imaging, or medication start dates or complete the orders and note. No orders were signed, no note was entered, and the inbox item was not marked done.

@@ -1,0 +1,5 @@
+Signed the endocrine consult note and verified all nine orders in the chart for **Patient/sr-255, MRN SYN-3143876**. The workstation inbox showed zero items to mark done.
+
+The fragility fracture, DXA Z-scores below the expected range for age, severe vitamin D deficiency, low calcium and phosphate, and elevated PTH and alkaline phosphatase support **osteomalacia with secondary hyperparathyroidism**. Chronic bulky stools, weight loss and iron-deficiency anemia make celiac disease the leading suspected cause.
+
+Ordered tTG-IgA, total IgA and gastroenterology evaluation while the patient continues eating gluten. Prescribed oral cholecalciferol 50,000 IU weekly for eight weeks, calcium citrate providing 500 mg elemental calcium twice daily, and ferrous sulfate 325 mg every other day. Ordered mineral monitoring in 1–2 weeks and reassessment of vitamin D, PTH and iron response at 6–8 weeks. Antiresorptive therapy was deferred pending correction of hypocalcemia and osteomalacia.

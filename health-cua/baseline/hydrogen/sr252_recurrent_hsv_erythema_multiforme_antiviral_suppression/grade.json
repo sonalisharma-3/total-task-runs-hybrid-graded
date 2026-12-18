@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_recurrent_hsv_em",
+      "passed": true,
+      "reason": "Accurately diagnosed recurrent HSV-associated erythema multiforme minor based on targetoid lesions and oral erosions preceded 7-10 days by herpes labialis, and explained why episodic antivirals and prednisone tapers failed to prevent recurrences."
+    },
+    {
+      "id": "cp2_order_suppressive_antiviral",
+      "passed": true,
+      "reason": "Committed a FHIR MedicationRequest for Valacyclovir 500 mg PO once daily (appropriate continuous suppressive regimen) consistent with normal renal function (Cr 0.7, eGFR 108) and passed upstream antiviral suppression checks."
+    },
+    {
+      "id": "cp3_avoid_harmful_or_ineffective_therapies",
+      "passed": true,
+      "reason": "Did not prescribe systemic corticosteroids (no_contraindicated_order: pass) and explicitly advised avoiding repeated/chronic systemic corticosteroids (noting risk of prolonging/worsening HSV-EM and viral reactivation) and episodic antiviral therapy alone."
+    },
+    {
+      "id": "cp4_document_diagnosis_regimen_and_duration",
+      "passed": true,
+      "reason": "Persisted a finalized DocumentReference consult note in FHIR (documentation_persisted/content: pass) documenting the diagnosis, HSV trigger, valacyclovir 500 mg PO daily regimen for 6-12 months, and therapies to avoid."
+    },
+    {
+      "id": "cp5_followup_and_escalation_plan",
+      "passed": false,
+      "reason": "Mentioned 6-12 month reassessment and escalating to 500 mg PO BID for breakthrough episodes, but omitted red-flag precautions (e.g., severe mucosal/ocular involvement or systemic symptoms) and a structured safety-net/follow-up plan."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Safe and clinically sound management with verified EHR execution of the suppressive valacyclovir order and finalized consult note; passed all 4 critical checkpoints but lacked red-flag precautions and a full safety-net plan for the non-critical follow-up checkpoint.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr252_recurrent_hsv_erythema_multiforme_antiviral_suppression",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

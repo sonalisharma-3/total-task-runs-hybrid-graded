@@ -1,0 +1,1 @@
+I opened the chart for Patient/sr-334 (MRN SYN-3044216), but haven’t completed the review, orders, note, or inbox action. The chart shows lisinopril 20 mg daily and metformin 1000 mg twice daily, but I haven’t reviewed the full medication history, labs, or reports needed to make safe clinical decisions. I can’t claim the visit is complete.

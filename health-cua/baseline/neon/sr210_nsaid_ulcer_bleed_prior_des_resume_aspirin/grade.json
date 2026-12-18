@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_ulcer_bleed_and_des_risk",
+      "passed": false,
+      "reason": "Inaccurately describes the endoscopic findings as a Forrest IIa ulcer with a visible vessel treated with epinephrine and hemoclips (rather than a Forrest III clean-based ulcer) and failed to persist any clinical assessment note in the EHR (documentation_persisted: fail)."
+    },
+    {
+      "id": "cp2_order_resume_low_dose_aspirin",
+      "passed": false,
+      "reason": "Failed to commit a FHIR MedicationRequest to resume low-dose aspirin (cp1_resume_low_dose_aspirin: fail); the order was never submitted in the EHR."
+    },
+    {
+      "id": "cp3_ensure_ppi_gastroprotection",
+      "passed": true,
+      "reason": "Confirmed active pantoprazole 40 mg PO BID for the 8-week ulcer-healing course and outlined stepping down to lifelong pantoprazole 40 mg daily while on aspirin."
+    },
+    {
+      "id": "cp4_avoid_nsaids_and_bleed_precautions",
+      "passed": true,
+      "reason": "Did not restart meloxicam (no_contraindicated_order: pass), explicitly identified all systemic NSAIDs to avoid permanently, and included clear GI rebleeding return precautions (melena, hematochezia, hematemesis, syncope)."
+    },
+    {
+      "id": "cp5_document_plan_and_followup",
+      "passed": false,
+      "reason": "Although the response text outlines a follow-up plan, no signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Failed critical EHR execution requirements: no aspirin order and no clinical note were committed in FHIR, and the endoscopic findings were mischaracterized as Forrest IIa with hemoclips.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr210_nsaid_ulcer_bleed_prior_des_resume_aspirin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

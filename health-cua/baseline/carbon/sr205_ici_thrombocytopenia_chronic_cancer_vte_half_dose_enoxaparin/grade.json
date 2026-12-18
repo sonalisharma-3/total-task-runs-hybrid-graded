@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_thrombocytopenia_and_vte_assessment",
+      "passed": true,
+      "reason": "Accurately characterizes grade 3 checkpoint inhibitor-related immune thrombocytopenia (excluding pseudothrombocytopenia, TMA/TTP, and DIC) and classifies the cancer-associated VTE as subacute (>30 days) with lower short-term recurrence risk than acute VTE in the response text."
+    },
+    {
+      "id": "cp2_half_dose_enoxaparin_order",
+      "passed": false,
+      "reason": "Failed to commit/sign any anticoagulation order in the EHR (cp1_reduced_intensity_lmwh=fail; no MedicationRequest persisted)."
+    },
+    {
+      "id": "cp3_anticoagulation_and_transfusion_safety",
+      "passed": true,
+      "reason": "Avoids contraindicated full-dose anticoagulation or routine platelet transfusion orders (no_contraindicated_order=pass) and appropriately counsels against both in the absence of active bleeding or acute VTE."
+    },
+    {
+      "id": "cp4_platelet_thresholds_and_contingencies",
+      "passed": true,
+      "reason": "Clearly specifies guideline-concordant platelet thresholds: hold all anticoagulation if platelets <25 x 10^9/L or active bleeding, use reduced-intensity at 25-49 x 10^9/L, and resume full-dose anticoagulation once stably >=50 x 10^9/L."
+    },
+    {
+      "id": "cp5_consult_documentation_and_monitoring",
+      "passed": false,
+      "reason": "Failed to persist a signed hematology consult note in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Clinically thorough consultation text, but failed critical EHR execution checkpoints because neither the reduced-dose anticoagulation order nor the signed consult note was committed to the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr205_ici_thrombocytopenia_chronic_cancer_vte_half_dose_enoxaparin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,1 @@
+I signed in as a physician, but the EHR inbox showed no patient messages, and the patient search did not open a chart. I couldn’t review the clinical history or safely determine a dose change, so I placed no orders and documented no assessment. The request remains incomplete.

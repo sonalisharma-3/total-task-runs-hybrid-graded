@@ -1,0 +1,1 @@
+I signed in as a physician, but the patient search did not open a chart for `Patient/sr-295`. I couldn’t review the history or safely determine which orders and medication decisions are indicated, so I did not place orders or document a clinical plan. The inbox item also remains unfinished.

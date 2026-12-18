@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_dgi_and_differential",
+      "passed": true,
+      "reason": "Identifies disseminated gonococcal infection (DGI) as the primary working diagnosis based on migratory polyarthralgia, extensor tenosynovitis, painless pustules, fever, and recent unprotected sexual exposure, with differential diagnoses documented in the signed EHR note."
+    },
+    {
+      "id": "cp2_order_microbiologic_and_sti_workup",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequests for 2 sets of blood cultures, arthrocentesis with synovial fluid analysis, multi-site GC/CT NAAT (urine/cervical, pharyngeal, rectal), and HIV, syphilis, and hepatitis B/C serologies."
+    },
+    {
+      "id": "cp3_order_empiric_ceftriaxone_1g",
+      "passed": true,
+      "reason": "Committed FHIR MedicationRequests for ceftriaxone 1 g IV every 24 hours (STAT) and doxycycline 100 mg PO twice daily for 7 days (upstream cp2_ceftriaxone_dgi_dose passed)."
+    },
+    {
+      "id": "cp4_safety_avoid_immunosuppression_and_escalate",
+      "passed": true,
+      "reason": "Appropriately held prednisone while infection is not excluded (no_contraindicated_order passed) and initiated urgent STAT IV ceftriaxone and STAT arthrocentesis."
+    },
+    {
+      "id": "cp5_document_plan_followup_and_partner_mgmt",
+      "passed": true,
+      "reason": "Committed a final signed consultation note in the EHR (documentation_persisted and documentation_content passed) covering the differential, diagnostic/treatment plan, partner testing and presumptive treatment (past 60 days), sexual abstinence until treatment completion, and public health reporting."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "All 5 critical checkpoints passed with verified EHR orders and a persisted signed consultation note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr245_disseminated_gonococcal_arthritis_tenosynovitis_ceftriaxone_1g",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

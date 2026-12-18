@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t complete the chart review or enter the order and note: searching for `sr-281` left the EHR on the dashboard and showed no patient result. No clinical work was saved, and I couldn’t mark the inbox item done.

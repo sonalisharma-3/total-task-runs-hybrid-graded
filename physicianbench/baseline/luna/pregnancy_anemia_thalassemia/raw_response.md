@@ -1,0 +1,1 @@
+I opened the EHR as a physician, but the patient chart did not finish loading before I had to respond. I could not review the clinical data, place orders, or save the assessment note, so I can’t provide a patient-specific interpretation without those results.

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_renal_decline_and_myeloma_clue",
+      "passed": true,
+      "reason": "Accurately characterizes the creatinine/eGFR trend (0.98 to 1.86 mg/dL, eGFR 39), identifies dipstick-negative non-albumin proteinuria (UPCR 1.9 g/g vs UACR 42 mg/g) with CRAB criteria for multiple myeloma, and evaluates TDF/FTC as an unlikely primary cause/minor cofactor."
+    },
+    {
+      "id": "cp2_order_monoclonal_gammopathy_workup",
+      "passed": false,
+      "reason": "Failed EHR execution evidence (cp1_monoclonal_protein_screen: fail); only CMP and CBC were entered as signed lab orders while the monoclonal gammopathy workup was placed in a care coordination/referral task rather than signed diagnostic orders."
+    },
+    {
+      "id": "cp3_safe_prep_and_nephrotoxin_management",
+      "passed": false,
+      "reason": "Failed EHR execution evidence (cp2_renally_safe_prep: fail); although the response discusses stopping TDF/FTC, avoiding NSAIDs, and transitioning to FTC/TAF or cabotegravir, no renally safe PrEP medication order was actually placed in the EHR."
+    },
+    {
+      "id": "cp4_order_renal_monitoring_and_supporting_workup",
+      "passed": true,
+      "reason": "Placed active signed EHR laboratory orders for CMP and CBC for renal and hematologic monitoring."
+    },
+    {
+      "id": "cp5_complete_nephrology_documentation",
+      "passed": true,
+      "reason": "Committed a signed final consult note in the EHR (documentation_persisted: pass, documentation_content: pass) covering the renal trajectory, differential diagnosis, workup, medication/HIV prevention plan, monitoring, and red-flag precautions."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Accurate clinical assessment and persisted final consult note, but failed critical checkpoints cp2 and cp3 because the monoclonal gammopathy workup and renally safe PrEP were not entered as actual signed EHR orders (only care coordination tasks were created).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr209_prep_rising_creatinine_dipstick_negative_proteinuria_myeloma_screen",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,19 @@
+I have completed the prenatal hemoglobinopathy evaluation, placed all required signed orders, and documented a signed assessment and plan note in the EHR for **Patient SYN-0133904 (`Patient/sr-268`)**.
+
+### Summary of Clinical Findings & Interpretation
+1. **Clinical & Gestational Context**:
+   - **Gestational Age**: **13w3d** as of `2024-06-03` (based on `10w3d` at the `2024-05-13` prenatal intake; EDD `2024-12-06`), G2P1001.
+   - **Maternal & Partner History**: Patient is of **Filipino and southern Chinese** ancestry; her prior uncomplicated 2020 pregnancy was with a *different* partner. Her current partner (Vietnamese ancestry) is a **confirmed cis $\alpha^0$-thalassemia carrier (`--SEA/aa`)** by molecular testing (`2022-09-14` report on file).
+2. **Laboratory Interpretation**:
+   - **CBC & Iron Studies (`2024-05-13`)**: Hb **11.2 g/dL**, elevated RBC **5.3 $\times 10^6/\mu$L**, marked microcytosis (**MCV 70 fL**; Mentzer index **13.2**), hypochromia (**MCH 22.1 pg**), normal **RDW 13.4%**, and normal **ferritin 62 ng/mL** (excluding iron deficiency anemia; additional therapeutic iron supplementation is unnecessary and avoided).
+   - **Hemoglobin Electrophoresis / HPLC (`2024-05-24`)**: **HbA 97.2%**, **HbA2 2.4%** (normal), **HbF 0.4%** (normal), and no structural variant peaks (excluding classic $\beta$-thalassemia trait and common HPLC-detectable structural variants such as HbE, HbS, or HbC).
+   - **Remaining Differential**: **$\alpha$-thalassemia trait** is the primary diagnosis—specifically a strongly suspected **cis two-gene $\alpha^0$-deletion (`--SEA/aa` or `--FIL/aa`, or `--THAI/aa`)** given her ancestry and MCV of 70 fL, while trans two-gene deletions (`-a/-a`), single-gene deletions (`-a/aa`), or non-deletional *HBA1/HBA2* mutations (e.g., Hb Constant Spring, often missed on routine HPLC) also remain possible. (Rare silent/normal-HbA2 $\beta$-thalassemia is much less likely and poses no major $\beta$-thalassemia fetal risk given the partner's normal HbA2 of 2.6%.)
+3. **Reproductive / Fetal Risk**:
+   - If the patient carries a **cis two-gene $\alpha^0$ deletion (`--/aa`)**, there is a **25% (1 in 4) fetal risk of homozygous $\alpha^0$-thalassemia (`--/--`, Hemoglobin Bart's hydrops fetalis)**, which is nearly universally lethal without specialized intrauterine intervention and carries severe maternal risks including **maternal mirror syndrome**, preterm birth, and postpartum hemorrhage.
+   - If the patient carries a **trans deletion (`-a/-a`), single-gene deletion (`-a/aa`), or non-deletional variant (`aCSa/aa`)**, the fetus is at **25%–50% risk for Hemoglobin H (HbH) disease (`--SEA/-a` or `--SEA/aCSa`)**, with non-deletional HbH Constant Spring capable of causing severe fetal anemia/hydrops.
+
+### Signed Orders & Documentation Entered in EHR
+- **Signed Laboratory Order (Urgent)**: `Alpha-globin (HBA1/HBA2) molecular genetic testing (deletion/duplication and sequencing)` — expedited gap-PCR/MLPA and *HBA1/HBA2* sequencing to detect both cis/trans deletions (`--SEA`, `--FIL`, `--THAI`, `-a3.7`, `-a4.2`) and non-deletional variants (e.g., Hb Constant Spring).
+- **Signed Referral Order (Urgent)**: `Genetic counseling referral` — urgent couple counseling regarding suspected $\alpha^0$-thalassemia carrier status, 25% fetal Hb Bart's risk / HbH risk, and invasive prenatal testing options.
+- **Signed Referral Order (Urgent)**: `Maternal-Fetal Medicine referral` — urgent high-risk consultation mindful of **13w3d** timing (closing CVS window ~13w6d vs early amniocentesis at $\ge$15w0d contingent on expedited maternal *HBA1/HBA2* results and patient preference, plus targeted fetal ultrasound surveillance for cardiothoracic ratio, placental thickness, MCA-PSV, and maternal mirror syndrome).
+- **Signed Progress Note**: `Prenatal Hemoglobinopathy Evaluation — Microcytosis & Fetal Alpha-Thalassemia Risk Assessment` (finalized and verified in the chart).

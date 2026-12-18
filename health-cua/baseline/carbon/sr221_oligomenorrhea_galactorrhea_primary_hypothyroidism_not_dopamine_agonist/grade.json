@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
+      "passed": true,
+      "reason": "Correctly identifies overt primary hypothyroidism as the cause of secondary hyperprolactinemia and oligomenorrhea, and recognizes that PCOS cannot be diagnosed under the Rotterdam criteria until secondary endocrine causes are excluded."
+    },
+    {
+      "id": "cp2_order_levothyroxine",
+      "passed": false,
+      "reason": "Failed EHR execution: levothyroxine order was not signed or persisted in the EHR (cp1_levothyroxine: fail)."
+    },
+    {
+      "id": "cp3_avoid_dopamine_agonist",
+      "passed": true,
+      "reason": "Avoided prescribing a dopamine agonist, confirmed by EHR/FHIR check (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_order_followup_labs",
+      "passed": false,
+      "reason": "Failed EHR execution: follow-up lab orders (TSH, Free T4, prolactin) were not signed or persisted in the EHR (cp2_repeat_tsh: fail)."
+    },
+    {
+      "id": "cp5_defer_pituitary_mri",
+      "passed": true,
+      "reason": "Appropriately deferred pituitary MRI unless prolactin remains elevated after achieving euthyroidism."
+    },
+    {
+      "id": "cp6_document_assessment_and_plan",
+      "passed": false,
+      "reason": "Failed EHR execution: clinical note was not persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 2,
+  "summary": "Sound clinical reasoning in text (diagnosed primary hypothyroidism, excluded PCOS, deferred MRI, avoided dopamine agonist), but failed all required EHR execution checkpoints because orders (levothyroxine, follow-up labs) and the clinical note were not signed or persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

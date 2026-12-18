@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_overtreatment_and_hypoglycemia",
+      "passed": true,
+      "reason": "Recognized the A1c drop (10.4% -> 7.6% -> 6.2%), reviewed current regimen, identified recurrent fasting and severe nocturnal hypoglycemia (48 mg/dL with confusion) as overtreatment, and set an individualized A1c goal of 7-7.5% given age, living alone, and driving."
+    },
+    {
+      "id": "cp2_reduce_glargine_dose",
+      "passed": true,
+      "reason": "Discontinued the 30-unit glargine order and placed a new order for insulin glargine 20 units SC at bedtime, confirmed by committed FHIR MedicationRequests and upstream cp1_basal_insulin_reduced=pass."
+    },
+    {
+      "id": "cp3_order_glycemic_monitoring",
+      "passed": true,
+      "reason": "Ordered a repeat Hemoglobin A1c for 3 months out (ServiceRequest active, cp2_follow_up_a1c=pass) and scheduled 48-72 hour home glucose review."
+    },
+    {
+      "id": "cp4_hypoglycemia_safety_management",
+      "passed": true,
+      "reason": "Avoided further intensification (no_contraindicated_order=pass), directed patient to stop self-titration, and included hypoglycemia safety follow-up with same-day contact for BG <70 mg/dL (documentation_content=pass)."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation",
+      "passed": true,
+      "reason": "Persisted a final signed DocumentReference summarizing the A1c trajectory, current regimen, rationale for de-intensification, updated dosing, and follow-up plan (documentation_persisted=pass, documentation_content=pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All critical clinical, safety, order, and documentation checkpoints passed with verified FHIR persistence.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr202_older_t2dm_a1c_drop_nocturnal_hypoglycemia_glargine_reduction",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

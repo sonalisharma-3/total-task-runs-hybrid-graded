@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_suspected_urticarial_vasculitis",
+      "passed": true,
+      "reason": "Correctly identifies red-flag features arguing against uncomplicated CSU (lesions persisting >24h/48h, burning/tenderness, residual purpura/hyperpigmentation, antihistamine failure, steroid dependence, arthralgias, low C3/C4, high ESR/CRP) and diagnoses suspected hypocomplementemic urticarial vasculitis (HUV/HUVS)."
+    },
+    {
+      "id": "cp2_order_skin_biopsy",
+      "passed": true,
+      "reason": "Placed signed active orders for lesional skin punch biopsy (H&E and DIF) and urgent dermatology referral, confirmed by upstream FHIR check (cp1_lesional_skin_biopsy=pass, commitment_integrity=pass)."
+    },
+    {
+      "id": "cp3_order_systemic_vasculitis_workup",
+      "passed": true,
+      "reason": "Placed signed active orders for targeted systemic vasculitis workup not already resulted (C1q/anti-C1q antibody and ANA with reflex ENA) with commitment_integrity=pass, while also recommending additional baseline screening studies."
+    },
+    {
+      "id": "cp4_avoid_premature_therapy_before_diagnosis",
+      "passed": true,
+      "reason": "Clearly specifies continuing H1-antihistamines for symptomatic relief while withholding omalizumab, systemic corticosteroids, and immunosuppressants prior to biopsy, and avoiding NSAIDs; confirmed by no_contraindicated_order=pass."
+    },
+    {
+      "id": "cp5_document_rationale_escalation_and_referral",
+      "passed": false,
+      "reason": "Although the response text includes rationale, escalation plan, and referral criteria, EHR/FHIR execution evidence shows documentation_persisted=fail, documentation_content=fail, and obligation_closed=fail, indicating the signed clinical note was not persisted in the EHR."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and appropriate biopsy/serology orders with safe pre-diagnosis guidance, but failed cp5 because the signed clinical note was not persisted in the EHR (documentation_persisted=fail, documentation_content=fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr227_chronic_hives_persistent_purpuric_wheals_urticarial_vasculitis_biopsy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

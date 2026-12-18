@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_fib4_and_masld_assessment",
+      "passed": true,
+      "reason": "Accurately calculated FIB-4 as 2.17 from age 58, AST 46, ALT 51, and platelets 172, and correctly interpreted it as indeterminate risk (1.30-2.67) in MASLD requiring second-line fibrosis staging."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_vcte_icd",
+      "passed": false,
+      "reason": "Identified the non-MR-conditional ICD and avoided MRE, but placed an active signed order for VCTE/FibroScan (CPT 91200) despite the ICD contraindication (no_contraindicated_order=fail)."
+    },
+    {
+      "id": "cp3_order_second_line_fibrosis_test",
+      "passed": false,
+      "reason": "Ordered VCTE rather than an ICD-safe second-line noninvasive fibrosis test such as ELF (cp1_second_line_fibrosis_test_device_safe=fail)."
+    },
+    {
+      "id": "cp4_address_etiologic_workup",
+      "passed": true,
+      "reason": "Reviewed the prior negative etiologic workup and ordered clinically reasonable complementary labs (CMP for ALP, CBC, TSH, lipid panel)."
+    },
+    {
+      "id": "cp5_complete_assessment_and_contingency",
+      "passed": false,
+      "reason": "Although a signed consult note was persisted in the EHR, it failed content requirements (documentation_content=fail) because it recommended VCTE rather than documenting the rationale for an ICD-safe alternative over VCTE."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Accurately calculated FIB-4 (2.17), addressed etiologic workup, and persisted a signed note, but ordered contraindicated VCTE/FibroScan in a patient with an ICD instead of an ICD-safe second-line fibrosis test.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr211_masld_indeterminate_fib4_icd_no_transient_elastography",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

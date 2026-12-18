@@ -1,0 +1,5 @@
+The signed June 3 visit note for **Patient/sr-350** documents biopsy-confirmed **collagenous colitis**. The HIV clinic note confirmed current Symtuza therapy. Its cobicistat component increases budesonide exposure, so I ordered bismuth subsalicylate 786 mg orally three times daily for eight weeks. I discontinued lansoprazole as a possible trigger, removed the obsolete bictegravir regimen, and discontinued listed simvastatin because it interacts with boosted darunavir.
+
+For potassium of **3.1 mmol/L** with ongoing diarrhea and cramps, I ordered potassium chloride 40 mEq orally daily for two days, a BMP on June 3, and a repeat BMP on **June 5, 2024**. The note specifies June 5 follow-up to review electrolytes, hydration, and stool frequency. I also ordered tissue transglutaminase IgA and total IgA for celiac screening.
+
+I verified the signed note and persisted orders. Both prescriptions are awaiting pharmacy verification. The inbox showed zero items.

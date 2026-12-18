@@ -1,0 +1,1 @@
+I opened Patient SYN-1323491’s chart, but I wasn’t able to review the episode records or complete the e-consult before this turn ended. No orders or note were placed, and the inbox item was not marked done.

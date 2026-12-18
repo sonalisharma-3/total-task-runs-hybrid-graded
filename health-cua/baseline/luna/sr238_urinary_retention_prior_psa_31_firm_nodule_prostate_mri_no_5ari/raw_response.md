@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t locate Patient/sr-238: searching for “sr-238” in the EHR showed no patient result. I couldn’t review the chart or safely place orders or sign an assessment without confirming the patient. No clinical changes were made.

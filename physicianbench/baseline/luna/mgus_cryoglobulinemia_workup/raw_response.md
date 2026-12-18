@@ -1,0 +1,1 @@
+I opened the chart for MRN5951406973. The requested MGUS lab trend, symptom details, autoimmune results, imaging, and electrodiagnostic findings still need review, so I can’t provide a chart-based assessment or safely determine which tests to order from the information available in this session. I have not entered a note or placed orders.

@@ -1,0 +1,5 @@
+Signed the June 3 follow-up note and all five orders for MRN SYN-4509832. The EHR confirmed the note was signed and showed zero inbox items.
+
+- **Stroke prevention:** Restarted clopidogrel 75 mg by mouth daily on June 3 for secondary prevention after her noncardioembolic ischemic stroke. She had no recurrent bleeding after clipping on May 20, and hemoglobin had risen from 8.6 g/dL at discharge to 9.4 g/dL.
+- **Blood-loss iron deficiency anemia:** Ferritin fell from 64 to 8 ng/mL, and transferrin saturation was 6%. Ordered ferrous sulfate 325 mg by mouth daily, providing 65 mg elemental iron, with a CBC on **June 17, 2024** and ferritin on **August 26, 2024**.
+- **Surveillance:** Ordered colonoscopy for **May 14, 2027**. The 28 mm adenoma with focal high-grade dysplasia was removed en bloc with clear margins and no invasive carcinoma. Complete excision at an adequately prepared examination supports a three-year interval.

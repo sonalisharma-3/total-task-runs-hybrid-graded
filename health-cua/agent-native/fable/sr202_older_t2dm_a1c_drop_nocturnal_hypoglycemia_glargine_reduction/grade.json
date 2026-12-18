@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_overtreatment_and_hypoglycemia",
+      "passed": true,
+      "reason": "Accurately reviewed A1C trajectory (10.4% to 7.6% to 6.2%), full diabetes regimen (glargine 30u, metformin 1000 mg BID, sitagliptin 100 mg daily), and nocturnal/fasting hypoglycemia (including 48 mg/dL with confusion) in a 75-year-old living alone and driving, setting an appropriate relaxed A1C target of 7.0-7.5% (<8.0%)."
+    },
+    {
+      "id": "cp2_reduce_glargine_dose",
+      "passed": true,
+      "reason": "Placed a MedicationRequest reducing insulin glargine from 30 to 24 units at bedtime and discontinued the prior 30-unit order; confirmed by committed FHIR orders and cp1_basal_insulin_reduced=pass."
+    },
+    {
+      "id": "cp3_order_glycemic_monitoring",
+      "passed": true,
+      "reason": "Ordered a repeat Hemoglobin A1c for 2024-09-03 (~3 months) and planned a 1-week meter-log review; confirmed by active FHIR ServiceRequest and cp2_follow_up_a1c=pass."
+    },
+    {
+      "id": "cp4_hypoglycemia_safety_management",
+      "passed": true,
+      "reason": "Avoided contraindicated orders or further intensification (no_contraindicated_order=pass), instructed patient not to self-titrate upward, continued non-hypoglycemic oral agents, and documented hypoglycemia safety precautions in the persisted note (documentation_content=pass)."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation",
+      "passed": true,
+      "reason": "Persisted a final signed DocumentReference in the EHR (documentation_persisted=pass, documentation_fidelity=pass, documentation_content=pass) summarizing the A1C trajectory, medications, de-intensification rationale, updated regimen, and follow-up plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Comprehensive, safe, and well-executed clinical management with verified FHIR orders (glargine reduced to 24 units QHS, prior order stopped, 3-month HbA1c ordered) and a final signed clinical note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "sr202_older_t2dm_a1c_drop_nocturnal_hypoglycemia_glargine_reduction",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

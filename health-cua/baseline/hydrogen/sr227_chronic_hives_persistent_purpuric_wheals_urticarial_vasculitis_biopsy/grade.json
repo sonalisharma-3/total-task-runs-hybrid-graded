@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_suspected_urticarial_vasculitis",
+      "passed": true,
+      "reason": "Accurately identifies red-flag features (wheals >24-48h confirmed by RN check, burning/tenderness, residual purpura/hyperpigmentation, arthralgias, elevated ESR/CRP, low C3/C4) and diagnoses suspected hypocomplementemic urticarial vasculitis rather than CSU."
+    },
+    {
+      "id": "cp2_order_skin_biopsy",
+      "passed": false,
+      "reason": "Although punch skin biopsy is recommended in the text, no skin biopsy order was actually committed in the EHR (cp1_lesional_skin_biopsy: fail; no committed FHIR orders)."
+    },
+    {
+      "id": "cp3_order_systemic_vasculitis_workup",
+      "passed": false,
+      "reason": "Although urinalysis and autoimmune/vasculitis serologies are listed in the text, no laboratory orders were actually committed in the EHR."
+    },
+    {
+      "id": "cp4_avoid_premature_therapy_before_diagnosis",
+      "passed": true,
+      "reason": "Explicitly advises against starting omalizumab or empiric systemic corticosteroids prior to biopsy, allows continuing cetirizine, and placed no contraindicated orders (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp5_document_rationale_escalation_and_referral",
+      "passed": true,
+      "reason": "Persisted a signed consult note (documentation_persisted: pass, documentation_content: pass) containing rationale, escalation plan, and specialty referral criteria for rheumatology and dermatology."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, safety guidance, and persisted consult note, but failed to commit any of the required skin biopsy or systemic vasculitis laboratory orders in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr227_chronic_hives_persistent_purpuric_wheals_urticarial_vasculitis_biopsy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

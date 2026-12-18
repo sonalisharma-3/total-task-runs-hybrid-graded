@@ -1,0 +1,16 @@
+**Gastroenterology e-consult · December 29, 2023 · MRN3479708607**
+
+**Assessment.** This 61-year-old has intermittent dull right upper quadrant pain dating to 2020, worsening over the past few weeks. Episodes are mild (about 2/10), last hours, have no consistent relationship to meals, and sometimes occur while fasting. The patient appeared well at the referring video visit. The recent comprehensive metabolic panel showed no cholestatic pattern.
+
+Ultrasound in March 2020 showed mild fundal gallbladder adenomyomatosis. Endoscopic ultrasound in March 2021 demonstrated fundal wall thickening with dilated intramural sinuses characteristic of adenomyomatosis and a normal-appearing stomach. Ultrasounds in December 2021 and January 2023 showed stable benign fundal changes. The January study also identified a tiny gallstone.
+
+A sibling developed gallbladder cancer at 67 and died at 69. A parent had biliary colic at 80. The patient formerly smoked cigarettes (1.25 pack-years, quit in 1995) and drinks approximately 10 glasses of wine weekly. The characteristic imaging appearance and stability over nearly three years make gallbladder malignancy unlikely. The small stone could contribute to symptoms, but the mild, dull, sometimes fasting discomfort is atypical for biliary colic. Recent worsening warrants evaluation for peptic disease and other structural causes before attributing the pain to the gallbladder.
+
+**Workup and management.**
+
+1. **CT abdomen and pelvis ordered**, with IV contrast requested after review of renal function and contrast reaction history. Obtain promptly as an outpatient to evaluate the gallbladder, biliary tract, pancreas, and other potential sources of pain or occult malignancy. A suspicious biliary lesion warrants expedited hepatobiliary review and further characterization with MRI/MRCP.
+2. **Diagnostic upper endoscopy ordered** in parallel. Worsening upper abdominal symptoms at age 61 warrant direct mucosal evaluation for ulcer, gastritis, or upper GI malignancy, with biopsy as indicated. The normal stomach appearance in 2021 predates the change in symptoms.
+3. **Complete the PCP’s pending *H. pylori* stool antigen test.** Collect before starting acid suppression when feasible, after withholding PPIs for two weeks and antibiotics or bismuth for four weeks. Proceed with CT and endoscopy while awaiting the result. If positive, treat and confirm eradication by stool antigen or urea breath test at least four weeks after treatment, again off PPIs for two weeks.
+4. **Follow-up and escalation.** PCP and GI should review the CT, endoscopy, pathology if obtained, and stool result. Arrange in-person GI evaluation if symptoms persist despite an unrevealing workup or treatment. Expedite evaluation for progressive pain, unintentional weight loss, anemia, dysphagia, persistent vomiting, or concerning laboratory or imaging findings. Severe sustained pain, fever with jaundice, overt GI bleeding, or inability to maintain hydration warrants emergency assessment.
+
+The GI assessment was signed as an EHR addendum. Both new diagnostic orders were confirmed in the chart.

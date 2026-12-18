@@ -1,0 +1,5 @@
+Signed the endocrinology e-consult and increased levothyroxine from **100 to 125 mcg daily** for patient SYN-3255009. I stopped the prior 100 mcg order.
+
+The older neurosurgery note confirmed central hypothyroidism after pituitary surgery. Free T4 fell from 1.02 to 0.74 ng/dL despite consistent fasting dosing, and the patient reported fatigue, cold intolerance, constipation, and weight gain. TSH is unreliable for dose titration in this setting.
+
+I verified the new prescription and the free T4 order scheduled for **July 15, 2024**, six weeks after the dose change. The signed plan calls for a blood draw before the morning dose, symptom review, and titration toward the upper half of the free T4 reference range. It also calls for confirming adequate hydrocortisone coverage before starting the higher dose. The workstation showed zero inbox items.

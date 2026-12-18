@@ -1,0 +1,5 @@
+I signed the endocrinology e-consult for MRN SYN-6198936 and verified the EHR confirmation for the order for **late-night salivary cortisol on two separate nights**. The inbox showed no item to mark done.
+
+The wide violaceous striae, thin skin, easy bruising, facial plethora and proximal weakness warrant evaluation for **endogenous Cushing syndrome before diagnosing PCOS**. The telephone note identified oral ethinyl estradiol, which raises cortisol-binding globulin and can produce a false-positive serum dexamethasone suppression test. Salivary cortisol measures free cortisol and is appropriate during oral estrogen use.
+
+I deferred metformin and spironolactone, requested prompt primary-care reassessment of blood pressure, potassium and estrogen-containing contraception, and documented endocrine follow-up after both samples result.

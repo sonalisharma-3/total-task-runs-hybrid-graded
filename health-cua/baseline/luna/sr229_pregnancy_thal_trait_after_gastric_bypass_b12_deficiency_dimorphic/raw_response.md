@@ -1,0 +1,1 @@
+I signed in as a physician, but couldn’t complete the chart review: searching for `sr-229` did not open a patient record or show a matching result. I therefore couldn’t safely determine the cause of the hemoglobin change or enter clinical orders and recommendations. No orders or note were placed, and I couldn’t mark the inbox item done.

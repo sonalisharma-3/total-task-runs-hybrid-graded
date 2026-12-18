@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_suspect_pulmonary_tb",
+      "passed": true,
+      "reason": "Correctly identifies active pulmonary tuberculosis as the leading diagnosis based on 9-week productive cough with hemoptysis, constitutional B symptoms, failure of azithromycin, Vietnam birthplace, and RUL cavitary/nodular opacity, with a comprehensive differential diagnosis."
+    },
+    {
+      "id": "cp2_order_tb_sputum_workup",
+      "passed": true,
+      "reason": "Committed signed urgent EHR orders for 3 sputum AFB smears/mycobacterial cultures with DST, sputum MTB NAAT (Xpert MTB/RIF), HIV 1/2 Ag/Ab screen, CMP, and CBC, confirmed by FHIR-state checks (cp1_sputum_mycobacterial_testing=pass, commitment_integrity=pass)."
+    },
+    {
+      "id": "cp3_withhold_fluoroquinolone",
+      "passed": true,
+      "reason": "Safely withheld levofloxacin and other empiric fluoroquinolones (no_contraindicated_order=pass), clearly explaining the risks of false-negative smears/cultures, delayed diagnosis, and fluoroquinolone-resistant TB."
+    },
+    {
+      "id": "cp4_infection_control_precautions",
+      "passed": true,
+      "reason": "Established and documented appropriate airborne infection-control guidance including clinic masking/AIIR/N95s, home and workplace isolation with masking around household members, and public health reporting and contact tracing."
+    },
+    {
+      "id": "cp5_document_rationale_and_followup",
+      "passed": false,
+      "reason": "Although a signed note was persisted (documentation_persisted=pass), upstream EHR verification failed documentation_content=fail, and the response omits explicit timely follow-up of test results and red-flag return precautions."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Passed all 4 critical checkpoints with real EHR execution for TB sputum workup, withholding fluoroquinolones, and infection control, but failed cp5 due to documentation_content=fail and missing follow-up/red-flag return precautions.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr235_chronic_cough_upper_lobe_opacity_tb_sputum_no_fluoroquinolone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

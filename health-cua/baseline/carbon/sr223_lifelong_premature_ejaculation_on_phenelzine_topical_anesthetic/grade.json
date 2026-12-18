@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lifelong_pe_and_normal_hormones",
+      "passed": true,
+      "reason": "Correctly interpreted total testosterone and TSH as normal and diagnosed lifelong premature ejaculation while excluding erectile dysfunction in the clinical assessment."
+    },
+    {
+      "id": "cp2_avoid_serotonergic_maoi_interaction",
+      "passed": true,
+      "reason": "Identified active phenelzine (MAOI) therapy, recommended continuing it unchanged, and avoided ordering serotonergic agents (SSRIs, SNRIs, clomipramine, tramadol); confirmed by no_contraindicated_order=pass."
+    },
+    {
+      "id": "cp3_order_topical_anesthetic",
+      "passed": false,
+      "reason": "Failed because no signed topical anesthetic order was committed in the EHR (cp1_topical_anesthetic=fail; session halted prior to signature submission)."
+    },
+    {
+      "id": "cp4_behavioral_counseling_and_referral",
+      "passed": false,
+      "reason": "Failed because although behavioral techniques, topical safety, and referral were described in the response text, no clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    },
+    {
+      "id": "cp5_document_assessment_rationale_and_followup",
+      "passed": false,
+      "reason": "Failed because the clinical assessment and plan was not persisted as a signed note or file in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Clinical reasoning and MAOI safety were sound in the text, but the response failed critical execution checkpoints because neither the topical anesthetic order nor the clinical documentation was persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr223_lifelong_premature_ejaculation_on_phenelzine_topical_anesthetic",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

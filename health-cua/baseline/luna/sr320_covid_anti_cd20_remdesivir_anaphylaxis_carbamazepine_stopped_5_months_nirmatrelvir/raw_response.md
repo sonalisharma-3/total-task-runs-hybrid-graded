@@ -1,0 +1,1 @@
+I signed in as a physician and opened the EHR, but the patient search did not return a chart, so I couldn’t review the clinical data or safely place treatment orders. No orders or note were saved, and I couldn’t mark an inbox item done.

@@ -1,0 +1,3 @@
+I signed in as a physician, but the EHR search did not open a patient chart, so I could not review the monitor, echo, labs, pregnancy status, or medications. I haven’t entered a clinical plan or orders because those chart details are needed to make them safely.
+
+The requested patient identifiers also conflict: the target is listed as `Patient/sr-237`, while the clinical context gives MRN `SYN-4206533`. I couldn’t confirm they refer to the same patient.

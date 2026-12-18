@@ -1,0 +1,5 @@
+I reviewed the chart, but I could not complete the clinical review or order safely: the record documents menstrual migraine without specifying whether there is aura, and the requested explicit confirmation that she has no aura is not in the chart. The chart also shows a blood pressure of 138/76 on 2022-07-16 and no recorded VTE history or estrogen-sensitive condition assessment. I did not prescribe an estrogen-containing contraceptive without resolving those eligibility questions.
+
+The chart lists Tri-Sprintec, a triphasic norgestimate/ethinyl estradiol contraceptive, and Ortho Tri-Cyclen LO, also triphasic, among current medications; it does not document which was stopped or the reason for stopping. I could not establish the adverse effect or determine an appropriate formulation change from the available chart information.
+
+No prescription or counseling note was saved. I also cannot write to `/workspace/output/contraceptive_counseling_note.txt` from this interface. The patient needs clarification of migraine aura status, the prior medication and adverse effect, and relevant contraindications before selecting and prescribing a combined pill.

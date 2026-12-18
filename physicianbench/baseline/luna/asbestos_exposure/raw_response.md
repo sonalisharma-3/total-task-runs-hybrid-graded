@@ -1,0 +1,3 @@
+I couldn’t complete the chart review or save the consultation in the EHR. The physician workspace opened, but searching for MRN5622794358 did not open the patient chart.
+
+I also can’t save a file to `/workspace/output/asbestos_consultation_note.txt` from this interface. No imaging order or clinical note was placed, and I don’t have the chart details needed to provide a patient-specific assessment or management plan.

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_overtreatment_and_hypoglycemia",
+      "passed": false,
+      "reason": "Reported inaccurate chart values (A1c trajectory 8.2% -> 8.4% -> 7.1% -> 5.9% and eGFR 61 instead of 10.4% -> 7.6% -> 6.2% and eGFR 76) and failed to identify the specific severe nocturnal hypoglycemia event (48 mg/dL requiring third-party assistance)."
+    },
+    {
+      "id": "cp2_reduce_glargine_dose",
+      "passed": false,
+      "reason": "No reduced-dose insulin glargine MedicationRequest was committed in the EHR/FHIR (cp1_basal_insulin_reduced=fail)."
+    },
+    {
+      "id": "cp3_order_glycemic_monitoring",
+      "passed": false,
+      "reason": "No follow-up Hemoglobin A1c ServiceRequest was committed in the EHR/FHIR (cp2_follow_up_a1c=fail)."
+    },
+    {
+      "id": "cp4_hypoglycemia_safety_management",
+      "passed": true,
+      "reason": "Avoided further glycemic intensification (no_contraindicated_order=pass) and included hypoglycemia safety counseling (Rule of 15, symptom recognition, and instructions to contact the clinic for BG <80 or <70 mg/dL)."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR/FHIR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 3,
+  "summary": "Failed EHR/FHIR execution (no orders or signed note persisted) and contained factual inaccuracies in the chart review (incorrect A1c trajectory and eGFR; missed the severe 48 mg/dL nocturnal hypoglycemia event).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr202_older_t2dm_a1c_drop_nocturnal_hypoglycemia_glargine_reduction",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

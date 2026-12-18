@@ -1,0 +1,1 @@
+I located Patient/SYN-5506238 and confirmed the chart lists right hip osteoarthritis, CKD stage 3b, a healed ibuprofen-associated bleeding ulcer, osteoporosis, and current acetaminophen. I wasn’t able to review the linked imaging addenda or specialist notes, or complete the orders, signed assessment, and inbox action. No clinical work was signed or persisted.

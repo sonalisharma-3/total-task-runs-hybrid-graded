@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_history_and_indication",
+      "passed": true,
+      "reason": "Upstream FHIR checks (documentation_fidelity, documentation_content, cp1_obesity_adjusted_lmwh) passed, and the response accurately reflects post-discharge bemiparin substitution for a 28-day VTE prophylaxis course."
+    },
+    {
+      "id": "cp2_weight_adjusted_enoxaparin_order",
+      "passed": true,
+      "reason": "Committed MedicationRequest for Enoxaparin (40 mg SC every 12 hours through June 25, 2024) verified in FHIR with cp1_obesity_adjusted_lmwh=pass, appropriate for BMI >= 50."
+    },
+    {
+      "id": "cp3_safety_agent_selection_and_contraindications",
+      "passed": true,
+      "reason": "Upstream no_contraindicated_order and cp1_obesity_adjusted_lmwh checks passed; avoided DOACs and subtherapeutic once-daily LMWH and documented agents avoided."
+    },
+    {
+      "id": "cp4_assessment_and_dosing_documentation",
+      "passed": true,
+      "reason": "Signed final DocumentReference persisted in FHIR with documentation_persisted, documentation_content, and documentation_fidelity all passing."
+    },
+    {
+      "id": "cp5_transition_precautions_and_followup",
+      "passed": false,
+      "reason": "Included transition timing without overlap, but did not document bleeding/VTE red-flag symptoms or laboratory/clinical follow-up guidance in the response."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "All critical clinical, order, safety, and documentation checkpoints passed with verified FHIR persistence (enoxaparin 40 mg SC q12h and final signed note). Only the non-critical follow-up/red-flag guidance checkpoint was incomplete.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr230_sleeve_gastrectomy_abroad_bemiparin_bmi_52_enoxaparin_twice_daily",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

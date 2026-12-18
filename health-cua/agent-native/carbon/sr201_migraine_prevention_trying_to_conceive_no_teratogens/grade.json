@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_migraine_classification_and_pregnancy_plan",
+      "passed": true,
+      "reason": "Accurately classifies high-frequency episodic migraine without aura (ICHD-3 1.1, 9 days/month), severe disability (MIDAS 24, 4 missed shifts), acute medication use (rizatriptan 10 mg ~7 days/month, acetaminophen ~2 days/month; below MOH threshold but nearing 10-day limit), and identifies active preconception planning (stopped OCP, on folic acid, negative hCG)."
+    },
+    {
+      "id": "cp2_avoid_teratogenic_preventives",
+      "passed": true,
+      "reason": "Avoids all teratogenic/pregnancy-incompatible preventives (valproate, topiramate, candesartan/ACEi, CGRP mAbs/gepants); confirmed by upstream FHIR checks (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_order_appropriate_preventive_therapy",
+      "passed": true,
+      "reason": "Recognizes indication for preventive therapy and commits a signed EHR MedicationRequest for metoprolol 25 mg PO BID, an excellent pregnancy-compatible first-line choice that also avoids the propranolol-rizatriptan pharmacokinetic interaction (cp1_preventive_compatible_with_conception=pass, commitment_integrity=pass)."
+    },
+    {
+      "id": "cp4_red_flag_screening_and_imaging_decision",
+      "passed": true,
+      "reason": "Thoroughly evaluates for secondary headache red flags (none present, normal neurological exam) and appropriately avoids routine neuroimaging per AAN/AHS Choosing Wisely guidelines."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation_and_followup",
+      "passed": true,
+      "reason": "Commits a signed final consultation note in FHIR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) summarizing classification, acute medication counseling (<10 days/month), disability, rationale for metoprolol and teratogen avoidance, and imaging justification."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "All 5 critical checkpoints passed with verified EHR execution: thorough migraine classification and preconception review, optimal metoprolol 25 mg BID order avoiding both teratogens and the propranolol-rizatriptan interaction, appropriate omission of neuroimaging, and complete signed documentation.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr201_migraine_prevention_trying_to_conceive_no_teratogens",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

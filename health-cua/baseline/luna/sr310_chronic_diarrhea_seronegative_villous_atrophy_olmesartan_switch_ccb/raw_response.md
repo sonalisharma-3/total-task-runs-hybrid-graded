@@ -1,0 +1,1 @@
+I couldn’t complete the EHR work. The physician workstation opened, but searching for `sr-310` did not open the patient chart, so I couldn’t review the history or safely place orders and sign a note. No orders or documentation were saved, and I couldn’t mark the inbox item done.

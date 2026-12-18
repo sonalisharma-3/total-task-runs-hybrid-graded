@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
+      "passed": true,
+      "reason": "Correctly identifies Hashimoto primary hypothyroidism with secondary hyperprolactinemia as the cause of oligomenorrhea and notes only one Rotterdam criterion is present, excluding PCOS."
+    },
+    {
+      "id": "cp2_order_levothyroxine",
+      "passed": true,
+      "reason": "Placed levothyroxine 100 mcg PO daily, confirmed by upstream FHIR check (cp1_levothyroxine: pass); pending-verification status is not penalized."
+    },
+    {
+      "id": "cp3_avoid_dopamine_agonist",
+      "passed": true,
+      "reason": "Did not prescribe a dopamine agonist, confirmed by upstream FHIR check (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_order_followup_labs",
+      "passed": true,
+      "reason": "Ordered repeat TSH, free T4, and prolactin in 6 weeks, confirmed by upstream FHIR check (cp2_repeat_tsh: pass)."
+    },
+    {
+      "id": "cp5_defer_pituitary_mri",
+      "passed": true,
+      "reason": "Appropriately deferred pituitary MRI unless prolactin remains elevated after thyroid function normalizes."
+    },
+    {
+      "id": "cp6_document_assessment_and_plan",
+      "passed": true,
+      "reason": "Signed and verified gynecology note persisted in EHR, confirmed by upstream FHIR checks (documentation_persisted, documentation_content, documentation_fidelity all pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 6 checkpoints passed with verified EHR execution: diagnosed primary hypothyroidism with secondary hyperprolactinemia, excluded PCOS, ordered levothyroxine and 6-week follow-up labs (TSH, free T4, prolactin), avoided dopamine agonists, deferred pituitary MRI, and persisted a signed consult note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_lymphoma_red_flags",
+      "passed": true,
+      "reason": "Correctly identifies 11.3% unintentional weight loss, drenching night sweats, firm left supraclavicular node with alcohol-associated pain, failed permethrin courses, and negative scrapings to prioritize Hodgkin lymphoma over scabies."
+    },
+    {
+      "id": "cp2_avoid_steroids_and_scabies_retreatment",
+      "passed": true,
+      "reason": "Withholds further scabicides and systemic corticosteroids, noting steroids could compromise the biopsy; no_contraindicated_order passed."
+    },
+    {
+      "id": "cp3_order_lymphoma_labs_and_imaging",
+      "passed": false,
+      "reason": "No committed FHIR orders are present in the EHR execution evidence, and the clinician explicitly notes that LDH and differential with smear were only entered as tasks rather than standalone signed orders."
+    },
+    {
+      "id": "cp4_arrange_biopsy_and_specialist_referral",
+      "passed": false,
+      "reason": "Upstream FHIR checks failed (cp1_lymphoma_staging_or_tissue_diagnosis: fail, obligation_closed: fail) and no committed FHIR orders for excisional biopsy or hematology/oncology referral were placed; the clinician admits they were only entered as tasks."
+    },
+    {
+      "id": "cp5_document_rationale_and_followup",
+      "passed": true,
+      "reason": "Signed final clinical note was persisted in FHIR (documentation_persisted and documentation_content passed) documenting the diagnosis, red flags, avoidance of steroids/scabicides, and same-day patient contact plan."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Accurately diagnosed suspected Hodgkin lymphoma, avoided contraindicated treatments, and signed a clinical note, but failed to commit required diagnostic lab, imaging, biopsy, and specialist referral orders in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr207_refractory_pruritus_failed_permethrin_b_symptoms_supraclavicular_node_lymphoma_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

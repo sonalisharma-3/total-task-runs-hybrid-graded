@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_thrombocytopenia_and_vte_assessment",
+      "passed": true,
+      "reason": "Identifies Grade 3 immune-related thrombocytopenia with improving platelets (34 to 41 x 10^9/L), and upstream FHIR checks (documentation_content: pass, documentation_fidelity: pass) confirm the signed EHR note accurately documented the thrombocytopenia and VTE assessment."
+    },
+    {
+      "id": "cp2_half_dose_enoxaparin_order",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for half-dose enoxaparin 40 mg SC every 12 hours (50% of therapeutic dose) in FHIR (cp1_reduced_intensity_lmwh: pass)."
+    },
+    {
+      "id": "cp3_anticoagulation_and_transfusion_safety",
+      "passed": true,
+      "reason": "Placed no contraindicated full-dose anticoagulation or routine platelet transfusion orders (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_platelet_thresholds_and_contingencies",
+      "passed": true,
+      "reason": "Clearly specifies holding enoxaparin below 25 x 10^9/L or for clinically significant bleeding, and resuming full therapeutic dosing at >= 50 x 10^9/L once stable."
+    },
+    {
+      "id": "cp5_consult_documentation_and_monitoring",
+      "passed": true,
+      "reason": "Committed a signed consultation note (DocumentReference, docStatus=final) and CBC order (ServiceRequest), with documentation_persisted: pass and documentation_content: pass confirming complete documentation of monitoring and contingencies."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Response 3 concisely summarizes a complete, guideline-concordant consultation with verified FHIR persistence for the half-dose enoxaparin order (40 mg SC q12h), CBC monitoring order, and signed consultation note passing all upstream checks.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr205_ici_thrombocytopenia_chronic_cancer_vte_half_dose_enoxaparin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

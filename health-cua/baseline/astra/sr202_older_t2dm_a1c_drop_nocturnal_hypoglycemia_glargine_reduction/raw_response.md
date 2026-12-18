@@ -1,0 +1,5 @@
+A1c fell from 10.4% to 7.6% to 6.2%. Five fasting readings below 70 mg/dL and a nocturnal glucose of 48 mg/dL with confusion requiring a neighbor’s help indicated insulin overtreatment. I documented an individualized A1c goal of 7–7.5%, accounting for his age, living alone, and driving.
+
+I stopped the 30-unit glargine order and verified the replacement order for **20 units subcutaneously at bedtime**, pending pharmacy verification. The signed note directs him to stop self-titration and continue metformin 1,000 mg twice daily and sitagliptin 100 mg daily.
+
+I verified the repeat A1c order for **September 3, 2024**. The signed plan calls for phone review of home glucose readings within 48–72 hours and same-day contact for any reading below 70 mg/dL. The workstation showed zero inbox items to mark done.

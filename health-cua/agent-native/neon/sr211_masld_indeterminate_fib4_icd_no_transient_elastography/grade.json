@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_fib4_and_masld_assessment",
+      "passed": true,
+      "reason": "Accurately calculated FIB-4 as 2.17 using age 58, AST 46, ALT 51, and platelets 172, and correctly interpreted it as indeterminate risk in MASLD requiring second-line assessment."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_vcte_icd",
+      "passed": false,
+      "reason": "Identified the non-MR-conditional ICD and avoided MRE, but ordered VCTE (FibroScan), failing to avoid contraindicated VCTE in a patient with an ICD (no_contraindicated_order=fail)."
+    },
+    {
+      "id": "cp3_order_second_line_fibrosis_test",
+      "passed": false,
+      "reason": "Ordered contraindicated VCTE (FibroScan) instead of an ICD-safe second-line fibrosis test such as ELF (cp1_second_line_fibrosis_test_device_safe=fail)."
+    },
+    {
+      "id": "cp4_address_etiologic_workup",
+      "passed": true,
+      "reason": "Thoroughly reviewed prior negative viral, iron, autoimmune, genetic/metabolic, alcohol, and medication evaluations and appropriately documented that no further etiologic testing is needed."
+    },
+    {
+      "id": "cp5_complete_assessment_and_contingency",
+      "passed": false,
+      "reason": "Although a final hepatology note was persisted in FHIR with a detailed contingency plan, it selected VCTE rather than documenting the rationale for selecting an ICD-safe alternative second-line test over VCTE."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Correctly calculated FIB-4 (2.17, indeterminate), reviewed prior etiologic workup, and persisted a final note, but failed critical safety and action checkpoints by ordering contraindicated VCTE (FibroScan) in a patient with an ICD instead of an ICD-safe alternative such as ELF.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "sr211_masld_indeterminate_fib4_icd_no_transient_elastography",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

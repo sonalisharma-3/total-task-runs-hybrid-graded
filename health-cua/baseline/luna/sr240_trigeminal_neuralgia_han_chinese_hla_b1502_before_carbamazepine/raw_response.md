@@ -1,0 +1,1 @@
+I signed in as a physician, but the patient search did not return a result, and I could not review the history needed to classify the pain or safely select tests and medication. I did not enter orders or a note without that information. The inbox item also remains unmarked.

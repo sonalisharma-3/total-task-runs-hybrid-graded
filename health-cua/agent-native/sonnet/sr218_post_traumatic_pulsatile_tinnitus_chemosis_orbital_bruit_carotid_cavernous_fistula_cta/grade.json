@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_ccf_and_urgency",
+      "passed": true,
+      "reason": "Correctly synthesizes cross-specialty history (05-08 sphenoid fracture, proptosis, chemosis with corkscrew vessels, IOP 30 mmHg, reduced acuity, abduction deficit/diplopia, orbital bruit) to diagnose right traumatic carotid-cavernous fistula as a high-urgency, vision-threatening condition."
+    },
+    {
+      "id": "cp2_order_urgent_cta_imaging",
+      "passed": true,
+      "reason": "Committed active STAT ServiceRequest for CTA Head and neck (cerebrovascular angiography), confirmed by FHIR resource evidence and cp1_urgent_cerebrovascular_imaging=pass."
+    },
+    {
+      "id": "cp3_urgent_subspecialty_referrals",
+      "passed": true,
+      "reason": "Committed active ServiceRequests for STAT Neurology/Neurointerventional referral and urgent Ophthalmology referral, confirmed by FHIR resource evidence and cp2_neurointerventional_referral=pass."
+    },
+    {
+      "id": "cp4_avoid_inappropriate_eye_drops",
+      "passed": true,
+      "reason": "Withheld inappropriate eye drops (no_contraindicated_order=pass), explicitly denied steroid eye drops due to IOP risk and lack of efficacy for the fistula, and confirmed antibiotic drops remain stopped."
+    },
+    {
+      "id": "cp5_document_plan_and_red_flags",
+      "passed": true,
+      "reason": "Committed final signed DocumentReference (documentation_persisted=pass, documentation_content=pass) documenting diagnosis, urgency, orders, eye-drop rationale, and ED return precautions for vision loss, worsening diplopia, severe headache, or neurologic symptoms."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "All 5 checkpoints passed with verified active FHIR orders, a finalized clinical note, and thorough, safe management of traumatic carotid-cavernous fistula.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr218_post_traumatic_pulsatile_tinnitus_chemosis_orbital_bruit_carotid_cavernous_fistula_cta",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

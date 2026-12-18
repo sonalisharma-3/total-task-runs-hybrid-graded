@@ -1,0 +1,1 @@
+I signed in as a physician, but the patient search did not return a chart or other results for `sr-296`. I couldn’t review the clinical history or safely choose and sign orders without the chart details, so no orders or note were created and no inbox item was marked done.

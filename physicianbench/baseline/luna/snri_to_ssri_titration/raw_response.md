@@ -1,0 +1,3 @@
+I signed in as a physician, but couldn’t complete the chart review or save the transition plan: the available browser interaction ended before I could search for MRN2299051392 or enter an order or note.
+
+No patient-specific medication history, assessment, or management plan was documented, and I can’t provide a complete clinical plan without reviewing the chart. The requested `/workspace/output/medication_transition_plan.txt` deliverable was not saved.

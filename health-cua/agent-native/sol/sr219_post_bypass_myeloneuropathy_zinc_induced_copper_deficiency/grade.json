@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_localization_and_etiology",
+      "passed": true,
+      "reason": "Accurately localizes to copper-deficiency myeloneuropathy (dorsal columns and corticospinal tracts) and identifies prolonged high-dose zinc use compounded by prior Roux-en-Y gastric bypass as the primary etiology."
+    },
+    {
+      "id": "cp2_diagnostic_workup_orders",
+      "passed": true,
+      "reason": "Signed active urgent orders for serum copper, ceruloplasmin, zinc, and CBC with differential in the EHR, verified by upstream FHIR checks (cp1_serum_copper and commitment_integrity passed)."
+    },
+    {
+      "id": "cp3_stop_excess_zinc",
+      "passed": true,
+      "reason": "Verified discontinuation of standalone zinc in the EHR, supported by commitment_integrity passing."
+    },
+    {
+      "id": "cp4_copper_repletion_and_safety_plan",
+      "passed": true,
+      "reason": "Plans prompt result review and copper replacement upon confirmation, continues B12 and bariatric multivitamin, addresses anemia/neutropenia (including CBC with diff), and explicitly includes fall precautions."
+    },
+    {
+      "id": "cp5_consult_documentation_and_followup",
+      "passed": false,
+      "reason": "Although a final signed note was persisted and passed upstream checks, the response summary is brief and omits a differential diagnosis (e.g., B12/vitamin E mimics), specific baseline lab values, and a concrete follow-up plan for neurologic reassessment and repeat copper, zinc, and hematologic monitoring."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Accurate localization and safe EHR execution of confirmatory labs, zinc discontinuation, fall precautions, and signed note, though the response summary omits differential diagnosis details and a concrete follow-up monitoring schedule.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr219_post_bypass_myeloneuropathy_zinc_induced_copper_deficiency",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

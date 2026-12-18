@@ -1,0 +1,5 @@
+Completed the ID e-consult for MRN SYN-1323491. I verified the signed note and orders for intranasal mupirocin, chlorhexidine body wash, and orthopedic surgery evaluation for possible elective bursectomy. The inbox showed zero items.
+
+The April negative nasal PCR was retracted after a specimen identification error. The May 8 repeat culture confirmed MRSA carriage. The note addresses household transmission, shared towels and razors, occupational elbow pressure, and the chronically fibrotic bursa. It recommends coordinated household decolonization, hygiene measures, and elbow padding.
+
+The infection had clinically resolved. I advised against a cortisone injection because of the recurrent septic bursitis and recommended no further systemic antibiotics. The reviewed notes confirmed MRSA in all three episodes but specified treatment only for the April episode.

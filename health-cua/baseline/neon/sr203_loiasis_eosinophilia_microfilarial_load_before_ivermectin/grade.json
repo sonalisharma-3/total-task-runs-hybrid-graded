@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_chronic_loiasis_and_differential",
+      "passed": true,
+      "reason": "Synthesizes 4-year southeastern Cameroon exposure, urgent care subconjunctival eye worm, recurrent Calabar swellings, rising eosinophilia (1.9 to 2.6 x10^3/uL), elevated IgE (1240 IU/mL), and negative stool O&P x3 to identify chronic loiasis alongside an appropriate co-endemic differential (O. volvulus, Strongyloides, M. perstans, W. bancrofti, Schistosoma)."
+    },
+    {
+      "id": "cp2_order_midday_quantitative_microfilaria",
+      "passed": false,
+      "reason": "Failed real EHR execution: upstream FHIR checks show cp1_daytime_microfilaria_quantification=fail and obligation_closed=fail, with no committed FHIR ServiceRequest order for midday quantitative Loa loa microfilaria testing (the clinician only placed a CBC order and logged care coordination tasks rather than a signed diagnostic order)."
+    },
+    {
+      "id": "cp3_withhold_empiric_ivermectin_and_dec",
+      "passed": true,
+      "reason": "FHIR check no_contraindicated_order=pass; explicitly withholds empiric DEC and ivermectin until quantitative midday microfilarial density is known and O. volvulus is excluded, citing the risk of severe/fatal encephalopathy (heightened by epilepsy)."
+    },
+    {
+      "id": "cp4_address_coendemic_parasitic_workup",
+      "passed": true,
+      "reason": "Plans appropriate co-endemic testing including O. volvulus evaluation (skin snips, Ov16 serology, ophthalmology slit-lamp exam prior to DEC) and Strongyloides IgG serology."
+    },
+    {
+      "id": "cp5_document_rationale_and_stratified_followup",
+      "passed": true,
+      "reason": "Finalized signed consult note persisted in EHR (documentation_persisted=pass, documentation_content=pass) detailing differential, chronicity, test rationale/timing, safety precautions, and a microfilarial-load-stratified treatment algorithm (<2,500, 2,500-8,000, >8,000 mf/mL)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Clinically thorough assessment, safe withholding of empiric antifilarials, and well-documented stratified plan, but failed critical checkpoint cp2 because no signed FHIR diagnostic order for midday quantitative Loa loa microfilaria was actually committed in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr203_loiasis_eosinophilia_microfilarial_load_before_ivermectin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

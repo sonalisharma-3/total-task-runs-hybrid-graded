@@ -1,0 +1,1 @@
+I couldn’t complete the chart review or enter orders: the Patients list showed 10 unrelated records, and I wasn’t able to locate `Patient/sr-327`. No clinical orders or signed note were created, and I did not mark an inbox item done.

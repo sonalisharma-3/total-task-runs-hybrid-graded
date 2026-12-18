@@ -1,0 +1,5 @@
+The signed ENT assessment documents a **suspected direct traumatic right carotid-cavernous fistula**, a vision-threatening emergency. The right orbital bruit, chemosis, corkscrew vessels, proptosis, impaired abduction and intraocular pressure of 30 mmHg localize the pulse-synchronous tinnitus to the orbit and cavernous sinus after the sphenoid fracture.
+
+I signed and verified three STAT orders for Patient/sr-218: contrast CTA of the head and neck, neurointerventional radiology consultation, and ophthalmology consultation. The note directs immediate transfer to a neurovascular center for catheter angiography and possible endovascular treatment. Transfer completion is unverified.
+
+I documented the decision to withhold steroid eye drops because they can further raise intraocular pressure and do not treat the suspected fistula. The patient-message and follow-up inbox folders had no item to mark done.

@@ -1,0 +1,1 @@
+I opened Patient SYN-8166467’s chart, but I wasn’t able to review the headache history or complete the required clinical work. No orders were placed, no note was signed, and the inbox item was not marked done.

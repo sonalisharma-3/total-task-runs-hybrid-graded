@@ -1,0 +1,3 @@
+I couldn’t complete the visit because the patient search did not return a chart, so I couldn’t review the clinical records or safely determine treatment timing and orders. No orders or note were entered, and I did not mark an inbox item done.
+
+The EHR is open in physician mode. Please confirm the patient identifier to use: the request names `Patient/sr-343`, while the described MRN is `SYN-4949998`.

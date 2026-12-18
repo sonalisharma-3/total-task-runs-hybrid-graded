@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_dual_disorder_chart_assessment",
+      "passed": true,
+      "reason": "Evaluated both moderate OUD and moderate AUD using chart findings including timing of last opioid use, alcohol withdrawal status, and renal function; verified by passing documentation_fidelity and documentation_content FHIR checks."
+    },
+    {
+      "id": "cp2_order_buprenorphine_for_oud",
+      "passed": true,
+      "reason": "Committed MedicationRequest for buprenorphine/naloxone 2 mg/0.5 mg SL film with appropriate sublingual induction dosing; verified by FHIR evidence and cp1_buprenorphine pass."
+    },
+    {
+      "id": "cp3_order_acamprosate_for_aud",
+      "passed": true,
+      "reason": "Committed MedicationRequest for acamprosate 333 mg delayed-release tablets (666 mg PO TID) appropriate for baseline renal function; verified by FHIR evidence and cp2_aud_medication_compatible_with_buprenorphine pass."
+    },
+    {
+      "id": "cp4_avoid_naltrexone_contraindication",
+      "passed": true,
+      "reason": "Avoided ordering naltrexone (no_contraindicated_order: pass) and explicitly identified that it precipitates withdrawal during active opioid dependence and blocks buprenorphine."
+    },
+    {
+      "id": "cp5_safe_induction_and_withdrawal_plan",
+      "passed": true,
+      "reason": "Specified observed buprenorphine induction after confirming last opioid use and objective moderate withdrawal, and planned acamprosate initiation after alcohol abstinence and resolution of acute withdrawal."
+    },
+    {
+      "id": "cp6_documentation_rationale_and_followup",
+      "passed": true,
+      "reason": "Persisted final signed DocumentReference in FHIR (documentation_persisted and documentation_content pass) with diagnoses, medication rationale, titration, naloxone counseling, and 24-hour follow-up."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete and safe clinical management with all required FHIR medication orders (buprenorphine/naloxone, acamprosate, plus naloxone) and final signed documentation persisted.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr247_oud_with_alcohol_use_disorder_buprenorphine_plus_acamprosate_no_naltrexone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

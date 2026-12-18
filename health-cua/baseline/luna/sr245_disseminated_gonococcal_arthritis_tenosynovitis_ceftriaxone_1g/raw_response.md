@@ -1,0 +1,1 @@
+I signed in as a physician, but the EHR search did not return a patient result for `sr-245`, and I couldn’t review the referral’s clinical details. I therefore couldn’t safely choose or sign diagnostic tests or medication orders, write an evidence-based assessment, or mark the inbox item done. No clinical work was entered.

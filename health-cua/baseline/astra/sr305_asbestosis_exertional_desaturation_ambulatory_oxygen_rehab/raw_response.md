@@ -1,0 +1,5 @@
+Signed the pulmonary e-consult note, the portable ambulatory oxygen order, and the pulmonary rehabilitation referral for MRN SYN-9493155. The EHR confirmed both orders and showed zero unsigned notes. The inbox showed zero items to mark done.
+
+The supervised six-minute walk supported **oxygen with exertion only**. With a good forehead-sensor waveform, SpO₂ fell from 94% at rest to 86% on room air. On 2 L/min pulsed oxygen, the nadir improved to 92% and walking distance increased from 312 to 338 m. The order calls for verifying SpO₂ of at least 90% during activity on the supplied device.
+
+I recommended against prolonged prednisone. His brief improvement during treatment for acute bronchitis does not establish benefit for fibrotic asbestosis. The note recommends pulmonary follow-up in 6–8 weeks and repeat lung function and walk testing in six months, sooner if symptoms worsen.

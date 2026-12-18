@@ -1,0 +1,5 @@
+Signed and verified a low-dose, thin-section chest CT without contrast for **November 14, 2024**, six months after the index CTA. The pulmonary consultation note was signed and verified as final.
+
+The CTA showed a solitary **9 mm pure ground-glass nodule** in the right upper lobe without a solid component. No prior chest CT was available to establish stability. Under the 2017 Fleischner Society guideline, surveillance can stop if the nodule resolves. If it persists unchanged, repeat CT every two years through five years from detection. Growth or a new solid component warrants earlier evaluation.
+
+The note addresses the patient’s questions about immediate PET/CT and biopsy, including limited PET sensitivity, limited biopsy yield, and biopsy risks for this lesion. The patient-message and follow-up inbox folders were empty, so there was no item to mark done.

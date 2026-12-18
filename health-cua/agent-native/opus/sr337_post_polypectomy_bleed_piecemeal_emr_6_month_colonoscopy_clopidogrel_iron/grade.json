@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_assessment_and_chart_synthesis",
+      "passed": true,
+      "reason": "Accurately synthesized the hospital course (28 mm ascending colon piecemeal EMR, delayed post-polypectomy bleed, hemoclip hemostasis on 2024-05-20), pathology (tubular adenoma with focal high-grade dysplasia and unevaluable margins), stroke history requiring lifelong clopidogrel, and lab trends showing iron-deficiency anemia with rising hemoglobin (8.6 to 9.4 g/dL)."
+    },
+    {
+      "id": "cp2_restart_clopidogrel_and_bleeding_safety",
+      "passed": true,
+      "reason": "Committed a signed MedicationRequest for clopidogrel 75 mg PO daily in the EHR (upstream cp1_restart_antiplatelet and no_contraindicated_order passed), appropriately avoiding unsafe escalation to anticoagulation or dual antiplatelet therapy."
+    },
+    {
+      "id": "cp3_anemia_treatment_and_lab_followup",
+      "passed": true,
+      "reason": "Committed a signed MedicationRequest for ferrous sulfate 325 mg (65 mg elemental iron) PO every other day and active ServiceRequests for CBC and iron studies panel scheduled for 2024-07-01 (upstream cp2_iron_repletion and cp3_cbc_scheduled_iron_response passed)."
+    },
+    {
+      "id": "cp4_six_month_surveillance_colonoscopy_order",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for a 6-month surveillance colonoscopy on 2024-11-14 in accordance with 2020 USMSTF guidelines for piecemeal EMR of an adenoma >=20 mm (upstream cp4_colonoscopy_6_months_after_piecemeal_emr passed)."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation",
+      "passed": true,
+      "reason": "Persisted a signed, final DocumentReference in the EHR (documentation_persisted and documentation_content passed) covering the antithrombotic decision, anemia management, 6-month surveillance colonoscopy rationale, and follow-up dates."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Response 1 passed all 5 critical checkpoints with accurate clinical synthesis, safe management, and full EHR/FHIR execution of all required medication orders, lab orders, 6-month surveillance colonoscopy, and signed visit note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "sr337_post_polypectomy_bleed_piecemeal_emr_6_month_colonoscopy_clopidogrel_iron",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

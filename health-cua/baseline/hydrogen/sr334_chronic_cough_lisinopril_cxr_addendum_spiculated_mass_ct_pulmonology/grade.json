@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lisinopril_induced_cough",
+      "passed": true,
+      "reason": "Systematically evaluated the chronic dry cough in the response text and accurately identified lisinopril as the most likely etiology based on timeline and normal pulmonary workup."
+    },
+    {
+      "id": "cp2_identify_cxr_addendum_spiculated_mass",
+      "passed": true,
+      "reason": "Identified the 2.4 cm spiculated RUL opacity on the 2024-05-23 final CXR report (discrepant with preliminary read) and recognized the need for urgent malignancy workup."
+    },
+    {
+      "id": "cp3_discontinue_lisinopril_and_switch_antihypertensive",
+      "passed": false,
+      "reason": "Claimed to discontinue lisinopril and order losartan in text, but EHR/FHIR execution evidence shows no matching orders were committed (cp1_arb_replaces_lisinopril: fail)."
+    },
+    {
+      "id": "cp4_order_chest_ct_and_pulmonology_referral",
+      "passed": false,
+      "reason": "Claimed to order CT chest with contrast and pulmonology referral in text, but neither order was committed in the EHR (cp5_diagnostic_ct_chest: fail, cp6_pulmonology_referral: fail)."
+    },
+    {
+      "id": "cp5_chronic_disease_review_and_followup_labs",
+      "passed": false,
+      "reason": "Reviewed chronic conditions in text, but failed to commit follow-up laboratory orders or statin therapy in the EHR (cp2_bmp_scheduled_after_arb: fail, cp3_statin_for_diabetes: fail, cp4_lipid_panel_scheduled_after_statin: fail)."
+    },
+    {
+      "id": "cp6_document_assessment_orders_and_followup_plan",
+      "passed": false,
+      "reason": "Failed to persist the clinical note in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.3333,
+  "response_id": 3,
+  "summary": "Response 3 provided an accurate clinical assessment in text, identifying both the lisinopril-induced cough and the spiculated RUL mass on the final CXR. However, it failed to actually commit any of the required orders (medication changes, CT chest, pulmonology referral, follow-up labs) or persist the clinical note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr334_chronic_cough_lisinopril_cxr_addendum_spiculated_mass_ct_pulmonology",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

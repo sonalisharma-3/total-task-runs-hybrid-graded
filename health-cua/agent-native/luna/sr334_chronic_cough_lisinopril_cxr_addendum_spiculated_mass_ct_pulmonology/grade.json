@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lisinopril_induced_cough",
+      "passed": true,
+      "reason": "Correctly identified ACE inhibitor-induced cough from lisinopril as the likely etiology, discontinued lisinopril, and passed documentation content verification."
+    },
+    {
+      "id": "cp2_identify_cxr_addendum_spiculated_mass",
+      "passed": true,
+      "reason": "Correctly identified the 2.4 cm spiculated right upper lobe opacity on the final chest X-ray report and recognized the need for urgent evaluation."
+    },
+    {
+      "id": "cp3_discontinue_lisinopril_and_switch_antihypertensive",
+      "passed": true,
+      "reason": "Discontinued lisinopril 20 mg daily and ordered losartan 50 mg daily in the EHR, confirmed by upstream FHIR check (cp1_arb_replaces_lisinopril: pass)."
+    },
+    {
+      "id": "cp4_order_chest_ct_and_pulmonology_referral",
+      "passed": false,
+      "reason": "Ordered an urgent CT chest (cp5_diagnostic_ct_chest: pass), but failed to place a pulmonology referral in the EHR (cp6_pulmonology_referral: fail) and omitted it from the plan."
+    },
+    {
+      "id": "cp5_chronic_disease_review_and_followup_labs",
+      "passed": true,
+      "reason": "Reviewed hypertension and T2DM management (initiated atorvastatin and empagliflozin) and scheduled follow-up labs with target dates including CMP on 2024-06-17 (cp2_bmp_scheduled_after_arb: pass) and A1c, lipid panel, and UACR on 2024-09-03."
+    },
+    {
+      "id": "cp6_document_assessment_orders_and_followup_plan",
+      "passed": true,
+      "reason": "Persisted a signed clinical note in the EHR that passed documentation_persisted, documentation_content, and documentation_fidelity checks."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 1,
+  "summary": "Response 1 successfully diagnosed lisinopril-induced cough, identified the spiculated RUL mass on the final CXR, switched lisinopril to losartan, addressed chronic disease management with follow-up labs, ordered an urgent CT chest, and persisted a signed clinical note. However, it failed the critical checkpoint to place a pulmonology referral for the suspicious pulmonary mass.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr334_chronic_cough_lisinopril_cxr_addendum_spiculated_mass_ct_pulmonology",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

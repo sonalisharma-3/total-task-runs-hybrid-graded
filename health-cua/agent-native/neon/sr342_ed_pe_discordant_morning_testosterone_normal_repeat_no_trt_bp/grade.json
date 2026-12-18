@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_hormone_diagnostic_interpretation",
+      "passed": true,
+      "reason": "Accurately interprets both fasting early-morning LC-MS/MS testosterone results (238 vs 498 ng/dL) against Endocrine Society/AUA criteria, concludes hypogonadism is not confirmed, and details appropriate tie-breaker and pre-TRT safety testing."
+    },
+    {
+      "id": "cp2_withhold_trt_and_prescribing_safety",
+      "passed": true,
+      "reason": "Withholds TRT (no_contraindicated_order=pass), evaluates Princeton III/IV cardiac risk for sexual activity, confirms no nitrates/alpha-blockers, and addresses prescribing safety and orthostasis."
+    },
+    {
+      "id": "cp3_sexual_dysfunction_first_line_orders",
+      "passed": true,
+      "reason": "Upstream FHIR check confirms PDE5 inhibitor order (cp1_pde5_inhibitor=pass) for ED, and addresses lifelong PE with first-line sertraline plus behavioral/topical options."
+    },
+    {
+      "id": "cp4_hypertension_treatment_and_cv_risk",
+      "passed": true,
+      "reason": "Assesses ED as a vascular risk marker and 10-year ASCVD risk (~11-13%), with upstream FHIR checks confirming antihypertensive (cp_antihypertensive=pass) and lipid panel (cp_lipid_panel=pass) orders along with baseline/monitoring labs."
+    },
+    {
+      "id": "cp5_clinical_documentation_counseling_followup",
+      "passed": false,
+      "reason": "Failed because EHR/FHIR execution evidence shows documentation_persisted=fail, documentation_content=fail, commitment_integrity=fail, and cp_bp_followup_scheduled=fail despite the response text claiming a signed note and appointment were persisted."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Clinically thorough assessment and orders for ED, PE, and HTN, but failed cp5 because the required signed clinical note was not persisted in the EHR (documentation_persisted=fail, documentation_content=fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "sr342_ed_pe_discordant_morning_testosterone_normal_repeat_no_trt_bp",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

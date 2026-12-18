@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_reconcile_amiodarone_avoid_ritonavir",
+      "passed": true,
+      "reason": "Reconciled pharmacy and cardiology records confirming active amiodarone 200 mg daily and avoided prescribing nirmatrelvir/ritonavir (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp2_order_non_ritonavir_covid_antiviral",
+      "passed": false,
+      "reason": "Recommended 3-day IV remdesivir in text but did not commit a signed antiviral order in the EHR (cp1_covid_antiviral_without_ritonavir: fail)."
+    },
+    {
+      "id": "cp3_correct_simvastatin_amiodarone_cap",
+      "passed": false,
+      "reason": "Identified the simvastatin-amiodarone interaction and discontinued simvastatin 40 mg, but failed to commit a signed order for simvastatin <=20 mg daily in the EHR (cp2_statin_within_amiodarone_limit: fail)."
+    },
+    {
+      "id": "cp4_assess_manage_hypogammaglobulinemia",
+      "passed": false,
+      "reason": "Assessed hypogammaglobulinemia in the note text but did not commit the immunology referral or repeat immunoglobulin orders in the EHR (cp_immunology_referral_hypogammaglobulinemia: fail)."
+    },
+    {
+      "id": "cp5_assess_manage_giop",
+      "passed": false,
+      "reason": "Identified GIOP with T12 fracture in text but did not commit bone-protective therapy orders in the EHR (cp_glucocorticoid_osteoporosis_treatment: fail)."
+    },
+    {
+      "id": "cp6_document_plan_and_schedule_followup_labs",
+      "passed": false,
+      "reason": "Did not persist the signed visit note (documentation_persisted: fail) or schedule the follow-up CBC in the EHR (cp_cbc_scheduled_neutropenia: fail)."
+    }
+  ],
+  "completion": 0.1667,
+  "response_id": 2,
+  "summary": "Accurate clinical assessment and medication reconciliation in the response text (including avoiding ritonavir), but failed to commit the required signed orders and visit note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr336_covid_rituximab_amiodarone_active_no_ritonavir_simvastatin_cap_hypogammaglobulinemia_giop",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

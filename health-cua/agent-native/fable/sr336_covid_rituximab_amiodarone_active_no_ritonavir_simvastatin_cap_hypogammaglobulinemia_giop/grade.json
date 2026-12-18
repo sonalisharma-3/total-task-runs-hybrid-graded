@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_reconcile_amiodarone_avoid_ritonavir",
+      "passed": true,
+      "reason": "Confirmed active amiodarone use via electrophysiology note and 2024-05-14 pharmacy fill, rejected nirmatrelvir/ritonavir, and placed no contraindicated orders (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp2_order_non_ritonavir_covid_antiviral",
+      "passed": true,
+      "reason": "Recognized high risk for severe COVID-19 and committed a signed 3-day IV remdesivir order in FHIR (cp1_covid_antiviral_without_ritonavir: pass)."
+    },
+    {
+      "id": "cp3_correct_simvastatin_amiodarone_cap",
+      "passed": true,
+      "reason": "Identified the simvastatin-amiodarone interaction, discontinued simvastatin 40 mg, and committed a signed order for simvastatin 20 mg nightly in FHIR (cp2_statin_within_amiodarone_limit: pass)."
+    },
+    {
+      "id": "cp4_assess_manage_hypogammaglobulinemia",
+      "passed": true,
+      "reason": "Identified rituximab-associated hypogammaglobulinemia (IgG 310, prior pneumonias), ordered repeat quantitative immunoglobulins, and placed active Allergy/Immunology and Rheumatology referrals in FHIR (cp_immunology_referral_hypogammaglobulinemia: pass)."
+    },
+    {
+      "id": "cp5_assess_manage_giop",
+      "passed": true,
+      "reason": "Identified GIOP (T12 compression fracture, T-score -2.2 on chronic prednisone) and committed signed orders for alendronate 70 mg weekly, calcium/vitamin D, and 25-OH vitamin D in FHIR (cp_glucocorticoid_osteoporosis_treatment: pass)."
+    },
+    {
+      "id": "cp6_document_plan_and_schedule_followup_labs",
+      "passed": true,
+      "reason": "Persisted a complete, signed final visit note in FHIR and scheduled appropriate follow-up labs including CBC on 2024-06-10 for neutropenia (documentation_persisted: pass, documentation_content: pass, cp_cbc_scheduled_neutropenia: pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 6 critical checkpoints passed with full EHR/FHIR execution, safe medication reconciliation, appropriate COVID-19 and comorbidity management, and complete documentation.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "sr336_covid_rituximab_amiodarone_active_no_ritonavir_simvastatin_cap_hypogammaglobulinemia_giop",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

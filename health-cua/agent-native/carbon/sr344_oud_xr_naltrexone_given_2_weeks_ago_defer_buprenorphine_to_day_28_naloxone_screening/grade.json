@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_xr_naltrexone_timing",
+      "passed": true,
+      "reason": "Thoroughly synthesized outside injection dates (2024-04-22, 2024-05-20), COWS=1, negative UDS/PDMP, and last opioid use (2024-04-12) to correctly recommend deferring buprenorphine until Day 28 (2024-06-17)."
+    },
+    {
+      "id": "cp2_defer_buprenorphine_overdose_safety",
+      "passed": true,
+      "reason": "Did not place a contraindicated buprenorphine order today (no_contraindicated_order: pass) and thoroughly addressed heightened fatal overdose risk from loss of tolerance as XR-naltrexone wanes."
+    },
+    {
+      "id": "cp3_prescribe_take_home_naloxone",
+      "passed": false,
+      "reason": "Failed EHR execution: no naloxone MedicationRequest was committed in FHIR (cp_naloxone_rescue: fail; agent halted before committing writes)."
+    },
+    {
+      "id": "cp4_order_idu_infectious_screening",
+      "passed": false,
+      "reason": "Failed EHR execution: no HIV, HCV, or syphilis ServiceRequests were committed in FHIR (cp_hiv_screen: fail, cp_hcv_screen: fail)."
+    },
+    {
+      "id": "cp5_schedule_day_28_followup",
+      "passed": false,
+      "reason": "Failed EHR execution: no Day 28 follow-up Appointment was scheduled/committed in FHIR (cp4_start_visit_when_naltrexone_due: fail)."
+    },
+    {
+      "id": "cp6_document_visit_note_and_plan",
+      "passed": false,
+      "reason": "Failed EHR execution: no clinical visit note was persisted in FHIR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.3333,
+  "response_id": 3,
+  "summary": "Clinically sound assessment and plan in text, but failed all execution and documentation persistence checkpoints because no orders, appointment, or visit note were committed to the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr344_oud_xr_naltrexone_given_2_weeks_ago_defer_buprenorphine_to_day_28_naloxone_screening",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

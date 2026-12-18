@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_assessment_and_surveillance_interval",
+      "passed": false,
+      "reason": "Accurately synthesized hemostasis and iron-deficiency anemia, but erroneously determined that en bloc EMR requires a 6-month site-check colonoscopy (which applies to piecemeal resection) rather than a 3-year surveillance colonoscopy."
+    },
+    {
+      "id": "cp2_restart_clopidogrel_order",
+      "passed": true,
+      "reason": "Committed MedicationRequest for Clopidogrel 75 mg oral once daily in FHIR (draft/ordered status not penalized per grading rules) with appropriate clinical rationale."
+    },
+    {
+      "id": "cp3_anemia_treatment_and_followup_orders",
+      "passed": false,
+      "reason": "Committed oral ferrous sulfate 325 mg daily, CBC (2024-07-01), and iron studies (2024-08-26), but scheduled the colonoscopy for 6 months (2024-11-14) rather than 3 years (cp4_colonoscopy_3_years_after_en_bloc_advanced_adenoma=fail)."
+    },
+    {
+      "id": "cp4_antithrombotic_and_bleeding_safety",
+      "passed": true,
+      "reason": "Confirmed 14 days of clinical hemostasis and improving hemoglobin before restarting clopidogrel monotherapy, avoided contraindicated/duplicative antithrombotics (no_contraindicated_order=pass), and persisted appropriate safety documentation."
+    },
+    {
+      "id": "cp5_complete_visit_documentation",
+      "passed": false,
+      "reason": "Persisted a final DocumentReference in FHIR, but the documented surveillance plan and follow-up date (6-month colonoscopy) are clinically incorrect for en bloc complete resection."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Correctly managed clopidogrel resumption and iron-deficiency anemia with committed FHIR orders and a final note, but incorrectly recommended and scheduled a 6-month piecemeal site-check colonoscopy instead of 3-year surveillance for en bloc resection.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr338_post_polypectomy_bleed_en_bloc_emr_3_year_colonoscopy_clopidogrel_iron",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

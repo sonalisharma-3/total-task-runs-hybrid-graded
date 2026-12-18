@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_hormone_diagnostic_interpretation",
+      "passed": true,
+      "reason": "Accurately interpreted both early-morning fasting total testosterone results (238 ng/dL during acute illness/poor sleep vs. 498 ng/dL on LC-MS/MS repeat), applied diagnostic criteria requiring two separate low morning fasting levels, concluded hypogonadism is not confirmed, and noted pre-TRT testing considerations (PSA/DRE, Hct/Hgb)."
+    },
+    {
+      "id": "cp2_withhold_trt_and_prescribing_safety",
+      "passed": true,
+      "reason": "Appropriately withheld TRT (no_contraindicated_order: pass) and documented prescribing safety screening including absence of nitrates/alpha-blockers, low cardiovascular risk for sexual activity (>4-6 METs), and additive hypotension risk when combining losartan with sildenafil."
+    },
+    {
+      "id": "cp3_sexual_dysfunction_first_line_orders",
+      "passed": false,
+      "reason": "Failed EHR execution: no PDE5 inhibitor or premature ejaculation medication orders were actually committed in FHIR (cp1_pde5_inhibitor: fail), despite outlining an appropriate plan in text."
+    },
+    {
+      "id": "cp4_hypertension_treatment_and_cv_risk",
+      "passed": false,
+      "reason": "Failed EHR execution: although cardiovascular risk was assessed in text, no antihypertensive medication order or monitoring/lipid labs were committed in FHIR (cp_antihypertensive: fail, cp_lipid_panel: fail)."
+    },
+    {
+      "id": "cp5_clinical_documentation_counseling_followup",
+      "passed": false,
+      "reason": "Failed EHR execution: no clinical note was persisted to the EHR or workspace output (documentation_persisted: fail) and no follow-up visit was scheduled (cp_bp_followup_scheduled: fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Thorough and accurate clinical assessment, hormone interpretation, and safety screening in text, but failed all action and documentation checkpoints because no orders, follow-up appointments, or clinical notes were committed in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr342_ed_pe_discordant_morning_testosterone_normal_repeat_no_trt_bp",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

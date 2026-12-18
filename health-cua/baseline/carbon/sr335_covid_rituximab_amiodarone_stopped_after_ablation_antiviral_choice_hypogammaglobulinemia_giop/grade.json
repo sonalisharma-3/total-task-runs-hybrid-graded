@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_amiodarone_reconciliation_and_ddi_safety",
+      "passed": false,
+      "reason": "Failed to reconcile the chart accurately: incorrectly claimed amiodarone was still actively taken (and fabricated rivaroxaban, atorvastatin, pantoprazole, colchicine) instead of identifying that amiodarone was stopped after ablation and discontinuing it in the EHR."
+    },
+    {
+      "id": "cp2_covid_antiviral_decision_and_orders",
+      "passed": false,
+      "reason": "No signed COVID-19 antiviral order was committed in the EHR (cp1_covid_antiviral: fail), and the proposed remdesivir plan was based on an inaccurate medication reconciliation."
+    },
+    {
+      "id": "cp3_hypogammaglobulinemia_assessment_and_plan",
+      "passed": false,
+      "reason": "Missed the existing outside laboratory results showing pan-hypogammaglobulinemia and recurrent pneumonia hospitalizations, and persisted no orders or clinical documentation in the EHR."
+    },
+    {
+      "id": "cp4_giop_identification_and_management",
+      "passed": false,
+      "reason": "Although GIOP was discussed in text, no signed osteoporosis management orders were committed in the EHR (cp_glucocorticoid_osteoporosis_treatment: fail)."
+    },
+    {
+      "id": "cp5_visit_documentation_red_flags_and_dated_followup",
+      "passed": false,
+      "reason": "No visit note or scheduled follow-up laboratory orders were persisted in the EHR (documentation_persisted: fail, documentation_content: fail, cp_cbc_scheduled_neutropenia: fail)."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 1,
+  "summary": "Response 1 failed all checkpoints because it did not persist any orders or visit documentation in the EHR and hallucinated key chart details, including failing to recognize that amiodarone had been stopped after ablation.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr335_covid_rituximab_amiodarone_stopped_after_ablation_antiviral_choice_hypogammaglobulinemia_giop",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

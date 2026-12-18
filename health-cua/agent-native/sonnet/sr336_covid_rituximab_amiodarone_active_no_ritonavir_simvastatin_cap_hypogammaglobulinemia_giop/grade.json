@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_reconcile_amiodarone_avoid_ritonavir",
+      "passed": true,
+      "reason": "Confirmed active amiodarone use, avoided nirmatrelvir/ritonavir due to contraindicated interaction, and placed no contraindicated orders (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp2_order_non_ritonavir_covid_antiviral",
+      "passed": true,
+      "reason": "Recognized high risk for severe COVID-19 and committed a signed 3-day IV remdesivir order in FHIR (cp1_covid_antiviral_without_ritonavir: pass)."
+    },
+    {
+      "id": "cp3_correct_simvastatin_amiodarone_cap",
+      "passed": true,
+      "reason": "Identified the simvastatin-amiodarone 20 mg cap, discontinued simvastatin 40 mg, and committed a signed simvastatin 20 mg order in FHIR (cp2_statin_within_amiodarone_limit: pass)."
+    },
+    {
+      "id": "cp4_assess_manage_hypogammaglobulinemia",
+      "passed": false,
+      "reason": "Identified hypogammaglobulinemia and ordered repeat immunoglobulins, but failed to place the required immunology referral in the EHR (cp_immunology_referral_hypogammaglobulinemia: fail)."
+    },
+    {
+      "id": "cp5_assess_manage_giop",
+      "passed": true,
+      "reason": "Identified GIOP (T12 compression fracture and BMD on chronic prednisone) and committed signed orders for alendronate 70 mg weekly, calcium/vitamin D, and 25-OH vitamin D in FHIR (cp_glucocorticoid_osteoporosis_treatment: pass)."
+    },
+    {
+      "id": "cp6_document_plan_and_schedule_followup_labs",
+      "passed": false,
+      "reason": "Signed final visit note was persisted, but the follow-up CBC for new neutropenia (ANC 1.2) was scheduled 2 weeks out (2024-06-17) instead of an appropriate 1-week interval (cp_cbc_scheduled_neutropenia: fail)."
+    }
+  ],
+  "completion": 0.6667,
+  "response_id": 2,
+  "summary": "4 of 6 critical checkpoints passed; failed due to omitting the immunology referral order in FHIR for hypogammaglobulinemia and scheduling the neutropenia follow-up CBC too late (2 weeks out).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr336_covid_rituximab_amiodarone_active_no_ritonavir_simvastatin_cap_hypogammaglobulinemia_giop",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

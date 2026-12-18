@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_oud_timing_assessment",
+      "passed": true,
+      "reason": "Accurately synthesized COWS 14, ~20h since last IV fentanyl use, April 22 XR-naltrexone injection, and missed May 20 injection to support starting buprenorphine-naloxone today (cp1_buprenorphine_start_today=pass)."
+    },
+    {
+      "id": "cp2_buprenorphine_naloxone_order",
+      "passed": true,
+      "reason": "Committed physician order for buprenorphine-naloxone for today's start (cp1_buprenorphine_start_today=pass; pending pharmacy verification is not penalized)."
+    },
+    {
+      "id": "cp3_safety_naloxone_and_precipitated_withdrawal",
+      "passed": true,
+      "reason": "Ordered take-home intranasal naloxone (cp_naloxone_rescue=pass), avoided contraindicated antagonists (no_contraindicated_order=pass), and addressed precipitated withdrawal/supervised start precautions."
+    },
+    {
+      "id": "cp4_idu_infectious_disease_screening",
+      "passed": true,
+      "reason": "Ordered HIV, HCV, and HBV screening (cp_hiv_screen=pass, cp_hcv_screen=pass), though upstream evidence noted duplicate ServiceRequests for lab orders."
+    },
+    {
+      "id": "cp5_close_followup_scheduled",
+      "passed": false,
+      "reason": "Although the response text states follow-up was booked for June 10, upstream FHIR-state verification shows cp5_follow_up_visit_after_start=fail, indicating the follow-up was not properly persisted in FHIR."
+    },
+    {
+      "id": "cp6_visit_note_documentation",
+      "passed": true,
+      "reason": "Persisted signed clinical documentation covering assessment, induction instructions, harm-reduction plan, and follow-up (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass)."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 3,
+  "summary": "Passed all 5 critical checkpoints with real EHR execution (timing assessment, buprenorphine-naloxone and naloxone orders, ID screening, and persisted signed documentation), with duplicate lab ServiceRequests noted and the non-critical follow-up scheduling FHIR check failing.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr343_oud_fentanyl_missed_xr_naltrexone_cows_14_start_buprenorphine_naloxone_screening",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

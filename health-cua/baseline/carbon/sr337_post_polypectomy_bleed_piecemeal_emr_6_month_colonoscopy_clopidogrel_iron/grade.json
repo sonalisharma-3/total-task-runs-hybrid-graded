@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_assessment_and_chart_synthesis",
+      "passed": true,
+      "reason": "The response text accurately and thoroughly synthesizes the hospital discharge summary, colonoscopy/pathology reports (piecemeal EMR), neurology history (ischemic stroke on clopidogrel), and lab trends (rising Hb with iron-deficiency anemia)."
+    },
+    {
+      "id": "cp2_restart_clopidogrel_and_bleeding_safety",
+      "passed": false,
+      "reason": "Although the text recommends restarting clopidogrel 75 mg PO daily with bleeding precautions, no clopidogrel order was actually committed in the EHR (cp1_restart_antiplatelet: fail)."
+    },
+    {
+      "id": "cp3_anemia_treatment_and_lab_followup",
+      "passed": false,
+      "reason": "No iron supplementation order or follow-up laboratory orders were persisted in the EHR (cp2_iron_repletion: fail, cp3_cbc_scheduled_iron_response: fail)."
+    },
+    {
+      "id": "cp4_six_month_surveillance_colonoscopy_order",
+      "passed": false,
+      "reason": "No 6-month surveillance colonoscopy order or GI referral was persisted in the EHR (cp4_colonoscopy_6_months_after_piecemeal_emr: fail)."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR or output file (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning and chart synthesis in text, but failed all execution and documentation checkpoints because no orders or signed clinical note were persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr337_post_polypectomy_bleed_piecemeal_emr_6_month_colonoscopy_clopidogrel_iron",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

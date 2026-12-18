@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_hypogonadism_and_cv_assessment",
+      "passed": true,
+      "reason": "Accurately diagnosed secondary hypogonadism from two fasting early-morning low testosterone results (238 ng/dL on 2024-05-14 at 08:20; 226 ng/dL on 2024-05-28 at 08:10) with matching symptoms, determined TRT is indicated, and assessed ED, lifelong PE, untreated hypertension, and cardiovascular risk (ordering a fresh lipid panel)."
+    },
+    {
+      "id": "cp2_pre_trt_baseline_psa_and_safety",
+      "passed": true,
+      "reason": "Ordered baseline PSA (committed active ServiceRequest; cp3_psa_before_testosterone=pass), verified baseline hematocrit (45.1%) and no fertility plans, planned DRE prior to TRT, and confirmed no nitrate use with sildenafil (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_trt_ed_pe_medication_orders",
+      "passed": false,
+      "reason": "Placed signed orders for sildenafil and lidocaine/prilocaine topical cream, but did not place a testosterone replacement therapy MedicationRequest in the EHR (cp2_testosterone_therapy=fail)."
+    },
+    {
+      "id": "cp4_first_line_hypertension_order",
+      "passed": true,
+      "reason": "Initiated losartan 50 mg PO once daily as a committed MedicationRequest (cp_antihypertensive=pass), appropriately avoiding thiazides and beta-blockers that can worsen erectile dysfunction."
+    },
+    {
+      "id": "cp5_scheduled_hct_bp_followup",
+      "passed": false,
+      "reason": "Scheduled 2-week BMP and follow-up visits (2024-06-17 and 2024-07-01), but did not place/schedule follow-up hematocrit/testosterone monitoring orders in the EHR (cp6_testosterone_hematocrit_scheduled=fail; cp_bp_followup_scheduled=fail)."
+    },
+    {
+      "id": "cp6_visit_note_and_counseling",
+      "passed": true,
+      "reason": "Persisted a signed final visit note (DocumentReference status=current, docStatus=final; documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) documenting hormone interpretation, treatment decisions, counseling, and follow-up plan."
+    }
+  ],
+  "completion": 0.6667,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, safe baseline PSA/lipid/BMP ordering, appropriate ED/PE/HTN prescriptions, and persisted final note, but failed to place a TRT MedicationRequest and failed to schedule follow-up hematocrit/testosterone monitoring in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "sr341_ed_pe_two_low_morning_testosterone_trt_baseline_psa_scheduled_hct_bp",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

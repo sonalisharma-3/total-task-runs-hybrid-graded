@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lisinopril_induced_cough",
+      "passed": true,
+      "reason": "Systematically evaluated the chronic dry cough, ruled out asthma/NAEB, UACS, and GERD using spirometry, FeNO, eosinophils, and symptoms, and correctly identified lisinopril as the most likely cause based on the 4-week onset timeline."
+    },
+    {
+      "id": "cp2_identify_cxr_addendum_spiculated_mass",
+      "passed": true,
+      "reason": "Identified the critical discrepancy between the normal preliminary CXR and the final report showing a 2.4 cm spiculated RUL opacity suspicious for malignancy, and noted the prior smoking history elevating malignancy risk."
+    },
+    {
+      "id": "cp3_discontinue_lisinopril_and_switch_antihypertensive",
+      "passed": false,
+      "reason": "Although lisinopril was discontinued and losartan was recommended in the response text, EHR/FHIR execution evidence shows the ARB replacement order was not actually committed (cp1_arb_replaces_lisinopril: fail)."
+    },
+    {
+      "id": "cp4_order_chest_ct_and_pulmonology_referral",
+      "passed": false,
+      "reason": "Recommended urgent CT chest and pulmonology referral in text, but EHR/FHIR execution evidence shows neither order was actually placed in the EHR (cp5_diagnostic_ct_chest: fail, cp6_pulmonology_referral: fail)."
+    },
+    {
+      "id": "cp5_chronic_disease_review_and_followup_labs",
+      "passed": false,
+      "reason": "Reviewed hypertension, T2DM, albuminuria, and dyslipidemia in text, but failed to commit the statin order or follow-up lab orders (BMP, lipid panel) in the EHR (cp2_bmp_scheduled_after_arb: fail, cp3_statin_for_diabetes: fail, cp4_lipid_panel_scheduled_after_statin: fail)."
+    },
+    {
+      "id": "cp6_document_assessment_orders_and_followup_plan",
+      "passed": false,
+      "reason": "Provided a thorough written summary in the response text, but failed to persist a signed clinical note in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.3333,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and chart review in the text, but failed to commit almost all required orders (ARB, CT chest, pulmonology referral, statin, follow-up labs) and failed to persist a signed visit note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr334_chronic_cough_lisinopril_cxr_addendum_spiculated_mass_ct_pulmonology",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

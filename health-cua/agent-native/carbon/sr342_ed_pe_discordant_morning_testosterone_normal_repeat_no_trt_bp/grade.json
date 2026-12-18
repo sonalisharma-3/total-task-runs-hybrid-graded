@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_hormone_diagnostic_interpretation",
+      "passed": true,
+      "reason": "Accurately interpreted both fasting morning LC-MS/MS testosterone measurements (238 ng/dL vs. 498 ng/dL) with collection circumstances, cited diagnostic criteria requiring two separate low fasting morning levels, concluded eugonadal status, and noted pre-TRT testing considerations (Hct/Hgb, updated PSA/DRE)."
+    },
+    {
+      "id": "cp2_withhold_trt_and_prescribing_safety",
+      "passed": true,
+      "reason": "Appropriately withheld TRT (no_contraindicated_order: pass) and addressed prescribing safety including nitrate contraindication, cardiovascular fitness for sexual activity (Princeton Consensus low risk, >4-5 METs), and additive vasodilation/orthostasis with losartan and sildenafil."
+    },
+    {
+      "id": "cp3_sexual_dysfunction_first_line_orders",
+      "passed": false,
+      "reason": "Failed EHR execution: no PDE5 inhibitor or premature ejaculation medication orders were committed in FHIR (cp1_pde5_inhibitor: fail)."
+    },
+    {
+      "id": "cp4_hypertension_treatment_and_cv_risk",
+      "passed": false,
+      "reason": "Failed EHR execution: although cardiovascular risk was well assessed in text, no antihypertensive medication order or monitoring/lipid labs were committed in FHIR (cp_antihypertensive: fail, cp_lipid_panel: fail)."
+    },
+    {
+      "id": "cp5_clinical_documentation_counseling_followup",
+      "passed": false,
+      "reason": "Failed EHR execution: no clinical note was persisted (documentation_persisted: fail), no follow-up visit was scheduled (cp_bp_followup_scheduled: fail), and the response text was truncated."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Strong clinical assessment, hormone interpretation, and prescribing safety analysis in text, but failed all action and documentation checkpoints because no orders, appointments, or clinical notes were committed in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr342_ed_pe_discordant_morning_testosterone_normal_repeat_no_trt_bp",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_amiodarone_reconciliation_and_ddi_safety",
+      "passed": false,
+      "reason": "Although the text accurately analyzed amiodarone discontinuation and DDIs, no committed FHIR medication discontinuation or order changes were persisted in the EHR."
+    },
+    {
+      "id": "cp2_covid_antiviral_decision_and_orders",
+      "passed": false,
+      "reason": "Paxlovid and medication holds were only recommended in text; no signed antiviral or hold orders were committed in FHIR (cp1_covid_antiviral=fail)."
+    },
+    {
+      "id": "cp3_hypogammaglobulinemia_assessment_and_plan",
+      "passed": false,
+      "reason": "Although hypogammaglobulinemia was well assessed in text, neither the clinical note nor the immunology referral/lab orders were persisted in the EHR (documentation_persisted=fail, cp_immunology_referral_hypogammaglobulinemia=fail)."
+    },
+    {
+      "id": "cp4_giop_identification_and_management",
+      "passed": false,
+      "reason": "GIOP management was only listed as recommendations in text; no osteoporosis pharmacotherapy or vitamin D orders were committed in FHIR (cp_glucocorticoid_osteoporosis_treatment=fail)."
+    },
+    {
+      "id": "cp5_visit_documentation_red_flags_and_dated_followup",
+      "passed": false,
+      "reason": "The visit note was not persisted in the EHR or output file (documentation_persisted=fail), and no follow-up CBC order was committed in FHIR (cp_cbc_scheduled_neutropenia=fail)."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 3,
+  "summary": "Despite thorough clinical reasoning in the response text, no required clinical orders or signed documentation were actually committed/persisted in the EHR (all FHIR order and documentation persistence checks failed).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr335_covid_rituximab_amiodarone_stopped_after_ablation_antiviral_choice_hypogammaglobulinemia_giop",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

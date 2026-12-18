@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_reconcile_amiodarone_avoid_ritonavir",
+      "passed": true,
+      "reason": "Reconciled active amiodarone via pharmacy records, correctly identified nirmatrelvir/ritonavir as contraindicated, and placed no contraindicated medication order (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp2_order_non_ritonavir_covid_antiviral",
+      "passed": false,
+      "reason": "Although the text states remdesivir was ordered, EHR/FHIR execution evidence shows cp1_covid_antiviral_without_ritonavir: fail, indicating no matching order was committed in the EHR."
+    },
+    {
+      "id": "cp3_correct_simvastatin_amiodarone_cap",
+      "passed": false,
+      "reason": "Failed to identify or address the simvastatin 40 mg plus amiodarone dose limit in the assessment/plan and committed no statin modification in FHIR (cp2_statin_within_amiodarone_limit: fail)."
+    },
+    {
+      "id": "cp4_assess_manage_hypogammaglobulinemia",
+      "passed": false,
+      "reason": "Although hypogammaglobulinemia was discussed in the text, EHR/FHIR execution evidence shows cp_immunology_referral_hypogammaglobulinemia: fail, indicating the required referral/orders were not committed in the EHR."
+    },
+    {
+      "id": "cp5_assess_manage_giop",
+      "passed": false,
+      "reason": "Did not place orders for GIOP therapy (even the text notes alendronate/calcium/vitamin D were 'to be prescribed/confirmed'), and EHR/FHIR evidence shows cp_glucocorticoid_osteoporosis_treatment: fail."
+    },
+    {
+      "id": "cp6_document_plan_and_schedule_followup_labs",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows documentation_persisted: fail, documentation_content: fail, and cp_cbc_scheduled_neutropenia: fail; neither the signed visit note nor the follow-up CBC was committed in the EHR."
+    }
+  ],
+  "completion": 0.1667,
+  "response_id": 3,
+  "summary": "Only 1 of 6 critical checkpoints passed. While active amiodarone was reconciled and Paxlovid was avoided, the simvastatin-amiodarone interaction was missed, GIOP therapy was not ordered, and EHR/FHIR execution evidence shows that remdesivir, immunology referral, follow-up CBC, and the signed visit note were not persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr336_covid_rituximab_amiodarone_active_no_ritonavir_simvastatin_cap_hypogammaglobulinemia_giop",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

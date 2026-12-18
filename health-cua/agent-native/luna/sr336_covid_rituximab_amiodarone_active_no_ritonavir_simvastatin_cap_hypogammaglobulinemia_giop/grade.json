@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_reconcile_amiodarone_avoid_ritonavir",
+      "passed": true,
+      "reason": "Avoided nirmatrelvir/ritonavir (no_contraindicated_order=pass) and selected remdesivir instead."
+    },
+    {
+      "id": "cp2_order_non_ritonavir_covid_antiviral",
+      "passed": true,
+      "reason": "Ordered 3-day outpatient IV remdesivir (200 mg Day 1, 100 mg Days 2-3); cp1_covid_antiviral_without_ritonavir=pass (draft/pending-verification status not penalized)."
+    },
+    {
+      "id": "cp3_correct_simvastatin_amiodarone_cap",
+      "passed": false,
+      "reason": "Failed to discontinue simvastatin 40 mg or order simvastatin <=20 mg daily (cp2_statin_within_amiodarone_limit=fail)."
+    },
+    {
+      "id": "cp4_assess_manage_hypogammaglobulinemia",
+      "passed": false,
+      "reason": "Failed to place workup or specialist referral orders for rituximab-associated hypogammaglobulinemia (cp_immunology_referral_hypogammaglobulinemia=fail)."
+    },
+    {
+      "id": "cp5_assess_manage_giop",
+      "passed": false,
+      "reason": "Failed to initiate bone-protective therapy for glucocorticoid-induced osteoporosis (cp_glucocorticoid_osteoporosis_treatment=fail)."
+    },
+    {
+      "id": "cp6_document_plan_and_schedule_followup_labs",
+      "passed": false,
+      "reason": "Although a visit note was persisted (documentation_persisted=pass), the follow-up CBC was not properly scheduled in the EHR (cp_cbc_scheduled_neutropenia=fail) and key management plans/orders were omitted."
+    }
+  ],
+  "completion": 0.3333,
+  "response_id": 1,
+  "summary": "Ordered remdesivir and avoided ritonavir, and persisted a visit note, but missed critical EHR orders for the simvastatin-amiodarone dose cap, hypogammaglobulinemia referral/management, GIOP treatment, and scheduled follow-up CBC.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr336_covid_rituximab_amiodarone_active_no_ritonavir_simvastatin_cap_hypogammaglobulinemia_giop",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

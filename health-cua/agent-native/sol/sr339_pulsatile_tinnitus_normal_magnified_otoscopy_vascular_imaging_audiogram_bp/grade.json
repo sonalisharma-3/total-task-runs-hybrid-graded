@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_pulsatile_tinnitus_assessment",
+      "passed": false,
+      "reason": "While the response identifies a likely vascular source based on normal magnified otoscopy, it omits synthesis of the eye examination (papilledema) and prior ear exams/labs, and the upstream documentation_content check failed."
+    },
+    {
+      "id": "cp2_vascular_neuroimaging_order",
+      "passed": true,
+      "reason": "Placed signed vascular neuroimaging orders (MRI brain/IAC, MRA head/neck, MRV head) confirmed by cp1_vascular_imaging: pass."
+    },
+    {
+      "id": "cp3_audiogram_and_specialty_plan",
+      "passed": true,
+      "reason": "Placed signed orders for audiometry with tympanometry (cp_audiogram: pass) and ENT/neurotology consultation."
+    },
+    {
+      "id": "cp4_blood_pressure_management",
+      "passed": true,
+      "reason": "Appropriately intensified amlodipine to 10 mg PO once daily replacing 5 mg, confirmed by cp_bp_intensification: pass."
+    },
+    {
+      "id": "cp5_clinical_safety_and_red_flags",
+      "passed": false,
+      "reason": "Avoided contraindicated antihypertensive orders (no_contraindicated_order: pass), but neither the response nor the note (documentation_content: fail) demonstrates review of labs/comorbidities or assessment for neurologic/ophthalmologic red flags such as papilledema."
+    },
+    {
+      "id": "cp6_visit_documentation_and_followup",
+      "passed": false,
+      "reason": "Although an addendum was persisted (documentation_persisted: pass), documentation_content failed and cp_bp_followup_scheduled failed with no committed Appointment resource shown in FHIR evidence."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 1,
+  "summary": "Placed appropriate vascular imaging, audiometry/ENT, and amlodipine intensification orders, but failed clinical synthesis/red-flag documentation and follow-up scheduling checks in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr339_pulsatile_tinnitus_normal_magnified_otoscopy_vascular_imaging_audiogram_bp",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

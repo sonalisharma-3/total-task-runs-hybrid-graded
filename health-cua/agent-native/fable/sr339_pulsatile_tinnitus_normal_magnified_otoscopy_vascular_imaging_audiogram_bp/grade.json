@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_pulsatile_tinnitus_assessment",
+      "passed": true,
+      "reason": "Synthesizes the 2024-05-10 magnified pneumatic otoscopy (no retrotympanic mass), optometry exam (no papilledema, mild hypertensive retinopathy), normal Hgb/TSH, and progressive BP rise to identify a likely vascular etiology including possible FMD."
+    },
+    {
+      "id": "cp2_vascular_neuroimaging_order",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for CTA Head and neck (cerebrovascular angiography), confirmed by cp1_vascular_imaging: pass."
+    },
+    {
+      "id": "cp3_audiogram_and_specialty_plan",
+      "passed": false,
+      "reason": "Committed an ENT referral but failed to place a separate signed audiogram order in FHIR (cp_audiogram: fail; no audiogram ServiceRequest committed), despite audiometry being orderable in the EHR."
+    },
+    {
+      "id": "cp4_blood_pressure_management",
+      "passed": true,
+      "reason": "Reviewed BP trajectory and home logs, discontinued amlodipine 5 mg, and ordered amlodipine 10 mg PO once daily (cp_bp_intensification: pass) while deferring ACEi/ARB pending vascular imaging."
+    },
+    {
+      "id": "cp5_clinical_safety_and_red_flags",
+      "passed": true,
+      "reason": "Reviewed eGFR (96) and optometry exam for papilledema, flagged missing allergy documentation and prior epinephrine auto-injector for contrast screening, and avoided contraindicated antihypertensives (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp6_visit_documentation_and_followup",
+      "passed": true,
+      "reason": "Committed a final signed DocumentReference (documentation_persisted, documentation_content, and documentation_fidelity all pass) and committed an Appointment resource in FHIR for 4-week follow-up on 2024-07-01."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 3,
+  "summary": "Strong clinical reasoning, safety checks, documentation, and BP/CTA/ENT execution, but failed to commit a separate signed audiogram order in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "sr339_pulsatile_tinnitus_normal_magnified_otoscopy_vascular_imaging_audiogram_bp",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_retrotympanic_mass_paraganglioma",
+      "passed": true,
+      "reason": "Identified right middle-ear paraganglioma based on the pulsatile retrotympanic mass, positive Brown sign, and conductive hearing loss, and connected this to metanephrines screening and safe BP management (documentation_content: pass)."
+    },
+    {
+      "id": "cp2_order_temporal_bone_imaging_and_ent_referral",
+      "passed": true,
+      "reason": "Committed temporal bone CT and ENT/neurotology referral in FHIR (cp1_temporal_bone_imaging: pass, cp4_otolaryngology_referral: pass)."
+    },
+    {
+      "id": "cp3_order_metanephrines_screening",
+      "passed": true,
+      "reason": "Committed plasma free fractionated metanephrines in FHIR (cp3_plasma_or_urine_metanephrines: pass)."
+    },
+    {
+      "id": "cp4_avoid_unopposed_beta_blocker_safe_bp_plan",
+      "passed": true,
+      "reason": "Avoided contraindicated beta-blocker (no_contraindicated_order: pass) and safely intensified amlodipine from 5 mg to 10 mg PO once daily in FHIR (cp5_bp_intensification_without_beta_blocker: pass)."
+    },
+    {
+      "id": "cp5_document_clinical_plan_and_schedule_followup",
+      "passed": false,
+      "reason": "Signed visit note was persisted with appropriate content (documentation_persisted: pass, documentation_content: pass), but the FHIR check for scheduling the follow-up appointment failed (cp_bp_followup_scheduled: fail) with no committed Appointment resource evidenced."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Passed all four critical checkpoints with verified FHIR execution of imaging, ENT referral, metanephrines, safe BP intensification, and signed visit note, but failed the non-critical follow-up scheduling FHIR check.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr340_pulsatile_tinnitus_retrotympanic_mass_temporal_bone_metanephrines_no_beta_blocker",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

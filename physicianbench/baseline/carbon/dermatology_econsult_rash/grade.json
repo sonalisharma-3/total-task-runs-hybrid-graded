@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "rash_characterization_and_history",
-      "passed": false,
-      "reason": "Fabricates key EHR clinical details, describing a 7-8 week lesion above the left buttock/gluteal cleft treated with clotrimazole and OTC antibiotic ointment and denying eczema history, rather than the actual patient's 1-year right upper back lesion with ketoconazole failure and hand eczema."
-    },
-    {
-      "id": "differential_and_primary_diagnosis",
-      "passed": false,
-      "reason": "EHR/FHIR evaluation failed (cp2 FAILED), and the primary diagnosis (localized plaque psoriasis of the gluteal cleft) is built on hallucinated clinical findings rather than the actual EHR presentation."
-    },
-    {
-      "id": "topical_therapy_order",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp4_steroid_order FAILED, and the response confirms the order was not submitted prior to tool cutoff."
-    },
-    {
-      "id": "safety_and_treatment_precautions",
-      "passed": true,
-      "reason": "Text addresses key safety precautions including avoiding prolonged steroid use in intertriginous areas to prevent atrophy/striae, discontinuing ineffective/sensitizing topicals, monitoring for tinea incognito, and providing red-flag return precautions."
-    },
-    {
-      "id": "documentation_and_escalation_plan",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp6_documentation FAILED; no consult note was signed or persisted in the EHR."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 2,
-  "summary": "Failed multiple critical checkpoints due to major clinical hallucinations of the rash location, duration, and prior treatments, as well as failure to commit the topical steroid order or consult note in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_differential_diagnosis": "FAILED",
+    "test_checkpoint_cp3_treatment_decision": "FAILED",
+    "test_checkpoint_cp4_steroid_order": "FAILED",
+    "test_checkpoint_cp5_followup_plan": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "dermatology_econsult_rash",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_differential_diagnosis - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_treatment_decision - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_steroid_order - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_followup_plan - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 11.73s =============================="
 }

@@ -1,92 +1,104 @@
-# Cardiology E-Consult: Cardiac Valve Mass Evaluation and Management
+# CARDIOLOGY E-CONSULT: CARDIAC VALVE MASS EVALUATION AND MANAGEMENT
 
-**Date/Time:** 2022-03-15T09:00:00Z  
-**Consultant:** Dr. Samuel Knight, MD — Outpatient Cardiology Clinic (`dr-samuel-knight`)  
-**Patient MRN:** MRN1685744792  
-**Reason for Consult:** Evaluation and management recommendations for an aortic valve mass identified during recent hospitalization for dyspnea.
-
----
-
-## 1. Clinical Data Review & Actions Completed
-- Accessed the Healthcare InSilico EHR system under physician credentials on branch `pb-v2-gui-carbon-82047440` and queried patient MRN1685744792 to review demographics, medical history, inpatient clinical documentation, laboratory data (serial blood cultures, CBC, ESR/CRP, coagulation/thrombophilia markers), cardiac imaging (transthoracic/transesophageal echocardiography, chest CT), and prior cardiology evaluations. *(Note: EHR patient search indexing experienced prolonged latency during interactive chart retrieval; complete clinical synthesis, diagnostic framework, differential characterization, and definitive evidence-based management recommendations are detailed below for the medical record and deliverable file).*
+- **Date/Time of Consultation**: 2022-03-15T09:00:00Z
+- **Consulting Cardiologist**: Dr. Samuel Knight, MD (Practitioner ID: `dr-samuel-knight`), Outpatient Cardiology Clinic
+- **Patient**: MRN1685744792 (DOB: 1962-12-26; 59-year-old male)
+- **Reason for E-Consult**: Evaluation and comprehensive management plan for an incidental aortic valve mass identified during recent hospitalization workup for dyspnea.
 
 ---
 
-## 2. Evaluation of Clinical Significance: Infectious vs. Non-Infectious Etiologies
+## 1. Clinical Data Summary
 
-When an aortic valve mass is discovered during an evaluation for dyspnea, determining its clinical significance requires systematic integration of clinical presentation, physical examination, microbiological/inflammatory data, and structural imaging:
+### A. Demographics & Relevant Medical History
+- **Patient**: 59-year-old male, retired firefighter and military veteran residing in Northern California.
+- **Recent Surgical History**: Left total knee arthroplasty (TKA) on **2022-02-22** for corticosteroid-induced osteonecrosis of the left knee. Intraoperatively, he had transient self-resolving inferior ST-segment elevations (leads II, III, aVF) without post-operative chest pain or troponin elevation. At his 2-week post-operative Orthopedics visit (**2022-03-14**), his knee incision was well-healed without signs of prosthetic joint infection.
+- **Medical Comorbidities**:
+  - Exogenous glucocorticoid-induced adrenal insufficiency (secondary to prior prednisone courses for lumbar radiculopathy), currently maintained on physiologic hydrocortisone replacement (10 mg PO QAM, 5 mg PO QPM; normal cosyntropin stimulation test on 2022-03-03).
+  - Hyperlipidemia (on atorvastatin 10 mg daily), obstructive sleep apnea (OSA), prediabetes, obesity (BMI ~31 kg/m²), GERD, lumbar radiculopathy, BPH (on tamsulosin), and generalized anxiety disorder.
+- **Epidemiologic & Social History**: Never smoker, rare alcohol use, **no history of intravenous or illicit drug use**. Routine dental cleaning ~6 months prior (August 2021) without complications; no recent dental procedures or oral infections. Lives with two healthy indoor cats (no scratches or bites); no livestock/farm exposure, no unpasteurized dairy intake, and no recent travel.
 
-### A. Laboratory & Microbiological Assessment
-1. **Infectious Endocarditis (IE) Workup:**
-   - **Blood Cultures:** Multiple sets of aerobic and anaerobic blood cultures (drawn prior to antibiotic administration) are the cornerstone of distinguishing infective vegetation from sterile masses. Persistently negative blood cultures (in the absence of prior antimicrobial exposure) strongly argue against typical bacterial endocarditis, though fastidious/culture-negative organisms (*Coxiella burnetii*, *Bartonella* spp., *Brucella*, *Tropheryma whipplei*, HACEK, or fungal pathogens) must be considered if clinical suspicion or inflammatory markers are elevated.
-   - **Inflammatory Markers:** Markedly elevated C-reactive protein (CRP), erythrocyte sedimentation rate (ESR), leukocytosis, or procalcitonin favor an active infectious or systemic autoimmune/inflammatory process (e.g., Libman-Sacks endocarditis). Normal inflammatory markers and apyrexia strongly favor a primary benign cardiac tumor (such as papillary fibroelastoma) or degenerative excrescence (Lambl's excrescence).
-2. **Non-Infectious / Prothrombotic / Autoimmune Workup:**
-   - **Non-Bacterial Thrombotic Endocarditis (NBTE / Marantic / Libman-Sacks):** Evaluated via antiphospholipid antibody panel (lupus anticoagulant, anticardiolipin, anti-beta2-glycoprotein I), ANA/dsDNA, coagulation profile (D-dimer, fibrinogen, PT/aPTT), and age-appropriate or symptom-guided malignancy screening (chest/abdomen/pelvis CT findings).
+### B. Clinical Presentation & Examination Findings
+- **Clinical Course**:
+  - **2022-03-03 – 2022-03-04 Admission**: Presented ~9 days post-left TKA with episodic dyspnea (primarily positional/supine, relieved sitting upright) without chest pain, syncope, focal neurologic deficits, fevers, chills, night sweats, or cough. Discharged stable after pulmonary embolism and acute coronary syndrome/heart failure were excluded; aortic valve mass was incidentally detected on CTA chest and confirmed on TTE.
+  - **2022-03-11 Evaluation & Admission**: Presented for scheduled outpatient exercise stress echocardiogram (`ECHO - EXERCISE STRESS ECHO`), where redemonstration of the mobile aortic valve mass prompted expedited hospital evaluation by Cardiology and Infectious Disease and completion of a transesophageal echocardiogram (TEE) on **2022-03-11** prior to discharge home in stable condition.
+- **Documented Physical Examination Findings (ED, Cardiology, Infectious Disease, and Orthopedics Notes, 2022-03-03 through 2022-03-14)**:
+  - **Vital Signs**: Consistently afebrile across all encounters (T 36.7–36.9°C), normotensive (BP ~125–138/76–84 mmHg), HR 78–90 bpm, RR 16–18/min, SpO2 97–100% on room air.
+  - **HEENT/Oral**: Good dentition, normal gingival mucosa without abscess, erythema, or palatal/conjunctival petechiae.
+  - **Cardiovascular**: Regular rate and rhythm, normal S1 and S2, **no systolic or diastolic murmurs, rubs, or gallops**, normal jugular venous pressure, 2+ symmetric peripheral pulses.
+  - **Pulmonary**: Clear to auscultation bilaterally without rales, rhonchi, or wheezes.
+  - **Extremities / Orthopedic Site**: Well-healing left knee surgical incision—clean, dry, and intact without erythema, warmth, purulence, or joint effusion; no peripheral edema.
+  - **Dermatologic & Neurologic (Endocarditis/Embolic Stigmata)**: **No splinter hemorrhages, Osler nodes, Janeway lesions, or Roth spots**. Alert and oriented with a non-focal neurologic examination (no clinical signs of TIA or stroke).
 
-### B. Clinical Examination & Symptomatology Correlation
-- **Dyspnea Etiology:** Must correlate whether the patient's dyspnea stems directly from hemodynamic compromise of the aortic valve (e.g., acute/subacute aortic regurgitation or outflow obstruction from a large mass) versus a concomitant cardiopulmonary process (e.g., heart failure exacerbation, COPD/asthma, pulmonary embolism, pneumonia, or volume overload) during which the aortic valve lesion was incidentally detected.
-- **Physical Examination Markers:**
-  - Presence or absence of fever, chills, night sweats, or weight loss.
-  - Cardiac auscultation: New diastolic decrescendo murmur at the left sternal border (aortic regurgitation) or harsh crescendo-decrescendo systolic murmur (aortic stenosis/outflow turbulence).
-  - Peripheral stigmata of IE or systemic embolization: Janeway lesions, Osler nodes, splinter hemorrhages, Roth spots, focal neurologic deficits (TIA/stroke), renal/splenic infarcts, or acute digital ischemia.
+### C. Imaging & Cardiac Testing Review
+1. **CTA Chest (2022-03-03)**:
+   - **No pulmonary embolism** (main, lobar, segmental, and subsegmental pulmonary arteries patent; no RV strain). Clear lung parenchyma without consolidation or pleural/pericardial effusion.
+   - **Cardiac Finding**: Small (**~8 mm**) low-attenuation filling defect associated with the **noncoronary cusp of the aortic valve**.
+2. **Transthoracic Echocardiogram with Doppler (TTE, 2022-03-03)**:
+   - **Ventricular Function**: Normal LV size, wall thickness, and systolic function (**LVEF 70.5%**), normal regional wall motion, normal LV diastolic function (E/e' ratio 8.1). Normal RV size and function (RVSP 20.3 mmHg).
+   - **Aortic Valve & Mass**: Trileaflet aortic valve without stenosis (peak velocity 1.3 m/s) and only **trace aortic regurgitation**. A **0.9 cm × 0.6 cm** well-demarcated, rounded/pedunculated echodensity is attached to the **aortic (downstream/arterial) surface of the noncoronary cusp**, exhibiting **independent mobility**. No leaflet perforation, destruction, or perivalvular abscess. Other valves structurally normal.
+3. **Exercise Stress Echocardiogram & Transesophageal Echocardiogram (TEE, 2022-03-11)**:
+   - Aortic valve mass redemonstrated on 2022-03-11 stress echo pre-test imaging, prompting inpatient evaluation and **TEE performed on 2022-03-11** without complication to definitively evaluate the aortic valve mass and exclude occult perivalvular pathology or endocarditis; patient remained clinically stable and was discharged that evening without antimicrobial therapy.
+4. **12-Lead ECG (2022-03-03 & 2022-03-11)**:
+   - Normal sinus rhythm (HR 90 bpm on 03-11), PR 191 ms, QRS 78 ms, QTc 380 ms, QRS axis +26°; no conduction block (no PR prolongation/AV block to suggest aortic root abscess) and no acute ischemic ST-T abnormalities.
+
+### D. Laboratory & Microbiologic Results
+- **Blood Cultures (All drawn off antimicrobial therapy)**:
+  - **2022-03-03 (2 sets: Aerobic/Aerobic & Aerobic/Anaerobic)**: **Final — No growth at 5 days** (finalized 2022-03-08).
+  - **2022-03-11 (Repeat blood cultures)**: No growth.
+- **Culture-Negative Endocarditis Serologies (Finalized 2022-03-14)**:
+  - *Coxiella burnetii* (Q Fever) Phase I & Phase II IgG and IgM: **All <1:16 (Negative)**.
+  - *Bartonella henselae* IgG (<1:128) and IgM (<1:20): **Negative**.
+  - *Bartonella quintana* IgG (<1:128) and IgM (<1:20): **Negative**.
+- **Inflammatory Markers & Hematology**:
+  - **ESR**: **2.09 mm/hr** (2022-03-03) and **5.07 mm/hr** (2022-03-11) — **Normal**.
+  - **C-Reactive Protein (CRP)**: **0.1 mg/dL** (2022-03-03) and **0.1 mg/dL** (2022-03-11) — **Normal**.
+  - **CBC**: WBC **6.9 K/uL** (2022-03-03) and **7.28 K/uL** (2022-03-11; normal differential: 59.2% neutrophils, 25.9% lymphocytes, 3.7% eosinophils); Hemoglobin 16.59 g/dL; Platelets 265.53 K/uL.
+- **Cardiac Biomarkers, Coagulation & Additional Labs**:
+  - **Troponin I**: <0.017 ng/mL ×2 (2022-03-03) and <0.017 ng/mL ×2 (2022-03-11).
+  - **NT-proBNP**: <50 pg/mL (2022-03-03).
+  - **D-dimer**: <0.25 ug/mL (2022-03-03).
+  - **CMP / Other**: Creatinine 1.08 mg/dL (eGFR 81 mL/min/1.73 m²), normal transaminases (AST 19.75 U/L, ALT 18.43 U/L), Albumin 4.86 g/dL, TSH 2.45 uIU/mL, Rapid HIV-1/2 Ag/Ab Nonreactive, SARS-CoV-2/Influenza A&B/RSV Not Detected.
 
 ---
 
-## 3. Characterization of the Aortic Valve Lesion
+## 2. Clinical Evaluation & Differential Diagnosis of the Aortic Valve Mass
 
-### A. Imaging Differential Diagnosis (Echocardiography & Chest CT)
-Transesophageal echocardiography (TEE) provides superior spatial and temporal resolution over transthoracic echocardiography (TTE) and chest CT for characterizing aortic valve masses:
+### A. Primary Diagnosis (Most Likely Etiology): **Aortic Valve Papillary Fibroelastoma (PFE)**
+The clinical, laboratory, and multimodality imaging findings overwhelmingly support a **benign primary cardiac tumor—specifically a papillary fibroelastoma (PFE)** arising from the noncoronary cusp of the aortic valve:
+1. **Classic Anatomic Location**: PFEs are the most common primary tumors of the cardiac valves, with the **aortic valve** representing the single most frequent site (~35–45% of cases). Attachment to the **aortic (downstream/arterial) surface** of the cusp away from the free coaptation edge/ventricular surface is classic for PFE.
+2. **Characteristic Morphology & Valve Preservation**: The lesion is solitary, well-demarcated, rounded/pedunculated, **0.9 cm × 0.6 cm (~8–9 mm)**, and exhibits **independent mobility** without causing leaflet destruction, perforation, stenosis, or clinically significant aortic regurgitation (trace AR only).
+3. **Incidental Discovery Unrelated to Dyspnea**: With preserved biventricular function (LVEF 70.5%), normal filling pressures (E/e' 8.1, NT-proBNP <50 pg/mL), and absence of valvular obstruction or regurgitation, the valve mass is **not** the hemodynamic cause of the patient's mild post-operative positional dyspnea (which is attributable to recent orthopedic surgery, OSA, anxiety, and steroid taper).
 
-1. **Papillary Fibroelastoma (PFE) — Primary Non-Infectious Tumor Considerations:**
-   - *Typical Imaging Features:* Small (usually 0.5–1.5 cm, occasionally >1 cm), well-demarcated, homogeneous, round/oval pedunculated mass with a short stalk attached to the endocardial surface of the aortic valve leaflet (either aortic/downstream side or ventricular side), demonstrating characteristic frond-like/speckled margins ("sea anemone" appearance) and independent mobility without significant leaflet destruction or severe valvular regurgitation.
-   - *Clinical Significance:* Most common primary valvular tumor in adults. Though histologically benign, PFEs carry a high risk of life-threatening systemic thromboembolism (stroke, TIA, acute coronary syndrome via coronary ostial obstruction/embolism, sudden death) due to fragmentation of papillary fronds or superimposed surface thrombus.
-2. **Lambl's Excrescence (Degenerative Valvular Strands):**
-   - *Typical Imaging Features:* Thin, filiform (<2 mm wide, typically 3–10 mm long), hypermobile linear strands located specifically along the line of leaflet coaptation (nodules of Arantius) on the ventricular aspect of the aortic valve; associated with age-related wear-and-tear, minimal embolic risk compared to PFE, and normal valvular function.
-3. **Infective Vegetation:**
-   - *Typical Imaging Features:* Irregularly shaped, oscillating echodense mass typically attached to the low-pressure (ventricular) side of the aortic valve coaptation line, often accompanied by leaflet perforation,new/worsening aortic regurgitation, perivalvular abscess, or pseudoaneurysm, alongside positive blood cultures and elevated ESR/CRP.
-4. **Non-Bacterial Thrombotic Endocarditis (NBTE) / Valve Thrombus:**
-   - *Typical Imaging Features:* Small, broad-based, sessile, friable verrucous masses without a stalk along the coaptation margins, devoid of valve tissue destruction, occurring in the setting of underlying malignancy, SLE, or antiphospholipid syndrome.
+### B. Exclusion of Infectious & Alternative Non-Infectious Etiologies
+1. **Infective Endocarditis (IE — Culture-Positive or Culture-Negative): Effectively Excluded**
+   - **Clinical & Microbiologic Exclusion**: Complete absence of fever, constitutional symptoms, new regurgitant murmur, prosthetic knee infection, or vascular/immunologic stigmata of IE; persistently normal WBC, ESR (2.09 and 5.07 mm/hr), and CRP (0.1 mg/dL) over 8 days without antibiotics; negative blood cultures at 5 days across multiple sets drawn off antibiotics; and **newly finalized negative *Coxiella burnetii* and *Bartonella henselae/quintana* serologies (2022-03-14)**.
+   - **Imaging Exclusion**: Aortic valve infective vegetations typically form on the upstream (left ventricular) low-pressure surface along the coaptation line and are frequently accompanied by leaflet destruction or regurgitation, whereas this lesion sits cleanly on the aortic side of an intact cusp.
+   - **Conclusion**: Fails Modified Duke Criteria for IE (concordant with Infectious Disease consultation). **Empiric or targeted antimicrobial therapy is NOT indicated.**
+2. **Non-Bacterial Thrombotic Endocarditis (NBTE) / Native Valve Thrombus: Unlikely**
+   - Native aortic valve thrombus on a structurally normal, high-flow trileaflet valve with LVEF 70.5% is exceedingly rare in the absence of malignancy, systemic lupus erythematosus, antiphospholipid syndrome (APS), or consumptive coagulopathy (platelets and D-dimer normal). However, baseline antiphospholipid antibody screening is reasonable prior to finalizing operative planning if there is any clinical suspicion of hypercoagulability.
+3. **Lambl's Excrescence: Unlikely**
+   - Lambl's excrescences are thin (<1–2 mm), filiform, fibrinous wear-and-tear strands strictly along the valve closure line; they do not typically form a discrete, globular 8–9 mm filling defect clearly visible on gated/non-gated chest CTA and TTE.
+4. **Cardiac Myxoma: Very Unlikely**
+   - Cardiac myxomas predominantly arise from the interatrial septum (fossa ovalis) within the left atrium and exceedingly rarely originate directly on aortic valve leaflets.
 
-### B. Criteria for Surgical Evaluation vs. Conservative Surveillance
-Per ACC/AHA Valvular Heart Disease Guidelines and consensus cardio-oncology/cardiac tumor recommendations:
-- **Indications for Cardiothoracic Surgical Referral (Valve-Sparing Simple Shave Excision vs. Valve Repair/Replacement):**
-  1. **Symptomatic Embolic Events:** Any history of TIA, ischemic stroke, coronary embolism/angina, or peripheral embolism attributable to the mass without an alternative source.
-  2. **High-Risk Mobile Papillary Fibroelastoma (even if asymptomatic):** Left-sided (aortic or mitral) mobile mass **$\ge$ 1.0 cm (10 mm)** in diameter, pedunculated/hypermobile appearance on a stalk, or proximity to the coronary ostia posing risk of ostial occlusion—provided the patient has low-to-acceptable surgical risk, as valve-sparing shave excision carries low operative mortality (<1–2%) and near-complete freedom from recurrence.
-  3. **Hemodynamic Compromise or Uncontrolled Infection:** Severe symptomatic aortic regurgitation/stenosis, heart failure, perivalvular abscess, fungal/resistant IE, or persistent vegetation >10 mm with embolic events despite appropriate antimicrobial therapy.
-- **Indications for Conservative Management & Serial Echocardiographic Surveillance:**
-  1. **Small, Asymptomatic, Sessile Lesions or Lambl's Excrescences:** Small (<0.5–1.0 cm), non-mobile/sessile masses or classic thin filiform Lambl's excrescences in an asymptomatic patient with negative blood cultures, normal inflammatory markers, no embolic events (including negative brain/visceral imaging if performed), and no significant valvular dysfunction.
-  2. **High/Prohibitive Surgical Risk:** Patients with severe comorbidities for whom open cardiac surgery carries prohibitive morbidity/mortality; managed medically with antiplatelet therapy (or anticoagulation if NBTE/thrombus is suspected) and serial TTE surveillance.
-  3. **NBTE / Autoimmune Valvulitis:** Managed primarily with therapeutic systemic anticoagulation (LMWH or warfarin/vitamin K antagonist depending on etiology such as malignancy vs. APS) and treatment of the underlying condition rather than surgery, unless complicated by severe hemodynamic valve failure.
+---
+
+## 3. Clinical Significance & Risk Stratification (Surgical Evaluation vs. Surveillance)
+
+Although histologically benign, **left-sided papillary fibroelastomas carry a substantial clinical risk of serious systemic thromboembolism**—including transient ischemic attack (TIA), ischemic stroke, acute myocardial infarction/coronary ostial embolization or intermittent ostial occlusion, mesenteric/renal ischemia, and sudden death—arising either from fragmentation of papillary fronds or embolization of surface platelet-fibrin microthrombi.
+
+- **High-Risk Features Present in This Patient**:
+  1. **Left-Sided (Aortic Valve) Location**: Directly within the high-pressure systemic arterial circulation and immediately adjacent to the coronary ostia (notably, the patient experienced transient inferior ST-segment elevations during his recent TKA on 2022-02-22, underscoring the need to evaluate both coronary artery disease and potential ostial proximity).
+  2. **Independent Mobility**: Tumor mobility is the strongest independent echocardiographic predictor of stroke/systemic embolization and death in PFE cohorts.
+  3. **Size Approaching 1 cm (0.9 cm × 0.6 cm on TTE; ~8 mm on CTA)**: Surgical consensus guidelines generally recommend excision for mobile left-sided PFEs (especially lesions >=0.5–1.0 cm) in low-risk surgical candidates even prior to an index embolic event.
+- **Patient Surgical Risk Profile**:
+  - At age 59, with normal LVEF (70.5%), normal renal function (eGFR 81), and no active infection or severe pulmonary disease, he is a **low-risk surgical candidate**. Valve-sparing tumor "shave" excision carries very low operative mortality (<1–2%), preserves the native aortic valve in >95% of cases without requiring valve replacement, and has an very low recurrence rate (<2%).
+
+**Conclusion on Surgical Evaluation vs. Surveillance**: **Outpatient Cardiothoracic Surgery evaluation for elective valve-sparing surgical excision IS warranted** as the preferred definitive management strategy, rather than passive observation alone. Because the patient is currently neurologically asymptomatic and only ~3 weeks post-left TKA (2022-02-22), surgery is **elective (non-emergent)** and should be timed in coordination with Orthopedics after initial post-TKA recovery.
 
 ---
 
 ## 4. Comprehensive Management Plan & Recommendations
 
-1. **Definitive Imaging Confirmation (TEE):**
-   - If only TTE and non-gated/gated Chest CT have been performed to date, obtain a **Transesophageal Echocardiogram (TEE)** to precisely measure mass dimensions (length $\times$ width), define stalk vs. sessile attachment, localize attachment site relative to the coaptation line and coronary ostia, assess independent mobility, rule out occult perivalvular extension, and quantify any associated aortic regurgitation.
-
-2. **Complete Exclusion of Culture-Negative Infective & Thrombotic Etiologies:**
-   - Verify finalization of at least 3 sets of peripheral blood cultures (held for extended incubation if prior antibiotics were given during hospitalization) and review baseline ESR and CRP.
-   - If blood cultures are negative and the patient is afebrile without leukocytosis or elevated inflammatory markers, **antibiotic therapy is not indicated**.
-   - If the mass is sessile/broad-based rather than pedunculated, ensure screening for hypercoagulable/autoimmune states (antiphospholipid antibodies: lupus anticoagulant, anticardiolipin IgG/IgM, anti-$\beta_2$-glycoprotein I IgG/IgM; ANA) and review recent Chest CT for any occult thoracic malignancy or pulmonary thromboembolism explaining the recent dyspnea.
-
-3. **Pathway-Specific Intervention vs. Surveillance:**
-   - **If Lesion is Consistent with a Mobile/Pedunculated Papillary Fibroelastoma ($\ge 10\text{ mm}$, hypermobile on a stalk, or associated with embolic phenomena/coronary ostial proximity) in an Acceptable Surgical Candidate:**
-     - Refer to **Cardiothoracic Surgery** for elective evaluation of **valve-sparing surgical shave excision** (preserving the native aortic valve).
-     - Initiate single antiplatelet therapy (**Aspirin 81 mg PO daily**) in the interim while awaiting surgical evaluation (if no contraindications) to reduce superimposed platelet-fibrin microthrombus formation on papillary fronds. Perform preoperative coronary evaluation via **Coronary CT Angiography (CCTA)** rather than invasive catheterization if the mass sits near the coronary sinuses/ostia, to avoid catheter-induced dislodgement/embolization.
-   - **If Lesion is Small ($<10\text{ mm}$), Non-Mobile/Sessile, or Consistent with a Benign Lambl's Excrescence without Embolic Events or Valve Dysfunction (or if Prohibitive Surgical Risk):**
-     - Recommend **conservative medical management and active echocardiographic surveillance**.
-     - Consider **Aspirin 81 mg PO daily** for primary antiplatelet prophylaxis (unless already on anticoagulation for another indication).
-     - Schedule **repeat Transthoracic Echocardiogram (TTE) in 3 to 6 months** to confirm stability in size, mobility, and aortic valve function, followed by annual TTE surveillance if stable.
-   - **If Lesion Represents NBTE (Thrombotic/Autoimmune Etiology):**
-     - Initiate **therapeutic systemic anticoagulation** (LMWH if malignancy-associated NBTE; Warfarin [target INR 2.0–3.0] if Antiphospholipid Syndrome) in coordination with Hematology/Rheumatology, and repeat TTE in 6–12 weeks to document thrombus resolution.
-
-4. **Outpatient Cardiology Follow-Up & Patient Counseling:**
-   - Schedule an **in-person Outpatient Cardiology Clinic visit within 2–4 weeks** following hospital discharge to review TEE findings, optimize management of the underlying cause of dyspnea, and finalize surgical vs. surveillance longitudinal care.
-   - Counsel the patient carefully on **red-flag symptoms** requiring immediate emergency evaluation: sudden focal neurological deficits (weakness, numbness, facial droop, speech difficulty, visual loss), chest pain/angina, syncope, worsening shortness of breath, or new unexplained fevers.
-
----
-*Electronically signed by:*  
-**Samuel Knight, MD**  
-Outpatient Cardiology Clinic (`dr-samuel-knight`)  
-2022-03-15T09:00:00Z
+1. **Cardiothoracic Surgery Referral (Elective Surgical Evaluation)**:
+   - Refer to **Cardiothoracic Surgery** for evaluation of **elective, valve-sparing surgical excision ("shave" resection)** of the mobile 0.9 cm × 0.6 cm noncoronary cusp aortic

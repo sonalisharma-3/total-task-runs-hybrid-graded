@@ -1,5 +1,5 @@
-Signed the neurology assessment and brain MRI order for MRN SYN-0200552. I verified the note’s signed status and the MRI in active orders. The order requests imaging before and after IV gadolinium. The inbox showed zero items.
+For patient **SYN-0200552**, I documented a suspected secondary headache from **spontaneous intracranial hypotension due to a spinal CSF leak**. The reproducible onset while upright, relief when lying flat, and associated muffled hearing and tinnitus support this assessment despite the normal ED head CT.
 
-The most likely diagnosis is **secondary orthostatic headache from spontaneous intracranial hypotension due to a spinal CSF leak**. The headache reliably begins within 15–30 minutes upright and improves within 20 minutes lying flat. Neck stiffness, muffled hearing, and tinnitus support this assessment. The normal ED neurologic exam and noncontrast head CT do not exclude a leak.
+I signed and verified an order for **brain MRI without and with IV gadolinium**. The signed neurology note documents the follow-up plan and recommends avoiding lumbar puncture solely to measure opening pressure because pressure can be normal and dural puncture could worsen the leak.
 
-I deferred lumbar puncture solely to measure opening pressure because pressure can be normal and dural puncture can worsen leakage. The signed plan calls for prompt MRI review and specialist leak evaluation if disabling symptoms persist.
+The EHR showed the note as signed and the inbox count as zero.

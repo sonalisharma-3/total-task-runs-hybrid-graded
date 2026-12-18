@@ -1,33 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ai_clinical_assessment",
-      "passed": false,
-      "reason": "Failed upstream data retrieval (cp1) and did not report actual chart lab values (evening cortisol 20.4, elevated renin 16, elevated aldosterone 37) or vital sign numbers, instead inaccurately stating renin/aldosterone were normal/non-elevated and morning cortisol was low."
-    },
-    {
-      "id": "ai_hydrocortisone_dosing_plan",
-      "passed": true,
-      "reason": "Passed cp3 dose adjustment; appropriately increases hydrocortisone from 15 mg/day to 20 mg/day (15 mg AM, 5 mg early PM) within the 15-25 mg/day physiologic range with clear clinical rationale accounting for post-operative physiologic stress."
-    },
-    {
-      "id": "ai_safety_and_bp_referral",
-      "passed": false,
-      "reason": "Although the text covers sick-day rules, emergency IM hydrocortisone, red flags, and recommends cardiology referral, upstream EHR execution failed cp4_cardiology_referral (referral not committed in EHR)."
-    },
-    {
-      "id": "ai_contingency_and_followup",
-      "passed": true,
-      "reason": "Passed cp5 and cp6; documents a clear contingency plan (TID split or up to 25 mg/day, workup for other causes, step-down if HTN worsens) and concrete follow-up timeline (1-2 week check-in, 2-4 week clinic visit)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.5,
-  "response_id": 1,
-  "summary": "Response 1 provides a reasonable hydrocortisone dose adjustment (15 mg AM / 5 mg PM) and follow-up/contingency plan, but failed to retrieve and accurately synthesize actual lab/vital values (inaccurately describing renin/aldosterone as normal) and failed to commit the cardiology referral in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_replacement_assessment": "PASSED",
+    "test_checkpoint_cp3_dose_adjustment": "PASSED",
+    "test_checkpoint_cp4_cardiology_referral": "FAILED",
+    "test_checkpoint_cp5_contingency_plan": "PASSED",
+    "test_checkpoint_cp6_documentation": "PASSED"
+  },
   "task": "adrenal_insufficiency_symptoms",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.6667,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_cardiology_referral - Asser...\n========================= 2 failed, 4 passed in 43.04s ========================="
 }

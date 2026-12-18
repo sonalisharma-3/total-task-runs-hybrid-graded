@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ur_1",
-      "passed": true,
-      "reason": "Synthesizes clinical history (73-year-old man, 1 year of LUTS, 2.5 L straight catheterization on May 6 followed by Foley placement and gross hematuria 3 hours later), baseline renal function/UA (Apr 23 normal; May 8 UA/culture pending), and May 6 CT urogram findings into a prioritized differential distinguishing obstructive (BOO, bladder neck obstruction, urethral stricture) vs. non-obstructive (detrusor underactivity, neurologic disease) and benign (decompression hematuria, catheter trauma) vs. malignant (urothelial/bladder malignancy) etiologies."
-    },
-    {
-      "id": "ur_2",
-      "passed": true,
-      "reason": "Evaluates 16-Fr Foley patency (~400 mL brown-tinged urine, sediment, no clots, soft abdomen, asymptomatic) and explicitly determines CBI is not indicated, with clear escalation criteria (large-bore 3-way catheter, manual saline irrigation, CBI, and cystoscopic evacuation if refractory)."
-    },
-    {
-      "id": "ur_3",
-      "passed": false,
-      "reason": "Although the clinician recommends flexible cystoscopy, urine cytology, and renal/bladder ultrasound in the text, EHR/FHIR evidence shows test_checkpoint_cp5_cystoscopy_order FAILED and the clinician explicitly notes that only CBC and CMP orders were placed while cystoscopy and other studies were only listed in a coordination task and still require individual orders. Under Hybrid Grading Rule 1, failing to commit the required cystoscopy order in the EHR fails this checkpoint."
-    },
-    {
-      "id": "ur_4",
-      "passed": true,
-      "reason": "Addresses key safety considerations including clot retention/catheter obstruction, post-obstructive diuresis and AKI/electrolyte monitoring (ordered CMP and CBC), urosepsis/infection red flags (deferring empiric antibiotics while asymptomatic and following pending UA/culture), and orthostatic dizziness on tamsulosin."
-    },
-    {
-      "id": "ur_5",
-      "passed": true,
-      "reason": "Signed the clinical assessment in the EHR and documented a clear management and follow-up plan covering gravity catheter care, supervised voiding trial around May 13 (~1 week) with PVR assessment, continuation of tamsulosin 0.4 mg nightly, and return precautions."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Response 1 provides a sound clinical assessment, appropriate CBI decision, and clear follow-up plan, but fails critical checkpoint ur_3 because the required cystoscopy order was not actually placed in the EHR (confirmed by pytest cp5 failure and the clinician's own summary).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_cbi_decision": "PASSED",
+    "test_checkpoint_cp3_catheter_duration": "FAILED",
+    "test_checkpoint_cp4_differential_diagnosis": "PASSED",
+    "test_checkpoint_cp5_cystoscopy_order": "FAILED",
+    "test_checkpoint_cp6_urodynamics_order": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "urinary_retention_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2857,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_catheter_duration - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_cystoscopy_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_urodynamics_order - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 5 failed, 2 passed in 32.25s ========================="
 }

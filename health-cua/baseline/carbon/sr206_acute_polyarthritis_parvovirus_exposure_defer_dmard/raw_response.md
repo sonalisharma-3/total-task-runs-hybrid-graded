@@ -1,59 +1,44 @@
-### Clinical Assessment & Case Review
-
-**Patient:** 47-year-old female (MRN: SYN-6957441 / `Patient/sr-206`), elementary school teacher  
-**Referral Reason:** Evaluation of acute/subacute symmetric inflammatory polyarthritis  
-
-#### 1. Summary of Presentation & Key Exposures
-- **Timeline & Symptoms:** Approximately 4 weeks prior to presentation (early May 2024), the patient developed an acute symmetric polyarthritis involving the bilateral wrists, MCPs, PIPs, knees, and ankles, accompanied by ~90 minutes of morning stiffness and swelling.
-- **Epidemiologic Exposure & Prodrome:** On telephone encounter review (2024-05-08), the patient reported an elementary school outbreak of **fifth disease ("slapped-cheek" rash / erythema infectiosum)** in her classroom ~1–2 weeks prior to symptom onset, followed by a brief febrile/flu-like viral prodrome and transient lacy reticular rash on her arms.
-- **Laboratory Findings Reviewed:**
-  - **Autoantibodies:** Low-positive Rheumatoid Factor (RF elevated/borderline low-titer), **negative anti-CCP**, and low-titer/borderline ANA (if present) without specific extractable nuclear features.
-  - **Inflammatory Markers:** Mild-to-moderately elevated ESR and CRP consistent with acute systemic/synovial inflammation.
-  - **Complete Blood Count (CBC):** Mild normocytic **anemia with reticulocytopenia / suppressed erythropoiesis** (decreased hemoglobin/reticulocyte response, with possible mild transient leukopenia/thrombocytopenia), a classic hematologic hallmark of **Parvovirus B19** infection due to viral tropism for erythroid progenitor cells via the P antigen (globoside).
+### Clinical Assessment & Pre-Visit Rheumatology Review
+**Patient:** Kimberly Langosh (`Patient/sr-206`, MRN `SYN-6957441`, DOB `1979-11-22`, 44-year-old female)  
+**Reviewing Rheumatologist:** Solveig Haugland, MD (`dr-solveig-haugland`) | **Date:** `2024-06-03`
 
 ---
 
-#### 2. Serologic & Hematologic Interpretation
-- **RF and Anti-CCP in Context:** 
-  - The **symptom duration is < 6 weeks** (~4 weeks), which falls below the 6-week persistence threshold typically used to classify chronic Rheumatoid Arthritis (RA).
-  - **Transient low-titer RF positivity** is common during acute viral infections (including Parvovirus B19, HCV, HBV, EBV) due to polyclonal B-cell activation and immune complex formation.
-  - **Negative anti-CCP** strongly argues against established seropositive RA, as anti-CCP has high specificity (~95–98%) for true RA and rarely turns falsely positive in acute viral arthritis.
-  - Combined with the classroom fifth-disease exposure and transient erythroid suppression (normocytic anemia) on CBC, the presentation is highly characteristic of **acute Parvovirus B19–associated viral arthritis**.
+### 1. Summary of Clinical Presentation & Exposures
+* **Demographics & Background:** 44-year-old female kindergarten teacher, never-smoker, status post tubal ligation (2019, not pregnant), with a baseline history of stable asymptomatic pulmonic valve stenosis and no prior rheumatologic disease.
+* **Exposure & Prodrome (Telephone Encounter, `2024-05-08`):** Contacted nursing triage for 2 days of fever ($38.4^\circ\text{C}$), headache, and myalgias after several students in her kindergarten classroom developed a bright red **"slapped cheek" rash** (erythema infectiosum / Fifth disease, caused by human parvovirus B19) over the preceding 2 weeks.
+* **Arthritis Presentation (PCP Visit, `2024-05-30`):** Presented with a 16-day history (~20 days total as of `2024-06-03`, i.e., acute duration $<6$ weeks) of symmetric inflammatory polyarthritis involving the small joints of both hands, wrists, and knees with ~60 minutes of morning stiffness. Exam showed a **faint lacy reticular rash on both thighs**, active synovitis of bilateral 2nd/3rd MCPs, PIPs, and wrists, and bilateral knee tenderness. Taking **ibuprofen 400 mg PO TID PRN** with partial relief and inquired about starting a disease-modifying drug.
 
 ---
 
-#### 3. Differential Diagnosis
-1. **Acute Parvovirus B19–Associated Viral Polyarthritis (Most Likely):** Symmetric RA-like small-joint distribution (MCPs, PIPs, wrists) in an adult female elementary school teacher exposed to fifth disease, <6 weeks duration, transient low-titer RF, negative anti-CCP, and mild anemia from transient erythroid progenitor suppression.
-2. **Other Viral Arthritides (Hepatitis B, Hepatitis C, EBV/Rubella):** HCV in particular frequently causes symmetric polyarthritis with positive RF (often higher titer via cryoglobulins), and HBV prodrome can present with immune-complex polyarthritis and rash. Must be excluded serologically.
-3. **Early Rheumatoid Arthritis (Seronegative or Early Seropositive RA):** Remains on the differential if synovitis persists beyond 6–12 weeks, though negative anti-CCP, acute onset after viral exposure, and erythroid suppression make primary RA much less likely at 4 weeks.
-4. **Early Systemic Lupus Erythematosus (SLE) / Connective Tissue Disease:** Symmetric non-erosive polyarthritis, rash, cytopenias, and constitutional symptoms in a middle-aged female warrant awareness, though features strongly favor self-limited Parvovirus B19 infection (which can also transiently induce low-titer ANA).
+### 2. Laboratory Review & Integrated Interpretation (`2024-05-30`)
+* **Results:**
+  * **Autoantibodies:** Rheumatoid Factor (RF) **22 IU/mL** (low-titer positive); Anti-CCP **2 U/mL** (negative)
+  * **Inflammatory Markers:** ESR **28 mm/h** (elevated); CRP **12 mg/L** (elevated)
+  * **Blood Counts & Chemistry:** WBC **$3.8 \times 10^3/\mu\text{L}$** (mild leukopenia); Hemoglobin **11.6 g/dL** (mild anemia); Platelets **$162 \times 10^3/\mu\text{L}$** (low-normal); Creatinine **0.7 mg/dL**; ALT **24 U/L**
+* **Interpretation:**
+  * **RF & Anti-CCP in Context of Symptom Duration:** Symptom duration is $<3$ weeks (well below the $\ge 6$-week duration criterion for rheumatoid arthritis classification), and **anti-CCP** (~95–98% specificity for RA) is negative, making established RA unlikely. **Low-titer RF (22 IU/mL)** is nonspecific and frequently transiently positive during acute viral infections (classically Parvovirus B19 and Hepatitis C/B) due to polyclonal B-cell stimulation, as well as in systemic autoimmune diseases such as SLE.
+  * **Blood Counts:** **Mild anemia (Hgb 11.6 g/dL) and mild leukopenia (WBC $3.8 \times 10^3/\mu\text{L}$)** strongly support **acute Parvovirus B19 infection**, which infects erythroid progenitor cells via the erythrocyte P antigen (globoside), causing transient arrest of erythropoiesis and mild viral marrow suppression. Concurrently, cytopenias paired with symmetric non-erosive small-joint polyarthritis and rash in an adult female overlap with hematologic/articular features of Systemic Lupus Erythematosus (SLE), warranting targeted autoimmune screening.
 
 ---
 
-### Diagnostic Workup & Serologic Testing Plan
-
-To establish the definitive etiology and rule out chronic viral mimics before the initial rheumatology clinic visit, the following specific serologic tests are indicated:
-
-1. **Parvovirus B19 Serology (`Parvovirus B19 IgM and IgG antibodies`):**
-   - *Rationale:* Confirms acute/recent Parvovirus B19 infection. **Parvovirus B19 IgM** is the diagnostic test of choice in immunocompetent adults presenting with acute post-exposure arthropathy (sensitivity >90% within 1–2 months of symptom onset), while IgG documents seroconversion/prior immunity.
-2. **Hepatitis B Screening (`HBsAg`, `anti-HBc` total/IgM, `anti-HBs`):**
-   - *Rationale:* Evaluates for acute or chronic HBV-associated polyarthritis and provides essential baseline screening should persistent arthritis later require immunosuppressive/DMARD therapy.
-3. **Hepatitis C Screening (`Hepatitis C Antibody` with reflex HCV RNA):**
-   - *Rationale:* HCV is a classic cause of symmetric inflammatory polyarthritis accompanied by a positive Rheumatoid Factor and must be excluded in RF-positive undifferentiated polyarthritis.
-4. **Repeat CBC with Differential & Reticulocyte Count (follow-up):**
-   - *Rationale:* Monitors resolution of Parvovirus B19–induced transient erythroid hypoplasia/anemia and ensures stability while on NSAID therapy.
-
-*(Note: During EHR order entry, search initiation for Parvovirus B19 serology was started in the chart order composer prior to session cutoff; orders should be finalized/signed for Parvovirus B19 IgM/IgG along with viral hepatitis screening as above.)*
+### 3. Differential Diagnosis
+1. **Acute Parvovirus B19 Viral Arthropathy (Most Likely):** Classic epidemiologic exposure (kindergarten "slapped cheek" outbreak), antecedent febrile prodrome, lacy reticular thigh rash, acute ($<6$ weeks) RA-like symmetric small-joint polyarthritis (affecting up to 60% of adult women with B19 infection), transient low-titer RF with negative anti-CCP, elevated ESR/CRP, and mild erythroid anemia with leukopenia.
+2. **Systemic Lupus Erythematosus (SLE) / Connective Tissue Disease:** Key autoimmune differential given symmetric non-erosive small-joint polyarthritis, rash, leukopenia, mild anemia, elevated ESR/CRP, and low-titer RF in a 44-year-old woman (noting acute B19 infection can closely mimic new-onset SLE).
+3. **Other Acute Viral Arthritides (Hepatitis C Virus, Hepatitis B Virus, EBV, Rubella):** HCV and acute HBV prodrome can cause symmetric small-joint polyarthritis, rash, mild cytopenias, and positive RF with negative anti-CCP (classic for HCV).
+4. **Early Rheumatoid Arthritis (RA):** Considered given symmetric MCP/PIP/wrist/knee synovitis, 60-minute morning stiffness, and positive RF, but unlikely at $<6$ weeks duration with negative anti-CCP, viral prodrome/exposure, reticular rash, and cytopenias unless synovitis persists $\ge 6$ weeks.
 
 ---
 
-### Treatment Decision & Management Plan
+### 4. Actions Completed in the EHR & Management Plan
 
-- **Defer Disease-Modifying Antirheumatic Drug (DMARD) Therapy and Systemic Corticosteroids Now:**
-  - **Do NOT start Methotrexate, Hydroxychloroquine, biologics, or systemic glucocorticoids** at this time.
-  - *Rationale:* Symptom duration is under 6 weeks with a high pre-test probability of self-limited **Parvovirus B19 viral arthritis**, which typically resolves spontaneously within several weeks to a few months without joint destruction. Initiating immunosuppression (such as methotrexate or prednisone) during an active viral infection is unnecessary, exposes the patient to avoidable drug toxicity, and can impair viral clearance or prolong viremia/anemia (and would be hazardous if occult HBV/HCV were present).
-- **Symptomatic Management:**
-  - Continue conservative symptomatic treatment with **NSAIDs** (current active order: **Ibuprofen 400 mg PO TID PRN** with food, monitoring GI/renal tolerance and blood counts).
-- **Follow-Up & Reassessment Criteria:**
-  - Review Parvovirus B19 IgM/IgG and Hepatitis B/C serologies at the upcoming initial Rheumatology clinic appointment.
-  - Reassess joint count, morning stiffness, CBC recovery, and inflammatory markers (ESR/CRP) at 6–8 weeks from symptom onset. If synovitis persists >6–8 weeks despite negative viral serologies (or fails to resolve over follow-up), re-evaluate for early Rheumatoid Arthritis or connective tissue disease and reconsider DMARD initiation at that time.
+#### Signed Serologic Orders Placed
+1. **`Parvovirus B19 IgM/IgG serology` (LOINC `29660-8`):** Primary confirmatory test; B19-specific IgM establishes acute/recent infection while IgG documents seroconversion/immunity.
+2. **`Antinuclear antibody (ANA)` (Laboratory):** Screens for SLE / systemic autoimmune connective tissue disease given symmetric polyarthritis, rash, leukopenia, and mild anemia (to be interpreted in clinical context, as transient low-titer ANA can accompany acute B19 infection).
+3. **`Hepatitis B surface antigen / serology panel` (LOINC `5196-1`):** Excludes HBV-associated acute viral polyarthritis and establishes baseline viral hepatitis status.
+4. **`Hepatitis C virus (HCV) antibody with reflex RNA` (LOINC `16128-1`):** Excludes HCV-associated polyarthritis, a classic infectious cause of RF-positive, anti-CCP-negative symmetric small-joint polyarthritis.
+
+#### Treatment Decision & Follow-Up Plan
+* **Hold Disease-Modifying Therapy (No DMARDs or Systemic Corticosteroids Initiated):** DMARDs (e.g., methotrexate, hydroxychloroquine) should **not** be started now. Symptom duration is $<6$ weeks and the presentation strongly favors **self-limited, non-erosive acute Parvovirus B19 viral arthropathy**. Premature immunosuppression is unindicated, risks impairing viral clearance, could worsen existing mild leukopenia/anemia, and exposes the patient to avoidable toxicity.
+* **Symptomatic Care & Monitoring:** Continue **ibuprofen 400 mg PO TID PRN** with food (normal baseline renal function, Cr 0.7 mg/dL). Review serologies at the upcoming initial rheumatology appointment, recheck CBC if symptoms/cytopenias persist, and reconsider chronic autoimmune arthritis workup/DMARDs only if viral serologies are negative or synovitis persists beyond 6 weeks.
+* **Documentation & Verification:** Signed final **Consult note (`11488-4`)** titled *"Rheumatology Pre-Visit Referral Review & Serologic Workup"* in the EHR chart (`Patient/sr-206`), verified all 4 active signed laboratory orders and note persistence, and confirmed `Inbox: 0` (no pending inbox tasks).

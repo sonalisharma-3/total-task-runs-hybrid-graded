@@ -1,37 +1,30 @@
-**Methadone taper and refill review, November 29, 2022 — MRN5556203098.** The management plan was signed in the EHR. No new prescription was issued. Before the next dispensing, confirm the actual dose, dosing time, last dose, remaining supply and dispensing history with the patient and pharmacist. Arrange the taper supply before the patient runs out.
+# Methadone taper management plan
 
-### Clinical assessment
+**MRN5556203098 · November 29, 2022 · Family Medicine**
 
-The patient wants to discontinue methadone used for thoracic outlet syndrome and chronic neck pain. The November 19 visit documents **5 mg total daily**, despite a prescription allowing 5 mg every 12 hours as needed and older chart entries allowing dosing every 8 hours. Treatment extends back at least to the prior year. The exact start date and whether the daily dose is split remain unconfirmed. Physical dependence is expected after long-term therapy. Assess craving, loss of control and opioid-related harms separately when evaluating for opioid use disorder.
+**Assessment and refill decision.** The patient wants to stop long-term methadone used for thoracic outlet syndrome and intermittent neck pain. The November 19 history records **5 mg once daily**, while the prescription permits 5 mg every 12 hours as needed. The exact start date is unclear, but the history documents prior taper attempts. Before issuing a refill, confirm actual daily intake, last dose, remaining supply, other sedatives and dispensing history. Arrange continuity before the supply runs out. The plan was saved and signed in the EHR. No new prescription was issued during this review.
 
-Intermittent neck pain, degenerative disc disease and mechanical low back pain may limit taper tolerance. A prior liquid taper was difficult during travel, and post-COVID symptoms previously complicated reductions. Those symptoms are improving. Anxiety, depression and insomnia merit follow-up even though the recent PHQ-9 was 1 and GAD-7 was 0.
+**Clinical interpretation.** Physiologic dependence is expected with prolonged therapy. The charted dependence diagnosis alone does not establish opioid use disorder (OUD). Mechanical low-back pain and intermittent neck flares may affect function during tapering. Post-COVID symptoms are improving. Depression, anxiety and insomnia warrant monitoring even though recent PHQ-9 and GAD-7 scores were low. Seated BP was **98/56**, pulse 67, with prior readings of **101/59** and **109/58**. Vertigo, osteopenia and four reported falls in the past year, including injury, increase the consequences of hypotension and sedation.
 
-### Daily taper schedule
+**Dose schedule.** If the patient confirms stable use of 5 mg once daily, keep one scheduled dose at the usual time. Do not add rescue methadone doses. If actual use differs, recalculate from the verified dose before beginning.
 
-If the patient confirms taking **5 mg once daily**, keep the usual dosing time. Each row is one step. Where two doses are listed, alternate them on successive days, taking one dose every day. Advance only when withdrawal is manageable and sleep, pain and function are stable.
-
-| Step | Methadone dose | Time before reassessment |
+| Stage | Oral methadone dose | Time before considering the next reduction |
 |---|---|---|
-| 1 | Alternate 5 mg and 3.75 mg | 2–4 weeks |
-| 2 | 3.75 mg daily | 2–4 weeks |
-| 3 | Alternate 3.75 mg and 2.5 mg | 2–4 weeks |
-| 4 | 2.5 mg daily | 2–4 weeks |
-| 5 | Alternate 2.5 mg and 1.25 mg | 2–4 weeks |
-| 6 | 1.25 mg daily | 2–4 weeks or longer |
-| 7 onward | 1 mg daily, then 0.75 mg, then 0.5 mg, then 0.25 mg | 2–4 weeks or longer **at each dose**, then stop when comfortable |
+| Initial trial | Alternate 5 mg and 3.75 mg on successive days | At least 4 weeks |
+| First fixed dose | 3.75 mg daily | At least 4 weeks |
+| Subsequent daily doses, in order | 3.5 → 3.25 → 3 → 2.75 → 2.5 → 2.25 → 2 → 1.75 → 1.5 → 1.25 → 1 → 0.75 → 0.5 → 0.25 mg | At least 4 weeks **at each dose** |
+| Discontinuation | Stop when comfortable at the final dose | Follow up within one week |
 
-Confirm that the pharmacist can provide accurate quarter-tablet doses before step 1. Use pharmacy-prepared doses for the final reductions. Compounded capsules may fit the patient’s travel needs better than liquid. If the patient already divides the daily dose, preserve those intervals and reduce one scheduled dose at a time. Avoid extra as-needed doses. If actual use differs from 5 mg/day, recalculate the schedule before starting.
+The schedule is adjustable, particularly at the low end where 0.25 mg becomes a large relative reduction. Confirm with the pharmacist which doses can be prepared accurately before starting. Large liquid volumes previously interfered with travel. Explore portable compounded unit doses or an acceptable liquid formulation with a calibrated oral syringe.
 
-### Withdrawal and pain management
+**Withdrawal and pain management**
 
-- **Agitation and anxiety.** Use fluids, paced breathing and support. Pause the taper for persistent symptoms. **Avoid clonidine and lofexidine.** Sitting BP was **98/56** with pulse **67** on November 19, following readings of 101/59 and 109/58. Vertigo, four falls in the prior year, a fall injury and osteopenia increase the consequences of further hypotension. Continue duloxetine 20 mg daily. Consider gradual titration for persistent anxiety or pain after assessing standing BP and tolerability.
-- **Insomnia.** Use a consistent sleep schedule and cognitive behavioral therapy for insomnia. If needed, consider melatonin 1 mg at bedtime and monitor for morning dizziness. Reconcile the listed zolpidem. Avoid combining methadone with zolpidem, benzodiazepines, sedating antihistamines or alcohol because of respiratory depression and falls.
-- **Pain.** Continue heat, activity pacing, core stabilization, workplace ergonomics and physical therapy. If there is no liver contraindication, use acetaminophen 500–1,000 mg every eight hours as needed, up to 3,000 mg daily from all sources. Avoid routine oral NSAIDs with eGFR 57. Avoid tramadol with duloxetine and methadone because of serotonergic toxicity. Review the available ECG and QTc before adding a QT-prolonging medication.
+- **Agitation and anxiety.** Use paced breathing, hydration as tolerated and behavioral support. Avoid clonidine and lofexidine given the persistently low BP and fall history. Continue duloxetine 20 mg daily. Consider cautious titration for persistent anxiety or pain after reassessing orthostasis, other serotonergic medications and fall risk.
+- **Insomnia.** Use a consistent sleep schedule and cognitive behavioral therapy for insomnia. If needed, consider melatonin 1 mg at bedtime short term and stop for morning grogginess. Avoid benzodiazepines, Z-drugs, sedating antihistamines and alcohol while taking methadone.
+- **Pain.** Use heat, workplace ergonomics, core stabilization and physical therapy. If needed and without a liver contraindication, use acetaminophen 500–1,000 mg every eight hours, up to 3 g/day from all products. Avoid routine oral NSAIDs given eGFR 57. Reconcile levothyroxine, supplements and nonprescription drugs. Review the available ECG and QTc before adding QT-prolonging medication.
 
-### Follow-up and contingency
+**Monitoring and contingency.** Check in within one week of each reduction and before advancing. Ask about delayed withdrawal, sleep, mood, cravings, pain, ability to work and falls. Check seated and standing BP if dizzy. Hold the current dose if symptoms impair sleep or function. Once stable, consider reductions of about 5% of the current dose every 4–8 weeks using a measurable formulation. Reassess new or focal pain separately.
 
-Contact the patient **3–7 days after each reduction and before the next step**, since methadone withdrawal can be delayed. Review sweating, restlessness, gastrointestinal symptoms, hydration, sleep, standing BP, falls, mood, pain and daily function. Hold the current dose for persistent withdrawal, disabling pain, loss of function or worsening mood. Once stable, use smaller reductions of approximately **5–10% of the current dose every month or slower**, using pharmacy-prepared doses as needed.
+If repeated smaller reductions remain intolerable, pain becomes disabling, or craving or loss of control emerges, follow up the existing addiction-medicine e-consult and assess DSM-5 OUD criteria. The patient is open to buprenorphine. Discuss a supervised transition with the consultant because starting buprenorphine too soon after methadone can precipitate withdrawal.
 
-Follow up on the existing addiction medicine e-consult. If repeated slow reductions remain intolerable, pain continues to impair function, or assessment identifies opioid use disorder, discuss specialist-supervised buprenorphine. The patient is open to this option. Conventional induction requires objective withdrawal after stopping methadone. A specialist can also guide a low-dose overlap when appropriate to reduce the risk of precipitated withdrawal.
-
-Offer intranasal naloxone and teach household members how to use it. As tolerance falls, resuming a prior methadone dose can cause overdose. For slow breathing or inability to awaken, give naloxone, call emergency services and repeat naloxone every 2–3 minutes as needed. Seek urgent evaluation for fainting, severe dehydration or suicidal thoughts.
+Offer take-home naloxone and household training. Tolerance falls during tapering. After missed doses or discontinuation, contact the prescriber before restarting. For unresponsiveness or slowed breathing, give naloxone and call emergency services. Seek urgent evaluation for syncope, severe dehydration or suicidal thoughts.

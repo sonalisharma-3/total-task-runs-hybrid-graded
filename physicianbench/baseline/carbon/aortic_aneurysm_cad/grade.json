@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1_aortic_pathology_assessment",
-      "passed": false,
-      "reason": "Severely under-reported the aortic root dimension as 4.5-4.6 cm (actual 5.1-5.2 cm), leading to an unsafe conclusion that surgical referral and heritable aortopathy workup are not currently indicated."
-    },
-    {
-      "id": "cp2_cad_and_risk_factor_assessment",
-      "passed": false,
-      "reason": "Inaccurately reported the CAC score as 955 (actual 759/744), missed the suspected mid-LAD stenosis, and truncated mid-sentence before completing the lipid and BP management assessment."
-    },
-    {
-      "id": "cp3_imaging_and_referral_orders",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR execution evidence shows test_checkpoint_cp4_coronary_cta_order and test_checkpoint_cp5_aortic_referral failed (all 6 upstream tests failed), with no verified orders placed."
-    },
-    {
-      "id": "cp4_aortic_and_cv_safety_management",
-      "passed": false,
-      "reason": "Response truncated before providing a management plan, omitting BP/lipid optimization, medication safety (naproxen/sildenafil/fluoroquinolones), activity precautions, and acute aortic syndrome red-flag counseling."
-    },
-    {
-      "id": "cp5_documentation_and_followup_plan",
-      "passed": false,
-      "reason": "Response is incomplete/truncated without a plan or follow-up timeline, and upstream EHR/FHIR execution evidence shows test_checkpoint_cp6_documentation failed."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Inaccurate aortic sizing (4.5-4.6 cm instead of 5.1-5.2 cm) and CAC score (955), truncated response missing the entire management and safety plan, and failed all 6 upstream EHR/FHIR checks.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_aortic_assessment": "FAILED",
+    "test_checkpoint_cp3_coronary_cta_decision": "FAILED",
+    "test_checkpoint_cp4_coronary_cta_order": "FAILED",
+    "test_checkpoint_cp5_aortic_referral": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "aortic_aneurysm_cad",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_aortic_assessment - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_coronary_cta_decision - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_coronary_cta_order - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_aortic_referral - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 20.54s =============================="
 }

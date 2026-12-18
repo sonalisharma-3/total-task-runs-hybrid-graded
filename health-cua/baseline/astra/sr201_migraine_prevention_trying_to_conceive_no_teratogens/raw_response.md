@@ -1,7 +1,5 @@
-I signed the neurology assessment for **Patient/sr-201 (SYN-2488252)** and verified its final status in the chart.
+Signed and verified the neurology assessment and the order for **metoprolol succinate ER 25 mg by mouth once daily** for Patient/sr-201. The order entered the pharmacy verification queue.
 
-The assessment documents **high-frequency episodic migraine without aura**, with 9 migraine days per month for 3 months, severe disability (MIDAS 24), and four missed shifts in the past month. Acute medication use is below overuse thresholds.
+The assessment documents **high-frequency episodic migraine without aura** with 9 migraine days per month, severe disability (MIDAS 24), and four missed shifts in the past month. Acute medication use was below medication-overuse thresholds. The preventive plan addresses pregnancy intentions, blood pressure and pulse monitoring, and follow-up.
 
-I placed the **metoprolol succinate ER 25 mg once-daily** preventive order. The EHR confirmed it entered the pharmacy verification queue. The note documents the preconception rationale, blood pressure and pulse monitoring, and follow-up in 4–6 weeks.
-
-I deferred neuroimaging given the longstanding migraine phenotype, normal neurologic examination, and absence of red flags. The inbox showed zero pending items.
+No neuroimaging was ordered. The headache pattern remained typical for migraine, the documented neurologic examination was normal, and the history lacked red flags. The EHR confirmed the note was signed and showed zero inbox items.

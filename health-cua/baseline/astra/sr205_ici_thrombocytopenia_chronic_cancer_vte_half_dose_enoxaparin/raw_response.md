@@ -1,3 +1,7 @@
-Signed the hematology consult and verified the enoxaparin and repeat CBC orders for MRN SYN-4816655. The final enoxaparin order is **40 mg subcutaneously every 12 hours**, pending pharmacy verification. I canceled an initial once-daily order and verified the corrected frequency. The inbox showed zero items.
+Signed the hematology consult for **Patient/sr-205, MRN SYN-4816655**. The EHR confirmed the signature, an active CBC order, and an enoxaparin order awaiting pharmacy verification. The inbox showed zero items.
 
-Platelets rose from 34 to 41 K/µL after prednisone began, but grade 3 thrombocytopenia persists. The December DVT and PE are clinically stable, while active metastatic melanoma sustains recurrence risk. The signed plan specifies half-dose enoxaparin at 25–49 K/µL, holding anticoagulation below 25 K/µL or for significant bleeding, and resuming 80 mg every 12 hours once platelets are stably ≥50 K/µL without bleeding. Repeat CBC is due within 24 hours, then every 24–48 hours until stable.
+Platelets rose from 34 to 41 K/µL after prednisone began, consistent with early recovery from grade 3 nivolumab-associated immune thrombocytopenia. The proximal DVT and segmental PE occurred nearly six months ago, but active metastatic melanoma sustains the risk of recurrence.
+
+Ordered **enoxaparin 40 mg subcutaneously every 12 hours** while platelets are 25–50 K/µL. Hold below 25 K/µL or for clinically significant bleeding. Resume 80 mg every 12 hours when platelets are consistently above 50 K/µL without bleeding.
+
+The signed note calls for CBC review within 24 hours and repeat counts every 24–48 hours until stable. The initial CBC was ordered. The repeat schedule and contingencies for bleeding, falling counts, or recurrent VTE are documented in the note.

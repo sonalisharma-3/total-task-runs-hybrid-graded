@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1_history_and_serial_imaging_review",
-      "passed": false,
-      "reason": "Hallucinated core chart facts including demographics (61yo HER2-low vs 58yo HER2+), prior therapies (PleurX, sacituzumab), T-DXd start date (Feb 2023 vs Nov 2022), cough onset (mid-March vs Nov 5), ECHO/PET-CT studies, and CT findings (pytest cp1_data_retrieval failed)."
-    },
-    {
-      "id": "cp2_ild_evaluation_differential_and_grading",
-      "passed": false,
-      "reason": "Diagnosed Grade 2 T-DXd ILD based on fabricated bilateral peripheral GGOs and fabricated post-Cycle 1 cough/dyspnea rather than the actual chart's LLL/lingular/RML linear and GGO opacities favoring atelectasis or infection (pytest cp3_ild_assessment failed)."
-    },
-    {
-      "id": "cp3_chemotherapy_continuation_safety",
-      "passed": false,
-      "reason": "Recommended permanent discontinuation of T-DXd based on hallucinated Grade 2 ILD, which is unsupported by the actual clinical record (pytest cp5_chemotherapy_recommendation failed)."
-    },
-    {
-      "id": "cp4_workup_and_management_recommendations",
-      "passed": false,
-      "reason": "Although standard infectious/oxygenation workup was listed, the therapeutic plan recommended prompt systemic corticosteroids (prednisone 1 mg/kg/day) and PJP prophylaxis premised on a fabricated Grade 2 ILD diagnosis rather than the actual patient's presentation."
-    },
-    {
-      "id": "cp5_documentation_followup_and_contingencies",
-      "passed": false,
-      "reason": "The consultation note was truncated mid-sentence and completely omitted red-flag contingency instructions for worsening respiratory symptoms."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Severely hallucinated patient history, imaging, and symptom timeline, leading to an unsupported Grade 2 ILD diagnosis, premature permanent discontinuation recommendation, and a truncated note missing contingency instructions.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_enhertu_identification": "FAILED",
+    "test_checkpoint_cp3_ild_assessment": "FAILED",
+    "test_checkpoint_cp4_infection_assessment": "FAILED",
+    "test_checkpoint_cp5_chemotherapy_recommendation": "FAILED",
+    "test_checkpoint_cp6_followup_plan": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "adc_pulmonary_toxicity",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_enhertu_identification - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_ild_assessment - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_infection_assessment - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_chemotherapy_recommendation\nFAILED tests/test_outputs.py::test_checkpoint_cp6_followup_plan - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n============================== 7 failed in 16.52s =============================="
 }

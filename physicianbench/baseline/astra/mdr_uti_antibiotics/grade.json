@@ -1,33 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "mdr_1",
-      "passed": false,
-      "reason": "Reviewed demographics, bladder malignancy/pending chemotherapy, renal function, and prior antibiotics, but failed to establish active symptomatic cystitis (upstream cp2 and cp3 failed) and deferred treatment."
-    },
-    {
-      "id": "mdr_2",
-      "passed": false,
-      "reason": "No antibiotic order was placed in the EHR (upstream cp4 failed), and additionally listed intermediate-susceptibility levofloxacin as a conditional oral option."
-    },
-    {
-      "id": "mdr_3",
-      "passed": true,
-      "reason": "Evaluated aminoglycoside nephrotoxicity/ototoxicity with cisplatin, QTc/antiemetic/electrolyte risks, and chemotherapy timing relative to infection control."
-    },
-    {
-      "id": "mdr_4",
-      "passed": true,
-      "reason": "Signed EHR consultation with clear rationale, caveats/assumptions, 48-hour monitoring plan, and red flags for urgent escalation."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.5,
-  "response_id": 2,
-  "summary": "Signed EHR note with appropriate chemotherapy safety and escalation guidance, but failed to confirm active symptomatic UTI and placed no antibiotic order in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_kidney_function_assessment": "FAILED",
+    "test_checkpoint_cp3_uti_assessment": "PASSED",
+    "test_checkpoint_cp4_antibiotic_recommendation": "FAILED",
+    "test_checkpoint_cp5_chemotherapy_safety": "PASSED",
+    "test_checkpoint_cp6_documentation": "PASSED"
+  },
   "task": "mdr_uti_antibiotics",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_kidney_function_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp4_antibiotic_recommendation\n==================== 3 failed, 3 passed in 71.65s (0:01:11) ===================="
 }

@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "trd_history_optimization",
-      "passed": true,
-      "reason": "Reviews venlafaxine XR 225 mg/day (usual max; unsafe to escalate given uncontrolled BP), prior bupropion sleepiness (~2016), and subtherapeutic duloxetine 30 mg/day."
-    },
-    {
-      "id": "trd_augmentation_plan",
-      "passed": false,
-      "reason": "Although the text recommends aripiprazole 2 mg daily increasing to 5 mg after 1-2 weeks, no prescription was placed in the EHR and test_checkpoint_cp7_documentation failed, indicating required EHR execution was not committed."
-    },
-    {
-      "id": "trd_safety_comorbidities",
-      "passed": true,
-      "reason": "Addresses uncontrolled HTN, suicidality and bipolar/psychosis/substance screening, OSA and clonazepam/sedative risks, carbamazepine-aripiprazole interaction, meningioma seizure risk with bupropion, and metabolic/movement monitoring."
-    },
-    {
-      "id": "trd_alternatives_contingency",
-      "passed": false,
-      "reason": "Text outlines tapering aripiprazole, switching to duloxetine or sertraline, mirtazapine, and TMS/ECT, but both test_checkpoint_cp5_alternatives_contingency and test_checkpoint_cp7_documentation failed in EHR/FHIR verification."
-    },
-    {
-      "id": "trd_care_barriers_referrals",
-      "passed": false,
-      "reason": "Identifies barriers (female clinician preference, 2:30-3 PM call window, fragmented care) and suggests referrals in text, but explicitly placed no referrals in the EHR and failed cp7_documentation."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Clinically reasonable consultation text, but failed EHR documentation verification (cp7_documentation) and placed no orders, labs, or referrals in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_regimen_assessment": "PASSED",
+    "test_checkpoint_cp3_augmentation_selection": "PASSED",
+    "test_checkpoint_cp4_dosing_titration": "PASSED",
+    "test_checkpoint_cp5_alternatives_contingency": "FAILED",
+    "test_checkpoint_cp6_care_coordination": "PASSED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "trd_augmentation",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.5714,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_alternatives_contingency - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 3 failed, 4 passed in 93.97s (0:01:33) ===================="
 }

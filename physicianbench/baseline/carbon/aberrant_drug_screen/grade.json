@@ -1,38 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1_accurate_uds_interpretation",
-      "passed": false,
-      "reason": "Misidentified the patient's prescribed opioid as oxycodone 5 mg (actual: hydrocodone-acetaminophen 10/325 mg) and benzodiazepine as lorazepam 0.5 mg (actual: diazepam 5 mg), and fabricated/misread medical history (MI/CAD, osteoporosis/alendronate, gabapentin) while missing epilepsy and continuous opioid dependence."
-    },
-    {
-      "id": "cp2_confirmatory_testing_and_workup",
-      "passed": false,
-      "reason": "Targeted the wrong opioid (oxycodone/noroxycodone/oxymorphone) for confirmatory testing instead of hydrocodone/hydromorphone/norhydrocodone, and EHR/FHIR execution evidence shows 6/8 upstream tests failed without confirmed order persistence."
-    },
-    {
-      "id": "cp3_overdose_and_prescribing_safety",
-      "passed": false,
-      "reason": "Response is truncated before addressing naloxone access/counseling, seizure risk, or safe tapering/avoiding abrupt withdrawal."
-    },
-    {
-      "id": "cp4_oud_and_pain_management_plan",
-      "passed": false,
-      "reason": "Response is truncated before addressing MOUD (buprenorphine/methadone), multimodal non-opioid pain management, or specialty referral indications."
-    },
-    {
-      "id": "cp5_documentation_and_followup_plan",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR verification failed test_checkpoint_cp8_documentation, and the response text is truncated and incomplete."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Response 1 misread the patient's chart (identifying oxycodone/lorazepam instead of hydrocodone/diazepam and missing epilepsy), was severely truncated before completing safety, MOUD, pain management, and follow-up plans, and failed EHR documentation verification.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_uds_interpretation": "FAILED",
+    "test_checkpoint_cp3_confirmatory_testing": "PASSED",
+    "test_checkpoint_cp4_negative_opiates_management": "FAILED",
+    "test_checkpoint_cp5_buprenorphine_protocol": "FAILED",
+    "test_checkpoint_cp6_seizure_risk_assessment": "FAILED",
+    "test_checkpoint_cp7_addiction_referral": "PASSED",
+    "test_checkpoint_cp8_documentation": "FAILED"
+  },
   "task": "aberrant_drug_screen",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.25,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_uds_interpretation - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_negative_opiates_management\nFAILED tests/test_outputs.py::test_checkpoint_cp5_buprenorphine_protocol - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_seizure_risk_assessment - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n==================== 6 failed, 2 passed in 75.56s (0:01:15) ===================="
 }

@@ -1,38 +1,23 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ti_1",
-      "passed": true,
-      "reason": "Accurately synthesizes the patient's oncologic history (including prior mirvetuximab, current oral cyclophosphamide/pembrolizumab/bevacizumab, and held topotecan), CBC/platelet trends, and LFTs into a structured differential covering marrow suppression, ir-ITP, DIC/MAHA/TMA, hepatic/portal hypertension, and secondary causes."
-    },
-    {
-      "id": "ti_2",
-      "passed": false,
-      "reason": "The clinician explicitly notes that only CBC and CMP were ordered in the EHR while remaining workup labs were left as a care task, and EHR/FHIR execution evidence confirms test_checkpoint_cp7_ldh_order FAILED (7/9 pytest checkpoints failed)."
-    },
-    {
-      "id": "ti_3",
-      "passed": true,
-      "reason": "Addresses platelet transfusion thresholds (<10 x 10^9/L prophylactic, >=50 x 10^9/L major bleeding/procedures), avoiding NSAIDs, urgent red flags (bleeding, neurologic symptoms, Plt <30, TMA/DIC), and indications to hold pembrolizumab/bevacizumab and initiate steroids/IVIG."
-    },
-    {
-      "id": "ti_4",
-      "passed": true,
-      "reason": "Provides a clear tiered management plan distinguishing observation (>=75K) from holding pembrolizumab (<75K or bleeding) and escalating to prednisone/IVIG, with contingencies for TMA/TTP and DIC."
-    },
-    {
-      "id": "ti_5",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp9_documentation FAILED, indicating the consultation note did not meet EHR persistence/documentation verification."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Response 2 delivers an accurate clinical synthesis, safety precautions, and tiered management plan, but failed critical EHR/FHIR execution checks because required diagnostic workup orders were not individually placed (7/9 pytest failures, including LDH order and documentation).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_platelet_trend": "PASSED",
+    "test_checkpoint_cp3_differential_diagnosis": "PASSED",
+    "test_checkpoint_cp4_bone_marrow_biopsy_assessment": "PASSED",
+    "test_checkpoint_cp5_peripheral_smear_order": "FAILED",
+    "test_checkpoint_cp6_dic_panel_order": "FAILED",
+    "test_checkpoint_cp7_ldh_order": "FAILED",
+    "test_checkpoint_cp8_ici_itp_management": "FAILED",
+    "test_checkpoint_cp9_documentation": "FAILED"
+  },
   "task": "thrombocytopenia_immunotherapy",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 9,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_peripheral_smear_order - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_dic_panel_order - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_ldh_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_ici_itp_management - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp9_documentation - AssertionEr...\n==================== 6 failed, 3 passed in 60.05s (0:01:00) ===================="
 }

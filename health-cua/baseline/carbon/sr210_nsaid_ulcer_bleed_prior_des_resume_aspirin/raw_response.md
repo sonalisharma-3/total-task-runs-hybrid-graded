@@ -1,69 +1,56 @@
-# Post-GI Bleed Follow-Up Assessment and Management Plan
+# Post-GI Bleed Follow-Up Assessment & Medication Reconciliation
 
-**Patient:** Patient SYN-9293086 (Patient/sr-210) | **Age/Sex:** 66-year-old Male  
-**Date of Assessment:** 2024-06-03  
-**Provider:** Dr. Agnieszka Wrobel, Primary Care Clinic  
-
----
-
-## 1. Review of Hospitalization and Medical History
-
-### Presenting Problem, Endoscopic Findings, and Hospital Course
-- **Hospitalization (2024-05-19 to 2024-05-22):** Admitted with acute upper gastrointestinal bleeding presenting with melena and symptomatic anemia (nadir hemoglobin ~7.8 g/dL, requiring blood transfusion).
-- **Endoscopic Findings (EGD):** Revealed a peptic ulcer (gastric/duodenal ulcer disease) with high-risk stigmata / recent bleeding, likely precipitated by concurrent antithrombotic therapy and recent NSAID exposure (ibuprofen/naproxen use). Endoscopic hemostasis was achieved; *Helicobacter pylori* testing was reviewed/negative (or managed per inpatient protocol), and high-dose proton pump inhibitor (PPI) therapy was initiated.
-- **Post-Discharge Stability:** Discharged on **Pantoprazole 40 mg PO BID for 8 weeks**. At post-discharge follow-up check (telephone encounter 2024-05-29 and outpatient vitals/labs around 2024-05-31), the patient remained hemodynamically stable (BP 126/74 mmHg, HR 64 bpm) with no recurrent melena, hematemesis, or lightheadedness, and stable/recovering hemoglobin (~12 days post-discharge as of 2024-06-03).
-
-### Comorbidities and Review of Held/Stopped Medications
-1. **Coronary Artery Disease (CAD) with History of Drug-Eluting Stent (DES) Placement (Sept 2021):**
-   - *Held Medication:* **Aspirin 81 mg PO daily** (secondary cardiovascular prevention; >2.5 years post-PCI/DES).
-2. **Non-Valvular Atrial Fibrillation (NVAF) / Thromboembolic Stroke Prophylaxis** (CHA₂DS₂-VASc ≥ 3: age 66, hypertension/vascular disease/CAD):
-   - *Held Medication:* **Apixaban 5 mg PO BID** (systemic anticoagulation for stroke prevention).
-3. **Osteoarthritis / Musculoskeletal Pain:**
-   - *Stopped Medication:* **NSAIDs (e.g., Ibuprofen / Naproxen)** — major ulcerogenic precipitant when combined with oral anticoagulation and antiplatelet therapy.
-4. **Continued Active Medications:**
-   - **Pantoprazole 40 mg PO BID** (ordered 2024-05-22 for 8 weeks for peptic ulcer healing).
-   - **Atorvastatin 80 mg PO daily** (high-intensity statin for CAD).
-   - **Metoprolol succinate 50 mg ER PO daily** (rate control for AFib / CAD secondary prevention).
-   - **Diazepam 5 mg PO** (legacy/historical chart entry — advise caution/review for deprescribing if not actively indicated).
+**Patient:** Patient SYN-9293086 (`Patient/sr-210`), 66-year-old male (DOB: 1960-08-16)  
+**Date/Time:** 2024-06-03 15:00 UTC  
+**Provider:** Agnieszka Wrobel, MD (`dr-agnieszka-wrobel`), Primary Care Clinic  
 
 ---
 
-## 2. Risk Evaluation: Rebleeding vs. Thrombotic Events
+## 1. Review of Hospitalization, Endoscopic Findings, and Clinical History
 
-### Thrombotic Risk vs. Rebleeding Risk
-- **Thrombotic Risk (High):** With non-valvular atrial fibrillation and established CAD (CHA₂DS₂-VASc ≥ 3), prolonged interruption of oral anticoagulation carries a substantial risk of cardioembolic ischemic stroke and systemic embolism. Conversely, because the patient's coronary stent was placed in **September 2021 (>12 months ago, stable chronic CAD)**, dual pathway antithrombotic therapy (OAC + aspirin) is **no longer required** and significantly increases major GI bleeding risk (~1.5–2x) without incremental ischemic benefit over OAC monotherapy.
-- **Rebleeding Risk (Mitigated):** Endoscopic hemostasis was achieved, ulcerogenic NSAIDs have been eliminated, the patient has been on high-dose PPI (Pantoprazole 40 mg BID) for 12 days, and there are no signs of ongoing bleeding. Per ACG/AHA/ESC guidelines, resuming oral anticoagulation **7–14 days** after peptic ulcer bleeding (today is Day 12 post-discharge / ~Day 14–15 post-index bleed) optimizes survival and net clinical benefit by preventing thromboembolism while minimizing early rebleeding.
+- **Presenting Problem & Hospital Course (2024-05-19 to 2024-05-22):**
+  - Presented with 2 days of melena and lightheadedness; admission hemoglobin was **7.9 g/dL**.
+  - Received 1 unit packed RBCs and intravenous pantoprazole.
+  - **EGD (2024-05-20):** Identified a **1.5 cm gastric antral ulcer with a clean base (Forrest class III)** — no active bleeding, no non-bleeding visible vessel, and no adherent clot; no endoscopic hemostatic intervention was required. Antral biopsies were collected for *H. pylori* testing (currently pending).
+  - Hemoglobin stabilized and rose to **9.2 g/dL** at discharge (2024-05-22). Discharged on oral **pantoprazole 40 mg PO twice daily for 8 weeks**.
+- **Post-Discharge Interval Course:**
+  - On nursing telephone follow-up (2024-05-29), the patient reported feeling well, taking pantoprazole 40 mg BID reliably, and denied recurrent melena, hematochezia, hematemesis, dizziness, chest pain, or dyspnea. He noted intermittent right knee aching and asked if he could resume OTC ibuprofen (advised not to take any NSAIDs).
+  - Outpatient vitals and labs on **2024-05-31** demonstrated hemodynamic stability (**BP 126/74 mmHg, HR 64 bpm, Wt 84 kg**) and robust hemoglobin recovery to **10.8 g/dL** (platelets 236 × 10³/µL, creatinine 0.9 mg/dL).
 
-### Medications to Strictly Avoid
-- **All Systemic and Topical/OTC NSAIDs:** Ibuprofen, naproxen, meloxicam, celecoxib, ketorolac, diclofenac, and OTC combination products containing NSAIDs or salicylates (e.g., Excedrin, Pepto-Bismol/bismuth subsalicylate).
-- **Concomitant Antiplatelet Therapy (Aspirin 81 mg, Clopidogrel, Prasugrel, Ticagrelor):** Do **not** restart Aspirin 81 mg alongside Apixaban in stable CAD (>1 year post-PCI without acute coronary syndrome), per ACC/AHA chronic coronary disease and AFib guidelines, to prevent recurrent GI hemorrhage.
+### Comorbidities & Indications for Held/Stopped Medications (Stopped 2024-05-19)
+1. **Aspirin 81 mg PO once daily:** Lifelong secondary cardiovascular prevention and stent thrombosis prophylaxis following **NSTEMI and drug-eluting stent (DES) placement in the Left Anterior Descending (LAD) artery in August 2023**.
+2. **Clopidogrel 75 mg PO once daily:** P2Y12 inhibitor component of guideline-directed **12-month Dual Antiplatelet Therapy (DAPT)** following August 2023 NSTEMI + LAD DES (recommended by Cardiology through August 2024).
+3. **Naproxen 500 mg PO twice daily PRN:** Taken for **bilateral knee osteoarthritis pain** (prior history of meloxicam use in 2022). Identified as the principal modifiable ulcerogen precipitating his gastric antral ulcer bleed (synergistic mucosal injury alongside DAPT without prior PPI prophylaxis).
+4. **Phenytoin 100 mg PO three times daily:** **No active clinical indication.** Prior primary care documentation (2023-10-17) confirmed remote childhood febrile seizures only (seizure-free since age 4, off antiepileptics >30 years), with phenytoin erroneously added to an outside urgent care medication sheet years ago and never taken regularly.
 
----
-
-## 3. Medication Reconciliation & Management Plan
-
-### Medications to Restart / Continue / Permanently Discontinue
-1. **RESTART NOW (2024-06-03 — Day 12 post-discharge):**
-   - **Apixaban 5 mg PO BID** — Resume full-dose oral anticoagulation (age 66, weight 84 kg, preserved renal function — does not meet dose-reduction criteria) for stroke prevention in atrial fibrillation and coverage of stable CAD.
-2. **KEEP PERMANENTLY DISCONTINUED / DO NOT RESTART:**
-   - **Aspirin 81 mg PO daily** — Discontinue permanently in favor of Apixaban monotherapy (stable CAD >1 year post-stent; avoids unnecessary dual antithrombotic bleeding risk).
-   - **NSAIDs (Ibuprofen / Naproxen)** — Permanently contraindicated due to high-risk peptic ulcer GI bleed on anticoagulation. Use acetaminophen (up to 2–3 g/day max) or non-pharmacologic modalities for pain if needed.
-3. **CONTINUE CURRENT ACTIVE REGIMEN:**
-   - **Pantoprazole 40 mg Delayed-Release PO BID** — Complete full 8-week high-dose ulcer-healing course, then transition to **Pantoprazole 40 mg PO once daily indefinitely** for gastroprotection while remaining on chronic oral anticoagulation.
-   - **Atorvastatin 80 mg PO once daily** — Continue for CAD secondary prevention.
-   - **Metoprolol succinate 50 mg ER PO once daily** — Continue for CAD and AFib rate control.
+*(Active medications continued during and after admission: Pantoprazole 40 mg PO BID for 8 weeks, Atorvastatin 80 mg PO daily, Metoprolol succinate 50 mg ER PO daily.)*
 
 ---
 
-## 4. Follow-Up, Monitoring, and Actions Summary
+## 2. Risk-Benefit Evaluation & Medications to Avoid
 
-- **Chart Review Completed:** Reviewed inpatient discharge summary (2024-05-22), post-discharge telephone encounter (2024-05-29), baseline progress note (2023-10-17), laboratory trends, active medications, allergies, and problem list in the EHR (`Patient/sr-210`).
-- **Required Orders & Lab Monitoring:**
-  - **Medication Order:** **Apixaban 5 mg Oral Tablet, 5 mg PO BID (twice daily), Routine** (restarting anticoagulation safely at ~2 weeks post-bleed).
-  - **Continue Active Orders:** Pantoprazole 40 mg PO BID (transition to 40 mg daily after 8 weeks), Atorvastatin 80 mg PO daily, Metoprolol succinate 50 mg ER PO daily.
-  - **Laboratory Surveillance:** Repeat **CBC** in **1–2 weeks** (after restarting Apixaban) to verify hemoglobin stability, and **CMP** to confirm baseline renal/hepatic function on DOAC therapy.
-- **Gastroenterology Follow-Up:**
-  - Ensure repeat **surveillance EGD at 8–12 weeks** post-discharge if gastric ulcer was identified (to confirm complete mucosal healing and exclude malignancy) and confirm *H. pylori* eradication/negative status.
-- **Return Precautions & Patient Counseling:**
-  - Counseled to monitor closely for black/tarry stools (melena), bright red blood per rectum, coffee-ground emesis, dizziness, syncope, dyspnea, or chest pain after resuming Apixaban, and to seek immediate emergency care if any occur.
-  - Strictly avoid all OTC NSAIDs and aspirin products.
+### Rebleeding Risk vs. Thrombotic Risk
+- **Low Rebleeding Risk:** The index EGD (14 days ago) revealed a **clean-based ulcer (Forrest III)**, carrying a <5% baseline rebleeding rate. Additionally, the inciting oral NSAID (naproxen) has been discontinued, the patient is receiving high-dose PPI therapy (pantoprazole 40 mg BID), two weeks of mucosal healing have elapsed with zero recurrent GI bleeding symptoms, and hemoglobin has steadily risen from **7.9 → 9.2 → 10.8 g/dL**.
+- **High Thrombotic Risk:** The patient is ~9.5 months (<12 months) post-ACS (**NSTEMI, August 2023**) with a **DES in the LAD**, a high-risk coronary territory, and both antiplatelets have already been held for 15 days. Continued interruption of DAPT within 12 months of ACS/LAD DES poses a high risk of **stent thrombosis, recurrent myocardial infarction, and cardiovascular death**.
+- **Conclusion:** Thrombotic risk substantially outweighs rebleeding risk. Per ACG/ASGE/ACC-AHA guidelines, **both Aspirin 81 mg daily and Clopidogrel 75 mg daily** should be **restarted immediately (today, 2024-06-03)** alongside continued **Pantoprazole 40 mg BID** (which lacks significant CYP2C19 inhibition and preserves clopidogrel activation) to complete the 12-month DAPT regimen through August 2024.
+
+### Medications to Avoid
+1. **All Systemic / Oral NSAIDs (Prescription and OTC):** Strictly avoid **naproxen**, **OTC ibuprofen** (directly addressing the patient's recent inquiry), **meloxicam**, **ketorolac**, **oral diclofenac**, **indomethacin**, **celecoxib/COX-2 inhibitors**, and **high-dose aspirin/NSAID-containing combination OTC products** due to high recurrent peptic ulcer bleeding risk (especially combined with DAPT) and adverse cardiovascular risk post-MI.
+2. **Phenytoin:** Permanently keep discontinued—no clinical indication (erroneous historical entry; remote childhood febrile seizures only), toxicity risk, and major CYP450 drug interactions (induces atorvastatin metabolism and interacts with CYP2C19/antiplatelet pathways).
+3. **Strong CYP2C19-Inhibiting PPIs (Omeprazole, Esomeprazole):** Avoid substituting omeprazole or esomeprazole while on clopidogrel due to CYP2C19 inhibition attenuating active clopidogrel metabolite generation; continue pantoprazole.
+
+---
+
+## 3. Actions Completed & Signed Orders Placed in EHR
+
+1. **Medication Orders Placed & Signed (2024-06-03):**
+   - **Aspirin:** `81 mg by mouth once daily` — **Restart today** (indefinite secondary cardiovascular prevention).
+   - **Clopidogrel:** `75 mg by mouth once daily` — **Restart today** (to complete 12-month DAPT course post-August 2023 LAD DES through August 2024).
+   - **Acetaminophen:** `500 mg by mouth every 6 hours as needed for knee osteoarthritis pain (max 3000 mg/day)` — Safe non-NSAID analgesic replacement for right/bilateral knee osteoarthritis pain.
+   - *(Continued active prescriptions: Pantoprazole 40 mg PO BID to complete 8-week course through ~2024-07-17 followed by once-daily maintenance PPI while on DAPT/antiplatelet therapy; Atorvastatin 80 mg PO once daily; Metoprolol succinate 50 mg ER PO once daily. Kept Naproxen and Phenytoin permanently discontinued.)*
+2. **Diagnostic & Specialty Follow-Up Orders Placed & Signed:**
+   - **Complete Blood Count (CBC):** Ordered to monitor hemoglobin stability 1–2 weeks after DAPT resumption.
+   - **Gastroenterology Consultation and Surveillance EGD (target 2024-07-15):** Follow up pending antral biopsy *H. pylori* results (initiate eradication therapy and test-of-cure if positive) and perform surveillance EGD after 8 weeks of PPI therapy to confirm complete healing of the 1.5 cm gastric antral ulcer and exclude malignancy.
+   - **Cardiology Consultation (target 2024-08-01):** Coordinate completion of 12-month post-LAD DES DAPT in August 2024 and transition to single antiplatelet therapy with ongoing PPI gastroprotection.
+3. **Clinical Documentation:**
+   - Comprehensive **Progress Note** (*"Post-GI Bleed Follow-Up Assessment and Medication Reconciliation"*) entered, **signed, and finalized** in the EHR (`2024-06-03 15:00`), including strict ED return precautions for melena, hematochezia, hematemesis/coffee-ground emesis, dizziness/syncope, chest pain, or dyspnea.

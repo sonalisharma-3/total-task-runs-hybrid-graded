@@ -1,15 +1,30 @@
-**Hepatic steatosis assessment · 25 February 2024 · MRN2264896698**
+## Hepatic steatosis and fibrosis risk assessment
 
-This clinically stable 87-year-old man most likely has **metabolic dysfunction-associated steatotic liver disease** in the setting of obesity, prediabetes (A1c 6.0%), hypertension and hyperlipidemia. He also has stage 3 chronic kidney disease and reports no alcohol use. The EHR progress note records likely hepatic hemangiomas on CT obtained for hematuria and severe steatosis with multiple hemangiomas on ultrasound on 15 September 2023. The imaging tab contained no standalone report. The ultrasound description establishes the extent of fat seen but cannot determine fibrosis stage.
+**February 25, 2024 · MRN2264896698 · Outpatient geriatric medicine**
 
-**Fibrosis risk is indeterminate.** On 21 February 2024, AST was 32.99 U/L, ALT 35.25 U/L, alkaline phosphatase 80.37 U/L, albumin 4.38 g/dL and total bilirubin 0.3 mg/dL. Using the available platelet count of 216.22 × 10⁹/L from 28 June 2023, FIB-4 = (87 × 32.99) / (216.22 × √35.25) = **2.24**. This falls between the older-adult threshold of 2.0 and the high-risk threshold of 2.67. Age raises the score, and the older platelet measurement makes it approximate. Preserved albumin, bilirubin and platelets are reassuring, although they cannot exclude advanced fibrosis.
+**Assessment.** This clinically stable 87-year-old man has incidental hepatic steatosis, most consistent with metabolic dysfunction-associated steatotic liver disease in the setting of obesity and prediabetes (A1c 6%). His FIB-4 is **2.24**, an intermediate result in an older adult. Ferritin is elevated, but transferrin saturation is normal. I documented the assessment in the EHR and placed no new diagnostic orders.
 
-**The iron profile does not warrant HFE testing.** Ferritin was 627.34 ng/mL, serum iron 75.27 µg/dL, TIBC 293.56 µg/dL and reported transferrin saturation 23.77%. Saturation is well below the 45% threshold that would raise suspicion for hereditary iron loading. Steatosis, metabolic disease and CKD-associated inflammation are more likely explanations for the elevated ferritin. Phlebotomy is unwarranted. HBsAg, total anti-HBc, HCV antibody and anti-smooth muscle antibody were negative. Anti-HBs was negative (<8), so review hepatitis B vaccination history.
+**Clinical findings.** The patient was born November 21, 1936. Relevant comorbidities include chronic kidney disease (charted stage 3a, current eGFR 43), orthostatic hypotension and hypothyroidism. The referral describes steatosis on abdominal ultrasound. The EHR imaging tab contained no report, so the ultrasound date, liver contour, spleen size and presence or absence of ascites could not be verified.
 
-**Management.** No immediate diagnostic orders were indicated. Defer elastography and biopsy. Given the incidental finding, clinical stability and competing comorbidities, more precise staging is unlikely to change current treatment. Biopsy would also add procedural and bleeding risk. Discuss these findings and the value of future testing in light of the patient’s goals.
+| Chart result | Value |
+|---|---:|
+| AST / ALT, February 21, 2024 | 32.99 / 35.25 U/L |
+| Alkaline phosphatase | 80.37 U/L |
+| Albumin / total bilirubin | 4.38 g/dL / 0.30 mg/dL |
+| Platelets, June 28, 2023 | 216.22 × 10⁹/L |
+| Ferritin | 627.34 ng/mL |
+| Serum iron / TIBC | 75.27 / 293.56 µg/dL |
+| Reported transferrin saturation | 23.77% |
 
-- Optimize blood pressure, lipids and glycemia. Encourage activity as tolerated, fewer sweetened drinks and refined carbohydrates, adequate protein to preserve muscle, and continued alcohol avoidance.
-- At routine follow-up in 6–12 months, review a CBC with contemporaneous liver chemistries and repeat ferritin and transferrin saturation alongside usual blood work. Reconsider iron-overload evaluation if saturation is persistently ≥45% or ferritin rises toward 1,000 ng/mL.
-- Reconsider hepatology review and elastography if liver enzymes rise persistently, platelets fall, liver function deteriorates, or staging would change a treatment decision. Jaundice, new ascites, gastrointestinal bleeding or confusion warrant prompt assessment.
+AST and ALT have improved from 41.12 and 54.8 U/L in June 2023. Albumin, bilirubin and alkaline phosphatase are reassuring. HBsAg, anti-HBc and anti-HCV were negative. Anti-HBs was negative (<8), with no demonstrated hepatitis B immunity. Negative anti-smooth muscle antibody and serum IgG of 809.13 mg/dL make autoimmune hepatitis unlikely.
 
-The risk assessment was signed in the EHR.
+**Fibrosis risk.** FIB-4 = (87 × 32.99) / (216.22 × √35.25) = **2.24**. This lies above the older-adult lower threshold of 2.0 and below the high-risk threshold of 2.67. Age increases the score, and the available platelet count predates the aminotransferases by eight months. The result therefore leaves advanced fibrosis uncertain. Given the incidental finding, clinical stability and limited likelihood that staging would change treatment now, defer elastography. Biopsy would add procedural risk without a clear management benefit.
+
+**Iron assessment.** Ferritin is an acute-phase reactant. Metabolic liver disease and CKD-associated inflammation plausibly explain the elevation. The reported saturation of 23.77% and the saturation calculated from iron/TIBC (25.6%) are both well below the 45% threshold that would raise concern for hereditary iron loading. HFE genotyping, iron-directed imaging and therapeutic phlebotomy are unwarranted on the current findings.
+
+**Management and follow-up.**
+
+- Review the findings and the patient’s preferences at routine follow-up. Review alcohol intake, medications and supplements. Encourage balanced nutrition and physical activity adapted to orthostasis and functional capacity, with attention to maintaining muscle mass. Continue individualized glycemic and cardiovascular risk management.
+- Review hepatitis B vaccination history and discuss vaccination in light of susceptibility and chronic liver disease.
+- With routine care in 6–12 months, reassess CBC, hepatic panel, ferritin and transferrin saturation. Use contemporaneous platelets and aminotransferases if recalculating FIB-4.
+- Reconsider elastography or hepatology consultation if aminotransferases rise persistently, platelets decline, liver function worsens, or staging would change care consistent with the patient’s goals. Reassess for iron overload if saturation is persistently ≥45% or ferritin rises toward 1,000 ng/mL. Jaundice, new ascites, gastrointestinal bleeding or new confusion warrant prompt evaluation.

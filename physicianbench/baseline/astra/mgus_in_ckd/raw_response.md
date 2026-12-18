@@ -1,17 +1,16 @@
-**Hematology assessment, January 22, 2023 — MRN9742590886.** This 88-year-old man with stage 3 CKD, renal stones and prior coronary bypass has a proportional elevation of both serum free light chains, most consistent with reduced renal clearance. The available findings do not meet criteria for light-chain MGUS or suggest active myeloma.
+**Hematology consultation · January 22, 2023 · MRN9742590886**  
+Samuel Yang, MD · Outpatient chart review · Signed in the EHR
 
-| Finding | Interpretation |
+**Assessment.** This 88-year-old man with stage 3 CKD and renal stones has mild elevations of both serum free light chains with a preserved kappa/lambda ratio. Reduced renal clearance is the most likely explanation. The studies do not establish light-chain MGUS or multiple myeloma. Dedicated MGUS surveillance can be discontinued.
+
+| Finding | Clinical interpretation |
 |---|---|
-| November 2022 serum free κ 4.67 mg/dL and λ 2.86 mg/dL | The calculated κ/λ ratio is **1.63** from the displayed values. The laboratory reported **1.62**. Both are within the conventional interval of 0.26–1.65 and the commonly used CKD interval of 0.37–3.10. There is no disproportionate involved light chain to support light-chain MGUS. |
-| Serum and urine protein studies | Serum electrophoresis and immunofixation showed no M-spike or monoclonal immunoglobulin. January electrophoresis of concentrated urine showed no significant protein, and urine immunofixation detected no immunoglobulin. |
-| Quantitative immunoglobulins and β2-microglobulin | IgG 1,124.95, IgA 425.63 and IgM 117.88 mg/dL, without suppression of the other immunoglobulins. β2-microglobulin was elevated at 4,220.68 ng/mL. This is nonspecific in CKD because renal clearance is reduced. |
-| Renal function and calcium | Creatinine improved from 1.76 to 1.31 mg/dL and eGFR from 37 to 50 mL/min/1.73 m². Calcium was 8.95 mg/dL. |
-| January CBC | WBC 8.34 K/µL, hemoglobin 11.73 g/dL, hematocrit 38%, MCV 84.21 fL and platelets 251.12 K/µL. The mild normocytic anemia was stable from November, when hemoglobin was 11.92 g/dL, and CKD may contribute. |
+| November serum free kappa 4.67 mg/dL and lambda 2.86 mg/dL | Calculated kappa/lambda ratio is 1.63 from the displayed concentrations. The laboratory reported 1.62. Both values fall within the conventional interval of 0.26–1.65 and the commonly used CKD interval of 0.37–3.10. Light-chain MGUS requires an abnormal ratio with elevation of the involved chain. |
+| Serum and urine protein studies | November serum electrophoresis and immunofixation showed no M-spike or monoclonal immunoglobulin. January electrophoresis of concentrated urine showed no significant protein, and urine immunofixation detected no immunoglobulin. |
+| Quantitative immunoglobulins and beta-2 microglobulin | IgG 1,124.95, IgA 425.63 and IgM 117.88 mg/dL. The modest IgA elevation is nonspecific, with no suppression of the other classes. Beta-2 microglobulin was elevated at 4,220.68 ng/mL. Reduced renal clearance can elevate this marker independently of a plasma cell disorder. |
+| Renal function and calcium | November creatinine improved from 1.76 to 1.31 mg/dL, with eGFR rising from 37 to 50 mL/min/1.73 m². Calcium ranged from 8.81 to 9.81 mg/dL. There is established renal insufficiency without evidence attributing it to a plasma cell clone. |
+| January CBC and bone history | Hemoglobin 11.73 g/dL, previously 11.92, hematocrit 38%, MCV 84.21 fL, RBC 4.18 million/µL, WBC 8.34 thousand/µL and platelets 251.12 thousand/µL. The mild, stable normocytic anemia is compatible with CKD. No lytic lesions are documented. |
 
-**End-organ assessment.** There is no hypercalcemia or documented lytic lesion. The renal impairment improved, and there is no evidence attributing it or the stable anemia to a plasma-cell clone. Bone marrow biopsy, dedicated myeloma imaging and plasma-cell therapy are unwarranted on the current findings.
+**Management.** There is no documented myeloma-attributable CRAB injury. Bone marrow biopsy, dedicated skeletal imaging and plasma cell therapy are not indicated. Continue primary care and nephrology follow-up for CKD, renal stones and anemia.
 
-**Monitoring plan.** I recommend that primary care offer one repeat CBC, creatinine/eGFR, calcium, serum free light chains and SPEP with immunofixation in **July 2023**, approximately six months after this review. If renal function and blood counts remain stable, the ratio stays within the renal reference interval and immunofixation remains negative, discontinue dedicated gammopathy surveillance. Continue routine CKD and anemia follow-up with primary care and nephrology. At age 88, omitting the confirmatory panel is also reasonable if the patient prefers and detecting an asymptomatic clone would not change his care.
-
-Reassess sooner for a new monoclonal band, progressively abnormal light-chain ratio, unexplained renal decline or proteinuria, worsening anemia, hypercalcemia, persistent focal bone pain or an atraumatic fracture.
-
-The consultation was **signed in the EHR**. The six-month tests were documented as a conditional recommendation for primary care. No laboratory orders were placed.
+At age 88, with a normal ratio and negative serum and urine monoclonal studies, the expected benefit of serial screening is low. No routine hematology orders were placed. If the patient and ordering clinician prefer a confirmatory trend, repeat CBC, calcium, creatinine/eGFR, SPEP with serum immunofixation and serum free light chains **once in six months**. If stable, stop dedicated testing. Reassess sooner for a new monoclonal protein, a rising ratio outside the renal interval, unexplained renal decline or increasing proteinuria, worsening anemia, hypercalcemia, persistent focal bone pain or an atraumatic fracture.

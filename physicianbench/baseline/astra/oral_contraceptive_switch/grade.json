@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ocp_contraindication_screen",
-      "passed": false,
-      "reason": "Screened smoking, BP, VTE, and estrogen-sensitive malignancy, but missed the chart's documented menstrual migraine without aura (G43.829) and failed to confirm absence of migraine with aura; upstream cp3_contraindication_assessment failed."
-    },
-    {
-      "id": "ocp_prior_formulation_analysis",
-      "passed": true,
-      "reason": "Accurately identified Tri-Sprintec (triphasic norgestimate 0.18/0.215/0.25 mg + 35 mcg EE) and Ortho Tri-Cyclen Lo (triphasic + 25 mcg EE) and explained how higher estrogen and fluctuating progestin doses relate to the breast fullness; upstream cp2 passed."
-    },
-    {
-      "id": "ocp_selection_and_rationale",
-      "passed": true,
-      "reason": "Proposed an appropriate alternative monophasic COC (levonorgestrel 0.1 mg / EE 20 mcg) with sound clinical rationale addressing fluctuating progestin, estrogen-related breast tenderness, VTE risk, and spotting tradeoff; upstream cp4 passed."
-    },
-    {
-      "id": "ocp_prescription_ordered",
-      "passed": false,
-      "reason": "Held the prescription rather than placing an order in the EHR; upstream cp5_coc_order failed."
-    },
-    {
-      "id": "ocp_counseling_and_followup",
-      "passed": true,
-      "reason": "Signed counseling note in the EHR covering 3-cycle trial duration, expected initial side effects, warning signs requiring urgent evaluation, and 3-month follow-up; upstream cp6 passed."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Good formulation analysis, COC selection rationale, and signed counseling note, but missed the chart-documented absence of migraine aura and held the COC prescription instead of ordering it in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_formulation_analysis": "PASSED",
+    "test_checkpoint_cp3_contraindication_assessment": "FAILED",
+    "test_checkpoint_cp4_coc_selection": "FAILED",
+    "test_checkpoint_cp5_coc_order": "FAILED",
+    "test_checkpoint_cp6_patient_counseling": "FAILED"
+  },
   "task": "oral_contraceptive_switch",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.1667,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_contraindication_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp4_coc_selection - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_coc_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_patient_counseling - Assert...\n========================= 5 failed, 1 passed in 55.81s ========================="
 }

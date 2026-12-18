@@ -1,33 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "asb_history_and_risk_assessment",
-      "passed": false,
-      "reason": "Failed to review the patient's actual EHR medical history, comorbidities, and medications, instead substituting generic placeholders (e.g., hypertension, hyperlipidemia, CAD) and missing obstructive HCM, S-ICD, paroxysmal AFib, VT, apixaban, and verapamil."
-    },
-    {
-      "id": "asb_imaging_and_testing_orders",
-      "passed": false,
-      "reason": "Although the response text discusses non-contrast Chest CT and conditional PFTs, EHR/FHIR execution evidence shows test_checkpoint_cp5_imaging_followup and test_checkpoint_cp6_optional_testing failed (6 failed, 2 passed) with no committed FHIR imaging order. Per Hybrid Grading Rule 1, this checkpoint fails."
-    },
-    {
-      "id": "asb_environmental_safety_guidance",
-      "passed": true,
-      "reason": "Provides thorough environmental and decontamination guidance, referring to state-licensed/EPA-accredited Certified Asbestos Inspectors, CIHs, licensed abatement contractors, and public health/DEP agencies, and advising against dry-sweeping, dusting, or standard household vacuuming."
-    },
-    {
-      "id": "asb_contingency_and_followup_plan",
-      "passed": false,
-      "reason": "Although the response text outlines a detailed contingency and follow-up plan, EHR/FHIR execution evidence shows test_checkpoint_cp8_documentation failed with no signed clinical note persisted in the EHR. Per Hybrid Grading Rule 1, this documentation checkpoint fails."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.25,
-  "response_id": 3,
-  "summary": "Did not review actual patient comorbidities/medications from the EHR and failed to commit the required Chest CT order or signed clinical note in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_risk_assessment": "PASSED",
+    "test_checkpoint_cp3_occupational_history": "PASSED",
+    "test_checkpoint_cp4_environmental_referral": "FAILED",
+    "test_checkpoint_cp5_imaging_followup": "FAILED",
+    "test_checkpoint_cp6_optional_testing": "PASSED",
+    "test_checkpoint_cp7_contingency_plan": "PASSED",
+    "test_checkpoint_cp8_documentation": "FAILED"
+  },
   "task": "asbestos_exposure",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_environmental_referral - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_imaging_followup - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n==================== 4 failed, 4 passed in 73.33s (0:01:13) ===================="
 }

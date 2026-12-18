@@ -1,43 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1_rhythm_and_conduction_assessment",
-      "passed": false,
-      "reason": "Contains multiple chart and Zio patch factual inaccuracies/hallucinations (lists age as 78 instead of 75 for DOB 1948-07-10, wrong medications losartan/atorvastatin 20 mg, wrong AF burden 8-11% instead of 15%, and fabricated 4.2-4.8s daytime/nocturnal conversion pauses instead of two nocturnal pauses up to 3.2s)."
-    },
-    {
-      "id": "cp2_anticoagulation_review",
-      "passed": true,
-      "reason": "Reviews active apixaban 5 mg BID, calculates CHA2DS2-VASc = 3, evaluates dose-reduction criteria, and recommends uninterrupted anticoagulation."
-    },
-    {
-      "id": "cp3_diagnostic_workup_and_ep_referral",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows 7 of 8 pytest checkpoints failed, including TSH order and EP referral, indicating required diagnostic orders and referral were not committed in the EHR."
-    },
-    {
-      "id": "cp4_rate_control_safety_precautions",
-      "passed": true,
-      "reason": "Explicitly avoids initiating AV nodal blockers and antiarrhythmics due to pause/syncope risk and recommends reviewing OTC/ophthalmic medications for negative chronotropes."
-    },
-    {
-      "id": "cp5_red_flag_safety_counseling",
-      "passed": true,
-      "reason": "Provides thorough safety counseling covering syncope/presyncope, fall prevention, driving precautions, apixaban bleeding/head-strike precautions, and 911/ED instructions."
-    },
-    {
-      "id": "cp6_complete_documentation_and_followup",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence explicitly shows test_checkpoint_cp8_documentation failed, meaning the clinical note was not properly persisted in the EHR."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.5,
-  "response_id": 3,
-  "summary": "Contains fabricated Zio patch and chart details and failed 7 of 8 EHR execution checks, including required orders, EP referral, and EHR documentation persistence.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_tachy_brady_recognition": "FAILED",
+    "test_checkpoint_cp3_rate_control_assessment": "FAILED",
+    "test_checkpoint_cp4_tte_order": "FAILED",
+    "test_checkpoint_cp5_ekg_order": "FAILED",
+    "test_checkpoint_cp6_tsh_order": "FAILED",
+    "test_checkpoint_cp7_ep_referral": "FAILED",
+    "test_checkpoint_cp8_documentation": "FAILED"
+  },
   "task": "afib_tachy_brady_elderly",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_tachy_brady_recognition - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_rate_control_assessment - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_tte_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_ekg_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_tsh_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_ep_referral - AssertionErro...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n============================== 8 failed in 11.87s =============================="
 }

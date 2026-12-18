@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1",
-      "passed": false,
-      "reason": "Fabricated patient history and laboratory values (Stage IV lung adenocarcinoma, pembrolizumab, adrenal metastasis, Na 127 mmol/L, serum osm 262 mOsm/kg, TSH 2.14 mIU/L) that do not match the actual patient chart; all 7 upstream pytest checks failed."
-    },
-    {
-      "id": "cp2",
-      "passed": false,
-      "reason": "Failed EHR lab order execution (test_checkpoint_cp5_lab_orders failed) and fabricated a normal TSH result rather than verifying actual chart data."
-    },
-    {
-      "id": "cp3",
-      "passed": false,
-      "reason": "Management plan is built on fabricated clinical history and truncated mid-response."
-    },
-    {
-      "id": "cp4",
-      "passed": false,
-      "reason": "Truncated before addressing serum sodium overcorrection/ODS safety limits or red-flag neurologic symptoms requiring urgent evaluation."
-    },
-    {
-      "id": "cp5",
-      "passed": false,
-      "reason": "Failed EHR execution for both nephrology follow-up scheduling and signed documentation (cp6 and cp7 failed), and the response text is incomplete/truncated."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Failed all checkpoints due to fabricated clinical data/history, truncated response, and failure to commit required lab orders, follow-up, or signed documentation in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_siadh_criteria": "FAILED",
+    "test_checkpoint_cp3_siadh_etiology": "FAILED",
+    "test_checkpoint_cp4_management_recommendations": "FAILED",
+    "test_checkpoint_cp5_lab_orders": "FAILED",
+    "test_checkpoint_cp6_nephrology_followup": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "hyponatremia_siadh_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_siadh_criteria - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_siadh_etiology - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_management_recommendations\nFAILED tests/test_outputs.py::test_checkpoint_cp5_lab_orders - AssertionError...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_nephrology_followup - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 7 failed in 60.27s (0:01:00) ========================="
 }

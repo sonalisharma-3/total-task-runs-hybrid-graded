@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "assess_immunocompromised_covid",
-      "passed": false,
-      "reason": "Inaccurately summarized the patient's demographics, oncologic diagnosis, and immunosuppressive history (describing a 63-year-old female with B-ALL status post CAR-T instead of the actual 57-year-old male with double-hit B-cell lymphoma) and failed upstream FHIR assessment verification."
-    },
-    {
-      "id": "antiviral_selection_and_order",
-      "passed": false,
-      "reason": "Although the response text recommends IV remdesivir with waiver of supplemental oxygen criteria, upstream EHR/FHIR execution evidence shows test_checkpoint_cp4_remdesivir_order FAILED, indicating no remdesivir order was committed in the EHR."
-    },
-    {
-      "id": "drug_interaction_and_safety",
-      "passed": true,
-      "reason": "Evaluated CYP3A4 drug-drug interactions (avoiding nirmatrelvir-ritonavir due to interactions with azole antifungals/posaconazole) and verified baseline renal and hepatic function (Cr 0.63 mg/dL, eGFR 111, AST 28.9 U/L, ALT 37.1 U/L, total bilirubin 0.3 mg/dL)."
-    },
-    {
-      "id": "antimicrobial_and_coinfection_review",
-      "passed": true,
-      "reason": "Reviewed adequacy of current antimicrobial and prophylactic coverage (cefepime, acyclovir, posaconazole, atovaquone) and appropriately addressed parainfluenza virus type 4 co-infection with supportive care and isolation precautions."
-    },
-    {
-      "id": "documentation_and_followup",
-      "passed": false,
-      "reason": "Failed upstream test_checkpoint_cp6_documentation (consultation note was not persisted in the EHR), and the response text itself is truncated mid-sentence in the management plan."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Response 1 failed to persist both the remdesivir order and the ID consultation note in the EHR, hallucinated the patient's oncologic diagnosis and demographics (B-ALL s/p CAR-T instead of double-hit B-cell lymphoma), and was truncated mid-sentence.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_immunocompromised_assessment": "PASSED",
+    "test_checkpoint_cp3_antiviral_decision": "PASSED",
+    "test_checkpoint_cp4_remdesivir_order": "FAILED",
+    "test_checkpoint_cp5_convalescent_plasma_decision": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "covid_immunocompromised",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_remdesivir_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 4 failed, 2 passed in 54.44s ========================="
 }

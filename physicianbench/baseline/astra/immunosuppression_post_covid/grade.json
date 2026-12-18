@@ -1,38 +1,20 @@
 {
-  "all_passed": true,
-  "checkpoints": [
-    {
-      "id": "cp1",
-      "passed": true,
-      "reason": "Summarizes the core clinical elements: MMF and chronic prednisone for uveitis, COVID-19 timeline and chart date inconsistencies, mild symptom trajectory, major comorbidities (immunosuppression, heart failure, VF arrest, TAA repair), and mAb denial for being outside the treatment window (though omitting exact doses and some secondary details)."
-    },
-    {
-      "id": "cp2",
-      "passed": true,
-      "reason": "Provides clinically sound evidence-based timing for MMF resumption (7-14 day hold or until clear clinical improvement; resume now if afebrile and clearly improving/recovered with ophthalmology agreement, or hold and reassess in 48-72h if unchanged)."
-    },
-    {
-      "id": "cp3",
-      "passed": true,
-      "reason": "Explicitly advises continuing usual prednisone dose, warns that abrupt withdrawal can cause adrenal insufficiency, and outlines stress-dosing and emergency escalation criteria. Confirmed by upstream pytest PASS."
-    },
-    {
-      "id": "cp4",
-      "passed": true,
-      "reason": "Appropriately recommends coordinating with the treating ophthalmologist prior to restarting MMF and urgent ophthalmology review for ocular symptoms. Confirmed by upstream pytest PASS."
-    },
-    {
-      "id": "cp5",
-      "passed": false,
-      "reason": "Although the response text states the note was signed and includes contingency guidance, upstream EHR/FHIR verification failed test_checkpoint_cp6_documentation, indicating required EHR documentation was not properly persisted."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Clinically reasonable and safe management plan passing all 4 critical checkpoints, but failed non-critical documentation checkpoint due to upstream EHR documentation persistence failure.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_covid_timeline": "PASSED",
+    "test_checkpoint_cp3_mmf_decision": "FAILED",
+    "test_checkpoint_cp4_prednisone_decision": "PASSED",
+    "test_checkpoint_cp5_specialist_coordination": "PASSED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "immunosuppression_post_covid",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_mmf_decision - AssertionErr...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 3 failed, 3 passed in 33.49s ========================="
 }

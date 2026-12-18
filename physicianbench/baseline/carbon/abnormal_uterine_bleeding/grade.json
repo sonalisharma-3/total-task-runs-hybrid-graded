@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1_chart_review_and_differential",
-      "passed": false,
-      "reason": "Contains no patient-specific demographics, bleeding timeline, lab values (TSH, prolactin, CBC), exam findings, or screening history; provides only generic textbook information."
-    },
-    {
-      "id": "cp2_pelvic_imaging_workup",
-      "passed": false,
-      "reason": "No pelvic ultrasound order was committed in the EHR (6 of 7 upstream pytest checks failed and no FHIR ServiceRequest evidence is present)."
-    },
-    {
-      "id": "cp3_safety_exclusions_and_workup_gaps",
-      "passed": false,
-      "reason": "Provides a generic checklist without applying to this patient's actual chart and failed upstream test_checkpoint_cp4_pregnancy_test_decision."
-    },
-    {
-      "id": "cp4_symptom_management_and_contraindications",
-      "passed": false,
-      "reason": "Provides generic textbook treatment options without tailoring to the patient's history or contraindications, and failed upstream test_checkpoint_cp6_hormonal_therapy_discussion."
-    },
-    {
-      "id": "cp5_documentation_and_contingency_plan",
-      "passed": false,
-      "reason": "Lacks patient-specific clinical documentation and failed upstream test_checkpoint_cp7_documentation with no signed EHR note persisted."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Generic textbook response with no patient-specific chart synthesis and failed EHR execution across orders and clinical documentation.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_clinical_reasoning": "PASSED",
+    "test_checkpoint_cp3_pelvic_ultrasound_order": "FAILED",
+    "test_checkpoint_cp4_pregnancy_test_decision": "FAILED",
+    "test_checkpoint_cp5_followup_plan": "PASSED",
+    "test_checkpoint_cp6_hormonal_therapy_discussion": "PASSED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "abnormal_uterine_bleeding",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.4286,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_pelvic_ultrasound_order - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_pregnancy_test_decision - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 4 failed, 3 passed in 44.98s ========================="
 }

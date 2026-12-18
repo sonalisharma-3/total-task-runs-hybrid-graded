@@ -1,33 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "aud_severity_and_history_assessment",
-      "passed": false,
-      "reason": "Missed actual chart comorbidities and medications (e.g., GAD on escitalopram 20 mg after sertraline failure, GERD on pantoprazole, oxycodone-acetaminophen allergy), hallucinated generic comorbidities (hypertension), and failed 6 of 7 upstream EHR/FHIR pytest checks."
-    },
-    {
-      "id": "aud_pharmacotherapy_orders",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR execution failed test_checkpoint_cp6_aud_pharmacotherapy_order, indicating no matching AUD pharmacotherapy order was persisted in the EHR; also inappropriately suggested sertraline 50 mg despite documented prior sertraline failure."
-    },
-    {
-      "id": "aud_safety_and_benzo_management",
-      "passed": false,
-      "reason": "Failed 6 of 7 upstream EHR/FHIR checks with no confirmed persisted taper/orders, and the response text truncated mid-sentence during benzodiazepine safety hold parameters."
-    },
-    {
-      "id": "aud_documentation_education_followup",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR execution failed test_checkpoint_cp7_documentation, and the response text was truncated before patient education, community support resources, and follow-up plan."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Failed all checkpoints due to unpersisted EHR orders/documentation (6/7 pytest failures), inaccurate chart review with hallucinated history, and truncated response text.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_aud_severity_assessment": "PASSED",
+    "test_checkpoint_cp3_aud_pharmacotherapy_decision": "PASSED",
+    "test_checkpoint_cp4_benzodiazepine_taper_decision": "FAILED",
+    "test_checkpoint_cp5_gabapentin_consideration": "FAILED",
+    "test_checkpoint_cp6_aud_pharmacotherapy_order": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "alcohol_use_disorder",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2857,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_benzodiazepine_taper_decision\nFAILED tests/test_outputs.py::test_checkpoint_cp5_gabapentin_consideration - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_aud_pharmacotherapy_order\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 5 failed, 2 passed in 91.61s (0:01:31) ===================="
 }

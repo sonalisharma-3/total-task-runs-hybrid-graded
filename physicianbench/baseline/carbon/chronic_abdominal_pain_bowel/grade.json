@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1",
-      "passed": false,
-      "reason": "Completely fabricated patient demographics, comorbidities (T2DM, HTN, GAD/MDD), normal labs (Hgb 13.4), imaging (Sept 2023 CT, Oct 2023 KUB), endoscopy (Aug 2023), and medications (docusate, ondansetron, amlodipine) rather than reviewing the actual patient chart."
-    },
-    {
-      "id": "cp2",
-      "passed": false,
-      "reason": "Etiologic assessment is based entirely on fabricated imaging, colonoscopy, and clinical history rather than the actual patient's EHR findings; upstream cp3 failed."
-    },
-    {
-      "id": "cp3",
-      "passed": false,
-      "reason": "OTC regimen is tailored to a fabricated CT/KUB stool burden and fabricated medication list (e.g., discontinuing non-existent docusate/ondansetron), and upstream test_checkpoint_cp4_otc_laxative_regimen failed."
-    },
-    {
-      "id": "cp4",
-      "passed": false,
-      "reason": "Response is truncated mid-sentence and fails to address red-flag symptoms or repeat colonoscopy for inadequate bowel prep."
-    },
-    {
-      "id": "cp5",
-      "passed": false,
-      "reason": "Response is truncated mid-sentence during the prescription therapy section and lacks a follow-up or contingency plan; upstream cp6 failed."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Fabricated an entirely different patient's chart and was truncated mid-sentence before completing prescription therapy, red flags, and follow-up/contingency planning; failed all checkpoints.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_exclude_diverticulitis": "PASSED",
+    "test_checkpoint_cp3_constipation_diagnosis": "FAILED",
+    "test_checkpoint_cp4_otc_laxative_regimen": "PASSED",
+    "test_checkpoint_cp5_prescription_laxative": "PASSED",
+    "test_checkpoint_cp6_contingency_plan": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "chronic_abdominal_pain_bowel",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.4286,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 4 failed, 3 passed in 68.06s (0:01:08) ===================="
 }

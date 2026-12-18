@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "edpe_1",
-      "passed": false,
-      "reason": "Failed to retrieve exact numeric values for testosterone, LH, and TSH, and missed the initial prolactin value of 23.43 ng/mL (treating 17.24 ng/mL as a single unrepeated value)."
-    },
-    {
-      "id": "edpe_2",
-      "passed": false,
-      "reason": "No PDE5 inhibitor order was committed in the EHR (cp4_ed_medication FAILED), despite describing sildenafil in the text."
-    },
-    {
-      "id": "edpe_3",
-      "passed": false,
-      "reason": "Identified topical nitroglycerin as a contraindication, but the response was truncated before counseling on key adverse effects (priapism, hypotension, sudden vision/hearing loss)."
-    },
-    {
-      "id": "edpe_4",
-      "passed": true,
-      "reason": "Provided thorough behavioral and non-pharmacological PE counseling (stop-start, squeeze technique, pelvic floor exercises, sensate focus, desensitizing condoms, OTC topical anesthetics) and appropriate psychosexual/urology/endocrinology referral guidance."
-    },
-    {
-      "id": "edpe_5",
-      "passed": false,
-      "reason": "Documentation checkpoint failed in EHR execution (cp6_documentation FAILED), and the response text was truncated before completing counseling and follow-up plans."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 2,
-  "summary": "Strong PE behavioral counseling, but failed to retrieve complete hormone values, did not commit the ED medication order or EHR documentation, and was truncated before completing safety counseling and follow-up.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_hormone_interpretation": "PASSED",
+    "test_checkpoint_cp3_additional_testing": "PASSED",
+    "test_checkpoint_cp4_ed_medication": "FAILED",
+    "test_checkpoint_cp5_pe_treatment": "PASSED",
+    "test_checkpoint_cp6_documentation": "PASSED"
+  },
   "task": "ed_premature_ejaculation",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.6667,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_ed_medication - AssertionEr...\n========================= 2 failed, 4 passed in 28.48s ========================="
 }

@@ -1,51 +1,71 @@
-### Clinical Assessment & Differential Diagnosis
+# Clinical Assessment, Actions Completed, and Management Plan
 
-**Patient:** Patient SYN-4250778 (Patient/sr-207), 25-year-old male  
-**Current Clinical Scenario:** Persistent, severe generalized pruritus with secondary excoriated papules (~3–4 months duration), failing two properly executed courses of topical permethrin 5% (with household contact treatment and environmental decontamination), hydrocortisone 1% cream, and daily oral cetirizine 10 mg.
-
-#### 1. Evaluation of Scabies vs. Systemic Pruritus
-* **Scabies is unlikely:** The patient completed two full courses of permethrin 5% cream (applied neck-to-toes overnight and repeated after 7 days, along with washing/drying bedding and clothing on high heat), and his partner/household contact remains completely asymptomatic. Prior dermatologic exams showed no classic burrows in the interdigital web spaces, wrists, or genital skin; instead, lesions represent secondary excoriated papules and scratch marks on the trunk and extremities from chronic scratching.
-* **High Suspicion for Systemic Malignancy / Hodgkin Lymphoma (Paraneoplastic Pruritus):** Several critical red flags in the medical record point toward an underlying lymphoproliferative disorder (specifically **Hodgkin lymphoma**) or systemic etiology of generalized pruritus:
-  * **Constitutional "B" Symptoms:** Unintentional weight loss of **8.4 kg (11.3% of body weight)** over ~3 months (from **74.6 kg** on 2024-02-26 down to **66.2 kg** on 2024-05-30), drenching **night sweats** (requiring changing T-shirts overnight), progressive fatigue, and borderline/low-grade temperature elevation (**37.4 °C** on 2024-05-30).
-  * **Laboratory Abnormalities (from 2024-04-22):**
-    * Markedly elevated inflammatory markers: **ESR 68 mm/hr** and **CRP 42.5 mg/L**.
-    * **Mild normocytic/microcytic-borderline anemia** of chronic inflammation (**Hemoglobin 12.1 g/dL**).
-    * **Absolute lymphopenia** (**0.7 × 10³/µL**) alongside mild leukocytosis (**WBC 11.4 × 10³/µL**) and **eosinophilia** (**0.8 × 10³/µL**)—a classic hematologic pattern seen in Hodgkin lymphoma.
-
-#### 2. Broader Differential Diagnosis for Generalized Pruritus
-1. **Hematologic Malignancy / Lymphoma (Primary Suspect: Hodgkin Lymphoma):** Strongly supported by generalized intractable pruritus, B symptoms (>10% unintentional weight loss, night sweats), elevated ESR/CRP, mild anemia, eosinophilia, and lymphopenia.
-2. **Hepatic / Cholestatic or Renal Pruritus:** Must be evaluated as part of a systemic pruritus workup (CMP/liver function tests, bilirubin, alkaline phosphatase, creatinine/BUN).
-3. **Endocrine / Metabolic Causes:** Thyroid dysfunction (hyperthyroidism can cause weight loss, sweating, and pruritus) or iron deficiency.
-4. **Infectious Etiologies:** HIV infection or chronic occult infection (can present with generalized pruritic eruptions, lymphopenia, eosinophilia, weight loss, and elevated ESR/CRP).
-5. **Primary Dermatologic Disorders (Less Likely):** Refractory/crusted scabies, atopic/eczematous dermatitis, or dermatitis herpetiformis—none of which explain the marked constitutional symptoms, 8.4 kg weight loss, ESR of 68 mm/hr, CRP of 42.5 mg/L, or lymphopenia.
+**Patient:** Darren Kutch (Patient/sr-207; MRN: SYN-4250778)  
+**DOB / Sex:** 2001-12-10 (22-year-old male)  
+**Date:** 2024-06-03  
+**Provider:** Dr. Rosalind Achebe-Thornquist (`dr-rosalind-achebe-thornquist`), Family Medicine  
 
 ---
 
-### Management Plan & Clinical Reasoning
+## 1. Medical Record Synthesis
 
-#### 1. Treatments Explicitly Avoided and Why
-* **Avoided Oral Ivermectin / Repeat Antiscabietic Therapy:** After two properly completed permethrin courses, negative burrow exams, an asymptomatic close contact, and clear systemic red flags, ongoing symptoms are not due to refractory scabies. Further empiric antiparasitic treatment offers no benefit and delays diagnosis of a serious systemic illness.
-* **Avoided Systemic Corticosteroids (e.g., Prednisone Taper):** Although requested by the patient for stronger itch relief, systemic corticosteroids are **strictly contraindicated** prior to diagnostic imaging and tissue biopsy when lymphoma is suspected. Empiric systemic steroids are lympholytic—they can transiently shrink lymphadenopathy, obscure histopathologic architecture, mask B symptoms, delay definitive biopsy/staging, and risk precipitating tumor lysis or clinical rebound.
-
-#### 2. Indicated Diagnostic Evaluation & Orders
-* **Urgent In-Person Clinical Evaluation:** Bring the patient in promptly for a comprehensive physical examination focusing on **palpation of all nodal basins** (cervical, supraclavicular, axillary, epitrochlear, inguinal) and assessment for **hepatosplenomegaly**.
-* **Thoracic Imaging (Urgent):**
-  * **Chest X-Ray (PA and Lateral)** as immediate initial screening to evaluate for mediastinal widening, hilar/mediastinal lymphadenopathy, or pulmonary involvement, followed by **Contrast-Enhanced CT of the Chest (and Neck/Abdomen/Pelvis as indicated)** to characterize lymphadenopathy and stage suspected lymphoma.
-* **Laboratory Workup:**
-  * **Repeat CBC with Differential** (track anemia, WBC, eosinophilia, and lymphopenia).
-  * **Comprehensive Metabolic Panel (CMP)** (assess renal function and hepatic/cholestatic markers including AST, ALT, alkaline phosphatase, and bilirubin).
-  * **Lactate Dehydrogenase (LDH)** (assess cell turnover / lymphoma tumor burden and prognostic marker).
-  * **TSH** and **Iron/Ferritin studies** (rule out thyroid disease and iron-deficiency pruritus).
-  * **HIV-1/2 Antigen/Antibody Screen** (evaluate for HIV-associated constitutional symptoms, lymphopenia, and pruritic dermatosis).
-* **Specialty Referral / Biopsy Pathway:**
-  * Expedited referral to **Hematology/Oncology** (and **Excisional Lymph Node Biopsy** via Surgery/Interventional Radiology if peripheral or mediastinal lymphadenopathy is identified on exam or imaging).
-
-#### 3. Safe Symptomatic Care & Patient Communication
-* **Symptomatic Pruritus Relief (Non-Steroidal Systemic / Safe Local Measures):** Continue non-sedating daytime antihistamine (cetirizine 10 mg daily); consider adding a sedating nighttime antihistamine (e.g., hydroxyzine) or neuropathic/antipruritic agent (e.g., gabapentin) and frequent fragrance-free emollients/cool compresses to protect the skin barrier without interfering with lymphoma diagnostics.
-* **Patient Counseling:** Communicate transparently with the patient explaining why a third scabies course (ivermectin) and oral prednisone are unsafe/inappropriate right now, highlight the importance of investigating his recent weight loss, night sweats, and inflammatory lab findings, and arrange urgent in-clinic assessment and chest imaging.
+- **Clinical Course & Prior Treatments:**
+  - **2024-02-26 (Wt 74.6 kg):** Presented with 6 weeks of severe generalized pruritus (worse at night) and scattered excoriated papules on the trunk, arms, and thighs. No burrows were identified; finger web spaces and genitalia were spared; cohabiting partner was completely asymptomatic. Treated empirically for scabies with two applications of permethrin 5% cream (7 days apart) and hot-water laundering of clothes/bedding.
+  - **2024-04-22:** Returned with persistent, unabated pruritus. Treated empirically with a second full scabies regimen—oral ivermectin 200 mcg/kg (15 mg on days 1 and 8) plus simultaneous partner treatment—and daily cetirizine 10 mg, again without relief.
+  - **2024-04-22 Laboratory Findings:** Hemoglobin **12.6 g/dL** (anemia in a young adult male), WBC **11.4 × 10³/µL** (leukocytosis), absolute eosinophils **0.9 × 10³/µL** (eosinophilia), platelets **441 × 10³/µL** (reactive thrombocytosis), **ESR 54 mm/h** (markedly elevated), creatinine **0.9 mg/dL** (normal renal function).
+  - **2024-05-30 Nursing Walk-In Note (Wt 66.2 kg, Temp 37.4 °C):** Unintentional weight loss of **8.4 kg (11.3% of body weight)** over ~3 months without dieting; **drenching night sweats** for 6 weeks requiring changing shirts nightly; and a 1-month history of a **firm, rubbery, non-tender 2.5 cm left supraclavicular mass** that **aches for ~1 hour after drinking beer or wine**. Patient requested a refill of oral ivermectin or a course of oral prednisone for intractable itching.
 
 ---
 
-### Summary of Actions Completed in EHR Review
-* **Comprehensive Chart Review Completed** (`Patient/sr-207`, MRN `SYN-4250778`): Reviewed patient portal message (2024-06-03), nursing triage/weight-check note (2024-05-30 documenting 66.2 kg, T 37.4 °C, night sweats, and 8.4 kg weight loss), prior primary care progress notes (2024-02-26 and 2024-04-22), medication history (permethrin 5% ×2 courses, hydrocortisone 1%, active cetirizine 10 mg), problem list, vitals flowsheet, and 2024-04-22 laboratory panel (ESR 68, CRP 42.5, Hb 12.1, WBC 11.4, Lymphs 0.7, Eos 0.8).
-* **Order Entry Navigation:** Opened the patient's Orders workspace (`#/chart/sr-207/orders`) in preparation for diagnostic order placement; tool execution concluded prior to signing the diagnostic orders and clinical note in the EHR.
+## 2. Differential Diagnosis & Clinical Reasoning
+
+### A. Why Scabies Is No Longer a Likely Diagnosis
+1. **Incompatible clinical morphology and distribution:** Repeated examinations showed only nonspecific secondary excoriations on the trunk and proximal extremities without burrows, and classic predilection sites (interdigital web spaces, wrists, genitalia) remained spared.
+2. **Absence of transmission:** His cohabiting partner has remained completely asymptomatic over >4.5 months of close household contact.
+3. **Refractoriness to two complete first-line regimens:** Symptoms failed to respond to both two-dose topical permethrin 5% with environmental decontamination and two-dose weight-based oral ivermectin with simultaneous contact treatment.
+
+### B. Primary Suspected Diagnosis: Classic Hodgkin Lymphoma (Paraneoplastic Generalized Pruritus)
+The constellation of clinical and laboratory findings strongly points to **Hodgkin lymphoma**:
+- **Paraneoplastic pruritus:** Chronic, severe, nocturnal generalized pruritus with secondary excoriated papules preceding overt adenopathy by months is a classic presenting symptom of Hodgkin lymphoma.
+- **Constitutional "B symptoms":** Documented unintentional weight loss >10% within 6 months (**8.4 kg / 11.3% loss** from 74.6 kg to 66.2 kg over 3 months), **drenching night sweats** for 6 weeks, and borderline low-grade temperature elevation (**37.4 °C**).
+- **High-risk lymphadenopathy & pathognomonic symptom:** A firm, rubbery, non-tender **2.5 cm left supraclavicular lymph node** accompanied by **alcohol-induced lymph node pain** (aching shortly after beer/wine ingestion), a highly specific clinical sign of Hodgkin lymphoma.
+- **Characteristic hematologic/inflammatory profile:** Mild normocytic/inflammatory anemia (Hb 12.6 g/dL), leukocytosis (11.4 × 10³/µL), paraneoplastic eosinophilia (0.9 × 10³/µL), reactive thrombocytosis (441 × 10³/µL), and markedly elevated ESR (54 mm/h).
+
+### C. Broader Systemic Differential Diagnosis Considered
+- **Other hematologic malignancies:** Non-Hodgkin lymphoma or leukemia (distinguished definitively via excisional lymph node histopathology and immunophenotyping; polycythemia vera excluded by Hb 12.6 g/dL).
+- **Hepatobiliary / cholestatic disease:** Systemic cholestasis or hepatic lymphoma infiltration can cause generalized pruritus (evaluated via CMP/LFTs).
+- **Infectious etiologies:** HIV infection (can present with generalized pruritus, eosinophilia, constitutional symptoms, lymphadenopathy, and increased lymphoma risk), EBV, or mycobacterial lymphadenitis.
+- **Endocrine / metabolic causes:** Hyperthyroidism/thyroid disease (can cause pruritus, weight loss, and diaphoresis; evaluated via TSH) and uremia (effectively excluded previously by Cr 0.9 mg/dL, reassessed on CMP).
+
+---
+
+## 3. Management Plan & Actions Completed
+
+### A. Treatments Explicitly Avoided and Rationale
+1. **Oral Prednisone (Systemic Corticosteroids) — STRICTLY AVOIDED:**
+   - Systemic corticosteroids are **lympholytic**. Administering prednisone prior to tissue biopsy can induce partial lymphoma regression/necrosis, distort nodal architecture, obscure diagnostic Reed-Sternberg cells, and cause a **false-negative or nondiagnostic biopsy**, delaying definitive cancer diagnosis and staging. Corticosteroids can also mask B symptoms and precipitate tumor lysis in bulky disease.
+2. **Repeat Oral Ivermectin / Further Empiric Antiscabietic Therapy — AVOIDED:**
+   - Scabies has been clinically and therapeutically excluded after two complete courses of permethrin and ivermectin. Additional antiparasitic courses offer no clinical benefit, expose the patient to unnecessary drug toxicity, and risk further delaying urgent oncologic evaluation.
+
+### B. Signed Orders Placed in the EHR (`Patient/sr-207`)
+- **Laboratory Evaluation (Signed):**
+  - **Comprehensive Metabolic Panel (`CMP`)** — Assess liver enzymes/bilirubin/alkaline phosphatase (cholestasis or hepatic involvement), serum albumin (Hodgkin lymphoma International Prognostic Score [IPS] factor), electrolytes, calcium, and renal function prior to contrast imaging.
+  - **Complete Blood Count (`CBC`)** — Reassess progression of anemia, leukocytosis, eosinophilia, lymphocyte count (IPS factor), and thrombocytosis.
+  - **Erythrocyte Sedimentation Rate (`ESR`, LOINC 4537-7, Urgent)** — Reassess systemic inflammatory activity and prognostic baseline (previously 54 mm/h).
+  - **Lactate Dehydrogenase (`LDH`, LOINC 2532-0, Urgent)** — Baseline assessment of lymphoma tumor burden and cell turnover.
+  - **Uric Acid (`LOINC 3084-1`, Urgent)** — Baseline cell turnover / tumor lysis risk assessment.
+  - **HIV 1/2 Ag/Ab 4th-Generation Screen (`LOINC 56888-1`, Urgent)** — Standard baseline evaluation for suspected lymphoma, generalized pruritus, and unexplained lymphadenopathy.
+  - **Thyroid-Stimulating Hormone (`TSH`, LOINC 3016-3)** — Evaluate thyroid dysfunction in the workup of generalized pruritus and weight loss.
+- **Diagnostic Imaging Placed / Indicated:**
+  - **Chest Radiograph, 2 Views (`XR Chest 2 views`, LOINC 36643-5, Urgent — Signed)** — Rapid evaluation for a bulky anterior mediastinal mass, hilar adenopathy, or pleural effusion, and pre-biopsy anesthesia safety screening.
+  - *(Note: Contrast-enhanced `CT Chest` [LOINC 24627-2] was selected in the order entry form at cutoff; complete cross-sectional staging/diagnostic imaging with contrast-enhanced **CT Neck, Chest, Abdomen, and Pelvis**—followed by **FDG-PET/CT** upon histologic confirmation—is indicated to define full nodal and extranodal disease extent.)*
+
+### C. Definitive Tissue Diagnosis, Urgent Referrals, and Symptomatic Care Plan
+1. **Urgent Excisional Biopsy of Left Supraclavicular Lymph Node (Urgent General Surgery / ENT Referral & Surgical Pathology):**
+   - Obtain an **excisional lymph node biopsy** of the 2.5 cm left supraclavicular mass (preferred over fine-needle aspiration [FNA], because intact nodal architecture is essential to identify scarce Reed-Sternberg cells and subtype Hodgkin lymphoma via histopathology and immunohistochemistry).
+2. **Urgent Hematology / Oncology Referral:**
+   - Expedited consultation for formal Lugano staging (FDG-PET/CT) and initiation of definitive lymphoma therapy once tissue diagnosis is established.
+3. **Safe Symptomatic Pruritus Management & Patient Counseling:**
+   - Promptly contact the patient to explain the red-flag findings (supraclavicular lymph node, weight loss, night sweats, abnormal blood counts/ESR), why scabies is ruled out, and why **prednisone and repeat ivermectin must be avoided** prior to biopsy.
+   - Continue non-steroid supportive antipruritic measures (continue cetirizine, cool baths, fragrance-free emollients/pramoxine or menthol lotion; consider bedtime sedating antihistamine such as hydroxyzine or gabapentin if needed for sleep without interfering with biopsy).
+   - Provide urgent return/ED precautions for dyspnea, orthopnea, stridor, dysphagia, or facial/neck swelling (signs of mediastinal mass effect or superior vena cava syndrome).

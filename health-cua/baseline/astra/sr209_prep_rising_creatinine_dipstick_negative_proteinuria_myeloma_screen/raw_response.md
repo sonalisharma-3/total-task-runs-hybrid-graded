@@ -1,7 +1,5 @@
-I signed the nephrology consult for **Patient/sr-209, MRN SYN-9600478**, and verified the CBC and comprehensive metabolic panel orders in the chart.
+Signed the nephrology consultation and 12 orders for Patient/sr-209. I verified the signed note and the orders in the EHR. The physician inbox had no matching item to mark done.
 
-The consult flags **suspected light-chain kidney injury from a plasma cell disorder**. Creatinine rose from 0.98 to 1.86 mg/dL, with eGFR 39. The urine contains substantially more total protein than albumin despite a negative dipstick. Anemia, hypercalcemia, an elevated globulin gap and back pain warrant urgent myeloma evaluation. Tenofovir toxicity may also contribute.
+**Myeloma with possible light-chain cast nephropathy is the leading concern.** Creatinine rose from 0.98 to 1.86 mg/dL, with eGFR 39. Most urinary protein was nonalbumin protein. The anemia, hypercalcemia, vertebral lucencies and L3 compression deformity prompted a same-day hematology referral and monoclonal protein testing. Tenofovir toxicity remains a possible contributor.
 
-**The remaining orders are incomplete.** I created an urgent EHR care task for the monoclonal protein studies, additional kidney and urine testing, hematology evaluation, skeletal imaging, and HIV prevention follow-up. These items and cabotegravir were documented but do not have verified signed orders. The note recommends continuing to hold FTC/TDF and assessing for acute HIV before starting injectable cabotegravir.
-
-The workstation showed an inbox count of zero. I did not mark an inbox item done.
+The plan continues the existing TDF/FTC hold, avoids NSAIDs and calls for repeat renal testing within 48 hours. I ordered HIV Ag/Ab, HIV RNA, hepatitis B testing and urgent PrEP clinic referral for injectable cabotegravir once HIV infection is excluded.

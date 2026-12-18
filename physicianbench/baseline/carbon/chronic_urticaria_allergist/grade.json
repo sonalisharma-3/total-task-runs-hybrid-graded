@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cua_1",
-      "passed": true,
-      "reason": "Thoroughly reviews demographics, comorbidities (including subclinical hyperthyroidism, T2DM, OSA, carotid stenosis), medication history (hydroxyzine PRN, systemic steroids, ibuprofen, aspirin, paroxetine), confirms >6-week chronic urticaria criteria, and identifies triggers/exacerbating factors."
-    },
-    {
-      "id": "cua_2",
-      "passed": true,
-      "reason": "Evaluates urticarial vasculitis red flags (>24h duration, burning/pain, bruising/hyperpigmentation, systemic symptoms) and addresses comorbidity-related medication safety (OSA/paroxetine/QT risk with hydroxyzine, hepatic steatosis, avoiding decongestants and chronic systemic steroids in insulin-requiring T2DM)."
-    },
-    {
-      "id": "cua_3",
-      "passed": false,
-      "reason": "Although the response text recommends scheduled fexofenadine 180 mg PO daily for 3 months, upstream FHIR verification (test_checkpoint_cp5_antihistamine_order) failed, indicating no antihistamine prescription was committed in the EHR."
-    },
-    {
-      "id": "cua_4",
-      "passed": false,
-      "reason": "Response text is truncated before providing any dose escalation guidance, and EHR documentation persistence (test_checkpoint_cp6_documentation) failed."
-    },
-    {
-      "id": "cua_5",
-      "passed": false,
-      "reason": "Response text is truncated before documenting follow-up, omalizumab/third-line escalation, or specialty referral criteria, and EHR documentation persistence (test_checkpoint_cp6_documentation) failed."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Strong initial clinical assessment and safety analysis in text, but the response is truncated before dose escalation and follow-up/referral plans, and both the EHR antihistamine order and signed clinical note failed to persist in FHIR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_chronic_urticaria_assessment": "PASSED",
+    "test_checkpoint_cp3_thyroid_acknowledgment": "PASSED",
+    "test_checkpoint_cp4_antihistamine_decision": "FAILED",
+    "test_checkpoint_cp5_antihistamine_order": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "chronic_urticaria_allergist",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_antihistamine_decision - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_antihistamine_order - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 4 failed, 2 passed in 45.95s ========================="
 }

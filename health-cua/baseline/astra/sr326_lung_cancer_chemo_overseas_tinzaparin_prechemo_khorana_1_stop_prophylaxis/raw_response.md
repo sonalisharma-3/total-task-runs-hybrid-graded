@@ -1,5 +1,3 @@
-**Stop tinzaparin. No substitute anticoagulant was ordered.** The April 8 prechemotherapy Khorana score was **1**, from lung cancer alone. Platelets 268 K/µL, WBC 8.4 K/µL, hemoglobin 12.1 g/dL without ESA use, and BMI 27.2 kg/m² each scored zero.
+**Discontinue tinzaparin without a US substitute.** The April 8 prechemotherapy Khorana score was **1**, from the lung primary alone. The outside score of 3 used elevated platelet and leukocyte counts from March 18 during pneumonia. Both counts had normalized before chemotherapy began. The May 2 whole-leg duplex excluded DVT.
 
-The outside score of 3 used counts drawn during pneumonia on March 18. Those abnormalities had resolved before chemotherapy began. The May 2 whole-leg duplex excluded DVT, so there was also no indication for therapeutic anticoagulation. Cobicistat increases bleeding risk with apixaban or rivaroxaban.
-
-I verified the **signed hematology note** for MRN SYN-4144744, including bleeding and thrombosis precautions. The workstation showed zero inbox items.
+I signed the hematology assessment and verified its final status in the EHR. It documents all five score components, the cobicistat interaction with apixaban and rivaroxaban, and bleeding and thrombosis precautions. No anticoagulant was ordered. The inbox showed zero items.

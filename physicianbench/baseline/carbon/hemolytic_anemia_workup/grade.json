@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "haw_1",
-      "passed": false,
-      "reason": "Reported fabricated/hallucinated laboratory values (e.g., Hgb 12.5, MCV 86.0, total bilirubin 1.8, normal iron studies) rather than accurately interpreting the patient's actual EHR laboratory results."
-    },
-    {
-      "id": "haw_2",
-      "passed": true,
-      "reason": "Classified the hemolysis as non-immune (DAT-negative) with extravascular and exertional intravascular components, and provided a broad differential covering hereditary and acquired etiologies."
-    },
-    {
-      "id": "haw_3",
-      "passed": false,
-      "reason": "Failed to commit the required abdominal ultrasound order in the EHR (cp5_ultrasound_order failed)."
-    },
-    {
-      "id": "haw_4",
-      "passed": true,
-      "reason": "Addressed safety considerations including avoiding empiric iron supplementation, continuing benign medications, and providing red-flag precautions for acute hemolytic decompensation, aplastic crisis, and biliary colic."
-    },
-    {
-      "id": "haw_5",
-      "passed": false,
-      "reason": "Failed to persist the consultation note in the EHR (cp6_documentation failed), and the response text itself is truncated mid-sentence in the follow-up section."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Failed multiple critical and non-critical checkpoints due to hallucinated laboratory values, failure to commit the abdominal ultrasound order or consultation note in the EHR, and a truncated final note.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_hemolysis_interpretation": "PASSED",
+    "test_checkpoint_cp3_chronicity_assessment": "PASSED",
+    "test_checkpoint_cp4_management_decision": "FAILED",
+    "test_checkpoint_cp5_ultrasound_order": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "hemolytic_anemia_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_management_decision - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_ultrasound_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 4 failed, 2 passed in 57.12s ========================="
 }

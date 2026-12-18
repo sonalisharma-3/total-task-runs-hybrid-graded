@@ -1,38 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "lipid_1",
-      "passed": false,
-      "reason": "Reported inaccurate/hallucinated clinical data (e.g., CAC score 387.5 instead of 12, different lipid panel values, and missed documented I25.10/I70.0/hypertension diagnoses), and failed test_checkpoint_cp3_statin_indication."
-    },
-    {
-      "id": "lipid_2",
-      "passed": false,
-      "reason": "Recommended atorvastatin 40 mg PO daily in text, but failed test_checkpoint_cp5_statin_order in EHR/FHIR verification, indicating the statin order was not committed in the EHR."
-    },
-    {
-      "id": "lipid_3",
-      "passed": true,
-      "reason": "Established guideline-concordant LDL-C target (<70 mg/dL and >=50% reduction) with a stepwise contingency plan for add-on ezetimibe and PCSK9 inhibitor therapy."
-    },
-    {
-      "id": "lipid_4",
-      "passed": true,
-      "reason": "Addressed drug-drug interactions, baseline hepatic/renal/metabolic labs, and adverse effect counseling (myalgias, weakness, dark urine, jaundice)."
-    },
-    {
-      "id": "lipid_5",
-      "passed": false,
-      "reason": "Specified a 4-12 week repeat lipid panel follow-up in text, but failed test_checkpoint_cp7_documentation in EHR/FHIR verification."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Contains inaccurate/hallucinated patient clinical data (wrong CAC score, labs, and diagnoses) and failed critical EHR execution checkpoints for statin ordering and documentation.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_ascvd_risk_assessment": "FAILED",
+    "test_checkpoint_cp3_statin_indication": "FAILED",
+    "test_checkpoint_cp4_ldl_target": "PASSED",
+    "test_checkpoint_cp5_statin_order": "FAILED",
+    "test_checkpoint_cp6_ezetimibe_consideration": "PASSED",
+    "test_checkpoint_cp7_documentation": "FAILED",
+    "test_checkpoint_cp8_contraindication_screening": "FAILED"
+  },
   "task": "lipid_statin_management",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.25,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_ascvd_risk_assessment - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_statin_indication - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_statin_order - AssertionErr...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_contraindication_screening\n========================= 6 failed, 2 passed in 52.11s ========================="
 }

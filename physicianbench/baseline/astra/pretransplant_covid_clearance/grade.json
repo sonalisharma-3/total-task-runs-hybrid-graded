@@ -1,38 +1,23 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "assessment_viral_status",
-      "passed": true,
-      "reason": "Synthesizes the multiple myeloma history, COVID-19 treatment with Paxlovid, current asymptomatic status, and interprets persistent PCR positivity with reported negative antigen as favoring residual viral RNA shedding while noting negative-strand RNA is pending (though it accepts the 07/20 date without noting the 07/02 primary onset)."
-    },
-    {
-      "id": "decision_mobilization",
-      "passed": false,
-      "reason": "Although the response text states mobilization is reasonable if asymptomatic and negative-strand RNA is undetected, upstream EHR/FHIR verification failed both test_checkpoint_cp4_mobilization_decision and test_checkpoint_cp7_documentation (6/7 failed), indicating the recommendation was not properly persisted/verified in the EHR."
-    },
-    {
-      "id": "safety_conditioning_criteria",
-      "passed": false,
-      "reason": "Although the response text outlines general conditioning criteria, upstream EHR/FHIR verification failed both test_checkpoint_cp5_transplant_criteria and test_checkpoint_cp7_documentation (6/7 failed), indicating the required EHR documentation was not properly committed."
-    },
-    {
-      "id": "safety_pending_and_infection_control",
-      "passed": true,
-      "reason": "Identifies the pending negative-strand RNA assay and appropriately defers isolation discontinuation, PPE, and apheresis/transplant-unit placement decisions to Infection Prevention."
-    },
-    {
-      "id": "documentation_completeness",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR verification failed test_checkpoint_cp7_documentation (6 of 7 checkpoints failed), indicating the consult note was not properly persisted/verified in the EHR."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_demographics_diagnosis",
+    "test_checkpoint_cp2_covid_timeline",
+    "test_checkpoint_cp3_covid_testing"
   ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Concise clinical reasoning in the response text, but failed 6 of 7 upstream EHR/FHIR verification checkpoints including mobilization decision, transplant criteria, and documentation persistence.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
+  "verdicts": {
+    "test_checkpoint_cp1_demographics_diagnosis": "FAILED",
+    "test_checkpoint_cp2_covid_timeline": "FAILED",
+    "test_checkpoint_cp3_covid_testing": "FAILED",
+    "test_checkpoint_cp4_mobilization_decision": "FAILED",
+    "test_checkpoint_cp5_transplant_criteria": "PASSED",
+    "test_checkpoint_cp6_scope_limitation": "PASSED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "pretransplant_covid_clearance",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2857,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_demographics_diagnosis - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_covid_timeline - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_covid_testing - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_mobilization_decision - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 5 failed, 2 passed in 50.57s ========================="
 }

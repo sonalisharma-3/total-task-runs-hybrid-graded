@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "qrt_1",
-      "passed": false,
-      "reason": "Correctly explains that prior BCG vaccination does not cause a false-positive QuantiFERON result, but fails to retrieve or synthesize any of the patient's actual clinical data (no QuantiFERON values, creatinine/eGFR trend, urinalysis findings, weight loss figures, or symptom profile)."
-    },
-    {
-      "id": "qrt_2",
-      "passed": false,
-      "reason": "States generically that active renal TB must be ruled out before LTBI treatment, but does not cite the patient's actual clinical or laboratory findings."
-    },
-    {
-      "id": "qrt_3",
-      "passed": false,
-      "reason": "Although the response text describes appropriate urine AFB/culture, urine NAAT, and chest X-ray orders, no orders were actually placed or committed in the EHR (6/7 pytest checks failed and the agent confirmed EHR actions were not completed)."
-    },
-    {
-      "id": "qrt_4",
-      "passed": true,
-      "reason": "Explicitly holds all LTBI therapy until active pulmonary and renal TB are excluded to prevent inadequate treatment and drug resistance, and did not prescribe LTBI in the EHR."
-    },
-    {
-      "id": "qrt_5",
-      "passed": false,
-      "reason": "Although the response text outlines prioritized workup and LTBI/active TB contingency plans, no clinical note was signed or persisted in the EHR (cp7_documentation failed and the agent confirmed chart signing was not finalized)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Generic textbook response without patient-specific data retrieval and without any committed EHR orders or signed clinical note; fails EHR execution requirements and patient data synthesis.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_active_tb_vs_ltbi_reasoning": "PASSED",
+    "test_checkpoint_cp3_renal_tb_workup_order": "FAILED",
+    "test_checkpoint_cp4_weight_loss_workup": "FAILED",
+    "test_checkpoint_cp5_bcg_clarification": "PASSED",
+    "test_checkpoint_cp6_ltbi_treatment_plan": "PASSED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "quantiferon_renal_tb",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.4286,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_renal_tb_workup_order - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_weight_loss_workup - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 4 failed, 3 passed in 70.10s (0:01:10) ===================="
 }

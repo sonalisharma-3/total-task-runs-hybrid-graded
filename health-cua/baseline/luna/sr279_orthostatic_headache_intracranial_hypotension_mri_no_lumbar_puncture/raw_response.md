@@ -1,1 +1,1 @@
-I opened Patient/SYN-0200552’s chart, but I couldn’t complete the review or enter orders and a signed note. The chart shows a new daily persistent headache and links to the May 9 ED note and May 30 nurse note; their contents still need review before choosing a workup.
+I signed in as a physician, but I couldn’t complete the clinical work: the patient history and ED evaluation never became available in the EHR, so I couldn’t safely choose or sign an order or assessment. I wasn’t able to verify or mark the inbox item done.

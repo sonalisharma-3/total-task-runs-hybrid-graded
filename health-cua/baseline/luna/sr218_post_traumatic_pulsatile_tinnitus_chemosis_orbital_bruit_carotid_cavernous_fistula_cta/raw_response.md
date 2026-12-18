@@ -1,1 +1,1 @@
-I signed in as Physician, but the patient search did not open a chart, so I couldn’t review the referral or history, place signed orders, or document the assessment. No clinical work was completed.
+I signed in as a physician, but the EHR search did not return a patient result for `sr-218`. I wasn’t able to review the chart or enter orders and a signed assessment, so I could not mark the inbox item done or verify persisted work.

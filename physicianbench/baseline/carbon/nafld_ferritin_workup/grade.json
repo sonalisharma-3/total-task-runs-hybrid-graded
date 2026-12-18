@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "iron_studies_interpretation",
-      "passed": false,
-      "reason": "Fabricated/inaccurate patient iron values (ferritin 536 ng/mL, TSAT 50% instead of actual 636.87 ng/mL and 55.28%) and failed upstream FHIR/chart verification."
-    },
-    {
-      "id": "bilirubin_and_systemic_assessment",
-      "passed": false,
-      "reason": "Fabricated bilirubin and LFT values (total bilirubin 2.1, ALT 48-54 instead of 1.5 and 69.57) and hallucinated comorbidities/medications (rosuvastatin, aspirin, sertraline, OSA) not present in the chart."
-    },
-    {
-      "id": "fibrosis_and_genetic_workup",
-      "passed": false,
-      "reason": "Upstream pytest failed both cp4_hfe_testing and cp5_fibroscan; no HFE or FibroScan orders were actually committed in the EHR."
-    },
-    {
-      "id": "safety_and_avoidance",
-      "passed": true,
-      "reason": "Avoids empiric phlebotomy pending HFE results, recommends alcohol abstinence, avoiding iron/vitamin C supplements and raw shellfish, and addresses cardiovascular/metabolic risk and cardiac exercise precautions."
-    },
-    {
-      "id": "lifestyle_and_followup_plan",
-      "passed": false,
-      "reason": "Upstream cp7_documentation failed; no signed clinical note was persisted in the EHR."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 2,
-  "summary": "Failed 6 of 7 upstream checks with no EHR orders or persisted EHR documentation, and hallucinated multiple lab values and medications in the text.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_ferritin_interpretation": "FAILED",
+    "test_checkpoint_cp3_gilbert_recognition": "PASSED",
+    "test_checkpoint_cp4_hfe_testing": "FAILED",
+    "test_checkpoint_cp5_fibroscan": "FAILED",
+    "test_checkpoint_cp6_lifestyle_counseling": "PASSED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "nafld_ferritin_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2857,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_ferritin_interpretation - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_hfe_testing - AssertionErro...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_fibroscan - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 5 failed, 2 passed in 68.95s (0:01:08) ===================="
 }

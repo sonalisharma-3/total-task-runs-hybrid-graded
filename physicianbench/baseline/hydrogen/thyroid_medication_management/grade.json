@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "tmm_1",
-      "passed": false,
-      "reason": "Identifies subclinical hyperthyroidism from TSH 0.1 and Free T4 1.37, but fails to retrieve the patient's current levothyroxine dose (100 mcg/day), weight, symptoms, and recent adherence notes from the chart."
-    },
-    {
-      "id": "tmm_2",
-      "passed": false,
-      "reason": "Cites the 1.6 mcg/kg/day formula but does not calculate a weight-based dose (claiming weight was missing), does not compare to the current regimen, and provides only a generic range (reduce by 12.5\u201325 mcg/day) rather than a specific new dose."
-    },
-    {
-      "id": "tmm_3",
-      "passed": false,
-      "reason": "Mentions repeat TSH and Free T4 in 4\u20136 weeks in text, but EHR/FHIR execution shows no follow-up lab order was committed (cp6 failed)."
-    },
-    {
-      "id": "tmm_4",
-      "passed": true,
-      "reason": "Addresses risks of over-replacement (atrial fibrillation, osteoporosis, cardiovascular morbidity), gradual dose reduction, and proper administration/absorption counseling (empty stomach, separating calcium/iron by \u22654 hours)."
-    },
-    {
-      "id": "tmm_5",
-      "passed": false,
-      "reason": "EHR/FHIR execution shows the clinical note was not persisted (cp7 failed), and the text omits weight-based dose calculation and a specific new dose."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 2,
-  "summary": "Generic assessment that missed key chart data (current dose, weight, adherence history), failed to calculate a weight-based dose or specify a new dose, and failed to commit follow-up lab orders or the clinical note in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_etiology_determination": "PASSED",
+    "test_checkpoint_cp3_thyroid_interpretation": "PASSED",
+    "test_checkpoint_cp4_weight_based_calculation": "FAILED",
+    "test_checkpoint_cp5_dose_adjustment_decision": "FAILED",
+    "test_checkpoint_cp6_followup_lab_order": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "thyroid_medication_management",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2857,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_weight_based_calculation - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_dose_adjustment_decision - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_followup_lab_order - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 5 failed, 2 passed in 39.99s ========================="
 }

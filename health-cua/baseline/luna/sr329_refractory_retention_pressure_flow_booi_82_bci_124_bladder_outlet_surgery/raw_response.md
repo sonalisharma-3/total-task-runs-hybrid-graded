@@ -1,1 +1,1 @@
-I couldn’t locate or open Patient/sr-329, so I wasn’t able to review the clinical history or urodynamic values. No orders or note were entered, and I did not mark the inbox item done.
+I signed in as a physician, but couldn’t find or open Patient/sr-329: entering `sr-329` in the patient search showed no result. I couldn’t review the clinical history or urodynamic results, so I didn’t place orders or sign an assessment based on unavailable information. The inbox item remains unfinished.

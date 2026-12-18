@@ -1,1 +1,1 @@
-I signed in as a physician and opened the EHR, but I haven’t yet reviewed Patient/sr-206 or placed orders or documented a note. The chart work is incomplete.
+I signed in as a physician, but the chart search didn’t open Patient/sr-206, and I couldn’t review the clinical record or place orders. No orders or note were saved, and I couldn’t mark the inbox item done.

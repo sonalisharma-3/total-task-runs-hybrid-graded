@@ -1,136 +1,111 @@
 # Infectious Diseases Consultation: Positive QuantiFERON Evaluation & Suspected Renal Tuberculosis
 
-- **Date/Time of Consultation:** 2021-11-09T09:15:00-08:00
-- **Consultant:** Alexander Lawrence, MD (Infectious Diseases; Practitioner ID: `dr-alexander-lawrence`)
-- **Patient:** `MRN1733507928` (74-year-old female, DOB 1947-07-05)
-- **Reason for Consultation:** Interpretation and management of a positive QuantiFERON-TB test result in the setting of progressive renal decline and unintentional weight loss.
+**Patient:** MRN1733507928 (79-year-old female, DOB 1947-07-05)  
+**Consulting Physician:** Alexander Lawrence, MD (`dr-alexander-lawrence`), Infectious Diseases  
+**Date/Time of Consultation:** 2021-11-09T09:15:00-08:00  
 
 ---
 
-## 1. Clinical Data Review
+## 1. Summary of EHR Clinical Data Reviewed
 
-### QuantiFERON-TB Gold Plus (2021-10-18)
-- **Result:** **Positive**
-- **TB1 Ag - Nil:** **2.28 IU/mL** (positive, >0.35 IU/mL)
-- **TB2 Ag - Nil:** **3.68 IU/mL** (positive, >0.35 IU/mL)
+### A. Tuberculosis Screening & Vaccination History
+- **QuantiFERON-TB Gold (IGRA):** **Positive** as of **2021-10-13** (documented in Progress Note 2021-10-27).
+- **Vaccination History:** Prior **BCG vaccination** noted in the primary care consultation request.
 
-### Renal Function Trends
-Progressive, unexplained decline in kidney function (acute-on-chronic kidney disease, progressing from CKD stage 3a toward stage 4):
-- **Baseline (since 2018-12-18):** Serum creatinine **0.89–0.99 mg/dL**
-- **2020-12-28:** Cr **1.24 mg/dL**, BUN **26.69 mg/dL**, eGFR **43 mL/min/1.73 m²**
-- **2021-01-14:** Cr **1.25 mg/dL**, BUN **21.29 mg/dL**, eGFR **43 mL/min/1.73 m²**
-- **2021-10-02:** Cr **1.56 mg/dL**, BUN **35.15 mg/dL**, eGFR **32 mL/min/1.73 m²**
-- **2021-10-25:** BUN **57.4 mg/dL**
-- **2021-10-27:** Cr **1.68 mg/dL**
-- **2021-11-01:** Cr **1.79 mg/dL**, BUN **44.26 mg/dL**, eGFR **26 mL/min/1.73 m²** (2021 CKD-EPI without race; 30 mL/min/1.73 m² AA)
+### B. Renal Function Trends & Proteinuria
+Progressive, unexplained decline in renal function over the past year:
+- **Baseline Creatinine (since 2018-12-18):** 0.80–0.99 mg/dL
+- **2020-12-28:** Creatinine **1.24 mg/dL**
+- **2021-10-02:** Creatinine **1.56 mg/dL**
+- **2021-10-27:** Creatinine **1.68 mg/dL**
+- **Albuminuria / Proteinuria Trend:**
+  - **2021-01-15:** Urine Albumin/Creatinine Ratio **549 mg/g**
+  - **2021-10-14:** Urine Albumin/Creatinine Ratio **564 mg/g**
+  - **2021-10-26:** Urine Albumin/Creatinine Ratio **784 mg/g**
+  - **2021-11-02:** Urine Protein/Creatinine Ratio **0.71 mg/mg** (~710 mg/g)
 
-### Urinalysis, Proteinuria & Autoimmune Workup
-- **Urinalysis (2021-10-14):** Specific gravity 1.03, pH 5.0, Blood 1+, Protein 1+, Leukocyte esterase negative, Nitrite negative; Microscopy: RBC 0–3/HPF, WBC 0–2/HPF, no significant bacteria.
-- **Urinalysis (2021-10-25):** Specific gravity 1, pH 5.25, Blood 2+, Protein 2+, Leukocyte esterase negative; Microscopy: RBC 0–3/HPF, WBC 0–2/HPF, rare bacteria.
-- **Proteinuria / Albuminuria Progression:**
-  - UACR: **549 mg/g** (2021-01-15) → **564 mg/g** (2021-10-14) → **784 mg/g** (2021-10-26)
-  - Urine Protein/Creatinine Ratio (UPCR): **0.71 mg/mg** (2021-11-02)
-- **Negative Autoimmune / Vasculitis / Infectious Screening:**
-  - ANA, anti-dsDNA, anti-Sm, c-ANCA, p-ANCA, MPO (<0.2), PR3 (<0.2) all **negative**; C3 (107.83 mg/dL) and C4 (50 mg/dL) **normal**.
-  - HIV, Hepatitis B, Hepatitis C, and RPR/syphilis **negative**.
-- **Prior Imaging:**
-  - **CT Abdomen/Pelvis with IVP (2021-01-01):** Mild cortical scarring at the right inferior pole (likely from prior infection), subcentimeter right inferior pole renal cyst, no stones or hydronephrosis, and a **2 mm right lower lobe (RLL) pulmonary micronodule**.
-  - **Renal Ultrasound (Oct 2021):** No evidence of obstruction.
+### C. Urinalysis & Microscopy Findings
+- **2021-10-14:** Urine dipstick **positive for heme**, but **no RBCs** seen on automated microscopy (lab comment: *"RBC/dipstick results discrepant, noted and verified. Urine sample not sent for culture"*). Urine WBC **0–2 /hpf**.
+- **2021-10-25:** Urine WBC **0–2 /hpf** (manual urine microscopic exam performed).
 
-### Weight History & Symptom Profile
-- **Weight Trajectory:** **163 lb** (2021-01-18) → **126 lb 6.4 oz (57.3 kg)** (2021-10-13; BMI 22.39 kg/m²), representing an **~37–40 lb unintentional weight loss** over 9 months.
-- **Current Symptoms & Findings:**
-  - Exertional dyspnea (after walking ~1 block or climbing stairs) and fatigue
-  - Intermittent left-sided neck swelling/mass for ~5 months (ultrasound scheduled)
-  - Nocturnal epigastric/upper abdominal pain
-  - Worsening anemia: Hemoglobin **12.2 g/dL** (12/2020) → **11.9 g/dL** (10/02/2021) → **9.87 g/dL** (11/01/2021)
-  - Genitourinary symptoms: History of macroscopic hematuria (02/2021), incomplete bladder emptying requiring double voiding, foamy urine (denies dysuria)
-  - Denies fever, chills, night sweats, cough, or hemoptysis
-  - Recent international exposure/care: Received unspecified treatment and vaccinations in **Brazil** (June–July 2021)
+### D. Imaging
+- **Renal Ultrasound (reviewed 2021-10-27):** **No evidence of hydronephrosis or urinary tract obstruction.**
+
+### E. Weight History, Symptoms & Medications
+- **Weight Loss:** Approximately **40 lb unintentional weight loss** since **02/2021** (documented in Progress Notes 2021-10-27 and 2021-11-01).
+- **Current Clinical Profile:** Progressive CKD of undetermined etiology accompanied by marked constitutional weight loss.
+- **Relevant Medications on Profile:** `predniSONE 20 mg tablet DAILY` (systemic corticosteroid; increases risk of TB reactivation/dissemination and may blunt urinary/inflammatory findings), `losartan 25–50 mg DAILY`, `lovastatin 20 mg QHS`.
+
+### F. Actions Completed in the EHR
+- **Completed:** Comprehensive chart review of `MRN1733507928`, including Progress Notes (2021-10-13 through 2021-11-01), Laboratory Results, Imaging, Vitals, Medications, Encounters, and Referrals/Orders.
+- **Pending in EHR:** While the Orders and Encounters sections were accessed, the recommended urine mycobacterial diagnostic orders and the formal Infectious Diseases consultation note were **not yet finalized/signed in the EHR** and must be entered and signed as outlined below.
 
 ---
 
-## 2. Interpretation: BCG Vaccination & QuantiFERON Testing
+## 2. Clinical Assessment & TB Evaluation Approach
 
-- **Prior BCG vaccination does NOT cause a false-positive QuantiFERON-TB Gold Plus result.**
-- Unlike the tuberculin skin test (TST/PPD)—which uses purified protein derivative containing antigens shared with *Mycobacterium bovis* BCG and environmental nontuberculous mycobacteria—the QuantiFERON-TB Gold Plus is an interferon-gamma release assay (IGRA) that measures T-cell IFN-γ release in response to ***M. tuberculosis*-specific antigens (ESAT-6 and CFP-10)** encoded in the RD1 genomic region, which is **absent from all BCG vaccine strains**.
-- **Clinical Meaning:** The strongly positive QuantiFERON (TB1 2.28 IU/mL, TB2 3.68 IU/mL) confirms true *M. tuberculosis* infection. However, IGRAs **cannot distinguish between latent TB infection (LTBI) and active TB disease**.
+### A. Impact of Prior BCG Vaccination on QuantiFERON Testing
+- **QuantiFERON-TB Gold (an interferon-gamma release assay, IGRA) is NOT affected by prior BCG vaccination.**
+- Unlike the tuberculin skin test (TST/PPD)—which uses purified protein derivative containing antigens shared with *Mycobacterium bovis* BCG and can yield false-positive results in BCG-vaccinated individuals—IGRAs measure T-cell interferon-gamma release in response to *M. tuberculosis*-specific antigens (**ESAT-6, CFP-10, and TB7.7**). These antigens are absent from all BCG vaccine strains and from most nontuberculous mycobacteria.
+- **Conclusion:** This patient's positive QuantiFERON result represents **true *Mycobacterium tuberculosis* infection** and **cannot be attributed to prior BCG vaccination**.
 
----
+### B. Necessity of Ruling Out Active TB Prior to LTBI Treatment
+- **Active TB MUST be definitively ruled out before initiating any latent TB infection (LTBI) regimen.**
+- Initiating single-drug or short-course LTBI therapy (e.g., isoniazid monotherapy, rifampin monotherapy, or 3HP) in a patient with unrecognized active TB risks **acquired mycobacterial drug resistance**, treatment failure, and clinical deterioration.
 
-## 3. TB Evaluation Approach & Suspected Renal Tuberculosis
-
-### Active TB Must Be Ruled Out Before Any LTBI Treatment
-- **Critical Principle:** LTBI monotherapy (or short-course LTBI regimens) **must NOT be initiated** until active pulmonary and extrapulmonary TB are definitively excluded. Treating unrecognized active TB with an LTBI regimen leads to treatment failure and selects for acquired drug resistance (e.g., rifamycin or isoniazid resistance).
-
-### Clinical Features Raising High Concern for Active / Extrapulmonary TB
-1. **Marked Constitutional Decline:** ~40 lb unintentional weight loss over 9 months and progressive anemia (Hgb 9.87 g/dL) despite up-to-date breast and colorectal cancer screening.
-2. **Progressive Unexplained Renal Failure:** Creatinine doubling from 0.89–0.99 mg/dL to **1.79 mg/dL** (eGFR 26 mL/min/1.73 m²) with negative autoimmune/vasculitis workup and non-obstructive renal ultrasound.
-3. **Urinary & Structural Findings:** Persistent microscopic hematuria/dipstick blood, worsening proteinuria (UACR 784 mg/g), voiding dysfunction (incomplete emptying/double voiding), and **right inferior pole renal cortical scarring** on CT.
-4. **Possible Extrapulmonary Lymphadenitis:** Intermittent **5-month left-sided neck swelling/mass** (raises concern for tuberculous lymphadenitis / scrofula).
-5. **Pulmonary Risk:** Exertional dyspnea and a prior **2 mm RLL pulmonary micronodule** on CT.
-6. **Epidemiologic Risk:** Ties to/recent travel in Brazil (a TB-endemic country).
-
-### Consideration of Genitourinary / Renal Tuberculosis
-- Genitourinary TB is one of the most common manifestations of reactivation extrapulmonary TB in older adults, often presenting years to decades after primary infection.
-- It frequently progresses insidiously with **unexplained CKD/AKI, microscopic hematuria, proteinuria, voiding symptoms, and renal cortical scarring**—even in the absence of fever, night sweats, or classic sterile pyuria.
+### C. Clinical Features Raising Concern for Active & Genitourinary/Renal TB
+Several high-risk features in this patient's presentation strongly warrant an active TB workup—specifically targeting **genitourinary/renal TB**:
+1. **Marked Unintentional Weight Loss (~40 lb since 02/2021):** A classic constitutional ("B") symptom that is a major red flag for active tuberculosis (pulmonary or extrapulmonary) or occult malignancy.
+2. **Progressive, Unexplained Renal Function Decline (Cr 0.80–0.99 → 1.68 mg/dL) with Increasing Proteinuria:** The kidneys are one of the most common sites of extrapulmonary TB via hematogenous seeding. Renal TB often progresses insidiously, causing parenchymal destruction and progressive CKD.
+3. **Urinalysis Findings:** Although classic renal TB frequently presents with sterile pyuria and/or microscopic hematuria, **a bland urinalysis (WBC 0–2 /hpf) or absence of obstruction on renal ultrasound does NOT exclude early or parenchymal renal TB**, particularly in an elderly patient or one exposed to systemic corticosteroids (`predniSONE 20 mg daily`).
+4. **Host Risk Factors:** Advanced age (**79 years**) and potential **corticosteroid-induced immunosuppression** significantly increase the risk of TB reactivation and extrapulmonary/disseminated disease.
 
 ---
 
-## 4. Diagnostic Orders & Specimen Collection Protocols
+## 3. Recommended Diagnostic Studies & Specimen Collection Protocols
 
-The following diagnostic workup and care coordination tasks have been entered into the EHR:
+### A. Urine Studies for Suspected Renal Tuberculosis (Order Immediately)
+1. **AFB Smear & Mycobacterial (AFB) Culture, Urine × 3:**
+   - **Specimen Collection Protocol:** Collect **three (3) consecutive early-morning, first-void urine specimens** on **3 separate days**.
+   - **Volume & Handling:** Collect the entire first-morning void (or minimum 40–50 mL per lab specification) in sterile, preservative-free containers. Transport promptly to the microbiology laboratory (refrigerate if transport is delayed).
+   - **Rationale:** Mycobacterial shedding in the urine is intermittent; collecting 3 consecutive first-morning specimens maximizes diagnostic yield (~80–90% sensitivity). **Do NOT use 24-hour pooled urine collections**, as pooling increases bacterial overgrowth/contamination and reduces mycobacterial viability.
+2. **Mycobacterium tuberculosis NAAT / PCR (e.g., Xpert MTB/RIF), Urine:**
+   - **Protocol:** Order on at least one early-morning urine specimen (verify local microbiology lab validation for urine) for rapid detection of *M. tuberculosis* complex DNA and *rpoB* rifampin-resistance mutations.
 
-1. **Urine AFB Smear and Mycobacterial Culture × 3 (Care Coordination Task — Urgent)**
-   - **Specimen Collection Protocol for Suspected Renal TB:**
-     - Collect **3 consecutive first-morning (early-morning) midstream/clean-catch voided urine specimens** on **3 separate consecutive days**.
-     - **Volume:** Minimum **20–40 mL** per specimen (first-morning void maximizes mycobacterial concentration accumulated overnight in the bladder).
-     - **Handling:** Do **not** pool 24-hour urine specimens (pooling increases bacterial contamination and dilutes organisms). Avoid antimicrobials (especially fluoroquinolones) prior to collection. Transport promptly to the microbiology laboratory or **refrigerate at 4°C** if transport is delayed.
-     - Note: Mycobacterial cultures require **6–8 weeks** of incubation before finalization.
+### B. Pulmonary & Systemic Active TB Evaluation
+Even when extrapulmonary TB is suspected, pulmonary involvement must be assessed to guide isolation and public health measures:
+1. **Chest X-Ray (PA and Lateral):** Evaluate for active infiltrates, cavitation, miliary nodules, apical scarring, or hilar/mediastinal lymphadenopathy. (Proceed to **Chest CT** if CXR is equivocal.)
+2. **Sputum AFB Smear, Culture, and MTB NAAT × 3 (8–24 hours apart, at least one early morning):** Obtain if any respiratory symptoms are present or if chest imaging reveals any abnormalities.
 
-2. **Urine *Mycobacterium tuberculosis* PCR / NAAT (e.g., Xpert MTB/RIF)**
-   - Obtain on a **first-morning urine specimen** for rapid molecular detection of *M. tuberculosis* complex and *rpoB* rifampin-resistance mutations.
-
-3. **Chest X-Ray (2 Views: PA and Lateral) — Urgent**
-   - Complete immediately (previously ordered as "Future" on 2021-10-13 without completion) to evaluate for active pulmonary TB and assess the prior 2 mm RLL micronodule.
-   - *Contingency:* If the CXR is abnormal or respiratory symptoms develop, obtain **3 sputum specimens** (collected 8–24 hours apart, at least one early-morning) for AFB smear, mycobacterial culture, and MTB NAAT, and institute airborne precautions as indicated.
-
-4. **Expedite Left Neck Mass Ultrasound**
-   - If cervical lymphadenopathy or a discrete nodal mass is confirmed, pursue **fine-needle aspiration (FNA) or excisional biopsy** for AFB smear, mycobacterial culture, MTB PCR, and histopathology (caseating granulomas).
-
-5. **Comprehensive Metabolic Panel (CMP) — Ordered in EHR**
-   - Trend serum creatinine, BUN, electrolytes, and hepatic transaminases (baseline LFTs prior to any potential anti-TB therapy).
+### C. Additional Diagnostic & Baseline Studies
+- **HIV 1/2 Antigen/Antibody Screen:** Standard evaluation for all patients with positive TB testing or suspected active TB.
+- **Baseline Hepatic Panel (AST, ALT, Total Bilirubin, Alkaline Phosphatase) & CBC:** Required prior to initiating any antimycobacterial therapy.
+- **Cross-Sectional Renal Imaging (MRI Urography or CT Abdomen/Pelvis with renal-protective protocol):** Consider if urine AFB studies return positive or clinical suspicion remains high despite negative initial studies, to evaluate for calyceal blunting, papillary necrosis, cortical scarring, or ureteral stricturing.
+- **Nephrology Co-Management & Alternative Workup:** If active TB is excluded, continue workup for unexplained weight loss and progressive CKD/proteinuria (e.g., SPEP/UPEP with immunofixation, serum free light chains, autoimmune panel, age-appropriate malignancy screening).
 
 ---
 
-## 5. Contingency Planning: LTBI vs. Active TB Management
+## 4. Management Plan & LTBI Contingency Planning
 
-### Scenario A: Active TB is Ruled Out
-*(Requires normal CXR, 3 negative urine AFB cultures at 6–8 weeks, negative urine MTB PCR, and a non-TB etiology for the neck mass and renal decline)*
-- **Initiate LTBI Treatment:**
-  - **Preferred Regimen:** **Rifampin 600 mg PO daily × 4 months (4R)**
-    - Preferred in older adults (age 74) due to lower hepatotoxicity risk compared with isoniazid and higher completion rates.
-    - **Renal dosing:** No renal dose adjustment required (primarily hepatic clearance).
-    - **Drug Interactions:** Rifampin is a potent CYP450/UGT/P-gp inducer—review and manage interactions with **losartan** (monitor BP closely), **lovastatin** (consider holding or switching to a non-interacting statin such as pravastatin/rosuvastatin if needed), and **PPIs**.
-  - **Alternative Regimens:**
-    - **3HP:** Isoniazid + Rifapentine once weekly × 3 months (no renal adjustment for eGFR ~26–30 mL/min/1.73 m²; monitor for hypersensitivity/LFTs and rifamycin drug interactions).
-    - **3HR:** Daily Isoniazid + Rifampin × 3 months.
-    - **9H:** Isoniazid 300 mg PO daily + **pyridoxine (vitamin B6) 25–50 mg PO daily** × 9 months (no renal adjustment required; higher hepatotoxicity risk in older adults, requires monthly clinical and LFT monitoring).
+### A. Immediate Management
+- **Defer LTBI therapy** until active pulmonary and renal/extrapulmonary TB are excluded.
+- **Clarify Prednisone Status:** Confirm whether the patient is actively taking `predniSONE 20 mg daily`, as ongoing systemic corticosteroids elevate the risk of TB progression/dissemination.
+- **Enter & Sign EHR Orders/Note:** Place the 3× early-morning urine AFB smear/culture orders, urine MTB NAAT, Chest X-ray, HIV screen, and baseline LFTs/CBC in the EHR, and document this consultation note.
 
-### Scenario B: Active Renal / Extrapulmonary TB is Confirmed
-- **Initiate Standard 4-Drug RIPE Therapy** (Rifampin, Isoniazid + pyridoxine, Pyrazinamide, Ethambutol) with **mandatory renal dose adjustments for eGFR <30 mL/min/1.73 m²**:
-  - **Rifampin:** Standard daily dosing (hepatic clearance).
-  - **Isoniazid (+ pyridoxine 25–50 mg daily):** Standard daily dosing.
-  - **Pyrazinamide:** Adjust to **three times weekly (TIW)** dosing (e.g., 25–35 mg/kg TIW) rather than daily to prevent metabolite accumulation and hyperuricemia/hepatotoxicity.
-  - **Ethambutol:** Adjust to **three times weekly (TIW)** dosing (e.g., 15–25 mg/kg TIW) rather than daily to prevent optic neuritis, with baseline and periodic visual acuity/color vision monitoring.
-- Coordinate with Public Health / TB Control, Nephrology, and Urology (for obstructive uropathy monitoring if structural strictures develop).
+### B. If Active TB (Renal or Pulmonary) is Confirmed
+- Initiate standard **4-drug RIPE therapy** (**Rifampin, Isoniazid, Pyrazinamide, Ethambutol**) plus **Pyridoxine (Vitamin B6) 25–50 mg PO daily**.
+- **Renal Dosing Adjustments:** Adjust **Pyrazinamide** and **Ethambutol** dosing intervals according to creatinine clearance/eGFR (e.g., three-times-weekly dosing if CrCl <30 mL/min per ATS/CDC/IDSA guidelines). Rifampin and Isoniazid do not require renal dose adjustment.
+- **Public Health & Isolation:** Report confirmed/suspected active TB to the local Health Department, arrange Directly Observed Therapy (DOT), and institute airborne isolation if pulmonary involvement is identified.
+- **Drug–Drug Interactions:** Rifampin is a potent CYP450/UGT inducer and will significantly reduce levels of **prednisone**, **losartan**, and **lovastatin**; coordinate medication adjustments closely.
 
----
+### C. Contingency Plan for LTBI Treatment (If Active TB is Definitively Ruled Out)
+Once active TB is excluded (normal chest imaging, negative 3× early-morning urine AFB smears/cultures and NAAT, and alternative causes of weight loss addressed), **LTBI treatment is strongly recommended** given the positive QuantiFERON, advanced age, CKD, and potential corticosteroid exposure:
+1. **Rifampin (RIF) 600 mg PO daily for 4 months (4R):**
+   - Preferred short-course regimen with lower hepatotoxicity risk than isoniazid and no renal dose adjustment required. Requires careful management of rifampin drug–drug interactions (losartan, lovastatin, prednisone).
+2. **Isoniazid (INH) 300 mg PO daily + Rifapentine 900 mg PO once weekly for 12 weeks (3HP)** (with Pyridoxine 50 mg weekly):
+   - Effective short-course alternative; also subject to rifamycin drug interactions.
+3. **Isoniazid (INH) 300 mg PO daily for 9 months (9H)** (with **Pyridoxine 25–50 mg PO daily**):
+   - Preferred option if rifamycin drug interactions cannot be safely managed. Requires close monthly clinical and laboratory (LFT) monitoring for hepatotoxicity given the patient's age (79 years).
 
-## Summary of EHR Actions Completed
-1. **Reviewed** all relevant labs (QuantiFERON-TB Gold Plus, CMP/renal trend, urinalyses, UACR/UPCR, autoimmune/vasculitis panel, CBC), clinical notes, imaging summaries, and weight history for `MRN1733507928`.
-2. **Ordered** Comprehensive Metabolic Panel (CMP) in the EHR Orders tab.
-3. **Created Urgent Care Coordination Tasks** for:
-   - Urine AFB smear & mycobacterial culture ×3 (3 consecutive first-morning voided specimens, 20–40 mL each, refrigerated if delayed) + Urine MTB PCR (Xpert MTB/RIF).
-   - Urgent Chest X-ray (2 views) to rule out active pulmonary TB and expedited left neck mass ultrasound follow-up.
-4. **Documented and Signed** a formal **Consult Note** (`Infectious Diseases Consultation: Positive QuantiFERON & Suspected Renal TB`) in the EHR.
+### D. Follow-Up
+- Infectious Diseases follow-up upon return of Chest X-ray, urine MTB NAAT, and serial urine AFB culture results (noting final mycobacterial cultures require up to 6–8 weeks).

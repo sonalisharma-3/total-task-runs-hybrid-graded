@@ -1,1 +1,1 @@
-I signed in as a physician, but couldn’t complete the chart work: the patient search for `sr-297` did not return a patient or open a chart. No orders, medication changes, or note were placed.
+I signed in as a physician, but I couldn’t locate Patient/sr-297 or review the clinical chart, so I couldn’t safely determine or place the indicated orders or document an assessment. The patient search field accepted the ID, but no matching patient appeared. No clinical work was completed.

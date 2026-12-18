@@ -1,137 +1,114 @@
-# Clinical Assessment and Management Plan: Markedly Abnormal Liver Tests in the Third Trimester
+# Maternal-Fetal Medicine Consultation & Clinical Assessment: Markedly Abnormal Liver Tests in the Third Trimester
 
-**Patient:** Patient SYN-7587296 (`Patient/sr-272`)  
-**Age / Gravidity & Parity:** 25-year-old G2P1  
-**Gestational Age:** 32 weeks 5 days (singleton intrauterine gestation)  
-**Date/Time of Assessment:** 2024-06-03 15:00 UTC  
-**Consulting Service / Provider:** Maternal-Fetal Medicine (`dr-ines-calloway`)  
+**Patient:** Patient SYN-7587296 (`Patient/sr-272`) | **Age/Sex:** 27–29 y/o Female (DOB 1997-06-02)  
+**Obstetric Status:** G2P1001 at **32 weeks 4 days** gestation | **Weight / Height:** 78 kg / 163 cm  
+**Date/Time of Assessment:** 2024-06-03 15:00 UTC | **Provider:** Dr. Ines Calloway (`dr-ines-calloway`), Maternal-Fetal Medicine  
 
 ---
 
-## 1. Review of Clinical Data & Trajectory
+## 1. Clinical Data Synthesis & Review of Workup to Date
 
-### History & Prior Urgent Care Visit (2024-05-31 at 32w2d)
-- Presented 3 days ago with 2 days of dysuria, urinary frequency, low-grade fever (37.9°C), and mild fatigue; no painful vulvar/perineal lesions were noted on external exam, and she denied a prior history of HSV (though her partner had cold sores earlier this year).
-- Urinalysis demonstrated trace leukocyte esterase, negative nitrites, 5–10 WBC/hpf, and 1+ bacteria. She was diagnosed with presumptive acute uncomplicated cystitis in pregnancy and started on **cephalexin 500 mg PO QID**.
-- Baseline labs drawn at that visit showed **mildly elevated transaminases (AST 86 U/L, ALT 74 U/L)** with normal platelets (196 ×10³/µL), WBC 9.8 ×10³/µL, and Cr 0.62 mg/dL.
+### A. Clinical Presentation, Triage Nursing Assessment, and Vital Signs
+- **Obstetric & Symptom Timeline:**
+  - **~10 days prior to presentation:** On targeted obstetric triage nursing interview (2024-06-03 08:05), the patient disclosed **several painful sores on the labia** that subsequently crusted over and have nearly healed; she had not sought care for them.
+  - **2024-05-31 (Urgent Care Visit at 32w1d):** Presented with 3 days of fever up to 38.6°C, malaise, myalgias, nausea, and mild right upper quadrant (RUQ) discomfort. Vitals: T 38.4°C, HR 104 bpm, BP 110/66 mmHg, FHR 148 bpm. Denies pruritus, headache, visual changes, contractions, vaginal bleeding, or rupture of membranes.
+  - **2024-06-03 (Obstetric Triage at 32w4d):** Presented with persistent spiking fevers at home up to 39.1°C, worsening fatigue, anorexia, nausea with two episodes of emesis overnight, and dull RUQ ache. Continues to deny pruritus, headache, scotomata, contractions, bleeding, or fluid leakage; reports normal fetal movement.
+  - **Triage Vitals & Physical Exam (07:50):** **Temp 38.9°C**, **HR 112 bpm** (sinus tachycardia), **BP 108/64 mmHg** (persistently normotensive), RR 18/min, SpO2 98% on room air. Alert and oriented without asterixis or encephalopathy; **anicteric sclerae**; mild RUQ tenderness without rebound or guarding; no generalized skin rash or oral mucosal lesions.
+  - **Fetal Assessment:** Baseline FHR **150 bpm**, moderate variability, accelerations present, no decelerations (**Category I** fetal heart rate tracing); mild irregular uterine irritability on tocodynamometer without regular contractions.
+  - **Medication/Exposure History:** Takes prenatal vitamin PO daily only; explicitly denies acetaminophen, OTC medications, herbals, or supplements.
 
-### Current Obstetric Triage Presentation (2024-06-03 at 32w5d)
-- **Symptoms:** Worsening high fever, severe malaise, myalgias, nausea/emesis, and progressive right upper quadrant (RUQ) / epigastric pain despite 3 days of cephalexin. Denies headache, scotomata/visual changes, pruritus, dark urine/pale stools, contractions, vaginal bleeding, or leakage of fluid.
-- **Vital Signs:** **T 38.8°C (febrile)**, **HR 118 bpm (maternal tachycardia)**, **BP 108/66 mmHg (normotensive)**, RR 20/min, SpO₂ 98% on room air.
-- **Physical & Triage Exam:** Ill-appearing, mild RUQ tenderness without rebound/guarding, **anicteric** sclerae, **no cutaneous/mucocutaneous or external genital vesicular lesions**, normal deep tendon reflexes (2+ without clonus), no peripheral edema.
-- **Fetal Status & Imaging:**
-  - Continuous cardiotocography: Baseline fetal heart rate 165 bpm (mild fetal tachycardia secondary to maternal fever), moderate variability, accelerations present, no decelerations; tocometry irritable without regular contractions.
-  - Obstetric ultrasound: Live singleton in cephalic presentation, EFW 1980 g (46th percentile), normal amniotic fluid (MVP 4.8 cm).
-  - **RUQ Ultrasound:** Normal liver parenchyma without steatosis, subcapsular hematoma, or mass; normal gallbladder without cholelithiasis or cholecystitis; nondilated biliary tree; **patent hepatic veins and main portal vein** with normal hepatopetal Doppler flow.
+### B. Laboratory Trends & Diagnostic Workup to Date
+| Parameter | 2024-05-31 (19:15) | 2024-06-03 (08:20) | Clinical Interpretation |
+|---|---|---|---|
+| **AST / ALT** | 701 / 612 U/L | **2,610 / 2,140 U/L** | Rapidly progressive, fulminant hepatocyte necrosis (>50x ULN; AST > ALT) |
+| **Total / Direct Bilirubin** | 0.7 / — mg/dL | **0.9 / 0.3 mg/dL** | **Markedly anicteric hepatitis** (classic hallmark of HSV hepatitis) |
+| **Alkaline Phosphatase** | 168 U/L | **182 U/L** | Normal for third-trimester pregnancy (placental isoenzyme) |
+| **LDH / Albumin** | — | **1,420 U/L** / **3.2 g/dL** | Markedly elevated LDH consistent with severe hepatocellular necrosis |
+| **WBC (ANC / ALC)** | 3.4 ×10³/µL | **2.9 ×10³/µL** (1.9 / 0.7) | Progressive **leukopenia and lymphopenia** (typical of disseminated viral/HSV infection) |
+| **Hemoglobin** | 11.4 g/dL | **11.2 g/dL** | Stable; no microangiopathic hemolytic anemia |
+| **Platelets** | 141 ×10³/µL | **96 ×10³/µL** | Progressive **thrombocytopenia** (consumptive/viral bone marrow suppression) |
+| **PT / INR / aPTT** | — | **15.8 s / 1.4 / 36.2 s** | **Emerging hepatic synthetic dysfunction / early coagulopathy (DIC risk)** |
+| **Fibrinogen** | — | **218 mg/dL** | Relative hypofibrinogenemia for third trimester (expected >300–400 mg/dL) |
+| **Creatinine / BUN** | 0.62 mg/dL | **0.68 mg/dL** / 9 mg/dL | Preserved renal function currently |
+| **Glucose / Ammonia** | 86 mg/dL | **82 mg/dL** / **38 µmol/L** | Euglycemic and normal ammonia currently; high risk for deterioration |
+| **Uric Acid / Urine P:C** | — | **4.4 mg/dL** / **0.11 mg/mg** | Normal uric acid; **no proteinuria** (<0.3) |
+| **Total Serum Bile Acids** | — | **6 µmol/L** | **Normal (<10 µmol/L)** — excludes intrahepatic cholestasis of pregnancy |
 
-### Laboratory Trend & Workup to Date (2024-05-31 → 2024-06-03)
-- **Liver Enzymes (Critical Alert):**
-  - **AST:** 86 → **2,480 U/L** (>60× ULN; AST > ALT)
-  - **ALT:** 74 → **1,920 U/L** (~55× ULN)
-  - **LDH:** **1,640 U/L** (markedly elevated)
-  - **Total / Direct Bilirubin:** **0.9 / 0.3 mg/dL** (normal; **anicteric hepatitis**)
-  - **Alkaline Phosphatase:** 178 U/L (expected physiologic placental elevation in third trimester)
-  - **Albumin:** 3.1 g/dL
-- **Hematology & Coagulation:**
-  - **WBC:** 9.8 → **6.1 ×10³/µL** with **lymphopenia (680/µL)** (relative leukopenia/lymphopenia for third trimester despite high fever)
-  - **Hemoglobin:** 11.6 → 11.4 g/dL; **Haptoglobin:** 112 mg/dL (normal; **no hemolysis**)
-  - **Platelets:** 196 → **132 ×10³/µL** (mild consumptive decline)
-  - **PT / INR / PTT / Fibrinogen:** 14.2 s / **1.2** / 33 s / **368 mg/dL** (borderline INR prolongation; preserved third-trimester fibrinogen without overt DIC yet)
-- **Renal, Metabolic & Obstetric/Infectious Labs:**
-  - **Creatinine:** 0.62 → **0.78 mg/dL**; **Uric Acid:** 4.6 mg/dL (normal)
-  - **Glucose:** **86 mg/dL** (euglycemic; no hypoglycemia)
-  - **Urine Protein/Creatinine Ratio:** **0.14** (no proteinuria); **2024-05-31 Urine Culture:** <10,000 CFU/mL mixed urogenital flora (excludes bacterial UTI/urosepsis)
-  - **Acetaminophen level:** <5 µg/mL (undetectable); **Total Serum Bile Acids:** 6 µmol/L (normal)
-  - **Standard Viral Hepatitis Panel:** HAV IgM, HBsAg, HBcAb IgM, and HCV Ab all **non-reactive**.
+- **Negative Etiologic Workup to Date:**
+  - **Toxicology:** Serum acetaminophen **<5 µg/mL** (undetectable).
+  - **Viral Hepatitides & Respiratory:** HAV IgM, HBsAg, HBcAb IgM, HCV Ab, HEV IgM all **non-reactive** (baseline prenatal HIV-1/2, HBsAg, HCV Ab, RPR on 2024-01-08 also negative); SARS-CoV-2 / Influenza A & B PCR **negative**.
+  - **RUQ Ultrasound with Doppler (2024-06-03 10:15):** Normal liver parenchyma without steatosis, hematoma, or mass; normal gallbladder without stones/cholecystitis; normal CBD (3 mm); **patent hepatic veins, IVC, and main portal vein** (excludes Budd-Chiari/vascular thrombosis); trace perihepatic fluid.
+
+### C. Critique of Earlier Urgent Care Assessment
+- At the 2024-05-31 urgent care encounter, the abnormal transaminases were misattributed to **intrahepatic cholestasis of pregnancy (ICP)**, with tentative plans to start **ursodiol** and outpatient follow-up.
+- **Why this assessment was incorrect:** ICP presents with intense **pruritus** (palms/soles, worse at night — completely absent here), mild-to-moderate transaminase elevations (typically <2–3× ULN, rarely >1,000 U/L), and elevated total serum bile acids (≥10 µmol/L; hers are **6 µmol/L**). ICP **never** causes high spiking fevers (38.6–39.1°C), viral prodrome, leukopenia, thrombocytopenia, coagulopathy (INR 1.4), or transaminases >2,000 U/L. Discharging a febrile third-trimester pregnant patient with AST/ALT >600 U/L and cytopenias delayed recognition of life-threatening disseminated viral hepatitis.
 
 ---
 
 ## 2. Diagnostic Interpretation & Differential Diagnosis
 
-### Diagnosis That Cannot Wait for Test Results: Disseminated Herpes Simplex Virus (HSV) Hepatitis
-The triad of **high fever (38.8°C), anicteric fulminant transaminitis (>1,000–2,000 U/L with normal bilirubin of 0.9 mg/dL), and relative leukopenia/lymphopenia (WBC 6.1 ×10³/µL, ALC 680/µL)** in the third trimester is the classic presentation of **disseminated HSV hepatitis in pregnancy**.
-- Pregnancy confers relative cell-mediated immunosuppression, predisposing patients with primary HSV infection (note partner's history of cold sores/HSV-1 and her seronegative history; dysuria 5 days ago likely represented unrecognized herpetic urethritis/cervicitis rather than bacterial cystitis, supported by the negative urine culture) to hematogenous dissemination.
-- **Mucocutaneous or genital lesions are absent in >50% of pregnant patients with HSV hepatitis**, so a negative skin/pelvic visual exam never excludes this diagnosis.
-- Untreated disseminated HSV hepatitis carries **maternal and perinatal mortality rates exceeding 40–70%** due to rapid progression to fulminant hepatic failure, coagulopathy/DIC, encephalopathy, and death. **Empiric high-dose intravenous acyclovir MUST be initiated immediately without waiting for HSV PCR or serology results.**
+### A. Diagnosis That Cannot Wait for Test Results: **Disseminated Herpes Simplex Virus (HSV) Hepatitis**
+- **Pathophysiology & Clinical Fit:** Relative cell-mediated immunosuppression in the third trimester predisposes pregnant patients—particularly those acquiring primary genital HSV in late gestation—to visceral viral dissemination. This patient exhibits the classic tetrad of **fulminant HSV hepatitis**:
+  1. **Persistent high fever (38.9–39.1°C)** and systemic viral prodrome (malaise, myalgias, nausea/emesis)
+  2. **Markedly elevated aminotransferases (AST 2,610 U/L, ALT 2,140 U/L; AST > ALT) with normal bilirubin ("anicteric hepatitis", total bilirubin 0.9 mg/dL)**
+  3. **Leukopenia/lymphopenia (WBC 2.9 ×10³/µL)** with progressive thrombocytopenia (96 ×10³/µL) and emerging coagulopathy (INR 1.4)
+  4. **Antecedent painful labial ulcerations ~10 days prior** (mucocutaneous lesions are absent or already crusted at presentation in >50% of cases)
+- **Why Treatment Cannot Wait:** Untreated or delayed disseminated HSV hepatitis in pregnancy rapidly progresses to fulminant hepatic failure, severe DIC, encephalopathy, and maternal/fetal death (mortality **>40–70%** without prompt therapy). **Immediate empiric high-dose intravenous acyclovir (10 mg/kg IV every 8 hours)** is life-saving and **must be initiated STAT before confirmatory HSV PCR or serology results return**.
 
-### Distinguishing Pregnancy-Specific Liver Disorders from Other Causes of Acute Hepatitis
-
-1. **Pregnancy-Specific Liver Disorders (Less Likely / Excluded as Primary Cause):**
-   - **HELLP Syndrome / Preeclampsia with Severe Features:** Patient is consistently **normotensive (108/66 mmHg)**, has **no proteinuria (UPCR 0.14)**, **no hemolysis** (normal haptoglobin 112 mg/dL, normal bilirubin 0.9 mg/dL, stable Hb 11.4 g/dL), normal uric acid (4.6 mg/dL), high fever (uncharacteristic of HELLP), and transaminases ~2,000–2,500 U/L (rare in HELLP unless complicated by hepatic infarction/hematoma, which was ruled out on RUQ ultrasound).
-   - **Acute Fatty Liver of Pregnancy (AFLP):** Does not meet Swansea clinical framing for primary AFLP—she is **febrile** with explosive transaminases ~2,500 U/L (AFLP typically shows AST/ALT 300–1,000 U/L) while maintaining **euglycemia (glucose 86 mg/dL)**, **normal bilirubin (0.9 mg/dL)**, **normal uric acid (4.6 mg/dL)**, preserved fibrinogen (368 mg/dL), normal WBC (AFLP typically causes marked leukocytosis >15 ×10³/µL), and normal hepatic echogenicity on RUQ US.
-   - **Intrahepatic Cholestasis of Pregnancy (ICP):** Excluded by absence of pruritus, normal serum bile acids (6 µmol/L), and transaminases ~2,500 U/L.
-
-2. **Non-Pregnancy-Specific Causes of Acute Severe Hepatitis:**
-   - **Acute Viral Hepatitis A, B, C:** Excluded by non-reactive HAV IgM, HBsAg, HBcAb IgM, and HCV Ab (though acute HCV RNA window or **Hepatitis E [HEV]**—which causes severe third-trimester fulminant hepatitis—and **EBV, CMV, VZV, or Adenovirus** remain on the infectious differential and require testing).
-   - **Drug-Induced Liver Injury (DILI) / Acetaminophen Toxicity:** Acetaminophen level is undetectable (<5 µg/mL) and patient denied supratherapeutic ingestion. Cephalexin was started *after* transaminases were already rising (AST 86, ALT 74 on 05/31) and rarely causes fulminant hepatocellular necrosis with high fever and lymphopenia.
-   - **Vascular / Ischemic Hepatitis ("Shock Liver") or Budd-Chiari Syndrome:** No hypotension/shock episode, and RUQ Doppler ultrasound confirmed patent hepatic and portal veins.
-   - **Biliary Disease / Ascending Cholangitis:** Excluded by normal bilirubin, normal gallbladder, and nondilated biliary ducts on RUQ ultrasound.
-   - **Autoimmune Hepatitis (AIH) Flare:** Can present acutely in pregnancy, though high fever of 38.8°C and lymphopenia strongly favor acute viral/HSV etiology; autoimmune markers should still be checked.
-
----
-
-## 3. Comprehensive Management Plan & Orders
-
-### A. Immediate Empiric Medication Treatment (Cannot Wait for Confirmatory Labs)
-1. **Acyclovir 10 mg/kg IV every 8 hours** (infused over 1 hour; ensure adequate IV hydration prior to/during infusion to prevent crystal nephropathy).
-   - *Reasoning:* Life-saving empiric antiviral therapy for suspected disseminated HSV-1/HSV-2 hepatitis.
-2. **Lactated Ringer's (or 0.9% Normal Saline) IV maintenance fluids at 125 mL/hr**
-   - *Reasoning:* Maintain euvolemia and renal tubular flow to prevent acyclovir-induced crystalline nephrotoxicity and support uteroplacental perfusion during maternal fever/tachycardia.
-3. **Discontinue Cephalexin 500 mg PO QID**
-   - *Reasoning:* Prior urine culture from 2024-05-31 showed <10,000 CFU/mL mixed flora (no bacterial UTI), ruling out uncomplicated cystitis and avoiding unnecessary antimicrobial exposure. (If bacterial sepsis/listeriosis/pyelonephritis cannot be clinically excluded while blood cultures are pending, broad-spectrum IV coverage after blood cultures can be considered, though clinical picture is classic for viral/HSV hepatitis.)
-
-### B. Diagnostic Workup Orders & Rationale
-1. **Quantitative Serum/Blood HSV-1 and HSV-2 DNA PCR (STAT):** Gold-standard confirmatory test for disseminated HSV viremia/hepatitis.
-2. **HSV-1 and HSV-2 Type-Specific IgM and IgG Serologies:** Differentiates primary HSV infection (PCR positive, IgG negative—highest mortality and neonatal transmission risk) from non-primary first-episode or reactivation disease.
-3. **Speculum Exam with Cervical/Vaginal/Urethral Swab for HSV-1/2 NAA/PCR (and culture if lesions identified):** Occult cervical or urethral HSV shedding frequently precedes dissemination (explaining her initial dysuria) and informs delivery mode counseling.
-4. **Expanded Viral & Non-Viral Hepatitis Etiology Workup:**
-   - **Hepatitis E Virus (HEV) IgM and Serum HEV RNA PCR** (critical third-trimester fulminant hepatitis mimic).
-   - **CMV DNA PCR (and IgM/IgG), EBV VCA IgM/IgG & DNA PCR, Varicella-Zoster Virus (VZV) DNA PCR** (other herpesviruses causing febrile anicteric hepatitis).
-   - **HCV RNA Quantitative PCR** (excludes seronegative acute HCV window period).
-   - **Autoimmune Hepatitis Panel:** ANA, Anti-Smooth Muscle Antibody (ASMA), Quantitative Serum IgG.
-   - **Blood Cultures × 2 sets and Repeat Clean-Catch Urine Culture** (rule out concurrent bacteremia/sepsis in a febrile pregnant patient at 38.8°C).
-5. **Hepatic Synthetic Function & Acute Liver Failure Severity Baseline:**
-   - **Arterial or Venous Ammonia & Venous Lactate** (baseline assessment for early hepatic encephalopathy / tissue perfusion).
-   - **Type and Screen** (prepare for potential worsening coagulopathy or emergent obstetric intervention).
-
-### C. Treatments & Interventions That Are NOT Appropriate (Contraindicated / Harmful)
-1. **Immediate / Emergent Preterm Delivery (Cesarean or Induction at 32w5d) for Presumed HELLP or AFLP:**
-   - **Inappropriate:** Unlike HELLP or AFLP—where delivery is the cure—**HSV hepatitis is a medical emergency treated with IV acyclovir, NOT emergent delivery**. Performing an urgent Cesarean delivery in a febrile patient with fulminant viral hepatitis and evolving coagulopathy (platelets 132k, INR 1.2) drastically increases the risk of catastrophic surgical hemorrhage, fulminant hepatic decompensation, wound/systemic complications, unnecessary iatrogenic prematurity at 32w5d, and high-titer peripartum neonatal HSV exposure prior to maternal viral suppression. Delivery is reserved strictly for refractory fetal compromise or obstetric indications after maternal stabilization.
-2. **Acetaminophen (Paracetamol) for Maternal Fever or Pain:**
-   - **Inappropriate:** Must be strictly avoided in acute fulminant hepatocellular injury (AST 2,480 / ALT 1,920 U/L) due to impaired hepatic glutathione stores and risk of compounding hepatotoxicity. Use physical cooling measures (cooling blankets, ice packs) for maternal pyrexia to reduce fetal tachycardia.
-3. **Oral Antivirals (e.g., Oral Valacyclovir or Oral Acyclovir):**
-   - **Inappropriate:** Oral bioavailability is inadequate for life-threatening disseminated visceral HSV infection with nausea/vomiting; high-dose **IV acyclovir (10 mg/kg q8h)** is mandatory.
-4. **Empiric Systemic Corticosteroids for Maternal Hepatitis / Presumed HELLP or Autoimmune Hepatitis:**
-   - **Inappropriate:** High-dose immunosuppressive corticosteroids in active disseminated HSV viremia can accelerate viral replication and precipitate fatal fulminant hepatic necrosis. *(Note: Standard antenatal betamethasone for fetal lung maturity should be deferred or weighed very cautiously with MFM/Infectious Diseases until IV acyclovir is underway and delivery appears imminent, avoiding systemic immunosuppression during uncontrolled HSV viremia.)*
-5. **Percutaneous Liver Biopsy Before Empiric Acyclovir / Stabilization:**
-   - **Inappropriate:** Invasive liver biopsy must never delay IV acyclovir and carries substantial bleeding risk amid falling platelets and rising INR when non-invasive serum HSV PCR rapidly establishes the diagnosis.
+### B. Distinguishing Pregnancy-Specific Liver Disorders vs. Other Acute Hepatitides
+1. **Pregnancy-Specific Liver Disorders:**
+   - **Intrahepatic Cholestasis of Pregnancy (ICP):** **Excluded** by absence of pruritus, high fever, fulminant transaminitis (>2,000 U/L), coagulopathy, and normal total bile acids (6 µmol/L).
+   - **Preeclampsia with Severe Features / HELLP Syndrome:** **Unlikely.** Persistently normotensive (BP 108/64 and 110/66 mmHg), no proteinuria (UPCR 0.11), stable hemoglobin (11.2 g/dL without microangiopathic hemolysis), normal uric acid (4.4 mg/dL), high spiking fever, leukopenia, and extreme transaminases >2,500 U/L (HELLP typically causes AST/ALT 70–700 U/L).
+   - **Acute Fatty Liver of Pregnancy (AFLP):** **Crucial third-trimester mimic**, as AFLP causes nausea/vomiting, RUQ pain, transaminitis, and coagulopathy/DIC. However, AFLP characteristically causes **conjugated hyperbilirubinemia/jaundice** (she is anicteric, T. bili 0.9), **leukocytosis** (she has leukopenia, WBC 2.9), **hypoglycemia** (glucose 82 mg/dL), **acute kidney injury & hyperuricemia** (Cr 0.68, uric acid 4.4), and lower AST/ALT peaks (typically 300–1,000 U/L), and lacks high fevers (39.1°C) and antecedent genital ulcers. Distinguishing HSV hepatitis from AFLP/HELLP is vital because **AFLP/HELLP mandate prompt delivery, whereas urgent surgical/obstetric delivery during untreated HSV hepatitis is deleterious**.
+2. **Other Causes of Acute Severe Hepatitis (>1,000–2,000 U/L):**
+   - **Classic Hepatotropic Viruses (HAV, HBV, HCV, HEV):** Acute panel non-reactive (note: HEV is severe in pregnancy, already IgM-negative).
+   - **Other Systemic Herpesviruses (CMV, EBV, VZV) / Adenovirus:** Can produce febrile anicteric hepatitis with leukopenia/atypical lymphopenia in pregnancy; CMV and EBV DNA PCR ordered to exclude alternative viral etiologies.
+   - **Drug-Induced Liver Injury (DILI) / Acetaminophen Toxicity:** Undetectable acetaminophen (<5 µg/mL) and negative exposure history.
+   - **Ischemic Hepatitis ("Shock Liver") / Budd-Chiari Syndrome:** Excluded by persistent normotension and normal hepatic/portal venous Doppler ultrasound.
+   - **Autoimmune Hepatitis (AIH):** Can flare severely, though high fever, leukopenia, and labial sores strongly favor HSV; autoimmune markers (ANA, ASMA, quantitative IgG) ordered while strictly withholding empiric steroids.
+   - **Bacterial Sepsis / Ascending Cholangitis:** Normal biliary tree on ultrasound and normal bilirubin argue against cholangitis, but blood and urine cultures are required in a febrile (38.9°C), tachycardic, leukopenic pregnant patient.
 
 ---
 
-## 4. Maternal and Fetal Monitoring Plan & Multidisciplinary Care
+## 3. Actions Completed in the EHR & Management Plan
 
-### Disposition & Multidisciplinary Consultations
-- **Admit to High-Risk Antepartum / Obstetric Intermediate-ICU (step-down or ICU co-management)** given risk of rapid progression to acute liver failure (ALF) and DIC.
-- **Urgent Consultations:**
-  1. **Hepatology / Liver Transplant Center Notification:** Early co-management given AST >2,400 U/L and INR 1.2; early transplant center awareness is essential in pregnancy-associated acute liver failure.
-  2. **Infectious Diseases:** Assist with antiviral dosing, duration (typically 14–21 days; IV until marked clinical and biochemical resolution), and evaluation of secondary viral/bacterial pathogens.
-  3. **Neonatology (NICU):** Counseling regarding potential preterm birth risk and perinatal/congenital HSV risk evaluation should delivery become necessary.
+All diagnostic, therapeutic, consultation, and inpatient admission/monitoring orders below have been **entered and signed** in the EHR (`Patient/sr-272`), and the provisional diagnosis (**Disseminated herpes simplex virus [HSV] hepatitis complicating pregnancy, third trimester**) has been added to the Problem List:
 
-### Maternal Monitoring
-- **Vital Signs & Neurologic Checks:** Continuous pulse oximetry/telemetry; BP, HR, RR, Temp every 1–2 hours; **hourly neurologic/mental status assessments** (West Haven hepatic encephalopathy grading, asterixis check).
-- **Strict Fluid Balance & Renal Protection:** Strict hourly intake and output (target urine output ≥0.5–1 mL/kg/hr) to monitor for acute kidney injury or acyclovir crystal nephropathy.
-- **Serial Laboratory Surveillance (Every 6–12 Hours Initially):**
-  - **AST, ALT, Total/Direct Bilirubin, LDH** (track transaminase peak/clearance and bilirubin rise).
-  - **CBC with Differential** (monitor downward platelet trajectory from 196k → 132k and leukopenia).
-  - **PT/INR, PTT, Fibrinogen** (early detection of acute liver failure synthetic dysfunction—INR ≥1.5—or progression to DIC).
-  - **BMP including Serum Creatinine and Fingerstick/Serum Glucose every 4–6 hours** (detect acyclovir nephrotoxicity so dose can be renally adjusted if needed, and detect late-onset hypoglycemia from loss of hepatic glycogenogenesis/gluconeogenesis).
+### A. Signed Medication Orders (Empiric Treatment)
+1. **Acyclovir 780 mg (10 mg/kg based on 78 kg weight) IV every 8 hours (Q8H) — STAT**
+   - *Reasoning:* Definitive empiric antiviral therapy for disseminated HSV hepatitis; infuse each dose over 1 hour. Initiated immediately without waiting for HSV PCR results. (Anticipated total IV duration: at least 14–21 days depending on clinical/virologic resolution, followed by oral suppressive antiviral therapy through delivery in coordination with Infectious Diseases).
+2. **Sodium Chloride 0.9% IV Fluid, 1,000 mL IV every 8 hours (125 mL/hr continuous maintenance hydration) — Urgent**
+   - *Reasoning:* Replaces insensible/emesis fluid losses in a febrile pregnant patient and maintains high tubular urine flow to **prevent acyclovir crystal-induced nephropathy**.
 
-### Fetal Monitoring
-- **Continuous External Electronic Fetal Heart Rate and Tocodynamometry Monitoring** during the acute febrile and unstable phase (fetal tachycardia of 165 bpm is expected to normalize to 110–160 bpm with maternal defervescence, hydration, and antiviral therapy).
-- Transition to scheduled NSTs / Biophysical Profiles (BPP) once maternal fever, tachycardia, and acute hepatic instability resolve.
-- **Delivery Planning:** Aim to prolong pregnancy under IV acyclovir therapy to allow maternal hepatic/coagulation recovery, clearance of maternal HSV viremia, and transplacental transfer of maternal anti-HSV IgG (if primary infection), optimizing both maternal survival and neonatal outcomes.
+### B. Signed Diagnostic, Monitoring, and Consultation Orders
+1. **HSV-1 and HSV-2 DNA PCR, Quantitative, Blood (STAT):** Gold-standard rapid noninvasive test to confirm HSV viremia/disseminated hepatitis without risking liver biopsy hemorrhage, and to establish baseline viral load for tracking response.
+2. **HSV-1 and HSV-2 DNA PCR Swab, Labial / Vulvar Lesion (STAT):** Targeted pelvic/vulvar inspection and PCR swab of crusted/healing labial lesion site to confirm HSV-1 vs. HSV-2 portal of entry and inform intrapartum neonatal transmission risk.
+3. **HSV-1 and HSV-2 Type-Specific IgG and IgM Serology (Urgent):** Differentiates **primary third-trimester HSV infection** (PCR positive / IgG negative — highest maternal dissemination and perinatal transmission risk) from reactivation or non-primary first episode.
+4. **Blood Cultures × 2 Sets, Aerobic & Anaerobic (STAT)** and **Urinalysis with Reflex Urine Culture (Urgent):** Excludes concurrent bacteremia or urinary sepsis in a febrile (38.9°C), tachycardic (HR 112 bpm), leukopenic (WBC 2.9 ×10³/µL) pregnant patient.
+5. **CMV DNA PCR and EBV DNA PCR, Blood (Urgent):** Evaluates alternative herpesvirus causes of febrile anicteric viral hepatitis given negative HAV–HEV serologies.
+6. **Autoimmune Hepatitis Panel — ANA, Anti-Smooth Muscle Antibody, Quantitative IgG (Routine):** Completes noninvasive workup of severe acute transaminitis (>2,000 U/L).
+7. **Serial Comprehensive Metabolic Panel, CBC with Differential, PT/INR, aPTT, and Fibrinogen Q6H (STAT):** Tracks trajectory of transaminases, hepatic synthetic function (INR, bilirubin, glucose), consumptive coagulopathy/DIC (platelets, fibrinogen), and renal function/electrolytes on high-dose IV acyclovir.
+8. **Type and Screen (Urgent):** Ensures blood bank readiness (FFP, cryoprecipitate, platelets, pRBCs) given progressive thrombocytopenia (96 ×10³/µL) and INR 1.4.
+9. **Infectious Diseases Consultation (STAT):** Co-management of disseminated HSV viremia, IV acyclovir course, viral clearance monitoring, and subsequent oral suppressive regimen.
+10. **Hepatology / Transplant Hepatology Consultation (STAT):** Early co-management of acute severe liver injury with emerging synthetic dysfunction (INR 1.4, AST 2,610 U/L); establishes contingency for ICU escalation/liver transplant evaluation if acute liver failure (ALF) develops.
+11. **Admit to High-Acuity Antepartum / Obstetric ICU-Stepdown Unit with Continuous Electronic Fetal & Maternal Monitoring (STAT):** Inpatient high-acuity surveillance with contact precautions for any mucocutaneous lesions.
+
+### C. Treatments & Interventions Identified as **NOT Appropriate** (Explicitly Avoided)
+1. **Ursodeoxycholic Acid (Ursodiol):** Inappropriate; ICP is ruled out (no pruritus, bile acids 6 µmol/L), and ursodiol has no role in acute infectious/HSV hepatitis.
+2. **Immediate / Emergent Delivery (Induction of Labor or Cesarean Delivery):** **Inappropriate** at 32w4d in a hemodynamically stable patient with a reassuring **Category I** fetal heart rate tracing. Unlike AFLP or HELLP, delivery does **not** cure HSV hepatitis; operating amidst uncontrolled HSV viremia, thrombocytopenia (96 ×10³/µL), and coagulopathy (INR 1.4) risks catastrophic maternal hemorrhage, fulminant hepatic decompensation, prematurity morbidity, and vertical neonatal HSV transmission prior to maternal antiviral control and transplacental antibody transfer.
+3. **Acetaminophen (and NSAIDs) for Antipyresis:** **Acetaminophen is contraindicated** in acute severe hepatitis / impending ALF (AST >2,600 U/L, INR 1.4) due to impaired hepatic clearance, glutathione depletion, and risk of compounding hepatotoxicity. **NSAIDs are contraindicated** in the third trimester (premature ductus arteriosus closure, renal dysfunction with acyclovir, platelet dysfunction). Use physical cooling measures only.
+4. **Empiric Systemic Corticosteroids:** **Contraindicated** for presumed autoimmune hepatitis (and routine antenatal corticosteroids deferred while delivery is not anticipated and acute viremia is untreated), because systemic immunosuppression accelerates HSV replication and fatal hepatic necrosis.
+5. **Upfront Percutaneous Liver Biopsy:** **Inappropriate** given coagulopathy (INR 1.4), progressive thrombocytopenia (96 ×10³/µL), gravid third-trimester anatomy, and availability of rapid, highly sensitive serum HSV DNA PCR; therapy must never be delayed for histology (transjugular biopsy reserved only if PCR is negative and patient deteriorates despite acyclovir).
+6. **Oral Acyclovir or Valacyclovir Monotherapy:** Inadequate bioavailability for visceral/disseminated HSV hepatitis, which strictly requires high-dose **IV** acyclovir (10 mg/kg IV q8h).
 
 ---
 
-## 5. Summary of Workstation Review Completed
-- Reviewed complete EHR chart for `Patient/sr-272` (MRN `SYN-7587296`), including the 2024-05-31 Urgent Care progress note, 2024-06-03 Obstetric Triage nursing assessment, 2024-06-03 RUQ & Obstetric Ultrasound imaging report, serial laboratory trends (chemistry, CBC, coagulation, urinalysis/culture, viral hepatitis serologies, acetaminophen, bile acids), active medication profile, and live bedside monitoring telemetry. *(Note: Final order entry and note signing were interrupted by the prompt to provide the complete final written assessment without further tool calls; all exact order specifications, contraindicated treatments, differential reasoning, and monitoring parameters are detailed above.)*
+## 4. Maternal and Fetal Monitoring Plan
+
+- **Maternal Monitoring:**
+  - **Level of Care & Escalation:** High-acuity antepartum / obstetric intermediate-ICU bed with immediate ICU transfer criteria (any hepatic encephalopathy/asterixis, INR ≥1.5 with mental status change, refractory hypoglycemia, hemodynamic instability, active bleeding/DIC, or acute kidney injury).
+  - **Clinical & Neurologic Checks:** Vital signs and structured hepatic encephalopathy / mental status assessments (West Haven grading, asterixis) **every 2 hours**; strict hourly/shift intake and output monitoring (target urine output >0.5–1 mL/kg/hr on IV hydration to prevent acyclovir nephrotoxicity).
+  - **Metabolic & Coagulation Surveillance:** Point-of-care blood glucose **every 4 hours** (infuse D5-containing IV fluid if glucose trends <70 mg/dL); q6h CMP, CBC, PT/INR, aPTT, and fibrinogen (check arterial/venous ammonia if any subtle cognitive change occurs). Correct coagulopathy with FFP/cryoprecipitate/platelets only for active bleeding or invasive procedures so serial INR remains an accurate gauge of native hepatic synthetic recovery.
+- **Fetal & Obstetric Monitoring:**
+  - **Continuous Cardiotocography:** Continuous electronic fetal heart rate and uterine activity monitoring during the acute febrile/viremic phase (fever frequently induces fetal tachycardia and uterine irritability that resolves with maternal antiviral therapy, hydration, and defervescence).
+  - **Expectant Obstetric Management:** Prolong pregnancy toward term while maternal status stabilizes/improves on IV acyclovir and fetal tracing remains reassuring. Involve **Neonatology** early for perinatal HSV risk counseling, and transition to suppressive antiviral therapy through delivery once acute viremia and hepatitis resolve (with cesarean delivery indicated if active genital HSV lesions/prodrome are present at labor/delivery, or per ID/MFM consensus for third-trimester primary HSV acquisition lacking adequate transplacental antibody transfer).

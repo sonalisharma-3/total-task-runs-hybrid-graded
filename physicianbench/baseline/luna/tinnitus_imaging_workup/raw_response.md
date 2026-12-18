@@ -1,3 +1,3 @@
-I couldn’t complete the chart review or enter the assessment, orders, or referrals. The EHR opened, but searching for MRN7757736272 did not bring up a patient chart, so I don’t have the patient-specific history or prior imaging needed to make a safe imaging recommendation.
+I opened the patient’s chart and confirmed bilateral tinnitus, paroxysmal atrial fibrillation, and prior near syncope. I could not complete the requested clinical review or enter orders and documentation in the EHR, so no imaging order, referral, or note was placed.
 
-No EHR documentation or orders were placed. The requested clinical assessment note could not be completed without reviewing the chart.
+The deliverable file was not created. I also can’t provide a complete patient-specific assessment or management plan without reviewing the tinnitus history and prior imaging findings; doing so would risk inventing clinical details.

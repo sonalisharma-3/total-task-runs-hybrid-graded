@@ -1,3 +1,1 @@
-I signed in as a physician, but the patient search did not return a chart, so I could not review the clinical history or safely place patient-specific orders. No orders or note were submitted, and I could not mark the inbox item done.
-
-The EHR dashboard’s inbox counter showed zero. Please check that the correct patient and inbox item are available in this branch, then I can continue.
+I signed in as a physician, but couldn’t complete the chart review: the patient search for `sr-305` returned no visible result, and I couldn’t access Patient/sr-305’s history or inbox item. No orders or note were placed.

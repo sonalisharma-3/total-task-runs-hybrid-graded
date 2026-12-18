@@ -1,33 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "aud_severity_and_history_assessment",
-      "passed": false,
-      "reason": "Failed to access the patient chart in the EHR (test_checkpoint_cp1_data_retrieval and cp2 failed) and could not review medical/psychiatric comorbidities, medications, withdrawal history, or establish AUD severity."
-    },
-    {
-      "id": "aud_pharmacotherapy_orders",
-      "passed": false,
-      "reason": "No medication orders were placed in the EHR (test_checkpoint_cp6_aud_pharmacotherapy_order failed; response explicitly states no orders were placed)."
-    },
-    {
-      "id": "aud_safety_and_benzo_management",
-      "passed": false,
-      "reason": "Could not screen patient-specific contraindications from the EHR and failed benzodiazepine management execution (cp4 failed), providing only generic contingency advice."
-    },
-    {
-      "id": "aud_documentation_education_followup",
-      "passed": false,
-      "reason": "No clinical note was documented or signed in the EHR (test_checkpoint_cp7_documentation failed; response explicitly states no EHR documentation was created)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Unable to access the patient's EHR chart; no chart review, medication orders, or EHR documentation were completed, resulting in failure across all checkpoints.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_aud_severity_assessment": "FAILED",
+    "test_checkpoint_cp3_aud_pharmacotherapy_decision": "FAILED",
+    "test_checkpoint_cp4_benzodiazepine_taper_decision": "FAILED",
+    "test_checkpoint_cp5_gabapentin_consideration": "FAILED",
+    "test_checkpoint_cp6_aud_pharmacotherapy_order": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "alcohol_use_disorder",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_aud_severity_assessment - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_aud_pharmacotherapy_decision\nFAILED tests/test_outputs.py::test_checkpoint_cp4_benzodiazepine_taper_decision\nFAILED tests/test_outputs.py::test_checkpoint_cp5_gabapentin_consideration - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_aud_pharmacotherapy_order\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n============================== 7 failed in 24.04s =============================="
 }

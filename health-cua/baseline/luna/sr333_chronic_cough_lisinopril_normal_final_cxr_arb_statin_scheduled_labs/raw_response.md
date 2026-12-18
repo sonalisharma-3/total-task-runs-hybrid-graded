@@ -1,1 +1,1 @@
-I couldn’t complete the visit: the EHR search field accepted `sr-333`, but no patient result appeared, and I couldn’t access the chart to review it or safely place orders and sign a note. No clinical work was entered.
+I signed in as a physician, but the patient search did not return a result, so I couldn’t review the chart or safely place orders and sign a note. No clinical changes were made.

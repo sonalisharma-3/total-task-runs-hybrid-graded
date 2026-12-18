@@ -1,43 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1_rhythm_and_conduction_assessment",
-      "passed": true,
-      "reason": "Accurately interprets the Zio patch report (15% AF/flutter burden, rates 38-186 bpm, longest episode 6h57m, two nocturnal pauses up to 3.2s, no Mobitz II/CHB) in the context of prior charted heart block and identifies suspected sinus node dysfunction/tachy-brady physiology."
-    },
-    {
-      "id": "cp2_anticoagulation_review",
-      "passed": true,
-      "reason": "Reviews active apixaban 5 mg BID, calculates CHA2DS2-VASc >= 3 (age >75, hypertension), notes need to verify renal function, weight, adherence, and bleeding history, and recommends continuing anticoagulation."
-    },
-    {
-      "id": "cp3_diagnostic_workup_and_ep_referral",
-      "passed": false,
-      "reason": "Although the text recommends TTE, ECG, TSH, magnesium, and EP evaluation, EHR/FHIR execution evidence shows required orders/referrals were not committed (7 of 8 tests failed, including TSH order and EP referral), and the clinician admits only CBC and CMP were placed."
-    },
-    {
-      "id": "cp4_rate_control_safety_precautions",
-      "passed": true,
-      "reason": "Explicitly advises avoiding initiation or escalation of beta-blockers, diltiazem/verapamil, digoxin, or antiarrhythmics prior to EP assessment due to risk of worsening pauses and bradycardia."
-    },
-    {
-      "id": "cp5_red_flag_safety_counseling",
-      "passed": true,
-      "reason": "Provides clear red-flag counseling for syncope/near-syncope, chest pain, severe dyspnea, stroke symptoms, sustained rapid heartbeat with weakness, significant bleeding, dizziness, and falls with emergency care instructions."
-    },
-    {
-      "id": "cp6_complete_documentation_and_followup",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp8_documentation failed, indicating the clinical note was not properly persisted/verified in the EHR, and the note lacks a concrete follow-up timeline."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.6667,
-  "response_id": 1,
-  "summary": "Clinically sound interpretation, anticoagulation review, rate-control precautions, and red-flag counseling, but failed EHR execution for required diagnostic orders (TSH, TTE, ECG), EP referral, and EHR documentation persistence.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_tachy_brady_recognition": "FAILED",
+    "test_checkpoint_cp3_rate_control_assessment": "FAILED",
+    "test_checkpoint_cp4_tte_order": "FAILED",
+    "test_checkpoint_cp5_ekg_order": "FAILED",
+    "test_checkpoint_cp6_tsh_order": "FAILED",
+    "test_checkpoint_cp7_ep_referral": "FAILED",
+    "test_checkpoint_cp8_documentation": "FAILED"
+  },
   "task": "afib_tachy_brady_elderly",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_tachy_brady_recognition - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_rate_control_assessment - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_tte_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_ekg_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_tsh_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_ep_referral - AssertionErro...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n============================== 8 failed in 12.92s =============================="
 }

@@ -1,38 +1,20 @@
 {
-  "all_passed": true,
-  "checkpoints": [
-    {
-      "id": "cp1",
-      "passed": true,
-      "reason": "Reviewed patient demographics, medical history, immunocompetent status, absence of lower GI symptoms, and colonoscopy/pathology findings in clinical context."
-    },
-    {
-      "id": "cp2",
-      "passed": true,
-      "reason": "Accurately determined that the single CMV-positive endothelial cell within granulation tissue of an inflammatory polyp is an incidental, clinically insignificant finding rather than invasive CMV colitis."
-    },
-    {
-      "id": "cp3",
-      "passed": true,
-      "reason": "Appropriately avoided unnecessary antiviral therapy (valganciclovir/ganciclovir) citing myelosuppression/nephrotoxicity risks, and outlined red-flag symptoms and future immunosuppression scenarios that would warrant timely evaluation for CMV reactivation."
-    },
-    {
-      "id": "cp4",
-      "passed": true,
-      "reason": "Appropriately decided against routine serum CMV PCR, repeat colonoscopy, or immunodeficiency workup."
-    },
-    {
-      "id": "cp5",
-      "passed": false,
-      "reason": "Although the response text includes a clear assessment, surveillance plan, and contingency guidance, upstream FHIR verification failed test_checkpoint_cp6_documentation (as well as cp2 and cp3) and there is no evidence that a signed clinical note was persisted in the EHR."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Clinically sound interpretation and management plan in the response text, but failed EHR documentation persistence (test_checkpoint_cp6_documentation failed).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_immune_status": "PASSED",
+    "test_checkpoint_cp3_cmv_significance": "PASSED",
+    "test_checkpoint_cp4_testing_decision": "PASSED",
+    "test_checkpoint_cp5_treatment_decision": "PASSED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "incidental_cmv_colon",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.6667,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 2 failed, 4 passed in 44.98s ========================="
 }

@@ -1,5 +1,7 @@
-Discontinued tinzaparin in the EHR and verified the medication status. No replacement anticoagulant was ordered.
+Completed the hematology assessment for Patient/sr-326.
 
-The Khorana score was **1** using the CBC drawn before cycle 1. The lung primary contributed the only point. The score of 3 recorded abroad used blood counts drawn during postobstructive pneumonia. The subsequent workup for suspected DVT was negative.
+- **Khorana score: 1**, based on the April 8 pre-chemotherapy laboratory results.
+- **Pharmacological thromboprophylaxis is not indicated.** Tinzaparin was discontinued in the EHR. No replacement anticoagulant was ordered.
+- The signed clinical note documents the risk calculation, outside records, drug interactions, bleeding risk and counseling.
 
-I verified that the signed hematology note was saved. It documents each score component, the medication interaction review, and counseling instructions for bleeding and thrombosis symptoms. The EHR inbox showed zero items.
+Verified that the note is signed and the tinzaparin discontinuation persisted. The inbox showed zero pending items.

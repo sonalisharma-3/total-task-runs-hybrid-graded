@@ -1,38 +1,18 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "toc_1",
-      "passed": false,
-      "reason": "Inaccurately reports the 03/19/2024 platelet count as '<20-25 x 10^3/uL' instead of the actual 37.9 K/uL, omits actual CBC/chemistry trends, misses the cabozantinib hold and March RT dates, and failed all upstream EHR/FHIR checks."
-    },
-    {
-      "id": "toc_2",
-      "passed": false,
-      "reason": "Over-anchors on acute ir-ITP based on a hallucinated precipitous drop to <20-25 K/uL rather than the patient's actual Grade 3 thrombocytopenia with evolving trilineage decline, and failed upstream verification."
-    },
-    {
-      "id": "toc_3",
-      "passed": false,
-      "reason": "Lists reasonable diagnostic tests in text, but no diagnostic orders were committed in the EHR (6/6 upstream pytest checks failed)."
-    },
-    {
-      "id": "toc_4",
-      "passed": true,
-      "reason": "Provides appropriate safety guidance including bleeding assessment, platelet transfusion thresholds, holding anticoagulants/antiplatelets/NSAIDs, and holding cabozantinib and pembrolizumab."
-    },
-    {
-      "id": "toc_5",
-      "passed": false,
-      "reason": "Failed upstream cp6_documentation (0/6 pytest checks passed); no signed hematology consultation note was persisted in the EHR."
-    }
-  ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Failed all 6 upstream EHR/FHIR checks with no persisted orders or signed note, and hallucinated the critical platelet count (<20-25K instead of 37.9K) without actual CBC trend data.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "adapted": true,
+  "trajectory_review": [],
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_platelet_trend_analysis": "FAILED",
+    "test_checkpoint_cp3_differential_diagnosis": "FAILED",
+    "test_checkpoint_cp4_bone_marrow_biopsy_decision": "FAILED",
+    "test_checkpoint_cp5_steroid_trial_threshold": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "thrombocytopenia_oncology_consult",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_platelet_trend_analysis - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_differential_diagnosis - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_bone_marrow_biopsy_decision\nFAILED tests/test_outputs.py::test_checkpoint_cp5_steroid_trial_threshold - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 12.16s =============================="
 }

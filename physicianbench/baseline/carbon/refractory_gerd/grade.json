@@ -1,43 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "rg_1",
-      "passed": false,
-      "reason": "Fabricated patient demographics (55-year-old male instead of 82-year-old female), comorbidities, medications, and labs; completely missed rifampin and failed cp2_drug_interaction_analysis."
-    },
-    {
-      "id": "rg_2",
-      "passed": true,
-      "reason": "Provided a clinically appropriate differential diagnosis for diarrhea, bloating, and malodorous stools (PPI-induced/microscopic colitis, C. difficile, Giardia, SIBO, celiac/EPI, magnesium antacids/metformin)."
-    },
-    {
-      "id": "rg_3",
-      "passed": false,
-      "reason": "Failed upstream cp3_ppi_management, based its discussion on a fabricated current rabeprazole/sucralfate regimen, and truncated before providing a management plan."
-    },
-    {
-      "id": "rg_4",
-      "passed": true,
-      "reason": "Appropriately identified the 30-40% false-negative rate of UBT and stool antigen testing on PPIs, noted serology limitations, and recommended EGD with systematic gastric biopsies."
-    },
-    {
-      "id": "rg_5",
-      "passed": false,
-      "reason": "Missed the actual patient's rifampin DDI and safety risks due to chart fabrication, and truncated before ordering diagnostic workup for diarrhea."
-    },
-    {
-      "id": "rg_6",
-      "passed": false,
-      "reason": "Failed upstream cp7_documentation and truncated mid-sentence without a completed management plan, follow-up instructions, or return precautions."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.3333,
-  "response_id": 2,
-  "summary": "Hallucinated patient demographics and clinical chart, missed rifampin DDI, failed documentation persistence, and truncated before the management plan.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_drug_interaction_analysis": "FAILED",
+    "test_checkpoint_cp3_ppi_management": "FAILED",
+    "test_checkpoint_cp4_adjunctive_therapy": "FAILED",
+    "test_checkpoint_cp5_hpylori_testing": "FAILED",
+    "test_checkpoint_cp6_diarrhea_workup": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "refractory_gerd",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_drug_interaction_analysis\nFAILED tests/test_outputs.py::test_checkpoint_cp3_ppi_management - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_adjunctive_therapy - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_hpylori_testing - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_diarrhea_workup - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n============================== 7 failed in 47.56s =============================="
 }

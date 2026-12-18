@@ -1,32 +1,15 @@
-### Clinical Assessment & Management Plan: Endocrinology E-Consult (Patient SYN-3255009 / `Patient/sr-317`)
+I have completed the endocrinology e-consult review, orders, and clinical documentation for **Patient SYN-3255009 (`Patient/sr-317`)**:
 
-#### 1. Clinical History & Etiology Review
-* **Etiology / Type of Hypothyroidism:** **Central (secondary) hypothyroidism** due to panhypopituitarism following transsphenoidal resection of a non-functioning pituitary macroadenoma in June 2021 (per September 20, 2021 Endocrinology clinic note). Concurrent pituitary hormone replacement includes physiological hydrocortisone (15 mg QAM, 5 mg at 15:00) for secondary adrenal insufficiency; patient is also on atorvastatin 20 mg daily and vitamin D3 1000 IU daily.
-* **Thyroid Function Tests Over Time:**
-  * **2023-11-20:** Free T4 **1.28 ng/dL** (reference range: 0.80–1.80 ng/dL; optimal upper-half target), TSH 0.14 mIU/L (weight 89 kg; stable on levothyroxine 100 mcg PO daily).
-  * **2024-05-28:** Free T4 **0.74 ng/dL** (Low; reference range: 0.80–1.80 ng/dL), TSH 0.18 mIU/L (reference range: 0.40–4.50 mIU/L).
-* **Current Symptoms & Exam:** The patient reports progressive fatigue, cold intolerance, mild constipation, and a **3 kg weight gain** over the past 3–4 months (89 kg to 92 kg), with mild bradycardia (HR 58 bpm).
-* **Adherence & Interfering Medications:** Telephone follow-up (2024-05-30) confirmed strict adherence to levothyroxine 100 mcg every morning on an empty stomach with water 45–60 minutes before breakfast/coffee, no missed doses, and **no interfering medications or supplements** (specifically no calcium, iron, multivitamins, antacids/PPIs, bile acid sequestrants, or biotin). Adrenal replacement (hydrocortisone) is stable and consistently taken prior to morning levothyroxine adjustment, ruling out unreplaced adrenal insufficiency prior to thyroid titration.
+1. **Clinical History & Etiology Review**
+   - **Type & Cause of Hypothyroidism**: Postoperative **central (secondary) hypothyroidism** (along with **secondary adrenal insufficiency**, stably replaced on daily maintenance hydrocortisone) following transsphenoidal resection of a nonfunctioning pituitary macroadenoma in August 2021 (`2021-09-20` endocrinology follow-up note).
+   - **Thyroid Function Trends & Symptoms**: On levothyroxine 100 mcg daily, morning pre-dose **Free T4** fell from **1.02 ng/dL** (`2023-11-20`, lower half of `0.8–1.8 ng/dL` reference range) to **0.74 ng/dL** (`2024-05-28`, below the reference range), while **TSH** remained suppressed (`0.08 -> 0.06 mIU/L`). The patient developed progressive fatigue, cold intolerance, dry skin, mild constipation, ~3 kg weight gain (`89 -> 92 kg`), bradycardia (`HR 58 bpm`), and hypercholesterolemia (`236 mg/dL`).
+   - **Adherence & Interfering Agents**: Confirmed consistent daily fasting administration 45–60 minutes before breakfast/coffee (`≤1` missed tablet in the past month), proper blood draw timing prior to the morning levothyroxine tablet, and no interfering medications or supplements (no calcium, iron, multivitamins, PPIs/antacids, bile acid sequestrants, soy, or biotin).
 
----
+2. **Assessment & Titration Strategy**
+   - **Guiding Test**: **Free T4 (FT4)** drawn prior to the morning levothyroxine dose—**not TSH**—must guide titration in central hypothyroidism, targeting the **upper half of the reference range (`1.3–1.8 ng/dL`)**. Decreasing levothyroxine in response to the suppressed TSH would worsen hypothyroidism.
+   - **Dose Change**: **Increase levothyroxine by +25 mcg/day from 100 mcg PO daily to 125 mcg PO daily** (`~1.36 mcg/kg/day` for 92 kg). Because secondary adrenal insufficiency is already stably replaced with maintenance hydrocortisone (with normal serum sodium `137 mmol/L` and no symptoms of hypocortisolism), increasing levothyroxine is safe.
 
-#### 2. Assessment & Titration Rationale
-* **Guiding Thyroid Test:** **Serum Free T4 (FT4)** must be used exclusively to guide levothyroxine titration. Because the patient has **central hypothyroidism**, pituitary TSH secretion is impaired and unreliable—a low/suppressed TSH (0.18 mIU/L) does **not** indicate over-replacement or subclinical hyperthyroidism, as mistakenly suspected in primary care.
-* **Target Range:** Per Pituitary/Endocrinology guidelines and the patient's established post-operative care plan, the therapeutic goal in central hypothyroidism is to maintain **Free T4 in the upper half of the laboratory reference range (~1.3–1.7 ng/dL)** (drawn prior to the morning levothyroxine dose).
-* **Direction and Size of Dose Change:** **Increase** levothyroxine dose (do **not** decrease). The patient is clinically and biochemically under-replaced (FT4 dropped from 1.28 ng/dL to 0.74 ng/dL, accompanied by classic hypothyroid symptoms, bradycardia, and weight gain to 92 kg; weight-based full replacement in central hypothyroidism is ~1.6 mcg/kg/day ≈ 145–150 mcg/day). Increasing levothyroxine by **25 mcg/day**—from **100 mcg daily to 125 mcg PO once daily** (or 125–137 mcg daily step-up; **125 mcg PO daily** is the standard safe 25 mcg incremental titration step in a 62-year-old adult to restore FT4 into the upper-normal 1.3–1.7 ng/dL target without precipitating tachyarrhythmias or excessive cortisol clearance)—is clinically indicated.
-* **Order Alert Considerations:** In EHR clinical decision support, increasing levothyroxine in the presence of a low TSH (0.18 mIU/L) commonly triggers a low-TSH / over-replacement medication alert (and potential duplicate therapy warning against the existing 100 mcg order, plus hydrocortisone interaction check). Any low-TSH alert should be **overridden/proceeded past** because TSH is invalid in central hypothyroidism, while confirming hydrocortisone coverage remains active (to prevent adrenal crisis as thyroid hormone clearance of cortisol increases) and discontinuing/replacing the prior 100 mcg dose.
-
----
-
-#### 3. Summary of Actions Completed & Management Plan
-* **Chart Review Completed:** Reviewed all historical and recent clinical notes (2021-09-20 Endocrinology note, 2024-05-28 Primary Care progress note, 2024-05-30 Primary Care RN telephone encounter), serial laboratory results, active medications, vitals/weight trends, and active problem list in the EHR (`Patient/sr-317`). *(Note: Session ended prior to submitting signed orders/note into the EHR interface.)*
-* **Recommended Medication Order:**
-  * **Levothyroxine 125 mcg PO once daily** (increase from 100 mcg daily; discontinue prior 100 mcg prescription).
-  * **Administration instructions:** Take on an empty stomach with water 30–60 minutes before breakfast/coffee and separate by at least 4 hours from any future calcium, iron, or antacid supplements. Continue maintenance **hydrocortisone (15 mg QAM, 5 mg at 15:00)** without interruption; monitor for any symptoms of relative adrenal insufficiency following levothyroxine dose increase.
-* **Recommended Follow-up Laboratory Order & Schedule:**
-  * **Order:** **Serum Free T4 (FT4)** (do *not* order TSH for dose titration).
-  * **Scheduled Date:** **6–8 weeks** after initiating the 125 mcg dose—specifically target **2024-07-15 to 2024-07-29** (e.g., **2024-07-15**, 6 weeks from current date 2024-06-03).
-  * **Blood Draw Timing Instruction:** Have blood drawn in the morning **prior to taking that day's levothyroxine dose** to avoid transient post-absorptive FT4 elevation.
-* **Follow-up Plan:**
-  * Reassess clinical symptoms (fatigue, cold intolerance, constipation, weight, heart rate) and repeat pre-dose Free T4 in 6–8 weeks.
-  * If repeat Free T4 remains below the upper half of the reference range (<1.3 ng/dL) and symptoms persist, further titrate levothyroxine upward to **137 mcg or 150 mcg PO daily**.
+3. **Signed Orders & Documentation Persisted in the EHR**
+   - **Medication Orders**: Discontinued/stopped the prior `Levothyroxine sodium 100 MCG Oral Tablet` order to avoid duplicate therapy and placed a signed order for **Levothyroxine 125 mcg PO once daily** (`125 mcg by mouth once daily on an empty stomach 45-60 minutes before breakfast`).
+   - **Follow-up Laboratory Order**: Placed a signed order for **Free T4 (thyroxine, free; LOINC 3024-7)** scheduled in **6 weeks (`2024-07-15`)**, to be drawn in the morning prior to taking that day's levothyroxine dose.
+   - **Signed Clinical Note**: Documented and finalized (`final`) an Endocrinology E-Consult Note (`Consult note (11488-4)`) detailing the central hypothyroidism etiology, Free T4–guided titration strategy, rationale for increasing levothyroxine to 125 mcg daily, adrenal replacement safety assessment, and 6-week follow-up plan.

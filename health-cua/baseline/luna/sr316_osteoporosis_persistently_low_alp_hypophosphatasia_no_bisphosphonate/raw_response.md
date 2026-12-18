@@ -1,1 +1,1 @@
-I signed in as a physician, but couldn’t complete the chart work: the patient search for `sr-316` produced no results or other navigation, and the EHR remained on the dashboard. I wasn’t able to review the clinical data, place orders, write a note, or mark the inbox item done.
+I signed in as a physician, but the patient search did not return a chart, so I couldn’t review the clinical data or safely place orders and document an assessment. No clinical work was completed, and I couldn’t mark the inbox item done.

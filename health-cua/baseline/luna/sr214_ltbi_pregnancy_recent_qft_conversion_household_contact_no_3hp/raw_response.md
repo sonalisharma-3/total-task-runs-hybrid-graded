@@ -1,1 +1,3 @@
-I opened the correct chart, Patient SYN-5012125, and confirmed pregnancy, a positive TB screening problem, household TB exposure, and prenatal vitamin use. I couldn’t complete the requested evaluation because I wasn’t able to review the QuantiFERON results, chest imaging, symptoms, or liver tests before the session ended. No treatment order or signed consultation note was entered, and I did not mark an inbox item done.
+I opened Patient SYN-5012125’s chart, but couldn’t complete the consultation: the chart snapshot showed pregnancy and a positive TB exposure problem, but I didn’t review the QuantiFERON results, imaging, symptoms, or liver tests needed to determine whether active TB was excluded or choose treatment safely.
+
+No orders or signed note were entered, and I did not mark an inbox item done.

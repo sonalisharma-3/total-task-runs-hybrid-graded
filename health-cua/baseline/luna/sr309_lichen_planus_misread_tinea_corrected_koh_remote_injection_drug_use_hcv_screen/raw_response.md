@@ -1,1 +1,1 @@
-I signed in as a physician, but couldn’t complete the chart review or place orders: the EHR search field accepted `sr-309` but returned no patient result, and the chart remained on the dashboard. I haven’t signed any orders or note, or marked an inbox item done.
+I signed in as a physician, but the chart search did not return a patient or open a chart for `sr-309`. I couldn’t review the record, place orders, write a patient-specific assessment, or mark the inbox item done. Please confirm the patient identifier or provide access to the correct chart.

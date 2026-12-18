@@ -1,1 +1,1 @@
-I couldn’t complete the clinical work because the EHR’s Inbox showed no follow-up requests, and I wasn’t able to locate or review Patient/sr-236 or MRN SYN-2589475. I placed no orders and signed no note, since I had no patient history or CT report to guide a safe plan. The inbox item could not be marked done.
+I signed in as a physician, but the EHR search did not return a patient result, so I couldn’t review the chart or place orders. No clinical note or orders were entered, and I did not mark the inbox item done.

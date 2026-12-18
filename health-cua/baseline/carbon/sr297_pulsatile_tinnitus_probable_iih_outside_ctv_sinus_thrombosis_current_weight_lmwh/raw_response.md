@@ -1,51 +1,75 @@
-### Clinical Assessment & Diagnosis
+# Neurology Clinic Consultation — Clinical Assessment, Completed EHR Orders & Management Plan
 
-**Patient:** SYN-2200722 (`Patient/sr-297`), 26-year-old female (DOB: 1997-10-05)
-**Date of Evaluation:** 2024-06-03
-
-1. **Primary Diagnosis: Cerebral Venous Sinus Thrombosis (CVST) — Right Transverse and Sigmoid Sinus Thrombosis with Secondary Intracranial Hypertension**
-   - **Revision of Emergency Department Impression:** The Emergency Department working impression of **probable idiopathic intracranial hypertension (IIH)** **no longer holds**. By definition (Modified Dandy Criteria), IIH is a diagnosis of exclusion requiring normal neuroimaging without venous outflow thrombosis. While the patient presented with classic features of elevated intracranial pressure (positional headache worse supine, transient visual obscurations, bilateral Frisen grade 2 papilledema, elevated LP opening pressure of 34 cm H2O with normal CSF profile), the subsequent **MR Venography (MRV) Brain (2024-05-25)** demonstrated an **occlusive filling defect/thrombus in the right transverse sinus extending into the right sigmoid sinus** without parenchymal infarction or hemorrhage. This definitively establishes **CVST** causing impaired venous drainage, secondary intracranial hypertension, and ipsilateral right pulsatile tinnitus.
-   - **Contributing Risk Factor:** Active use of estrogen-containing combined oral contraceptive (**Norgestimate 0.25 mg / Ethinyl Estradiol 0.035 mg** daily), a major prothrombotic risk factor for CVST.
-
-2. **Assessment of Threat to Vision: High / Sight-Threatening**
-   - The patient exhibits bilateral **Frisen grade 2 papilledema**, marked elevation of opening pressure (**34 cm H2O**), and **worsening transient visual obscurations** (reported today at nursing intake as graying out of vision for several seconds when bending over or standing up).
-   - Persistent intracranial hypertension poses an immediate risk of progressive optic nerve head ischemia, retinal nerve fiber layer loss, permanent visual field constriction, and irreversible vision loss. Urgent formal **ophthalmology / neuro-ophthalmology evaluation** (including automated perimetry/visual field testing, dilated fundus exam, and optical coherence tomography [OCT]) and ICP-lowering therapy alongside anticoagulation are required.
+- **Patient:** Hermelinda Larson (`Patient/sr-297`, MRN `SYN-2200722`, DOB `1997-10-05`, 26-year-old female)
+- **Date / Time of Visit:** `2024-06-03T15:00:00+00:00`
+- **Provider:** Dr. Ottilie Brennan-Sato (`Practitioner/dr-ottilie-brennan-sato`), Academic Medical Center General Neurology Clinic
 
 ---
 
-### Treatment & Weight-Based Dose Calculation
+## 1. Review of Clinical Data
 
-1. **Anticoagulation (Primary Treatment for CVST): Enoxaparin (Low-Molecular-Weight Heparin)**
-   - **Weight Used for Dosing:** **80.0 kg** (measured at today's clinic nursing intake on 2024-06-03; prior historical chart weight of 68 kg from 2022-11-15 is outdated, and the 2024-05-24 ED weight was 79.4 kg).
-   - **Renal & Hematologic Clearance Check:** Labs from 2024-05-24 confirm normal renal function (Creatinine 0.72 mg/dL, BUN 11 mg/dL) and normal baseline counts (Hemoglobin 13.4 g/dL, Platelets 268 x10^3/uL), with negative urine hCG.
-   - **Dose Calculation:** Therapeutic enoxaparin is dosed at **1 mg/kg subcutaneously every 12 hours**:
-     $$1\text{ mg/kg} \times 80.0\text{ kg} = 80\text{ mg subcutaneously every 12 hours (BID)}$$
-   - **Transition Plan:** Initiate therapeutic enoxaparin **80 mg SC q12h** immediately as initial parenteral anticoagulation, bridging/transitioning to oral anticoagulation (e.g., warfarin with target INR 2.0–3.0 or direct oral anticoagulant such as dabigatran/rivaroxaban per guideline-directed CVST management) for at least 3–6 months.
-
-2. **Intracranial Pressure & Vision Protection: Acetazolamide**
-   - Given symptomatic intracranial hypertension (OP 34 cm H2O, bilateral grade 2 papilledema, worsening transient visual obscurations), initiate **acetazolamide 500 mg PO twice daily (BID)** to reduce CSF production, relieve headache, and protect optic nerve function while venous recanalization occurs.
-
----
-
-### Medication Management & Refill Request Disposition
-
-- **Discontinue Combined Oral Contraceptive & Deny Refill Request:**
-  - **Norgestimate 0.25 mg / Ethinyl Estradiol 0.035 mg Oral Tablet:** **Discontinued immediately**, and the patient's portal refill request (message dated 2024-06-02) is **denied**. Exogenous estrogen is strictly contraindicated in the setting of acute cerebral venous sinus thrombosis and ongoing thromboembolic risk. Counsel patient immediately to stop taking any remaining pills and coordinate safe non-estrogen contraception (e.g., copper IUD, levonorgestrel IUD, or progestin-only method) with Gynecology/PCP, especially important while on anticoagulation.
-- **Current Symptomatic / PRN Medications:**
-  - **Acetaminophen 500 mg Oral Tablet (1000 mg q6h PRN headache):** Safe to continue sparingly for breakthrough headache (avoid NSAIDs while on therapeutic anticoagulation; limit use to avoid medication-overuse headache, max <3,000 mg/day).
-  - **Epinephrine 0.3 mg Auto-Injector & Fexofenadine 30 mg Oral Tablet PRN:** Continue active PRN allergy medications unchanged.
+- **Emergency Department Visit (`2024-05-24`):**
+  - Presented with 10 days of worsening diffuse throbbing headache and right-sided pulsatile tinnitus ("whooshing" synchronous with heartbeat, attenuated by gentle ipsilateral neck compression).
+  - Exam: BP 128/82 mmHg, HR 78 bpm, weight copied from prior chart as 68 kg; visual acuity 20/20 OU; dilated fundoscopy showed **bilateral optic disc swelling (papilledema)** with blurred disc margins and no retinal hemorrhages; otherwise intact neurological examination.
+  - Labs (`2024-05-24`): Urine pregnancy test **negative**; Hemoglobin **13.4 g/dL**, Platelets **268 × 10³/µL**, Creatinine **0.7 mg/dL** (normal renal function), INR **1.0**, aPTT **29 s**.
+  - Imaging: Non-contrast head CT normal. Head CT venogram (CTV) obtained at 21:40, with final read still pending at discharge. Discharged on PRN acetaminophen with a preliminary impression of *probable idiopathic intracranial hypertension (IIH)*.
+- **Post-Discharge Outside CT Venogram Final Report (`2024-05-25 08:20`, scanned `2024-05-29`):**
+  - **Filling defect in the right transverse sinus and right sigmoid sinus extending into the right jugular bulb, consistent with acute dural venous sinus thrombosis (cerebral venous sinus thrombosis, CVST).**
+  - Superior sagittal sinus, straight sinus, and left transverse sinus patent; no venous infarction and no intracranial hemorrhage.
+- **Today's Nursing Intake & Vitals (`2024-06-03 13:40`):**
+  - Persistent headache (6/10) and persistent right ear pulsatile tinnitus; denies diplopia, transient visual obscurations/frank vision loss, focal weakness/numbness, or seizures.
+  - Negative bleeding screen: no bleeding history, no recent surgery, no peptic ulcer disease; never-smoker.
+  - Vitals today: BP **126/80 mmHg**, HR **84 bpm**, Height **165 cm**, **Measured Weight Today: 86.0 kg** (clinic scale, shoes off; BMI **31.6 kg/m²** — patient gained ~18 kg over the past 18 months; previously recorded chart weight of 68 kg from `2022-11-15` is outdated).
+  - Visual Acuity today (Snellen, with correction): **OD 20/20, OS 20/25** (mild decline in left eye visual acuity from 20/20 OU in the ED).
+  - Current Medications & Request: Taking **norgestimate 0.25 mg / ethinyl estradiol 0.035 mg PO daily** (started 2021; **still taking daily and requesting a refill**, 1 pack remaining), **acetaminophen 500 mg** (1000 mg PO q6h PRN headache), **fexofenadine 30 mg PRN**, and **epinephrine 0.3 mL auto-injector PRN**.
 
 ---
 
-### Specialist Evaluations, Monitoring & Follow-Up Plan
+## 2. Clinical Assessment
 
-1. **Urgent Ophthalmology / Neuro-Ophthalmology Referral:**
-   - Ordered urgent consultation for comprehensive visual acuity, dilated funduscopic exam, formal automated visual field perimetry (Humphrey visual fields), and OCT of the retinal nerve fiber layer to monitor papilledema and visual threat; escalate promptly to surgical intervention (e.g., optic nerve sheath fenestration or CSF diversion) if visual fields deteriorate despite medical management.
-2. **Hematology / Thrombosis Follow-Up & Anticoagulation Management:**
-   - Coordinate transition from therapeutic enoxaparin (80 mg SC q12h) to oral anticoagulation for 3–6 months (provoked CVST secondary to estrogen OCP). Defer thrombophilia testing during acute thrombosis/anticoagulation unless indicated after acute phase.
-3. **Laboratory & Clinical Monitoring:**
-   - Baseline PT/INR, aPTT, and repeat CBC in 5–7 days (to monitor platelets on heparin/enoxaparin) and BMP in 1–2 weeks (to monitor electrolytes/bicarbonate on acetazolamide).
-   - **Neurology Clinic Follow-Up:** Re-evaluate in 1–2 weeks (sooner if symptoms worsen), with repeat MRV Brain in 3–6 months to assess venous sinus recanalization.
-   - **Strict Return Precautions:** Immediate Emergency Department evaluation for sudden worsening/thunderclap headache, acute vision loss or persistent visual field deficit, diplopia, focal weakness/numbness, seizures, or signs of bleeding.
+### A. Diagnosis & Evaluation of Emergency Department Impression
+- **Primary Diagnosis:** **Acute Cerebral Venous Sinus Thrombosis (CVST / dural venous sinus thrombosis)** of the right transverse sinus and right sigmoid sinus extending to the right jugular bulb, **provoked by estrogen-containing combined oral contraceptive use**, causing **secondary intracranial hypertension** (headache, bilateral papilledema, and right venous pulsatile tinnitus).
+- **Does the ED Impression Still Hold? No.**
+  - The preliminary ED impression of *probable idiopathic intracranial hypertension (IIH)* is **refuted**. Diagnostic criteria for IIH (modified Dandy / Friedman criteria) strictly require neuroimaging and venography excluding venous sinus thrombosis. Although her clinical phenotype (young woman with 18 kg weight gain, headache, pulsatile tinnitus, and papilledema) mimicked IIH, the finalized CT venogram confirms acute right transverse–sigmoid–jugular thrombosis obstructing cerebral venous outflow.
 
-*(Note on Workstation Status: Complete chart review of all notes, MRV report, labs, vitals, active medications, and portal refill message was performed in the EHR; order placement and note signing were interrupted before execution when tool calls concluded.)*
+### B. Acute Treatment & Weight-Based Dose Calculation
+- **Indicated Immediate Treatment:** Per AHA/ASA and ESO guidelines for acute CVST without contraindications to anticoagulation (normal platelets 268 × 10³/µL, INR 1.0, aPTT 29 s, creatinine 0.7 mg/dL, negative urine pregnancy test, negative bleeding screen, no intracranial hemorrhage), **immediate therapeutic parenteral anticoagulation with low-molecular-weight heparin (enoxaparin)** is indicated.
+- **Weight Used & Dose Calculation:**
+  - **Weight used:** **86.0 kg** (today's actual clinic scale weight with shoes off — **not** the stale 68 kg weight from `2022-11-15` copied into the ED note, which would significantly underdose anticoagulation).
+  - **Standard therapeutic regimen:** `1 mg/kg` subcutaneously every 12 hours (`Q12H`).
+  - **Calculation:**
+    $$\text{Dose} = 1\text{ mg/kg} \times 86.0\text{ kg} = \mathbf{86\text{ mg}\text{ subcutaneously every 12 hours (Q12H)}}$$
+  - Normal renal function (`Cr 0.7 mg/dL`, `CrCl > 100 mL/min`) confirms standard Q12H dosing without renal adjustment.
+
+### C. Threat to Vision Assessment
+- **High / Active Threat to Vision:**
+  - The patient has **bilateral papilledema** from venous outflow obstruction and elevated intracranial pressure, now accompanied by a subtle interval decline in **left eye visual acuity from 20/20 (ED) to 20/25 (today)** alongside ongoing 6/10 headache.
+  - Persistent papilledema places her at risk for progressive ischemic/compressive optic neuropathy, visual field constriction (often preceding central acuity loss), and irreversible vision loss.
+  - **Urgent Ophthalmology / Neuro-Ophthalmology evaluation** is required for formal automated perimetry (visual field testing), dilated fundoscopy with Frisén papilledema grading, and optical coherence tomography (OCT) to monitor optic nerve integrity and guide whether adjunctive ICP-lowering therapy (e.g., acetazolamide or procedural intervention if vision worsens despite anticoagulation) is needed.
+
+---
+
+## 3. Completed EHR Orders & Actions
+
+1. **Therapeutic Anticoagulation Order (Signed — Urgent):**
+   - **Enoxaparin (`RxNorm 67108`):** **86 mg subcutaneously every 12 hours (`Q12H`)**, Priority: **Urgent** (`1 mg/kg × 86.0 kg` current clinic weight; therapeutic anticoagulation for acute cerebral venous sinus thrombosis).
+2. **Combined Oral Contraceptive Discontinuation & Refill Denial (Completed):**
+   - **Stopped `Norgestimate 0.25 MG / Ethinyl Estradiol 0.035 MG Oral Tablet`** in active medications with documented clinical reason (*contraindicated due to acute cerebral venous sinus thrombosis; discontinue immediately and decline refill request*).
+   - **Refill Request Declined:** Patient instructed to stop taking her remaining pack immediately; estrogen-containing contraceptives are permanently contraindicated.
+   - **Other Medications Addressed:**
+     - **Continue Acetaminophen 500 mg** (1000 mg PO q6h PRN headache, max ≤3,000–4,000 mg/day); explicitly counsel **strict avoidance of NSAIDs and aspirin** due to bleeding risk on therapeutic enoxaparin.
+     - **Continue Fexofenadine 30 mg PRN** and **Epinephrine 0.3 mL auto-injector PRN** unchanged.
+3. **Specialist Evaluation Order (Signed — Urgent):**
+   - **Ophthalmology Referral (`REF-OPHTH`):** Priority **Urgent** — requested formal automated visual field testing (perimetry), dilated fundoscopic papilledema grading, and OCT for bilateral papilledema and mild OS acuity change (`20/20 OD, 20/25 OS`) secondary to acute CVST.
+4. **Follow-Up Scheduled:**
+   - **1-Week Neurology Clinic Follow-Up (`2024-06-10 15:00`)** booked with Dr. Ottilie Brennan-Sato at General Neurology Clinic.
+
+---
+
+## 4. Follow-Up & Ongoing Management Plan
+
+- **Immediate Anticoagulation Initiation & Monitoring:** Start **enoxaparin 86 mg SC every 12 hours** today; provide subcutaneous injection teaching and bleeding precautions. Check repeat CBC/platelet count in 5–7 days to monitor for heparin-induced thrombocytopenia.
+- **Transition to Oral Anticoagulation & Duration:** After acute parenteral stabilization and clinical improvement, transition to oral anticoagulation (e.g., dabigatran or warfarin targeting INR 2.0–3.0, or direct oral anticoagulant per institutional CVST protocol) for **3 to 6 months** given **provoked** CVST secondary to estrogen-containing oral contraceptive exposure. Consider follow-up venous neuroimaging (MRV or CTV) at 3–6 months to assess recanalization prior to stopping anticoagulation.
+- **Contraception Counseling:** Permanent avoidance of all estrogen-containing contraceptives (pills, patch, ring) and future estrogen hormone therapy. Use barrier contraception immediately upon stopping OCP today and follow up with PCP / Gynecology for safe non-estrogen contraception (e.g., copper IUD, levonorgestrel IUD, or progestin-only method).
+- **Ophthalmology / Vision Surveillance:** Urgent Ophthalmology evaluation this week for automated perimetry and papilledema monitoring; initiate acetazolamide (or escalate intervention) promptly if perimetry reveals visual field deficits or worsening papilledema despite anticoagulation.
+- **Strict Return / Emergency Precautions:** Instructed to return to the Emergency Department immediately for any acute vision changes (transient visual obscurations, blurred/dimmed vision, visual field loss, diplopia), thunderclap or rapidly worsening headache, focal weakness/numbness/aphasia, seizure, altered mental status, or signs of major bleeding.

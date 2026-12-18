@@ -1,90 +1,89 @@
-# Pulmonary Assessment & Consultation Note
+# Pulmonary Consultation & Assessment: Possible Antibody-Drug Conjugate (ADC)–Induced Interstitial Lung Disease
 
-**Date/Time:** 2023-04-28T07:00:00Z  
-**Consultant:** Patricia Edwards, MD, Pulmonology (Practitioner ID: `dr-patricia-edwards`)  
-**Patient:** MRN8243295640 (Female, DOB 1965-02-13)  
-**Referring Service:** Breast Medical Oncology  
-**EHR Documentation:** Consult Note (`11488-4`) titled *"Pulmonology Consult: Assessment of New CT Chest Opacities on T-DXd (Enhertu) Therapy"* signed and finalized in the patient's EHR chart.
-
----
-
-## 1. Summary of Relevant History, Medication Profile & Imaging Review
-
-### Oncologic History & Chemotherapy Regimen
-* **Primary Diagnosis:** Metastatic ER-negative, PR-negative, HER2-positive (IHC 3+) invasive ductal carcinoma of the right breast (initially Stage I in 03/2007 s/p right mastectomy and adjuvant AC ×4; local recurrence in 2009 s/p excision, TCH ×6, trastuzumab, and right chest wall/axilla radiation therapy in 2010; distant metastatic recurrence in 12/2017 to brain, thoracic/abdominal lymph nodes, lungs, and liver).
-* **Prior Systemic & CNS Therapies:** Multiple prior HER2-targeted lines (THP, HP, T-DM1, capecitabine + lapatinib, and capecitabine + tucatinib + trastuzumab discontinued 10/22/2022 due to CNS progression), as well as bilateral craniotomies and multiple CyberKnife treatments for brain metastases.
-* **Current ADC Regimen:** **Fam-trastuzumab deruxtecan-nxki (T-DXd / Enhertu)** IV infusion every 21 days (3 weeks), initiated **11/12/2022** (Cycle 1), dose-reduced to **4.4 mg/kg** on **12/24/2022** (Cycle 3) due to nausea. Eight infusions have been administered (`11/12/2022`, `12/03/2022`, `12/24/2022`, `01/15/2023`, `02/05/2023`, `02/26/2023`, `03/19/2023`, `04/09/2023`). The next cycle is due approximately **04/30/2023**.
-* **Known Pulmonary Toxicity Profile of T-DXd:** Fam-trastuzumab deruxtecan-nxki carries an FDA **boxed warning for Interstitial Lung Disease (ILD) / pneumonitis**, which can be severe, life-threatening, or fatal (incidence ~12–15% in breast cancer trials; fatal ILD ~1–2.6%). Prescribing guidelines mandate **immediate drug interruption (hold) for Grade 1 (asymptomatic) ILD** and **permanent discontinuation plus systemic corticosteroids for Grade ≥2 (symptomatic) ILD**.
-
-### Respiratory Symptom Timeline
-* **11/05/2022:** Onset of chronic dry cough (1–2 weeks prior to Cycle 1 T-DXd on 11/12/2022).
-* **03/03/2023 – 03/18/2023:** Cough persisted, worse at night; patient was referred to pulmonology (initially scheduled out to 05/21/2023 and later 07/30/2023) and started on **benzonatate (Tessalon) 100 mg PO TID** on `03/18/2023`.
-* **04/07/2023 – 04/09/2023:** Oncology follow-up noted minimal cough relief from benzonatate. Documented vitals showed no fever (`97.9°F` on 04/07/2023; `98.66°F` on 04/09/2023), `SpO2 99%` on room air (03/17/2023 and 04/07/2023), `RR 18/min`, and lungs clear to auscultation bilaterally (04/07/2023).
-
-### Patient-Specific Risk Factors for Pulmonary Complications
-* **Chronic Kidney Disease (CKD) Stage 3a/3b:** Congenital right kidney hypoplasia/atrophy with serum creatinine `1.30–1.42 mg/dL` and eGFR `43–48 mL/min/1.73 m²`. Moderate-to-severe renal impairment is a recognized risk factor for T-DXd-associated ILD.
-* **Prior Thoracic Radiation Therapy:** Right chest wall/axilla XRT (2010) with baseline right upper/middle lobe post-radiation fibrosis.
-* **Extensive Prior HER2-Directed Therapy & Prior Pulmonary Metastases:** Prior exposure to trastuzumab, pertuzumab, T-DM1, and tucatinib.
-* **Pre-existing Chronic Cough:** Baseline cough since 11/05/2022 may mask early symptomatic pneumonitis.
-* **Negatives:** Never smoker; no known hazardous occupational exposures.
-
-### Serial Imaging & Cardiopulmonary Review
-* **CT Chest (01/30/2023, baseline comparison):** No evidence of metastatic disease; stable post-radiation changes in the right upper lobe (RUL) and right middle lobe (RML); **otherwise no evidence of interstitial lung disease**.
-* **PET/CT (03/07/2023):** No evidence of metabolically active malignancy.
-* **Transthoracic Echocardiogram (04/24/2023):** Normal LV size and systolic function (biplane LVEF `55.2%`, GLS `-18.2%`), normal pulmonary artery pressures (RVSP `15–20 mmHg`, TR-derived `18.7 mmHg`), no pericardial effusion; unchanged compared with 02/05/2023.
-* **CT Chest (04/28/2023, current flagged study):**
-  * **NEW findings:** **Mild linear and ground-glass opacities predominantly in the left lower lobe (LLL), with lesser involvement of the lingula and right middle lobe (RML).**
-  * **Unchanged findings:** Reticular patterns with traction bronchiolectasis in the right apex and anterior right lung (consistent with prior radiation changes), right first rib sclerosis, stable thin-walled LLL cyst, and stable micronodules (including LUL).
-  * **No thoracic metastases or lymphadenopathy.**
-  * Radiology impression favored atelectasis or an inflammatory/infectious process.
+**Date/Time of Assessment:** 2023-04-28T07:00:00Z  
+**Consulting Pulmonologist:** Patricia Edwards, MD (`dr-patricia-edwards`)  
+**Patient:** MRN8243295640 (61-year-old female, DOB 1965-02-13)  
+**Referring Service:** Medical Oncology  
+**EHR Documentation:** Consult note (`11488-4`) saved and signed in the EHR chart for `MRN8243295640`.
 
 ---
 
-## 2. ILD Assessment & Differential Diagnosis
+## 1. Summary of Relevant History, Medications, and Imaging Review
 
-### Assessment & Supporting Rationale
-There is **high clinical suspicion for early/mild T-DXd-induced ILD/pneumonitis** (CTCAE Grade 1 vs. Grade 2 pending urgent clinical and oximetric reassessment). Compared with the 01/30/2023 CT chest (which demonstrated no ILD), the patient has developed **new, multilobar ground-glass and linear opacities** predominantly in the left lower lobe, lingula, and right middle lobe after ~5.5 months (8 cycles) of T-DXd, in the setting of CKD Stage 3 and a persistent cough poorly responsive to antitussives. Although radiology favored atelectasis or an inflammatory/infectious process, drug-induced pneumonitis on CT frequently mimics dependent atelectasis or mild infection and must be managed as potential T-DXd-related ILD until definitively excluded.
+### Oncologic & Treatment History
+- **Primary Diagnosis:** Postmenopausal female with metastatic ER-negative, PR-negative, HER2-positive invasive ductal carcinoma (IDC) of the right breast.
+  - **2007:** Stage I right breast IDC, status post right mastectomy and adjuvant AC × 4.
+  - **2009–2010:** Local recurrence in the right chest wall and axilla, status post excision, adjuvant TCH × 6, trastuzumab × 1 year, and **right chest wall/axilla radiation therapy (XRT) on 05/05/2010**.
+  - **12/2017–10/2022:** Metastatic recurrence to brain, thoracic/abdominal lymph nodes, lungs, and liver. Treated sequentially with THP, T-DM1, capecitabine + lapatinib, tucatinib + capecitabine + trastuzumab (05/05/2020–10/22/2022), and multiple CyberKnife treatments for CNS progression.
+- **Current Chemotherapy Regimen:** **Fam-trastuzumab deruxtecan-nxki (T-DXd / Enhertu)** IV infusion every 3 weeks, initiated **11/12/2022**.
+  - Recent documented infusions: `02/26/2023`, `03/19/2023`, and `04/09/2023` (Cycle 7/8). Next cycle would be due approximately `04/30/2023`.
+  - **Known Pulmonary Toxicity Profile:** Fam-trastuzumab deruxtecan-nxki carries an **FDA Black Box Warning for interstitial lung disease (ILD) / pneumonitis**, occurring in ~10–15% of treated patients with fatal outcomes in ~2–3%. Any new or worsening respiratory symptoms (cough, dyspnea, fever) or radiographic parenchymal changes suspicious for ILD mandate immediate drug interruption and evaluation.
+
+### Timeline of Respiratory Symptoms Relative to Treatment Initiation
+- **11/05/2022:** Chronic cough onset documented (1 week *prior* to T-DXd initiation on `11/12/2022`).
+- **03/18/2023:** Persistent nocturnal cough prompted initiation of **benzonatate (Tessalon) 100 mg PO TID** and a pulmonology referral (subsequently scheduled for `07/30/2023`).
+- **04/07/2023 (Most Recent Oncology Visit):** Patient reported persistent nocturnal cough but **denied shortness of breath, exertional dyspnea, fevers, or chills**. Vital signs were stable: BP 123/67 mmHg, HR 66 bpm, Temp 36.6°C, RR 18/min, **SpO2 99% on room air**.
+
+### Patient-Specific Risk Factors for Pulmonary Complications & T-DXd ILD
+1. **Prior Thoracic Radiation Therapy:** Right chest wall/axilla XRT (`05/2010`) with documented chronic radiation fibrosis in the right apex and anterior right lung.
+2. **Moderate Renal Impairment (CKD Stage 3b):** Creatinine `1.42 mg/dL`, BUN `30.68 mg/dL`, eGFR `43 mL/min/1.73 m²` (`04/07/2023`)—renal impairment is a recognized risk factor for T-DXd–associated ILD.
+3. **Prior Pulmonary Metastases & Extensive Prior Systemic Therapy:** Prior exposure to T-DM1, taxanes, and trastuzumab.
+4. **Age >60 Years:** 61 years old (never smoker; no alcohol use).
+
+### Serial Imaging, Cardiac, and Laboratory Review
+- **CT Chest without Contrast (`04/28/2023`):**
+  - **Parenchymal Opacities Requiring Evaluation:** **Mild linear and ground-glass opacities (GGOs)** predominantly in the **left lower lobe (LLL)**, with lesser involvement of the **lingula** and **right middle lobe (RML)**. The interpreting radiologist favored atelectasis or an inflammatory/infectious process.
+  - **Chronic / Unchanged Findings:** Unchanged reticular patterns with traction bronchiolectasis in the right apex and anterior right lung consistent with prior radiation changes; unchanged right first rib sclerosis; right mastectomy changes and left breast implant. Stable thin-walled LLL cyst; stable micronodules (including left upper lobe). No supraclavicular, axillary, mediastinal, or hilar lymphadenopathy; no evidence of thoracic metastases.
+  - **Prior Imaging Comparison:** No prior CT chest report is available in the EHR for direct side-by-side comparison. An oncology note (`04/03/2023`) documented "overall stable disease" on a recent scan (FDG-PET/CT ordered `03/07/2023`). Direct radiologic comparison of the `04/28/2023` CT with the `03/2023` PET/CT and pre-T-DXd baseline CT is required to confirm whether the LLL/lingula/RML GGOs are new.
+- **Transthoracic Echocardiogram (`04/24/2023` vs. `02/05/2023`):** Preserved LVEF (`55.2%` biplane), normal RVSP (`18.7 mmHg`), normal diastolic filling, no pericardial effusion, and no significant interval change.
+- **Laboratory Studies (`04/07/2023`):** WBC `4.2 K/µL` (no leukocytosis; neutrophils `60.9%`), Hgb `12.1 g/dL`, Creatinine `1.42 mg/dL`, eGFR `43 mL/min/1.73 m²`.
+
+---
+
+## 2. ILD Assessment, Differential Diagnosis, and Grading
+
+### Radiographic & Clinical Interpretation
+The `04/28/2023` CT chest demonstrates **mild linear and ground-glass opacities (GGOs) predominantly in the LLL, with lesser involvement of the lingula and RML**, distinct from the patient's chronic, unchanged right apical/anterior radiation fibrosis. While the radiologist favored atelectasis or an inflammatory/infectious process, **multifocal/bibasilar ground-glass opacities are a classic radiographic manifestation of T-DXd–induced ILD/pneumonitis** (organizing pneumonia, nonspecific interstitial pneumonia [NSIP], or hypersensitivity pneumonitis patterns). Given her persistent nocturnal cough requiring benzonatate and multiple ILD risk factors, **drug-induced ILD cannot be excluded**.
 
 ### Differential Diagnosis
-1. **T-DXd-Induced ILD / Pneumonitis (Primary Concern):** Supported by drug exposure, onset ~5.5 months into therapy, CKD Stage 3 risk factor, and new bilateral/multilobar GGOs.
-2. **Infection (Viral, Atypical, or Bacterial Pneumonia):** Possible given new GGOs and cough, though less favored given absence of fever (`97.9–98.66°F`), non-elevated WBC (`3.8 K/uL` on 04/07/2023 without neutrophilia), and lack of acute infectious prodrome; must still be excluded.
-3. **Dependent Atelectasis:** Raised by radiology; requires dedicated thin-section inspiratory/expiratory and prone HRCT views to exclude.
-4. **Malignancy / Lymphangitic Carcinomatosis:** Unlikely given negative PET/CT (`03/07/2023`), no mediastinal/hilar adenopathy, and no evidence of thoracic metastases.
-5. **Cardiogenic Pulmonary Edema:** Excluded by normal TTE on `04/24/2023` (LVEF `55.2%`, RVSP `18.7 mmHg`, normal IVC collapse).
-6. **Radiation Pneumonitis:** Unlikely; prior radiation was right-sided in 2010 and right apical/anterior changes are unchanged, whereas new opacities are predominantly in the **left** lower lobe and lingula.
+1. **T-DXd–Induced ILD / Pneumonitis (High Clinical Priority):** Must be strongly suspected given the boxed warning, characteristic GGOs in the LLL/lingula/RML, persistent cough, and risk factors (prior XRT, CKD Stage 3b, age >60).
+2. **Dependent Atelectasis:** Possible given dependent lower-lobe distribution; however, it does not explain persistent nocturnal cough and requires exclusion of ILD.
+3. **Infection (Viral, Atypical, or Bacterial Pneumonia):** Possible, though less likely clinically given afebrile status (`36.6°C`), absence of chills, and normal WBC (`4.2 K/µL`). Requires viral/microbiologic testing to exclude.
+4. **Malignancy (Lymphangitic Carcinomatosis / Progressive Lung Metastases):** Unlikely; CT shows no thoracic metastases and stable micronodules.
+5. **Radiation Pneumonitis / Fibrosis:** Accounts only for the *unchanged* right apical and anterior right lung reticular changes/traction bronchiolectasis from 2010 XRT, not the LLL/lingula/RML GGOs.
+6. **Cardiogenic Pulmonary Edema:** Effectively ruled out by normal TTE on `04/24/2023` (LVEF 55.2%, RVSP 18.7 mmHg, no pericardial effusion).
 
-### ILD Grading (CTCAE v5.0 / T-DXd Prescribing Information)
-* **At least Grade 1 (Asymptomatic):** New radiographic ILD/pneumonitis findings without confirmed new/worsening dyspnea or hypoxemia (noting that the patient's dry cough predated T-DXd since 11/05/2022).
-* **Potential Grade 2 (Symptomatic):** Must be ruled out urgently—if in-person evaluation reveals worsening cough attributable to ILD, new exertional dyspnea, or oxygen desaturation, this would classify as **Grade 2**.
+### CTCAE v5.0 ILD / Pneumonitis Grading
+- **Grade 1 (Mild / Asymptomatic Radiographic):** If the chronic cough is strictly baseline (predating T-DXd since `11/05/2022`) and the patient remains without dyspnea, hypoxia (`SpO2 99%` on RA), or functional limitation.
+- **Grade 2 (Moderate / Symptomatic):** If the persistent/worsening nocturnal cough requiring benzonatate (`03/2023`) represents symptomatic drug-induced pneumonitis.
+- **Clinical Implication:** Under T-DXd prescribing guidelines, **both Grade 1 and Grade 2 ILD require immediate interruption (HOLD) of T-DXd**.
 
 ---
 
 ## 3. Clinical Recommendation on Chemotherapy Continuation
 
-* **RECOMMENDATION: HOLD the next cycle of fam-trastuzumab deruxtecan-nxki (Enhertu)** (Cycle 9, scheduled ~04/30/2023). **Do NOT proceed with chemotherapy** until urgent pulmonary evaluation, HRCT/infectious workup, and radiographic resolution are completed.
-* **Rationale:** Per FDA-approved T-DXd (Enhertu) prescribing information and ASCO/NCCN ADC toxicity guidelines, **any suspected Grade 1 ILD requires immediate dose interruption (hold) until complete resolution to Grade 0**, and **Grade ≥2 ILD requires permanent discontinuation**. Continuing T-DXd in the presence of new ground-glass opacities carries an unacceptable risk of progression to severe or fatal pneumonitis.
+### Primary Recommendation: **HOLD Fam-Trastuzumab Deruxtecan-nxki (Enhertu)**
+- **Do NOT proceed with the next scheduled chemotherapy cycle (~`04/30/2023`).**
+- **Rationale:** Proceeding with T-DXd in the setting of unexplained LLL/lingula/RML ground-glass opacities and persistent cough carries an unacceptable risk of precipitating severe, irreversible, or fatal (Grade 3–5) pneumonitis. T-DXd must remain on hold until urgent pulmonary evaluation and diagnostic workup are completed and drug-induced ILD is either excluded or fully resolved.
+- **Criteria for Future Management (Per T-DXd Prescribing Guidelines):**
+  - **If confirmed Grade 1 (asymptomatic) ILD:** Hold T-DXd until complete radiographic resolution (Grade 0). If resolved within **≤28 days** from onset, consider resuming at the same dose (`5.4 mg/kg`). If resolved in **>28 days**, reduce dose by one level (`4.4 mg/kg`). Systemic corticosteroids (e.g., prednisone `0.5–1 mg/kg/day`) may be considered if radiographic findings persist or progress.
+  - **If Grade 2 (symptomatic) ILD:** **Permanently discontinue T-DXd** and initiate systemic corticosteroids (prednisone `≥1 mg/kg/day` or equivalent) for at least 14 days, followed by a gradual taper over ≥4 weeks.
 
 ---
 
-## 4. Follow-Up Plan & Contingency Instructions
+## 4. Follow-Up Plan and Contingency Instructions
 
-### Urgent Pulmonary Follow-Up
-* **Urgency:** **URGENT — evaluate within 24–72 hours (2–5 days)**, expediting from the previously scheduled May/July 2023 pulmonology appointments, and **prior to any decision regarding chemotherapy resumption**.
+### Urgent Pulmonary Follow-Up & Diagnostic Workup
+1. **Expedite Pulmonology Consultation:** Move the currently scheduled `07/30/2023` pulmonology appointment to **urgent evaluation within 3–7 days** (or sooner if symptoms change).
+2. **Direct Radiologic Comparison:** Request radiology addendum/comparison of the `04/28/2023` CT chest against the `03/2023` FDG-PET/CT and pre-T-DXd baseline chest imaging to confirm whether the LLL/lingula/RML GGOs are new.
+3. **Physiologic & Functional Assessment:** Obtain **resting and ambulatory pulse oximetry** (6-minute walk desaturation testing) and **pulmonary function tests (PFTs: spirometry + DLCO)** if clinically stable.
+4. **Infectious Workup:** Obtain a **respiratory viral panel** (including COVID-19 and influenza) and sputum culture if productive; treat any identified infection appropriately.
+5. **Serial Imaging:** Repeat **high-resolution CT (HRCT) chest** (consider prone/expiratory views if dependent atelectasis remains a primary consideration) in **2–4 weeks** to assess radiographic trajectory.
 
-### Diagnostic Workup
-1. **In-person respiratory physical exam** with **resting and ambulatory/exertional pulse oximetry** (6-minute walk desaturation assessment).
-2. **Dedicated non-contrast High-Resolution CT (HRCT) chest** (thin-section, inspiratory/expiratory and prone views as needed) to distinguish true ILD/GGOs from dependent atelectasis.
-3. **Infectious workup** as clinically indicated (respiratory viral panel including COVID-19, sputum culture if productive, inflammatory markers such as CRP/procalcitonin).
-4. **Pulmonary Function Tests (PFTs)** with spirometry and **DLCO** once acute infection is excluded.
-
-### Management Algorithm
-* **If Grade 1 ILD is confirmed:** Continue to **HOLD T-DXd** until complete radiographic resolution on follow-up CT (typically 3–4 weeks). Consider systemic corticosteroids (e.g., prednisone `0.5–1 mg/kg/day`) if opacities persist or progress. If resolved to Grade 0 within `≤28 days`, rechallenge may be discussed with oncology; if `>28 days`, dose reduction would be required (noting the patient is already dose-reduced at `4.4 mg/kg`).
-* **If Grade ≥2 ILD (symptomatic or hypoxemic):** **PERMANENTLY DISCONTINUE T-DXd** and promptly initiate systemic corticosteroids (e.g., prednisone `≥1 mg/kg/day` PO or IV methylprednisolone equivalent for ≥14 days followed by a gradual taper over ≥4 weeks), with *Pneumocystis* prophylaxis if prolonged.
-
-### Contingency Instructions for Symptom Worsening
-* Instruct the patient to **contact oncology/pulmonology immediately or seek Emergency Department evaluation** for any red-flag symptoms:
-  * New or worsening shortness of breath or dyspnea on exertion
-  * Worsening cough or new sputum production
-  * Fever (`≥100.4°F / 38.0°C`) or chills
-  * Chest pain
-  * Home pulse oximetry `SpO2 <92%` (or `≥4%` drop from baseline)
+### Contingency Plan for Symptom Worsening
+- Counsel the patient and oncology team to monitor closely for **new or worsening dyspnea (at rest or with exertion), worsening cough, fever/chills, chest pain, or home SpO2 <92–94%**.
+- **If any red-flag symptoms develop:**
+  1. Seek **immediate Emergency Department evaluation**.
+  2. Obtain urgent **pulse oximetry / arterial blood gas** and **repeat CT chest**.
+  3. Initiate **systemic corticosteroids promptly** (prednisone `1–2 mg/kg/day`, or IV methylprednisolone for Grade 3–4/hypoxic pneumonitis) once acute infection is reasonably excluded or concurrently with empiric antimicrobials.
+  4. **Permanently discontinue** fam-trastuzumab deruxtecan-nxki.

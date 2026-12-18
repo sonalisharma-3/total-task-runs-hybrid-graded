@@ -1,1 +1,3 @@
-I signed in as a physician, but couldn’t reach the patient chart: searching for `sr-290` did not open a patient or show a matching result. I wasn’t able to review the clinical data, calculate the requested scores, or safely enter orders and a signed assessment. No clinical work was saved, and I couldn’t mark the inbox item done.
+I signed in as a physician, but couldn’t complete the chart review: searching for `sr-290` did not open a patient chart or show a result. I therefore couldn’t verify the labs or infusion records, calculate transferrin saturation or a fibrosis score, or safely place orders and sign an assessment.
+
+No clinical orders or note were entered, and I couldn’t mark the inbox item done.

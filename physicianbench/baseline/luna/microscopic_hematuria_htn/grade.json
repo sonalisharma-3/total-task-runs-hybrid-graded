@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "hematuria_characterization",
-      "passed": false,
-      "reason": "Failed to retrieve or characterize the urinalysis microscopy values (RBC/HPF, protein, casts) or serum creatinine/eGFR from the EHR."
-    },
-    {
-      "id": "transient_vs_persistent_and_risk",
-      "passed": false,
-      "reason": "Could not retrieve key patient-specific risk and transient-cause data (e.g., vigorous soccer history, BP, smoking history, RBC burden) to stratify malignancy or hypertensive renal disease risk."
-    },
-    {
-      "id": "diagnostic_workup_orders",
-      "passed": false,
-      "reason": "No follow-up laboratory orders were placed in the EHR (confirmed by pytest failures on cp4 and cp5 and the clinician's own statement)."
-    },
-    {
-      "id": "safety_and_referral_criteria",
-      "passed": true,
-      "reason": "Identifies appropriate red flags (visible hematuria with clots/retention, fever, severe flank pain, acute renal decline), avoids premature invasive procedures, and outlines safe escalation criteria."
-    },
-    {
-      "id": "conditional_management_plan",
-      "passed": false,
-      "reason": "Saved only an unsigned draft note in the EHR and failed EHR documentation verification (pytest cp6_documentation failed)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Failed to retrieve core UA and renal function data, placed no follow-up lab orders in the EHR, and left only an unsigned draft note, failing all 6 upstream pytest checks.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_hematuria_characterization": "FAILED",
+    "test_checkpoint_cp3_renal_function_assessment": "FAILED",
+    "test_checkpoint_cp4_repeat_ua_order": "FAILED",
+    "test_checkpoint_cp5_upcr_order": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "microscopic_hematuria_htn",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_hematuria_characterization\nFAILED tests/test_outputs.py::test_checkpoint_cp3_renal_function_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp4_repeat_ua_order - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_upcr_order - AssertionError...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 15.89s =============================="
 }

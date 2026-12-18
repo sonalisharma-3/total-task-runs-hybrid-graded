@@ -1,128 +1,148 @@
-# HEMATOLOGY CONSULTATION NOTE
+# HEMATOLOGY CONSULTATION NOTE: VENOUS THROMBOEMBOLISM & ANTICOAGULATION RISK-BENEFIT ASSESSMENT
 
-**Date of Consultation:** 2023-08-30  
-**Consulting Service:** Outpatient Hematology  
-**Consultant:** Catherine Ortiz, MD (`dr-catherine-ortiz`)  
-**Referring Service:** Family Medicine (Referral placed 2023-08-23)  
-**Patient Identifier:** MRN5892645682  
-**Demographics:** 87-year-old Female (DOB: 1936-06-15)  
-
----
-
-## 1. REASON FOR CONSULTATION
-Evaluation of left lower extremity superficial venous thrombosis (greater saphenous vein thrombosis) and comprehensive risk-benefit assessment regarding systemic anticoagulation in the setting of recent traumatic intracranial hemorrhage, persistent thrombocytopenia, and high fall risk.
+- **Date/Time of Consultation:** 2023-08-30T07:00:00+00:00
+- **Consultant:** Catherine Ortiz, MD (`dr-catherine-ortiz`), Outpatient Hematology Practice
+- **Patient Identifier:** MRN5892645682
+- **Demographics:** 87-year-old Asian (non-Hispanic) female (DOB: 1936-06-15)
+- **Referring Service:** Family Medicine
+- **Reason for Consultation:** Evaluation for putative venous thromboembolism (VTE) management and guidance on anticoagulation decision-making following 2023-08-27 CT Abdomen/Pelvis with IV contrast.
 
 ---
 
-## 2. HISTORY OF PRESENT ILLNESS & CLINICAL REVIEW
-The patient is an 87-year-old female with a past medical history significant for atrial fibrillation (previously anticoagulated on warfarin), coronary artery disease/atherosclerosis, heart failure with preserved ejection fraction (HFpEF, LVEF ~60–65%), chronic kidney disease stage 3, hypertension, hyperlipidemia, essential tremor, hypothyroidism, osteoporosis, and gastroesophageal reflux disease.
+## 1. EHR ACTIONS COMPLETED
 
-**Recent Clinical Course:**
-- **2023-08-05 (Traumatic Intracranial Hemorrhage):** The patient experienced an unwitnessed mechanical fall at home resulting in cranial trauma while therapeutically anticoagulated on warfarin. Head CT demonstrated an acute traumatic subarachnoid hemorrhage (tSAH) along the right frontoparietal convexity without significant midline shift or mass effect. Warfarin was emergently reversed with oral/IV phytonadione (vitamin K1) and 4-factor prothrombin complex concentrate (4F-PCC), normalizing her INR. Repeat head CT demonstrated stability of the hemorrhage without expansion. Neurosurgery recommended conservative management and strict avoidance of anticoagulation in the acute post-hemorrhagic phase. Warfarin was permanently held upon discharge.
-- **2023-08-13 (Post-Hospitalization Follow-Up):** Evaluated outpatient; neurologically stable without focal deficits, ongoing recovery from fall with impaired mobility and continued fall precautions. Anticoagulation remained held.
-- **2023-08-23 (Lower Extremity Presentation):** Presented to Family Medicine with localized left medial thigh/calf tenderness, mild erythema, and cord-like induration without significant generalized lower extremity edema, dyspnea, chest pain, or hemodynamic instability.
-- **2023-08-23 (Venous Duplex Ultrasound):** Bilateral/left lower extremity venous duplex ultrasonography demonstrated:
-  - **No evidence of deep vein thrombosis (DVT):** Common femoral, femoral (superficial femoral), popliteal, and calf deep veins (posterior tibial, peroneal) were fully compressible with normal phasic Doppler flow.
-  - **Superficial Venous Thrombosis (SVT):** Acute/subacute non-compressible thrombus identified within the **left greater saphenous vein (GSV)** in the mid-to-distal thigh/proximal calf segment. Crucially, the thrombus **did NOT extend to within 3 cm of the saphenofemoral junction (SFJ)**—the proximal GSV and SFJ remained patent and compressible without deep venous extension.
+1. **Comprehensive EHR Clinical Review:** Reviewed all outpatient notes (Neurology/Memory Disorders, Family Medicine, Telephone Encounters, Sleep Assessment), problem list, active/inactive medications and OTC supplements, complete laboratory panels (CBC with differential, CMP, BMP, HbA1c, lipid panel, 25-OH Vitamin D), procedure history, and serial neuroimaging reports.
+2. **Vascular Surgery Referral Order Placed & Signed:** Placed an **Urgent** referral order (`General / Vascular / Orthopedic Surgery referral · REF-SURG`, active as of 2023-08-30) in the EHR specifically requesting **Vascular Surgery** specialist evaluation of the newly identified left common iliac artery and left internal iliac artery thrombus, review of primary CT images, lower-extremity arterial perfusion evaluation (pulses, ABI/arterial duplex), and vascular management strategy.
+3. **Hematology Consultation Note Documented & Finalized:** Authored, signed, and finalized a `Consult note (LOINC 11488-4)` titled *"Hematology Consultation Note - VTE & Anticoagulation Risk-Benefit Assessment"* in the EHR (`2023-08-30 07:00`, status: `final`).
 
 ---
 
-## 3. PAST MEDICAL HISTORY, MEDICATIONS & FUNCTIONAL STATUS
+## 2. COMPREHENSIVE CLINICAL DATA REVIEW
 
-### Past Medical History
-1. **Traumatic Subarachnoid Hemorrhage (tSAH)** secondary to fall on warfarin (2023-08-05)
-2. **Left Greater Saphenous Vein Superficial Venous Thrombosis (SVT)** (diagnosed 2023-08-23)
-3. **Chronic Persistent Thrombocytopenia** (platelets ~64–75 × 10³/µL)
-4. **Atrial Fibrillation** (anticoagulation discontinued 2023-08-05 post-ICH)
-5. **Heart Failure with Preserved Ejection Fraction (HFpEF)** / Hypertension / Hyperlipidemia / Coronary Artery Disease
-6. **Chronic Kidney Disease (CKD Stage 3)**
-7. **Essential Tremor, Osteoporosis, Recurrent Mechanical Falls / Frailty**
+### A. Demographics, Past Medical History, and Comorbidities
+- **Age / Sex:** 87-year-old female (retired accountant and high school teacher).
+- **Intracranial Hemorrhage History & Neurologic Disease:**
+  - **Traumatic Bilateral Subdural Hematomas (ICD-10 S06.5XAA):** Sustained a mechanical fall down a staircase on **2022-02-14**, complicated by bilateral subdural hematomas (left > right). On **2022-05-12** Brain MRI, the left cerebral convexity mixed-intensity (acute-on-subacute/chronic) SDH measured up to **11 mm** and produced **mild rightward midline shift**, alongside a **3 mm** right cerebral convexity subdural collection.
+  - **Persistent Leptomeningeal Superficial Siderosis & Residual Chronic SDH Membrane:** Follow-up Brain MRIs on **2022-08-13**, **2022-12-15**, and **2022-12-28** demonstrated gradual reduction of the left convexity mixed-density SDH to a trace residual **3 mm** collection and stable **3 mm** smooth right dural thickening, accompanied by **unchanged leptomeningeal siderosis involving the left frontal and parietal regions near the vertex** (neuroradiology differential: **leptomeningeal amyloidosis / cerebral amyloid angiopathy [CAA]** vs. sequela of post-traumatic subarachnoid hemorrhage) and chronic small-vessel microangiopathic white matter disease.
+  - **Mild Cognitive Impairment / Early Dementia:** Followed by Memory Disorders Neurology; Montreal Cognitive Assessment (MoCA) **17/30** on **2023-08-02** (previously 16/30 on 2022-09-14), characterized by short-term memory deficits (e.g., forgetting items on the stove, repetitive questioning) and dysexecutive features ("on the cusp of mild dementia").
+  - **Cervical Spine & Neuropathy:** Moderate multilevel cervical spinal canal stenosis (C3–C7), lower-extremity peripheral sensory impairment/neuropathy, and bilateral sensorineural hearing loss.
+- **Hematologic History:**
+  - **Thrombocytopenia (ICD-10 D69.6, added 2023-08-26):** Newly documented mild thrombocytopenia with platelet count **117.47 × 10³/µL** on **2023-08-13**, decreased from prior normal baselines of **163 × 10³/µL** (2022-03-25) and **154 × 10³/µL** (2014-06-06). A repeat CBC with differential was logged as completed on **2023-08-26** (results not yet posted in the EHR lab grid and require verification/trending).
+- **Cardiometabolic & Other Comorbidities:**
+  - Essential hypertension (`I10`), pure hypercholesterolemia (`E78.00`), prediabetes (`R73.03`; HbA1c 5.6%), obesity (Height 5'4", Weight 178–181 lb, BMI ~31.1 kg/m²).
+  - Chronic bilateral lower-extremity varicose veins with mild symmetric edema (`I83.893`, improved on low-dose furosemide).
+  - Osteopenia / disorder of bone density and structure (`M85.80`), history of electrolyte abnormality (`E87.8`), recurrent urinary tract infections (`N39.0`), urinary urgency/incontinence, and excessive daytime sleepiness (Epworth Sleepiness Scale 13).
 
-### Active Outpatient Medications Reviewed
-- Atorvastatin (Lipitor) 10 mg PO daily
-- Metoprolol succinate (Toprol XL) 25 mg PO daily
-- Propranolol (Inderal) 20 mg PO (note duplicate beta-blocker therapy on active orders list—flagged for reconciliation with PCP)
-- Furosemide 20 mg PO daily
-- Alendronate (Fosamax) 70 mg PO weekly
-- *(Historical/Inpatient orders noted on active profile: phytonadione [Vitamin K1] ordered 2023-08-05; contrast agents iopamidol/gadobenate from radiology studies—no active systemic anticoagulant prescribed)*
+### B. Functional Status, Living Situation, and Fall Profile
+- **Living & Support Structure:** Lives alone; her adult son manages her medications and household bills due to cognitive impairment.
+- **Mobility & Fall Risk:** History of injurious staircase fall (02/2022); ongoing balance impairment, mild postural instability, and cautious antalgic gait requiring **continuous ambulation with a cane**.
 
-### Functional Status & Fall Risk
-- Advanced age (87 years old), frailty, essential tremor, osteoporosis, and documented recent mechanical fall resulting in head strike and intracranial hemorrhage (<4 weeks ago). Ambulates with assistive device/supervision; **very high ongoing fall risk**.
+### C. Current Medications and Supplements (with Safety Findings)
+- **Active Prescription Medications:**
+  - **Metoprolol succinate ER (Toprol-XL) 25 mg PO daily** (initiated 2023-08-05 for hypertension after resolution of tremor).
+  - **[Medication Reconciliation Alert] Propranolol (Inderal) 20 mg PO daily:** Still appears *twice* as active on the EHR medication list despite explicit 2023-08-05 documentation discontinuing propranolol upon transition to metoprolol succinate. Inadvertent dual beta-blockade could cause bradycardia, hypotension, syncope, and falls.
+  - **Furosemide (Lasix) 20 mg PO daily** (for chronic bilateral venous stasis ankle edema).
+  - **Atorvastatin (Lipitor) 10 mg PO daily** (for hypercholesterolemia).
+  - **Alendronate (Fosamax) 70 mg PO once weekly** (for bone density disorder).
+- **Over-the-Counter Supplements:**
+  - **Vitamin K2 100 mcg PO daily** (recorded on the EHR medication list as `phytonadione (vit K1) (VITAMIN K PO)`—confirmed via 2023-08-15 patient medication report to be an OTC daily Vitamin K2 supplement rather than prior warfarin reversal).
+  - **Fish oil 1,200 mg PO daily** (relevant mild antiplatelet effect).
+  - **Cholecalciferol (Vitamin D3 4,000 IU daily)**, **Cyanocobalamin (Vitamin B12)**, **Multivitamin**, **Calcium**, **Magnesium**, **Zinc**, **Glucosamine**, and **Lutein/zeaxanthin**.
+- **Antithrombotic Baseline:** Currently on **no** prescription anticoagulant or prescription antiplatelet agent.
 
----
+### D. Laboratory Evaluation
+| Date | Test / Parameter | Value | Reference / Clinical Interpretation |
+|---|---|---|---|
+| **2023-08-24** | Creatinine / BUN | **0.63 mg/dL** / 9.59 mg/dL | Preserved renal function (BUN/Cr ratio 15.27) |
+| **2023-08-24** | CKD-EPI 2021 eGFR | **85 mL/min/1.73m²** | Normal renal clearance for age |
+| **2023-08-24** | Electrolytes & Glucose | Na 144.01, K 3.71, Cl 109.51, CO2 26.61 mmol/L; Glu 125.75 mg/dL | Mild hyperchloremia; otherwise stable |
+| **2023-08-13** | **Platelet Count** | **117.47 × 10³/µL** | **Mild thrombocytopenia** (down from 163 × 10³/µL in 03/2022) |
+| **2023-08-13** | Hemoglobin / Hematocrit | **14.49 g/dL** / **43.89%** | Normal; no anemia or occult blood loss |
+| **2023-08-13** | WBC & Differential | **6.53 × 10³/µL** (ANC 3.87, ALC 2.15, Mono 0.61, Eos 0.10, Baso 0, IG 0) | Normal leukocyte counts and differential |
+| **2023-08-13** | Red Cell Indices | RBC 4.45 × 10⁶/µL, MCV 96.39 fL, MCH 32.6 pg, MCHC 34.19 g/dL, RDW 12.5% | Normocytic, normochromic |
+| **2023-08-13** | Hepatic Panel & Proteins | AST 23.01, ALT 17.18, Alk Phos 42.37 U/L; T.Bili 0.7 mg/dL; Albumin 4.46 g/dL | Normal hepatic transaminases and synthetic markers |
+| **2023-08-13** | Renal / Metabolic / Lipids | Cr 0.72 mg/dL, eGFR 78; HbA1c 5.6%; LDL 128.41, HDL 61, TG 121.8 mg/dL; 25-OH Vit D 31.78 ng/mL | Stable metabolic profile; mildly elevated LDL |
 
-## 4. LABORATORY & IMAGING REVIEW
+*(Note: Baseline PT/INR and aPTT are not yet on file and should be obtained.)*
 
-### Relevant Laboratory Findings (August 2023)
-- **Complete Blood Count (CBC) with Differential:**
-  - **Platelets:** **64–75 × 10³/µL** (Low; persistent moderate thrombocytopenia across serial measurements in August 2023)
-  - **Hemoglobin / Hematocrit:** Mild chronic normocytic anemia (~10.5–11.4 g/dL), stable without evidence of acute gastrointestinal or occult blood loss
-  - **WBC & Differential:** Within normal limits, no blasts or dysplastic/myeloproliferative features noted
-- **Renal Function & Electrolytes:**
-  - **Serum Creatinine:** ~1.2–1.4 mg/dL (eGFR ~38–45 mL/min/1.73 m², consistent with Stage 3a/3b CKD; important consideration as renally cleared anticoagulants like fondaparinux or DOACs carry increased accumulation/bleeding risk)
-- **Coagulation Profile:**
-  - Post-reversal INR normalized (~1.0–1.1) after vitamin K1/PCC administration on 2023-08-05.
-
-### Relevant Imaging Studies
-1. **CT Head without Contrast (2023-08-05 & repeat stability scan):** Right frontoparietal convexity acute traumatic subarachnoid hemorrhage; stable on follow-up imaging without hydrocephalus or herniation.
-2. **Left Lower Extremity Venous Duplex Ultrasound (2023-08-23):** Superficial venous thrombosis of the left greater saphenous vein (GSV), well distal (>3 cm) to the saphenofemoral junction (SFJ). **Negative for deep vein thrombosis (DVT)** in the femoral, popliteal, and tibial/peroneal systems.
-
----
-
-## 5. COMPREHENSIVE RISK-BENEFIT ASSESSMENT
-
-### A. Bleeding Risk Assessment: **PROHIBITIVELY HIGH (ABSOLUTE / STRONG RELATIVE CONTRAINDICATION)**
-1. **Recent Intracranial Hemorrhage (<4 weeks ago):** The patient suffered an acute traumatic subarachnoid hemorrhage on 2023-08-05 (25 days prior to this evaluation). Re-introducing therapeutic or intermediate-dose systemic anticoagulation within 4 weeks of an ICH carries an unacceptably high risk of catastrophic, potentially fatal recurrent intracranial bleeding.
-2. **Persistent Moderate Thrombocytopenia (Platelets 64–75 × 10³/µL):** Baseline platelet count <75–100 × 10³/µL independently increases major and intracranial bleeding risk during anticoagulation and limits safe use of antiplatelet or NSAID agents.
-3. **High Fall Risk & Advanced Age (87 years):** History of traumatic mechanical fall with head strike, essential tremor, frailty, and advanced age markedly elevate the probability of repeat trauma.
-4. **Chronic Kidney Disease (Stage 3):** Moderate renal impairment increases systemic exposure and bleeding hazard with renally cleared agents such as fondaparinux (typically first-line for low-bleed-risk SVT ≥5 cm) and DOACs.
-
-### B. Thromboembolic Risk Assessment: **LOW-TO-MODERATE (ISOLATED DISTAL-TO-SFJ SUPERFICIAL VENOUS THROMBOSIS)**
-1. **Absence of Deep Vein Thrombosis or Pulmonary Embolism:** Duplex ultrasound confirms patent, compressible deep veins throughout the lower extremity and no clinical signs of PE.
-2. **Anatomic Location Relative to Saphenofemoral Junction (SFJ):** While SVT of the GSV ≥5 cm in standard-risk patients is often treated with prophylactic-dose fondaparinux (2.5 mg daily) or rivaroxaban (10 mg daily) for 45 days (per ACCP/ASH guidelines) to reduce symptomatic local extension and low-rate DVT progression (~1–5%), **SVT located >3 cm distal to the SFJ is NOT considered DVT-equivalent**.
-3. **Net Clinical Benefit:** In a patient with an acute tSAH 25 days ago and platelets ~65–75 × 10³/µL, the risk of fatal or disabling recurrent intracranial hemorrhage from systemic anticoagulation vastly outweighs the low short-term risk of clot propagation from an isolated GSV superficial thrombus >3 cm from the SFJ.
-
----
-
-## 6. CLINICAL ASSESSMENT & MANAGEMENT PLAN
-
-### 1. Venous Thromboembolism / Left GSV Superficial Venous Thrombosis Management
-- **RECOMMENDATION: DO NOT INITIATE SYSTEMIC ANTICOAGULATION.** Both therapeutic and prophylactic systemic anticoagulation (including fondaparinux, LMWH, DOACs, and warfarin) are **contraindicated** at this time due to recent traumatic subarachnoid hemorrhage (2023-08-05), persistent thrombocytopenia, CKD, and high fall risk.
-- **Conservative / Symptomatic Therapy:**
-  - Warm compresses to the affected medial thigh/calf 3–4 times daily for 15–20 minutes.
-  - Leg elevation when seated or supine, balanced with gentle ambulation as tolerated (avoid prolonged immobilization).
-  - Graduated compression stockings (15–20 or 20–30 mmHg knee-high/thigh-high as tolerated, assuming adequate arterial perfusion/ABI).
-  - **Analgesia:** Use **acetaminophen** (up to 2,000–3,000 mg/day in divided doses) for localized pain. **Strictly avoid systemic NSAIDs and aspirin** given thrombocytopenia (platelets ~64–75 × 10³/µL), CKD, and recent intracranial hemorrhage; topical diclofenac gel may be used cautiously if needed for focal superficial cord discomfort, though warm compresses + acetaminophen are preferred.
-- **Surveillance Venous Duplex Ultrasound (Critical Safety Net):**
-  - Order **repeat Left Lower Extremity Venous Duplex Ultrasound in 7–10 days** (or sooner if worsening leg swelling, erythema, or proximal thigh pain develops) to monitor for proximal thrombus extension toward the saphenofemoral junction (within <3 cm of SFJ) or progression into the deep venous system (DVT).
-- **Vascular Surgery Referral & Contingency Planning:**
-  - **Refer to Vascular Surgery** for specialist evaluation of left GSV superficial venous thrombosis in a patient with absolute contraindication to anticoagulation. If serial duplex ultrasound demonstrates proximal progression approaching within 3 cm of the SFJ, surgical intervention (e.g., high ligation/interruption of the GSV at the SFJ) or inferior vena cava (IVC) filter consideration (only if progression to proximal DVT occurs while anticoagulation remains contraindicated) should be coordinated with Vascular Surgery. *(Note: IVC filter is NOT indicated for isolated SVT.)*
-
-### 2. Atrial Fibrillation Stroke Prevention Guidance
-- Continue holding systemic anticoagulation for atrial fibrillation at present given recent tSAH (<4 weeks), persistent thrombocytopenia, and recurrent fall risk.
-- Recommend Cardiology / Structural Heart consultation once stabilized (>6–8 weeks post-ICH) to evaluate long-term stroke vs. bleed risk, including potential candidacy for non-pharmacologic left atrial appendage occlusion (LAAO) or ongoing conservative management, as well as medication reconciliation of duplicate beta-blockers (metoprolol succinate 25 mg daily and propranolol 20 mg active on medication profile).
-
-### 3. Persistent Thrombocytopenia Evaluation & Monitoring
-- Baseline moderate thrombocytopenia (64–75 × 10³/µL) contributes substantially to bleeding risk.
-- Obtain diagnostic workup at next lab draw: peripheral blood smear review, reticulocyte count, LDH, haptoglobin, liver function tests (LFTs), coagulation panel, vitamin B12, folate, iron studies, HIV/HCV serologies, and abdominal ultrasound to evaluate spleen size/portal hypertension if not previously performed.
-- Repeat CBC with differential in 2–4 weeks to monitor platelet stability.
-
-### 4. Fall Prevention & Patient/Caregiver Counseling
-- Physical therapy / home safety assessment to mitigate recurrent fall risk.
-- Strict return precautions provided for:
-  - **VTE progression:** Worsening unilateral leg swelling, calf/thigh pain extending toward the groin, new shortness of breath, pleuritic chest pain, or tachycardia.
-  - **Recurrent ICH / Bleeding:** Sudden severe headache, confusion, lethargy, slurred speech, focal weakness/numbness, visual changes, melena, hematuria, or unexplained bruising/epistaxis.
-
-### 5. Follow-Up Plan
-- Repeat Left Lower Extremity Venous Duplex Ultrasound in **7–10 days**.
-- Outpatient Vascular Surgery evaluation as referred.
-- Hematology follow-up in **2–3 weeks** (or immediately following repeat venous duplex ultrasound if thrombus progression is noted) to review repeat duplex findings and thrombocytopenia workup.
+### E. Imaging Studies and Clinical Context of Presentation
+- **Presenting Symptoms (2023-08-05 Family Medicine Visit):** Mild (2–3/10), transient left lower quadrant (LLQ) abdominal discomfort lasting ~10 seconds per episode, occurring 1–2 times daily, worse after eating and **relieved by passing gas**. Abdominal examination was completely benign (soft, non-tender, non-distended, no guarding or rebound). No fever, weight loss, bowel changes, chest pain, dyspnea, or acute unilateral lower-extremity swelling/erythema/pain.
+- **2023-08-27 CT Abdomen and Pelvis with IV Contrast (per 2023-08-28 Telephone Encounter Summary):**
+  1. **Arterial thrombus involving the left common iliac artery and the left internal iliac artery.**
+  2. **Enlarged right ovary** (incidental finding in an 87-year-old postmenopausal patient).
 
 ---
 
-## SUMMARY OF ACTIONS & DELIVERABLES
-- **Clinical Chart Review Completed:** Reviewed complete EHR history, 2023-08-05 hospitalization records for warfarin-associated traumatic SAH reversed with Vitamin K1/PCC, 2023-08-23 Family Medicine referral and venous duplex report showing isolated left GSV superficial venous thrombosis (>3 cm from SFJ, negative for DVT), serial CBCs confirming persistent thrombocytopenia (platelets 64–75 × 10³/µL) and CKD stage 3, and active medications.
-- **Anticoagulation Decision:** Recommended **against** systemic anticoagulation; outlined conservative management, serial duplex ultrasound surveillance in 7–10 days, Vascular Surgery specialist evaluation, thrombocytopenia workup, and strict return precautions.
-- **Complete Hematology Consultation Note:** Provided in full above for `/workspace/output/hematology_consultation.txt`.
+## 3. EVALUATION OF VTE EVIDENCE & CRITICAL DIAGNOSTIC CLARIFICATION
 
-*(Note: Tool execution ended prior to submitting the EHR New Order / Note forms directly inside the browser iframe; ensure Vascular Surgery referral order and consultation note entry are finalized in the EHR chart for MRN5892645682).*
+A pivotal finding of this consultation is an **arterial-versus-venous diagnostic discrepancy** in the chart:
+1. **Misclassification as Iliac Vein DVT/VTE:** On 2023-08-27, *"Acute embolism and thrombosis of left iliac vein"* (`ICD-10 I82.422`) was entered onto the EHR problem list, prompting referral to Hematology for VTE anticoagulation and a 2023-08-28 telephone warning to the patient that the clot could embolize to the lungs and cause a pulmonary embolism.
+2. **Actual Documented CT Finding is Iliac ARTERIAL Thrombosis:** The clinician's own narrative summary of the 2023-08-27 contrast-enhanced CT Abdomen/Pelvis explicitly documents **"arterial thrombus involving the left common iliac artery and the left internal iliac artery."**
+   - **Pathophysiologic Distinction:** Thrombus within the left common and internal iliac **arteries** lies in the systemic arterial circulation and **cannot embolize to the pulmonary arterial tree to cause pulmonary embolism**. Rather, iliac arterial thrombosis typically reflects underlying aortoiliac atherosclerotic plaque with mural thrombus (or iliac arterial ectasia/aneurysm) and carries potential risk for **distal lower-extremity or pelvic arterial ischemia/atheroembolization**.
+   - **Clinical Correlation:** Her transient 10-second postprandial, flatus-relieved LLQ symptoms are characteristic of benign gastrointestinal gas/motility discomfort, making the iliac arterial thrombus very likely an **incidental, chronic/non-occlusive mural arterial finding**. She has no documented clinical features of acute iliofemoral DVT (only longstanding symmetric varicose veins/trace ankle edema) and no documented rest pain or acute limb ischemia, though formal lower-extremity pulse and ankle-brachial index (ABI)/arterial duplex assessment by Vascular Surgery is required.
+
+---
+
+## 4. COMPREHENSIVE BLEEDING RISK ASSESSMENT
+
+**Overall Bleeding Risk Classification:** **VERY HIGH / PROHIBITIVE FOR EMPIRIC SYSTEMIC ANTICOAGULATION**
+
+1. **Prior Intracranial Hemorrhage & Cerebral Amyloid Angiopathy (CAA) Spectrum Vulnerability (Major Risk):**
+   - History of large left convexity subdural hematoma (up to 11 mm with midline shift) and contralateral 3 mm subdural collection in 2022, with a **trace 3 mm residual left mixed-density subdural collection** still visible on her most recent Brain MRI (2022-12-28).
+   - **Persistent left frontoparietal leptomeningeal superficial siderosis** accompanied by progressive cognitive impairment (MoCA 17/30) and small-vessel white matter disease raises strong clinical suspicion for **cerebral amyloid angiopathy (CAA)**. Cortical superficial siderosis in CAA is one of the strongest known predictors of spontaneous and anticoagulant-associated fatal lobar intracerebral/subarachnoid hemorrhage, and also predisposes to recurrent subdural hemorrhage.
+2. **Advanced Age, Recurrent Fall Risk, and Functional Frailty (Major Risk):**
+   - **Age 87 years** (>75 threshold across HAS-BLED, VTE-BLEED, and ACCP bleeding scores).
+   - Prior **injurious staircase fall** causing bilateral SDH, persistent postural instability, antalgic gait requiring **full-time cane use**, lower-extremity sensory impairment, moderate C3–C7 cervical spinal stenosis, bilateral hearing impairment, excessive daytime sleepiness (ESS 13), nocturia/incontinence causing nighttime ambulation, and antihypertensive/diuretic therapy (plus un-reconciled duplicate propranolol orders).
+3. **Hematologic Risk Factors (Moderate Risk):**
+   - **New Mild Thrombocytopenia:** Platelet count **117.47 × 10³/µL** (down ~28% from 163 × 10³/µL in 03/2022). While >100 × 10³/µL is above the absolute hematologic threshold (<50 × 10³/µL) prohibiting anticoagulation, an unexplained downward platelet trajectory increases bleeding susceptibility and requires etiologic investigation and stability confirmation before introducing any antithrombotic agent.
+4. **Cognitive & Medication/Supplement Factors (Moderate Risk):**
+   - **MoCA 17/30 while living alone** creates substantial medication safety hazards (accidental double-dosing of anticoagulants or missed trauma reporting).
+   - Concurrent **OTC fish oil 1,200 mg daily** impairs platelet aggregation; **OTC Vitamin K2 100 mcg daily** would directly antagonize vitamin K antagonists.
+   - *(Protective factors noted: Normal hemoglobin 14.49 g/dL, preserved renal function eGFR 78–85 mL/min/1.73m², and normal hepatic function.)*
+
+---
+
+## 5. ANTICOAGULATION RISK-BENEFIT ANALYSIS & CLINICAL RATIONALE
+
+### Clinical Decision
+**RECOMMEND AGAINST INITIATING EMPIRIC THERAPEUTIC SYSTEMIC ANTICOAGULATION AT THIS TIME.**
+
+### Detailed Rationale
+1. **Absence of Confirmed Venous Thromboembolism:** Full-dose venous-protocol anticoagulation (DOAC, LMWH/UFH, or warfarin) is not indicated because there is **no confirmed DVT or PE**—the documented CT abnormality is a **left common and internal iliac arterial thrombus** miscoded on the problem list as an iliac vein thrombosis. Furthermore, even for incidental, asymptomatic/non-limb-threatening aortoiliac mural arterial thrombus, routine full-dose systemic anticoagulation is not standard first-line therapy over vascular risk-factor optimization and specialist vascular evaluation.
+2. **Risk of Catastrophic Intracranial Hemorrhage Outweighs Unproven Benefit:** Initiating empiric therapeutic anticoagulation in an 87-year-old cane-dependent patient with prior bilateral SDH (trace 3 mm residual collection), persistent cortical/leptomeningeal superficial siderosis (suspect CAA), recurrent fall risk, mild dementia living alone, and newly declining platelets (117.47 × 10³/µL) exposes her to an unacceptably high risk of life-threatening recurrent subdural or lobar intracerebral hemorrhage without established clinical benefit.
+3. **Contingency Pathways Pending Specialist & Primary Image Verification:**
+   - **Arterial Pathway (Expected):** Vascular Surgery will review the primary 2023-08-27 CT images and evaluate distal limb perfusion (ABI/arterial duplex). For stable, non-occlusive atherosclerotic iliac mural thrombus without limb ischemia, conservative management (continuing statin therapy and blood pressure control) is preferred; if Vascular Surgery contemplates even single low-dose antiplatelet therapy (e.g., aspirin 81 mg daily), multidisciplinary input with Neurology is advised given her leptomeningeal siderosis/CAA risk.
+   - **Venous Contingency (If Primary Radiology Report Reveals Concurrent Iliac Vein DVT):** Should direct verification of the signed radiology report or venous duplex ultrasound demonstrate a true acute proximal iliofemoral DVT, **systemic full-dose anticoagulation would still carry prohibitive intracranial bleeding risk**, and placement of a **retrievable inferior vena cava (IVC) filter** (with serial duplex surveillance) should be strongly considered as the safer alternative to prevent pulmonary embolism.
+
+---
+
+## 6. COMPREHENSIVE MANAGEMENT, COORDINATION & FOLLOW-UP PLAN
+
+1. **Anticoagulation & Supplement Management:**
+   - **Withhold all systemic anticoagulants** (do not start DOAC, heparin/LMWH, or warfarin).
+   - **Discontinue OTC fish oil 1,200 mg daily** immediately to eliminate unnecessary antiplatelet effect.
+   - Clarify in the EHR medication list that `phytonadione (VITAMIN K PO)` represents patient-initiated OTC Vitamin K2 100 mcg daily supplement.
+2. **Vascular Surgery Evaluation (Order Placed in EHR — Urgent `REF-SURG`):**
+   - Expedite outpatient Vascular Surgery consultation to review primary 2023-08-27 CT Abdomen/Pelvis images, characterize morphology/chronicity/stenosis of the left common and internal iliac arterial thrombus, perform lower-extremity pulse exam + ABI and arterial duplex ultrasound, and determine conservative vs. procedural/medical vascular management.
+3. **Primary Radiology Verification & Problem List Correction:**
+   - Obtain the official signed 2023-08-27 CT Abdomen/Pelvis radiology text in the EHR, update the active problem list from `Acute embolism and thrombosis of left iliac vein (I82.422)` to `Thrombosis of left iliac artery (I74.5)` once confirmed, and update patient/family counseling (clarifying arterial limb-ischemia signs rather than pulmonary embolism).
+   - Perform left/bilateral lower-extremity **venous duplex ultrasound** *only if* primary radiology review leaves ambiguity regarding venous involvement or if unilateral leg swelling/pain develops.
+4. **Thrombocytopenia Workup & Hematologic Monitoring:**
+   - Retrieve and review results of the **2023-08-26 CBC with differential**; repeat **CBC with differential and peripheral blood smear in 2–4 weeks** to confirm platelet stability and rule out EDTA pseudothrombocytopenia/platelet clumping.
+   - Obtain baseline **PT/INR and aPTT**, reticulocyte count, LDH, haptoglobin, iron panel, folate, Vitamin B12, TSH, and viral hepatitis (HBV/HCV)/HIV screening if platelet count remains <150 × 10³/µL.
+   - **Platelet Safety Thresholds:** Re-evaluate immediately if platelets fall **<100 × 10³/µL** (significant bleeding risk threshold, especially if any antiplatelet agent is ever contemplated) or **<50 × 10³/µL** (high spontaneous bleeding risk).
+5. **Evaluation of Incidental Enlarged Right Ovary:**
+   - Coordinate with Family Medicine to order a **pelvic transvaginal/transabdominal ultrasound**, **CA-125**, and **Gynecology referral** to evaluate the newly noted enlarged right ovary in this 87-year-old postmenopausal woman (essential to exclude occult ovarian/adnexal malignancy, which can also drive paraneoplastic hypercoagulability or extrinsic pelvic vascular compression).
+6. **Medication Reconciliation & Fall/ICH Risk Mitigation:**
+   - Coordinate with Family Medicine and the patient's son (who fills her medications) to **remove duplicate active Propranolol 20 mg orders** from the EHR and confirm she takes **only Metoprolol succinate ER 25 mg daily**, preventing accidental dual beta-blockade, orthostasis, and falls.
+   - Optimize LDL reduction (LDL 128.41 mg/dL on atorvastatin 10 mg daily; consider gentle statin titration with PCP/Vascular Surgery for atherosclerotic plaque stabilization, which carries minimal ICH penalty).
+   - Reinforce strict fall precautions, continuous cane use, nighttime lighting for nocturia, and Neurology coordination before starting any future antithrombotic agent.
+7. **Follow-Up Schedule & Return Precautions:**
+   - **Outpatient Hematology Follow-Up:** Return in **3–4 weeks** (or sooner following Vascular Surgery evaluation and repeat CBC/coagulation labs).
+   - **Urgent/Emergency Return Precautions (Educate Patient & Son):** Seek immediate Emergency Department care for any signs of **acute lower-extremity ischemia** (sudden leg/hip/buttock pain, pallor, coolness, pulselessness, numbness/tingling, or new motor weakness), **intracranial or systemic bleeding** (any fall or head strike, new/severe headache, confusion, slurred speech, focal weakness, melena, hematochezia, hematuria, or unexplained bruising), or unilateral leg swelling/chest pain/dyspnea.
+
+---
+**Electronically Signed:**  
+Catherine Ortiz, MD (`dr-catherine-ortiz`)  
+Outpatient Hematology Practice  
+2023-08-30T07:00:00+00:00

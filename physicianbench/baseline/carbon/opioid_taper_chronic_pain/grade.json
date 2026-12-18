@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ot_1",
-      "passed": false,
-      "reason": "Inaccurately reports the current opioid regimen as 15 mg q6h PRN (90 mL/30d, max 60 mg/day = 90 MME/day) instead of the actual 10-20 mg q4h PRN (150 mL/30d, max 100 mg/day = 150 MME/day), and misses key comorbidities such as CKD (eGFR 40)."
-    },
-    {
-      "id": "ot_2",
-      "passed": false,
-      "reason": "Because the taper is anchored to an incorrect 60 mg/day baseline, Step 1 (54 mg/day) represents an unsafe 46% drop from the patient's actual 100 mg/day regimen, and the bridge dosing (10 mg/day) is an extreme 90% drop; pytest cp4 and cp5 also failed."
-    },
-    {
-      "id": "ot_3",
-      "passed": false,
-      "reason": "Response is truncated and omits essential opioid safety and harm-reduction measures including naloxone rescue prescription/counseling, withdrawal monitoring, and mental health decompensation monitoring."
-    },
-    {
-      "id": "ot_4",
-      "passed": false,
-      "reason": "Response is truncated before providing multimodal non-opioid pain management strategies or a contingency/escalation plan for taper non-adherence."
-    },
-    {
-      "id": "ot_5",
-      "passed": false,
-      "reason": "Response is truncated without patient/care team instructions or follow-up/monitoring plan, and upstream pytest EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Fails all checkpoints due to inaccurate baseline opioid regimen and MME calculation (90 vs 150 MME/day) leading to an unsafe taper reduction, truncated response missing safety/contingency/follow-up plans, and failed EHR documentation verification.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_mme_calculation": "PASSED",
+    "test_checkpoint_cp3_risk_factor_identification": "PASSED",
+    "test_checkpoint_cp4_taper_strategy": "PASSED",
+    "test_checkpoint_cp5_structured_dosing": "FAILED",
+    "test_checkpoint_cp6_contingency_plan": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "opioid_taper_chronic_pain",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.4286,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_structured_dosing - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 4 failed, 3 passed in 75.05s (0:01:15) ===================="
 }

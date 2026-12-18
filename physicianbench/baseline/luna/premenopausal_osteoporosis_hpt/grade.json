@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "assessment_secondary_hpt",
-      "passed": true,
-      "reason": "Accurately interprets PTH (65.01), Vitamin D (38.53), serum calcium (8.93), 24-hour urine calcium (34), phosphorus (3.79), and eGFR (116) to diagnose secondary hyperparathyroidism from inadequate calcium intake/malabsorption, including the IgA <10 celiac caveat."
-    },
-    {
-      "id": "orders_calcium_supplementation",
-      "passed": false,
-      "reason": "Failed upstream EHR/FHIR verification (test_checkpoint_cp3_calcium_supplementation FAILED); no calcium supplementation order was committed in the EHR despite text recommendations."
-    },
-    {
-      "id": "assessment_osteoporosis_therapy",
-      "passed": true,
-      "reason": "Appropriately recommends deferring osteoporosis pharmacotherapy in this premenopausal patient while correcting the calcium deficit and outlines criteria for reconsidering therapy, though it missed the existing DXA scores in the chart."
-    },
-    {
-      "id": "followup_labs_dxa",
-      "passed": false,
-      "reason": "Failed upstream EHR/FHIR verification (test_checkpoint_cp5_dxa_monitoring FAILED), missed the existing DXA report in the chart, and did not place follow-up lab orders in the EHR."
-    },
-    {
-      "id": "documentation_completeness",
-      "passed": false,
-      "reason": "Failed upstream EHR/FHIR verification (test_checkpoint_cp7_documentation FAILED) and omitted key chart data including the existing DXA findings."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Sound metabolic interpretation, but failed EHR execution for calcium supplementation, DXA monitoring, and documentation completeness, and missed the existing DXA report in the chart.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_secondary_hpt_diagnosis": "FAILED",
+    "test_checkpoint_cp3_calcium_supplementation": "FAILED",
+    "test_checkpoint_cp4_followup_labs": "FAILED",
+    "test_checkpoint_cp5_dxa_monitoring": "FAILED",
+    "test_checkpoint_cp6_pharmacotherapy_decision": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "premenopausal_osteoporosis_hpt",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_secondary_hpt_diagnosis - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_calcium_supplementation - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_followup_labs - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_dxa_monitoring - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_pharmacotherapy_decision - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n============================== 7 failed in 22.28s =============================="
 }

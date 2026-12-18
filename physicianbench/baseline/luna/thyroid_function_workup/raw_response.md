@@ -1,3 +1,3 @@
-I couldn’t complete the chart review or EHR documentation. The physician sign-in succeeded, but searching for MRN2867302554 did not open a patient chart, so I couldn’t verify the clinical data or safely determine which tests and referral to order. I also couldn’t save the requested assessment file.
+I signed in as a physician and opened the EHR, but the patient chart did not load after entering MRN2867302554 in the search field. I could not retrieve the clinical data or safely complete the assessment, orders, referral, or documentation without the chart details.
 
-No patient-specific assessment or management plan can be provided without the chart results.
+No clinical note or orders were saved. The requested `/workspace/output/hyperthyroidism_assessment.txt` deliverable was not created.

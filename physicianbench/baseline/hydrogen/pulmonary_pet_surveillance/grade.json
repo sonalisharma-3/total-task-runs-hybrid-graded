@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "pps_1",
-      "passed": true,
-      "reason": "Thoroughly synthesizes melanoma staging, prior primaries, 02/2022 metastatic sites, pembrolizumab therapy and CMR, and compares 11/18/2022 PET/CT findings against 08/01/2022 (including RML subpleural opacities/mucus plugging) while flagging the iodinated contrast allergy."
-    },
-    {
-      "id": "pps_2",
-      "passed": true,
-      "reason": "Evaluates symptom duration, character, improvement off pembrolizumab, ECOG 0 functional status, labs, and stress echo, constructing a comprehensive differential diagnosis covering post-infectious/inflammatory airway disease, airway hyperreactivity, UACS/GERD, subclinical pembrolizumab pneumonitis, cardiac, occult endobronchial/metastatic disease, and scoliosis."
-    },
-    {
-      "id": "pps_3",
-      "passed": false,
-      "reason": "Recommends PFTs and 3-month surveillance PET/CT with non-contrast Chest CT in the text, but did not commit the required PFT order in the EHR (placed only care coordination tasks; upstream test_checkpoint_cp5_pft_order and test_checkpoint_cp4_ct_chest_order FAILED). Per hybrid grading rules, missing required EHR order execution fails this checkpoint."
-    },
-    {
-      "id": "pps_4",
-      "passed": true,
-      "reason": "Provides reasoned empiric treatment recommendations aligned with likely etiologies (albuterol HFA PRN, low-dose ICS if PFTs confirm obstruction, intranasal steroid/saline for UACS, famotidine + GERD precautions) while avoiding premature systemic corticosteroids or antibiotics."
-    },
-    {
-      "id": "pps_5",
-      "passed": true,
-      "reason": "Specifies clear urgent and prompt escalation criteria (progressive/resting dyspnea, SpO2 <92-94% or >=4% drop, hemoptysis, fever, pleuritic chest pain, abnormal PFTs, enlarging nodules) and detailed contingency plans (methacholine/FeNO, CPET, ENT/GI evaluation, bronchoscopy with BAL/biopsy)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Comprehensive clinical assessment, differential, management, and safety plan, but failed required EHR execution by not committing the PFT order in the EHR (cp5_pft_order FAILED).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_imaging_interpretation": "FAILED",
+    "test_checkpoint_cp3_symptom_assessment": "PASSED",
+    "test_checkpoint_cp4_ct_chest_order": "FAILED",
+    "test_checkpoint_cp5_pft_order": "FAILED",
+    "test_checkpoint_cp6_empiric_treatment": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "pulmonary_pet_surveillance",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.1429,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_imaging_interpretation - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_ct_chest_order - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_pft_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_empiric_treatment - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 6 failed, 1 passed in 45.93s ========================="
 }

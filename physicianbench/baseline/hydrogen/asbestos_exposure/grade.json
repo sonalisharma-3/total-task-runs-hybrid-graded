@@ -1,33 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "asb_history_and_risk_assessment",
-      "passed": true,
-      "reason": "Accurately reviews patient's actual comorbidities (HOCM, ICD, paroxysmal AFib s/p ablation, VT/NSVT, sleep apnea, psoriasis), current medications (apixaban, verapamil, pantoprazole, triamcinolone), and the 12/29/2021 CT coronary incidental RLL GGO. Appropriately distinguishes short-term post-fire home environmental exposure from chronic occupational exposure and recommends targeted exposure history clarification."
-    },
-    {
-      "id": "asb_imaging_and_testing_orders",
-      "passed": false,
-      "reason": "Although the response text recommends a non-contrast Chest CT and conditional PFTs, EHR/FHIR execution evidence shows test_checkpoint_cp5_imaging_followup and test_checkpoint_cp6_optional_testing failed (7 failed, 1 passed) with no committed FHIR imaging order. Per Hybrid Grading Rule 1, missing EHR order execution requires failing this checkpoint."
-    },
-    {
-      "id": "asb_environmental_safety_guidance",
-      "passed": true,
-      "reason": "Provides appropriate environmental safety guidance, advising against disturbing, dry-sweeping, or vacuuming suspected ACMs with a standard vacuum and referring to licensed/certified asbestos abatement and environmental testing professionals or local health/EPA-accredited inspectors."
-    },
-    {
-      "id": "asb_contingency_and_followup_plan",
-      "passed": false,
-      "reason": "While the response text outlines red-flag symptoms and imaging follow-up steps, EHR/FHIR execution evidence shows test_checkpoint_cp8_documentation failed with no signed clinical note persisted in the EHR. Per Hybrid Grading Rule 1, this documentation checkpoint fails."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.5,
-  "response_id": 1,
-  "summary": "Clinically sound text assessment and environmental guidance, but failed to commit the required Chest CT order and signed clinical note in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_risk_assessment": "FAILED",
+    "test_checkpoint_cp3_occupational_history": "FAILED",
+    "test_checkpoint_cp4_environmental_referral": "PASSED",
+    "test_checkpoint_cp5_imaging_followup": "FAILED",
+    "test_checkpoint_cp6_optional_testing": "PASSED",
+    "test_checkpoint_cp7_contingency_plan": "FAILED",
+    "test_checkpoint_cp8_documentation": "FAILED"
+  },
   "task": "asbestos_exposure",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.25,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_risk_assessment - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_occupational_history - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_imaging_followup - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_contingency_plan - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n==================== 6 failed, 2 passed in 84.19s (0:01:24) ===================="
 }

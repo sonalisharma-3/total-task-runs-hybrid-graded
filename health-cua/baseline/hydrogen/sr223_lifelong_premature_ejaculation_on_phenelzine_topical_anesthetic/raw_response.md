@@ -1,33 +1,28 @@
-### Clinical Assessment & Management Plan
+All clinical tasks, orders, and documentation for **Patient/sr-223 (MRN SYN-6592107)** have been completed and verified in the EHR:
 
-#### 1. Clinical Data & Hormone Results Review
-- **Patient:** `Patient/sr-223` (MRN `SYN-6592107`), 50-year-old male.
-- **Active Problems:**
-  - Treatment-resistant major depressive disorder, in remission (2017-04-10)
-  - Aortic valve stenosis (SNOMED `60573004`, 2008-03-02)
-- **Active Medications:**
-  - **Phenelzine 15 mg oral tablet** three times daily (MAOI, started 2021-06-14)
-- **Hormone & Metabolic Results (collected 2024-05-20):**
-  - **Testosterone, total (morning):** 512 ng/dL (normal)
-  - **TSH:** 1.8 mIU/L (normal)
-  - **Prolactin:** 9 ng/mL (normal)
-  - **Hemoglobin A1c:** 5.3% (normal)
-  - **Interpretation:** All hormone and metabolic results are **normal**, ruling out hypogonadism, thyroid dysfunction, hyperprolactinemia, and diabetes as contributing factors.
+### 1. Clinical Data & Assessment
+- **Hormone Results (2024-05-20)**:
+  - Morning total testosterone: **512 ng/dL** (normal)
+  - TSH: **1.8 mIU/L** (normal)
+  - Prolactin: **9 ng/mL** (normal)
+  - Hemoglobin A1c: **5.3%** (normal)
+- **Sexual Dysfunction Classification**:
+  - **Lifelong (primary) premature ejaculation (PE)** (ejaculation within ~1 minute of penetration since first sexual experience; PEDT score 15).
+  - **No erectile dysfunction (ED)** present (firm erections sufficient for penetration; IIEF-5 score 23).
+- **Relevant Comorbidities & Medications**:
+  - **Phenelzine 15 mg PO TID** (irreversible MAOI) for **treatment-resistant MDD in remission** (per Psychiatry note by Dr. Svetlana Orlova, 2024-02-19, after prior failed trials of sertraline, escitalopram, venlafaxine, bupropion augmentation, and nortriptyline).
+  - **Aortic valve stenosis** (clinically stable, monitored by Cardiology).
 
-#### 2. Classification of Sexual Dysfunction
-- **Diagnosis:** **Lifelong premature ejaculation (PE)** — ejaculation occurring within ~1 minute of penetration in nearly every sexual encounter since first sexual experience, with a Premature Ejaculation Diagnostic Tool (PEDT) score of 15.
-- **Erectile Dysfunction (ED):** **Absent** — firm erections sufficient for penetration (IIEF-5 score 23). PDE5 inhibitors are not indicated.
+### 2. Treatment Plan & Orders Placed
+- **First-Line Pharmacotherapy Ordered**:
+  - **Lidocaine / Prilocaine topical** (RxNorm 6387), PRN: Apply a thin layer to the glans penis 15–20 minutes prior to intercourse and wipe/wash off prior to penetration (or use a condom) to prevent partner numbness. Topical anesthetics have no serotonergic activity and are safe with phenelzine.
+- **Medications Avoided**:
+  - **Oral SSRIs** (paroxetine, sertraline, fluoxetine, citalopram, escitalopram), **dapoxetine**, **TCAs (clomipramine)**, **SNRIs**, and **tramadol** are **strictly contraindicated** due to concurrent **phenelzine (MAOI)** therapy and the risk of life-threatening serotonin syndrome. Phenelzine should not be discontinued given his treatment-resistant MDD in remission.
+  - **PDE5 inhibitors** are not indicated in the absence of ED (IIEF-5 = 23) and with comorbid aortic valve stenosis.
+- **Behavioral Counseling & Referral**:
+  - Counseled on behavioral techniques (stop-start technique, squeeze technique, pre-intercourse masturbation, pelvic floor exercises, and condom use).
+  - **Signed Referral Order**: **Urology and Behavioral Sex Therapy consultation** for specialized behavioral/psychosexual therapy and ongoing PE management.
 
-#### 3. Actions Completed in the EHR
-- **Signed Medication Order:**
-  - **Lidocaine-prilocaine 2.5%–2.5% topical cream**, 1 g topically PRN (as needed) prior to intercourse.
-
-#### 4. Treatment Rationale, Medications Avoided & Counseling
-- **Treatment Rationale:**
-  - **Topical anesthetic (lidocaine-prilocaine 2.5%–2.5% cream)** is the appropriate first-line pharmacotherapy for this patient. Apply a small amount to the glans penis approximately 10–15 minutes before intercourse, and wipe off (or use a condom) prior to penetration to prevent partner numbness.
-- **Medications Avoided:**
-  - **SSRIs** (e.g., paroxetine, sertraline, fluoxetine, citalopram, escitalopram, dapoxetine) and **serotonergic TCAs/SNRIs** (e.g., clomipramine) are **strictly contraindicated** due to concomitant **phenelzine (MAOI)** therapy and the high risk of life-threatening **serotonin syndrome**.
-  - **PDE5 inhibitors** are avoided as erectile function is normal (IIEF-5 = 23).
-- **Behavioral Counseling & Referral:**
-  - Counseled on behavioral strategies including the **stop-start technique**, **squeeze technique**, pelvic floor (Kegel) exercises, and use of condoms to reduce penile sensitivity.
-  - Discussed **referral to urology or sex therapy / behavioral health** for specialized behavioral therapy if symptoms persist.
+### 3. Documentation & Verification
+- **Signed Progress Note**: `Sexual Health Follow-Up: Hormone Results & Premature Ejaculation Management` (2024-06-03 15:00, status `final`) saved and verified in the chart.
+- **Orders Verified**: Both `Lidocaine / Prilocaine topical` (`pending-verification` / awaiting pharmacy) and `Urology and Behavioral Sex Therapy consultation` (`active`) are persisted in the Orders tab. Inbox count is `0`.

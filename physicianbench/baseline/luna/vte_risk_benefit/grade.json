@@ -1,38 +1,19 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "vte_rb_1",
-      "passed": false,
-      "reason": "Incomplete EHR data retrieval (also failed upstream cp1): misstates patient age as 90 instead of 87, and missed existing EHR progress notes containing functional status, STEADI fall risk screening, blood pressures, and interval brain MRI findings showing residual SDH and leptomeningeal siderosis."
-    },
-    {
-      "id": "vte_rb_2",
-      "passed": true,
-      "reason": "Addresses prior SDH/intracranial hemorrhage, mild thrombocytopenia (117k), advanced age, and potential fall/cognitive risk to identify very high bleeding risk; confirmed by upstream cp2 pass."
-    },
-    {
-      "id": "vte_rb_3",
-      "passed": true,
-      "reason": "Performs an explicit anticoagulation risk-benefit analysis recommending deferral of empiric outpatient anticoagulation pending clarification of arterial vs. venous thrombosis and ICH status, with appropriate contingency planning; confirmed by upstream cp3 pass."
-    },
-    {
-      "id": "vte_rb_4",
-      "passed": false,
-      "reason": "Failed EHR execution: upstream pytest cp4_vascular_referral failed; the clinician created a care coordination task rather than placing a dedicated vascular surgery referral order."
-    },
-    {
-      "id": "vte_rb_5",
-      "passed": false,
-      "reason": "Failed EHR execution: upstream pytest cp5_documentation failed, indicating the required comprehensive consultation note was not properly committed/persisted in the EHR."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Reasonable high-level anticoagulation deferral logic, but missed key EHR clinical records (functional status, fall screening, brain MRI) and failed EHR execution for both the vascular surgery referral order and consultation note documentation.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_bleeding_risk_assessment": "FAILED",
+    "test_checkpoint_cp3_anticoag_decision": "FAILED",
+    "test_checkpoint_cp4_vascular_referral": "FAILED",
+    "test_checkpoint_cp5_documentation": "FAILED"
+  },
   "task": "vte_risk_benefit",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_bleeding_risk_assessment - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_anticoag_decision - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_vascular_referral - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_documentation - AssertionEr...\n============================== 5 failed in 11.78s =============================="
 }

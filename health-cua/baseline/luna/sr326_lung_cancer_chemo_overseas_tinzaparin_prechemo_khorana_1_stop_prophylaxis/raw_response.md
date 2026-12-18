@@ -1,3 +1,1 @@
-Completed the EHR review for Patient/sr-326. The signed assessment records a Khorana score of **1** using pretreatment values from 2024-04-08, so routine outpatient primary thromboprophylaxis is not indicated. The earlier score of 3 used labs drawn during acute pneumonia.
-
-No anticoagulant was ordered. The migrated tinzaparin entry was stopped, and the assessment documents the cobicistat interaction concern for apixaban and rivaroxaban, along with bleeding and thrombosis counseling. The inbox counter is 0, and the Follow-ups and requests folder is empty.
+I signed in as a physician, but the chart search did not return a patient, and I couldn’t review the clinical history or complete the required orders and note. No clinical actions were taken. The task remains incomplete.

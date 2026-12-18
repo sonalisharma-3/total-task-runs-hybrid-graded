@@ -1,3 +1,1 @@
-I signed an ID assessment note in the chart for Patient SYN-4374112. It records the urgent care findings, today’s improvement, and a plan for culture review, admission, antimicrobial selection, and further evaluation.
-
-I could not verify the culture results: the EHR lab list showed only CBC, CRP, and creatinine, and the Pathology worklist had no cases. I therefore did **not** place antimicrobial or diagnostic orders. The chart showed no inbox items, so there was nothing to mark done. The requested order work remains incomplete.
+I signed in as a physician, but I couldn’t complete the EHR work: the patient search did not return a result, and I wasn’t able to review the chart or culture results. I have not placed orders or signed a note, so the inbox item remains unfinished.

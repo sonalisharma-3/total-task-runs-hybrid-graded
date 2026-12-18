@@ -1,159 +1,174 @@
-# OPIOID TAPER MANAGEMENT PLAN & CONSULTATION NOTE
+# OPIOID TAPER & RISK MITIGATION CONSULTATION PLAN
 
-**Patient:** MRN3420779307 (72-year-old Female, DOB 1951-10-18)  
-**Consulting Provider:** Dr. Martin Simmons, Family Medicine (`dr-martin-simmons`)  
-**Requesting / Primary Care Team:** Dr. Jennifer Young, MD / Megan Smith, NP  
-**Date/Time of Consultation:** 2023-11-06 02:19  
-
----
-
-## 1. CLINICAL REVIEW: CURRENT OPIOID REGIMEN & CONTEXT
-
-### A. Current Opioid Medication, Formulation, Dose, and Frequency
-- **Medication & Formulation:** Oxycodone 20 mg/mL concentrated oral solution (liquid concentrate; transitioned from tablet formulations following history of vertical banded gastroplasty/gastric bypass).
-- **Prescribed Sig & Dispense:** 0.75 mL (15 mg) PO every 6 hours as needed (Q6H PRN) for severe pain; dispensed as **90 mL (1,800 mg total oxycodone) per 30-day supply** (maximum 3 mL = 60 mg/day).
-- **Actual Consumption Pattern:** Based on patient report and refill exhaustion dates, she has been consuming **60–75 mg/day (3.0–3.75 mL/day)** on most days (4 to 5 doses of 15 mg/day), depleting 30-day supplies in ~24–26 days.
-- **Indication:** Long-term opioid therapy (LTOT) for chronic multifactorial musculoskeletal pain, including bilateral severe knee osteoarthritis (bone-on-bone medial compartment OA, s/p left knee arthroscopy for degenerative meniscal tear, awaiting weight optimization for total knee arthroplasty) and chronic low back pain (degenerative disc disease / lumbar facet arthropathy).
-
-### B. Relevant Comorbidities & Concurrent Medications Affecting Opioid Safety
-1. **Severe Obstructive Sleep Apnea (OSA) with Non-Adherence to Therapy:** Diagnosed severe OSA; **not currently using CPAP** due to mask discomfort. Untreated severe OSA markedly increases vulnerability to opioid-induced central and obstructive respiratory depression and nocturnal hypoxemia.
-2. **Advanced Age:** 72 years old (≥65 years old; reduced physiological reserve, altered volume of distribution, and heightened sensitivity to CNS/respiratory depressants).
-3. **Class III Morbid Obesity & Post-Bariatric Anatomy:** Weight ~265 lbs (120.2 kg), BMI **43.9–44.14 kg/m²**. History of vertical banded gastroplasty / gastric bypass alters gastrointestinal transit and drug absorption kinetics—particularly rapid peak serum concentrations with concentrated liquid oxycodone—and contributes to obesity hypoventilation risk.
-4. **Active Initiation of GLP-1 Receptor Agonist:** Liraglutide (`Saxenda`) ordered 2023-11-05 for weight management delays gastric emptying, increases GI side effects (nausea/constipation), and alters oral liquid absorption profiles.
-5. **Other Medical Comorbidities & Active Medications:**
-   - **Hypothyroidism:** On levothyroxine 200 mcg PO daily.
-   - **Hypertension & Chronic Venous Stasis / Edema**
-   - **History of Depression / Anxiety:** Increases risk of pain catastrophizing, insomnia, and dysphoria during opioid dose reductions.
-   - **Non-Opioid Analgesics/Adjuncts:** Topical diclofenac sodium 1% gel (`Voltaren`), ondansetron 4 mg ODT PRN, cetirizine 10 mg daily, fluticasone nasal spray, ketoconazole 2% cream, urea 20% cream. (Note: Oral systemic NSAIDs are contraindicated/avoided given post-bariatric surgical history due to marginal ulcer/GI bleeding risk).
-
-### C. History of Opioid-Related Concerns & Aberrant Behaviors
-Review of clinical notes and refill records demonstrates a **recurrent pattern of early refill requests, self-escalation, and unsanctioned dose consumption** despite repeated counseling on Opioid Treatment Agreement policies:
-- **2023-07-23:** Prescribed 90 mL (30-day supply).
-- **2023-08-12 to 2023-08-15:** Requested refill ~7–10 days early (claimed running low after 20–23 days due to knee pain flare); counseled on strict 30-day policy and refilled 2023-08-15.
-- **2023-09-09:** Requested refill ~5 days early (day 25 of 30-day cycle) prior to travel; one-time exception granted with explicit warning against future early refills.
-- **2023-10-08 to 2023-10-10:** Requested refill ~2 days early (day 28–29) citing acute back spasm; counseled again on strict adherence, filled 2023-10-10.
-- **2023-11-05 (Current Trigger Event):** Requested refill **4–5 days early** (day 26 after 2023-10-10 fill), reporting only 2 mL (40 mg) remaining because she self-escalated to 5 doses/day (75 mg/day) for knee pain. Clinic visit on 2023-11-05 with Megan Smith, NP / Dr. Young confirmed the need to transition away from unstructured high-risk PRN dosing and initiate a formal, structured opioid taper.
+- **Consultation Date / Time:** 2023-11-06 02:19
+- **Patient:** MRN3420779307 (75-year-old female; DOB: 1951-10-18)
+- **Consulting Clinician:** Dr. Martin Simmons (`dr-martin-simmons`), Family Medicine Physician, Outpatient Primary Care Clinic
+- **Consultation Indication:** Individualized, guideline-concordant opioid taper guidance and overdose risk-mitigation plan for long-term high-dose liquid opioid therapy complicated by recurrent early refill requests and high-risk medical comorbidities.
 
 ---
 
-## 2. MORPHINE MILLIGRAM EQUIVALENTS (MME) & OVERDOSE RISK ASSESSMENT
+## 1. Review of Current Opioid Regimen and Clinical Context
 
-### A. Morphine Milligram Equivalent (MME) Calculation
-Using the standard CDC Opioid Guideline conversion factor for **oral oxycodone = 1.5 MME per mg**:
-- **Prescribed Maximum Regimen:**  
-  `15 mg (0.75 mL) × 4 doses/day = 60 mg oxycodone/day`  
-  `60 mg/day × 1.5 =` **90 MME/day**
-- **Actual Self-Escalated Consumption (4–5 doses/day):**  
-  `15 mg (0.75 mL) × 5 doses/day = 75 mg oxycodone/day`  
-  `75 mg/day × 1.5 =` **112.5 MME/day** (Range: **90 – 112.5 MME/day**)
+### A. Current Opioid Regimen
+- **Medication & Formulation:** Oxycodone hydrochloride **20 mg/mL oral solution (concentrate)** — high-potency concentrated liquid formulation.
+- **Prescribed Dose & Frequency:** **0.5 mL to 1.0 mL** (**10 mg to 20 mg** oxycodone) orally **every 4 hours as needed (PRN)** for chronic pain; **not to exceed 5.0 mL/day** (**100 mg/day** oxycodone).
+- **Dispensing Pattern:** Dispensed as **150 mL** bottle (`3,000 mg` total oxycodone per bottle) with **0 refills**, intended as a **30-day supply** at the maximum allowed 5.0 mL/day.
+- **Duration of Therapy:** Multi-year long-term opioid therapy (LTOT) with established physical dependence.
 
-### B. Patient-Specific Overdose Risk Factors
-1. **High Daily Opioid Dosage (≥90 MME/day):** Prescribed 90 MME/day and actual intake up to 112.5 MME/day crosses the CDC high-risk threshold (≥50 MME/day increases overdose risk ≥2-fold; ≥90 MME/day confers markedly elevated risk of fatal/non-fatal respiratory depression).
-2. **Untreated Severe Obstructive Sleep Apnea (CPAP Non-Adherent):** Critical synergistic risk factor for fatal nocturnal respiratory depression.
-3. **High-Potency Concentrated Liquid Formulation (`20 mg/mL`):** Concentrated oral oxycodone solution carries a high risk of **volumetric measurement error** (e.g., 0.25 mL error = 5 mg oxycodone = 7.5 MME; confusing mL with mg or misreading an oral syringe in an older adult can cause acute accidental overdose) and produces rapid peak serum levels, especially in post-bariatric anatomy.
-4. **Unsanctioned Dose Escalation & Recurrent Early Refill Pattern:** Four documented early refill cycles over 3.5 months indicate loss of strict dose control and escalating physiological tolerance/dependence.
-5. **Older Age (72 years) & Class III Morbid Obesity (BMI ~44 kg/m²):** Compounded risk of hypoventilation, falls, sedation, and altered pharmacokinetics.
-6. **Psychosocial Vulnerability:** History of depression/anxiety and severe functional limitation from pain.
+### B. Relevant Diagnoses and Comorbidities Affecting Opioid Safety
+1. **Chronic Pain & Opioid Dependence Diagnoses:**
+   - Chronic pain syndrome (`G89.4`) and severe multi-site osteoarthritis (bilateral knees, shoulders, lumbar spine) with physical deconditioning and impaired mobility.
+   - Opioid dependence, uncomplicated (`F11.20`) documented on active problem list.
+2. **Respiratory & Sleep-Disordered Breathing Comorbidities:**
+   - **Obstructive Sleep Apnea (OSA)** managed with nocturnal BiPAP, complicated by **documented intermittent BiPAP non-adherence** (e.g., skipped BiPAP for 3 consecutive nights in October 2023).
+   - **Asthma with chronic bronchitis** (on daily inhaled corticosteroid + PRN albuterol; recent outpatient evaluation for exertional dyspnea), reducing baseline ventilatory reserve.
+   - **Class III Morbid Obesity** (current BMI ~42.8–43 kg/m²; historical peak BMI 55 kg/m²), increasing risk for obesity hypoventilation and nocturnal hypoxemia/hypercapnia.
+3. **Renal Impairment:**
+   - **Chronic Kidney Disease (CKD) Stage 3b** (Creatinine `1.42–1.45 mg/dL`, **eGFR `40 mL/min/1.73 m²`** on June 2023 laboratory panel). Oxycodone and its active/parent metabolites (`noroxycodone`, `oxymorphone`) undergo substantial renal excretion; impaired eGFR prolongs elimination half-life and increases accumulation-related CNS and respiratory depression.
+4. **Altered Gastrointestinal Anatomy & Motility:**
+   - **History of Roux-en-Y Gastric Bypass / Gastrojejunostomy (2005):** Explains historical use of liquid opioid formulation, precludes extended-release/long-acting (ER/LA) oral opioids (erratic malabsorption/dose-dumping) and systemic oral NSAIDs (marginal/anastomotic ulcer and GI bleeding risk), and accelerates peak liquid oxycodone absorption (higher $C_{\max}$, shorter $T_{\max}$), promoting rapid peak-trough fluctuations and inter-dose rebound pain/withdrawal.
+   - **Concomitant Liraglutide (Saxenda, initiated 2023-11-05):** GLP-1 receptor agonist therapy delays gastric/pouch motility, potentially altering oral absorption kinetics and compounding GI side effects (nausea/constipation).
+5. **Bilateral Visual Impairment (High Medication-Measurement Error Risk):**
+   - Active diagnoses of **bilateral age-related nuclear cataracts (`H25.13`), bilateral vitreous degeneration, left chorioretinal scars, hypermetropia, and astigmatism**. Measuring sub-milliliter increments (`0.5–1.0 mL`) of a `20 mg/mL` concentrate poses an extreme hazard of accidental volumetric overdose.
+6. **Geriatric Age & Prior CNS Sedative Sensitivity:**
+   - **Age 75 years** (increased fall/fracture vulnerability and heightened pharmacodynamic opioid sensitivity).
+   - **Documented intolerance to gabapentin** due to pronounced sedation, drowsiness, fatigue, and left-arm paresthesias (contraindicating gabapentinoid co-prescribing).
+7. **Other Relevant Active Conditions & Non-Opioid Adjuncts:**
+   - Hypertension (recent BP `124/60` to `147/60 mmHg`), prediabetes (A1c `5.8%`), mild anemia (Hgb `11.0 g/dL`), normal hepatic transaminases (AST `22 U/L`, ALT `14 U/L`).
+   - Currently using **topical diclofenac sodium 1% gel** (safe non-opioid local adjunct); no active benzodiazepines or other CNS depressants on medication list.
+
+### C. History of Opioid-Related Concerns & Compliance Evaluation
+1. **Recurrent Early Refill Requests (Consistent 4- to 10-Day Early Depletion):**
+   - **2023-07-23 → 2023-08-15 (23 days):** Called requesting early refill on `08/12` (day 20) and `08/14` (day 22); renewed `08/15`.
+   - **2023-08-15 → 2023-09-09 (25 days):** Requested refill at `09/08` clinic visit (day 24); renewed `09/09` with clinician order for Urine Drug Screen (UDS).
+   - **2023-09-09 → 2023-10-10 (31 days, enforced hold):** Requested early refill on `09/29` (day 20), `10/01` (day 22), and `10/08` (day 29); held until `10/10` (day 31) pending UDS follow-up.
+   - **2023-10-10 → 2023-11-05 (26 days):** Requested early refill again on `11/05` (4 days prior to 30-day completion date of `11/09–11/10`), prompting E-Consult to Chemical Dependency and primary care taper consultation.
+2. **Monitoring & Safety Compliance Gaps:**
+   - **Delayed UDS Completion (Concordant Once Completed):** UDS ordered `09/09/2023` was delayed over one month until `10/11/2023`. Results on `10/11/2023` were **Positive for Oxycodone** and **Negative** for opiates, fentanyl, methadone, benzodiazepines, barbiturates, amphetamines, cocaine, THC, PCP, and tricyclics—confirming medication adherence without detected illicit polysubstance use or diversion on that specimen.
+   - **Overdue PDMP (CURES) Review:** No external CURES query documented since `04/13/2023` (>6 months overdue).
+   - **Absence of Take-Home Naloxone:** No outpatient intranasal naloxone prescription on file despite ≥150 MME/day exposure and severe cardiopulmonary/renal risk factors.
+
+---
+
+## 2. Morphine Milligram Equivalent (MME) Calculation and Overdose Risk Stratification
+
+### A. Daily Morphine Milligram Equivalents (MME) Calculation
+- **CDC Oral Oxycodone Conversion Factor:** **`1.5` MME per `1 mg` oral oxycodone**
+- **Concentration:** `20 mg oxycodone / 1 mL`
+- **Per-Dose PRN Range:**
+  - Minimum single dose (`0.5 mL`): `0.5 mL × 20 mg/mL = 10 mg oxycodone` → `10 mg × 1.5 =` **`15 MME/dose`**
+  - Maximum single dose (`1.0 mL`): `1.0 mL × 20 mg/mL = 20 mg oxycodone` → `20 mg × 1.5 =` **`30 MME/dose`**
+- **Prescribed Maximum Daily Consumption (5.0 mL/day ceiling):**
+  $$\text{Daily Oxycodone} = 5.0\text{ mL/day} \times 20\text{ mg/mL} = 100\text{ mg/day}$$
+  $$\text{Prescribed Maximum Daily MME} = 100\text{ mg/day} \times 1.5 = \mathbf{150\text{ MME/day}}$$
+  *(Note: If taking minimum 0.5 mL across 5–6 doses/day, prescribed range spans 50–100 mg/day = **75–150 MME/day**, with routine depletion confirming use at/above the **150 MME/day** ceiling.)*
+- **Estimated Actual Daily Consumption During Early-Depletion Cycles (150 mL = 3,000 mg = 4,500 MME per bottle):**
+  - 26-day depletion (`10/10` to `11/05`): `150 mL ÷ 26 days = 5.77 mL/day` = `115.4 mg/day` = **`173.1 MME/day`**
+  - 25-day depletion (`08/15` to `09/09`): `150 mL ÷ 25 days = 6.00 mL/day` = `120.0 mg/day` = **`180.0 MME/day`**
+  - 23-day depletion (`07/23` to `08/15`): `150 mL ÷ 23 days = 6.52 mL/day` = `130.4 mg/day` = **`195.7 MME/day`**
+
+### B. Summary of Patient-Specific Overdose Risk Factors
+1. **Very High Daily Opioid Dose (`150 MME/day` prescribed; `173–196 MME/day` actual during early depletion):** Exceeds both the CDC `≥50 MME/day` high-risk threshold (by 3-fold) and `≥90 MME/day` threshold (associated with ~9-fold increased overdose risk vs. `<20 MME/day`).
+2. **High-Concentration Liquid Opioid (`20 mg/mL`) + Bilateral Visual Impairment (Cataracts/Vitreous Degeneration):** High danger of syringe misreading (e.g., a 0.5 mL error adds 15 MME; mistaking 1 teaspoon [5 mL] for 0.5–1 mL delivers 100 mg / 150 MME in a single potentially fatal bolus).
+3. **OSA with Intermittent BiPAP Non-Adherence + Asthma/Bronchitis + Class III Obesity (BMI 43):** Synergistic vulnerability to opioid-induced central/obstructive apnea, nocturnal hypoxemia, and fatal hypercapnic respiratory arrest.
+4. **CKD Stage 3b (`eGFR 40 mL/min/1.73 m²`):** Impaired renal clearance of oxycodone and active metabolites (`oxymorphone`, `noroxycodone`), increasing serum drug exposure and sedation.
+5. **Post-Roux-en-Y Gastric Bypass Anatomy + New GLP-1 Agonist (Liraglutide):** Rapid/erratic peak liquid absorption kinetics driving peak sedation and trough withdrawal.
+6. **Geriatric Age (75 years) & Prior CNS Sedative Sensitivity (Gabapentin Intolerance).**
+7. **Behavioral/Monitoring Vulnerability:** Unstructured PRN dosing, recurrent early depletion, prior delayed UDS, overdue CURES review, and lack of take-home naloxone.
 
 ### C. Risk Stratification & Determination of Taper Pace
-- **Risk Stratification:** **HIGH RISK** for unintentional opioid overdose and opioid-induced respiratory depression, balanced against **long-term physiological opioid dependence** (on LTOT for chronic pain).
-- **Recommended Taper Pace:** **10% reduction of the baseline prescribed daily dose every 2 to 4 weeks** (specifically targeting **~10% every 2 weeks initially** from the 60 mg/day [90 MME/day] prescribed ceiling down below the 50 MME/day high-risk threshold, then slowing to **5–10% every 2–4 weeks** once ≤30 mg/day [45 MME/day]).
-- **Clinical Rationale for Pace (CDC 2022 Opioid Prescribing Guideline):**
-  - Rapid or abrupt tapering (e.g., ≥25–50%/week) in patients on long-term high-dose opioids is unsafe and associated with acute withdrawal, severe pain rebound/hyperalgesia, psychological crisis, and seeking illicit/non-prescribed opioids.
-  - Conversely, ultra-slow tapering (e.g., <5%/month) leaves a 72-year-old patient with **untreated severe OSA at 90–112.5 MME/day** exposed to unacceptable nocturnal overdose risk for too long.
-  - A **structured ~10% reduction every 2–4 weeks** safely exits the ≥90 MME/day danger zone promptly while minimizing physiological withdrawal and maintaining therapeutic alliance, paired with shorter **7-to-14-day dispense intervals** to prevent early depletion.
+- **Risk Stratification:** **High Overdose Risk on Long-Term Opioid Therapy (Multi-Year Physical Dependence)**, *without* an acute overdose event, active illicit substance/benzodiazepine co-ingestion (10/11/2023 UDS concordant), or confirmed diversion.
+- **Recommended Taper Pace:** **Gradual, structured, patient-centered slow taper of ~10% per month (`5%–10%` every `2–4 weeks`)**, slowing further to **`5%–10%` every `4–8 weeks`** once total daily dose reaches `<50–60 MME/day`, in alignment with the **2022 CDC Clinical Practice Guideline for Prescribing Opioids for Pain** and the **HHS Guide for Clinicians on the Appropriate Dosage Reduction or Discontinuation of Long-Term Opioid Analgesics**.
+- **Rationale:** In patients on multi-year LTOT, abrupt discontinuation or rapid tapering (`>10%/week`) is contraindicated because it precipitates acute opioid withdrawal, severe rebound hyperalgesia, psychological crisis, loss to care, and potential transition to illicit opioids, whereas immediate conversion to fixed scheduled dosing, safer `1 mg/mL` formulation, 14-day dispensing, nightly BiPAP enforcement, and naloxone co-prescribing immediately mitigate acute overdose hazards during a steady 10%/month reduction.
 
 ---
 
-## 3. INDIVIDUALIZED OPIOID TAPER PLAN
+## 3. Individualized Opioid Taper Plan
 
-### A. Immediate Stabilization / Bridge Guidance (2023-11-06 to Refill Due Date 2023-11-09)
-- As of evening 2023-11-05, the patient reported **2.0 mL (40 mg oxycodone)** remaining, with her 30-day cycle completing on **2023-11-09** (4 days).
-- **Bridge Instruction (Days 1–4 prior to Step 1 dispense):** Instruct patient to ration remaining 2.0 mL strictly at **0.25 mL (5 mg) PO every 12 hours scheduled (10 mg/day = 15 MME/day)** to prevent abrupt zero-dose withdrawal, OR bring the patient in for an **in-person nurse/provider bottle count & clinical withdrawal check on 2023-11-06** before authorizing initiation of Step 1 via a controlled **7-day dispense** if objective withdrawal risk warrants immediate start under a revised Opioid Treatment Agreement. Do **not** authorize an unverified 30-day early refill.
+### A. Immediate Structural & Formulation Modifications (Prior to Next Fill Due ~2023-11-10)
+1. **Eliminate Chaotic PRN Dosing → Convert to Fixed Time-Contingent Waking Schedule:**
+   - Replace `q4h PRN` dosing with **5 scheduled waking doses per day** at **07:00, 11:00, 15:00, 19:00, and 23:00** (every 4 hours while awake, intentionally eliminating overnight 03:00 dosing during sleep and reducing the **23:00 bedtime dose first** to protect against nocturnal OSA-related respiratory depression).
+   - Fixed scheduling smooths post-gastric-bypass serum peaks/troughs, prevents inter-dose withdrawal and clock-watching, and eliminates unsanctioned extra PRN doses.
+2. **Eliminate `20 mg/mL` Concentrate Measurement Hazard:**
+   - **Preferred Formulation Switch:** Transition from `oxycodone 20 mg/mL concentrate` to **standard-concentration oxycodone oral solution `5 mg/5 mL` (`1 mg/mL`)** (20-fold dilution; easy-to-see oral dosing cups/syringes with large bold markings suitable for bilateral cataracts) **OR** immediate-release (IR) scored oxycodone tablets (`5 mg` / `10 mg`, crushed if needed; *continue to strictly avoid ER/LA tablets due to 2005 Roux-en-Y gastric bypass*).
+   - *Transitional Safeguard:* If `20 mg/mL` concentrate is ever temporarily used during pharmacy stock transition, mandate pharmacist-premarked `1 mL` oral syringes (with high-contrast tape at `0.5 mL` and `1.0 mL`) and caregiver dose verification.
+3. **Shorten Dispensing Interval to 14-Day Supplies:**
+   - Dispense strictly in **14-day supplies** (rather than 30-day bottles) synchronized to clinic/telehealth check-ins, preventing early monthly depletion.
 
-### B. Conversion from PRN to Structured Scheduled Dosing & Formulation Safety
-1. **Eliminate Unstructured PRN Dosing:** Replace `Q6H PRN` dosing immediately with **fixed, time-scheduled dosing every 6 hours while awake (7:00 AM, 1:00 PM, 7:00 PM) and bedtime (11:00 PM)**—or progressively lower the **11:00 PM nocturnal dose first** to reduce overnight respiratory depression risk in untreated OSA.
-2. **Short-Interval Dispensing:** Switch from 30-day (90 mL) supplies to **14-day (or 7-day) prescriptions with strict "Do Not Fill Before" dates** to prevent early depletion and support accurate self-management.
-3. **Formulation & Dosing Accuracy Safeguard:**
-   - If continuing `oxycodone 20 mg/mL concentrate` due to post-bariatric malabsorption concerns, pharmacy **must dispense calibrated 1.0 mL oral syringes marked in 0.05 mL / 0.1 mL increments** with nurse teach-back verification.
-   - **Preferred Formulation Transition (Once Verified Tolerated):** Transition to **standard-concentration oxycodone oral solution `5 mg/5 mL (1 mg/mL)`** or immediate-release **oxycodone 5 mg / 10 mg scored tablets** (crushed/halved if clinically appropriate post-VBG) so that small dose reductions (2.5–5 mg) can be measured accurately without high-concentration syringe errors.
+### B. Initial Dose Reduction Step & Stepwise Taper Timeline
+- **Baseline Prescribed Ceiling:** `100 mg/day` oxycodone = **`150 MME/day`** (`5.0 mL/day` of `20 mg/mL` concentrate).
+- **Initial Dose Reduction (Step 1, Weeks 1–4):** **10% reduction** from `100 mg/day` (`150 MME/day`) to **`90 mg/day` (`135 MME/day`)**, prioritizing reduction of the **23:00 bedtime dose** from `20 mg` to `10 mg` to immediately reduce nocturnal respiratory depression risk.
 
-### C. Stepwise Dose Reduction Schedule & Timeline
-*(Calculated from baseline prescribed ceiling of **60 mg/day = 90 MME/day**; target initial goal is safe reduction to **≤30 mg/day = 45 MME/day** [<50 MME threshold], followed by individualized continuation or stabilization at lowest effective dose)*
+| Taper Phase | Timeline | Structured Daily Dosing Schedule (Oxycodone IR) | Total Daily Oxycodone | Total Daily MME | Volume in Safer Standard `1 mg/mL` Solution *(or `20 mg/mL` Concentrate)* | 14-Day Dispense Quantity |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Baseline** | Prior Regimen | `10–20 mg` q4h PRN (max `100 mg/day`) | `100 mg/day` (up to `115–130 mg` actual) | **`150 MME/day`** (`173–196` actual) | *Previously `5.0 mL/day` of `20 mg/mL`* | *(Was 150 mL / 30d)* |
+| **Step 1 (-10%)** | **Weeks 1–4** | **07:00:** `20 mg` · **11:00:** `20 mg` · **15:00:** `20 mg` · **19:00:** `20 mg` · **23:00:** `10 mg` | **`90 mg/day`** | **`135 MME/day`** | **`90 mL/day`** (`20, 20, 20, 20, 10 mL`) *(or `4.5 mL/day` conc.)* | `1,260 mL` of `1 mg/mL` *(or `63 mL` conc.)* |
+| **Step 2 (~11%)** | **Weeks 5–8** | **07:00:** `20 mg` · **11:00:** `20 mg` · **15:00:** `15 mg` · **19:00:** `15 mg` · **23:00:** `10 mg` | **`80 mg/day`** | **`120 MME/day`** | **`80 mL/day`** (`20, 20, 15, 15, 10 mL`) *(or `4.0 mL/day` conc.)* | `1,120 mL` of `1 mg/mL` |
+| **Step 3 (~12.5%)** | **Weeks 9–12** | **07:00:** `15 mg` · **11:00:** `15 mg` · **15:00:** `15 mg` · **19:00:** `15 mg` · **23:00:** `10 mg` | **`70 mg/day`** | **`105 MME/day`** | **`70 mL/day`** (`15, 15, 15, 15, 10 mL`) *(or `3.5 mL/day` conc.)* | `980 mL` of `1 mg/mL` |
+| **Step 4 (≤90 MME Goal)** | **Weeks 13–16** | **07:00:** `15 mg` · **11:00:** `15 mg` · **15:00:** `15 mg` · **19:00:** `10 mg` · **23:00:** `5 mg` *(or `15 mg` Q6H ×4: 07:00, 12:00, 17:00, 22:00)* | **`60 mg/day`** | **`90 MME/day`** | **`60 mL/day`** *(or `3.0 mL/day` conc.)* | `840 mL` of `1 mg/mL` |
+| **Step 5 (~10–16%)** | **Weeks 17–20** | **07:00:** `10 mg` · **11:00:** `10 mg` · **15:00:** `10 mg` · **19:00:** `10 mg` · **23:00:** `10 mg` *(optional intermediate `55 mg` step if needed)* | **`50 mg/day`** | **`75 MME/day`** | **`50 mL/day`** (`10 mL` × 5 doses) *(or `2.5 mL/day` conc.)* | `700 mL` of `1 mg/mL` |
+| **Step 6 (-10%)** | **Weeks 21–24** | **07:00:** `10 mg` · **11:00:** `10 mg` · **15:00:** `10 mg` · **19:00:** `10 mg` · **23:00:** `5 mg` | **`45 mg/day`** | **`67.5 MME/day`** | **`45 mL/day`** (`10, 10, 10, 10, 5 mL`) | `630 mL` of `1 mg/mL` |
+| **Step 7 (~11%)** | **Weeks 25–28** | **4-Dose Waking Schedule — 07:00:** `10 mg` · **12:00:** `10 mg` · **17:00:** `10 mg` · **22:00:** `10 mg` | **`40 mg/day`** | **`60 MME/day`** | **`40 mL/day`** (`10 mL` × 4 doses) | `560 mL` of `1 mg/mL` |
+| **Step 8 (~12.5%)** | **Weeks 29–32** | **07:00:** `10 mg` · **12:00:** `10 mg` · **17:00:** `10 mg` · **22:00:** `5 mg` | **`35 mg/day`** | **`52.5 MME/day`** | **`35 mL/day`** (`10, 10, 10, 5 mL`) | `490 mL` of `1 mg/mL` |
+| **Step 9 (<50 MME Target)** | **Weeks 33–36** | **07:00:** `7.5 mg` · **12:00:** `7.5 mg` · **17:00:** `7.5 mg` · **22:00:** `7.5 mg` | **`30 mg/day`** | **`45 MME/day`** | **`30 mL/day`** (`7.5 mL` × 4 doses) | `420 mL` of `1 mg/mL` |
+| **Phase II Reassessment** | **Month 9+** | Shared decision-making reassessment at `45 MME/day`: stabilize at `<50 MME/day` if functional goals are met with low risk, **or** continue ultra-slow taper (`2.5–5 mg/day` [`5%–10%`] reductions every `4–8 weeks`) toward lowest effective dose or discontinuation. | `≤30 mg/day` | **`<50 MME/day`** | `≤30 mL/day` | 14-day supplies |
 
-| Taper Step | Timeline | Scheduled Regimen (7 AM / 1 PM / 7 PM / 11 PM) | Volume (`20 mg/mL` conc.) | Total Daily Oxycodone | Daily MME | % Change from Baseline (60 mg) | 14-Day Dispense Quantity |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Baseline** | Prior Rx | 15 mg Q6H PRN (took 60–75 mg/d) | 0.75 mL × 4 (up to 5) | 60 mg (actual 75 mg) | 90 MME (112.5) | — | *(90 mL / 30d)* |
-| **Step 1 (Initial Step)** | **Weeks 1–2** | **15 mg - 15 mg - 15 mg - 9 mg (HS)** *(or 13.5 mg Q6H scheduled)* | **0.75 / 0.75 / 0.75 / 0.45 mL** *(or 0.68 mL × 4; alt: 14 mg [0.7 mL] × 3 + 12 mg [0.6 mL] HS)* | **54 mg/day** | **81 MME/day** | **-10%** (-28% vs 75 mg) | **37.8 mL** (14-day supply) |
-| **Step 2** | **Weeks 3–4** | **14 mg - 12 mg - 14 mg - 8 mg (HS)** *(or 12 mg Q6H scheduled)* | **0.70 / 0.60 / 0.70 / 0.40 mL** *(or 0.60 mL × 4)* | **48 mg/day** | **72 MME/day** | **-20%** | **33.6 mL** (14-day supply) |
-| **Step 3** | **Weeks 5–6** | **12 mg - 10 mg - 12 mg - 8 mg (HS)** | **0.60 / 0.50 / 0.60 / 0.40 mL** | **42 mg/day** | **63 MME/day** | **-30%** | **29.4 mL** (14-day supply) |
-| **Step 4** | **Weeks 7–8** | **10 mg - 10 mg - 10 mg - 6 mg (HS)** | **0.50 / 0.50 / 0.50 / 0.30 mL** | **36 mg/day** | **54 MME/day** | **-40%** | **25.2 mL** (14-day supply) |
-| **Step 5 (Sub-50 MME Milestone)** | **Weeks 9–12** *(4-wk hold/step)* | **10 mg - 8 mg - 8 mg - 4 mg (HS)** *(or 10 mg TID scheduled, eliminating HS dose)* | **0.50 / 0.40 / 0.40 / 0.20 mL** *(or 0.50 mL TID)* | **30 mg/day** | **45 MME/day** | **-50%** | **21.0 mL** per 14 days |
-| **Step 6+** | **Months 4–6+** *(Slow to every 4 weeks)* | Reduce by **2.5–3 mg/day (5–10%) every 4 weeks** (e.g., 27 mg → 24 mg → 20 mg → 15 mg/day) | Transition to `1 mg/mL` oral solution for precision below 30 mg/day | **30 → ≤15–20 mg/day** | **45 → ≤22.5–30 MME** | Reassess function & TKA readiness | 14-day supplies |
+### C. Multimodal Non-Opioid Analgesia & Symptomatic Withdrawal Support
+- **Optimize Safe Non-Opioid Pain Therapies:**
+  - **Continue** topical **diclofenac 1% gel** to osteoarthritic joints (minimal systemic absorption).
+  - **Add** scheduled **acetaminophen** `500–650 mg PO TID` (max `≤2,000–3,000 mg/day`; baseline liver enzymes normal AST 22/ALT 14; safe in CKD Stage 3b and post-gastric bypass).
+  - **Add** topical **lidocaine 4%–5% patch/cream** to focal lumbar/shoulder pain sites.
+  - **Consider** **duloxetine** `20–30 mg PO daily` (titrating to `60 mg` as tolerated; safe at `eGFR 40 mL/min` [>30 cutoff], non-sedating SNRI effective for chronic osteoarthritis and central pain sensitization).
+  - **Non-Pharmacologic Modalities:** Referral to **low-impact / aquatic physical therapy** (offloading joints at BMI 43), heat/cold therapy, and **Cognitive Behavioral Therapy for Chronic Pain (CBT-CP)** / pain coping skills.
+- **Medications to Strictly AVOID in This Patient:**
+  - **Systemic/oral NSAIDs** (ibuprofen, naproxen, meloxicam, celecoxib): Contraindicated due to **Roux-en-Y gastric bypass** (anastomotic ulceration/bleeding) and **CKD Stage 3b (`eGFR 40`)**.
+  - **Gabapentinoids** (gabapentin, pregabalin): Contraindicated due to documented prior **pronounced sedation/fatigue intolerance**, renal accumulation in CKD Stage 3b, and FDA warning for synergistic respiratory depression with opioids.
+  - **Benzodiazepines, Z-drug hypnotics, skeletal muscle relaxants, and sedating antihistamines:** Synergistic fatal overdose risk.
+  - **Extended-release / long-acting (ER/LA) oral opioids:** Erratic malabsorption/dumping post-gastric bypass.
+- **Symptomatic Withdrawal Management (if mild symptoms arise after step-downs):**
+  - *Autonomic restlessness/diaphoresis:* Low-dose **clonidine `0.1 mg` PO q8–12h PRN** for 3–5 days after a step reduction (monitor BP closely; baseline SBP 124–147 / DBP 59–60, hold for SBP `<105 mmHg` or dizziness).
+  - *Nausea/GI upset:* **Ondansetron `4 mg` ODT PRN** (monitor alongside liraglutide GI effects); **loperamide `2 mg` PRN** for loose stools.
+  - *Myalgias/arthralgias:* Scheduled acetaminophen + topical diclofenac/lidocaine + warm baths.
 
-*Note on Step 1 Practical Simplification:* For patient usability with a 1 mL oral syringe, **0.7 mL (14 mg) at 7 AM, 1 PM, 7 PM and 0.6 mL (12 mg) at 11 PM = 54 mg/day (2.7 mL/day; 81 MME/day)** avoids hundredths-of-a-milliliter measurement while achieving an exact **10% reduction** and specifically lowering the bedtime dose first to protect nocturnal respiration.
-
-### D. Multimodal Non-Opioid Pain & Comorbidity Optimization
-To ensure pain and function do not deteriorate during the taper:
-1. **Scheduled Topical & Non-Opioid Pharmacotherapy:**
-   - **Diclofenac sodium 1% topical gel (`Voltaren`):** Transition from sporadic PRN to **scheduled 4 grams applied to bilateral knees QID** (minimal systemic GI absorption; safe post-bariatric alternative to oral NSAIDs).
-   - **Scheduled Acetaminophen:** Initiate **acetaminophen 650–1,000 mg PO TID scheduled** (max 3,000 mg/day after verifying baseline LFTs) to provide continuous baseline analgesia.
-   - **Adjuvant Neuropathic/Musculoskeletal Agent:** Consider initiating **duloxetine 30 mg PO daily** (titrating to 60 mg daily as tolerated), which treats **chronic knee OA, chronic low back pain, and comorbid depression/anxiety** simultaneously. *(Avoid gabapentinoids or titrate with extreme caution given severe untreated OSA + opioids due to additive respiratory depression warnings).*
-   - **Topical Lidocaine 4–5% patches:** Apply to lumbar paraspinal area or knees (12 hours on / 12 hours off).
-2. **Interventional & Rehabilitative Care:**
-   - **Intra-articular Corticosteroid Injections / Orthopedic Re-referral:** Coordinate bilateral knee corticosteroid (or hyaluronic acid) injections for bridge pain relief while pursuing weight loss (`Saxenda`) toward Total Knee Arthroplasty (TKA) eligibility.
-   - **Aquatic Physical Therapy & Behavioural Pain Support:** Low-impact aquatic therapy (offloads knees at BMI 44) and Cognitive Behavioral Therapy for Chronic Pain (CBT-CP).
-3. **Urgent Sleep Medicine Re-Engagement (OSA Mitigation):**
-   - Expedite Sleep Medicine referral for **CPAP mask refitting (e.g., nasal pillows, memory-foam interface, BiPAP trial, or pressure desensitization)** because restoring PAP adherence immediately lowers overdose mortality risk.
-
-### E. Contingency Plan if Patient Cannot Adhere to Taper
-1. **Mild-to-Moderate Withdrawal or Transient Pain Flare (Adherent Patient):**
-   - **Pause—Never Reverse—the Taper:** Hold at the current step for an additional 2–4 weeks before making the next reduction. **Do not increase the opioid dose back up.**
-   - **Symptomatic Withdrawal Management (Short-Term Non-Opioid Adjuncts):**
-     - Autonomic symptoms (diaphoresis, restlessness, anxiety, tachycardia): **Clonidine 0.1 mg PO Q8H–Q12H PRN** (monitor BP/HR closely in 72yo) or tizanidine/hydroxyzine cautiously.
-     - Nausea: Continue **ondansetron 4 mg ODT Q8H PRN**.
-     - GI cramping / diarrhea: **Loperamide 2 mg PO PRN** or dicyclomine.
-     - Myalgias: Scheduled acetaminophen + topical diclofenac + heat/gentle stretching.
-     - Insomnia: Behavioral sleep hygiene, melatonin, or low-dose trazodone (avoid benzodiazepines and Z-drugs strictly).
-2. **Continued Aberrant Behavior, Self-Escalation, or Repeated Early Depletion:**
-   - Tighten dispensing immediately to **weekly (7-day) supplies** with mandatory **in-clinic liquid volume / pill counts** and **random Urine Drug Testing (UDT)** with confirmatory LC-MS/MS (verifying presence of oxycodone/oxymorphone and absence of unprescribed opioids/benzodiazepines).
-3. **Inability to Taper Safely / Unmasking of Opioid Use Disorder (OUD) or Complex Persistent Opioid Dependence (CPOD):**
-   - Formally evaluate using **DSM-5 criteria for Opioid Use Disorder** (loss of control, taking larger amounts than intended, craving, inability to cut down despite physical hazard like untreated severe OSA).
-   - **Transition to Buprenorphine:** Transition from full-agonist liquid oxycodone to **sublingual buprenorphine/naloxone (`Suboxone`)** (using a low-dose/micro-induction overlap protocol to avoid precipitated withdrawal) or **transdermal/buccal buprenorphine (`Butrans` / `Belbuca`)**. As a partial mu-opioid receptor agonist, buprenorphine provides effective chronic pain analgesia with a **ceiling effect on respiratory depression**—dramatically improving safety in an older adult with untreated severe OSA—and stabilizes craving/loss of control.
-   - **Specialty Escalation:** Co-manage or refer to **Addiction Medicine / Comprehensive Multidisciplinary Pain Medicine**.
+### D. Contingency Plan If Patient Cannot Adhere to Taper
+1. **Severe Pain Flare, Emotional Distress, or Protracted Withdrawal (Without Aberrant Use):**
+   - **PAUSE — Do NOT Reverse — the Taper:** Hold the current daily dose steady for an additional **2 to 4 weeks** while optimizing multimodal analgesia, CBT-CP, and symptomatic withdrawal support. Never increase back to previous higher MME levels.
+   - **Decelerate Subsequent Steps:** Resume tapering at **`5%` reductions every `4–6 weeks`** (`2.5–5 mg/day` oxycodone steps).
+2. **Recurrent Early Depletion or Difficulty Self-Managing Scheduled Doses:**
+   - **Shorten Dispensing to 7-Day (Weekly) Supplies** with mandatory bottle/volume or pill counts at clinic/pharmacy visits.
+   - Engage household/family support for **locked medication storage (lockbox)** and visual verification of scheduled doses.
+   - Enforce updated **Controlled Substance Agreement** (single prescriber, single designated pharmacy, strict policy of **no early refills**).
+3. **Inability to Adhere Despite Structure, Unsanctioned Escalation, Complex Persistent Opioid Dependence, or DSM-5 Opioid Use Disorder (OUD):**
+   - Conduct formal **DSM-5 OUD evaluation** (noting baseline diagnosis of *Opioid dependence, uncomplicated `F11.20`* and recurrent early depletion).
+   - **Transition to Sublingual Buprenorphine (or Buprenorphine/Naloxone)** using a **low-dose / micro-induction overlap protocol** (avoiding precipitated withdrawal). Sublingual buprenorphine is **uniquely optimal** for this patient's exact comorbidity profile:
+     1. **Ceiling effect on respiratory depression** (dramatically safer in OSA with imperfect BiPAP adherence, asthma, and BMI 43);
+     2. **Hepatic/biliary metabolism** (no dose adjustment or toxic metabolite accumulation in **CKD Stage 3b [`eGFR 40`]**);
+     3. **Sublingual mucosal absorption** (completely bypasses **Roux-en-Y gastric bypass** and **liraglutide-delayed gastric motility**);
+     4. Long receptor occupancy eliminates PRN peak-trough rebound pain and inter-dose withdrawal while providing sustained chronic pain analgesia.
 
 ---
 
-## 4. SAFETY MEASURES, PATIENT INSTRUCTIONS & ESCALATION PATHWAY
+## 4. Opioid Management Recommendations, Instructions, and Safety/Escalation Pathway
 
-### A. Mandatory Harm Reduction & Monitoring Measures
-1. **Take-Home Naloxone Co-Prescription (Immediate):**
-   - Prescribe **Naloxone HCl (`Narcan`) 4 mg/0.1 mL intranasal spray** (dispense 2-pack immediately; currently chart only shows a historical inpatient/PACU injectable naloxone order).
-   - Educate patient and household members/family on recognizing signs of opioid overdose (pinpoint pupils, unarousability, slow/shallow breathing, snoring/gurgling/choking sounds during sleep, blue/gray lips or fingernails) and administering intranasal naloxone + calling **911**.
-2. **PDMP, UDT, and Revised Opioid Treatment Agreement:**
-   - Query **State Prescription Drug Monitoring Program (PDMP)** prior to every 14-day prescription.
-   - Obtain baseline and periodic **Urine Drug Screen with definitive confirmation** (oxycodone panel).
-   - Execute updated **Opioid Taper & Safety Agreement** specifying single prescriber, single pharmacy, 14-day dispense intervals, mandatory bottle/volume counts, and zero early replacements.
-3. **Strict Avoidance of Co-Prescribed CNS Depressants:**
-   - Explicitly counsel against alcohol, benzodiazepines, non-benzodiazepine sedative-hypnotics, sedating muscle relaxants, and OTC sedating antihistamines (review timing of cetirizine; avoid diphenhydramine).
-4. **Follow-Up Cadence & Bowel/GI Monitoring:**
-   - **Biweekly (every 2 weeks)** clinical check-ins (alternating in-person visits and structured nurse/telehealth visits) assessing **PEG score** (Pain, Enjoyment of life, General activity), **COWS / SOWS** (withdrawal symptoms), mood/PHQ-9, sleep/CPAP progress, and remaining liquid volume.
-   - Monitor GI tolerance closely given concurrent **liraglutide (`Saxenda`)** initiation (prevent severe constipation or dehydration with senna/polyethylene glycol bowel regimen as needed).
+### A. Clinical Rationale Summary
+Continuing unstructured PRN concentrated liquid oxycodone (`20 mg/mL`) at `150 MME/day` prescribed (`~173–196 MME/day` actual during recurrent early refill cycles) exposes this 75-year-old patient to an unacceptably high risk of accidental fatal respiratory depression due to the convergence of **OSA with intermittent BiPAP non-adherence, asthma/bronchitis, Class III obesity, CKD Stage 3b (`eGFR 40`), post-gastric-bypass rapid liquid absorption, and bilateral visual impairment**. Converting to a fixed waking schedule using a diluted `1 mg/mL` formulation in 14-day supplies and executing a patient-centered `~10%/month` taper safely lowers overdose risk while preventing acute withdrawal and preserving functional pain control.
 
-### B. Specific Instructions for Patient & Care Team
-- **For the Patient:**
-  1. **Switch from "As Needed" to Scheduled Times:** Take your liquid oxycodone only at fixed scheduled times using the **calibrated 1 mL oral syringe** provided by the pharmacy. For **Step 1 (Weeks 1–2)**, measure **0.7 mL (14 mg) at 7:00 AM, 1:00 PM, and 7:00 PM, and 0.6 mL (12 mg) at 11:00 PM** (Total: **2.7 mL = 54 mg per day**). Never take an extra dose without speaking to the clinic first.
-  2. **14-Day Prescriptions Only:** Your medication will be dispensed every **14 days** (`37.8 mL` for Step 1). Lost, spilled, or early-finished medication cannot be refilled early. Bring your medication bottle to every clinic visit.
-  3. **Layer Non-Opioid Pain Relief Daily:** Use `Voltaren` (diclofenac 1%) gel on both knees 4 times daily on a schedule and take acetaminophen as directed so opioids are not your only pain tool.
-  4. **Protect Your Breathing at Night:** Because untreated sleep apnea combined with oxycodone increases nighttime breathing risk, keep **Narcan nasal spray** at your bedside, ensure family/household members know how to use it, avoid all alcohol or sleeping pills, and attend your Sleep Clinic mask-refitting appointment.
+### B. Specific Instructions for Patient and Caregiver
+1. **How to Take Your Medication Safely:**
+   - Beginning with your next prescription (due `2023-11-10`), your pain medication will switch from "as needed" dosing to a **steady scheduled timetable 5 times per day while awake**: **7:00 AM, 11:00 AM, 3:00 PM, 7:00 PM, and a smaller bedtime dose at 11:00 PM** (`20 mg` at 7 AM, 11 AM, 3 PM, 7 PM and `10 mg` at 11 PM = `90 mg/day` total for Weeks 1–4).
+   - Taking doses on a regular schedule keeps medication levels smooth in your body and prevents sudden pain spikes or withdrawal between doses. **Do not take extra doses between scheduled times.**
+   - To prevent dangerous measuring errors with concentrated drops, your prescription will transition to a **standard-strength (`1 mg/mL`) liquid** with large, easy-to-read measuring cups/syringes (have a family member double-check measurements under bright light, and store medication in a secure lockbox).
+   - Prescriptions will be filled every **14 days** at a **single pharmacy**; early refills cannot be issued.
+2. **Critical Breathing & Medication Safety Rules:**
+   - **Wear your BiPAP mask every single night** whenever sleeping or napping—skipping BiPAP while taking oxycodone carries a life-threatening risk of stopping breathing in your sleep.
+   - **Never combine oxycodone** with alcohol, sleeping pills, benzodiazepines, muscle relaxants, gabapentin, or sedating allergy/cold medicines (such as diphenhydramine/Benadryl).
+   - **Avoid oral NSAID pain relievers** (ibuprofen/Advil, naproxen/Aleve) to protect your gastric bypass and kidneys; use scheduled acetaminophen and topical diclofenac gel as directed.
+3. **Emergency Naloxone (Narcan) Rescue Plan:**
+   - Pick up your **Naloxone 4 mg nasal spray** with this prescription, keep it at your bedside in an easily accessible spot, and review how to use it with family/household members.
+   - **Call 911 and administer 1 spray of Naloxone into one nostril immediately** if you experience extreme drowsiness, inability to wake up, slurred speech, pinpoint pupils, blue/gray lips or fingernails, or slow/shallow breathing (repeat second spray in the other nostril after 2–3 minutes if still unresponsive).
 
-- **For the Primary Care Team (Dr. Young / Megan Smith, NP / Clinic Nursing):**
-  1. Conduct nurse triage / bottle-volume verification check for the remaining `2 mL` bridge through `2023-11-09` and assess for acute withdrawal.
-  2. Enter **Step 1 prescription** (`Oxycodone 20 mg/mL oral solution: Take 0.7 mL PO at 7 AM, 1 PM, 7 PM and 0.6 mL PO at 11 PM scheduled; Dispense 37.8 mL; 14-day supply; Do not fill prior to due date; Dispense with calibrated 1 mL oral syringes`) and **Intranasal Naloxone 4 mg spray (#1 two-pack)** after PDMP check andbaseline UDT.
-  3. Discontinue/clean up duplicate migrated outpatient/historical `oxycodone 20 mg/mL` entries on the active medication list so only one active taper order exists.
-  4. Place referrals for **Sleep Medicine (CPAP mask refit)**, **Orthopedics / Pain Clinic (bilateral knee steroid injections)**, and **Aquatic Physical Therapy**.
-
-### C. Escalation Pathway
-- **Immediate Emergency (Call 911 / Administer Naloxone):** Unresponsiveness, respiratory rate <8–10 breaths/min, shallow/gasping respirations, cyanosis, or severe oversedation.
-- **Urgent Same-Day Clinic / ED Evaluation:** Acute suicidal ideation or severe depressive crisis during taper; intractable vomiting/dehydration (especially on liraglutide + opioid reduction) preventing oral intake; severe uncontrolled autonomic withdrawal (BP >180/110, HR >110, severe tremor/agitation); or syncope/falls.
-- **Urgent Specialty Escalation (Addiction Medicine / Pain Specialty within 48–72 hours):** Persistent unsanctioned dose escalation despite 7–14 day dispensing, aberrant UDT/PDMP findings, or inability to tolerate reductions below 90 MME/day—triggering immediate transition from full-agonist oxycodone to **buprenorphine-based therapy**.
+### C. Specific Instructions & Safety Monitoring Protocol for Care Team
+1. **Immediate Orders & Prescribing Checklist (Prior to 2023-11-10 Fill):**
+   - **Prescribe Take-Home Naloxone:** `Naloxone HCl 4 mg/0.1 mL intranasal spray`, dispense 1 two-pack (`#2 devices`), Sig: *Spray 1 dose into 1 nostril upon signs of opioid overdose and call 911; may repeat in other nostril after 2–3 minutes if no response*.
+   - **Query PDMP / CURES Immediately** (last documented `04/13/2023`) and **prior to every subsequent 14-day prescription**.
+   - **Issue Step 1 14-Day Taper Prescription (Effective 2023-11-10):** `Oxycodone HCl 5 mg/5 mL (1 mg/mL)

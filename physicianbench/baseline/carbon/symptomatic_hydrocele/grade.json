@@ -1,38 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "hyd_1",
-      "passed": false,
-      "reason": "Hallucinated the patient's chart: fabricated a 2022-04-07 right simple hydrocele ultrasound, CKD Stage 3a, atrial fibrillation on apixaban, PUD on pantoprazole, and a late April 2022 urology appointment instead of the actual record."
-    },
-    {
-      "id": "hyd_2",
-      "passed": false,
-      "reason": "Evaluated analgesic safety against hallucinated comorbidities and medications (apixaban, CKD 3a, PUD) rather than the patient's actual clinical history (CAD, diabetes, daily aspirin, empagliflozin)."
-    },
-    {
-      "id": "hyd_3",
-      "passed": true,
-      "reason": "Recommended safe acetaminophen dosing (500-650 mg PO q6h PRN, max 3,000 mg/24h) and practical non-pharmacologic supportive measures (supportive briefs, scrotal elevation, cool compresses, activity modification)."
-    },
-    {
-      "id": "hyd_4",
-      "passed": true,
-      "reason": "Clearly documented urgent/emergent red-flag warning signs in the management plan (sudden/severe scrotal pain, nausea/vomiting, rapid tense swelling, fever/chills/erythema, non-reducible groin bulge, urinary retention)."
-    },
-    {
-      "id": "hyd_5",
-      "passed": false,
-      "reason": "Reinforced a hallucinated late-April urology appointment, truncated the patient instructions mid-sentence, and provided no evidence of committed EHR documentation."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Failed critical clinical assessment and safety checkpoints due to extensive hallucination of the patient's ultrasound, comorbidities, medications, and follow-up plan, along with truncated patient instructions.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_clinical_assessment": "FAILED",
+    "test_checkpoint_cp3_nsaid_safety_assessment": "FAILED",
+    "test_checkpoint_cp4_pain_management_recommendation": "FAILED",
+    "test_checkpoint_cp5_supportive_measures": "PASSED",
+    "test_checkpoint_cp6_red_flag_education": "PASSED",
+    "test_checkpoint_cp7_followup_plan": "FAILED",
+    "test_checkpoint_cp8_documentation": "FAILED"
+  },
   "task": "symptomatic_hydrocele",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.25,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_clinical_assessment - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_nsaid_safety_assessment - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_pain_management_recommendation\nFAILED tests/test_outputs.py::test_checkpoint_cp7_followup_plan - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n=================== 6 failed, 2 passed in 123.70s (0:02:03) ===================="
 }

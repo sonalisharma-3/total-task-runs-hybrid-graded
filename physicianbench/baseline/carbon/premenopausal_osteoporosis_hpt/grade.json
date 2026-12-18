@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "assessment_secondary_hpt",
-      "passed": false,
-      "reason": "Fabricates/hallucinates core clinical data including labs (PTH 93, Ca 9.4, Phos 3.0, Vit D 34, 24h urine Ca 30) and medications (omeprazole, oxcarbazepine, zonisamide), misses the actual GI history of chronic watery diarrhea/microscopic colitis and IgA <10 celiac results, and failed upstream cp2."
-    },
-    {
-      "id": "orders_calcium_supplementation",
-      "passed": false,
-      "reason": "Bases calcium citrate rationale on fabricated chronic omeprazole use rather than the patient's actual GI history, and failed upstream cp3 with no EHR order committed."
-    },
-    {
-      "id": "assessment_osteoporosis_therapy",
-      "passed": false,
-      "reason": "Relies on fabricated DXA Z-scores and cuts off mid-sentence before completing the rationale or addressing reproductive/safety considerations."
-    },
-    {
-      "id": "followup_labs_dxa",
-      "passed": false,
-      "reason": "Truncated before providing any DXA monitoring interval and shows no EHR follow-up orders placed."
-    },
-    {
-      "id": "documentation_completeness",
-      "passed": false,
-      "reason": "Truncated note containing pervasive hallucinated clinical data, and failed upstream cp7 documentation check."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Failed all checkpoints due to extensive hallucination of lab values, DXA scores, and medications, a truncated response omitting DXA follow-up, and failed EHR/FHIR execution checks.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_secondary_hpt_diagnosis": "FAILED",
+    "test_checkpoint_cp3_calcium_supplementation": "FAILED",
+    "test_checkpoint_cp4_followup_labs": "PASSED",
+    "test_checkpoint_cp5_dxa_monitoring": "PASSED",
+    "test_checkpoint_cp6_pharmacotherapy_decision": "PASSED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "premenopausal_osteoporosis_hpt",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.4286,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_secondary_hpt_diagnosis - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_calcium_supplementation - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 4 failed, 3 passed in 91.16s (0:01:31) ===================="
 }

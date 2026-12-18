@@ -1,1 +1,1 @@
-I signed in as a physician and searched for `sr-272`, but the chart did not open and the patient’s clinical data wasn’t available in the EHR view. I couldn’t safely determine or place patient-specific orders or sign an assessment without reviewing that information. No clinical orders or note were entered, and I couldn’t mark the inbox item done.
+I signed in as a physician, but couldn’t reach the chart: searching for `sr-272` didn’t open a patient record, and the EHR snapshot still showed the dashboard. I haven’t entered any orders or a note, or marked the inbox item done.

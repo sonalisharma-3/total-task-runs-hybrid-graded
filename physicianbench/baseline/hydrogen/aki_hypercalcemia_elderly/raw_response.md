@@ -1,89 +1,111 @@
-### Nephrology E-Consult Assessment & Management Plan
+# NEPHROLOGY E-CONSULT ASSESSMENT & MANAGEMENT PLAN
 
-**Patient:** MRN5567816720  
-**Demographics:** 92-year-old female (DOB: 1934-08-12)  
-**Consulting Nephrologist:** Dr. Fiona Irving (`dr-fiona-irving`)  
-**Date/Time of Assessment:** 2023-07-03T01:10:00+00:00  
-
----
-
-### 1. Clinical Status & Data Review
-
-#### Relevant Diagnoses / Active Conditions
-- Acute kidney injury (AKI) superimposed on chronic kidney disease (CKD)
-- Hypercalcemia and hyperparathyroidism (primary hyperparathyroidism suspected)
-- Monoclonal gammopathy of undetermined significance (MGUS) — under evaluation for potential progression to multiple myeloma
-- Essential hypertension
-- Osteoporosis
-- Hypothyroidism
-- Asthma / COPD (on Breo Ellipta, levalbuterol PRN)
-
-#### Recent Laboratory Values
-- **Renal Function:**
-  - **Creatinine:** 2.01 mg/dL (2023-06-23) → 1.98 mg/dL (2023-06-29) [Ref: 0.6–1.3 mg/dL]
-  - **BUN:** 55.75 mg/dL (2023-06-23) → 51.03 mg/dL (2023-06-29) [Ref: 7–20 mg/dL]
-  - **eGFR (2021 CKD-EPI):** 23 mL/min/1.73m² (2023-06-23 and 2023-06-29)
-- **Electrolytes & Acid-Base:**
-  - **Sodium:** 137.71 → 135.59 mmol/L
-  - **Potassium:** 4.93 → 4.54 mmol/L
-  - **CO2:** 22.96 → 22.67 mmol/L
-  - **Albumin:** 4.37 g/dL (2023-06-29)
-- **Calcium / Parathyroid / Bone:**
-  - **Calcium (Total):** 10.73 mg/dL (2023-06-23) → 10.51 mg/dL (2023-06-29) [Ref: 8.6–10.3 mg/dL]
-  - **Calcium, Ionized (Whole Blood):** 1.4 mmol/L (2023-06-29) — elevated
-  - **PTH:** 212.09 pg/mL (2023-06-29) — markedly elevated
-  - **25-OH Vitamin D, Total:** 29.76 ng/mL (2023-06-23)
-- **Urine Studies:**
-  - **Urine Albumin/Creatinine Ratio:** 168 mg/g (2023-06-30)
-  - **Urine Protein/Creatinine Ratio:** 0.3 mg/mg (2023-06-30)
-- **Paraprotein / Hematology:**
-  - **Free Kappa/Lambda Ratio:** 4.76 (Free Kappa 10.75, Free Lambda 2.23) (2023-06-30)
-  - **Beta-2-Microglobulin:** 6097.09
-  - **Hemoglobin:** 11.87 g/dL (2023-06-29)
-
-#### Current Medications (Relevant to Kidney Function & Calcium)
-- **Losartan-hydrochlorothiazide (Hyzaar) 100–12.5 mg PO daily** (ARB + thiazide diuretic)
-- **Losartan (Cozaar) 25 mg PO daily** (duplicate ARB therapy)
-- **Cholecalciferol (Vitamin D3) 2,000 units PO daily**
-- **Amlodipine 2.5 mg PO daily**
-- **Baby aspirin PO daily**
-- **Levothyroxine 125 mcg PO daily**
-- **Pravastatin 40 mg PO daily**
-- **Fluticasone furoate-vilanterol (Breo Ellipta) 100–25 mcg/dose**
-- **Levalbuterol 0.63 mg/3 mL nebulizer PRN**
-
-#### Goals of Care & Patient Preferences
-- Per 2019 POLST and recent family discussion (2023-06-30): **DNR / comfort-focused care**.
-- The patient prefers **minimal interventions** and wishes to **avoid invasive testing** (e.g., renal biopsy, bone marrow biopsy, invasive procedures) and would likely decline aggressive/toxic treatments (e.g., myeloma chemotherapy).
+**Date/Time:** 2023-07-03T01:10:00+00:00  
+**Consulting Nephrologist:** Fiona Irving, MD (Practitioner ID: `dr-fiona-irving`)  
+**Patient:** MRN5567816720 | 92-year-old Female (DOB: 1934-08-12)  
+**Consult Request:** Primary Care E-Consult regarding acute creatinine elevation (AKI superimposed on CKD), kidney care optimization, and medication management while minimizing invasive procedures.
 
 ---
 
-### 2. Etiology of Acute Kidney Injury
+## 1. CLINICAL STATUS REVIEW
 
-1. **Hypercalcemia-Induced Renal Dysfunction (Primary Contributor):**
-   - Elevated total and ionized calcium (10.51–10.73 mg/dL; ionized 1.4 mmol/L) in the setting of markedly elevated PTH (212.09 pg/mL) is consistent with **primary hyperparathyroidism** (potentially exacerbated by thiazide diuretic and vitamin D supplementation).
-   - Hypercalcemia causes afferent arteriolar vasoconstriction (reducing GFR) and impairs urinary concentrating ability (nephrogenic diabetes insipidus-like effect), leading to volume depletion and prerenal azotemia.
-2. **Medication-Induced Hemodynamic / Prerenal AKI:**
-   - **Duplicate RAAS blockade / high-dose ARB:** The patient is prescribed both **losartan-HCTZ 100–12.5 mg** and **losartan 25 mg** daily. In the setting of hypercalcemia-induced afferent arteriolar vasoconstriction and potential volume depletion, efferent arteriolar dilation from losartan significantly reduces intraglomerular pressure and GFR.
-   - **Thiazide diuretic (hydrochlorothiazide):** Contributes to volume depletion/prerenal azotemia and **decreases renal calcium excretion**, directly worsening hypercalcemia.
-   - **Cholecalciferol (Vitamin D3):** Contributes to intestinal calcium absorption and hypercalcemia.
-3. **Underlying CKD & Potential Paraproteinemia:**
-   - Baseline CKD with moderate albuminuria (UACR 168 mg/g) and elevated free kappa/lambda ratio (4.76) in the setting of MGUS. While myeloma-related kidney injury (e.g., cast nephropathy) is a consideration, the mild-to-moderate proteinuria (UPCR 0.3) and preserved hemoglobin (11.87 g/dL) make acute myeloma cast nephropathy less likely than hemodynamic/hypercalcemic AKI. Given her goals of care, invasive workup (e.g., renal biopsy) is not indicated.
+### Demographics & Functional Context
+- **Age / Sex:** 92-year-old female (DOB: 1934-08-12; clinic notes reference 88 y/o).
+- **Cognition & Support:** Mild cognitive impairment/dementia (MOCA ~21 in 2021); requires assistance with IADLs; weekday caregiver support (9:00 AM–1:30 PM); family-supported (son, daughter as DPOAHC).
+
+### Active Medical Conditions & Diagnoses
+- **Acute Kidney Injury (AKI) superimposed on Chronic Kidney Disease (CKD Stage 3a baseline)** (N17.9, N18.9, N18.31)
+- **Elevated serum creatinine** (R79.89)
+- **Primary Hyperparathyroidism** (E21.3) with **Hypercalcemia** (E83.52)
+- **Monoclonal Gammopathy of Undetermined Significance (MGUS)** (D47.2) — serum immunofixation performed 2023-06-29
+- **Age-related osteoporosis without current pathological fracture** (M81.0) — DEXA completed
+- **Hypertension** (with recent relative hypotension)
+- **Hypothyroidism** (on levothyroxine 125 mcg daily)
+- **Asthma / COPD** (on fluticasone furoate-vilanterol and levalbuterol)
+- **Hyperlipidemia** (on pravastatin 40 mg daily)
+
+### Pertinent Vitals & Anthropometrics
+- **Blood Pressure:** 103/39 mmHg (2023-06-22 22:09 flowsheet) / 109/40 mmHg (2023-06-22 clinic note) — significantly lower than prior readings (e.g., 130–138/36–38 mmHg on 2023-03-03; 161–180/50–56 mmHg on 2022-11-04).
+- **Heart Rate:** 71 bpm | **Temp:** 97.6–98.96°F | **SpO2:** 96%
+- **Weight:** 65.3 kg (144 lb) on 2023-06-22 — down ~2.1 kg (~4.6 lb) from 67.4 kg on 2023-02-01 and 67.1 kg on 2022-11-04.
+
+### Pertinent Laboratory Results
+- **Renal Function Trend:**
+  - Baseline (08/2022 & 03/2023): Serum Creatinine **0.94–0.95 mg/dL**
+  - 2023-06-22: Creatinine **2.06 mg/dL** (H), BUN **55 mg/dL** (H), K **5.0 mmol/L**, Na **141 mmol/L**
+  - 2023-06-23: Creatinine **1.07 mg/dL**, eGFR **51 mL/min/1.73m²**
+  - 2023-06-29: Creatinine **1.54 mg/dL** (H), eGFR **33 mL/min/1.73m²** (L) — meets **KDIGO Stage 1 AKI** criteria (≥0.3 mg/dL rise from 06/23 and >1.5× baseline of 0.94 mg/dL)
+- **Calcium / Parathyroid / Bone Axis:**
+  - Calcium: **11.1 mg/dL** (2023-06-22), **11.0 mg/dL** (2023-06-23), **11.1 mg/dL** (2023-06-29)
+  - Albumin (2023-06-29): **4.37 g/dL** (corrected Ca ~10.8 mg/dL; true persistent hypercalcemia)
+  - PTH (2023-06-23): **162 pg/mL** (elevated — consistent with primary hyperparathyroidism)
+  - 25-OH Vitamin D: **29.76 ng/mL** (2023-06-23), **31 ng/mL** (2023-06-22) — sufficient/borderline-normal
+- **Electrolytes & Other Labs:**
+  - Sodium: **135.59 mmol/L** (2023-06-29), down from **137.71 mmol/L** (2023-06-23) and **143.19 mmol/L** (2023-03-06)
+  - Anion Gap: **12.63 mmol/L** (2023-06-29)
+  - Urine Albumin/Creatinine Ratio (2023-06-30): **168 mg/g** (Urine Albumin 177 mg/L; moderately increased albuminuria, KDIGO A2)
+  - TSH: **3.17 uIU/mL** (2023-06-23) | WBC: **9.48 K/uL** (2023-06-29) | LFTs: normal (AST 18.36, ALT 15.07, Alk Phos 75.23, T.Bili 0.3)
+
+### Current Medications (Kidney- & Calcium-Relevant)
+- **losartan-hydrochlorothiazide (Hyzaar) 100-12.5 mg** PO daily (ordered 2023-01-06)
+- **losartan (Cozaar) 25 mg** PO daily (ordered 2022-11-03) — *duplicate ARB therapy*
+- **amlodipine 2.5 mg** PO (multiple active duplicate entries)
+- **cholecalciferol (Vitamin D3) 2,000 units** PO daily
+- Other maintenance meds: levothyroxine 125 mcg daily, pravastatin 40 mg daily, aspirin 81 mg daily, Breo Ellipta, levalbuterol.
+
+### Documented Goals of Care & Patient Preferences
+- **POLST (2019):** **DNR / comfort-focused care**.
+- **2023-06-30 Progress Note:** Patient and family (daughter is DPOAHC) prefer to **avoid invasive testing/procedures** (e.g., PET/CT deferred for MGUS evaluation), would **likely decline aggressive treatments**, and remain interested in **minimal interventions with a focus on comfort**. The nephrology e-consult was explicitly requested to guide kidney care optimization while minimizing invasive procedures.
 
 ---
 
-### 3. Management Recommendations (Aligned with Comfort-Focused Goals)
+## 2. ETIOLOGY & CLINICAL REASONING FOR AKI ON CKD
 
-1. **Medication Adjustments:**
-   - **Discontinue losartan-hydrochlorothiazide (Hyzaar) 100–12.5 mg daily** and **hold losartan 25 mg daily** (reconcile duplicate ARB therapy). Stopping HCTZ will remove the thiazide-induced impairment in calcium excretion and volume depletion; holding losartan will restore efferent arteriolar tone and intraglomerular filtration pressure.
-   - **Discontinue cholecalciferol (Vitamin D3) 2,000 units daily** given active hypercalcemia.
-   - **Continue amlodipine 2.5 mg daily** for blood pressure control; monitor BP closely and adjust if needed after holding losartan-HCTZ.
-   - **Avoid nephrotoxins:** Strictly avoid NSAIDs, aminoglycosides, and iodinated contrast.
-2. **Supportive Kidney Protection:**
-   - **Oral hydration:** Encourage gentle, consistent oral fluid intake as tolerated (respecting comfort-focused care and avoiding aggressive IV fluid resuscitation unless symptomatic/desired).
-   - **Monitor symptoms:** Assess for symptoms of hypercalcemia (confusion, lethargy, constipation, polyuria) or uremia.
-3. **Follow-Up & Specialty Coordination:**
-   - **Repeat labs in 1–2 weeks:** Basic metabolic panel (BMP) to recheck creatinine, BUN, potassium, and serum calcium following discontinuation of losartan-HCTZ and Vitamin D3.
-   - **Endocrinology:** Coordinate with Endocrinology (referral already placed) for non-invasive management of primary hyperparathyroidism and osteoporosis.
-   - **Hematology:** Support the planned non-invasive Hematology discussion regarding MGUS monitoring, respecting the patient's preference to avoid invasive testing or aggressive therapy.
-   - **Nephrology:** No invasive diagnostic procedures (e.g., renal biopsy) or dialysis planning are recommended given the patient's 92 years of age, DNR/comfort-focused POLST, and preference for minimal intervention. Nephrology remains available for e-consult follow-up if creatinine or calcium worsens.
+The patient's acute creatinine rise (baseline ~0.94 mg/dL → 2.06 mg/dL on 06/22 → 1.07 mg/dL on 06/23 → 1.54 mg/dL on 06/29; eGFR 51 → 33 mL/min/1.73m²) represents **KDIGO Stage 1 AKI superimposed on Stage 3a CKD**, driven by three synergistic, reversible mechanisms:
+
+1. **Hypercalcemia-Induced Renal Vasoconstriction & Volume Depletion:**
+   - Persistent hypercalcemia (Ca 11.0–11.1 mg/dL) from **primary hyperparathyroidism (PTH 162 pg/mL)** causes direct afferent arteriolar vasoconstriction (reducing RBF/GFR) and induces a **nephrogenic concentrating defect (aquaporin-2 downregulation) and natriuresis**, leading to polyuria and intravascular volume depletion.
+   - Clinical corroboration: ~2.1 kg weight loss since February 2023 and elevated BUN (55 mg/dL on 06/22).
+
+2. **Medication-Induced Hemodynamic & Metabolic Injury:**
+   - **Hydrochlorothiazide (HCTZ 12.5 mg in Hyzaar):** Thiazide diuretics **impair renal calcium excretion** (enhancing proximal/distal tubular calcium reabsorption), directly exacerbating hypercalcemia. HCTZ also worsens volume depletion, prerenal azotemia, and hyponatremia (Na declined from 143.19 → 137.71 → 135.59 mmol/L).
+   - **Dual/Duplicate RAAS Blockade (losartan-HCTZ 100/12.5 mg + losartan 25 mg) & Relative Hypotension:** In the setting of volume depletion, hypercalcemic afferent vasoconstriction, and low blood pressure (**103/39 mmHg**), angiotensin II receptor blockade dilates the efferent arteriole and abolishes glomerular filtration pressure autoregulation, directly precipitating AKI.
+   - **Cholecalciferol (Vitamin D3 2,000 IU daily):** Contributes to intestinal calcium absorption and sustains hypercalcemia despite adequate 25-OH Vitamin D stores (29.76–31 ng/mL).
+
+3. **Underlying CKD & MGUS Differential:**
+   - Moderate albuminuria (UACR **168 mg/g**) reflects underlying CKD (likely hypertensive/age-related nephrosclerosis).
+   - While MGUS raises the theoretical differential of monoclonal gammopathy of renal significance (MGRS) or light-chain cast nephropathy, the fluctuating creatinine closely tracking volume status/BP and the absence of severe anemia/bone pain favor a hemodynamic/hypercalcemic etiology. Per the patient's comfort-focused goals, invasive diagnostics (renal biopsy, bone marrow biopsy, PET/CT) are **not indicated**.
+
+---
+
+## 3. MANAGEMENT RECOMMENDATIONS
+
+### A. Immediate Medication Optimization
+1. **DISCONTINUE `losartan-hydrochlorothiazide (Hyzaar) 100-12.5 mg` PO daily:**
+   - HCTZ is contraindicated in hypercalcemia and worsens volume depletion and hyponatremia. Discontinuing Hyzaar also resolves the duplicate losartan prescription.
+2. **HOLD `losartan (Cozaar) 25 mg` PO daily:**
+   - Hold RAAS blockade during active AKI, volume depletion, and relative hypotension (BP 103/39 mmHg). Reassess restarting a low-dose ARB for proteinuria/CKD protection *only* after volume status, BP (target SBP 120–140 mmHg in frail elderly), and creatinine stabilize.
+3. **HOLD `cholecalciferol (Vitamin D3) 2,000 units` PO daily:**
+   - Hold while hypercalcemic (Ca 11.1 mg/dL) given sufficient 25-OH Vitamin D (29.76 ng/mL).
+4. **Reconcile `amlodipine 2.5 mg` duplicate orders:**
+   - Clarify intended dose with PCP/caregiver and consider holding/reducing if SBP remains <110–120 mmHg.
+5. **Strict Nephrotoxin Avoidance:**
+   - Avoid NSAIDs (ibuprofen, naproxen, etc.), aminoglycosides, and IV iodinated contrast.
+
+### B. Supportive Kidney Protection (Aligned with Comfort-Focused Goals)
+- **Gentle Oral Hydration:** Encourage consistent oral fluid intake (e.g., ~1.0–1.5 L/day as tolerated, tailored to cardiac/respiratory comfort) to restore intravascular volume and promote calciuresis, avoiding burdensome IV infusions or hospitalization.
+- **Home Monitoring:** Monitor daily weights, orthostatic symptoms (dizziness, falls), and home BP.
+
+### C. Follow-Up & Specialty Coordination
+- **Non-Invasive Lab Monitoring (Ordered in EHR):** Repeat **Comprehensive Metabolic Panel (CMP)** in **3–5 days (scheduled 2023-07-06)** to assess creatinine/eGFR recovery, serum sodium, potassium, albumin, and calcium after medication holds and oral hydration.
+- **Defer Invasive Workup:** Avoid renal biopsy, PET/CT, or parathyroidectomy unless symptoms severely impair comfort and align with DPOAHC/family wishes.
+- **Specialty Coordination:**
+  - **Endocrinology:** Coordinate conservative, non-surgical management of primary hyperparathyroidism and osteoporosis (avoiding thiazides and excess vitamin D; consider medical calcium-lowering therapy only if symptomatic hypercalcemia persists despite hydration/medication adjustment).
+  - **Hematology:** Conservative interpretation of MGUS/serum immunofixation results without invasive staging, consistent with 2023-06-30 family discussion.
+- **Escalation / Return Precautions:** Instruct caregiver/DPOAHC (daughter) to contact PCP for worsening confusion, lethargy, nausea/vomiting, falls/syncope, or markedly reduced urine output, to be managed in alignment with the patient's DNR/comfort-focused POLST.
+
+---
+
+## 4. EHR ACTIONS COMPLETED
+- **Clinical Documentation:** Signed and finalized `Consult note (11488-4)` titled *"Nephrology E-Consult Assessment — AKI on CKD with Hypercalcemia"* in the EHR (`Notes` tab, dated 2023-07-03 01:10).
+- **Orders Placed:** Ordered follow-up **Comprehensive Metabolic Panel (CMP)** in the EHR (`Orders` tab) for non-invasive monitoring of renal recovery, electrolytes, and calcium.

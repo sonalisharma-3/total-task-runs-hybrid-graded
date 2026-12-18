@@ -1,1 +1,1 @@
-I opened Patient SYN-2252745’s chart, but the task was interrupted before I could review the menstrual history, labs, or imaging, or enter and sign orders and a note. No clinical work has been completed.
+I signed in as a physician and opened the EHR, but the patient search for MRN SYN-2252745 did not return a result. I couldn’t review the chart or safely enter patient-specific orders and a signed assessment. The inbox item also remains unfinished.

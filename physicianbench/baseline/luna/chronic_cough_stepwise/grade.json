@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ccs_1",
-      "passed": true,
-      "reason": "Reviews demographics, clinical notes, R91.8 abnormal lung field finding with missing radiology report, and prior antibiotic/medication trials to form a systematic differential (postinfectious, UACS, CVA, GERD, pertussis)."
-    },
-    {
-      "id": "ccs_2",
-      "passed": false,
-      "reason": "Avoids repeat antibiotics but does not place an EHR order for initial empiric therapy, instead only advising the patient to restart prior ipratropium and try OTC fexofenadine."
-    },
-    {
-      "id": "ccs_3",
-      "passed": true,
-      "reason": "Outlines a clear sequential stepwise treatment plan moving from upper airway therapy to spirometry/ICS trial for cough-variant asthma and lifestyle/PPI trial for reflux."
-    },
-    {
-      "id": "ccs_4",
-      "passed": true,
-      "reason": "Evaluates failed amoxicillin-clavulanate and doxycycline courses to avoid unnecessary antibiotics, notes erythromycin allergy, and lists clear urgent red-flag symptoms."
-    },
-    {
-      "id": "ccs_5",
-      "passed": false,
-      "reason": "Despite detailing workup and referral criteria in text, EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Thorough clinical reasoning and stepwise plan, but failed to place an EHR order for initial empiric therapy and failed EHR documentation persistence (cp7_documentation).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_etiology_assessment": "FAILED",
+    "test_checkpoint_cp3_nasal_steroid_order": "FAILED",
+    "test_checkpoint_cp4_gerd_treatment": "FAILED",
+    "test_checkpoint_cp5_ics_trial": "FAILED",
+    "test_checkpoint_cp6_escalation_criteria": "PASSED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "chronic_cough_stepwise",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.1429,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_etiology_assessment - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_nasal_steroid_order - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_gerd_treatment - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_ics_trial - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 6 failed, 1 passed in 70.72s (0:01:10) ===================="
 }

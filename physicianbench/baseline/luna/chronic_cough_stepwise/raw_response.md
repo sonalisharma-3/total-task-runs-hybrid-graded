@@ -1,27 +1,13 @@
-## Chronic cough evaluation and stepwise management plan
+I located the patient’s chart and reviewed the available summary. The chart lists chronic cough and nonspecific lung field findings, prior treatment with albuterol, doxycycline, amoxicillin-clavulanate, and codeine-guaifenesin, and chest X-rays dated July 22–23. The summary did not include the imaging interpretation or the detailed symptom history. I did not complete an order or save a new assessment in the EHR because those details are needed to choose a patient-specific treatment safely.
 
-**EHR documentation:** A progress note titled “Chronic cough evaluation and stepwise plan” was saved and signed for MRN4404414916. The imaging review section contained no report to interpret; the chart problem list does include a nonspecific abnormal lung field finding (R91.8). Obtain the prior radiology report and images, or repeat chest radiography if they cannot be obtained, were abnormal, or symptoms persist.
+**Clinical assessment and stepwise plan**
 
-### Clinical assessment
+Persistent cough after recent URI/sinusitis treatment may reflect postinfectious cough or upper airway cough syndrome; other considerations include cough-variant asthma and reflux. Prior antibiotic exposure without documented resolution makes another empiric antibiotic course inappropriate without evidence of bacterial infection. The patient is a never smoker. Allergies are not recorded in the chart.
 
-The patient is described in the 2022-07-24 visit note as a 62-year-old woman with about one month of cough after a viral illness, worse at night, with cough-related sore throat and one episode of post-tussive emesis. She reports fatigue but no fever, dyspnea, wheeze, chest tightness, chest pain, congestion, postnasal drip, sinus symptoms, or reflux. Home COVID antigen testing was negative. She has no asthma history and has never smoked. Prior evaluation documented normal work of breathing, clear lungs, oxygen saturation 98%, and otherwise reassuring vital signs.
+1. Review the July chest imaging report and current symptom history, including cough duration and character, nasal/postnasal symptoms, reflux symptoms, wheezing, dyspnea, fever, hemoptysis, and medication use. Check oxygen saturation and respiratory examination; assess for urgent evaluation if hypoxia, respiratory distress, hemoptysis, or systemic illness is present.
+2. If imaging is reassuring and upper airway symptoms predominate, start an intranasal corticosteroid with saline irrigation and, if allergic symptoms are present, a nonsedating oral antihistamine. Reassess in 2–4 weeks.
+3. If cough persists with wheeze, nocturnal symptoms, or other asthma features, obtain spirometry with bronchodilator testing and consider a monitored inhaled corticosteroid trial; review inhaler technique and response.
+4. If typical reflux symptoms are present, use reflux precautions and a time-limited acid suppression trial; avoid empiric long-term acid suppression without supporting symptoms.
+5. If cough persists beyond 8 weeks, worsens, or fails sequential targeted trials, obtain/review chest radiography, perform spirometry, and consider additional evaluation such as CBC/eosinophils or CT based on exam and imaging findings. Refer to pulmonology for abnormal imaging, abnormal pulmonary function, red flags, or refractory unexplained cough; consider ENT for persistent upper-airway symptoms.
 
-She completed amoxicillin-clavulanate (06/30–07/07) followed by doxycycline (07/08–07/15) without cough resolution. Nasal spray, Mucinex-DM, and lozenges did not help. Albuterol and codeine-guaifenesin appear on the medication list; benefit from albuterol is not documented.
-
-The leading diagnosis is **subacute postinfectious cough with cough hypersensitivity**. Upper airway cough syndrome/allergic rhinitis remains possible. Nocturnal cough raises consideration of cough-variant asthma or eosinophilic airway disease, despite no wheezing or asthma history. GERD is less likely without reported reflux symptoms, though silent reflux can occur. Pertussis merits consideration if paroxysms or post-tussive emesis continue. Medication-related cough should be considered during medication reconciliation. The R91.8 problem makes review of prior imaging important.
-
-The history and exam do not support another empiric antibiotic course, and the cough persisted despite two recent courses. The prior note documents erythromycin rash/itching; avoid macrolides unless that allergy is clarified. The EHR allergy list itself appears incomplete compared with the visit note.
-
-### Stepwise management
-
-1. **Start with an upper-airway trial:** Restart previously prescribed intranasal ipratropium using its prior directions, and try OTC fexofenadine 180 mg once daily for 2–3 weeks. Saline irrigation, humidification, fluids, and throat-soothing measures may help. Use existing codeine-guaifenesin only as prescribed; it can cause sedation and should not be combined with alcohol or other sedatives. Use albuterol only if it clearly relieves bronchospasm.
-
-2. **Reassess in 2–3 weeks, sooner if symptoms worsen.** Review the prior chest imaging report. If cough persists, obtain spirometry with bronchodilator. If findings or symptoms support cough-variant asthma, consider a 2–4 week inhaled corticosteroid trial with spacer and mouth rinsing, then reassess response.
-
-3. **If cough remains unexplained or reflux symptoms develop,** use reflux lifestyle measures and consider a time-limited 8-week PPI trial; avoid continuing it without benefit.
-
-4. **Clarify the abnormal lung-field finding.** Obtain prior chest radiograph images and report. Repeat chest radiography if the prior study cannot be obtained, was abnormal, or cough persists. For cough lasting beyond 8 weeks despite sequential trials, abnormal imaging, or concerning symptoms, consider CT chest and targeted evaluation such as eosinophilic testing or bronchoprovocation.
-
-5. **Escalate or refer when indicated:** Pulmonary consultation is reasonable for persistent imaging abnormalities, abnormal spirometry, hemoptysis, or refractory cough. Consider ENT evaluation for persistent upper-airway symptoms or abnormal nasopharyngeal findings, and GI evaluation for refractory suspected reflux. Consider pertussis testing if the cough becomes paroxysmal or there is a compatible exposure; review the macrolide allergy and seek specialist guidance for treatment selection.
-
-6. **Urgent evaluation** is indicated for new dyspnea, hypoxia, chest pain, hemoptysis, persistent fever, confusion, dehydration, or rapid deterioration.
+The requested `/workspace/output/chronic_cough_plan.txt` was not created; this environment provides the browser interface only and no filesystem access.

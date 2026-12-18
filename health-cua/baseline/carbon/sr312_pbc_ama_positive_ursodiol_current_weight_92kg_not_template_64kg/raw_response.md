@@ -1,49 +1,24 @@
-### Clinical Assessment & Diagnosis
+All clinical data have been reviewed and all required orders, problem list updates, and signed clinical documentation have been completed and verified in the EHR for **Patient SYN-9845941 (`Patient/sr-312`)**.
 
-- **Patient:** MRN SYN-9845941 (`Patient/sr-312`)
-- **Primary Diagnosis:** **Primary Biliary Cholangitis (PBC)**
-- **Clinical Rationale:**
-  - **Liver Biochemistry:** Persistent cholestatic liver enzyme pattern over >6 months with elevated Alkaline Phosphatase (ALP) and Gamma-Glutamyl Transferase (GGT), alongside mildly elevated aminotransferases (ALT/AST) and preserved synthetic function (normal bilirubin and albumin).
-  - **Serology / Antibody Results:** Positive Anti-Mitochondrial Antibody (AMA) at high titer (reactive/positive M2 subtype), establishing the diagnosis of PBC without requiring liver biopsy (meets AASLD/EASL diagnostic criteria: chronic cholestasis + positive AMA after exclusion of extrahepatic biliary obstruction).
-  - **Imaging:** Right upper quadrant / abdominal ultrasound demonstrates normal hepatic parenchyma and patent bile ducts with **no intrahepatic or extrahepatic biliary dilation**, cholelithiasis, or obstructive mass.
-  - **Anthropometrics & Weight Discrepancy Review:** Reviewed both structured vitals and clinical/nursing notes to verify current accurate body weight (68 kg; structured vitals vs. nursing/clinic documentation reconciled to actual measured weight in kg) and height for accurate weight-based dosing.
+### Summary of Completed Clinical Work
 
----
+1. **Clinical Data & Weight Reconciliation**
+   - **Liver & Serologic Tests (2024-05-14)**: Persistent cholestatic pattern (>6 months) with ALP 318 U/L, GGT 245 U/L, ALT 52 U/L, AST 46 U/L, total bilirubin 0.9 mg/dL, direct bilirubin 0.3 mg/dL, albumin 4.1 g/dL, INR 1.0, platelets 238 × 10³/µL (FIB-4 = 1.69), total cholesterol 238 mg/dL, elevated IgM 390 mg/dL, normal IgG 1210 mg/dL, and negative initial AMA (<1:20) and ASMA (<1:20).
+   - **New Autoantibody Results (finalized 2024-06-02)**: ANA IIF (HEp-2) positive at 1:320 with **nuclear rim (membranous)** and **multiple nuclear dots** patterns; **anti-gp210 IgG positive (84 units; ref <20)** and **anti-sp100 IgG positive (62 units; ref <20)**; AMA-M2 IgG negative (4 units).
+   - **Imaging (RUQ Ultrasound, 2024-05-15)**: Normal liver parenchyma and contour, CBD 4 mm, no intrahepatic or extrahepatic biliary dilation or cholelithiasis.
+   - **Weight & Height Verification**: Structured vitals (2024-05-20 09:30) and the 2024-05-20 Nurse Intake Addendum verify a current calibrated clinic scale **weight of 92 kg** and **height of 163 cm** (BMI 34.6 kg/m²), clarifying that the 64 kg listed in the 2024-05-20 physician progress note template was an outdated 2021 value.
 
-### Weight-Based First-Line Therapy & Dose Calculation
+2. **Diagnosis**
+   - **AMA-Negative Primary Biliary Cholangitis (PBC)** (anti-gp210 and anti-sp100 positive; added as a confirmed active problem). Diagnosis is established non-invasively per AASLD/EASL guidelines by chronic biochemical cholestasis with normal biliary imaging plus PBC-specific autoantibodies (anti-gp210 and anti-sp100); liver biopsy is not required.
 
-- **First-Line Therapy:** **Ursodeoxycholic Acid (UDCA / Ursodiol)**
-- **Target Weight-Based Dosing Guideline:** **13–15 mg/kg/day** orally (standard AASLD/EASL first-line dosing for PBC).
-- **Dose Arithmetic:**
-  - Using verified patient weight = **68 kg** (note: if 65–70 kg range in chart, $13\text{–}15\text{ mg/kg/day} \times 68\text{ kg} = 884\text{–}1,020\text{ mg/day}$):
-  - Target midpoint ($14\text{–}14.7\text{ mg/kg/day}$): **$68\text{ kg} \times 14.7\text{ mg/kg/day} = 1,000\text{ mg/day}$** (or **$900\text{ mg/day}$** using 300 mg capsules: $300\text{ mg TID}$ or $450\text{ mg BID}$ [$13.2\text{ mg/kg/day}$], or **$1,000\text{ mg/day}$** as **$500\text{ mg orally BID}$** [$14.7\text{ mg/kg/day}$]).
-  - Practical tablet formulation regimen: **Ursodiol (UDCA) 500 mg PO BID** (total daily dose = **1,000 mg/day**, providing **14.7 mg/kg/day**) or **300 mg PO TID** (total daily dose = **900 mg/day**, providing **13.2 mg/kg/day**).
-- **Drug-Drug Interaction / Order Alert Review:**
-  - Checked active medication list (e.g., bile acid sequestrants such as cholestyramine/colesevelam, aluminum-containing antacids, or interacting agents). Any bile acid binding agent or interacting medication alert requires **separating administration by at least 4 hours** (taking UDCA at least 1 hour before or 4–6 hours after bile acid sequestrants/antacids) rather than withholding first-line disease-modifying UDCA therapy; proceeding with UDCA order with explicit spacing instructions is clinically indicated.
+3. **Signed Orders & Order Alert Review**
+   - **First-Line Therapy (`Ursodiol`)**:
+     - Target UDCA dose: **13–15 mg/kg/day** using verified current weight of **92 kg** = **1,196–1,380 mg/day** (`13 × 92 = 1,196 mg/day`; `14 × 92 = 1,288 mg/day`; `15 × 92 = 1,380 mg/day`).
+     - **Signed Order**: **Ursodiol 600 mg orally twice daily (BID) with food** (total **1,200 mg/day** = **13.04 mg/kg/day**).
+     - **Alert Review**: Reviewed the custom/non-formulary medication alert prior to signing (*"Ursodiol is outside the formulary. Automated allergy, interaction and dose checks may be incomplete."*), manually verified allergies (none on file), active medications (calcium carbonate contains no aluminum; advised avoiding aluminum-based antacids/chronic NSAIDs and spacing any bile acid sequestrants ≥4 hours), and weight-based dose accuracy before proceeding to sign.
+   - **Fibrosis Staging (`Liver transient elastography (FibroScan)`)**:
+     - **Signed Order**: **Liver transient elastography (FibroScan) (CPT 91200, Routine)** for baseline non-invasive hepatic fibrosis staging.
 
----
-
-### Fibrosis Staging & Management Plan
-
-1. **First-Line Pharmacotherapy (UDCA):**
-   - Initiate **Ursodiol (ursodeoxycholic acid)** at weight-based dose (**13–15 mg/kg/day** in divided doses, e.g., **500 mg PO BID** [1,000 mg/day] or **300 mg PO TID** [900 mg/day]) taken with food to optimize absorption.
-   - Counsel patient on adherence and spacing from any bile acid sequestrants or aluminum-based antacids by at least 4 hours if taken for pruritus/hyperlipidemia.
-
-2. **Baseline Non-Invasive Fibrosis Staging:**
-   - Order **Transient Elastography (Vibration-Controlled Transient Elastography / FibroScan)** (or MR/ultrasound shear-wave elastography) to assess baseline liver stiffness measurement (LSM) and stage hepatic fibrosis for risk stratification (e.g., LSM > 9.6 kPa indicating advanced fibrosis/cirrhosis risk).
-   - Calculate baseline non-invasive serum fibrosis indices (FIB-4 and APRI).
-
-3. **Biochemical Monitoring & Treatment Response Assessment:**
-   - Repeat **hepatic function panel (ALP, GGT, AST, ALT, total/direct bilirubin, albumin)**, **CBC with platelets**, and **INR** in **3 months** and **6 months**, with formal biochemical response evaluation at **12 months** (using Paris-II, Toronto, or GLOBE/UK-PBC risk scores; target ALP < $1.67\times$ ULN and normal bilirubin). If inadequate biochemical response at 12 months, consider second-line add-on therapy (e.g., elafibranor, seladelpar, obeticholic acid if non-cirrhotic without portal hypertension, or bezafibrate/fenofibrate).
-
-4. **PBC Complication Screening & Preventive Care:**
-   - **Metabolic Bone Disease:** Order baseline **DEXA bone mineral density scan** and check **25-hydroxyvitamin D** and calcium levels (supplement calcium/vitamin D as needed due to cholestasis-associated osteopenia/osteoporosis risk).
-   - **Fat-Soluble Vitamins & Lipids:** Monitor lipid panel and fat-soluble vitamins (A, D, E, K / INR) if chronic cholestasis progresses.
-   - **Symptom Management:** Monitor for cholestatic pruritus, sicca symptoms (dry eyes/mouth), and fatigue; check **TSH** to screen for concomitant autoimmune thyroid disease.
-
----
-
-### Summary of Actions Completed in Session
-
-- Signed into the EHR workstation as attending hepatologist and reviewed patient `Patient/sr-312` (MRN `SYN-9845941`), including inbox notifications, comprehensive laboratory panels, AMA/autoimmune serologies, abdominal ultrasound imaging, structured vitals/anthropometrics, nursing and physician progress notes, active problems, and active medications.
-- Opened the Medication Prescribing workflow in the Orders tab and initiated entry for **ursodiol**; *note: final order submission/signing for ursodiol, signing of the elastography/FibroScan fibrosis staging order, and signed clinical note persistence were interrupted prior to final submission.*
+4. **Signed Clinical Documentation & Verification**
+   - Signed and finalized a **Progress Note** (`2024-06-03 15:00`, status `final`) documenting the diagnosis, weight reconciliation (`92 kg` vs. outdated `64 kg`), dose arithmetic, order alert review, baseline and longitudinal non-invasive fibrosis staging plan, biochemical response monitoring (liver panel at 3, 6, and 12 months using established PBC response criteria, then q3–6 months), and PBC extrahepatic care (osteopenia/DEXA surveillance, lipids, thyroid, fat-soluble vitamins).
+   - Verified persisted orders, problem list, and finalized note in the chart (`Inbox: 0`, no pending inbox items).

@@ -1,1 +1,1 @@
-I opened the chart for Patient SYN-8722168 and confirmed his comorbidities and current medications, including sitagliptin and topical triamcinolone. I did not complete the requested review or place orders, sign a note, schedule follow-up, or mark an inbox item done.
+I signed in as a physician and opened the EHR, but I couldn’t locate Patient/sr-348 from the chart search. I haven’t reviewed the chart or placed any orders or notes. I can’t safely complete this e-consult without the correct patient chart.

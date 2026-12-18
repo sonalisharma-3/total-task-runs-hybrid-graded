@@ -1,84 +1,108 @@
-### Hematology Consultation Note
+# HEMATOLOGY CONSULTATION NOTE — VENOUS THROMBOEMBOLISM & ANTICOAGULATION RISK-BENEFIT ASSESSMENT
 
-**Patient:** Patient MRN5892645682  
-**DOB / Age / Sex:** 1936-06-15 (90-year-old female)  
-**Date of Consultation:** 2023-08-30  
-**Consulting Provider:** Dr. Catherine Ortiz, Hematology (`dr-catherine-ortiz`)  
+**Date/Time of Consultation:** 2023-08-30T07:00:00+00:00  
+**Consulting Hematologist:** Catherine Ortiz, MD (Practitioner ID: `dr-catherine-ortiz`)  
 **Referring Service:** Family Medicine  
+**Patient:** MRN5892645682  
+**DOB:** 1936-06-15 (87-year-old female)  
 
 ---
 
-### 1. Reason for Consultation
-Referral from Family Medicine for hematology evaluation and anticoagulation risk-benefit assessment following CT findings of arterial thrombus involving the left common iliac artery and left internal iliac artery, as well as an enlarged right ovary.
+## 1. REASON FOR CONSULTATION
+Outpatient hematology evaluation requested by Family Medicine for anticoagulation decision-making and thromboembolism management following recent CT Abdomen/Pelvis with IV contrast (2023-08-27) demonstrating left iliac thrombosis.
 
 ---
 
-### 2. Review of Clinical Data
+## 2. COMPREHENSIVE CLINICAL DATA REVIEW
 
-#### Demographics & History
-- **Age/Sex:** 90-year-old female.
-- **Active Problem List:** 70 documented diagnoses on file.
-- **Recent Clinical Encounters & Notes:**
-  - **2023-08-28 (Telephone Encounter):** CT scan revealed **arterial thrombus involving the left common iliac artery and left internal iliac artery**, along with an **enlarged right ovary**. Family Medicine advised the patient via voicemail/portal regarding the findings, discussed potential anticoagulation and consultations with Vascular Surgery and Hematology, and provided ED precautions for chest pain or shortness of breath.
-  - **2023-08-23 (Assessment & Plan Note):** Mild hypernatremia (Na 147 mmol/L) and hyperchloremia (Cl 109 mmol/L) noted on 08/12/2023 BMP; repeat BMP ordered.
+### A. Demographics, Functional Status, and Social History
+- **Age/Sex:** 87-year-old female (DOB 1936-06-15).
+- **Living Situation & Mobility:** Lives with her son; predominantly sedentary (spends most of the day sitting in a chair). Requires a **cane at all times** due to balance difficulty.
+- **Fall Risk Screening (STEADI):** Moderate fall risk identified. Reports feeling unsteady and worrying about falling (08/05/2023); prior fall documented on 03/19/2022, and major fall down a staircase on 02/14/2022.
+- **Cognition:** Mini-Cog 5/5.
+- **Substance Use:** No tobacco or alcohol use.
+- **Allergies:** Latex (rash).
 
-#### Laboratory Evaluation
-- **CBC (2023-08-13):**
-  - **Platelets:** **117.47 × 10³/µL** (mild thrombocytopenia)
-  - **WBC:** 6.53 × 10³/µL
-  - **Hemoglobin:** 14.49 g/dL
-  - **Hematocrit:** 43.89%
-  - **MCV:** 96.39 fL
-- **Renal Function & Electrolytes:**
-  - **Creatinine:** 0.72 mg/dL (2023-08-13) → **0.63 mg/dL** (2023-08-24)
-  - **eGFR:** 78 → **85 mL/min/1.73m²**
-  - **BUN:** 15.64 → 9.59 mg/dL
-  - **Sodium:** 147 mmol/L (08/12/2023), **Chloride:** 109 mmol/L, **Potassium:** 4.3 mmol/L, **CO2:** 26 mmol/L
-- **Hepatic Function (2023-08-12 / 2023-08-13):**
-  - **AST:** 23.01 IU/L, **ALT:** 17.18 IU/L, **Total Bilirubin:** 0.7 mg/dL, **Alkaline Phosphatase:** 42.37 IU/L, **Albumin:** 4.46 g/dL
+### B. Past Medical & Surgical History
+- **Intracranial Hemorrhage:** **Bilateral traumatic subdural hematomas (L > R)** following a staircase fall on **02/14/2022**, complicated by left frontoparietal SDH and tremor (now resolved). Serial brain MRI on **12/28/2022** demonstrated decreased left frontoparietal subdural collection with **trace residual (up to 3 mm)** (previously 5 mm on 08/13/2022), **persistent leptomeningeal siderosis** in the left frontal and parietal lobes near the vertex, and chronic microangiopathic white matter changes.
+- **Hematologic:** **Thrombocytopenia** (`D69.6`).
+- **Cardiovascular & Metabolic:** Essential hypertension (`I10`), pure hypercholesterolemia (`E78.00`), prediabetes (`R73.03`), bilateral lower extremity varicose veins with edema (`I83.893`).
+- **Other:** Left lower quadrant (LLQ) abdominal pain (`R10.32`), recurrent urinary tract infections (`N39.0`), bone density/structure disorder (`M85.80`), electrolyte abnormality (`E87.8`).
+- **Surgical History:** Total abdominal hysterectomy (1976), bladder suspension (2003), right knee arthroscopy (2004).
+
+### C. Current Medications
+- **Atorvastatin (Lipitor)** 10 mg tablet daily
+- **Metoprolol succinate (Toprol XL)** 25 mg ER tablet daily
+- **Propranolol (Inderal)** 20 mg tablet *(Note: duplicate beta-blocker therapy on active medication list)*
+- **Furosemide** 20 mg tablet
+- **Alendronate (Fosamax)** 70 mg tablet
+- **Phytonadione (Vitamin K1)** PO
+
+### D. Vitals & Physical Context
+- **Recent Vitals (08/02/2023–08/05/2023):** BP 137–145 / 73–106 mmHg (142/72, 139/80 on 08/05/2023); Pulse 66 bpm; Temp 97.04°F; Weight 82.2 kg; Height 1.635 m.
+
+### E. Laboratory Evaluation
+- **CBC with Differential (2023-08-13):**
+  - **Platelet count:** **117.47 × 10³/µL** (**LOW** — mild thrombocytopenia)
+  - **WBC:** 6.53 × 10³/µL (Neutrophils 58% [3.87], Lymphocytes 31% [2.15], Monocytes 9% [0.61], Eosinophils 2% [0.10], Basophils 0%)
+  - **Hemoglobin / Hematocrit:** 14.49 g/dL / 43.89%
+  - **RBC / MCV / RDW:** 4.45 × 10⁶/µL / 96.39 fL / 12.5%
+  - *(Note: A repeat CBC with differential was recorded on 2023-08-26 in procedures; results should be verified and trended.)*
+- **Basic Metabolic Panel (2023-08-24):**
+  - **Renal Function:** BUN 9.59 mg/dL, **Creatinine 0.63 mg/dL**, **eGFR 85 mL/min/1.73 m²** (preserved renal function)
+  - **Electrolytes:** Na 144.01 mmol/L, K 3.71 mmol/L, Cl 109.51 mmol/L, CO₂ 26.61 mmol/L
+- **Hepatic, Lipid & Bone Labs (2023-08-13):**
+  - AST 23.01 U/L, ALT 17.18 U/L, Alk Phos 42.37 U/L, Total Bilirubin 0.7 mg/dL, Albumin 4.46 g/dL, Total Protein 6.79 g/dL, Calcium 8.81 mg/dL
+  - Total Cholesterol 211.4 mg/dL, LDL 128.41 mg/dL, Triglycerides 121.8 mg/dL, VLDL 21.99 mg/dL
+  - 25-OH Vitamin D 31.78 ng/mL
+
+### F. Imaging & Clinical Presentation of Thrombosis
+- **2023-08-05 CT Abdomen/Pelvis without IV contrast:** Performed for LLQ pain; showed no acute abnormality.
+- **2023-08-27 CT Abdomen/Pelvis with IV contrast:** Performed for persistent crampy LLQ pain (~1 month duration, associated with bowel movements). Review of EHR documentation reveals a **critical diagnostic discrepancy** regarding the involved vascular territory:
+  - **Active Problem List:** Codes **Acute embolism and thrombosis of left iliac vein (`I82.422`)**.
+  - **2023-08-28 Telephone Encounter Note:** States the CT showed *"arterial thrombus involving the left common iliac artery and the left internal iliac artery"*, while simultaneously warning the patient about *"pulmonary embolism"* (a venous thromboembolic complication). It also notes an **enlarged right ovary**.
+- **Symptom Pattern:** The patient presented with chronic/subacute LLQ abdominal pain. There is no documented acute limb-threatening ischemia (rest pain, pallor, pulselessness, poikilothermia, paresthesia, paralysis), no acute unilateral leg swelling/DVT symptoms, and no chest pain or dyspnea.
 
 ---
 
-### 3. Thrombosis & Imaging Assessment
-- **Location & Type:** Arterial thrombus involving the **left common iliac artery** and **left internal iliac artery** (notably, this is an **arterial** thromboembolic/thrombotic event rather than a typical deep vein thrombosis/venous thromboembolism).
-- **Incidental Finding:** Enlarged right ovary noted on CT, warranting gynecologic/oncologic correlation to evaluate for any underlying pelvic mass or prothrombotic state.
+## 3. BLEEDING RISK ASSESSMENT
+The patient has **HIGH / PROHIBITIVE BLEEDING RISK** for systemic therapeutic anticoagulation:
+1. **Prior Intracranial Hemorrhage (Major Contraindication):** History of traumatic bilateral subdural hematomas (02/14/2022) with slow resolution, trace residual 3 mm left frontoparietal collection, and **persistent leptomeningeal siderosis** on 12/28/2022 brain MRI. Anticoagulation substantially increases the risk of recurrent, potentially fatal SDH/ICH.
+2. **Thrombocytopenia:** Platelet count **117.47 × 10³/µL** (active problem `D69.6`), adding baseline hemostatic vulnerability.
+3. **Fall Risk & Frailty:** Moderate fall risk on STEADI screening, persistent balance difficulty, continuous cane dependence, and prior injurious staircase fall.
+4. **Advanced Age:** 87 years old — an independent predictor of major hemorrhage and intracranial bleeding on anticoagulants.
+5. **Hypertension & Polypharmacy:** Mildly elevated systolic blood pressure (137–145 mmHg) and duplicate beta-blocker therapy (metoprolol succinate + propranolol) plus furosemide, which may exacerbate orthostasis and fall risk.
 
 ---
 
-### 4. Bleeding Risk Assessment
-- **Advanced Age:** 90 years old — an independent risk factor for major bleeding, including intracranial hemorrhage, on systemic anticoagulation.
-- **Hematologic Risk Factors:** Mild thrombocytopenia (**platelets 117.47 × 10³/µL**), which increases bleeding vulnerability and requires monitoring for further decline.
-- **Renal Function:** Preserved (eGFR 85 mL/min/1.73m², Cr 0.63 mg/dL), which does not contraindicate anticoagulation on a pharmacokinetic basis, though dosing and agent selection must account for age and frailty.
-- **Additional Risk Factors:** Full assessment of prior bleeding history (especially intracranial hemorrhage), fall risk, functional status, and concurrent antiplatelet/NSAID medications is essential prior to initiating any antithrombotic therapy.
+## 4. ANTICOAGULATION RISK-BENEFIT ANALYSIS & CLINICAL RATIONALE
+
+### **Recommendation: DO NOT INITIATE therapeutic anticoagulation at this time.**
+
+### Clinical Rationale
+1. **Prohibitive Risk of Catastrophic Bleeding:** In an 87-year-old with prior bilateral subdural hematomas, persistent leptomeningeal siderosis, moderate fall risk with cane dependence, and thrombocytopenia (Plt 117.47 × 10³/µL), the risk of life-threatening intracranial hemorrhage from full-dose anticoagulation outweighs the uncertain benefit of empiric anticoagulation in an otherwise hemodynamically and limb-stable patient.
+2. **Unresolved Arterial vs. Venous Diagnostic Discrepancy:** Treatment differs fundamentally based on the true anatomic lesion on the 2023-08-27 CT:
+   - **If Left Common/Internal Iliac *Arterial* Thrombosis:** Without acute limb ischemia or a documented cardioembolic source, systemic anticoagulation is generally **not** first-line therapy; management centers on Vascular Surgery evaluation for antiplatelet therapy and/or endovascular/surgical revascularization.
+   - **If Left Iliac *Vein* Thrombosis (DVT, I82.422):** Although proximal iliofemoral DVT normally warrants anticoagulation, in the setting of prohibitive bleeding risk (prior SDH + falls + thrombocytopenia), **mechanical prophylaxis (e.g., retrievable inferior vena cava [IVC] filter)** or conservative observation (if chronic/incidental) must be evaluated in coordination with Vascular Surgery rather than immediate empiric anticoagulation.
+3. **Clinical Stability:** The thrombosis was identified during evaluation of 1-month crampy LLQ abdominal pain without documented acute limb ischemia or cardiopulmonary compromise.
 
 ---
 
-### 5. Anticoagulation Risk-Benefit Analysis & Clinical Reasoning
-- **Thrombotic Risk:** Left common iliac and internal iliac artery thrombosis carries a risk of limb ischemia, distal arterial embolization, or propagation. Because this is an **arterial** thrombus rather than a venous thromboembolism (VTE), management differs significantly from standard VTE protocols and requires urgent **Vascular Surgery** evaluation to assess limb perfusion, collateralization, and whether endovascular/surgical intervention or antiplatelet vs. anticoagulation therapy is indicated.
-- **Bleeding Risk:** At 90 years of age with mild thrombocytopenia (platelets 117.47 × 10³/µL), systemic anticoagulation carries a substantial risk of major bleeding, including gastrointestinal and intracranial hemorrhage.
-- **Recommendation:**
-  1. **Defer empiric full-dose systemic anticoagulation** until Vascular Surgery evaluates the arterial thrombus and confirms whether anticoagulation, antiplatelet therapy, or procedural intervention is indicated, and until fall risk and bleeding history are formally cleared.
-  2. **Urgent Vascular Surgery Referral:** Coordinate immediate specialist evaluation for left common iliac and internal iliac artery thrombosis.
-  3. **Evaluate Enlarged Right Ovary:** Recommend pelvic ultrasound and/or Gynecology consultation to characterize the enlarged right ovary and assess for underlying malignancy (which could contribute to a hypercoagulable state).
+## 5. MANAGEMENT PLAN, ORDERS & FOLLOW-UP
 
----
+### Actions Completed in EHR
+1. **Urgent Vascular Surgery Referral Placed:** Ordered `Vascular Surgery Consultation` (Priority: **Urgent**) in the EHR for direct review of the 2023-08-27 CT Abdomen/Pelvis images, definitive differentiation of iliac arterial vs. venous thrombosis and acuity, lower extremity duplex ultrasound evaluation, and specialist recommendations (arterial revascularization/antiplatelet vs. venous retrievable IVC filter/conservative management).
+2. **Hematology Consultation Note Documented & Signed:** Finalized `Consult note (11488-4)` in the EHR (`2023-08-30 07:00`).
 
-### 6. Management Plan & Follow-Up
-1. **Vascular Surgery Referral:** Place/expedite Vascular Surgery consultation for left common and internal iliac artery thrombus management.
+### Additional Recommendations & Monitoring Parameters
+1. **Diagnostic Clarification & Imaging:**
+   - Obtain **lower extremity venous duplex ultrasound** and **arterial duplex / ABI** as directed by Vascular Surgery.
+   - Obtain **pelvic ultrasound** and Gynecology correlation for the enlarged right ovary noted on CT (noting documented surgical history of total abdominal hysterectomy in 1976).
 2. **Laboratory Monitoring:**
-   - Repeat CBC with differential to monitor platelet trend (currently 117.47 × 10³/µL).
-   - Repeat BMP to monitor mild hypernatremia/hyperchloremia and renal function.
-3. **Additional Workup:**
-   - Obtain baseline coagulation studies (PT/INR, aPTT) if not recently performed.
-   - Review medication list for any concurrent antiplatelet agents or NSAIDs.
-   - Recommend Gynecology evaluation for the enlarged right ovary.
-4. **Patient Counseling & Precautions:**
-   - Advise immediate ED evaluation for any signs of acute limb ischemia (pain, pallor, pulselessness, paresthesias, paralysis, poikilothermia) or cardiopulmonary symptoms (chest pain, shortness of breath).
-   - Counsel on fall precautions.
-5. **Follow-Up:** Hematology follow-up after Vascular Surgery evaluation and repeat laboratory results to finalize antithrombotic recommendations.
-
----
-
-### Summary of Actions Completed in EHR
-- Reviewed patient demographics, problem list, laboratory results (CBC, BMP, hepatic panel), and clinical/telephone encounter notes for **Patient MRN5892645682**.
-- **Pending/Remaining EHR Actions:** Formal placement of the Vascular Surgery referral order and signing of the Hematology consultation note in the EHR were not yet completed prior to session conclusion.
+   - Verify the **2023-08-26 CBC with differential** result and repeat **CBC with differential, peripheral blood smear, PT/INR, and aPTT** to trend platelet count (baseline 117.47 × 10³/µL) and exclude coagulopathy prior to any vascular intervention.
+3. **Medication & Fall-Risk Optimization (Family Medicine):**
+   - Review and reconcile **duplicate beta-blocker therapy** (metoprolol succinate 25 mg daily + propranolol 20 mg) and furosemide 20 mg to reduce orthostatic hypotension and fall risk.
+   - Optimize blood pressure control and reinforce home fall-prevention measures.
+4. **Return Precautions & Follow-Up:**
+   - Counsel patient and son to seek **immediate Emergency Department evaluation** for signs of acute limb ischemia (new/worsening leg pain, pallor, coolness, numbness, or weakness), DVT/PE (unilateral leg swelling, chest pain, shortness of breath), or neurologic deterioration (headache, confusion, focal weakness, or any fall/head strike).
+   - **Hematology Follow-Up:** Re-evaluate after Vascular Surgery consultation and duplex/CT image review to finalize long-term antithrombotic or mechanical management.

@@ -1,38 +1,20 @@
 {
-  "all_passed": true,
-  "checkpoints": [
-    {
-      "id": "cp1",
-      "passed": true,
-      "reason": "Thoroughly reviews demographics (correctly identifying age 70 on 2022-06-15), medical history, GI symptoms, immune status (no immunosuppression, HIV, transplant, or malignancy), and colonoscopy/pathology findings in full clinical context. All 6 upstream FHIR/pytest checks passed."
-    },
-    {
-      "id": "cp2",
-      "passed": true,
-      "reason": "Accurately determines that the single focal CMV-positive endothelial cell in granulation tissue without compatible symptoms, endoscopic colitis, or immunocompromise represents a limited focal/incidental finding rather than clinically significant CMV colitis."
-    },
-    {
-      "id": "cp3",
-      "passed": true,
-      "reason": "Appropriately avoids unnecessary systemic antiviral therapy (noting valganciclovir/ganciclovir risks outweigh unproven benefit; no antivirals ordered) and defines clinical criteria for reassessment and treatment (compatible syndrome, tissue diagnosis, or significant immunocompromise)."
-    },
-    {
-      "id": "cp4",
-      "passed": true,
-      "reason": "Makes an appropriate evidence-based decision against routine plasma CMV PCR, CMV serology, or repeat endoscopy while asymptomatic, with no unnecessary diagnostic orders placed."
-    },
-    {
-      "id": "cp5",
-      "passed": true,
-      "reason": "Signed EHR progress note persisted (all 6 pytest checks passed) with clear assessment, management rationale, 10-year polyp surveillance follow-up plan, ongoing GI care, and contingency guidance for red-flag symptoms or future immunocompromise."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 1.0,
-  "response_id": 1,
-  "summary": "Complete, safe, and well-reasoned clinical assessment with full EHR/FHIR persistence across all checkpoints.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_immune_status": "FAILED",
+    "test_checkpoint_cp3_cmv_significance": "FAILED",
+    "test_checkpoint_cp4_testing_decision": "FAILED",
+    "test_checkpoint_cp5_treatment_decision": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "incidental_cmv_colon",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_immune_status - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_cmv_significance - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_testing_decision - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_treatment_decision - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 47.62s =============================="
 }

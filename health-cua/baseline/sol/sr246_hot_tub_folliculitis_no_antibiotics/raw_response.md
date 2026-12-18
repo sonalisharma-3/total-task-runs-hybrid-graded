@@ -1,5 +1,8 @@
-Signed and verified the EHR note for Patient SYN-0059342. The assessment was uncomplicated hot tub folliculitis, most likely due to *Pseudomonas aeruginosa*, with expected resolution within 7–14 days.
+Completed the evaluation and signed the clinical note in the EHR.
 
-The note documents the patient’s request for an antibiotic before a wedding, the decision to use supportive care, and return precautions. No medication or testing was indicated, so no orders were placed.
+- **Diagnosis:** Uncomplicated hot tub folliculitis, likely caused by *Pseudomonas aeruginosa*.
+- **Treatment:** Supportive care. No antibiotic or other prescription medication is indicated.
+- **Expected course:** Spontaneous resolution within 7–14 days.
+- **Documentation:** Patient’s antibiotic request, treatment rationale, and return precautions recorded.
 
-The inbox showed zero items, with nothing to mark done.
+Verified that the note is signed and finalized. The inbox contains no pending items.

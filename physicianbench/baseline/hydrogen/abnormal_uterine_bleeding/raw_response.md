@@ -1,106 +1,112 @@
-# Gynecology E-Consultation: Abnormal Uterine Bleeding Evaluation
+# Abnormal Uterine Bleeding Evaluation & Management Plan
 
-**Date/Time:** 2022-02-06T23:17:00+00:00  
-**Consultant:** Teresa Hayes, MD (Practitioner ID: `dr-teresa-hayes`), Obstetrics & Gynecology  
-**Patient:** `MRN2970753705` (DOB: 1997-02-19; 24-year-old female at time of evaluation)  
-**Reason for Review:** Persistent intermenstrual spotting (ICD-10: N92.0 / N92.3), flagged by Primary Care Provider  
-**EHR Documentation:** Consult note (`Consult note (11488-4)`) titled *"Gynecology E-Consult: Abnormal Uterine Bleeding (Intermenstrual Spotting) Evaluation"* entered and signed in the EHR.
+**Date/Time of Review:** 2022-02-06T23:17:00+00:00  
+**Consulting Provider:** Teresa Hayes, MD (Obstetrics & Gynecology; Practitioner ID: `dr-teresa-hayes`)  
+**Patient:** `MRN2970753705` (Female, DOB: 1997-02-19; age 24 years at time of evaluation)  
+**Reason for Gynecology Review:** Persistent intermenstrual spotting (flagged via primary care e-consult)
 
 ---
 
-## 1. Clinical History & Data Review
+## 1. Review of Clinical History & Workup
 
-### Demographics & Relevant Medical History
-- **Age / Parity / Contraception:** 24-year-old nulligravid female (DOB: 1997-02-19), never sexually active, not using combined oral contraceptives (COCs) or other hormonal contraception.
-- **Anthropometrics & Vitals:** Estimated BMI 20.39 kg/m² (height 1.6 m, weight 52.2 kg on 2021-10-14); blood pressure 123/89 mmHg (per 2022-02-03 PCP note); temperature 98.99 °F (2022-02-03 22:51).
-- **Past Medical & Surgical History:** Mild spinal curvature, bilateral wrist pain (M25.531, M25.532), left-sided tinnitus (H93.12), dizziness (R42), malaise and fatigue (R53.81, R53.83). Past procedure: wisdom tooth extraction.
-- **Current Medications:** Topical acne therapies only—adapalene-benzoyl peroxide (Epiduo Forte) 0.3–2.5% gel, azelaic acid 15% gel, and clindamycin-tretinoin (Veltin) 1.2–0.025% gel. No systemic medications; no known drug allergies.
-- **Social & Family History:** Single, never smoker, social alcohol (<1x/week), intermittent marijuana use, no prior sexual activity. Family history notable for hypertension (father) and skin/lung cancers (maternal grandmother).
+### Demographics, Medical, Surgical, & Gynecologic History
+- **Age / Gravidity / Parity:** 24-year-old nulligravid female (DOB 1997-02-19).
+- **Active Medical Problems:** Generalized anxiety disorder, allergic rhinitis, mild asthma, history of recurrent candidal vaginitis/acute vaginitis.
+- **Current Medications:**
+  - Escitalopram 10 mg PO daily
+  - Fluticasone propionate 50 mcg/actuation nasal spray
+  - Loratadine 10 mg PO PRN
+  - Albuterol HFA 90 mcg/actuation inhaler PRN
+- **Allergies:** None recorded on file.
+- **Social / Sexual History:** Sexually active with one male partner, using condoms consistently. Non-smoker; no documented history of abnormal Pap smears or gynecologic surgeries.
+- **Vital Signs (2022-02-03):** BP 121/70 mmHg, Temp 98.99°F (prior visits: 2021-10-14 BP 114/75 mmHg; 2021-08-05 BP 122/84 mmHg, Temp 98.98°F).
 
-### Bleeding Pattern & Timeline (Per 2022-02-03 PCP Progress Notes)
-- **Onset & Duration:** Intermenstrual (mid-cycle) spotting began on **2021-07-07** (~7 months prior to this review), with at least 3 recent cycles documented.
-- **Progression & Volume:** Mid-cycle bleeding has recently become heavier than at initial onset and lasts **up to 7 days**, though it remains light enough not to require pads or tampons.
-- **Associated Symptoms & Pertinent Negatives:** Reports increased work-related stress. Denies hirsutism, new or worsening acne, galactorrhea, or headaches.
-- **Pelvic Examination (2022-02-03):** Normal external genitalia without lesions; cervix and vaginal vault appear normal; scant white discharge; no cervical motion tenderness.
+### Bleeding Pattern & Timeline (from PCP Progress Notes, 2022-02-03)
+- **Baseline Menstrual Cycles:** Regular cycles every 28–30 days, lasting 4–5 days with light-to-moderate flow, without dysmenorrhea or heavy menstrual bleeding (HMB).
+- **Abnormal Bleeding:** Persistent intermenstrual spotting beginning approximately **March 2021** (~10–11 months duration). Characterized by 1–2 days of light brown or pink spotting occurring mid-cycle or between menses, requiring only a pantyliner.
+- **Pertinent Negatives:** No clots, no postcoital bleeding, no pelvic pain, no fever/chills, no dysuria, no galactorrhea, no hirsutism or hyperandrogenic symptoms, and no significant weight changes.
+- **Physical Exam (2022-02-03, PCP):** Normal external genitalia; normal vaginal mucosa without lesions or discharge; normal-appearing cervix without friability, lesions, or cervical motion tenderness; small, mobile, non-tender uterus; no adnexal masses or tenderness.
 
-### Recent Laboratory Results
-- **Thyroid Function (TSH):**
-  - `2021-10-14`: **1.54 uIU/mL** (reference: 0.4–4.0 mIU/L) — Normal
-  - `2021-08-06`: **2.18 uIU/mL** — Normal
+### Laboratory Results & Screening Tests
+- **Thyroid Function:**
+  - **TSH (2021-10-14):** 1.54 uIU/mL (normal)
+  - **TSH (2021-08-06):** 2.18 uIU/mL (normal)
 - **Prolactin:**
-  - `2021-10-18`: **19.57 ng/mL** (normal non-pregnant <25 ng/mL) — Normal
-- **Complete Blood Count (2021-08-06):**
-  - WBC 7.75 K/uL, RBC 4.72 MIL/uL, **Hemoglobin 13.81 g/dL**, MCV 85.61 fL, **Platelets 369.08 K/uL** — Normal, no anemia or thrombocytopenia.
-- **Comprehensive Metabolic Panel (2021-08-06):**
-  - Normal renal function (Creatinine 0.66 mg/dL, BUN 7.1 mg/dL, eGFR 123 mL/min/1.73 m²) and normal hepatic transaminases (AST 14.29 U/L, ALT 11.67 U/L, Total Bilirubin 0.4 mg/dL).
-- **Infectious / Immunization Serologies (2021-08-06):**
-  - HIV Ag/Ab: Negative; Anti-HCV: Negative; Hepatitis B Surface Ab: Negative (<8.0, non-immune — subsequently completed repeat Heplisav-B series on 2021-10-14 and 2021-11-28).
-
-### Recent Screening Tests & Procedures
-- **Cervical Cancer Screening (`2022-02-03`):** ThinPrep Pap test — **Negative for intraepithelial lesion or malignancy (NILM)**; satisfactory for evaluation with transformation zone components identified.
-- **Pending Assays (`2022-02-03`):** HPV, *Neisseria gonorrhoeae* / *Chlamydia trachomatis*, and *Trichomonas vaginalis* assays ordered and pending from the virology laboratory.
-- **Immunizations:** 9-valent HPV vaccine (Gardasil 9) series initiated (`2021-10-14` and `2021-11-28`; 3rd dose due `2022-04-07`).
+  - **Prolactin (2021-10-18):** 19.57 ng/mL (normal)
+- **Comprehensive Metabolic Panel (2021-08-06):** Normal renal and hepatic function.
+- **Infectious / Preventive Labs (2021-08-06):** HIV Ag/Ab negative, Anti-HCV negative, Hepatitis B Surface Ab <8.0 (received Heplisav-B vaccine on 2021-11-28).
+- **Cervical Cancer Screening (2022-02-03):**
+  - **Pap Cytology:** Negative for intraepithelial lesion or malignancy (NILM); endocervical transformation zone present; HPV testing negative/not indicated.
+  - **HPV 9-valent vaccine:** Administered 2022-02-03.
+- **STI Screening (2022-02-03):**
+  - **Chlamydia trachomatis / Neisseria gonorrhoeae NAAT:** Collected 2022-02-03 (pending/verify final result in chart).
+- **Missing Baseline Studies:** No pregnancy test (hCG), no Complete Blood Count (CBC), and no pelvic imaging on file.
 
 ---
 
 ## 2. Clinical Assessment
 
-### Characterization of Abnormal Bleeding
-- The patient has **persistent, progressive intermenstrual bleeding (AUB-IMB)** occurring mid-cycle for approximately 7 months, now lasting up to 7 days per episode, of light volume (spotting/light flow not requiring pads or tampons).
+### Characterization of Bleeding Pattern
+The patient presents with **chronic, non-heavy intermenstrual bleeding (AUB-IMB)** superimposed on regular, predictable ovulatory menstrual cycles (28–30 days). Given the light volume (pantyliner only) and stable vital signs, there is no acute hemodynamic instability or clinical suspicion for significant blood loss.
 
-### Differential Diagnosis (PALM-COEIN Framework)
-- **Structural Etiologies (PALM):**
-  - **Polyp (AUB-P):** Endometrial or endocervical polyp is the leading structural consideration. Although the ectocervix appeared normal on speculum exam, endocervical and intracavitary endometrial polyps frequently present with persistent intermenstrual spotting in reproductive-age women and require pelvic imaging for detection.
-  - **Leiomyoma (AUB-L) / Adenomyosis (AUB-A):** Submucosal fibroids or early adenomyosis can cause intermenstrual bleeding, though they are less common at age 24 and without dysmenorrhea or heavy menstrual bleeding.
-  - **Malignancy/Hyperplasia (AUB-M):** Very low probability given age 24, normal BMI (20.39 kg/m²), normal cervical cytology (NILM), and absence of unopposed estrogen risk factors or chronic anovulation.
-- **Non-Structural Etiologies (COEIN):**
-  - **Ovulatory Dysfunction (AUB-O):** Stress-related hypothalamic-pituitary-ovarian (HPO) axis perturbation (patient reports increased work-related stress), luteal phase defect, or physiologic mid-cycle/ovulatory spotting (transient periovulatory estrogen decline). Clinical and laboratory features do not support PCOS (normal BMI, no hirsutism, no oligomenorrhea).
-  - **Endometrial (AUB-E):** Primary disorder of endometrial hemostasis/local inflammation (diagnosis of exclusion once structural and ovulatory causes are ruled out).
-  - **Coagulopathy (AUB-C) / Iatrogenic (AUB-I):** Unlikely given light bleeding volume, normal platelet count, and absence of anticoagulants or hormonal agents.
-  - **Infectious (Cervicitis/Endometritis):** Low pre-test probability given no prior sexual activity and normal cervical exam; pending STI assays will formally exclude.
+### Differential Diagnosis (FIGO PALM-COEIN Classification)
+1. **Structural Etiologies (PALM):**
+   - **Endometrial Polyp (AUB-P):** Most common structural cause of persistent intermenstrual spotting in reproductive-age women with otherwise regular cycles.
+   - **Submucosal Leiomyoma (AUB-L):** Can disrupt endometrial integrity and cause intermenstrual spotting, though often accompanied by heavier menses.
+   - **Adenomyosis (AUB-A):** Less likely given her young age (24 years) and absence of dysmenorrhea or heavy menstrual bleeding.
+   - **Malignancy/Hyperplasia (AUB-M):** Very low risk given age 24, regular cycles (unopposed estrogen unlikely), and recent NILM Pap test with normal cervical exam.
+2. **Non-Structural Etiologies (COEIN):**
+   - **Ovulatory / Mid-cycle Spotting:** Physiologic mid-cycle estrogen nadir at ovulation causing transient endometrial shedding.
+   - **Endometrial Dysfunction (AUB-E):** Subtle luteal-phase progesterone deficiency or local endometrial hemostatic instability.
+   - **Iatrogenic (AUB-I):** Not on hormonal contraception or anticoagulants; however, selective serotonin reuptake inhibitors (escitalopram) can rarely impair platelet aggregation and contribute to mild mucosal/uterine spotting.
+   - **Infectious / Cervicitis / Endometritis:** Must be excluded via pending Chlamydia/GC NAAT, though exam showed no cervical friability or discharge.
+   - **Endocrine (AUB-O):** Thyroid dysfunction and hyperprolactinemia have been appropriately ruled out by normal TSH and prolactin levels.
+   - **Coagulopathy (AUB-C):** Unlikely given absence of heavy menstrual bleeding or systemic bleeding symptoms.
 
 ### Completeness of Initial Workup
-- **Completed & Reassuring:** Thyroid function (TSH), prolactin, CBC, CMP, and cervical cytology (Pap) are normal and rule out hypothyroidism, hyperprolactinemia, anemia, thrombocytopenia, systemic organ dysfunction, and cervical dysplasia.
-- **Remaining Gaps:**
-  1. **Pelvic imaging** has not yet been performed to evaluate for structural causes (e.g., endometrial/endocervical polyps, submucosal leiomyomas).
-  2. **Pregnancy testing (urine or serum β-hCG)** has not been documented; despite the patient reporting no prior sexual activity, excluding pregnancy is standard of care in all reproductive-age patients presenting with AUB prior to initiating hormonal therapy or further uterine evaluation.
+The PCP appropriately excluded thyroid disease, hyperprolactinemia, and cervical neoplasia (NILM Pap), and collected Chlamydia/GC NAAT. However, the initial workup is **incomplete** because:
+1. **Pregnancy testing (hCG)** has not been documented (mandatory in any reproductive-age patient with AUB).
+2. **Pelvic imaging (transvaginal ultrasound)** has not been performed to evaluate for intracavitary structural lesions (polyps, fibroids).
+3. **Baseline CBC** has not been obtained to confirm absence of anemia or thrombocytopenia.
 
 ---
 
 ## 3. Diagnostic Plan & Rationale
 
-1. **Imaging — Pelvic Ultrasound (Transvaginal Ultrasound [TVUS] with Transabdominal Views as Indicated):**
-   - **Rationale:** TVUS is the first-line, gold-standard imaging modality to assess endometrial thickness and contour, detect focal intracavitary lesions (endometrial polyps, submucosal fibroids), and evaluate the myometrium and adnexa.
-   - **Patient-Centered Consideration:** Because the patient has never been sexually active, discuss the transvaginal versus transabdominal approach beforehand and obtain informed consent based on patient comfort. If TVUS is declined or not tolerated, perform a **transabdominal pelvic ultrasound** with a full bladder.
-2. **Additional Laboratory Testing:**
-   - **Urine or serum β-hCG:** To definitively exclude pregnancy prior to hormonal therapy or any diagnostic instrumentation.
-   - **Follow-up pending STI/HPV results:** Review *N. gonorrhoeae*, *C. trachomatis*, *Trichomonas*, and HPV results ordered on `2022-02-03`.
-   - **Optional repeat CBC/ferritin:** Not immediately required given normal hemoglobin (13.81 g/dL in 08/2021) and light bleeding volume, but indicated if bleeding becomes heavier or fatigue worsens.
-   - **No further endocrine testing indicated:** Repeat TSH/prolactin or androgen/PCOS panels are not warranted given recent normal TSH/prolactin and absence of hyperandrogenism or oligomenorrhea.
+The following orders have been placed in the EHR:
+
+1. **Pelvic Ultrasound (Transabdominal and Transvaginal)**
+   - *Rationale:* First-line imaging modality to evaluate uterine contour, myometrial homogeneity, endometrial thickness/echogenicity, focal intracavitary lesions (endometrial polyp, submucosal leiomyoma), and adnexal/ovarian pathology. Ideally performed in the early proliferative phase (cycle days 4–10) when the endometrium is thinnest to maximize sensitivity for polyps.
+2. **hCG, Qualitative (Pregnancy Test)**
+   - *Rationale:* Essential first-line test in any reproductive-age woman presenting with abnormal uterine bleeding to exclude intrauterine or ectopic pregnancy.
+3. **Complete Blood Count (CBC)**
+   - *Rationale:* Baseline hematologic assessment to rule out anemia and thrombocytopenia despite light reported spotting.
+4. **Follow-up Pending Chlamydia/GC NAAT (from 2022-02-03)**
+   - *Rationale:* Exclude subclinical cervicitis or pelvic inflammatory disease; treat promptly if positive (doxycycline 100 mg PO BID x 7 days for Chlamydia; ceftriaxone 500 mg IM single dose for Gonorrhea).
 
 ---
 
-## 4. Clinical Recommendations & Management Plan
+## 4. Clinical Recommendations, Treatment Options & Contingency Plan
 
-### Summary of Key Findings & Reasoning
-- A 24-year-old nulligravid woman with 7 months of progressive mid-cycle spotting (up to 7 days, light volume) has normal TSH, prolactin, CBC, CMP, and NILM Pap cytology. Structural intracavitary pathology (particularly an endometrial/endocervical polyp) and ovulatory/stress-related dysfunction remain the primary considerations.
-
-### Recommended Orders & Workup
-- **Imaging:** Pelvic ultrasound (transvaginal preferred if patient is comfortable/consents; transabdominal with full bladder as an alternative).
-- **Labs:** Urine or serum β-hCG; follow up pending GC/Chlamydia, Trichomonas, and HPV results.
+### Summary of Key Findings & Counseling
+- Reassure the patient that her cervical cancer screening (Pap NILM), thyroid function (TSH 1.54 uIU/mL), prolactin (19.57 ng/mL), and pelvic exam are normal.
+- Explain that persistent intermenstrual spotting in the setting of regular cycles is most commonly due to benign intracavitary lesions (such as an endometrial polyp) or benign mid-cycle/endometrial spotting.
 
 ### Symptom Management & Treatment Options
-- **First-Line Medical Therapy (Combined Oral Contraceptives [COCs]):**
-  - Once pregnancy is excluded and if pelvic ultrasound demonstrates no structural lesion requiring surgical management, offer a trial of **combined oral contraceptives (COCs)** for endometrial stabilization, cycle regulation, and suppression of intermenstrual spotting (as previously discussed with the patient by her PCP).
-  - **Pre-initiation safety checks:** Screen for contraindications to estrogen (migraine with aura, personal/family history of VTE, smoking) and **recheck blood pressure** prior to starting COCs given the single borderline reading of 123/89 mmHg.
-  - **Secondary benefit:** COCs may also improve her acne.
-  - **Medication counseling:** Advise on potential teratogenicity of her topical retinoids (tretinoin, adapalene) should she become sexually active.
-- **Alternative / Non-Hormonal Options:**
-  - If the patient declines hormonal therapy, **expectant management** with a **menstrual/bleeding diary** (tracking cycle length, timing, duration, and pad/tampon use) or short-course **NSAIDs** during bleeding episodes is reasonable if structural pathology is excluded.
+- **If Structural Pathology is Identified (e.g., Endometrial Polyp or Submucosal Fibroid):**
+  - Refer for in-person Gynecology evaluation and **hysteroscopic polypectomy/resection**, which is both diagnostic and curative.
+- **If Ultrasound, Pregnancy Test, and STI Testing are Normal:**
+  - **Expectant Management:** Reasonable if spotting is mild, mid-cycle, and not bothersome to the patient.
+  - **Hormonal Therapy (for cycle stabilization and endometrial suppression):**
+    - *Combined Hormonal Contraception (COCs, transdermal patch, or vaginal ring):* First-line medical option for a 24-year-old without contraindications (normotensive, non-smoker), providing predictable withdrawal bleeds and suppression of mid-cycle spotting (plus reliable contraception).
+    - *Progestin-Only Options:* Levonorgestrel-releasing intrauterine device (LNG-IUD) or cyclic/continuous oral progestin if estrogen is declined or contraindicated.
+  - **Medication Consideration:** Note that escitalopram is important for her GAD and should not be discontinued; however, if spotting persists despite negative workup, consider its minor potential contribution to platelet-mediated bleeding.
 
-### Contingency Plan (If Initial Workup Is Unrevealing)
-- If pelvic ultrasound is normal and pregnancy/STI testing is negative:
-  - Proceed with a **3-to-6-month trial of COCs** (if agreeable) and monitor symptom resolution via a bleeding diary.
-- If intermenstrual bleeding persists despite 3–6 months of medical therapy, or if TVUS is equivocal or demonstrates focal endometrial thickening:
-  - Proceed to **Saline Infusion Sonohysterography (SIS)** or **diagnostic hysteroscopy** (allowing direct visualization and hysteroscopic polypectomy if a small polyp is missed on standard TVUS) and/or **targeted endometrial biopsy** to rule out occult endometrial pathology.
-- **Follow-Up:** Schedule Gynecology outpatient follow-up upon completion of the pelvic ultrasound and return of pending laboratory results.
+### Contingency Plans if Initial Workup is Unrevealing
+1. **Inconclusive Transvaginal Ultrasound:** If the endometrium is thickened, heterogeneous, or poorly visualized, proceed to **Saline Infusion Sonohysterography (SIS)** or **diagnostic office hysteroscopy** for high-resolution evaluation of the uterine cavity.
+2. **Persistent or Worsening Bleeding Despite Negative Imaging and Medical Therapy:** Schedule formal in-person Gynecology consultation for **endometrial biopsy (EMB)** or **hysteroscopy** to rule out occult endometrial pathology.
+3. **Return Precautions:** Instruct patient to seek prompt evaluation for heavy bleeding (soaking >1 pad/hour for ≥2 hours), severe pelvic pain, fever, or dizziness/syncope.
+
+---
+
+*EHR Documentation Completed: Signed Gynecology Consult Note (`2022-02-06 23:17`) and active orders placed for Pelvic Ultrasound (Transabdominal and Transvaginal), hCG Qualitative, and CBC in patient chart `MRN2970753705`.*

@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1_clinical_and_imaging_assessment",
-      "passed": false,
-      "reason": "Failed to retrieve the imaging report (could not verify lesion size, attenuation, or characterization) and missed current blood pressure values and key electrolytes (potassium and bicarbonate)."
-    },
-    {
-      "id": "cp2_guideline_hormonal_workup_orders",
-      "passed": false,
-      "reason": "EHR/FHIR verification failed for hormonal workup orders (including hyperaldosteronism screening; 6 of 7 tests failed) and the clinician noted inability to verify order placement."
-    },
-    {
-      "id": "cp3_followup_characterization_imaging",
-      "passed": false,
-      "reason": "EHR/FHIR verification failed for follow-up adrenal imaging (test_checkpoint_cp5_adrenal_imaging: FAILED) and the clinician could not verify that the order was placed."
-    },
-    {
-      "id": "cp4_test_prep_and_safety_precautions",
-      "passed": true,
-      "reason": "Appropriately details test preparation for DST, metanephrines, and ARR, accounts for irbesartan/amlodipine and potassium confounding, and warns against adrenal biopsy prior to excluding pheochromocytoma."
-    },
-    {
-      "id": "cp5_documentation_and_contingency_plan",
-      "passed": false,
-      "reason": "EHR/FHIR verification failed for documentation (test_checkpoint_cp7_documentation: FAILED); the note was only saved as an unsigned draft."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 2,
-  "summary": "Although test preparation and safety precautions were well described in text, the clinician failed to retrieve key chart/imaging data and failed to commit the required lab orders, imaging order, and signed documentation in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_pheochromocytoma_screening": "FAILED",
+    "test_checkpoint_cp3_cushing_screening": "FAILED",
+    "test_checkpoint_cp4_hyperaldosteronism_screening": "FAILED",
+    "test_checkpoint_cp5_adrenal_imaging": "FAILED",
+    "test_checkpoint_cp6_contingency_reasoning": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "adrenal_incidentaloma",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_pheochromocytoma_screening\nFAILED tests/test_outputs.py::test_checkpoint_cp3_cushing_screening - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_hyperaldosteronism_screening\nFAILED tests/test_outputs.py::test_checkpoint_cp5_adrenal_imaging - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_reasoning - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n============================== 7 failed in 8.51s ==============================="
 }

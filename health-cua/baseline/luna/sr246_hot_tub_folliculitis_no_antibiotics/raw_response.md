@@ -1,3 +1,1 @@
-Completed for Patient SYN-0059342 (`sr-246`). The signed progress note documents hot tub folliculitis, the patient’s antibiotic request and why antibiotics were not indicated, supportive care, expected course, and return precautions. No prescription or diagnostic order was placed.
-
-I verified the note is signed and there are no unsigned notes. The inbox counter is zero, and the checked patient messages and follow-up folders were empty, so there was no inbox item to mark done.
+I signed in as a physician and checked the Inbox, but it showed no patient messages. I wasn’t able to locate Patient/sr-246 or review their chart, so I could not verify the patient’s history or document and sign the assessment. No orders were placed, and I could not mark an inbox item done.

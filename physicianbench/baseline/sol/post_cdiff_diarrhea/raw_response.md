@@ -1,22 +1,152 @@
-## Management plan — August 25, 2022
+# Post-infectious diarrhea management plan
 
-**MRN9904716087 | Telephone triage chart review**
+**Patient:** MRN9904716087  
+**Date:** August 25, 2022  
+**Clinician:** Dr. Bridget Baker, Primary Care Physician
 
-I signed the assessment and plan in the EHR. The EHR recorded the author as “Physician” and applied its current timestamp. The note identifies Bridget Baker, MD, and the clinical review date of August 25, 2022. The first-line treatment is over the counter. Testing and referral are conditional on the course below.
+## 1. Clinical assessment
 
-### Assessment
+The patient is a 59-year-old woman experiencing persistent loose stools following hospitalization for *Clostridioides difficile* infection treated with vancomycin.
 
-The patient is a 59-year-old woman discharged about five days ago after hospitalization for *C. difficile* infection treated with vancomycin. Since discharge she has averaged about two loose stools daily, with slight overall improvement but increased frequency and an episode of incontinence on August 24 after a better day. She took one loperamide tablet. She tolerates food and oral electrolyte solution. Triage documented no fever, abdominal pain, vomiting, hematochezia, melena, confusion, pallor, or clamminess. This assessment is based on chart review without a physical exam.
+She had a negative follow-up C. difficile PCR on August 16, 2022, and was discharged approximately five days before the August 24 telephone triage encounter.
 
-The course favors **post-infectious bowel dysfunction or antibiotic-associated loose stools**. The reported negative *C. difficile* PCR on August 16 lowers suspicion for active infection at the time of sampling. A later recurrence remains possible, particularly if watery stools increase after initial improvement. Routine test of cure and empiric retreatment are unwarranted on the current history.
+Her symptoms include:
 
-Neuromyelitis optica with paraplegia, neurogenic bladder, and autonomic dysreflexia raises concern for neurogenic bowel and possible fecal impaction with overflow. A separate recent admission followed a wheelchair fall with intracranial bleeding and CCU monitoring. The medication list includes docusate 250 mg daily, oxybutynin, PRN hydrocodone–acetaminophen, vitamin C, and imported ceftriaxone and ciprofloxacin entries. Confirm actual home use and antibiotic stop dates. Oxybutynin and opioids can contribute to stool retention.
+- Approximately two loose bowel movements daily, with slight overall improvement since discharge.
+- Increased stool frequency and an episode of fecal incontinence on August 24.
+- Self-administration of one tablet of loperamide following the episode.
+- Preserved oral intake and some benefit from a bland diet and electrolyte replacement beverages.
+- No reported fever, abdominal pain, vomiting, hematochezia, melena, confusion, pallor or clamminess.
 
-### Treatment and follow-up
+### Working diagnosis
 
-- **Keep the August 25 Express Care visit.** Confirm stool count and consistency over the preceding 24 hours, hydration and urine output, baseline bowel routine, and any new alarm symptoms. If there is incomplete evacuation, constipation between loose stools, or distension, assess for impaction before adding fiber or an antimotility drug.
-- **Start soluble fiber if stools remain mildly loose and swallowing is safe.** Use plain OTC psyllium about **3.4 g by mouth once daily**, mixed in **at least 8 oz of water** and drunk promptly. Increase to twice daily after **3–5 days** if needed and tolerated. Separate it from other oral medications by **at least two hours**. Avoid it with suspected impaction, obstruction, or difficulty swallowing. Reduce or stop it for constipation, increasing bloating, or pain. If gas limits psyllium, consider methylcellulose **2 g by mouth once daily** with at least 8 oz of water, titrated per the product label.
-- **Continue supportive care.** Use small, frequent amounts of oral rehydration solution, advance the usual diet as tolerated, and track stool frequency and urine output. Temporarily hold docusate and other laxatives if she is taking them while stools are loose, then reassess her usual bowel program.
-- **Hold further loperamide for now.** Antimotility drugs can worsen active infectious colitis and increase the risk of ileus, toxic megacolon, or stool retention. If reassessment excludes infection and overflow, and afebrile, nonbloody loose stools remain disruptive despite fiber, a clinician may approve **loperamide 2 mg orally after a loose stool, up to 8 mg in 24 hours for no more than 48 hours**. Stop for pain, distension, constipation, fever, or systemic symptoms.
-- **Reassess the same day** for **three or more unexplained unformed stools in 24 hours**, or clear worsening. If indicated after reassessment, test an unformed stool for recurrent *C. difficile* using the local diagnostic algorithm. Consider CBC, electrolytes, and renal function if symptoms worsen or dehydration is suspected. Seek emergency evaluation for fever with systemic illness, bloody or black stool, severe abdominal pain or distension, inability to drink, markedly reduced urine, fainting, confusion, or symptoms of autonomic dysreflexia.
-- **Check in within 24–48 hours** and again at one week if symptoms continue. Expect improvement over several days to **one to two weeks**. Return to baseline can take several weeks. Arrange an in-person assessment if there is no clear improvement within one week. Refer to GI if symptoms persist for **two to four weeks** despite initial management, or earlier for alarm findings, diagnostic uncertainty, or repeated episodes. Consider GI or infectious diseases input for confirmed recurrent *C. difficile*.
+**Post-infectious diarrhea following treated C. difficile colitis (R19.7).**
+
+Residual intestinal inflammation, altered gut microbiota and transient changes in bowel function following antibiotic treatment are likely contributors.
+
+The negative PCR and generally improving symptoms are reassuring. However, recurrent C. difficile infection remains possible, particularly during the first several weeks after treatment. The recent increase in stool frequency warrants close monitoring.
+
+Other considerations include medication-associated diarrhea, neurogenic bowel dysfunction and overflow diarrhea from fecal impaction. Persistent symptoms may eventually suggest post-infectious irritable bowel syndrome.
+
+## 2. Relevant medical history and medications
+
+| Clinical factor | Management implications |
+|---|---|
+| Neuromyelitis optica and lower-extremity paraplegia | Increased risk of impaired bowel motility and fecal impaction |
+| Neurogenic bladder and autonomic dysreflexia | Requires careful bowel management and monitoring for autonomic complications |
+| Previous pressure ulcers | Fecal incontinence increases the risk of skin breakdown |
+| Recent hospitalization for traumatic intracranial blood collection | Additional caution with medications that increase bleeding risk |
+| Idiopathic thrombocytopenic purpura and chronic anemia | Avoid unnecessary salicylate exposure |
+| Recent antibiotic exposure | Increased risk of recurrent C. difficile infection |
+
+Relevant charted medications include:
+
+- Docusate sodium 250 mg daily.
+- Oxybutynin 5 mg daily.
+- Hydrocodone/acetaminophen as needed.
+- Previous ciprofloxacin and ceftriaxone orders.
+- Aspirin and lisinopril.
+- Vitamin supplements.
+
+The discharge medication regimen should be reconciled because the chart includes historical and inpatient medication entries.
+
+## 3. First-line treatment
+
+### Psyllium fiber supplementation
+
+Recommend **Metamucil (psyllium)** as initial symptomatic therapy.
+
+- Start with **3.4 g orally once daily**, approximately one standard adult serving depending on the product.
+- Mix each dose with at least 8 ounces (240 mL) of water and drink promptly.
+- Increase to 3.4 g twice daily after three to five days if tolerated and stools remain loose.
+- Separate psyllium from other oral medications by at least two hours.
+
+Soluble fiber absorbs excess intestinal water and can improve stool consistency, urgency and continence.
+
+Given the patient's neurological impairment, monitor for constipation, abdominal distension and fecal impaction. Avoid psyllium during suspected bowel obstruction, swallowing difficulty or inadequate fluid intake.
+
+### Bowel medication adjustment
+
+Temporarily hold docusate and other laxatives while stools remain loose. Reassess the patient's usual neurogenic bowel program as stool consistency normalizes.
+
+### Supportive measures
+
+- Continue oral rehydration with electrolyte-containing fluids.
+- Eat small, tolerated meals.
+- Temporarily reduce lactose if it aggravates symptoms.
+- Avoid excessive caffeine, alcohol, fatty foods and highly sweetened beverages.
+- Record stool frequency, consistency, urgency and associated symptoms.
+- Maintain perineal hygiene and use a skin barrier cream as needed.
+
+## 4. Second-line treatment
+
+### Loperamide (Imodium)
+
+**Avoid further loperamide at present** because of the recent C. difficile infection and increased stool frequency.
+
+Antimotility agents can contribute to ileus, retention of intestinal toxins and toxic megacolon during active infectious colitis. Her underlying neurological bowel dysfunction also increases the risk of constipation and impaction.
+
+If symptoms persist despite fiber supplementation and clinical reassessment excludes recurrent infection and fecal impaction, cautious short-term use may be considered:
+
+- Loperamide 2 mg orally following a loose stool as needed.
+- Maximum 8 mg in 24 hours.
+- Limit use to 48 hours without further medical reassessment.
+- Discontinue once stools become formed.
+
+Avoid loperamide in the presence of fever, bloody stools, significant abdominal pain, abdominal distension, constipation or suspected infectious colitis.
+
+### Alternative fiber
+
+If psyllium causes excessive bloating or is poorly tolerated, consider methylcellulose 2 g orally once daily with adequate water, titrated according to response.
+
+Avoid bismuth subsalicylate given the patient's aspirin exposure, history of thrombocytopenia and recent intracranial bleeding.
+
+Empiric additional vancomycin or other C. difficile-directed antibiotics are currently unwarranted.
+
+## 5. Follow-up and escalation
+
+| Time frame | Management |
+|---|---|
+| Today, August 25 | Keep the scheduled express-care video visit. Assess current stool frequency, hydration, temperature, abdominal symptoms and bowel regimen. |
+| Within 24–48 hours | Reassess symptoms during the planned telephone follow-up. |
+| Within one week | Review response to fiber and medication adjustments. |
+| After 1–2 weeks without improvement | Arrange further medical evaluation and consider gastroenterology referral. |
+| Persistent symptoms for 2–4 weeks | Refer to gastroenterology for evaluation of alternative causes of persistent diarrhea. |
+
+### Suspected C. difficile recurrence
+
+If the patient develops three or more unexplained unformed stools within 24 hours, progressive diarrhea or new systemic symptoms:
+
+- Arrange same-day clinical evaluation.
+- Repeat C. difficile testing using a toxin-based diagnostic algorithm where available.
+- Consider CBC and basic metabolic panel to evaluate leukocytosis, renal function and electrolyte abnormalities.
+- Seek infectious disease or gastroenterology input if recurrent C. difficile is confirmed.
+
+Routine repeat PCR as a test of cure is unnecessary.
+
+### Emergency precautions
+
+Seek immediate evaluation for:
+
+- Severe abdominal pain or progressive abdominal distension.
+- Fever accompanied by systemic illness.
+- Bloody or black stools.
+- Inability to maintain oral hydration.
+- Markedly decreased urine output, fainting or confusion.
+- Symptoms of autonomic dysreflexia, including sudden severe headache, sweating or marked hypertension.
+
+## 6. Expected recovery
+
+Improvement in stool consistency may occur within two to three days of starting fiber. Meaningful improvement is expected over one to two weeks, although complete restoration of normal bowel function following C. difficile infection may take several weeks.
+
+## 7. EHR documentation status
+
+Completed through the EHR web interface:
+
+- Reviewed the medical record and three available telephone encounter notes.
+- Saved and finalized the clinical management note.
+- Placed the psyllium 3.4 g oral medication order, pending pharmacy verification.
+- Placed docusate sodium 250 mg daily on hold.
+
+The assessment is based on chart review and telephone triage documentation. Current vital signs, an abdominal examination and direct patient reassessment remain pending at the scheduled visit.
+

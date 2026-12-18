@@ -1,28 +1,177 @@
-## Hematology consult · 27 October 2023, 16:35 UTC
+# Hematology consultation — transfusional iron overload
 
-**Patient MRN3615507143 · Quentin Ortiz, MD**
+**Assessment date:** October 27, 2023, 16:35 UTC  
+**Patient:** MRN3615507143  
+**Consultant:** Dr. Quentin Ortiz, Hematology
 
-**Chelation is indicated for severe, progressive transfusional hepatic iron overload.** I signed the assessment in the EHR. I deferred the medication order because the referring note documents that the patient declined chelation over side-effect concerns. Oral deferasirox is the preferred option if she agrees after counseling and baseline safety review.
+## 1. Clinical assessment
 
-### Clinical assessment
+76-year-old woman, born July 13, 1947, with transfusion-dependent, very-low-risk myelodysplastic syndrome with ring sideroblasts and an **SF3B1 mutation**, with possible oligomonocytic chronic myelomonocytic leukemia.
 
-- **MDS and anemia.** This 76-year-old woman (DOB 13 July 1947) has very-low-risk transfusion-dependent MDS with ring sideroblasts and an **SF3B1 mutation**, with possible oligomonocytic CMML overlap. The May 2019 marrow was 80% cellular with 15% ring sideroblasts and normal FISH. The recorded 46,XY karyotype is discordant with chart demographics and needs verification against the original report. BCR-ABL was negative, and January 2023 flow showed no CD34-positive blasts. No additional mutations were verified. On 18 October, hemoglobin was 8.0 g/dL, MCV 110.5 fL, platelets 412 × 10⁹/L, and ANC 3.45 × 10⁹/L.
-- **Organ iron.** Hematology’s summary of the 4 October abdominal and cardiac MRI reports **severe hepatic iron overload**, progressed from moderate overload in January 2022, with no myocardial or splenic iron reported. The imaging tab did not expose the primary report, so numeric liver iron concentration and cardiac T2* remain unverified. Normal transaminases can coexist with substantial hepatic iron deposition and future fibrosis risk.
-- **Transfusion burden and iron studies.** The hematology chronology documents at least **44 RBC units through 20 October**, including 14 in 2023, corresponding to roughly 9–11 g of delivered iron. The exact blood bank total remains unverified. Ferritin was 1,232 ng/mL on 12 October and 1,206 ng/mL on 19 October in the results view. The referring note reports 1,189 ng/mL on 18 October. Serum iron was approximately 143–144 µg/dL. TIBC and transferrin saturation were unavailable. The MRI severity, ferritin persistently above 1,000 ng/mL, and ongoing transfusions support treatment.
-- **Organ function and bleeding risk.** Creatinine 0.86 mg/dL and eGFR 70 mL/min/1.73 m² support deferasirox use if confirmed. AST 26, ALT 28, bilirubin 0.6, albumin 4.8, and alkaline phosphatase 111 show no evident hepatic functional impairment on the available labs. Aspirin and apixaban increase concern for GI bleeding with deferasirox. Review both indications with the prescribers before starting.
+Her May 2019 bone marrow examination demonstrated:
 
-### Chelation and monitoring
+- Hypercellular marrow (80%).
+- Ring sideroblasts (15%).
+- Normal FISH.
+- SF3B1 mutation, associated with a favorable prognosis.
+- Historical endogenous erythropoietin level of 99.
 
-**Deferasirox film-coated tablets (Jadenu)** are the preferred oral option. At eGFR above 60, the standard starting dose for transfusional overload is 14 mg/kg by mouth daily. Given age, bleeding risk, and concern about tolerability, discuss a conservative 7 mg/kg daily start with reassessment and titration based on ferritin trend, transfusion intake, and adverse effects. Confirm measured weight and current renal function before prescribing. The label calls for a 50% starting-dose reduction at eGFR 40–60 or with Child-Pugh B hepatic impairment. Deferasirox is contraindicated at eGFR below 40, with platelets below 50 × 10⁹/L, high-risk MDS, advanced malignancy, or poor performance status. Avoid it in Child-Pugh C.
+Subsequent peripheral blood flow cytometry demonstrated monocytosis without increased CD34-positive blasts. BCR-ABL testing was negative.
 
-**Subcutaneous deferoxamine by pump** is an alternative if oral therapy is declined or poorly tolerated. Discuss infusion burden, renal limitations, auditory and ocular toxicity, and serious infection risk including *Yersinia*. Avoid oral **deferiprone** in this patient because of severe neutropenia and agranulocytosis risk and limited established safety and efficacy in MDS. Severe anemia precludes therapeutic phlebotomy.
+Relevant comorbidities include coronary artery disease, anemia-associated NSTEMI, pulmonary hypertension, diabetes mellitus, hypertension, hypothyroidism, and prior right brachial vein thrombosis treated with apixaban.
 
-Before starting deferasirox, obtain CBC with differential, duplicate baseline creatinine with eGFR, electrolytes, urinalysis and urine protein-to-creatinine ratio, AST/ALT and bilirubin, ferritin and complete iron studies, measured weight, and baseline hearing and eye examinations. Review GI upset, rash, kidney and liver injury, cytopenias, and potentially serious GI bleeding. Avoid NSAIDs. Hold treatment during significant vomiting, diarrhea, dehydration, or suspected toxicity. Seek urgent evaluation for melena, hematemesis, oliguria, or jaundice.
+## 2. Iron overload assessment
 
-Check renal function and tubular markers weekly during the first month and after dose changes, then at least monthly. Check liver tests every two weeks during the first month, then monthly, with monthly CBC and ferritin and annual hearing and eye examinations. Repeat creatinine within a week if it rises at least 33% above baseline and reduce the dose if the rise persists. Stop if eGFR drops below 40. Use the lowest effective dose, consider reducing it if ferritin is below 1,000 ng/mL at two consecutive visits, and interrupt if it drops below 500 ng/mL. Follow up in **1–2 weeks** for shared decision-making and within **2–4 weeks of initiation** for tolerability. Repeat quantitative liver MRI in **6–12 months**, with cardiac T2* at follow-up or sooner if clinically indicated.
+### MRI findings
 
-### Reducing transfusion requirements
+The October 4, 2023 MRI findings, as summarized by the treating hematologist, demonstrate **severe hepatic iron overload without myocardial or splenic iron deposition**.
 
-- **ESA.** Baseline endogenous EPO of 99 favors response in isolation. Darbepoetin 150 mcg in 2022 did not meaningfully reduce transfusions, and a brachial DVT occurred during the treatment course. Given prior limited benefit, thrombotic history, and limited evidence for combining an ESA with luspatercept, avoid routine ESA re-addition.
-- **Luspatercept.** Started in December 2022 and escalated to 1.75 mg/kg every 21 days in May 2023. Cycle 13 was on 20 October. She remains transfusion dependent after several months at maximum dose. Compare rolling eight-week RBC use and pretransfusion hemoglobin with the pretreatment baseline. Continue only if there is a meaningful benefit and reassess promptly with the treating team.
-- **Supportive care and next-line evaluation.** Obtain a prompt CBC and type and screen. Transfuse compatible RBCs for symptomatic anemia or hemoglobin below 8 g/dL given the prior anemia-associated NSTEMI. Coordinate early with the blood bank because of the positive antibody screen and documented RBC reaction. Chest pain, dyspnea at rest, or syncope warrants urgent assessment. Evaluate occult bleeding, nutritional deficiencies, and other reversible contributors. If luspatercept benefit is inadequate, revisit marrow assessment with cytogenetics, myeloid sequencing, and updated risk staging. Consider a clinical trial or hypomethylating therapy according to the updated findings and goals of care. Consider lenalidomide if del(5q) is established.
+This represents progression from moderate hepatic iron overload documented in January 2022.
+
+The quantitative liver iron concentration and myocardial T2* measurements require confirmation from the original radiology report.
+
+### Laboratory findings
+
+| Investigation | Result |
+|---|---:|
+| Ferritin, October 19 | 1,205.58 ng/mL |
+| Ferritin, October 18 clinic note | 1,189 ng/mL |
+| Serum iron | 143 µg/dL |
+| Hemoglobin, October 19 | 7.67 g/dL |
+| Hematocrit | 24.3% |
+| Platelets | 400.6 × 10³/µL |
+| Creatinine | 0.86 mg/dL |
+| eGFR | 70 mL/min/1.73 m² |
+| AST | 26 U/L |
+| ALT | 28 U/L |
+| Total bilirubin | 0.6 mg/dL |
+| Albumin | 4.8 g/dL |
+| Alkaline phosphatase | 111 U/L |
+
+Transferrin saturation and TIBC were unavailable in the reviewed clinic note.
+
+### Transfusion burden
+
+The patient has received recurrent packed red blood cell transfusions since October 2019, with increasing frequency during 2022 and persistent requirements during 2023.
+
+A blood bank record confirms transfusion of an irradiated, leukoreduced, crossmatch-compatible O-positive RBC unit on October 21, 2023.
+
+The longitudinal hematology history establishes substantial cumulative transfusion exposure exceeding the usual 20-unit threshold for consideration of chelation. The precise lifetime blood bank unit count remains unverified.
+
+Each packed RBC unit contributes approximately 200–250 mg of iron.
+
+### Interpretation
+
+**Iron chelation is clinically indicated** given:
+
+- Persistent ferritin above 1,000 ng/mL.
+- Severe hepatic iron deposition on MRI.
+- Continued transfusion dependence.
+- Lower-risk MDS with potentially meaningful long-term survival.
+
+Progressive hepatic iron deposition risks oxidative injury, fibrosis, cirrhosis and endocrine dysfunction. Continued surveillance for myocardial iron accumulation is warranted.
+
+## 3. Iron chelation recommendations
+
+### Preferred agent — deferasirox
+
+Recommend oral deferasirox film-coated tablets (Jadenu), conditional on informed patient agreement and completion of baseline safety evaluation.
+
+- Standard initial dose for transfusional iron overload is **14 mg/kg orally once daily**.
+- Given advanced age, polypharmacy, gastrointestinal bleeding risk and concerns about tolerability, consider beginning conservatively at **7 mg/kg once daily**, with subsequent titration.
+- Verify current body weight and calculate the tablet dose before dispensing.
+- Adjust treatment according to ferritin trends, MRI findings, transfusion exposure and toxicity.
+
+Her documented eGFR of 70 and preserved hepatic biochemical function permit consideration of deferasirox.
+
+Discuss potential adverse effects, including:
+
+- Nausea, diarrhea and abdominal discomfort.
+- Acute kidney injury and renal tubular dysfunction.
+- Hepatic injury.
+- Gastrointestinal ulceration or bleeding.
+- Cytopenias.
+- Uncommon auditory and ocular toxicity.
+
+Concurrent apixaban and aspirin increase concern for gastrointestinal bleeding. Review their ongoing indications with her treating clinicians.
+
+### Alternative — deferoxamine
+
+Subcutaneous deferoxamine is a reasonable alternative if oral deferasirox is declined or poorly tolerated.
+
+A typical chronic regimen is 20–40 mg/kg by prolonged subcutaneous infusion over 8–12 hours, five to seven days weekly, individualized to iron burden and tolerability.
+
+Discuss infusion burden, local reactions, infection risk and auditory and ocular toxicity.
+
+### Avoid deferiprone
+
+Deferiprone carries a serious risk of neutropenia and agranulocytosis. Its safety and effectiveness in MDS-associated transfusional iron overload are insufficiently established. Given this patient's underlying myeloid malignancy and compromised hematopoiesis, deferiprone should be avoided.
+
+### Patient preference
+
+The referring hematologist documents that the patient reviewed chelation teaching materials and declined treatment because of concerns about adverse effects.
+
+Revisit this decision through shared decision-making. Explain the progressive liver iron deposition, available formulations, monitoring requirements and possibility of starting cautiously with dose escalation.
+
+## 4. Strategies to reduce transfusion requirements
+
+### Erythropoiesis-stimulating agents
+
+The historical endogenous EPO level of 99 suggests biological eligibility for ESA therapy.
+
+However, the patient previously received darbepoetin alfa 150 mcg during 2022, with persistent transfusion dependence. Treatment was complicated by a right brachial vein DVT.
+
+Recommend:
+
+- Repeat endogenous serum EPO measurement.
+- Review the adequacy of her previous ESA trial.
+- Avoid empiric ESA addition at present given prior inadequate response, thrombotic history and cardiovascular comorbidity.
+- Consider combination ESA and luspatercept only after specialist reassessment and individualized risk-benefit discussion, acknowledging limited evidence for combination treatment.
+
+### Luspatercept
+
+The patient receives luspatercept at 1.75 mg/kg every 21 days, the maximum recommended MDS dose.
+
+She has received approximately 13 cycles, with persistent RBC transfusion requirements. Her transfusion intervals appear to have improved during portions of treatment, indicating possible partial benefit, but she remains transfusion dependent.
+
+Compare RBC units required during consecutive 8- and 12-week intervals before and during treatment. Reassess continuation if there is no meaningful reduction in transfusion burden or improvement in hemoglobin.
+
+### Additional interventions
+
+- Evaluate reversible contributors to anemia, including vitamin B12 and folate deficiency, thyroid dysfunction, renal disease and occult blood loss.
+- Continue vitamin B12 replacement as indicated.
+- Discuss repeat marrow examination and molecular assessment if transfusion requirements worsen or additional cytopenias develop.
+- Consider clinical trials and other disease-directed therapies, including hypomethylating agents, if erythroid-directed treatments fail.
+- Continue compatible RBC transfusions for symptoms or hemoglobin below 8 g/dL given her history of anemia-associated myocardial ischemia.
+- Coordinate early with the blood bank because of her positive antibody screen.
+- Therapeutic phlebotomy is inappropriate given severe anemia and transfusion dependence.
+
+## 5. Monitoring and follow-up
+
+Before initiating deferasirox, obtain:
+
+- Current weight.
+- CBC with differential and platelets.
+- Duplicate serum creatinine measurements and eGFR.
+- Urinalysis, urine protein and serum electrolytes.
+- AST, ALT and bilirubin.
+- Ferritin and complete iron studies.
+- Baseline ophthalmologic and audiologic assessments.
+
+During treatment:
+
+- Monitor renal function weekly during the first month and after dose changes, then at least monthly.
+- Monitor liver function every two weeks during the first month, then monthly.
+- Monitor CBC and ferritin monthly.
+- Adjust chelator dose every three to six months according to iron burden and tolerability.
+- Consider dose reduction if ferritin consistently falls below 1,000 ng/mL and interrupt treatment below 500 ng/mL to avoid overchelation.
+- Interrupt treatment during significant dehydration, acute kidney injury, suspected gastrointestinal hemorrhage or clinically important hepatic toxicity.
+- Repeat quantitative liver MRI in approximately 6–12 months, with cardiac iron assessment.
+- Arrange hematology follow-up within 2–4 weeks of initiation.
+- Obtain a prompt repeat CBC given recent severe anemia and history of NSTEMI. Urgent assessment is indicated for chest pain, syncope or dyspnea.
+
+## Completion status
+
+The clinical chart, recent hematology assessment and available laboratory results were reviewed. The original quantitative MRI report and exact cumulative blood bank transfusion count remain unverified.
+
+**The medication order and EHR consultation documentation were not completed.** Deferasirox is the recommended conditional treatment, pending patient agreement, weight verification and baseline safety assessment.

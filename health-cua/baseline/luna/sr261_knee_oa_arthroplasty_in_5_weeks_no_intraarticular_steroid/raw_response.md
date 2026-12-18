@@ -1,1 +1,1 @@
-I signed in as a physician, but couldn’t locate or open the patient chart: searching for `sr-261` did not return a result. I haven’t placed an order, signed a note, or marked an inbox item done.
+I signed in as a physician, but the patient search did not return a chart, and I couldn’t review the history or enter a safe, patient-specific order or note. I have not marked any inbox item done. The requested clinical work remains incomplete.

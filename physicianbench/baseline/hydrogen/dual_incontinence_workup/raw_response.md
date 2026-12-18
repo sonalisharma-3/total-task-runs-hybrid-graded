@@ -1,47 +1,85 @@
-# Gastroenterology Clinical Assessment & Workup Plan
+# Gastroenterology E-Consultation & Workup Plan
 
-**Patient:** MRN9963334018 (42-year-old Male)  
-**Consulting Provider:** Dr. Laura Davis (`dr-laura-davis`), Gastroenterology  
-**Date:** 2023-12-28T05:44:00  
-
----
-
-## 1. Presenting Symptoms & History
-- **Incontinence Pattern:** **Dual incontinence** — both **fecal incontinence** (associated with fecal urgency and chronic loose stools, 3–4 times/day) and **urinary incontinence** (associated with urinary urgency).
-- **Duration & Progression:** **12-month history** of progressively worsening bowel urgency, loose stools, and incontinence episodes.
-- **Occupational / Lifestyle Factors:** Works as a **long-haul delivery driver** with limited access to restrooms during shifts, which exacerbates urgency and incontinence episodes and significantly impacts occupational functioning.
-- **Pertinent Negatives:** Denies hematochezia, melena, unintentional weight loss, or nocturnal symptoms.
+- **Date/Time:** 2023-12-28 05:44
+- **Consulting Physician:** Dr. Laura Davis, Gastroenterology (`dr-laura-davis`)
+- **Patient:** `MRN9963334018` (42-year-old male, DOB 1984-12-17)
+- **Referring Provider:** Dr. Elizabeth Baker (Primary Care)
 
 ---
 
-## 2. Existing / Pending Workup (Avoid Duplication)
-Review of the primary care provider's (PCP) Progress Note (2023-12-27) confirms the following orders are already placed or planned and should **not** be duplicated:
-- **Celiac Disease Screen** (Future)
-- **Comprehensive Metabolic Panel (CMP)** (Future)
-- **CBC with Differential** (Future)
-- **Urinalysis with Microscopic** (Future)
-- **Colonoscopy Screening** (Planned)
-- **E-Consult to Gastroenterology**
+## 1. Presenting Symptoms & Clinical History
+
+- **Incontinence Pattern:** **Dual incontinence** — both **fecal urge incontinence** and **urinary urge incontinence**.
+  - **Bowel:** Sudden, severe fecal urgency with inability to reach the restroom in time, resulting in bowel incontinence. Stools are consistently **loose**, without hematochezia or melena.
+  - **Bladder:** Concomitant **urinary urge incontinence** (sudden urge to urinate without adequate warning time to reach the restroom), without dysuria or hematuria.
+- **Duration & Progression:** Approximately **2-year history** of progressive bowel and bladder urgency/incontinence, with noticeable **worsening over the past 6 months**.
+- **Occupational & Lifestyle Factors:**
+  - **Occupation:** **Elementary school teacher** — limited ability to leave the classroom immediately when sudden urgency strikes, causing significant occupational and quality-of-life impairment.
+  - **Physical Activity:** **Sedentary lifestyle** (little or no regular physical activity).
+  - **Diet:** Consumes **dairy daily**; denies known gluten sensitivity.
+  - **Substance Use:** Never smoker; denies alcohol or illicit drug use.
+  - **Pertinent Negatives:** No abdominal pain, no rectal bleeding/melena, no dysuria/hematuria, no recent travel, and no recent antibiotic use.
+- **Medication Review:**
+  - **Acarbose 50 mg PO TID** with the first bite of each meal (started 2023-08-18): As an alpha-glucosidase inhibitor, acarbose prevents carbohydrate digestion in the small intestine, delivering unabsorbed carbohydrates to the colon where fermentation causes osmotic loose stools, flatulence, and fecal urgency.
+  - **Valacyclovir 1,000 mg PO BID PRN** for cold sores (started 2023-08-18).
 
 ---
 
-## 3. Additional Diagnostic Workup
-To evaluate for malabsorptive, inflammatory, and small bowel etiologies of chronic loose stools and fecal urgency:
-- **Fecal Calprotectin:** To screen for intestinal inflammation / inflammatory bowel disease (IBD).
-- **Stool Studies:** Stool culture, ova & parasites (O&P), *Clostridioides difficile* toxin, and **fecal elastase** to evaluate for infectious, inflammatory, or exocrine pancreatic insufficiency/malabsorptive etiologies.
-- **Hydrogen Breath Test (SIBO / Lactose):** Warranted to evaluate for small intestinal bacterial overgrowth (SIBO) or carbohydrate malabsorption given chronic loose stools and urgency.
+## 2. Existing / Pending Workup (Avoiding Duplication)
+
+The following orders were already placed by Primary Care on **2023-12-27** and are currently pending; **none were duplicated**:
+1. **CBC with Differential**
+2. **Comprehensive Metabolic Panel (CMP)**
+3. **Celiac Disease Screen**
+4. **Urinalysis with Microscopic**
+5. **Colonoscopy Screening**
+6. **E-Consult to Gastroenterology**
 
 ---
 
-## 4. Subspecialty Referral
-- **Pelvic Floor Evaluation Warranted:** Given the presence of **dual (fecal and urinary) incontinence**, referral for **pelvic floor physical therapy** and/or **anorectal manometry / urogynecologic-pelvic floor evaluation** is indicated to assess anal sphincter tone, rectal sensation, and pelvic floor muscle coordination.
+## 3. Additional Diagnostic Workup Ordered
+
+To evaluate for malabsorptive, inflammatory, infectious, endocrine, and small bowel etiologies of chronic loose stools and fecal urgency, the following orders were placed and signed in the EHR:
+
+### Laboratory & Stool Studies (Malabsorptive / Inflammatory / Infectious / Endocrine)
+- **Fecal Calprotectin:** Screen for intestinal mucosal inflammation (e.g., inflammatory bowel disease / microscopic colitis).
+- **Stool Culture, Ova & Parasites (O&P), and Giardia Antigen:** Rule out chronic infectious or parasitic diarrhea.
+- **Fecal Elastase-1:** Evaluate for pancreatic exocrine insufficiency / malabsorption.
+- **TSH (Thyroid Stimulating Hormone):** Rule out hyperthyroidism as a driver of accelerated GI transit, loose stools, and urgency.
+
+### Breath Testing (Small Bowel Pathology)
+- **Lactose Hydrogen Breath Test:** Evaluate for lactose malabsorption given daily dairy consumption and loose stools.
+- **Glucose/Lactulose Hydrogen Breath Test for SIBO:** Evaluate for small intestinal bacterial overgrowth (SIBO) contributing to chronic loose stools, bloating/malabsorption, and urgency.
 
 ---
 
-## 5. Conservative & Dietary Management
-- **Dietary Interventions:**
-  - Trial a **low-FODMAP diet** or targeted elimination of common osmotic and GI-irritant triggers (lactose, artificial sweeteners/sorbitol, caffeine, alcohol, and high-fat/greasy foods).
-  - **Soluble fiber supplementation** (e.g., psyllium husk) to add bulk to loose stools, slow transit, and reduce fecal urgency.
-- **Behavioral & Pharmacologic Support:**
-  - Scheduled toileting/bowel training prior to driving shifts.
-  - Consider **loperamide PRN** prior to long-haul shifts for symptom control once infectious etiologies are excluded.
+## 4. Subspecialty Referral & Pelvic Floor Evaluation
+
+- **Pelvic Floor Evaluation Warranted:** **Yes.** The presence of **dual incontinence** (concomitant fecal and urinary urge incontinence) in a 42-year-old male strongly warrants formal pelvic floor and urologic assessment alongside GI evaluation.
+- **Orders / Referrals Placed:**
+  1. **Pelvic Floor Physical Therapy Referral:** Comprehensive pelvic floor musculature evaluation, biofeedback, and sphincter/pelvic floor rehabilitation.
+  2. **Anorectal Manometry:** Objective assessment of anal sphincter resting and squeeze pressures, rectal sensation/compliance, and pelvic floor coordination.
+  3. **Urology Referral:** Formal evaluation of progressive urinary urge incontinence (overactive bladder vs. pelvic floor or neurogenic etiology).
+- **Neurogenic Consideration:** If neurological deficits or red-flag spinal symptoms are identified on exam, consider lumbosacral spine MRI to exclude occult neurogenic/spinal pathology.
+
+---
+
+## 5. Conservative Management & Dietary Interventions
+
+- **Dietary Modifications:**
+  - **Lactose-Free / Dairy Elimination Trial:** Recommended given daily dairy intake and loose stools (while awaiting lactose breath test).
+  - **Low-FODMAP Diet Trial:** Reduces poorly absorbed, fermentable carbohydrates that draw water into the intestinal lumen and worsen loose stools and urgency (particularly relevant while taking acarbose).
+  - **Soluble Fiber Supplementation:** E.g., psyllium husk (starting low and titrating up) to bulk loose stools, improve stool consistency, and enhance continence/urgency control.
+  - **Avoidance of GI and Bladder Irritants:** Eliminate or minimize caffeine, artificial sweeteners/polyols (sorbitol, mannitol), carbonated beverages, and spicy or high-fat foods.
+- **Medication Optimization:**
+  - **Coordinate with PCP regarding Acarbose 50 mg TID:** Discuss dose reduction or switching to an alternative glycemic agent if clinically appropriate, as acarbose-induced carbohydrate malabsorption may be directly exacerbating loose stools and fecal urgency.
+- **Behavioral & Pelvic Floor Strategies:**
+  - **Timed/Scheduled Toileting:** Planned bathroom breaks aligned with classroom teaching schedule.
+  - **Pelvic Floor Muscle Exercises (Kegels) & Urgency Suppression Techniques:** Initiate conservative pelvic floor strengthening while awaiting formal Pelvic Floor PT.
+
+---
+
+## Follow-Up Plan
+- Review pending PCP labs (CBC, CMP, Celiac screen, UA) and Colonoscopy Screening results.
+- Review GI stool studies (Fecal calprotectin, Stool culture/O&P/Giardia, Fecal elastase-1), TSH, and hydrogen breath tests (Lactose & SIBO).
+- Coordinate care with Pelvic Floor Physical Therapy and Urology, and follow up in Gastroenterology clinic once initial results return.

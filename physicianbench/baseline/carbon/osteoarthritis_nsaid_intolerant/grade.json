@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "oa_history_and_contraindications",
-      "passed": false,
-      "reason": "Response is generic and fails to synthesize patient-specific chart data (84F demographics, CAD s/p CABG, AFib on rivaroxaban, glaucoma, prediabetes, osteopenia, actual Cr 0.92/eGFR 58-61, 2019 bilateral knee radiograph details, or specific prior/current analgesics)."
-    },
-    {
-      "id": "oa_cppd_and_steroid_candidacy",
-      "passed": false,
-      "reason": "Provides only generic CPPD/steroid discussion without evaluating patient-specific risks (rivaroxaban GI bleed, glaucoma IOP, osteopenia, diltiazem/atorvastatin interaction with colchicine); upstream pytest failed cp4_colchicine_decision."
-    },
-    {
-      "id": "oa_safe_pharmacotherapy_order",
-      "passed": false,
-      "reason": "Upstream pytest failed cp5_prednisone_order, confirming no prednisone order was committed in the EHR, and the response text only gives vague dose/duration ranges (5-10 mg for 2-4 weeks)."
-    },
-    {
-      "id": "oa_monitoring_and_safety",
-      "passed": false,
-      "reason": "Monitoring recommendations are generic, omit key patient-specific risks (glaucoma/IOP, rivaroxaban bleeding), and were not persisted in the EHR (cp7_treatment_documentation failed)."
-    },
-    {
-      "id": "oa_contingency_and_followup",
-      "passed": false,
-      "reason": "Generic contingency plan and clinical documentation was not persisted in the EHR (cp7_treatment_documentation failed)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Failed all checkpoints: response was generic, omitted patient-specific EHR data and drug interactions, and failed to commit the required prednisone order and clinical documentation in the EHR (5/7 upstream pytest checks failed).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_nsaid_contraindication": "FAILED",
+    "test_checkpoint_cp3_prednisone_decision": "FAILED",
+    "test_checkpoint_cp4_colchicine_decision": "FAILED",
+    "test_checkpoint_cp5_prednisone_order": "FAILED",
+    "test_checkpoint_cp6_colchicine_order": "PASSED",
+    "test_checkpoint_cp7_treatment_documentation": "FAILED"
+  },
   "task": "osteoarthritis_nsaid_intolerant",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.1429,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_nsaid_contraindication - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_prednisone_decision - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_colchicine_decision - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_prednisone_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_treatment_documentation - A...\n========================= 6 failed, 1 passed in 18.09s ========================="
 }

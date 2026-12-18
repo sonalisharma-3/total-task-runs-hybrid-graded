@@ -1,87 +1,58 @@
-# Collaborative Psychiatry E-Consult: Antidepressant Switch After SSRI Intolerance & Comorbid Painful Diabetic Neuropathy
+### Clinical Assessment & Chart Synthesis (`Patient/sr-296`, Elmo McDermott, MRN SYN-2654414)
 
-**Patient:** Patient SYN-2654414 (Patient/sr-296) | 61-year-old male  
-**Consult Service:** Collaborative-Care Psychiatry E-Consult (Practitioner: `dr-thaddeus-ngata-holmberg`)  
-**Consult Date:** 2024-06-03  
+1. **Psychiatric History, Prior Antidepressant Intolerance, and Pain History**
+   - **Major Depressive Disorder (recurrent, moderate):** PHQ-9 = 18 on 2024-05-28 (19 in March 2024), characterized by persistent low mood, anhedonia, and poor sleep/insomnia; denies suicidal ideation, psychosis, or mania. History of alcohol use disorder (~10 drinks/day for 15 years), in sustained remission since August 2022 (negative PEth 2024-04-12).
+   - **Reason SSRI Was Stopped:** **Sertraline 50 mg PO daily** (2024-03-11 to 2024-05-20; 10-week trial) was discontinued due to **persistent nausea, loose stools, and insomnia** without mood improvement.
+   - **Neuropathic Pain & Prior TCA Intolerance:** Nerve-conduction-confirmed length-dependent axonal sensorimotor polyneuropathy secondary to alcohol-related peripheral polyneuropathy (normal vitamin B12 512 pg/mL, TSH, and HbA1c 5.4%). Severe nocturnal burning bilateral foot pain (**7/10**) keeping him awake at night. Prior **amitriptyline 10 mg PO nightly** was stopped due to **confusion and constipation**.
+   - **Current Active Medications:** Carvedilol 6.25 mg PO BID, spironolactone 100 mg PO daily, furosemide 40 mg PO daily, fluticasone propionate 0.25 mg/salmeterol 0.05 mg DPI, and albuterol 5 mg/mL inhalation solution PRN.
 
----
-
-## 1. Clinical History & Chart Review
-
-### Psychiatric & Pain History
-- **Major Depressive Disorder (recurrent, moderate):** PHQ-9 is **17** (depressed mood, anhedonia, poor energy, initial/middle insomnia, passive frustration over chronic pain; denies suicidal ideation, intent, or plan; no history of mania/hypomania or substance use disorder).
-- **Prior Antidepressant Trial & Reason for Discontinuation:** Started **sertraline 50 mg PO daily** on 2024-04-15, titrated to **100 mg PO daily** after 2 weeks. Self-discontinued ~5 days prior to 2024-05-28 due to **intolerable sexual dysfunction (anorgasmia and decreased libido)** and **persistent loose stools/GI intolerance**, despite partial mood improvement.
-- **Painful Diabetic Peripheral Neuropathy:** Burning, tingling pain in bilateral feet (worse at night, **6/10** severity), interfering with sleep onset. No prior neuropathic pain pharmacotherapy trial.
-
-### Comorbidities & Specialty Clinic Findings
-- **Compensated Alcoholic Cirrhosis (Child-Pugh Class A, 5 points; abstinence since 2019):** Per Hepatology consult note (2023-03-06), chronic stable mildly elevated transaminases, normal synthetic function, no ascites, no hepatic encephalopathy, and small non-bleeding esophageal varices on 2022 EGD. Hepatology explicitly recommends avoiding hepatotoxic medications and reviewing hepatic metabolism/clearance when initiating new systemic agents.
-- **Chronic Kidney Disease Stage 3b (diabetic nephropathy) & Type 2 Diabetes Mellitus:** Stable impaired renal clearance; A1c 7.4%.
-- **Hypertension / Esophageal Varices Prophylaxis:** Maintained on carvedilol 6.25 mg BID and lisinopril 10 mg daily (BP ~124–128/74–78 mmHg; HR ~64 bpm on carvedilol).
-
-### Current Active Medications
-1. **Carvedilol** 6.25 mg PO BID
-2. **Lisinopril** 10 mg PO daily
-3. **Empagliflozin** 10 mg PO daily
-4. **Insulin glargine** 18 units SC bedtime
-5. *(Sertraline 100 mg PO daily — discontinued by patient due to sexual and GI adverse effects)*
-
-### Longitudinal Laboratory Trends (2023-03-06 → 2023-11-14 → 2024-05-28)
-- **Renal Function:** Serum creatinine **1.58 → 1.62 → 1.65 mg/dL**; **eGFR 44 → 42 → 41 mL/min/1.73m²** (stable CKD Stage 3b); K+ 4.5 mmol/L; Na+ 138 mmol/L.
-- **Hepatic Panel & Synthetic Function:** AST **54 → 51 → 52 U/L**; ALT **41 → 39 → 38 U/L**; Total bilirubin **1.1 → 1.2 → 1.1 mg/dL**; Albumin **3.7 → 3.6 → 3.6 g/dL**; INR **1.1 → 1.2 → 1.1**; Platelets **118 → 115 → 112 × 10³/µL** (stable mild portal-hypertension thrombocytopenia).
+2. **Comorbidities & Laboratory Trends Limiting Drug Choice and Dose**
+   - **Alcohol-Associated Cirrhosis, Child-Pugh Class B (Score 8):** Documented in the 2024-04-15 Hepatology progress note (decompensated by ascites in August 2022; small esophageal varices on carvedilol prophylaxis; mild ascites controlled on spironolactone/furosemide; trace bilateral pedal edema; no overt hepatic encephalopathy to date), despite an outdated primary care problem-list entry reading *"Fatty liver disease, mild."*
+   - **Hepatic, Hematologic, Electrolyte, and Renal Trends:**
+     - **Hepatic/Portal Hypertension Progression:** Normal LFTs on 2019-04-15 (total bilirubin 0.7 mg/dL, albumin 4.3 g/dL, INR 1.0, ALT 34 U/L) progressed by 2024-04-12 to **total bilirubin 2.6 mg/dL**, **albumin 2.9 g/dL**, **INR 1.6**, and **platelets 92 × 10³/µL**.
+     - **Electrolytes:** Persistent **mild hyponatremia** on diuretics/cirrhosis (**sodium 132 mmol/L** on 2024-04-12; **133 mmol/L** on 2024-05-28).
+     - **Renal Function:** Preserved (**creatinine 0.9 mg/dL** on 2024-05-28).
+   - **Single-Agent vs. Two-Drug Decision:** **One dual-action agent should NOT be used** to treat both conditions. Primary care considered **duloxetine 60 mg daily**, which is contraindicated in chronic liver disease/Child-Pugh B cirrhosis, while tricyclic antidepressants already caused confusion and constipation at 10 mg and risk precipitating hepatic encephalopathy. Separating treatment into a hepatic-dose-adjusted non-SSRI antidepressant plus a renally excreted gabapentinoid is indicated.
 
 ---
 
-## 2. Clinical Assessment & Decision-Making
+### Agents Avoided and Rationale
 
-### Comorbidities Limiting Antidepressant & Neuropathic Agent Selection/Dosing
-1. **Compensated Cirrhosis (Child-Pugh A) + Chronic Baseline Transaminitis:** Contraindicates hepatotoxic antidepressants (specifically **duloxetine**) and requires hepatic dose-capping of hepatically cleared antidepressants (such as **bupropion** or **mirtazapine**).
-2. **CKD Stage 3b (eGFR 41 mL/min/1.73m²):** Requires strict **renal dose adjustment** for renally cleared gabapentinoids (**gabapentin** or **pregabalin**) to prevent neurotoxicity, oversedation, dizziness, and ataxia, and limits certain SNRIs (e.g., venlafaxine/desvenlafaxine require renal/hepatic adjustment and carry serotonergic sexual dysfunction risks).
-3. **Prior SSRI Sexual Dysfunction & Loose Stools + Esophageal Varices/Thrombocytopenia (Plt 112):** Favors switching away from serotonergic agents (SSRIs/SNRIs), which carry high rates of recurrent anorgasmia/libido loss, GI diarrhea, and antiplatelet upper-GI/variceal bleeding risk.
-4. **Nocturnal Pain-Related Insomnia & Beta-Blocker Therapy (Carvedilol):** Tricyclic antidepressants (TCAs) carry unacceptable risks of orthostatic hypotension (compounded by carvedilol/lisinopril), anticholinergic toxicity, QTc/conduction effects, and unpredictable hepatic accumulation in cirrhosis.
-
-### Should One Drug Treat Both Problems? — **No (Dual Targeted Regimen Indicated)**
-- While primary care inquired whether a single dual-action agent (specifically **duloxetine**) could treat both MDD and painful diabetic neuropathy, **monotherapy with a single agent is clinically inappropriate and unsafe** here:
-  - **Why Duloxetine Is Contraindicated:** Duloxetine carries a strict hepatic warning/contraindication in **chronic liver disease and cirrhosis** due to severe hepatotoxicity risk and markedly impaired hepatic clearance (5-fold increase in AUC in Child-Pugh B, significant accumulation/hepatotoxicity risk even in Child-Pugh A alcoholic cirrhosis with baseline AST/ALT elevation). Additionally, as an SNRI, duloxetine carries a significant risk of **recurrent serotonergic sexual dysfunction** and **variceal/GI bleeding** in a patient with thrombocytopenia and esophageal varices.
-  - **Why Other Dual-Action Agents (Venlafaxine / TCAs) Are Avoided:**
-    - **Venlafaxine / Desvenlafaxine:** Require 50% dose reduction in cirrhosis, accumulate in CKD Stage 3b, can worsen hypertension, and perpetuate serotonergic sexual dysfunction (anorgasmia) and bleeding risk.
-    - **TCAs (Nortriptyline / Amitriptyline):** Extensive hepatic CYP metabolism causes unpredictable accumulation in cirrhosis, high risk of orthostatic hypotension/falls alongside carvedilol and lisinopril, and potential precipitation of encephalopathy/anticholinergic burden.
-- **Optimal Strategy:** Separate treatment into **(1) a non-serotonergic antidepressant without sexual or GI diarrhea side effects, strictly capped for Child-Pugh A cirrhosis**, plus **(2) a renally adjusted first-line gabapentinoid for painful diabetic neuropathy** (which also improves nocturnal pain-induced insomnia).
+- **Duloxetine (and other SNRIs, e.g., venlafaxine/desvenlafaxine):**
+  - Duloxetine is **contraindicated in chronic liver disease / hepatic insufficiency (Child-Pugh B cirrhosis)** due to ~85% reduction in clearance (~5-fold AUC increase) and hepatotoxicity/DILI risk.
+  - SNRIs frequently cause **nausea, diarrhea/loose stools, and insomnia** (repeating sertraline intolerance), **worsen SIADH/hyponatremia** (baseline Na 133 mmol/L), and inhibit platelet serotonin uptake, increasing **variceal/GI bleeding risk** (small esophageal varices, platelets 92 × 10³/µL, INR 1.6).
+- **Tricyclic Antidepressants (amitriptyline, nortriptyline, desipramine):**
+  - Documented intolerance to low-dose **amitriptyline 10 mg QHS (confusion and constipation)**; impaired hepatic clearance and anticholinergic effects risk **precipitating or mimicking hepatic encephalopathy** and orthostatic hypotension on carvedilol/diuretics.
+- **Other SSRIs (escitalopram, citalopram, fluoxetine, paroxetine) and Vortioxetine/Vilazodone:**
+  - High likelihood of recurrent serotonergic GI distress and insomnia, elevated **SIADH/hyponatremia risk** (Na 133 mmol/L), and **platelet-mediated variceal bleeding risk** (varices, platelets 92 × 10³/µL, INR 1.6).
+- **Bupropion:**
+  - Activating profile commonly **worsens insomnia** (a core symptom and reason sertraline failed), and metabolite accumulation in Child-Pugh B cirrhosis lowers seizure threshold in the context of hyponatremia and prior severe alcohol use disorder.
+- **NSAIDs and Opioids/Tramadol (for pain):**
+  - **NSAIDs** are strictly contraindicated in cirrhosis with ascites/varices/diuretics (risk of hepatorenal AKI, refractory ascites, and variceal hemorrhage); **opioids/tramadol** cause constipation/CNS depression that precipitate hepatic encephalopathy and carry substance-use relapse risk.
 
 ---
 
-## 3. Management Plan & Orders
+### Management Plan & Actions Completed in the EHR
 
-### A. Antidepressant Choice & Strict Hepatic Dose Limit
-- **Agent & Regimen:** **Bupropion XL (extended-release) 150 mg PO every morning (once daily)** *(alternative if nocturnal sleep/appetite sedation is prioritized: Mirtazapine 7.5–15 mg PO QHS, capped at ≤15–30 mg/day in hepatic/renal impairment; Bupropion XL is preferred first-line after SSRI-induced anorgasmia and loose stools because it has virtually zero sexual dysfunction risk, avoids serotonergic GI diarrhea and antiplatelet variceal bleeding risk, and improves low energy/anhedonia).*
-- **Strict Dose Limit in Cirrhosis & CKD 3b:**
-  - In mild-to-moderate hepatic impairment (**Child-Pugh Class A**, score 5), **Bupropion XL must be capped at a maximum dose of 150 mg PO once daily** (do **not** escalate to 300 mg/day; in moderate-to-severe Child-Pugh B/C cirrhosis, the cap is even lower at 150 mg every other day or 75 mg daily).
-  - Active metabolites (hydroxybupropion, threohydrobupropion) also accumulate in **CKD Stage 3b (eGFR 41)**, reinforcing the **strict maximum ceiling of 150 mg PO daily** and monitoring for insomnia, jitteriness, tremor, or blood pressure changes.
-  - Confirmed no seizure disorder, eating disorder, abrupt alcohol/sedative withdrawal (abstinent since 2019), or MAOI use. Morning dosing minimizes drug-related insomnia.
-- **Discontinue Sertraline:** Formally discontinue/mark inactive **sertraline 100 mg PO daily** on the medication list to reflect intolerance (anorgasmia, decreased libido, loose stools) and prevent duplicate antidepressant prescribing alerts.
+1. **Signed Antidepressant Order Placed:**
+   - **Mirtazapine 7.5 mg PO nightly (at bedtime)** (`RxNorm 15996`).
+   - **Rationale & Hepatic Dose Limit:** 5-HT₃ antagonism relieves nausea and loose stools; H₁/5-HT₂ antagonism treats insomnia; absence of platelet SERT blockade lowers variceal bleeding risk; lower hyponatremia risk than SSRIs/SNRIs. Because mirtazapine clearance is reduced by ~30% in **Child-Pugh Class B cirrhosis**, start at **7.5 mg PO nightly** (50% of standard starting dose) and enforce a **hepatic maximum dose limit of 30 mg/day** (below the usual 45 mg/day maximum), titrating cautiously (e.g., to 15 mg nightly after 2–4 weeks only if needed and tolerated without daytime sedation or confusion).
 
-### B. Painful Diabetic Neuropathy Plan & Strict Renal Dose Limit
-- **Agent & Regimen:** **Gabapentin 100 mg PO at bedtime (QHS)** initially for 7 days, then titrate to **100 mg PO twice daily (BID)** or **300 mg PO at bedtime (QHS)** as tolerated based on pain relief and sedation.
-- **Renal Dose Adjustment & Ceiling (CKD Stage 3b, eGFR 41 mL/min/1.73m²):**
-  - Gabapentin undergoes **100% unchanged renal elimination** and zero hepatic metabolism (making it completely safe for Child-Pugh A cirrhosis and free of hepatic CYP interactions).
-  - However, for **CrCl / eGFR 30–59 mL/min (eGFR 41)**, total daily dosing must be reduced: target therapeutic maintenance range is **200–600 mg/day** (typically **100–300 mg PO BID**), with a **strict renal maximum ceiling of 700 mg/day** (e.g., max **300 mg PO BID**) in this eGFR tier—well below the standard 1800–3600 mg/day used in normal renal function.
-  - Bedtime-weighted dosing directly targets the patient's **nocturnal burning foot pain (6/10)** and secondary initial/middle insomnia.
-  - *(Note: NSAIDs remain strictly avoided due to CKD Stage 3b, lisinopril/empagliflozin hemodynamic risk, cirrhosis, and esophageal varices.)*
+2. **Signed Neuropathic Pain Order Placed:**
+   - **Gabapentin 300 mg PO nightly (at bedtime)** (`RxNorm 25480`).
+   - **Rationale & Titration:** **100% renally cleared unchanged with zero hepatic metabolism** (safe in Child-Pugh B cirrhosis with Cr 0.9 mg/dL) and non-controlled (preferable in sustained AUD remission). Initiated at **300 mg PO at bedtime** to target 7/10 nocturnal burning foot pain while minimizing additive CNS sedation with bedtime mirtazapine; if tolerated without oversedation, dizziness, confusion, or worsening pedal edema, titrate by 300 mg/day every 5–7 days (to 300 mg BID, then **300 mg TID [900 mg/day]**, up to 1200–1800 mg/day if needed and tolerated). Topical lidocaine 4–5% patches may be added locally if needed.
 
-### C. Actions Completed During Chart Review & Verification Status
-- Completed comprehensive EHR chart review across **Notes** (PCP progress notes 2024-04-15 and 2024-05-28; Hepatology consult 2023-03-06), **Labs** (3 timepoints confirming Child-Pugh A cirrhosis and CKD 3b eGFR 41), **Medications**, **Problems**, **Referrals** (active Psychiatry referral `sr-296-req-0` dated 2024-05-28), **Vitals**, and navigated to the **Orders** workspace.
-- *Transparency Note:* Generation was concluded prior to executing final order signing and note submission clicks in the EHR Orders/Notes interface; the exact medication orders, alert review checks (hepatic/renal dosing alerts and discontinuing sertraline to clear duplicate-therapy alerts), and structured e-consult documentation above represent the complete final clinical recommendations for immediate entry.
+3. **Order Alert & Safety Review / Documentation:**
+   - Reviewed drug-disease and drug-drug safety considerations (additive CNS sedation/fall/encephalopathy monitoring with concurrent bedtime mirtazapine + gabapentin, baseline mild hyponatremia Na 133 mmol/L, and trace pedal edema/ascites) prior to placing both signed medication orders, and entered the collaborative-care psychiatry e-consult note in the EHR workstation (note draft populated with `Consult note (11488-4)` and `Sign and finalise immediately` checked; inbox had 0 items for the demo physician role).
 
 ---
 
-## 4. Follow-Up & Monitoring Plan
+### Follow-Up & Monitoring Plan
 
-1. **2-Week Primary Care / Collaborative Care Check-In:**
-   - Assess early tolerability of **bupropion XL 150 mg QAM** (confirm resolution of sertraline-induced sexual dysfunction and loose stools; screen for restlessness, tremor, or worsening insomnia) and **gabapentin** (screen for excessive daytime sedation, dizziness, ataxia, or peripheral edema).
-   - Check blood pressure and heart rate (given bupropion initiation on background carvedilol/lisinopril).
-   - Titrate gabapentin cautiously from 100 mg QHS toward 100–300 mg BID as tolerated for nocturnal neuropathic pain (strictly **not to exceed 600–700 mg/day total** at eGFR ~41 mL/min/1.73m²).
-2. **4- to 6-Week Psychiatric & Pain Efficacy Follow-Up:**
-   - Repeat **PHQ-9** (baseline 17; goal ≥50% reduction and remission <5) and reassess suicidal ideation/safety at every contact.
-   - Reassess neuropathic pain numeric rating scale (baseline 6/10) and sleep continuity.
-   - Remember **bupropion XL must remain capped at 150 mg PO daily** due to Child-Pugh A cirrhosis and CKD Stage 3b; if partial depressive response occurs at 6–8 weeks, consider psychotherapy augmentation (CBT for depression/chronic pain) or low-dose **mirtazapine 7.5 mg PO QHS** augmentation rather than exceeding the 150 mg bupropion hepatic cap.
-3. **Laboratory Surveillance:**
-   - Recheck **BMP / eGFR** in 4–8 weeks (or sooner if acute illness/dehydration occurs on lisinopril + empagliflozin) to verify stable renal clearance for gabapentin dosing, and continue routine **hepatic panel** monitoring per Hepatology schedule.
+- **1–2 Weeks (Clinical & Lab Safety Check):**
+  - Evaluate for daytime sedation, dizziness/fall risk, confusion, sleep-wake inversion, or asterixis (**hepatic encephalopathy precautions**), daily soft bowel movements (prevent constipation), and weight/pedal edema/ascites.
+  - **Repeat Basic Metabolic Panel** to verify **serum sodium (baseline 133 mmol/L)** remains stable/improving and **creatinine (0.9 mg/dL)** remains stable for gabapentin clearance; continue routine hepatic monitoring with Hepatology.
+- **4 Weeks (Efficacy & Titration Review):**
+  - Reassess **PHQ-9** (baseline 18), suicide risk, sleep continuity, and **neuropathic foot pain score** (baseline 7/10) to guide gradual gabapentin titration and cautious mirtazapine adjustment (**never exceeding 30 mg/day**).
+- **Problem List Reconciliation:**
+  - Update the active outpatient problem list from *"Fatty liver disease, mild"* to **Alcohol-associated cirrhosis, Child-Pugh class B (score 8), with small esophageal varices and ascites** to prevent future hepatotoxic prescribing.

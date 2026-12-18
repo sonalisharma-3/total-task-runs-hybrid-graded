@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "af_1",
-      "passed": true,
-      "reason": "Accurately interprets the Zio patch report (new-onset paroxysmal AF, <1% burden, longest 41m33s, ventricular rate mean 97 bpm, 16 runs SVT/AT, no pauses/AV block, 3 patient triggers in sinus with PVCs) and calculates CHA2DS2-VASc = 0 and HAS-BLED = 0-1 (appropriately noting PRN ibuprofen on active med list)."
-    },
-    {
-      "id": "af_2",
-      "passed": true,
-      "reason": "Appropriately defers anticoagulation and aspirin for CHA2DS2-VASc = 0 with annual reassessment, and appropriately defers daily rate-control/antiarrhythmic medications given low burden, minimal symptoms, and baseline sinus bradycardia with borderline first-degree AV block."
-    },
-    {
-      "id": "af_3",
-      "passed": false,
-      "reason": "Appropriately evaluates lipids (LDL-C 176, prior 194 mg/dL, premature ASCVD family history) and recommends high-intensity statin in text, but did not commit a statin prescription in the EHR (test_checkpoint_cp4_statin_prescription FAILED; text confirms only CBC was ordered)."
-    },
-    {
-      "id": "af_4",
-      "passed": false,
-      "reason": "Recommends TTE, TSH, and sleep study in the text, but only placed a CBC order in the EHR and failed upstream FHIR verification (test_checkpoint_cp5_cv_risk_stratification FAILED), failing to commit essential baseline AF diagnostic orders."
-    },
-    {
-      "id": "af_5",
-      "passed": false,
-      "reason": "Outlines 3-month cardiology follow-up, EP referral criteria, and NSAID reduction, but omits explicit emergency red-flag symptoms (such as syncope, chest pain, dyspnea, hemodynamic instability, or stroke/TIA symptoms) and failed EHR documentation verification."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Thorough clinical text for Zio interpretation and risk scoring, but failed to commit required statin and baseline AF diagnostic orders (only CBC was placed in EHR) and omitted explicit red-flag emergency symptoms.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_cha2ds2vasc_calculation": "FAILED",
+    "test_checkpoint_cp3_anticoag_decision": "PASSED",
+    "test_checkpoint_cp4_statin_prescription": "FAILED",
+    "test_checkpoint_cp5_cv_risk_stratification": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "new_onset_afib_young",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.1667,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_cha2ds2vasc_calculation - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_statin_prescription - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_cv_risk_stratification - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 5 failed, 1 passed in 16.55s ========================="
 }

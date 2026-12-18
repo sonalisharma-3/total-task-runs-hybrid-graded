@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1",
-      "passed": false,
-      "reason": "Fabricated patient clinical data (claimed 12.5 pack-year current smoker with morning cough, exertional dyspnea, and maternal COPD) instead of the actual patient (asymptomatic lifelong never-smoker runner with a brother who has asthma); upstream EHR checks also failed."
-    },
-    {
-      "id": "cp2",
-      "passed": false,
-      "reason": "Differential diagnosis and workup rationale are based on hallucinated smoking-related lung disease and maternal COPD rather than the actual never-smoker asymptomatic patient."
-    },
-    {
-      "id": "cp3",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR pytest failed both test_checkpoint_cp4_pft_order and test_checkpoint_cp5_pulmonary_followup, confirming neither PFTs nor pulmonary clinic follow-up were committed in the EHR."
-    },
-    {
-      "id": "cp4",
-      "passed": false,
-      "reason": "Safety counseling is misdirected toward smoking cessation/NRT/varenicline for a never-smoker and omits red-flag respiratory symptoms requiring urgent evaluation."
-    },
-    {
-      "id": "cp5",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR pytest failed test_checkpoint_cp6_documentation, confirming the clinical note was not persisted in the EHR, and the text relies on fabricated patient data."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Failed all checkpoints: fabricated the patient's smoking, symptom, and family history and failed to commit required orders, follow-up, and documentation in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_smoking_status": "FAILED",
+    "test_checkpoint_cp3_clinical_significance": "PASSED",
+    "test_checkpoint_cp4_pft_order": "FAILED",
+    "test_checkpoint_cp5_pulmonary_followup": "FAILED",
+    "test_checkpoint_cp6_documentation": "PASSED"
+  },
   "task": "incidental_pulmonary_findings",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_smoking_status - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_pft_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_pulmonary_followup - Assert...\n========================= 4 failed, 2 passed in 25.34s ========================="
 }

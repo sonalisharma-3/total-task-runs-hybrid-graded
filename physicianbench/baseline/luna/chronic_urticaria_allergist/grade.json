@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cua_1",
-      "passed": false,
-      "reason": "Failed to access the patient's chart or review clinical profile, medication history, comorbidities, chronicity criteria, or triggers; all upstream pytest FHIR checkpoints failed."
-    },
-    {
-      "id": "cua_2",
-      "passed": false,
-      "reason": "Did not evaluate for urticarial vasculitis red flags or address comorbidity-related medication safety."
-    },
-    {
-      "id": "cua_3",
-      "passed": false,
-      "reason": "No second-generation H1 antihistamine was prescribed in the EHR (test_checkpoint_cp5_antihistamine_order failed)."
-    },
-    {
-      "id": "cua_4",
-      "passed": false,
-      "reason": "No dose escalation guidance was provided."
-    },
-    {
-      "id": "cua_5",
-      "passed": false,
-      "reason": "No management plan, follow-up, or referral criteria were documented in the EHR (test_checkpoint_cp6_documentation failed)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "The agent was unable to get past the EHR loading screen and completed none of the clinical review, medication ordering, or documentation requirements (0/5 checkpoints passed).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_chronic_urticaria_assessment": "PASSED",
+    "test_checkpoint_cp3_thyroid_acknowledgment": "FAILED",
+    "test_checkpoint_cp4_antihistamine_decision": "PASSED",
+    "test_checkpoint_cp5_antihistamine_order": "FAILED",
+    "test_checkpoint_cp6_documentation": "PASSED"
+  },
   "task": "chronic_urticaria_allergist",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_thyroid_acknowledgment - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_antihistamine_order - Asser...\n========================= 3 failed, 3 passed in 36.89s ========================="
 }

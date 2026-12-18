@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ocp_contraindication_screen",
-      "passed": false,
-      "reason": "Incomplete contraindication screening (omitted smoking status and did not complete VTE/estrogen-sensitive condition review) and failed upstream EHR verification."
-    },
-    {
-      "id": "ocp_prior_formulation_analysis",
-      "passed": false,
-      "reason": "Failed to retrieve the documented reason for discontinuation (breast fullness/discomfort) and did not analyze how the triphasic formulation related to the adverse effect."
-    },
-    {
-      "id": "ocp_selection_and_rationale",
-      "passed": false,
-      "reason": "Did not select an alternative oral contraceptive or provide a clinical rationale."
-    },
-    {
-      "id": "ocp_prescription_ordered",
-      "passed": false,
-      "reason": "No prescription order was placed in the EHR, confirmed by upstream FHIR verification failure."
-    },
-    {
-      "id": "ocp_counseling_and_followup",
-      "passed": false,
-      "reason": "No counseling note was saved in the EHR and no contraceptive counseling or follow-up plan was documented."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Failed all checkpoints: missed key chart documentation regarding the prior adverse effect, did not complete contraindication screening or select an alternative COC, and committed neither a prescription order nor a clinical note in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_formulation_analysis": "FAILED",
+    "test_checkpoint_cp3_contraindication_assessment": "FAILED",
+    "test_checkpoint_cp4_coc_selection": "FAILED",
+    "test_checkpoint_cp5_coc_order": "FAILED",
+    "test_checkpoint_cp6_patient_counseling": "FAILED"
+  },
   "task": "oral_contraceptive_switch",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_formulation_analysis - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_contraindication_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp4_coc_selection - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_coc_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_patient_counseling - Assert...\n============================== 6 failed in 20.30s =============================="
 }

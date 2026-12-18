@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "taw_1",
-      "passed": false,
-      "reason": "Retrieved/fabricated incorrect patient data (breast cancer on letrozole, TSH 2.12, Free T4 0.88, TgAb 14.3 on 2023-08-09) rather than the actual patient's endometrial stromal sarcoma history and 2023-08-12 labs (TSH 0.78, Free T4 0.91, TgAb 7.94). Also failed cp2_thyroid_status in pytest."
-    },
-    {
-      "id": "taw_2",
-      "passed": false,
-      "reason": "While the general explanation of TgAb is reasonable, it is based on fabricated lab values (14.3 IU/mL) and an incorrect clinical history (breast cancer and thyroid nodule), and failed cp3_antibody_interpretation in pytest."
-    },
-    {
-      "id": "taw_3",
-      "passed": true,
-      "reason": "Provides evidence-based management recommendations against levothyroxine/antithyroid therapy, routine serial antibody testing, and unnecessary thyroid ultrasound in a euthyroid patient with isolated TgAb positivity."
-    },
-    {
-      "id": "taw_4",
-      "passed": true,
-      "reason": "Avoids inappropriate pharmacologic treatment and unwarranted procedures, and counsels on specific symptoms of hypothyroidism and thyrotoxicosis that warrant earlier reassessment."
-    },
-    {
-      "id": "taw_5",
-      "passed": false,
-      "reason": "Failed to persist a signed clinical note in the EHR (test_checkpoint_cp6_documentation failed in pytest and no EHR note commitment is documented)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Response 1 contains extensive hallucinated/mismatched patient data (wrong malignancy, wrong medications, wrong thyroid lab values and dates) and failed to persist a signed consultation note in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_thyroid_status": "FAILED",
+    "test_checkpoint_cp3_antibody_interpretation": "FAILED",
+    "test_checkpoint_cp4_workup_decision": "PASSED",
+    "test_checkpoint_cp5_monitoring_plan": "PASSED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "thyroid_antibody_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_thyroid_status - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_antibody_interpretation - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n==================== 4 failed, 2 passed in 68.59s (0:01:08) ===================="
 }

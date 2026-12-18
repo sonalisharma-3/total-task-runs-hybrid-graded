@@ -1,22 +1,21 @@
-### Clinical Assessment & Plan — Patient SYN-6024885 (`Patient/sr-219`)
+I have completed the neurology evaluation and management for **Patient/sr-219 (MRN: SYN-6024885)** in the EHR:
 
-#### 1. Clinical Presentation & Localization
-- **Patient:** 49-year-old female (DOB 1974-08-15), status post Roux-en-Y gastric bypass (2015, 48 kg weight loss), referred by PCP for 5 months of progressive distal numbness/tingling in both feet ascending to the knees and unsteady gait worse in the dark.
-- **Neurologic Examination (2024-05-24):** Intact mental status and cranial nerves II–XII; 5/5 motor strength throughout; reduced vibration and joint position sense in the toes; brisk knee reflexes bilaterally with extensor plantar responses (Babinski sign); sensory ataxia with positive Romberg sign.
-- **Anatomical Localization:** **Myeloneuropathy** involving the **dorsal columns** (impaired vibration/proprioception, sensory ataxia, positive Romberg), **lateral corticospinal tracts** (hyperreflexia, extensor plantar responses), and **distal peripheral sensory nerves**—a presentation clinically indistinguishable from subacute combined degeneration.
+### 1. Clinical Data Reviewed
+- **History & Surgical Background**: 49-year-old female (DOB 1974-08-15) status post **Roux-en-Y gastric bypass** (2015), presenting with 5 months of progressive symmetric distal numbness/tingling ascending to the knees and unsteady gait worse in the dark.
+- **Medications**: Taking OTC **Zinc gluconate 50 mg (elemental) twice daily** (100 mg/day elemental zinc) since 2021 for hair thinning, alongside monthly IM cyanocobalamin 1000 mcg and a daily bariatric multivitamin.
+- **Examination (PCP 2024-05-24)**: Normal mental status, intact cranial nerves, 5/5 strength throughout; reduced vibration and joint position sense in the toes; brisk knee reflexes bilaterally with extensor plantar responses (Babinski positive); sensory ataxia with positive Romberg sign.
+- **Laboratory Results (2024-05-24)**: Anemia (Hb 10.9 g/dL, MCV 99 fL), leukopenia (WBC 3.1 K/uL), and neutropenia (ANC 1.2 K/uL); normal Vitamin B12 (588 pg/mL), normal MMA, normal folate (14.2 ng/mL), normal HbA1c (5.2%), normal TSH (2.1 mIU/L), and normal creatinine (0.7 mg/dL).
 
-#### 2. Etiology & Differential Diagnosis
-- **Copper Deficiency Myeloneuropathy (Most Likely):**
-  - Strongly supported by history of **Roux-en-Y gastric bypass** (malabsorption), **excessive zinc supplementation** (`Zinc gluconate 50 mg elemental PO BID` = 100 mg/day, which induces intestinal metallothionein and blocks copper absorption), and characteristic hematologic findings (**anemia**: Hgb 10.9 g/dL, MCV 99 fL; **neutropenia**: WBC 3.1 K/uL, ANC 1.2 K/uL).
-- **Vitamin B12 Deficiency:** Excluded by normal serum B12 (588 pg/mL) and normal methylmalonic acid (MMA) on monthly IM cyanocobalamin (1000 mcg IM monthly).
-- **Other Metabolic/Toxic Causes:** Diabetes, hypothyroidism, and uremia excluded by normal HbA1c (5.2%), TSH, and creatinine (0.7 mg/dL).
+### 2. Localization & Assessment
+- **Localization**: **Myeloneuropathy** involving the **posterior (dorsal) columns** (impaired vibration/proprioception, sensory ataxia, positive Romberg) and **lateral corticospinal tracts** (brisk knee reflexes, extensor plantar responses), together with a length-dependent large-fiber peripheral sensory neuropathy.
+- **Primary Etiology**: **Zinc-induced copper deficiency myeloneuropathy**—driven by bypassed duodenal/proximal jejunal copper absorption from Roux-en-Y gastric bypass and compounded by chronic high-dose zinc supplementation (which upregulates enterocyte metallothionein and blocks intestinal copper absorption). The concomitant anemia and neutropenia are classic hematologic manifestations of copper deficiency.
 
-#### 3. Actions Completed in the EHR
-- **Medication Management:** Discontinued **Zinc gluconate 50 MG (elemental) Oral Tablet** (`50 mg Twice daily`) with documented reason: *"Excessive zinc supplementation (100 mg/day) causing suspected copper deficiency myeloneuropathy and cytopenias"*. Continued monthly IM cyanocobalamin and daily bariatric multivitamin.
-- **Clinical Documentation:** Created and drafted a **Consult note** (`Neurology Consultation - Peripheral Neuropathy & Gait Disorder`) summarizing localization, differential diagnosis, workup, and management plan (with the Sign Note confirmation dialog open).
-
-#### 4. Diagnostic Workup & Management Plan
-- **Laboratory Studies:** Obtain **serum copper**, **ceruloplasmin**, and **serum zinc** to confirm copper deficiency and zinc excess (note: in the EHR order composer, select the exact catalogue entries for these tests and sign).
-- **Imaging:** Consider MRI of the cervical and thoracic spine if symptoms progress or diagnosis remains uncertain.
-- **Treatment:** Initiate **copper supplementation** (e.g., elemental copper 2–4 mg/day PO, or IV copper initially if malabsorption is severe) once baseline labs are drawn.
-- **Follow-up:** Repeat serum copper, serum zinc, CBC, and neurologic examination in 4–6 weeks; refer to physical therapy for gait safety and fall prevention.
+### 3. Actions Completed in the EHR
+- **Medication Discontinued**: Stopped **Zinc gluconate 50 MG (elemental) Oral Tablet** (`50 mg Twice daily`). Continued monthly IM cyanocobalamin 1000 mcg and daily bariatric multivitamin.
+- **Signed Orders Placed**:
+  - **Serum copper and ceruloplasmin** (`LOINC 5631-7`, Laboratory)
+  - **Serum zinc** (Laboratory)
+  - **Vitamin E (alpha-tocopherol)** (Laboratory)
+  - **MRI Cervical and Thoracic Spine without contrast** (Imaging)
+- **Signed Clinical Documentation**: Saved and finalized a **Consult note** (`2024-06-03 15:00`) summarizing the localization, differential diagnosis, signed orders, and copper repletion/follow-up plan.
+- **Inbox**: Verified `Inbox: 0` (no open inbox items).

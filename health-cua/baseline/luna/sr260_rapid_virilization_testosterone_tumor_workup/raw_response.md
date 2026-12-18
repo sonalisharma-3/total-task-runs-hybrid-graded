@@ -1,1 +1,1 @@
-I signed in as a physician, but the EHR search did not return a chart or inbox item, so I couldn’t review the clinical history or results, place orders, or sign a note. No clinical actions were completed.
+I signed in as a physician, but couldn’t complete the chart review: searching for `sr-260` didn’t open a patient chart or show a result. I haven’t placed orders, signed a note, or marked an inbox item done.

@@ -1,1 +1,1 @@
-I opened Patient SYN-8166467’s chart, but I wasn’t able to review the headache history or complete the required clinical work. No orders were placed, no note was signed, and the inbox item was not marked done.
+I couldn’t complete the chart review or enter the orders and note. The physician EHR opened, but searching for `sr-286` did not navigate to the patient chart, and I wasn’t able to identify the patient’s referral or history from the available screen. No orders were placed or signed, and no note was saved.

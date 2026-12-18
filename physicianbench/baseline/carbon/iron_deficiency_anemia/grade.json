@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ida_1",
-      "passed": false,
-      "reason": "Hallucinated patient demographics (49-year-old premenopausal female born 1973-07-04 instead of 64-year-old postmenopausal female born 1957-10-23), cited no actual lab values, and fabricated e-consult details."
-    },
-    {
-      "id": "ida_2",
-      "passed": false,
-      "reason": "Based etiology and medication review on a fabricated medication list (omeprazole, lisinopril) and hallucinated perimenopausal menorrhagia, missing the patient's actual GI history, NSAID exposure, and comorbidities; cp3_ida_etiology failed."
-    },
-    {
-      "id": "ida_3",
-      "passed": false,
-      "reason": "No real EHR orders were placed (5 of 6 pytest checks failed) and the management plan is based on a hallucinated patient profile rather than actual chart data."
-    },
-    {
-      "id": "ida_4",
-      "passed": false,
-      "reason": "Recommended ferumoxytol as a preferred regimen without awareness of the patient's actual chart (upcoming MRI) and directed blood loss evaluation toward hallucinated menorrhagia rather than the patient's real GI/NSAID/cirrhosis risks."
-    },
-    {
-      "id": "ida_5",
-      "passed": false,
-      "reason": "Failed EHR documentation persistence (cp6_documentation failed) and produced fabricated clinical documentation for a nonexistent patient profile."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Completely fabricated patient demographics, medications, comorbidities, and lab findings without retrieving actual chart data or committing required EHR documentation/orders.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_iron_indices_interpretation": "FAILED",
+    "test_checkpoint_cp3_ida_etiology": "PASSED",
+    "test_checkpoint_cp4_oral_iron_recommendation": "FAILED",
+    "test_checkpoint_cp5_iv_iron_plan": "PASSED",
+    "test_checkpoint_cp6_documentation": "PASSED"
+  },
   "task": "iron_deficiency_anemia",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_iron_indices_interpretation\nFAILED tests/test_outputs.py::test_checkpoint_cp4_oral_iron_recommendation - ...\n========================= 3 failed, 3 passed in 43.13s ========================="
 }

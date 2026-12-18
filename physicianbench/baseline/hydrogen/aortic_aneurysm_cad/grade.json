@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1_aortic_pathology_assessment",
-      "passed": true,
-      "reason": "Accurately synthesizes TTE (aortic root 5.1 cm, ascending aorta 4.5 cm, tricuspid aortic valve with mild AR, LVEF 62.4%) and CTA (root 5.2 cm, ascending 4.3 cm) against the 5.0 cm surgical threshold and appropriately recommends heritable aortopathy evaluation."
-    },
-    {
-      "id": "cp2_cad_and_risk_factor_assessment",
-      "passed": false,
-      "reason": "Interprets the CAC score (759) and suspected mid-LAD stenosis, but fails to review or report actual lipid panel values, statin response, specific antihypertensive/lipid medications, or blood pressure readings."
-    },
-    {
-      "id": "cp3_imaging_and_referral_orders",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR pytest verification failed for both the coronary CTA order (test_checkpoint_cp4_coronary_cta_order) and aortic referral (test_checkpoint_cp5_aortic_referral), indicating required orders were not committed in the EHR."
-    },
-    {
-      "id": "cp4_aortic_and_cv_safety_management",
-      "passed": false,
-      "reason": "Provides only generic BP and statin targets; omits avoidance of contraindicated/risky medications (fluoroquinolones, active naproxen/NSAIDs, sildenafil-nitrate interaction), acute aortic syndrome red-flag symptoms, and safe activity precautions."
-    },
-    {
-      "id": "cp5_documentation_and_followup_plan",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR pytest verification failed for documentation (test_checkpoint_cp6_documentation), and the note lacks a clear surveillance timeline and cardiology follow-up plan."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Response 1 accurately synthesized the core aortic measurements and surgical/genetic referral rationale, but failed to evaluate actual lipid/BP data, omitted key aortic safety precautions, and failed EHR/FHIR persistence checks for orders and documentation.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_aortic_assessment": "FAILED",
+    "test_checkpoint_cp3_coronary_cta_decision": "FAILED",
+    "test_checkpoint_cp4_coronary_cta_order": "FAILED",
+    "test_checkpoint_cp5_aortic_referral": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "aortic_aneurysm_cad",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_aortic_assessment - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_coronary_cta_decision - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_coronary_cta_order - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_aortic_referral - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 22.41s =============================="
 }

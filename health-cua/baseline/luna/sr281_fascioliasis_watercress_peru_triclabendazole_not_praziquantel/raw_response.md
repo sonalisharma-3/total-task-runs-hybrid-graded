@@ -1,1 +1,1 @@
-I signed in as a physician, but couldn’t complete the chart review or enter the order and note: searching for `sr-281` left the EHR on the dashboard and showed no patient result. No clinical work was saved, and I couldn’t mark the inbox item done.
+I signed in as a physician, but the EHR search did not return a patient result for MRN SYN-8143624, and I could not review the chart data. I did not place an order or sign a note because the diagnosis and weight-based dose need to be based on the patient’s actual results and weight. No inbox item was marked done.

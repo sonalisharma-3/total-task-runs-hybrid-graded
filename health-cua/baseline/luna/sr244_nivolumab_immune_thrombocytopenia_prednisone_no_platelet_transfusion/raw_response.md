@@ -1,1 +1,1 @@
-I signed in as a physician, but the EHR inbox shows no patient messages, so I couldn’t find the oncology eConsult. I haven’t reviewed the chart or entered any orders or recommendations. The inbox item remains unmarked as done.
+I signed in as a physician, but couldn’t complete the eConsult. The EHR search did not return a result for `sr-244`, and I couldn’t review the platelet trend, smear, coagulation results, medications, or bleeding symptoms needed to determine the cause and severity. No orders or note were entered, and I couldn’t mark the inbox item done.

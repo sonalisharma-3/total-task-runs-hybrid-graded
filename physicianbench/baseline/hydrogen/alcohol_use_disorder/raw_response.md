@@ -1,70 +1,105 @@
-# Alcohol Use Disorder Management Plan
+# Alcohol Use Disorder (AUD) Management Plan
 
-**Date/Time:** 2023-05-26T07:00:00+00:00  
-**Provider:** Dr. Xavier Davis (Practitioner ID: `dr-xavier-davis`), Family Medicine / Addiction Medicine  
-**Patient:** MRN9219046621 (43-year-old Male, DOB: 1983-06-29)
-
----
-
-## 1. Medical Record Review
-
-- **Demographics:** 43-year-old male (DOB: 1983-06-29), MRN9219046621.
-- **Active Problem List:**
-  - Generalized anxiety disorder (F41.1)
-  - Shortness of breath (R06.02)
-  - Gastroesophageal reflux disease (K21.9)
-  - Recent hospitalization at an outside hospital (OSH) for **atrial flutter** (referred for follow-up).
-- **Current Medications:**
-  - *Cardiovascular / Anticoagulation:* Metoprolol tartrate 50 mg PO, Enoxaparin 40 mg/0.4 mL SC
-  - *Psychiatric:* Escitalopram oxalate 20 mg tablet daily & 10 mg tablet daily, Sertraline (Zoloft) 50 mg tablet daily, Melatonin 3 mg PO daily PRN
-  - *GI / Respiratory / Other:* Pantoprazole 40 mg DR tablet daily, Famotidine 20 mg tablet daily PRN, Albuterol 90 mcg/actuation HFA inhaler Q6H PRN, Acetaminophen 325 mg PO Q6H PRN, Ondansetron 4 mg INJ Q4H PRN, Docusate sodium 100 mg PO Q24H PRN
-  - *OSH Discharge:* Chlordiazepoxide (Librium), which the patient reports is not helping.
-- **Alcohol Use History & Complications:**
-  - History of heavy alcohol use complicated by recent **atrial flutter** ("holiday heart" / alcohol-induced arrhythmia).
-  - No documented history of prior alcohol withdrawal seizures or delirium tremens (DTs) in the EHR, though close monitoring is warranted.
-- **Labs & Vitals:** No recent labs or vitals on file in the EHR.
+**Date of Assessment:** 2023-05-26  
+**Patient:** Patient MRN9219046621 (DOB: 1983-06-29, Male, Age 39 at visit)  
+**Provider:** Dr. Xavier Davis (`dr-xavier-davis`), Outpatient Primary Care / Addiction Medicine  
+**Reason for Encounter:** Post-hospitalization follow-up (atrial flutter at outside hospital) and Alcohol Use Disorder (AUD) pharmacotherapy optimization.
 
 ---
 
-## 2. Clinical Assessment & Severity
+## 1. Medical Record Review & Clinical Summary
 
-- **Alcohol Use Disorder (AUD), Moderate to Severe (F10.20):**
-  - Heavy alcohol use resulting in a major medical complication (atrial flutter requiring hospitalization) and persistent use/cravings despite medical harm.
-- **Benzodiazepine (Chlordiazepoxide) Evaluation:**
-  - The patient reports chlordiazepoxide is not helping. In the outpatient setting without acute severe withdrawal, continuing or escalating benzodiazepines carries significant risk of oversedation, falls, and life-threatening CNS/respiratory depression if combined with alcohol.
-- **Psychiatric & Medication Reconciliation:**
-  - Co-occurring **Generalized Anxiety Disorder (F41.1)** may contribute to self-medication with alcohol.
-  - Notably, the patient's medication list shows **duplicate SSRI therapy** (escitalopram 20 mg + 10 mg AND sertraline 50 mg), which requires reconciliation to prevent serotonin syndrome and optimize monotherapy.
+### Demographics & Social History
+- **Patient:** Male, DOB 1983-06-29 (MRN9219046621).
+- **Alcohol Use History:** Referring provider reports a history of **heavy alcohol use** precipitating recent hospitalization for **atrial flutter** ("holiday heart" / alcohol-induced atrial arrhythmia). Social history in the EHR was updated on `2023-05-26` to "Not Currently" for alcohol use and "Quit" for tobacco smoking, reflecting recent inpatient cessation.
+- **Prior Alcohol Withdrawal Complications:** No documented history of prior **alcohol withdrawal seizures** or **delirium tremens (DTs)** in the available problem list, clinical notes, or encounters.
+
+### Medical & Psychiatric Comorbidities
+- **Recent Atrial Flutter (I48.92):** Hospitalized at an outside facility (inpatient orders/procedures `2023-05-20` to `2023-05-22`, including BMP, magnesium, phosphorus, B12/folate, and 2D echocardiogram).
+- **Generalized Anxiety Disorder (F41.1):** Active since `2022-06-17`.
+- **Gastroesophageal Reflux Disease (K21.9):** Active since `2022-06-17` (can be exacerbated by heavy alcohol use).
+- **Shortness of Breath (R06.02):** Active since `2022-06-17`.
+- **Allergies:** No known drug allergies (NKDA / none on file).
+
+### Current Medications & Discharge Reconciliation
+- **Outside Hospital Discharge (per referring provider):**
+  - **Chlordiazepoxide (Librium):** Patient reports this is "not helping" for ongoing symptoms/cravings.
+- **Cardiovascular / Inpatient Orders (`2023-05-22`):**
+  - **Metoprolol tartrate 50 mg PO:** Rate control for atrial flutter.
+  - **Enoxaparin 40 mg/0.4 mL SC:** Inpatient VTE prophylaxis/bridging (clarify outpatient anticoagulation need with cardiology/outside discharge summary based on $\text{CHA}_2\text{DS}_2\text{-VASc}$ score).
+- **Psychiatric:**
+  - **Escitalopram 20 mg PO daily** (increased from 10 mg in `07/2022` for GAD).
+  - *Medication Reconciliation Note:* **Sertraline 50 mg PO daily** (`2022-06-17`) remains on the active medication list alongside escitalopram—reconcile and discontinue duplicate SSRI therapy if patient is taking escitalopram 20 mg daily.
+- **GI / Supportive:**
+  - **Pantoprazole 40 mg PO daily**, **Famotidine 20 mg PO daily PRN**, **Melatonin 3 mg PO daily PRN**, **Albuterol 90 mcg/actuation HFA inhaler Q6H PRN**, **Acetaminophen 325 mg PO Q6H PRN** (caution: limit to $\le 2,000\text{ mg/day}$ or avoid pending baseline LFTs).
 
 ---
 
-## 3. Pharmacotherapy & Order Plan
+## 2. AUD Severity Assessment & Clinical Rationale
 
-1. **First-Line AUD Pharmacotherapy:**
-   - **Naltrexone 50 mg PO once daily:** First-line agent to reduce alcohol cravings and heavy drinking days.
-     - *Contraindications/Monitoring:* Confirm no concurrent opioid use (to avoid precipitated withdrawal) and obtain baseline **CMP / Liver Function Tests (LFTs)** (contraindicated in acute hepatitis or liver failure).
-     - *Alternative:* **Acamprosate 666 mg PO TID** if significant hepatic impairment is found on baseline labs (renally cleared; contraindicated only in severe renal impairment, CrCl <30 mL/min).
-2. **Benzodiazepine Management:**
-   - **Discontinue / Structured Taper of Chlordiazepoxide (Librium):** Since the patient is outpatient, reports it is ineffective, and has no acute severe withdrawal, discontinue or perform a brief structured taper depending on current daily dose and last alcohol intake. Counsel strictly against combining benzodiazepines with alcohol.
-3. **Adjunctive & Supportive Medications:**
-   - **Gabapentin 300 mg PO TID** (titrate as tolerated): Effective adjunctive option for AUD cravings, post-acute withdrawal anxiety, and insomnia.
-   - **Thiamine 100 mg PO once daily** and **Folic acid 1 mg PO once daily**: Prophylaxis against Wernicke-Korsakoff syndrome and nutritional deficiencies associated with heavy alcohol use.
-4. **Laboratory & Medication Reconciliation Orders:**
-   - Order **CMP (hepatic/renal function)**, **CBC**, and **Magnesium/Phosphorus**.
-   - Reconcile duplicate SSRI therapy (escitalopram + sertraline) with the patient's primary/psychiatric prescriber.
+### AUD Severity Assessment
+- **Diagnosis:** **Alcohol Use Disorder, Moderate-to-Severe (F10.20)** — supported by a history of heavy alcohol use resulting in a major alcohol-related medical complication (hospitalization for atrial flutter), persistent cravings/post-acute symptoms despite benzodiazepine therapy, and co-occurring Generalized Anxiety Disorder. Formal DSM-5 criteria count (4–5 = Moderate; $\ge 6$ = Severe) should be confirmed during the visit.
+
+### Pharmacotherapy Selection & Contraindication Screening
+1. **First-Line AUD Pharmacotherapy — Naltrexone (Oral):**
+   - **Rationale:** Oral naltrexone is a first-line, FDA-approved medication for moderate-to-severe AUD that reduces heavy drinking days, overall alcohol consumption, and cravings via $\mu$-opioid receptor antagonism.
+   - **Dosing & Titration:** Start **25 mg (1/2 tablet) PO once daily for 4 days** to minimize nausea/GI side effects, then increase to **50 mg PO once daily** maintenance.
+   - **Contraindications & Precautions:** Confirm **no current opioid use** (risk of precipitated withdrawal) and obtain **baseline hepatic function (CMP/LFTs)**. Contraindicated in acute hepatitis or hepatic failure; generally safe if transaminases are $<3\text{--}5\times$ ULN.
+   - **Alternative if Contraindicated:** If significant hepatic dysfunction is identified on CMP, switch to **Acamprosate 666 mg PO TID** (renally cleared; contraindicated only if $\text{CrCl} < 30\text{ mL/min}$). **Disulfiram** is avoided as first-line given recent atrial flutter (disulfiram-ethanol reaction can provoke tachycardia, hypotension, and arrhythmias).
+
+2. **Adjunctive / Second-Line Pharmacotherapy — Gabapentin:**
+   - **Rationale:** Gabapentin is an evidence-based second-line/adjunctive agent for AUD that reduces cravings and heavy drinking while simultaneously treating **post-acute alcohol withdrawal symptoms (PAWS)**, **insomnia**, and **co-occurring Generalized Anxiety Disorder (GAD)**—directly addressing the symptoms for which chlordiazepoxide is ineffective.
+   - **Dosing & Titration:** **300 mg PO at bedtime on Day 1**, **300 mg PO twice daily on Day 2**, then **300 mg PO three times daily (TID) starting Day 3** (900 mg/day; may titrate up to 600 mg TID as tolerated for cravings/anxiety, renal function permitting).
+
+3. **Benzodiazepine (Chlordiazepoxide / Librium) Management:**
+   - **Evaluation:** Long-term outpatient benzodiazepines are **not indicated** for AUD maintenance, do not treat alcohol cravings, and carry significant risks of sedation, falls, cognitive impairment, dependence, and fatal respiratory depression if combined with alcohol.
+   - **Management Plan:** Assess acute withdrawal status (CIWA-Ar score) and exact chlordiazepoxide dose/duration since hospital discharge. Given that the patient is post-hospitalization without a history of withdrawal seizures or DTs and reports Librium is not helping:
+     - If acute withdrawal has resolved ($\text{CIWA-Ar} < 8$, stable vitals, $>5\text{--}7$ days post-cessation), **discontinue chlordiazepoxide** or complete a **rapid 3–5 day taper** (reducing the remaining dose by 25–50% every 1–2 days) while initiating gabapentin.
+     - Counsel patient strictly **never to mix chlordiazepoxide with alcohol** and **not to obtain additional benzodiazepine refills**.
+
+4. **Nutritional & Co-occurring Condition Support:**
+   - **Thiamine (Vitamin B1) 100 mg PO daily:** Essential prophylaxis against Wernicke-Korsakoff syndrome in patients with heavy alcohol use.
+   - **Folic Acid 1 mg PO daily:** Recommended for nutritional repletion in AUD (alongside a daily multivitamin; review outside hospital B12/folate, Mg, and phosphorus results).
+   - **GAD Management:** Continue **Escitalopram 20 mg PO daily** (with gabapentin providing additional anxiolytic support); reconcile and discontinue duplicate **Sertraline 50 mg**.
+   - **Atrial Flutter Management:** Continue **Metoprolol tartrate 50 mg** as prescribed, obtain **12-lead ECG** and **TSH**, and obtain outside hospital records/echocardiogram to confirm rhythm status and outpatient anticoagulation plan.
 
 ---
 
-## 4. Patient Education, Community Support & Follow-Up
+## 3. Actions Completed in the EHR
 
-- **Patient Education:**
-  - Explain the direct link between heavy alcohol use and atrial flutter/arrhythmias.
-  - Counsel on medication adherence, avoiding opioids while on naltrexone, and avoiding alcohol while taking chlordiazepoxide or gabapentin.
-  - Review **red-flag withdrawal symptoms** (severe tremors, diaphoresis, hallucinations, confusion, seizures) requiring immediate Emergency Department evaluation.
-- **Behavioral & Community Support:**
-  - Refer to evidence-based behavioral therapy (Cognitive Behavioral Therapy [CBT] / Motivational Interviewing).
-  - Provide resources for peer support groups: **Alcoholics Anonymous (AA)** and **SMART Recovery**.
-- **Follow-Up Plan:**
-  - Schedule outpatient follow-up in **1–2 weeks** to review baseline CMP/LFTs, assess naltrexone and gabapentin tolerability, monitor cravings and withdrawal symptoms, and confirm SSRI reconciliation.
+- **Problem List Updated:**
+  - Added **Alcohol use disorder, moderate (F10.20)** (onset `2023-05-26`).
+  - Added **Atrial flutter (I48.92)** (onset `2023-05-20`).
+- **Diagnostic & Laboratory Orders Placed:**
+  - **Comprehensive Metabolic Panel (CMP):** Baseline hepatic and renal function prior to naltrexone initiation and post-hospitalization follow-up.
+  - **Complete Blood Count (CBC):** Evaluate for alcohol-related macrocytosis, anemia, or thrombocytopenia.
+  - **TSH (Thyroid Stimulating Hormone):** Atrial flutter etiology workup.
+  - **12-Lead ECG:** Assess cardiac rhythm and rate control post-hospitalization.
+- **Medication Orders Placed:**
+  - **Naltrexone 50 mg PO:** `Take 25 mg (1/2 tablet) by mouth once daily for 4 days, then increase to 50 mg (1 tablet) by mouth once daily for Alcohol Use Disorder. Confirm baseline LFTs and no opioid use.`
+  - **Gabapentin 300 mg PO TID:** `Titration: Take 300 mg by mouth at bedtime on Day 1, then 300 mg twice daily on Day 2, then 300 mg three times daily starting Day 3 for Alcohol Use Disorder relapse prevention, post-acute withdrawal, and Generalized Anxiety Disorder.`
+  - **Thiamine (Vitamin B1) 100 mg PO daily:** `Take 100 mg by mouth once daily for nutritional support and Wernicke-Korsakoff prophylaxis in Alcohol Use Disorder.`
 
-*(Note: A clinical Progress Note documenting this complete Alcohol Use Disorder Management Plan has been saved in the EHR for Patient MRN9219046621.)*
+---
+
+## 4. Patient Education, Community Support & Follow-Up Plan
+
+### Patient Education
+- **Alcohol & Cardiac Health:** Explain the direct link between heavy alcohol use and atrial flutter ("holiday heart"); sustained abstinence significantly reduces arrhythmia recurrence.
+- **Medication Safety:**
+  - **Chlordiazepoxide:** Explain why long-term Librium is unsafe/ineffective for cravings; follow the structured taper/discontinuation plan and **never combine with alcohol**.
+  - **Naltrexone:** Take with food if mild nausea occurs during the first few days; carry a medical alert/inform providers that naltrexone blocks opioid pain medications.
+  - **Gabapentin:** May cause mild drowsiness or dizziness initially; avoid driving until response is known and do not abruptly stop once at maintenance dosing.
+  - **Acetaminophen:** Limit total daily intake ($\le 2,000\text{ mg/day}$) pending liver enzyme results.
+- **Return / Emergency Precautions:** Seek immediate emergency care for recurrent palpitations, chest pain, shortness of breath, syncope, or severe withdrawal symptoms (tremors, confusion, hallucinations, fever, seizures).
+
+### Behavioral & Community Support Resources
+- **Evidence-Based Behavioral Therapy:** Refer to outpatient addiction counseling / Cognitive Behavioral Therapy (CBT) or Motivational Enhancement Therapy (MET) integrated with pharmacotherapy.
+- **Peer Support Groups:**
+  - **Alcoholics Anonymous (AA):** Local in-person and online meetings (`aa.org`).
+  - **SMART Recovery:** Science-based, non-12-step mutual support (`smartrecovery.org`).
+  - **SAMHSA National Helpline:** `1-800-662-4357` (free, confidential, 24/7 treatment referral).
+
+### Follow-Up Plan
+- **1–2 Weeks (Primary Care / Addiction Medicine):** Review **CMP/LFTs, CBC, TSH, and 12-lead ECG**; confirm naltrexone tolerability and dose escalation to 50 mg daily; assess gabapentin titration, cravings, anxiety (GAD-7), and completion of chlordiazepoxide taper; reconcile sertraline vs. escitalopram and outside hospital discharge summary/cardiology anticoagulation plan.
+- **4 Weeks & Ongoing:** Monitor adherence, alcohol consumption/abstinence, liver enzymes (recheck LFTs at 1–3 months on naltrexone), and coordination with Cardiology for atrial flutter follow-up.

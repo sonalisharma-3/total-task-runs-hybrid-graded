@@ -1,5 +1,3 @@
-The signed assessment is in the patient’s chart. I placed CBC and CMP orders to check blood counts, kidney function, and hepatic status.
+I signed in as a physician, but couldn’t get to Patient/sr-256: the patient search returned no result, so I couldn’t review the chart or safely choose and sign treatment orders. No clinical orders or note were entered, and I couldn’t mark the inbox item done.
 
-I did not schedule phlebotomy or start chelation: the visible chart did not show the finalized liver iron result, current hemoglobin, ferritin, transfusion history, or exact eGFR. The note recommends phlebotomy every two weeks if iron overload is confirmed and counts permit, with hold parameters and monitoring; it explains why chelation is being deferred.
-
-The inbox showed no pending items to mark done. I could not verify the ferritin/iron studies or a phlebotomy order in the EHR.
+The EHR remained on the requested branch.

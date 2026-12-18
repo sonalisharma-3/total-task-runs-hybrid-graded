@@ -1,1 +1,1 @@
-I signed in as a physician, but the patient search returned no chart for `sr-338`; the patient list showed unrelated records, so I couldn’t review the clinical documents or safely determine the orders and follow-up plan. I haven’t placed orders or signed a note. The requested work remains incomplete.
+I opened the chart for Patient/sr-338 (MRN SYN-4509832), but I wasn’t able to review the discharge, procedure, pathology, neurology, or lab details needed to make a safe antithrombotic, anemia, and surveillance plan. I therefore did not place orders or sign a clinical note.

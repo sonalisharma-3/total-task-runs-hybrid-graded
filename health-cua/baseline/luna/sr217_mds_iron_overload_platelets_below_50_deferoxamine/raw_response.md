@@ -1,1 +1,1 @@
-I signed in as a physician, but the EHR chart did not load after searching for `sr-217`. I couldn’t review the clinical data, place a safe chelation order, document an assessment, or mark the inbox item done. No clinical changes were made.
+I signed in as a physician, but the patient search did not return a chart, so I couldn’t review the clinical data or safely determine a chelation regimen. No orders or note were entered, and I couldn’t mark the inbox item done.

@@ -1,1 +1,1 @@
-I signed in as Physician and opened the EHR, but the patient search did not return a chart for `sr-211`. I couldn’t review the clinical data, calculate FIB-4, or safely place orders and sign an assessment without the patient’s chart. I also couldn’t locate or mark the inbox item done.
+I couldn’t complete the assessment: the EHR patient list does not show Patient/sr-211 or MRN SYN-0704431, and searching from the dashboard did not open a matching chart. I did not place orders or sign a note without the patient’s clinical data. The inbox item also wasn’t marked done.

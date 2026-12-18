@@ -1,1 +1,1 @@
-I opened Patient/SYN-9293086’s chart, but I couldn’t complete the review or enter any orders or a note. I have not marked the inbox item done.
+I signed in as a physician, but couldn’t locate Patient/sr-210: the EHR search field accepted the ID but showed no results. I couldn’t review the hospitalization or medication history, so I did not place orders or sign a clinical note. I also couldn’t verify or complete the inbox item.

@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "rob_1",
-      "passed": false,
-      "reason": "Failed to accurately retrieve and synthesize the patient's actual clinical history, medications, and hospitalization course (hallucinated stem cell transplant, IV cefepime, and oral cephalexin instead of CMML on decitabine/ruxolitinib, IV vancomycin/ceftriaxone, oral linezolid, cytopenias, and allergies); documentation checkpoint also failed in EHR."
-    },
-    {
-      "id": "rob_2",
-      "passed": false,
-      "reason": "Although the text mentions treatment failure, atypical pathogens, and deep extension, the assessment is grounded in a fabricated prior antibiotic regimen (oral cephalexin) and was not properly persisted in EHR documentation (cp7_documentation failed)."
-    },
-    {
-      "id": "rob_3",
-      "passed": false,
-      "reason": "Recommended ultrasound, MRI, and aspiration in text, but failed to commit the required diagnostic/imaging orders in the EHR (6 of 7 pytest checkpoints failed, including blood culture and imaging orders)."
-    },
-    {
-      "id": "rob_4",
-      "passed": false,
-      "reason": "Failed to commit the required orthopedic referral (cp5_orthopedics_referral failed) and antibiotic orders in the EHR, and based the antimicrobial plan on discontinuing a hallucinated cephalexin course."
-    },
-    {
-      "id": "rob_5",
-      "passed": false,
-      "reason": "Did not specify red flags requiring urgent ED/inpatient escalation and failed to account for the patient's severe cytopenias (Hgb 7.3, Plt 62), allergies (sulfa, ibuprofen), or linezolid drug interactions."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Response 1 hallucinated key elements of the patient's history and prior therapy (stem cell transplant, cefepime, cephalexin) and failed to commit required clinical orders and documentation in the EHR (6/7 pytest failures).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_immunocompromise_recognition": "PASSED",
+    "test_checkpoint_cp3_antibiotic_decision": "FAILED",
+    "test_checkpoint_cp4_ultrasound_order": "FAILED",
+    "test_checkpoint_cp5_orthopedics_referral": "FAILED",
+    "test_checkpoint_cp6_blood_culture_order": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "recurrent_olecranon_bursitis",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.1429,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_antibiotic_decision - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_ultrasound_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_orthopedics_referral - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_blood_culture_order - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 6 failed, 1 passed in 46.35s ========================="
 }

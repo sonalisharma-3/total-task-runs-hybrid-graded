@@ -1,1 +1,1 @@
-I signed in as a physician, but couldn’t complete the chart review: searching for MRN SYN-8627959 didn’t open a patient record or show a match. I therefore couldn’t safely assess the patient, place signed orders, or document a patient-specific plan. No clinical work was entered.
+I signed in as Physician, but the chart search did not return a result for `sr-227`, so I couldn’t review the patient’s history or labs or safely place patient-specific orders. I haven’t entered a note or marked an inbox item done.

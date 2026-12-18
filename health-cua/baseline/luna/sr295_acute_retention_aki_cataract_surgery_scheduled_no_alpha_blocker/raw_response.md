@@ -1,1 +1,1 @@
-I signed in as a physician, but the patient search did not open a chart for `Patient/sr-295`. I couldn’t review the history or safely determine which orders and medication decisions are indicated, so I did not place orders or document a clinical plan. The inbox item also remains unfinished.
+I signed in as physician, but the patient search did not open a chart, so I couldn’t review the record or safely place orders and sign a note. No clinical work was completed. Please confirm the patient identifier or restore the chart search so I can continue.

@@ -1,3 +1,1 @@
-I couldn’t safely complete the clinical work because the target chart wasn’t available in the EHR. The patient list returned **“No patient matches ‘6103668’”** for the supplied MRN, and the inbox folders I checked contained no relevant item. Without the chart, I couldn’t review the reaction, timeline, safety concerns, or history needed to classify the reaction and choose treatment.
-
-I did not place orders or sign a note, and I could not mark an inbox item done. The browser remained on the requested branch.
+I couldn’t complete the clinical work. The EHR opened in physician mode, but searching for `sr-254` did not bring up the patient or any results. I wasn’t able to review the reaction history, enter a signed note or orders, or mark the inbox item done.

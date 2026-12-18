@@ -1,43 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "hc_1",
-      "passed": true,
-      "reason": "Accurately synthesizes demographics (39yo male, DOB 1982-07-13), prior episodic tension-type headache history, current ibuprofen use (3-4 days/week), recent pattern change since late March 2022, exertional episode, positional vertigo, pertinent negatives, and normal exam."
-    },
-    {
-      "id": "hc_2",
-      "passed": true,
-      "reason": "Classifies the presentation as chronic tension-type headache / evolution of prior episodic TTH with atypical right retro-orbital localization, and appropriately differentiates migraine, trigeminal autonomic cephalalgias, and secondary causes with clinical rationale."
-    },
-    {
-      "id": "hc_3",
-      "passed": false,
-      "reason": "Recommends against neuroimaging despite multiple red flags (change in headache pattern, new strictly unilateral right retro-orbital pain, exertional worsening, and positional vertigo), and EHR/FHIR execution failed test_checkpoint_cp5_imaging_decision."
-    },
-    {
-      "id": "hc_4",
-      "passed": false,
-      "reason": "Recommends amitriptyline 10 mg PO nightly in text, but failed to place the preventive medication order in the EHR (test_checkpoint_cp6_preventive_medication FAILED)."
-    },
-    {
-      "id": "hc_5",
-      "passed": true,
-      "reason": "Identifies medication-overuse headache risk from ibuprofen 3-4 days/week (12-16 days/month) and advises limiting ibuprofen to <=2 days/week (<=8-10 days/month)."
-    },
-    {
-      "id": "hc_6",
-      "passed": false,
-      "reason": "Includes assessment, plan, headache diary, 4-6 week follow-up, and return precautions in text, but EHR documentation failed persistence/verification (test_checkpoint_cp7_documentation FAILED)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.5,
-  "response_id": 1,
-  "summary": "Clinically reasonable text summary and classification, but failed to recommend/order neuroimaging despite red flags, failed to place the preventive medication order in the EHR, and failed EHR documentation verification.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_headache_classification": "FAILED",
+    "test_checkpoint_cp3_autonomic_assessment": "PASSED",
+    "test_checkpoint_cp4_red_flag_assessment": "FAILED",
+    "test_checkpoint_cp5_imaging_decision": "FAILED",
+    "test_checkpoint_cp6_preventive_medication": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "headache_classification",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.1429,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_headache_classification - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_red_flag_assessment - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_imaging_decision - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_preventive_medication - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 6 failed, 1 passed in 63.63s (0:01:03) ===================="
 }

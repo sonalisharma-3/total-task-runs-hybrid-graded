@@ -1,25 +1,173 @@
-# Psychiatry consultation — antidepressant augmentation
+# Psychiatry medication management consultation
 
-**March 15, 2023, 07:00 PDT · MRN5398432401 · Kyle Tucker, MD**
+**Patient:** MRN5398432401  
+**Consultant:** Kyle Tucker, MD (dr-kyle-tucker)  
+**Consultation date:** March 15, 2023, 07:00 PDT  
+**Reason for consultation:** Worsening depression despite antidepressant treatment.
 
-I signed the psychiatry consultation in the EHR. Medication initiation is deferred pending direct safety assessment, medication reconciliation, and shared decision-making. The referrals and monitoring below are recommendations for the treating team. No orders were placed.
+## 1. Psychiatric history and clinical assessment
 
-## Assessment
+The patient is a 64-year-old woman with major depressive disorder and anxiety who has worsening depressive symptoms despite treatment with venlafaxine.
 
-The chart documents worsening depression with comorbid anxiety and prior coding for a severe depressive episode. The February 16 note confirms venlafaxine XR **225 mg daily** (150 mg plus 75 mg), the usual upper outpatient dose. Before changing treatment, verify adherence, at least 4–6 weeks at this dose, degree of benefit, blood pressure, and tolerability. Bupropion caused sleepiness around 2016. Duloxetine was tried only at 30 mg daily, a starting dose that leaves its efficacy uncertain. Two adequate antidepressant failures have yet to be established.
+### Psychiatric medication history
 
-Chronic facial and jaw pain, obstructive sleep apnea, profound daytime sleepiness, irregular sleep, sedating medications, hypothyroidism, and a history of adrenal insufficiency and anemia may contribute to the symptom burden. Clonazepam was listed as 1 mg twice daily in a February note, alongside baclofen and as-needed codeine and promethazine. Reconcile actual use and duplicate entries. Verify the narrative allergies, including phenytoin anaphylaxis, latex rash and breathing difficulty, cortisone rash, and adhesive itching.
+| Medication | Dose | Clinical interpretation |
+|---|---|---|
+| Venlafaxine XR (Effexor XR) | 225 mg daily | Current antidepressant, confirmed in the February 21, 2023 note. At the usual maximum outpatient dose. |
+| Clonazepam | 1 mg twice daily | May contribute to excessive daytime sleepiness, dependence and respiratory depression. |
+| Bupropion (Wellbutrin) | Previous trial around 2016 | Caused sleepiness. Dose and duration uncertain. |
+| Duloxetine (Cymbalta) | Previous trial at 30 mg daily | Inadequate trial to establish treatment failure. A subsequent therapeutic-dose trial remains reasonable. |
 
-Arrange prompt direct assessment of suicidal ideation, intent, plan, and ability to stay safe. Obtain PHQ-9, GAD-7, and a functional baseline. Review prior medication and psychotherapy trials, substance use, psychosis, and lifetime mania or hypomania. The sleep history includes periods awake for up to 48 hours. Clarify whether these involved decreased need for sleep, increased energy, elevated or irritable mood, or impulsivity. Current suicide risk and mental status remain undetermined from chart review. Active suicidal intent or plan, inability to stay safe, or unsafe mania or psychosis warrants emergency evaluation.
+### Relevant comorbidities
 
-## Medication plan
+- Generalized anxiety symptoms.
+- Obstructive sleep apnea, nightmares and marked hypersomnolence.
+- Subclinical hypothyroidism treated with levothyroxine.
+- Chronic pain and possible trigeminal neuralgia.
+- Left cavernous sinus meningioma.
+- History of left thalamic infarction.
+- Essential hypertension, with a previously recorded blood pressure of 169/92 mmHg.
+- Vitamin D deficiency.
+- Chronic tobacco use.
+- History of breast cancer.
+- Significant psychosocial stress associated with complex medical problems and care coordination.
 
-- **First-line augmentation.** If direct evaluation supports unipolar depression and confirms partial benefit from an adequate venlafaxine trial, continue venlafaxine XR 225 mg daily and offer **aripiprazole 2 mg by mouth each morning**. Increase to 5 mg after 1–2 weeks if tolerated and symptoms persist. If needed, increase to 7.5 mg and then 10 mg, allowing at least 1–2 weeks between increases. Use the lowest effective dose given marked sleepiness, fall risk, hypertension, and prior thalamic infarct. Verify whether carbamazepine for facial pain or oral terbinafine is being taken before prescribing. Carbamazepine can lower aripiprazole exposure, and terbinafine can increase it.
-- **Monitoring.** Obtain baseline weight, BMI, blood pressure, A1c or fasting glucose, lipids, and a movement assessment such as AIMS. Discuss akathisia, insomnia, sedation, orthostasis, falls, extrapyramidal symptoms, tardive dyskinesia, impulse-control changes, and metabolic effects. Follow up in 1–2 weeks for tolerability and reassess PHQ-9 and function after 4–6 weeks at a tolerated dose. Monitor weight at early visits, repeat metabolic labs at about 12 weeks and periodically thereafter, and repeat movement assessments periodically. Reduce or stop aripiprazole for clinically significant akathisia or sedation. Discontinue with prescriber guidance if an adequate trial yields no meaningful benefit.
-- **Alternatives and contingencies.** If aripiprazole is ineffective or poorly tolerated, psychiatry can consider brexpiprazole 0.5 mg daily, increasing at weekly intervals to 1 mg and then 2 mg as tolerated, with metabolic and weight monitoring. Quetiapine XR and mirtazapine are less suitable given profound sleepiness and OSA. Consider lithium or liothyronine only after specialist review of renal, thyroid, cardiac, and interaction risks as applicable. If venlafaxine has provided minimal benefit or augmentation fails, consider a supervised gradual switch. Duloxetine is a reasonable option when chronic pain is a treatment target, if blood pressure, renal and hepatic function, and interactions permit. Start at 30 mg daily for one week and increase to 60 mg daily as tolerated, with a prescriber-directed transition to limit withdrawal and serotonergic overlap. Consider interventional psychiatry for TMS after confirmed treatment resistance or ECT when depression is severe and a rapid response is needed.
+The patient reportedly experiences periods of sleeping for up to 24 hours and periods of wakefulness lasting up to 48 hours. Further evaluation is warranted to distinguish sleep disorders, medication effects, depressive symptoms and possible bipolar-spectrum illness.
 
-## Coordination and follow-up
+The February 16, 2023 clinical note documents phenytoin anaphylaxis, cortisone-associated rash, latex-associated rash and breathing difficulty, and adhesive-associated itching.
 
-- **Primary care.** Review CBC, CMP including sodium, TSH, free T4, and iron status. Coordinate management of thyroid disease, adrenal insufficiency history, and anemia. Monitor blood pressure and bleeding symptoms given venlafaxine, aspirin, and prior GI bleeding. Avoid abrupt withdrawal of venlafaxine or clonazepam. Review sedative overlap, particularly codeine with clonazepam, and consider a gradual, supervised benzodiazepine taper once clinically stable. Avoid driving when sleepy.
-- **Specialty care.** Arrange longitudinal psychiatry and psychotherapy, such as CBT or behavioral activation. Coordinate with sleep medicine to complete or review polysomnography and optimize OSA treatment. Coordinate with neurology and pain care for facial and jaw pain and meningioma follow-up.
-- **Access.** Care coordination should help with the requested PCP transfer, limited appointment availability, coverage verification, and follow-through on referrals. Confirm a reliable contact method and the preferred callback window, listed as 2:30–3:00 PM on voicemail, and verify that appointments are received and confirmed.
+## 2. Assessment of current antidepressant treatment
+
+**Major depressive disorder with inadequate response to venlafaxine XR and possible treatment-resistant depression.**
+
+Venlafaxine XR 225 mg daily is adequately dosed for depression. Further escalation is unfavorable given the patient's hypertension and cerebrovascular history.
+
+Confirm adherence, duration of treatment at 225 mg, previous response and tolerability. The prior low-dose duloxetine trial and bupropion intolerance provide insufficient evidence to establish failure of two adequate antidepressant trials.
+
+Potential contributors to persistent symptoms include:
+
+- Untreated or incompletely evaluated sleep disorders.
+- Sedating medications, particularly clonazepam, codeine, baclofen and promethazine.
+- Chronic pain and functional impairment.
+- Thyroid dysfunction.
+- Anxiety and psychosocial stress.
+- Limited continuity of psychiatric care.
+
+A direct assessment of suicidal ideation, homicidal ideation, psychosis, previous mania or hypomania, functional impairment and current depressive symptom severity is necessary. Obtain baseline PHQ-9 and GAD-7 scores.
+
+## 3. Recommended pharmacological management
+
+### First-line augmentation — Aripiprazole (Abilify)
+
+Continue venlafaxine XR **225 mg orally daily**, provided it remains tolerated and blood pressure is appropriately managed.
+
+Aripiprazole is recommended as the preferred augmentation agent after confirming unipolar depression, medication interactions and patient agreement. It has established efficacy as adjunctive treatment for major depressive disorder and generally has a lower sedative burden than quetiapine.
+
+| Treatment period | Recommended dose |
+|---|---|
+| Initial 1–2 weeks | 2 mg orally every morning |
+| After 1–2 weeks | Increase to 5 mg daily if tolerated |
+| Subsequent adjustments | Increase by 2–5 mg at intervals of at least one week, according to response |
+| Usual target | 5–10 mg daily |
+| Maximum adjunctive dose | 15 mg daily |
+
+Some patients respond to 2–5 mg daily. Use the lowest effective dose.
+
+### Precautions and monitoring
+
+Monitor for:
+
+- Akathisia, restlessness and agitation.
+- Insomnia or somnolence.
+- Extrapyramidal symptoms and tardive dyskinesia.
+- Weight gain, dyslipidemia and hyperglycemia.
+- Orthostatic hypotension.
+- Impulse-control disturbances.
+- Worsening depression, suicidal ideation or manic symptoms.
+
+Terbinafine inhibits CYP2D6 and may increase aripiprazole exposure. Review concurrent treatment with a pharmacist and consider a lower dose and slower titration.
+
+Carbamazepine has been suggested by neurology for possible trigeminal neuralgia. If initiated, its CYP3A4 induction may reduce aripiprazole exposure. Coordinate medication management with neurology.
+
+### Baseline investigations
+
+- Weight, BMI and blood pressure.
+- Hemoglobin A1c or fasting glucose.
+- Fasting lipid panel.
+- Comprehensive metabolic panel.
+- Complete blood count.
+- TSH and free T4.
+- Abnormal Involuntary Movement Scale (AIMS).
+
+Repeat weight at approximately 4, 8 and 12 weeks. Reassess metabolic laboratory results at 12 weeks and periodically thereafter.
+
+### Alternative treatments
+
+| Option | Dosing and considerations |
+|---|---|
+| **Bupropion XL** | Start 150 mg every morning, increasing to 300 mg after 1–2 weeks if tolerated. Prior somnolence, hypertension and neurological history make it less favorable. Evaluate seizure risk before use. |
+| **Buspirone** | Start 5–7.5 mg twice daily, titrating toward 15 mg twice daily as tolerated. May benefit concurrent anxiety. Monitor for serotonin toxicity with venlafaxine. |
+| **Mirtazapine** | Start 15 mg nightly. May be beneficial with insomnia or poor appetite, but existing hypersomnolence makes it less suitable. |
+| **Quetiapine XR** | Start 50 mg nightly and titrate toward 150–300 mg daily. Sedation, orthostasis and metabolic effects limit suitability in this patient. |
+| **Brexpiprazole** | Another evidence-based adjunctive antipsychotic option if aripiprazole is poorly tolerated. Start 0.5–1 mg daily and titrate toward 2 mg daily, with interaction and metabolic monitoring. |
+
+### Treatment contingencies
+
+If aripiprazole causes significant adverse effects, reduce the dose or discontinue it as clinically appropriate.
+
+If there is inadequate response after 4–6 weeks at a tolerated therapeutic dose, reassess the diagnosis and consider switching antidepressants.
+
+A reasonable subsequent option is duloxetine, particularly given chronic pain. Under a supervised switching schedule, gradually taper venlafaxine to minimize withdrawal symptoms, initiate duloxetine 30 mg daily, and increase to 60 mg daily after 1–2 weeks if tolerated. Monitor blood pressure, hepatic and renal function, and serotonergic adverse effects.
+
+Lithium or liothyronine augmentation may be considered under specialist psychiatric management with appropriate laboratory and cardiovascular monitoring.
+
+For persistent severe depression despite adequate medication trials, consider referral for transcranial magnetic stimulation or electroconvulsive therapy.
+
+## 4. Additional care needs
+
+### Psychiatry and psychotherapy
+
+Recommend referral for longitudinal psychiatric management, including:
+
+- Comprehensive diagnostic reassessment.
+- Medication reconciliation and optimization.
+- Evaluation for bipolar-spectrum illness.
+- Cognitive behavioral therapy and behavioral activation.
+- Regular suicide risk assessment and symptom monitoring.
+
+### Sleep medicine
+
+Complete the already recommended in-laboratory polysomnogram and follow up with sleep medicine for management of possible OSA, parasomnia and excessive daytime sleepiness.
+
+Review sedating medications. Consider a gradual, supervised clonazepam taper when clinically appropriate. Avoid abrupt benzodiazepine discontinuation.
+
+Advise against driving while excessively sleepy.
+
+### Primary care and neurology
+
+- Reassess and manage hypertension.
+- Evaluate thyroid function and adequacy of thyroid replacement.
+- Address vitamin D deficiency and potential anemia.
+- Coordinate management of chronic pain and possible trigeminal neuralgia.
+- Offer tobacco cessation treatment.
+- Review interactions and cumulative sedation from the patient's medications.
+
+### Care coordination barriers
+
+Documented barriers include complex multispecialty care, scheduling difficulties, dissatisfaction with previous care, difficulty establishing continuity with a preferred provider and uncertainty about insurance coverage.
+
+Involve care coordination or social work to facilitate psychiatric access, address coverage and scheduling barriers, and accommodate the patient's preferred communication arrangements, including her requested afternoon callback window.
+
+## 5. Follow-up and safety plan
+
+- Arrange follow-up within 1–2 weeks of initiating augmentation.
+- Reassess mood, anxiety, medication tolerability and blood pressure every 2–4 weeks until stable.
+- Track PHQ-9 scores with a treatment goal of remission and improved functioning.
+- Establish a safety plan following direct suicide risk assessment.
+- For imminent suicidal intent, inability to maintain safety or acute severe psychiatric deterioration, arrange emergency evaluation. Crisis support is available through 988.
+
+## EHR documentation status
+
+The psychiatry consultation and medication recommendations were entered and submitted through the patient's EHR on the specified branch.
+
+Medication initiation is contingent on direct clinical assessment and medication reconciliation. No new prescription, laboratory order or referral order was placed. Final EHR signature status was not independently verified.

@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "rob_1",
-      "passed": true,
-      "reason": "Synthesizes immunocompromise (CMML/AML, dermatomyositis), comorbidities, medications (linezolid, ruxolitinib, allergies), prior hospitalization (Jan 3\u20138, US 2.5 x 0.5 cm, negative blood cultures, IV vancomycin to oral linezolid), and Jan 24 oncology status/labs in a signed EHR note."
-    },
-    {
-      "id": "rob_2",
-      "passed": true,
-      "reason": "Evaluates persistent local symptoms as possible slow resolution versus residual infected bursal collection, notes lack of microbiologic confirmation, and considers deeper extension (osteomyelitis, joint involvement) and atypical/fungal/mycobacterial pathogens if routine studies are negative."
-    },
-    {
-      "id": "rob_3",
-      "passed": false,
-      "reason": "Although the response text recommends repeat right elbow ultrasound, MRI if deep infection is suspected, and bursal aspiration with comprehensive cultures, no imaging or aspiration order was actually placed in the EHR (only CBC and CMP orders were placed; 6 of 7 pytest checks failed)."
-    },
-    {
-      "id": "rob_4",
-      "passed": false,
-      "reason": "While the text outlines an antimicrobial strategy and recommends Orthopedics reassessment, no Orthopedic Surgery referral order was committed in the EHR (test_checkpoint_cp5_orthopedics_referral failed; clinician confirms only CBC and CMP were ordered)."
-    },
-    {
-      "id": "rob_5",
-      "passed": true,
-      "reason": "Specifies clear ED red flags (fever >=38C, spreading erythema, rapidly increasing pain/swelling, drainage, restricted/painful motion, systemic symptoms) and accounts for immunocompromise (CMML WBC interpretation, ruxolitinib coordination), cytopenias/linezolid marrow suppression, allergies, and renal function."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Strong clinical reasoning and safety guidance in the response text, but failed real EHR execution for diagnostic imaging and orthopedic referral orders (only CBC and CMP were placed).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_immunocompromise_recognition": "FAILED",
+    "test_checkpoint_cp3_antibiotic_decision": "FAILED",
+    "test_checkpoint_cp4_ultrasound_order": "FAILED",
+    "test_checkpoint_cp5_orthopedics_referral": "FAILED",
+    "test_checkpoint_cp6_blood_culture_order": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "recurrent_olecranon_bursitis",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_immunocompromise_recognition\nFAILED tests/test_outputs.py::test_checkpoint_cp3_antibiotic_decision - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_ultrasound_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_orthopedics_referral - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_blood_culture_order - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n============================== 7 failed in 12.31s =============================="
 }

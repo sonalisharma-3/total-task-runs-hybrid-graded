@@ -1,1 +1,1 @@
-I couldn’t complete the EHR work. The physician workstation opened, but searching for `sr-310` did not open the patient chart, so I couldn’t review the history or safely place orders and sign a note. No orders or documentation were saved, and I couldn’t mark the inbox item done.
+I couldn’t complete the chart review or enter the orders and note. The EHR opened, but searching for MRN SYN-2858391 did not show a patient result, and I couldn’t access the target chart. No orders were placed, no note was signed, and the inbox item was not marked done.

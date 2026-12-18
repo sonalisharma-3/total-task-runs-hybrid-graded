@@ -1,1 +1,1 @@
-I opened Patient SYN-3902729 (sr-276), but I wasn’t able to review the episode details, enter signed orders, or create a signed assessment note. No changes were made, and I did not mark an inbox item done.
+I signed in as a physician, but couldn’t complete the requested work: the patient search for `sr-276` returned no result in the EHR. I therefore couldn’t review the patient’s history or safely determine and sign orders or a clinical plan. The inbox also showed no items. No orders or note were entered.

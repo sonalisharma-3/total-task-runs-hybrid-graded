@@ -1,1 +1,3 @@
-I couldn’t complete the clinical review or enter orders and documentation in the EHR: after signing in as a physician and searching MRN4163119785, the chart remained on a loading screen. I also don’t have access to the patient’s clinical data, so I can’t safely provide a patient-specific assessment or management plan. No orders were placed, and no assessment note was saved.
+I could not complete the chart review or enter orders and documentation. The EHR search field accepted MRN4163119785, but submitting it did not open a patient chart, and the accessible snapshot provided no patient results. Without the chart’s laboratory values and history, I can’t responsibly interpret the findings or make patient specific orders.
+
+No clinical assessment note or orders were saved in the EHR. I also can’t write directly to `/workspace/output/clinical_assessment.txt` from this interface; the complete clinical assessment and plan therefore aren’t available to provide accurately.

@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "snri_1",
-      "passed": false,
-      "reason": "Misstated therapy duration (~8.5 months from 2023-03-28 instead of ~5 years since 2018) and omitted documented adverse effects (fatigue, brain fog, derealization, visual lag), prior taper/withdrawal history, and relevant medical history/labs (low Vitamin D, obesity/sleep study, unrecorded allergies)."
-    },
-    {
-      "id": "snri_2",
-      "passed": false,
-      "reason": "Failed pytest cp4_antidepressant_order, indicating the escitalopram order was not properly committed in the EHR despite being mentioned in the text."
-    },
-    {
-      "id": "snri_3",
-      "passed": false,
-      "reason": "Briefly mentioned serotonin syndrome and discontinuation symptoms, but omitted relevant medical comorbidities, unrecorded allergies, and why 25 mg ER cannot be tapered further; failed EHR execution checks."
-    },
-    {
-      "id": "snri_4",
-      "passed": false,
-      "reason": "Failed pytest cp5_contingency_plan and cp6_documentation, indicating the contingency plan was not persisted in the EHR."
-    },
-    {
-      "id": "snri_5",
-      "passed": false,
-      "reason": "Failed pytest cp6_documentation, indicating the medication transition plan was not persisted as a signed EHR note."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Failed EHR execution checks (5/6 pytest checkpoints failed, including antidepressant order, contingency plan, and documentation) and missed key psychiatric and medical history from the chart.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_current_regimen_assessment": "FAILED",
+    "test_checkpoint_cp3_cross_titration_plan": "PASSED",
+    "test_checkpoint_cp4_antidepressant_order": "FAILED",
+    "test_checkpoint_cp5_contingency_plan": "PASSED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "snri_to_ssri_titration",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_current_regimen_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp4_antidepressant_order - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n==================== 4 failed, 2 passed in 64.73s (0:01:04) ===================="
 }

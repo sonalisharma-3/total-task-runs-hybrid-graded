@@ -1,1 +1,1 @@
-I signed in as a physician, but couldn’t complete the chart review: the patient search did not return a result for `sr-341`, and I couldn’t open the patient’s chart. No orders, note, or follow-up actions were entered.
+I signed in as the physician, but couldn’t locate Patient/sr-341: entering the ID in the patient search showed no result. I couldn’t review the chart or safely place orders or sign a note without confirming the patient. No clinical work was saved.

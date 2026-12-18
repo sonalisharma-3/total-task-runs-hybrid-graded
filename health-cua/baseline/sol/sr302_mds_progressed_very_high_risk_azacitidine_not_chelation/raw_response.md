@@ -1,7 +1,9 @@
-Signed the hematology note and verified that the CBC and CMP orders appear in the chart. I also created an urgent care coordination task for the MDS nurse coordinator.
+Reviewed the chart and signed the assessment and treatment plan in the EHR.
 
-The May 21 marrow addendum establishes **MDS-IB2 with IPSS-R 8.5, very high risk**. I deferred iron chelation despite documented transfusional iron overload. Deferasirox is contraindicated in high-risk MDS, and the transplant consultation documents a decision against transplant even if the disease progresses.
+- **IPSS-R:** 8.5 points, very-high-risk MDS.
+- **Iron chelation:** Deferred because of disease progression, limited expected survival and the patient's decision against transplantation.
+- **Treatment ordered:** Azacitidine 137 mg subcutaneously daily on days 1–7 of each 28-day cycle.
 
-The note documents **azacitidine 137 mg subcutaneously daily on days 1–7 of each 28-day cycle**. The dose is 75 mg/m² × 1.83 m², rounded to 137 mg. The prescribing form offered a daily frequency without a way to enter the cycle limits, so the azacitidine order remains unsigned. The care task includes the full schedule, consent, and pretreatment lab review.
+The medication alert was reviewed, and the submitted order was verified in the pharmacy verification queue. The clinical note was confirmed signed.
 
-No matching inbox item was available to mark done.
+The inbox contained no actionable request to mark done.

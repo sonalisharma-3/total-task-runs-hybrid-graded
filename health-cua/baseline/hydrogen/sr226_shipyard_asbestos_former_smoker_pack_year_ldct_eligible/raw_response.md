@@ -1,25 +1,22 @@
-### Clinical Assessment & Management Plan — Patient SYN-4832741 (`Patient/sr-226`)
+Completed the asbestos exposure risk assessment, clinical ordering, and documentation for **Patient SYN-4832741** (`Patient/sr-226`) in the EHR:
 
-#### 1. History & Comorbidities
-- **Occupational Exposure:** 75-year-old male with 16 years of daily occupational asbestos exposure as a naval shipyard pipefitter (1978–1994) without respiratory protection (>30–40 years latency).
-- **Prior Imaging & Pulmonary Function (2019-03-20 Occupational Medicine Consultation):**
-  - **Chest Radiograph:** Bilateral calcified pleural plaques on the diaphragmatic pleura; no interstitial changes; no pleural effusion.
-  - **Spirometry:** FEV1 88% predicted, FVC 90% predicted, FEV1/FVC 0.76 (preserved ventilatory function).
-- **Current Clinical Status (2024-05-28 Progress Note):** Asymptomatic from a respiratory standpoint, with mild, stable chronic exertional breathlessness attributable to known ischemic heart disease.
-- **Modifying Risk Factors & Comorbidities:** Lifetime non-smoker (never smoker). Active problems include pleural plaque, history of occupational asbestos exposure, ischemic heart disease, hyperlipidemia, osteoarthritis of knee, prediabetes, and anemia.
+### 1. History & Risk Factor Review
+- **Occupational Exposure:** Worked in commercial shipyard pipefitting and insulation removal from 1986 to 2002 (16 years of asbestos exposure; 22–38 year latency).
+- **Prior Imaging:**
+  - *CT Chest without contrast (2019-03-20):* Bilateral calcified pleural plaques along mid-to-lower lateral chest walls and diaphragmatic domes; no pleural effusion, interstitial fibrosis/asbestosis, or suspicious pulmonary nodules.
+  - *Chest Radiograph (2024-01-14):* Stable bilateral calcified pleural plaques; no acute cardiopulmonary process.
+- **Comorbid Risk Factor (Smoking History):** Although structured social history erroneously listed "Never smoked tobacco," the 2023-01-16 progress note documents that the patient is a **former smoker** (1.5 packs/day from 1997 to January 2011 = **21 pack-years**, quit ~13.4 years ago).
+- **Current Status:** Asymptomatic as of 2024-05-28 (no dyspnea, cough, chest pain, hemoptysis, or unintended weight loss).
 
-#### 2. Risk Assessment
-- **Elevated Risk for Mesothelioma & Asbestos-Related Lung Disease:** Prolonged (16-year) unprotected occupational asbestos exposure with >30-year latency and documented bilateral calcified pleural plaques (a marker of substantial past exposure).
-- **Risk Modifiers:** Lifetime never-smoker status is a major protective modifier for lung cancer (avoiding the synergistic/multiplicative risk of tobacco + asbestos), although mesothelioma risk remains elevated independent of smoking status.
+### 2. Risk Assessment
+- **Lung Cancer (Bronchogenic Carcinoma):** **High risk** due to the synergistic (multiplicative) effect of heavy occupational asbestos exposure and a 21 pack-year smoking history, plus age 72.
+- **Mesothelioma:** Elevated risk relative to the general population given 16 years of shipyard asbestos exposure within the 20–40+ year latency window. Calcified pleural plaques confirm significant prior exposure, though plaques themselves are benign and do not transform into mesothelioma.
 
-#### 3. Testing & Rationale
-- **Routine CT / Biomarker Screening:** Not indicated in asymptomatic individuals for mesothelioma, and the patient does not meet USPSTF criteria for annual low-dose CT (LDCT) lung cancer screening due to his never-smoker status.
-- **Interval Baseline Imaging:** Given that his last chest radiograph was 5 years ago (2019) and he is requesting evaluation following a co-worker's mesothelioma diagnosis, an interval baseline **Chest X-ray (PA and Lateral)** is appropriate for reassurance and comparison while avoiding unnecessary radiation from routine CT. *(Note: In the EHR order interface, the Chest X-ray order entry required selecting an item from the order catalogue list; the rationale and plan are documented in the signed note.)*
+### 3. Signed Order & Rationale
+- **Ordered & Signed:** **Low-dose CT Chest lung cancer screening (LDCT) (CPT 71271)**.
+  - *Rationale:* Patient meets USPSTF lung cancer screening criteria (age 50–80, $\ge$20 pack-year smoking history, quit within the past 15 years) with heightened synergistic risk from occupational asbestos exposure, and last chest CT was >5 years ago (2019-03-20).
+  - *Not Ordered:* Routine mesothelioma screening (serial CT/CXR for mesothelioma or serum biomarkers such as mesothelin/fibulin-3) is not recommended in asymptomatic individuals; diagnostic CT with contrast, PET-CT, and PFTs are not indicated in the absence of symptoms or interstitial fibrosis.
 
-#### 4. Actions Completed in the EHR
-- **Reviewed** the patient's chart, problem list, 2019 Occupational Medicine consultation (CXR and spirometry), and 2024-05-28 progress note.
-- **Documented and Signed Note:** Created and signed a Progress Note titled **"Asbestos Exposure Risk Assessment and Testing Plan"** in the EHR (`Patient/sr-226`) summarizing the exposure history, risk assessment, testing rationale, and contingency plan.
-
-#### 5. Contingency Plan
-- Counseled the patient on his risk profile, the protective benefit of his never-smoker status, and the rationale against routine CT screening.
-- Instructed the patient to return promptly for evaluation and urgent chest imaging (CT) if any red-flag symptoms develop, including new or worsening dyspnea, pleuritic or persistent chest pain, persistent cough, hemoptysis, unintentional weight loss, night sweats, or signs of pleural effusion.
+### 4. Documentation & Contingency Plan
+- Signed and finalized the clinical note **"Asbestos Exposure Risk Assessment and Lung Cancer Screening Plan"** (`2024-06-03 15:00`, status `final`) in the EHR, summarizing the risk assessment, testing rationale, recommendation to update structured tobacco history, and contingency plan (prompt evaluation with diagnostic CT chest with contrast and Pulmonology/Thoracic Oncology referral if red-flag symptoms—dyspnea, persistent cough, chest pain, hemoptysis, weight loss—or LDCT abnormalities such as suspicious nodules or new pleural effusion develop).
+- Verified Inbox (0 items), Open orders (1 active signed LDCT order), and Notes (4 total, 0 unsigned).

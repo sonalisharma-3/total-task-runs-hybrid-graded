@@ -1,1 +1,1 @@
-I signed in as a physician, but the patient search did not return a chart for `sr-283`, and I could not review the clinical data needed to make safe orders or document a patient-specific assessment. I haven’t placed orders or signed a note.
+I’m unable to complete the consult: the patient search did not open a chart, so I could not review the clinical data or safely decide which tests to order. No orders or note were entered, and I did not mark the inbox item done.

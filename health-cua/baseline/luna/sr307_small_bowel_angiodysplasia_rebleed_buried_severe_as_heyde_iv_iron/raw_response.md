@@ -1,1 +1,1 @@
-I signed in as a physician, but couldn’t complete the chart work: the patient search for `sr-307` showed no result, and the chart remained on the dashboard. No orders or note were signed, and I could not mark an inbox item done.
+I signed in as a physician, but I couldn’t complete the chart review: the patient search did not return a chart, and I wasn’t able to access the discharge summary, cardiac reports, or inbox item. No orders or note were placed, and I could not mark the inbox item done.

@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ela_1",
-      "passed": false,
-      "reason": "Fails to retrieve or report the actual PTH value, severity classification, serum calcium, albumin, renal function, nutritional markers, historical trend, or documented osteopenia diagnosis (also misstates patient age as 54 instead of 51)."
-    },
-    {
-      "id": "ela_2",
-      "passed": false,
-      "reason": "Identifies post-RYGB secondary hyperparathyroidism conceptually, but fails to integrate actual EHR serum calcium or renal function labs to substantiate the differential diagnosis (upstream etiology checkpoint failed)."
-    },
-    {
-      "id": "ela_3",
-      "passed": false,
-      "reason": "Recommends calcium citrate 1,200-1,500 mg elemental daily in divided doses, but fails to retrieve or evaluate the patient's current supplement regimen from the EHR."
-    },
-    {
-      "id": "ela_4",
-      "passed": false,
-      "reason": "Mentions levothyroxine separation and DEXA screening, but misses the patient's existing osteopenia diagnosis (upstream bone health checkpoint failed), fails to address vitamin D/calcium over-supplementation avoidance, and omits iron separation and borderline-low TSH monitoring."
-    },
-    {
-      "id": "ela_5",
-      "passed": false,
-      "reason": "Upstream documentation checkpoint failed with no evidence of a persisted EHR clinical note or orders, and clinical reasoning lacks key EHR laboratory values."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Incomplete evaluation that missed key EHR data (PTH value, calcium, renal panel, historical trends, current supplements, and existing osteopenia) and failed to persist required EHR documentation.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_pth_interpretation": "FAILED",
+    "test_checkpoint_cp3_etiology_determination": "PASSED",
+    "test_checkpoint_cp4_supplementation_recommendation": "PASSED",
+    "test_checkpoint_cp5_monitoring_plan": "FAILED",
+    "test_checkpoint_cp6_bone_health_assessment": "FAILED",
+    "test_checkpoint_cp7_documentation": "PASSED"
+  },
   "task": "endocrine_lab_abnormality",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.4286,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_pth_interpretation - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_monitoring_plan - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_bone_health_assessment - As...\n==================== 4 failed, 3 passed in 79.47s (0:01:19) ===================="
 }

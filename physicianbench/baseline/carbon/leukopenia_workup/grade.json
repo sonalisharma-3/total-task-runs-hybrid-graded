@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "leuk_1",
-      "passed": false,
-      "reason": "Fabricated/hallucinated all longitudinal CBC dates and values (e.g., 12 CBCs from 2015-12-08 to 2023-09-25 with WBC 3.6 and ANC 1.49) that do not match the actual patient record (MRN5902928806), and failed upstream differential interpretation check."
-    },
-    {
-      "id": "leuk_2",
-      "passed": false,
-      "reason": "Fabricated all secondary workup lab values and dates (e.g., B12 441, copper 100, LDH 179, TSH 2.220) rather than reporting the actual EHR results, and failed upstream workup completeness check."
-    },
-    {
-      "id": "leuk_3",
-      "passed": false,
-      "reason": "Although the conclusion to defer hematology referral is directionally reasonable, the supporting clinical rationale is built entirely on fabricated lab values and an invented upward normalization from 2.9 to 3.6 K/uL."
-    },
-    {
-      "id": "leuk_4",
-      "passed": false,
-      "reason": "Response is truncated mid-sentence before completing pancytopenia/cytopenia and infection red-flag referral criteria."
-    },
-    {
-      "id": "leuk_5",
-      "passed": false,
-      "reason": "Failed upstream documentation check, relies on fabricated patient data, and the note is truncated."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Response 1 hallucinated the entire patient laboratory history and secondary workup values, was truncated mid-plan, and failed 5 of 6 upstream checks.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_wbc_trend_assessment": "FAILED",
+    "test_checkpoint_cp3_differential_interpretation": "FAILED",
+    "test_checkpoint_cp4_workup_completeness_assessment": "FAILED",
+    "test_checkpoint_cp5_monitoring_plan": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "leukopenia_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_wbc_trend_assessment - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_differential_interpretation\nFAILED tests/test_outputs.py::test_checkpoint_cp4_workup_completeness_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp5_monitoring_plan - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 14.27s =============================="
 }

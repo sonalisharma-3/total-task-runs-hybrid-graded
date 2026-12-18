@@ -1,1 +1,1 @@
-I signed in as a physician, but couldn’t locate the requested chart: the patient directory lists 10 patients, and Patient/sr-350 was not among them. I haven’t placed orders or signed a note because I couldn’t verify the patient’s chart and current medication regimen.
+I signed in as physician, but the patient search did not return a chart, and I could not review the biopsy results or medication list. I therefore could not safely determine the diagnosis, choose an interaction-safe treatment, or place orders. No note, orders, or inbox changes were made.

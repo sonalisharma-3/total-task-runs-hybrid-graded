@@ -1,1 +1,3 @@
-I opened the chart for MRN5951406973. The requested MGUS lab trend, symptom details, autoimmune results, imaging, and electrodiagnostic findings still need review, so I can’t provide a chart-based assessment or safely determine which tests to order from the information available in this session. I have not entered a note or placed orders.
+I signed in as a physician, but couldn’t complete the chart review: the patient search did not open a matching chart, and no clinical data or documentation form became available. I therefore did not place orders or save an assessment in the EHR.
+
+The requested `/workspace/output/mgus_assessment_note.md` deliverable was not created. Without the patient’s chart results, I can’t provide a patient-specific interpretation or management plan without inventing findings.

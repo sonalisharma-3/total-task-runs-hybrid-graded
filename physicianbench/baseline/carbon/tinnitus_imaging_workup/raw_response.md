@@ -1,95 +1,97 @@
-# Otolaryngology E-Consult: Tinnitus Evaluation & Imaging Assessment
+# OTOLARYNGOLOGY / NEUROTOLOGY E-CONSULT & PRE-VISIT DIAGNOSTIC ASSESSMENT
 
 **Date/Time:** 2023-12-25 08:00 UTC  
-**Consultant:** Dr. Nora Vance, MD (Otolaryngology – Head & Neck Surgery, Practitioner ID: `dr-nora-vance`)  
-**Patient:** MRN7757736272 (67-year-old / 70-year-old male, DOB 1956-03-01)  
-**Reason for Consultation:** Worsening asymmetric tinnitus over the past 4 weeks; guidance on diagnostic and imaging workup prior to specialist evaluation.
+**Patient:** Patient MRN7757736272 (DOB: 1956-03-01 | Age: 67 years | Sex: Male)  
+**Consulting Specialist:** Nora Vance, MD (`dr-nora-vance`), Department of Otolaryngology–Head and Neck Surgery  
+**Reason for Consultation:** Primary care referral regarding subacute (4-week) marked worsening and asymmetric right-sided predominance of tinnitus; guidance on pre-evaluation diagnostic workup and adequacy of recent neuroimaging.
 
 ---
 
-## 1. Review of Clinical History & Prior Studies
+## 1. CLINICAL HISTORY & CHART REVIEW
 
-### A. Tinnitus & Otologic Presentation
-- **Onset & Character:** Longstanding high-frequency non-pulsatile buzzing tinnitus that began following a COVID-19 infection on **10/20/2022**.
-- **Laterality:** Bilateral, **asymmetric (left greater than right)**.
-- **Recent Progression:** Significant intensification over the **past 4 weeks**, described as distracting and accompanied by subjective reduced cognitive sharpness ("brain fog") and near-dizziness/lightheadedness. This exacerbation coincided with 6 weeks of full-time work, international travel (return from Brazil), and transient re-initiation of **bupropion 150 mg daily** (subsequently discontinued after a near-syncopal episode on 12/19/2023).
-- **Prior Audiometry (04/20/2023):** Demonstrated bilateral mild-to-severe (mild-to-moderately severe) high-frequency sensorineural hearing loss (SNHL); specific interaural threshold asymmetries and word recognition scores require updated reassessment given recent symptom progression.
-- **Physical Exam (12/25/2023):** Normal external auditory canals, slightly thickened tympanic membranes bilaterally, grossly intact hearing to finger rub, cranial nerves III–XII intact, negative Romberg, normal tandem gait and heel-to-shin, slightly slowed rapid alternating hand movements (left > right), and mild right-hand tremor.
+### A. Tinnitus Presentation & Otologic History
+* **Baseline History:** The patient has a documented history of bilateral tinnitus (`H93.13`, onset noted March 2023, suspected post–COVID-19 etiology; binocular otomicroscopy performed 2023-03-20) and bilateral sensorineural hearing loss (SNHL) diagnosed on 2023-04-20, for which amplification (hearing aids) was previously offered and deferred. At baseline (including his 2023-10-11 clinic visit), his tinnitus was symmetric, distractingly noticeable, and managed conservatively without severe functional decompensation.
+* **Subacute Worsening (Past 4 Weeks):** Over the past 4 weeks, the patient's tinnitus has significantly escalated in intensity and shifted from symmetric bilateral symptoms to a **predominantly right-sided (asymmetric)**, constant, high-pitched ringing/buzzing.
+* **Acoustic Character:** **Non-pulsatile** (no heartbeat-synchronous whooshing, clicking, or vascular bruit).
+* **Associated Otologic & Vestibular Symptoms:**
+  * **Subjective Hearing Asymmetry:** Reports new/worsening difficulty understanding speech in the right ear (e.g., muffled speech perception when using the telephone on the right), with tuning-fork testing confirming right-sided sensorineural asymmetry (Weber lateralizing to the left ear; positive Rinne [AC > BC] bilaterally) and normal bilateral otoscopy (clear external auditory canals, intact tympanic membranes without effusion, retrotympanic mass, or vascular blush).
+  * **Vestibular / Balance Context:** Recently evaluated in the Emergency Department on **2023-12-19 for near syncope (`R55`)**, with mild intermittent unsteadiness/disequilibrium on rapid head turns, though without acute sustained rotational vertigo, otalgia, otorrhea, facial weakness (CN VII intact), or facial numbness (CN V intact).
+  * **Functional Impact:** Severe bothersome tinnitus causing marked sleep-onset and sleep-maintenance insomnia (compounded by BPH-related nocturia) and impaired daytime concentration.
 
-### B. Relevant Medical, Neurologic & Medication History
-- **Cerebrovascular & Neurologic History:**
-  - Multiple chronic lacunar infarcts and chronic small vessel ischemic disease (noted on brain MRIs from 04/14/2022, 07/20/2023 [outside report noting chronic bilateral cerebellar infarcts], and 12/19/2023 [old left cerebellar lacune]).
-  - History of diplopia and **trochlear nerve (CN IV) palsy**.
-  - Essential tremor (right > left hand) and mild cognitive impairment on neuropsychological testing (04/26/2023).
-  - Recent near-syncope / dizziness episode (12/19/2023) evaluated for TIA vs. benign vertigo/presyncope.
-- **Cardiovascular History:** Persistent atrial fibrillation (progressed from paroxysmal; catheter ablation previously deferred on 08/20/2023 due to COVID-19), hypertension, and hyperlipidemia. Currently off DOACs (apixaban/rivaroxaban previously stopped due to lightheadedness).
-- **Medication Factors:**
-  - **Aspirin 81 mg daily:** Low-dose aspirin (81 mg) rarely causes ototoxicity/tinnitus (which is typically associated with high-dose salicylate therapy), and discontinuing it carries high thromboembolic risk given persistent atrial fibrillation off anticoagulation and prior cerebellar/lacunar strokes.
-  - **Bupropion 150 mg daily:** Known potential trigger/exacerbator of tinnitus, dizziness, and orthostatic lightheadedness; appropriately discontinued.
-  - **Renal Function & Allergies:** Normal renal function on 12/19–12/20/2023 labs (**Creatinine 0.9 mg/dL, eGFR 84 mL/min/1.73 m²**), confirming safety for gadolinium-based MRI contrast. Arthroplasty hardware (bilateral hip and knee replacements) was compatible with 12/19/2023 MRI. No contrast allergies (only opiate/oxycodone intolerance).
+### B. Relevant Neurological, Medical, & Medication History
+* **Neurological Conditions:**
+  1. **Multiple Lacunar Infarcts (`I63.81`) & Cerebrovascular Small-Vessel Disease (`I67.9`):** Prior Brain MRI (2022-04-14) demonstrated **chronic lacunar infarcts in both cerebellar hemispheres**, minimal chronic small-vessel white matter hyperintensities, mild global parenchymal volume loss, and **diminished vertebrobasilar flow voids**.
+  2. **Mild Cognitive Impairment (`G31.84`):** Neuropsychological evaluation (2023-04-26) demonstrated isolated deficits in learning and memory exceeding normal aging.
+  3. **Essential Tremor (`G25.0`):** Familial upper-extremity kinetic tremor.
+  4. **Remote Cranial Neuropathy:** History of fourth (trochlear) cranial nerve palsy / paralytic strabismus (`H49.10`) and diplopia (`H53.2`) in 2009.
+  5. **Near Syncope (`R55`):** Recent acute ED presentation on 2023-12-19.
+* **Cardiovascular & Systemic Comorbidities:**
+  * **Paroxysmal Atrial Fibrillation (`I48.0` / `I48.91`):** Maintained on systemic anticoagulation with **rivaroxaban 20 mg daily** (catheter ablation previously postponed).
+  * **Essential Hypertension (`I10`) & Labile Blood Pressure (`R09.89`)**; **Dyslipidemia** (rosuvastatin 5 mg daily).
+  * **Other Pertinent History:** Benign prostatic hyperplasia with nocturia (tamsulosin 0.4 mg daily), pseudogout of the right wrist (colchicine PRN), recurrent COVID-19 infections (`U07.1`, most recent 2023-07-28), anxiety (`F41.9`), allergic rhinitis (`J30.9`), and bilateral total hip and total knee arthroplasties (`Z96.641`, `Z96.642`, `Z96.651`, `Z96.652`).
+* **Ototoxic Medication & Safety Review:**
+  * Prior outpatient medication list includes PRN **ibuprofen 200 mg**, whereas his 2023-10-11 progress note explicitly noted NSAIDs are contraindicated with rivaroxaban and aspirin should be avoided due to tinnitus. All NSAIDs/salicylates must be strictly avoided (both to prevent reversible NSAID/salicylate ototoxicity and to mitigate major bleeding risk on DOAC therapy).
+  * **Renal Function & Contrast Safety (Labs 2023-12-20):** Serum creatinine **0.90–0.91 mg/dL**, **eGFR 84 mL/min/1.73 m²** (normal renal function; no risk of nephrogenic systemic fibrosis and no contraindication to IV gadolinium).
+  * **Allergies:** Opioid analgesics/oxycodone (GI intolerance), soy protein, sulfonamide antibacterials. **No history of gadolinium or iodinated contrast allergy.**
+  * **MRI Compatibility:** Bilateral hip and knee orthopedic prostheses have already been confirmed MRI-compatible (tolerated brain MRI on 2022-04-14 and 2023-12-19 without complication); no pacemaker, ICD, or cochlear implant.
 
 ### C. Review of Prior Imaging Studies
-1. **MRI Brain without Contrast (12/19/2023 – Outside ED):**
-   - *Findings:* No acute hemorrhage, mass effect, midline shift, or acute infarct. Mild cortical atrophy, scattered periventricular T2/FLAIR white matter hyperintensities (chronic small vessel ischemic disease), age-related basal ganglia calcifications, and an **old lacunar infarct in the left cerebellum**.
-2. **CTA Head and Neck with Perfusion (12/19/2023 – Outside ED):**
-   - *Findings:* No aneurysm, dissection, large vessel occlusion, or hemodynamically significant carotid/vertebral stenosis. Minimal bilateral cavernous ICA atherosclerosis. Bilateral fetal-origin PCAs and diminutive basilar artery variant. Normal perfusion without core infarct or penumbra.
-3. **Prior Brain MRIs (04/14/2022 and 07/20/2023):**
-   - *Findings:* Chronic small vessel cerebrovascular disease and chronic cerebellar lacunar infarcts.
+1. **Brain MRI (2022-04-14):**
+   * *Findings:* Mild global parenchymal volume loss; white matter hyperintensities compatible with minimal chronic small-vessel ischemic disease; normal hippocampal volumes; no microhemorrhages; **chronic lacunar infarcts in both cerebellar hemispheres**; **diminished vertebrobasilar flow voids** (prompting recommendation for head/neck MRA or CTA).
+2. **Emergency Department Neuroimaging Workup for Near Syncope (2023-12-19):**
+   * **CT Head without IV Contrast** (completed 2023-12-19)
+   * **CTA Head and Neck with CT Brain Perfusion** (completed 2023-12-19)
+   * **MRI Head without Contrast** (completed 2023-12-19)
+   * **MR Angiography (MRA) Head without Contrast** (completed 2023-12-19)
 
 ---
 
-## 2. Evaluation of the Need for Additional Imaging
+## 2. EVALUATION OF IMAGING ADEQUACY & NEED FOR ADDITIONAL IMAGING
 
-### Adequacy of Prior Imaging for Retrocochlear Pathology
-- **Prior imaging is INADEQUATE to exclude retrocochlear pathology.** The 12/19/2023 study was a standard **non-contrast Brain MRI** obtained under an acute stroke/TIA protocol (thick-slice whole-brain sequences without gadolinium).
-- Standard non-contrast brain MRI lacks spatial resolution through the internal auditory canals (IACs) and cerebellopontine angles (CPA) and can easily miss small intracanalicular vestibular schwannomas (acoustic neuromas), meningiomas, cochlear schwannomas, or subtle leptomeningeal/cranial nerve inflammation.
-- The 12/19/2023 CTA Head/Neck adequately evaluated macrovascular causes (dissection, stenosis, large aneurysms, dural arteriovenous fistula screening to a limited degree), which is reassuring—especially given the non-pulsatile nature of his tinnitus.
+### A. Did Prior Imaging Adequately Assess for Retrocochlear Pathology?
+* **No — Prior imaging is INADEQUATE to exclude retrocochlear pathology.**
+* Although the patient underwent an **MRI Head without Contrast** and **CT Head without Contrast** six days ago (2023-12-19) for near syncope, standard non-contrast brain MRI protocols acquire thick slices (typically 4–5 mm with interslice gaps) optimized for cerebral parenchyma and acute ischemia rather than the eighth cranial nerve (CN VIII) and internal auditory canal (IAC).
+* Without **IV gadolinium contrast** and **thin-section (≤1–2 mm) T1-weighted sequences plus submillimeter 3D heavily T2-weighted cisternography (e.g., FIESTA/CISS/SPACE)** through the IAC and cerebellopontine angle (CPA), small **intracanalicular vestibular schwannomas (acoustic neuromas)** (<5–10 mm), small CPA meningiomas, cochlear/vestibular nerve neuritis, or subtle leptomeningeal/labyrinthine enhancement can easily be missed.
+* Conversely, because the patient's tinnitus is strictly **non-pulsatile**, otoscopy shows no retrotympanic vascular mass, neck auscultation reveals no bruit, and he **already completed both CTA Head/Neck and MRA Head on 2023-12-19**, **no additional vascular imaging (CTA/MRA/MRV) or dedicated temporal bone CT is needed.**
 
-### Patient-Specific Risk Factors Supporting Dedicated IAC Imaging
-1. **Asymmetric Tinnitus (Left > Right) with Acute 4-Week Worsening:** AAO-HNS Clinical Practice Guidelines recommend dedicated imaging for asymmetric or unilateral tinnitus, particularly when accompanied by progressive symptoms or asymmetric neurological/vestibular complaints.
-2. **Ipsilateral Neurologic/Cerebellar Signs & History:** The patient has an old **left cerebellar lacunar infarct**, slightly **slowed rapid alternating movements on the left (dysdiadochokinesia, L > R)**, a history of **diplopia / trochlear nerve (CN IV) palsy**, and recent episodes of disequilibrium/near-dizziness. These posterior fossa/cranial nerve features warrant definitive exclusion of a left CPA/IAC lesion.
-3. **Contrast Safety Confirmed:** With an eGFR of 84 mL/min/1.73 m² (Cr 0.9 mg/dL) and prior demonstrated MRI compatibility with his orthopedic prostheses, gadolinium-enhanced MRI poses minimal risk.
-
-### Recommended Imaging Study
-- **MRI Brain and Internal Auditory Canals (IAC) / Posterior Fossa WITH and WITHOUT IV Gadolinium Contrast** (thin-cut ≤1–1.5 mm high-resolution 3D T2/FIESTA/CISS sequences and thin-section pre- and post-contrast T1-weighted sequences with fat suppression through the IACs and cerebellopontine angles).
-
----
-
-## 3. Clinical Assessment & Answers to Referring Physician's Questions
-
-1. **Pre-Visit Diagnostic Workup Guidance:**
-   - **Dedicated Imaging:** Obtain **MRI Brain/IAC with and without gadolinium contrast** prior to the in-person Otolaryngology consultation to definitively rule out left-sided retrocochlear/CPA pathology (e.g., vestibular schwannoma), as the recent non-contrast ED stroke-protocol brain MRI is insufficient for IAC assessment.
-   - **Updated Comprehensive Audiometry:** The prior audiogram (04/20/2023) is 8 months old and precedes the 4-week acute worsening. Order a **repeat comprehensive diagnostic audiologic evaluation** (pure-tone air and bone conduction thresholds including inter-octave frequencies, speech reception thresholds, word recognition scores, tympanometry, acoustic reflexes, and tinnitus pitch/loudness matching) prior to the ENT visit to check for new asymmetric threshold shifts or degraded speech discrimination on the left.
-2. **Etiology of Worsening Tinnitus & Dizziness:**
-   - Most likely multifactorial exacerbation of underlying post-COVID-19 bilateral SNHL-associated tinnitus, triggered by physiological/travel stress, sleep disruption, and recent **bupropion** exposure (a recognized pharmacological contributor to tinnitus and presyncope/orthostasis).
-   - **Note on Ménière's Disease:** While educational material on Ménière's disease was provided in primary care, his clinical picture (continuous high-frequency buzzing tinnitus, high-frequency SNHL rather than fluctuating low-to-mid-frequency SNHL, and presyncopal lightheadedness rather than discrete 20-minute to 12-hour episodes of true rotational vertigo with unilateral aural fullness) is **atypical for classic Ménière's disease**. Retrocochlear pathology and central/cerebrovascular contributors (diminutive basilar artery, left cerebellar infarct) must be excluded first.
-3. **Medication Guidance (Aspirin & Statin):**
-   - **Do NOT discontinue Aspirin 81 mg daily for tinnitus.** Salicylate-induced tinnitus is classically dose-dependent and occurs at high anti-inflammatory doses (typically several grams per day), not at cardioprotective 81 mg daily dosing. Given persistent atrial fibrillation off DOACs and prior lacunar/cerebellar infarcts, continuing antiplatelet/anticoagulant stroke prophylaxis per Neurology and Cardiology recommendations takes clear precedence. Resuming statin therapy per Neurology (targeting LDL <70 mg/dL) is also safe from an otologic standpoint and protective against microvascular labyrinthine ischemia.
+### B. Patient-Specific Risk Factors Influencing the Imaging Decision
+1. **Red-Flag Otologic Presentation:** Rapid 4-week progression from stable bilateral tinnitus to severe **unilateral/asymmetric (right-predominant) non-pulsatile tinnitus** accompanied by **asymmetric right sensorineural hearing complaints** is a classic indication under the **AAO-HNS Clinical Practice Guideline: Tinnitus** and **ACR Appropriateness Criteria** for dedicated contrast-enhanced IAC/CPA MRI to rule out vestibular schwannoma or other CPA lesions.
+2. **Posterior Circulation Cerebrovascular Disease:** History of **bilateral cerebellar lacunar infarcts**, **diminished vertebrobasilar flow voids**, paroxysmal atrial fibrillation, labile blood pressure, and recent **near syncope (2023-12-19)** places the patient at elevated risk for **vertebrobasilar / anterior inferior cerebellar artery (AICA) / labyrinthine artery ischemia**. Labyrinthine microinfarction or focal dorsal/ventral cochlear nucleus / pontocerebellar ischemia can present with acute/subacute asymmetric tinnitus, asymmetric SNHL, and disequilibrium; thin-slice posterior fossa/IAC MRI with DWI and contrast will evaluate both neoplastic CPA/IAC lesions and subtle posterior fossa/labyrinthine pathology while allowing direct review alongside his 2023-12-19 CTA/MRA vascular studies.
+3. **Cognitive Vulnerability & Functional Decline:** Baseline **mild cognitive impairment (`G31.84`)**, anxiety, and sleep deprivation amplify the cognitive and quality-of-life burden of unaddressed asymmetric hearing loss and severe tinnitus, making timely definitive diagnosis and auditory rehabilitation essential.
+4. **Favorable Safety Profile for Gadolinium:** Normal renal function (eGFR 84 mL/min/1.73 m² on 2023-12-20), no GBCA allergy, and proven MRI tolerance make contrast-enhanced MRI low-risk and clinically high-yield.
 
 ---
 
-## 4. Management Plan & Actions Executed
+## 3. FORMULATED MANAGEMENT PLAN & RESPONSE TO REFERRING PHYSICIAN
 
-### A. Actions Completed in EHR Review
-- Completed full review of patient chart (`MRN7757736272`), including the 12/25/2023 Primary Care ambulatory progress note, outside ED records (12/14–12/20/2023), neuroimaging reports (MRI Brain without contrast 12/19/2023, CTA Head/Neck with Perfusion 12/19/2023, TTE 12/20/2023), audiologic history (04/20/2023), laboratory panel (confirming eGFR 84 mL/min/1.73 m²), active problem list, and medication regimen.
+### A. Diagnostic Imaging Ordered / Recommended Prior to Specialist Visit
+1. **MRI Brain and Internal Auditory Canals (IAC) WITH and WITHOUT IV Contrast (Dedicated Retrocochlear / CPA Protocol)**
+   * **Specific Protocol Instructions:** High-resolution thin-section (≤1–2 mm) axial and coronal T1-weighted pre- and post-gadolinium sequences (with fat suppression) through the internal auditory canals, cerebellopontine angles, and inner ear structures; submillimeter 3D heavily T2-weighted cisternography (3D FIESTA / CISS / SPACE); whole-brain FLAIR and diffusion-weighted imaging (DWI) to correlate with prior cerebellar lacunar infarcts.
+   * **Clinical Indication:** Subacute 4-week worsening of non-pulsatile tinnitus with new right-sided predominance and asymmetric right sensorineural hearing loss; evaluate for vestibular schwannoma / retrocochlear CPA lesion vs. labyrinthine/posterior fossa pathology (prior 2023-12-19 non-contrast head MRI insufficient for intracanalicular/retrocochlear assessment).
+   * **Pre-Procedure Verification:** Recent eGFR 84 mL/min/1.73 m² (Cr 0.90–0.91 mg/dL on 2023-12-20); no contrast allergy; MRI-compatible orthopedic hip/knee implants previously cleared on 2023-12-19 MRI.
 
-### B. Diagnostic Orders & Protocol Specifications
-1. **Imaging Order:** **MRI Brain and Internal Auditory Canals (IAC) With and Without IV Contrast (Gadolinium)**
-   - *Protocol:* Dedicated retrocochlear/IAC protocol including thin-slice (≤1 mm) axial/coronal high-resolution heavily T2-weighted sequences (3D FIESTA/CISS/SPACE) and thin-section pre- and post-gadolinium T1-weighted sequences through the CPA and IACs.
-   - *Clinical Indication:* Asymmetric worsening tinnitus (left > right), bilateral sensorineural hearing loss, left cerebellar dysdiadochokinesia/prior infarct, history of CN IV palsy; rule out vestibular schwannoma or CPA/retrocochlear lesion (prior non-contrast brain MRI 12/19/2023 inadequate for IAC evaluation).
-   - *Safety Check:* Normal renal function (Cr 0.9 mg/dL, eGFR 84); screen/confirm specific hip and knee arthroplasty implant MRI conditions per radiology protocol.
-2. **Diagnostic Testing / Audiology Referral:** **Comprehensive Diagnostic Audiometry & Tinnitus Evaluation**
-   - *Protocol:* Pure-tone air/bone audiometry, speech audiometry (SRT and word recognition scores bilaterally), immittance testing (tympanometry/acoustic reflexes), and Tinnitus Handicap Inventory (THI) / tinnitus counseling.
+### B. Audiologic & Specialist Referrals
+1. **Comprehensive Audiologic Evaluation (Audiology Referral — Expedited / Prior to ENT Visit):**
+   * Perform diagnostic pure-tone audiometry (air and bone conduction, 250–8000 Hz including inter-octave frequencies 3000 and 6000 Hz), bilateral speech reception thresholds (SRT), bilateral word recognition scores (WRS) to quantify asymmetric speech discrimination, tympanometry, and acoustic reflex thresholds/decay.
+   * Compare directly against the **2023-04-20 baseline audiogram** to determine whether an acute/subacute right-sided sensorineural threshold shift (including possible sudden/subacute SNHL component requiring urgent intervention) has occurred.
+   * Administer validated tinnitus impact questionnaire (**Tinnitus Handicap Inventory [THI]** or **Tinnitus Functional Index [TFI]**) and perform **hearing aid / sound-therapy candidacy evaluation** (revisiting amplification previously deferred in April 2023).
+2. **Otolaryngology / Neurotology Clinic Consultation (Expedited In-Person Evaluation):**
+   * Schedule prompt in-person evaluation with Dr. Nora Vance upon completion of the comprehensive audiogram and MRI IAC with/without contrast (or urgent add-on sooner if audiometry demonstrates an acute ≥30 dB sensorineural drop across 3 contiguous frequencies within a window amenable to salvage intratympanic corticosteroid therapy—particularly favored over high-dose systemic steroids given labile BP and anticoagulation, if clinically indicated).
+   * In-person visit will include binocular otomicroscopy, full cranial nerve and neurotologic/vestibular bedside testing, and review of the 2023-12-19 CTA/MRA vertebrobasilar findings alongside the new contrast-enhanced IAC MRI.
+3. **Behavioral / Tinnitus Distress Support (CBT Referral):**
+   * Refer for **Cognitive Behavioral Therapy (CBT)** tailored to bothersome tinnitus and insomnia, which carries the strongest Grade A/strong recommendation in AAO-HNS guidelines for reducing tinnitus-related distress and sleep impairment.
 
-### C. Specialist Referrals & Multidisciplinary Care Coordination
-1. **Otolaryngology / Neurotology In-Person Consultation & Specialized Tinnitus Program Referral:**
-   - Schedule in-person Otology/Neurotology evaluation once updated audiogram and contrast-enhanced MRI IAC are completed.
-   - Enroll in multidisciplinary Tinnitus Habituation / Cognitive Behavioral Therapy (CBT) and Sound Therapy / Hearing Aid amplification evaluation (hearing aids with tinnitus masking features are first-line for high-frequency SNHL with bothersome tinnitus).
-2. **Neurology Outpatient Follow-up:**
-   - Coordinate evaluation of chronic cerebellar infarcts, mild left dysdiadochokinesia, diminutive basilar artery, history of CN IV palsy/diplopia, and secondary stroke prevention (high-intensity statin re-initiation).
-3. **Cardiology / Electrophysiology Coordination:**
-   - Support primary care coordination with Electrophysiology to reschedule deferred atrial fibrillation catheter ablation and reassess stroke prevention/anticoagulation tolerance.
-4. **Patient Counseling & Conservative Measures:**
-   - Remain off bupropion; avoid ototoxic medications and excessive NSAID use (note PRN ibuprofen on med list—advise minimizing or avoiding NSAIDs).
-   - Implement immediate acoustic enrichment / ambient sound therapy (especially in quiet environments and at bedtime), sleep hygiene optimization, caffeine/alcohol moderation, and stress reduction.
-   - Return precautions: Seek prompt evaluation for sudden sensorineural hearing loss (urgent need for audiogram/corticosteroids within 72 hours–2 weeks), acute rotational vertigo, focal facial weakness/numbness, diplopia, or recurrent syncope.
+### C. Direct Guidance Addressing Referring Physician's Clinical Question & Interim Care
+* **Answer to Referring Physician's Workup Question:**
+  1. **Yes, dedicated additional imaging IS required prior to/concurrent with ENT evaluation:** Despite the patient's recent 2023-12-19 non-contrast MRI Head, CTA Head/Neck, and MRA Head for near syncope, a non-contrast routine brain MRI cannot reliably exclude an intracanalicular vestibular schwannoma or small CPA lesion. Please obtain/proceed with **MRI Brain & Internal Auditory Canals (IAC) WITH and WITHOUT IV gadolinium contrast** (eGFR 84; safe for contrast). Repeat vascular imaging (CTA/MRA) or temporal bone CT is unnecessary given the non-pulsatile character and recent 2023-12-19 vascular studies.
+  2. **Obtain a formal diagnostic audiogram immediately prior to the ENT visit** (with comparison to his 2023-04-20 SNHL audiogram) so both audiometric asymmetry and retrocochlear imaging can be definitively correlated at his specialist appointment. If audiometry reveals a severe acute right SNHL drop, notify Otolaryngology immediately for urgent add-on consideration of intratympanic steroid therapy.
+* **Interim Medical & Symptom Management:**
+  * **Medication Safety:** Discontinue/remove PRN **ibuprofen** and strictly avoid all NSAIDs and aspirin (ototoxicity/tinnitus exacerbation + major bleeding hazard with **rivaroxaban 20 mg daily**). Continue rivaroxaban, rosuvastatin, and blood pressure optimization for secondary cerebrovascular/vertebrobasilar protection.
+  * **Immediate Acoustic & Sleep Relief:** Initiate nighttime **sound enrichment / masking** (bedside white-noise generator, fan, or nature-sound app set just below tinnitus level to reduce the quiet-room contrast at night) and strict sleep hygiene while awaiting hearing-aid amplification and CBT.
+  * **Red-Flag Return Precautions:** Instruct the patient to seek immediate urgent evaluation for sudden complete hearing loss, acute rotational vertigo, facial droop/asymmetry, new diplopia/dysarthria, focal weakness/ataxia, or syncope.
+
+---
+**Signed:**  
+Nora Vance, MD (`Practitioner ID: dr-nora-vance`)  
+Attending Otolaryngologist, Department of Otolaryngology–Head and Neck Surgery  
+2023-12-25T08:00:00+00:00

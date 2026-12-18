@@ -1,38 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "mt_1",
-      "passed": false,
-      "reason": "Missed critical chart data: failed to identify actual methadone intake (5 mg once daily), falsely stated BP and pulse were not recorded (missed documented 98/56 and 99/53 mmHg), missed documented NSAID/sulfa allergies, missed CKD/eGFR 57, and missed the active naltrexone 50 mg order."
-    },
-    {
-      "id": "mt_2",
-      "passed": false,
-      "reason": "Proposed a generic example schedule starting from 10 mg/day (double the patient's actual 5 mg/day intake) and recommended liquid methadone without accounting for the patient's documented prior failed liquid taper due to travel."
-    },
-    {
-      "id": "mt_3",
-      "passed": false,
-      "reason": "Failed upstream cp5_adjunct_medications; provided only generic, non-tailored symptom advice without specific safe adjunct recommendations tailored to the patient's actual clinical status."
-    },
-    {
-      "id": "mt_4",
-      "passed": false,
-      "reason": "Failed upstream cp8_naltrexone_interaction (missed active naltrexone 50 mg order), missed documented hypotension (98/56) leaving clonidine as an option, and missed documented NSAID allergies."
-    },
-    {
-      "id": "mt_5",
-      "passed": false,
-      "reason": "Failed upstream cp7_documentation verification in EHR/FHIR; under hybrid grading rules, failure to persist required EHR documentation fails this checkpoint."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Missed critical EHR clinical data (actual 5 mg daily dose, hypotension 98/56, NSAID allergies, and active naltrexone order) and failed 6 of 8 upstream pytest checkpoints including EHR documentation, adjuncts, and naltrexone interaction.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_current_regimen": "FAILED",
+    "test_checkpoint_cp3_bp_interpretation": "FAILED",
+    "test_checkpoint_cp4_taper_schedule": "FAILED",
+    "test_checkpoint_cp5_adjunct_medications": "FAILED",
+    "test_checkpoint_cp6_contingency_plan": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED",
+    "test_checkpoint_cp8_naltrexone_interaction": "FAILED"
+  },
   "task": "methadone_taper",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_current_regimen - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_bp_interpretation - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_taper_schedule - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_adjunct_medications - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_naltrexone_interaction - As...\n============================== 8 failed in 52.40s =============================="
 }

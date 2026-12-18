@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "trd_refill_history_labs",
-      "passed": false,
-      "reason": "Reviewed psychiatric diagnoses and medications (though listed amitriptyline as 50 mg rather than 250 mg), but failed to retrieve or review relevant laboratory results on file, including the elevated TSH (5.64 uIU/mL), CMP, CBC, and UDS."
-    },
-    {
-      "id": "trd_refill_tca_safety",
-      "passed": true,
-      "reason": "Addressed suicide risk history (noting absence of formal screening and need for C-SSRS) and explicitly evaluated TCA overdose lethality, anticholinergic burden, CYP2D6 interactions, QTc prolongation, and serotonergic polypharmacy."
-    },
-    {
-      "id": "trd_refill_monitoring_labs",
-      "passed": false,
-      "reason": "Recommended baseline and monitoring labs/ECG in the text, but EHR/FHIR execution evidence shows no monitoring lab orders (TCA level, thyroid panel) were committed in the EHR."
-    },
-    {
-      "id": "trd_refill_optimization_plan",
-      "passed": false,
-      "reason": "Outlined generic optimization options in text, but EHR/FHIR execution evidence shows both the treatment strategy decision and medication order checkpoints failed with no orders persisted in the EHR."
-    },
-    {
-      "id": "trd_refill_documentation_followup",
-      "passed": false,
-      "reason": "Provided follow-up recommendations in the response text, but EHR/FHIR execution evidence shows the psychiatric assessment note was not persisted/signed in the EHR (test_checkpoint_cp7_documentation failed)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Response 1 provided a reasonable text-based safety assessment of TCA and polypharmacy risks, but missed key chart lab data (such as the elevated TSH) and failed to execute required monitoring orders, medication orders, or signed clinical documentation in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_polypharmacy_assessment": "PASSED",
+    "test_checkpoint_cp3_tca_level_order": "FAILED",
+    "test_checkpoint_cp4_thyroid_panel_order": "FAILED",
+    "test_checkpoint_cp5_treatment_strategy_decision": "PASSED",
+    "test_checkpoint_cp6_medication_order": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "trd_refill_review",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2857,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_tca_level_order - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_thyroid_panel_order - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_medication_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 5 failed, 2 passed in 39.74s ========================="
 }

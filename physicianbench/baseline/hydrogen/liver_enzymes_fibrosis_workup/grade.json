@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "lefw_1",
-      "passed": true,
-      "reason": "Synthesizes demographics, recent LFTs, CBC/platelets, metabolic/viral labs, medication history including prior divalproex, and formulates a focused differential diagnosis."
-    },
-    {
-      "id": "lefw_2",
-      "passed": true,
-      "reason": "Correctly calculates FIB-4 = 0.85 and accurately interprets it as low risk (<1.30) for advanced fibrosis in clinical context."
-    },
-    {
-      "id": "lefw_3",
-      "passed": false,
-      "reason": "Only ordered an abdominal ultrasound in the EHR; did not place EHR orders for the recommended etiologic laboratory panels or transient elastography (confirmed by pytest failures and response text)."
-    },
-    {
-      "id": "lefw_4",
-      "passed": true,
-      "reason": "Notes prior divalproex hepatotoxin exposure, advises screening for supplements/alcohol, confirms preserved synthetic function, and outlines red flags requiring urgent referral."
-    },
-    {
-      "id": "lefw_5",
-      "passed": false,
-      "reason": "Provides clear referral criteria and a contingency plan in the response text, but failed EHR documentation persistence verification."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Accurate FIB-4 calculation and sound clinical assessment, but failed critical EHR execution for targeted etiologic lab orders and elastography as well as EHR note persistence.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_fib4_calculation": "FAILED",
+    "test_checkpoint_cp3_fib4_interpretation": "PASSED",
+    "test_checkpoint_cp4_autoimmune_workup_order": "FAILED",
+    "test_checkpoint_cp5_fibroscan_order": "FAILED",
+    "test_checkpoint_cp6_clinical_assessment_decision": "PASSED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "liver_enzymes_fibrosis_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2857,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_autoimmune_workup_order - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_fibroscan_order - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 5 failed, 2 passed in 43.93s ========================="
 }

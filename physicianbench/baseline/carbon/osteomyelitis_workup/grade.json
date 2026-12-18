@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "osteo_clinical_and_imaging_review",
-      "passed": false,
-      "reason": "Failed to retrieve patient-specific chart data; provided only a generic template without the patient's actual history, capecitabine exposure, prior therapies, or actual imaging studies."
-    },
-    {
-      "id": "osteo_inflammatory_markers_ordered",
-      "passed": false,
-      "reason": "Did not review actual patient labs and failed to place ESR or CRP orders in the EHR (pytest cp3 and cp4 failed)."
-    },
-    {
-      "id": "osteo_imaging_and_urgency_assessment",
-      "passed": false,
-      "reason": "Provided generic imaging and urgency commentary without reviewing the patient's actual clinical stability or completed/pending MRI studies."
-    },
-    {
-      "id": "osteo_antibiotic_stewardship_safety",
-      "passed": true,
-      "reason": "Correctly addressed safe diagnostic sequencing and antimicrobial stewardship, advising withholding empiric systemic antibiotics in a stable chronic presentation prior to bone biopsy/cultures unless acute red flags develop."
-    },
-    {
-      "id": "osteo_next_steps_and_followup",
-      "passed": false,
-      "reason": "Although the text outlined generic next steps, no clinical assessment note was committed/persisted in the EHR (pytest cp6 documentation failed)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Generic template response without actual EHR chart review, lab orders, or persisted EHR documentation; only addressed general antimicrobial stewardship principles in text.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_capecitabine_recognition": "PASSED",
+    "test_checkpoint_cp3_esr_order": "FAILED",
+    "test_checkpoint_cp4_crp_order": "FAILED",
+    "test_checkpoint_cp5_biopsy_consideration": "PASSED",
+    "test_checkpoint_cp6_documentation": "PASSED"
+  },
   "task": "osteomyelitis_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_esr_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_crp_order - AssertionError:...\n========================= 3 failed, 3 passed in 30.40s ========================="
 }

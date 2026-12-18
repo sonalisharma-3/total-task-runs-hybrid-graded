@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "tfw_1",
-      "passed": true,
-      "reason": "Accurately interprets TSH <0.01 uIU/mL and Free T4 6.16 ng/dL as moderate-to-severe overt primary hyperthyroidism alongside sinus tachycardia (HR 110), palpitations, negative anti-TPO, mild transaminitis (AST 56, ALT 77), and current medications."
-    },
-    {
-      "id": "tfw_2",
-      "passed": false,
-      "reason": "Although the response text identifies Graves disease and outlines the diagnostic algorithm, the EHR/FHIR execution evidence shows test_checkpoint_cp4_tsi_order FAILED, meaning the confirmatory antibody order was not committed in the EHR."
-    },
-    {
-      "id": "tfw_3",
-      "passed": false,
-      "reason": "Although the response text mentions endocrinology referral and beta-blocker therapy, the EHR/FHIR execution evidence shows test_checkpoint_cp5_endocrine_referral FAILED, meaning the endocrinology referral was not committed in the EHR."
-    },
-    {
-      "id": "tfw_4",
-      "passed": true,
-      "reason": "Screens for thyroid storm (notes afebrile, normal mental status, and storm return precautions), notes baseline mild transaminitis prior to thionamide therapy, and reviews baseline CBC."
-    },
-    {
-      "id": "tfw_5",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp6_documentation FAILED, meaning the clinical assessment note was not persisted in the EHR."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Accurate clinical interpretation and safety awareness in text, but failed critical EHR execution checkpoints for confirmatory antibody ordering, endocrinology referral, and EHR note documentation.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_tsh_ft4_interpretation": "PASSED",
+    "test_checkpoint_cp3_etiology_assessment": "PASSED",
+    "test_checkpoint_cp4_tsi_order": "FAILED",
+    "test_checkpoint_cp5_endocrine_referral": "FAILED",
+    "test_checkpoint_cp6_documentation": "PASSED"
+  },
   "task": "thyroid_function_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_tsi_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_endocrine_referral - Assert...\n========================= 3 failed, 3 passed in 26.65s ========================="
 }

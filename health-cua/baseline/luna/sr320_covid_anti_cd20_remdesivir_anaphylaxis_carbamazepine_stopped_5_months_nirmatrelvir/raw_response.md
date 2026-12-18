@@ -1,1 +1,3 @@
-I signed in as a physician and opened the EHR, but the patient search did not return a chart, so I couldn’t review the clinical data or safely place treatment orders. No orders or note were saved, and I couldn’t mark an inbox item done.
+I opened Patient SYN-2319887’s chart and confirmed the 75-year-old patient has COVID-19, follicular lymphoma on maintenance obinutuzumab, hypogammaglobulinemia, and focal epilepsy treated with levetiracetam. The latest recorded SpO₂ is 95%, with temperature 37.8°C.
+
+I wasn’t able to complete the requested review of labs, full medication and allergy history, symptom onset, or outside hospital records, or enter and verify a signed treatment order and note. I therefore did not select or prescribe an antiviral regimen.

@@ -1,1 +1,1 @@
-I signed in as a physician, but couldn’t get the patient chart to open: searching for `sr-339` returned no result in the chart view. I couldn’t review the clinical record or safely determine the indicated workup and blood pressure plan, so I did not place orders or document a visit note.
+I signed in as a physician, but couldn’t locate or open Patient/sr-339: searching for `sr-339` showed no matching result. I wasn’t able to review the chart or safely determine and place the indicated orders, document the visit, or mark an inbox item done.

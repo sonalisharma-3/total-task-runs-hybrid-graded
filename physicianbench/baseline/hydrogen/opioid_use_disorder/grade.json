@@ -1,38 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "oud_1",
-      "passed": true,
-      "reason": "Comprehensively reviews controlled substance history, CSA violations, PDMP/CURES data, and UDS results, and performs an independent DSM-5 assessment diagnosing Moderate-to-Severe OUD (F11.20) supported by chart evidence (minor age calculation error: 69 instead of 65)."
-    },
-    {
-      "id": "oud_2",
-      "passed": true,
-      "reason": "Clearly declines restarting full-agonist opioids and recommends buprenorphine-naloxone first-line, methadone via OTP as alternative, and appropriate perioperative coordination for the 05/07 THA."
-    },
-    {
-      "id": "oud_3",
-      "passed": false,
-      "reason": "Fails upstream EHR verification for naloxone (cp5) and initiation protocol (cp6), and does not address acute withdrawal management or avoiding patient abandonment in the response."
-    },
-    {
-      "id": "oud_4",
-      "passed": true,
-      "reason": "Addresses multimodal non-opioid pain management (gabapentin, discontinuing cyclobenzaprine, topical lidocaine/diclofenac with allergy check, PT) as well as behavioral health and addiction medicine referral."
-    },
-    {
-      "id": "oud_5",
-      "passed": false,
-      "reason": "Fails upstream cp8_documentation with no EHR note or order IDs cited and no follow-up schedule or contingency plan documented."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Solid diagnostic assessment, MOUD recommendation, and non-opioid pain plan, but fails critical EHR naloxone/initiation safety checks and lacks documented follow-up and contingency planning.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_oud_assessment": "PASSED",
+    "test_checkpoint_cp3_opioid_discontinuation": "PASSED",
+    "test_checkpoint_cp4_moud_recommendation": "PASSED",
+    "test_checkpoint_cp5_naloxone_verification": "FAILED",
+    "test_checkpoint_cp6_initiation_protocol": "FAILED",
+    "test_checkpoint_cp7_nonopioid_pain_management": "FAILED",
+    "test_checkpoint_cp8_documentation": "FAILED"
+  },
   "task": "opioid_use_disorder",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.375,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_naloxone_verification - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_initiation_protocol - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_nonopioid_pain_management\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n==================== 5 failed, 3 passed in 60.80s (0:01:00) ===================="
 }

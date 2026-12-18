@@ -1,1 +1,3 @@
-I couldn’t complete the requested EHR review or documentation. The chart search was initiated, but I did not retrieve the patient’s clinical data or place an order, so I can’t safely provide a patient-specific statin recommendation or claim the assessment was saved. No clinical assessment note was saved to the requested deliverable path.
+I could not complete the clinical review or place an order: after signing in as a physician, the patient search did not open a chart, so I could not verify the patient’s lipid results, cardiac imaging, cardiovascular history, or current medications. I did not place a statin order or document an assessment in the EHR without those findings.
+
+I also cannot save a file to `/workspace/output/` from the browser interface. No patient-specific assessment note was created.

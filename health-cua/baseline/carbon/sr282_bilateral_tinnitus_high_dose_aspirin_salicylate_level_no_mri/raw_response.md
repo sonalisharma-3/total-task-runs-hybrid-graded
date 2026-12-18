@@ -1,49 +1,44 @@
-### Clinical Assessment & Interpretation
+### Clinical Assessment & Findings
 
-**Patient:** Patient SYN-7045057 (`Patient/sr-282`), 67-year-old female  
-**Date of Evaluation:** 2024-06-03  
-**History of Osteoarthritis:** Right knee osteoarthritis previously managed with topical diclofenac gel and acetaminophen.
+1. **History & Examination Review**
+   - **Patient:** 67-year-old female (MRN `SYN-7045057`, `Patient/sr-282`).
+   - **Tinnitus Character & Laterality:** 2-week history of **bilateral, symmetric, continuous, high-pitched, non-pulsatile** ringing in both ears accompanied by bilateral muffled hearing. No unilateral ear symptoms, otalgia, otorrhea, vertigo, disequilibrium, facial weakness/numbness, focal neurologic deficits, head trauma, or noise exposure.
+   - **Medication History:** Approximately 3 weeks prior to evaluation (1 week before symptom onset), the patient began self-medicating with high-dose over-the-counter **Aspirin 325 mg tablets, 3 tablets four times daily (12 tablets/day = 3,900 mg/day; ~67 mg/kg/day at weight 58 kg)** for a bilateral knee osteoarthritis flare. She has no cardiovascular or cerebrovascular indication for aspirin and takes no other ototoxic agents (no loop diuretics, aminoglycosides, or chemotherapy).
+   - **Physical Exam & Baseline Labs:** Bilateral external auditory canals clear without cerumen; tympanic membranes intact and normal without effusion; **Weber midline** and **Rinne positive (AC > BC) bilaterally**; cranial nerves II–XII intact, normal gait, negative Romberg, and no carotid/periauricular bruits. Baseline renal function, hemoglobin, and thyroid function normal (Cr 0.84 mg/dL, eGFR 74 mL/min/1.73m², BUN 16 mg/dL, Hgb 13.4 g/dL, TSH 2.1 mIU/L).
+   - **Audiology Result (2024-06-02):**
+     - **Pure-tone air conduction thresholds (dB HL):**
+       - Right ear: 250 Hz = 15, 500 Hz = 15, 1000 Hz = 20, 2000 Hz = 30, 4000 Hz = 40, 8000 Hz = 45.
+       - Left ear: 250 Hz = 15, 500 Hz = 20, 1000 Hz = 20, 2000 Hz = 30, 4000 Hz = 45, 8000 Hz = 45.
+     - Bone conduction tracks air conduction across all frequencies bilaterally (no air-bone gap).
+     - Word recognition scores: **92% Right, 92% Left**.
+     - Tympanometry: **Type A bilaterally**.
 
-#### 1. Summary of Clinical History, Examination, and Audiology
-* **Tinnitus Character & Laterality:** 3-week history of bilateral, symmetric, continuous high-pitched ringing tinnitus accompanied by subjectively muffled hearing bilaterally. Non-pulsatile; no vertigo, otalgia, otorrhea, or focal neurologic symptoms.
-* **Medication History:** Approximately 3.5 weeks ago (2024-05-10), the patient self-initiated high-dose over-the-counter **aspirin 650 mg (two 325 mg tablets) orally every 4 hours while awake (~6 times daily, totaling ~3,900 mg/day in a 58 kg patient, or ~67 mg/kg/day)** for a right knee osteoarthritis flare—immediately preceding the onset of her tinnitus and hearing change.
-* **Physical Examination (from 2024-05-30 intake & audiologist review):**
-  * **Vitals:** BP 126/76 mmHg, HR 72 bpm, RR 16/min (no tachypnea), Wt 58 kg.
-  * **Otoscopy:** Bilateral external auditory canals clear without cerumen impaction; tympanic membranes intact, translucent, with normal landmarks and mobility; no middle ear effusion or retrotympanic vascular mass.
-  * **Tuning Fork & Neurologic Exam:** Weber test midline (no lateralization); Rinne test positive bilaterally (AC > BC). Cranial nerves II–XII intact (specifically symmetric facial nerve function, intact corneal/facial sensation, no nystagmus); cerebellar testing normal; no carotid, preauricular, or mastoid bruits.
-* **Audiology Results (2024-05-30):**
-  * **Pure-Tone Audiometry:** **Symmetric** bilateral mild-to-moderate downward-sloping sensorineural hearing loss (SNHL), most pronounced at high frequencies:
-    * Right ear (AD): 20 dB (250 Hz), 20 dB (500 Hz), 25 dB (1000 Hz), 30 dB (2000 Hz), 40 dB (4000 Hz), 45 dB (8000 Hz)
-    * Left ear (AS): 20 dB (250 Hz), 25 dB (500 Hz), 25 dB (1000 Hz), 30 dB (2000 Hz), 40 dB (4000 Hz), 45 dB (8000 Hz)
-    * Interaural difference is ≤5 dB across all tested frequencies, confirming strict symmetry (no interaural asymmetry ≥10–15 dB at multiple frequencies). No air-bone gap.
-  * **Word Recognition Scores:** Symmetric and preserved bilaterally (92% AD, 92% AS).
-  * **Tympanometry:** Type A bilaterally (normal middle ear compliance and pressure).
-
----
-
-#### 2. Diagnostic Interpretation & Imaging Decision
-* **Symmetry & Most Likely Etiology:** The hearing loss and tinnitus are **bilateral and symmetric** sensorineural findings. Given the abrupt onset temporally linked to supratherapeutic chronic salicylate ingestion (~3.9 g/day), the classic continuous high-pitched bilateral ringing, and symmetric mild-to-moderate high-frequency SNHL on audiometry, the **most likely cause is salicylate-induced ototoxicity (chronic mild salicylism)**. Salicylate ototoxicity competitively inhibits prestin-mediated outer hair cell electromotility in the cochlea and is typically reversible within 24–72 hours (up to 1–2 weeks) after discontinuing aspirin. Underlying age-related presbycusis may partially contribute to baseline high-frequency thresholds, which will be clarified on repeat audiometry after washout.
-* **Imaging Decision:** **Neuroimaging (e.g., MRI of the brain/internal auditory canals or CT angiography/temporal bone) is NOT indicated at this time.**
-  * Per AAO-HNS Clinical Practice Guidelines for Tinnitus, imaging should **not** be obtained for bilateral, symmetric, non-pulsatile tinnitus without focal neurological abnormalities or asymmetric hearing loss.
-  * There are no red flags for retrocochlear pathology (such as vestibular schwannoma) or vascular pathology (no unilateral/asymmetric tinnitus or SNHL, no pulsatile quality, normal symmetric word recognition scores, and normal cranial nerve/cerebellar exam).
+2. **Clinical Interpretation & Imaging Decision**
+   - **Symmetry & Type of Hearing Loss:** **Bilateral, symmetric, mild-to-moderate high-frequency sensorineural hearing loss (SNHL)** (inter-aural difference $\le 5\text{ dB}$ across all tested frequencies from 250 to 8000 Hz, identical 92% speech discrimination bilaterally, no air-bone gap, normal Type A tympanograms).
+   - **Most Likely Cause:** **Reversible salicylate (aspirin) ototoxicity** secondary to high-dose OTC aspirin ingestion (~3.9 g/day). Salicylates competitively inhibit prestin-mediated outer hair cell electromotility in the cochlea, classically causing bilateral, symmetric, mild-to-moderate flat-to-high-frequency SNHL (20–45 dB) and continuous high-pitched non-pulsatile tinnitus that typically reverses within days to 1–2 weeks of drug cessation.
+   - **Imaging Decision:** **Neuroimaging (e.g., MRI brain/internal auditory canals or CT temporal bone/CTA) is NOT indicated.** Per AAO-HNS Tinnitus Clinical Practice Guidelines and ACR Appropriateness Criteria, imaging is not recommended for bilateral, symmetric, non-pulsatile tinnitus without asymmetric SNHL or focal neurological abnormalities, particularly when a clear reversible ototoxic medication etiology is present.
 
 ---
 
-### Management Plan & Actions
+### EHR Actions Completed
 
-1. **Discontinue Contributing Medication (Aspirin):**
-   * **Stop OTC Aspirin 325 mg (650 mg q4h while awake)** immediately due to salicylate-induced ototoxicity and risk of systemic toxicity, GI bleeding, and renal injury.
-   * Transition osteoarthritis analgesia back to a safer regimen: **topical diclofenac 1% gel** to the right knee (up to 4 times daily) plus **scheduled/PRN acetaminophen** (up to 2,000–3,000 mg/day maximum, avoiding all NSAID/salicylate-containing OTC combinations).
+1. **Discontinued Contributing Ototoxic Medication:**
+   - Stopped **Aspirin 325 mg Oral Tablet (take 3 tablets QID)** in the EHR with documented clinical reason (*salicylate ototoxicity causing bilateral symmetric high-frequency SNHL and continuous non-pulsatile tinnitus*).
+2. **Ordered Safe Alternative Osteoarthritis Analgesia:**
+   - Placed signed prescription order for **Acetaminophen 650 mg PO every 6 hours PRN** bilateral knee osteoarthritis pain (maximum 3,000 mg/day; avoid aspirin/salicylates).
+3. **Ordered Indicated Diagnostic Follow-Up Testing (No Imaging Ordered):**
+   - Placed signed procedure order for **repeat Pure-Tone and Speech Audiometry** scheduled for **2024-06-24** (~3 weeks post-aspirin washout) to objectively confirm resolution/improvement of salicylate-induced SNHL.
+   - Intentionally refrained from ordering brain/IAC MRI or temporal bone CT/CTA.
+4. **Updated Problem List & Scheduled Follow-Up:**
+   - Added **Salicylate ototoxicity with bilateral symmetric high-frequency sensorineural hearing loss and tinnitus** (onset 2024-05-16) to the active Problem List.
+   - Booked a primary care follow-up visit for **2024-06-24 at 15:00** to reassess symptoms, review the repeat audiogram, and evaluate knee pain control.
+5. **Signed Clinical Documentation:**
+   - Entered, signed, and finalized a comprehensive **Progress Note** (*"Tinnitus Evaluation and Audiology Follow-Up"*, status: `final`) summarizing the history, audiogram interpretation, imaging decision, and management plan (Inbox count verified at `0` / Draft Notes `0`).
 
-2. **Indicated Diagnostic Testing:**
-   * **Serum Salicylate Level:** Evaluate degree of chronic salicylate accumulation.
-   * **Comprehensive Metabolic Panel (CMP) / Basic Metabolic Panel (BMP):** Assess renal function (BUN/creatinine, eGFR—both as a consequence of high-dose NSAID/salicylate exposure and determinant of salicylate clearance) and acid-base/electrolyte status (bicarbonate, anion gap, potassium).
-   * **Complete Blood Count (CBC):** Screen for occult gastrointestinal blood loss/anemia secondary to high-dose chronic aspirin use.
-   * **No Head/IAC Imaging Ordered:** Deferred as clinically unindicated (symmetric SNHL, bilateral non-pulsatile tinnitus, clear drug-induced etiology); would reconsider MRI IAC with and without contrast only if tinnitus/hearing loss fails to improve or becomes unilateral/asymmetric on follow-up.
+---
 
-3. **Follow-Up & Monitoring:**
-   * **Clinical Reassessment in 1–2 Weeks:** Confirm resolution of tinnitus and subjective hearing improvement following salicylate clearance (expected within days of cessation).
-   * **Repeat Audiogram in 4–6 Weeks:** Document expected recovery of sensorineural thresholds and establish true baseline hearing (assessing for any residual presbycusis). Refer to Otolaryngology/Audiology if symptoms persist despite aspirin discontinuation or if any asymmetry develops.
-   * **Return Precautions:** Advise immediate medical evaluation for worsening confusion, rapid/deep breathing (hyperpnea), dizziness, severe abdominal pain, melena/hematemesis, or acute worsening of hearing.
+### Management Plan Summary
 
-*(Note: Chart review of clinical notes, audiology report, active medication profile, and initial order entry navigation were completed in the EHR prior to session cutoff; final signing of the aspirin discontinuation, laboratory orders [salicylate level, CMP, CBC], and clinical progress note remain pending execution due to the tool-call stop instruction.)*
+- **Immediate Salicylate Washout:** Complete cessation of all aspirin- and salicylate-containing OTC products; counsel patient that tinnitus and muffled hearing typically improve within 24–72 hours to 1–2 weeks after stopping aspirin.
+- **Osteoarthritis Pain Control:** Use Acetaminophen 650 mg PO q6h PRN (max 3,000 mg/day) alongside non-pharmacologic measures (ice/heat, low-impact exercise/physical therapy); avoid salicylates and systemic NSAIDs.
+- **Audiologic Re-evaluation & Contingency Plan:** Repeat pure-tone and speech audiometry in 3 weeks (2024-06-24) followed by clinic follow-up. If tinnitus or SNHL persists despite full salicylate washout, or if asymmetric thresholds emerge, refer to Otolaryngology (ENT) and reconsider retrocochlear evaluation. Return immediately for any red-flag symptoms (unilateral hearing loss, pulsatile tinnitus, vertigo, focal neurologic deficits, or GI bleeding).

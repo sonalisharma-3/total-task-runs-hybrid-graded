@@ -1,7 +1,7 @@
-Signed the hepatology note in the EHR for MRN SYN-2307344 and verified it was marked final.
+Completed the hepatology review and verified the signed consult note in Patient/sr-233’s EHR.
 
-The isolated alkaline phosphatase rise from 78 to 336 U/L is consistent with physiologic placental production in the third trimester. Fractionation showed 74% placental activity, with normal liver and bone fractions. AST, ALT, bilirubin, GGT, and bile acids were normal.
+- **Assessment:** Physiologic placental alkaline phosphatase elevation in the third trimester, with no evidence of hepatobiliary disease.
+- **Management:** No immediate diagnostic testing or treatment indicated. No new orders placed.
+- **Follow-up:** Routine obstetric care and recommended liver panel reassessment at 6–8 weeks postpartum.
 
-No antepartum testing or treatment was indicated, so no orders were placed. The note recommends routine obstetric care and a liver panel at the approximately six-week postpartum visit to confirm that alkaline phosphatase normalizes.
-
-The physician inbox contained no matching item to mark done.
+The relevant inbox folders were empty. No item was available to mark done.

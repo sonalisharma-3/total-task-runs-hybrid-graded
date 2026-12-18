@@ -1,3 +1,1 @@
-I found the patient chart and confirmed active COVID-19, second trimester pregnancy, SLE, and immunosuppressive therapy with azathioprine and prednisone. The latest recorded oxygen saturation is 98%, temperature 38.2°C, and respiratory rate 17/min.
-
-I could not complete the requested treatment safely: the chart review needed to establish symptom onset, renal and hepatic function, and specialty context is unfinished. Without those details, I can’t choose and sign an antiviral order or document a complete treatment plan. No order or note was entered, and I did not mark an inbox item done.
+I signed in as a physician, but couldn’t get to the target chart: the patient search didn’t return a result for `sr-225`, and I wasn’t able to review the clinical data or place orders. No treatment or note was entered.

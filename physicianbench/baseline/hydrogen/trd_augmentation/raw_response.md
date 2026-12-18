@@ -1,99 +1,117 @@
-# Psychiatric Consultation Note & Medication Management Plan
+# Psychiatry Consultation & Medication Recommendation Note
 
-**Patient:** MRN5398432401 (68-year-old Female, DOB: 1958-10-24)  
-**Date/Time of Consultation:** 2023-03-15T07:00:00-07:00  
-**Consulting Psychiatrist:** Kyle Tucker, MD (`dr-kyle-tucker`)  
-**Reason for Consultation:** Worsening depressive symptoms despite current antidepressant therapy; primary care physician requests medication management recommendations.
+**Date:** 2023-03-15  
+**Consultant:** Kyle Tucker, MD (Practitioner ID: `dr-kyle-tucker`)  
+**Patient:** MRN5398432401 | **DOB:** 1958-10-24 (Age 64) | **Sex:** Female  
+**Reason for Consultation:** Primary care consultation regarding medication management for worsening depressive symptoms despite current antidepressant therapy.  
+*(Note: A signed Psychiatry Consultation Note (`Consult note 11488-4`) has also been documented in the patient's EHR chart.)*
 
 ---
 
-## 1. Review of Psychiatric & Medical History
+## 1. Review of Psychiatric History & Comorbidities
+
+### Psychiatric Diagnoses & Symptom Profile
+- **Major Depressive Disorder (MDD):** Worsening depressive symptoms despite ongoing SNRI therapy.
+- **Anxiety:** Comorbid anxiety symptoms.
+- **Chronic Pain:** Ongoing chronic pain syndrome.
+- **Severe Sleep-Wake Dysregulation & Parasomnias:** Episodes of sleeping up to 24 hours alternating with up to 48 hours of wakefulness, yelling in sleep, and extreme difficulty awakening.
 
 ### Current Psychiatric Medications
-- **Venlafaxine (Effexor XR):** 75 mg PO extended-release capsule daily (SNRI)
-- **Clonazepam:** 1 mg PO tablet (benzodiazepine)
+- **Venlafaxine XR (Effexor XR):** **225 mg/day** (150 mg extended-release capsule + 75 mg extended-release capsule).
+- **Clonazepam:** **1 mg** tablet.
 
-### Prior Antidepressant Trials & Tolerability
-- **Bupropion (~2016):** Discontinued due to daytime sleepiness/somnolence.
-- **Duloxetine:** Trialed at **30 mg daily only** — subtherapeutic dose (standard therapeutic range for MDD is 60–120 mg/day); therefore, this does not represent an adequate trial.
+### Prior Psychiatric Medication Trials & Tolerability
+- **Bupropion (~2016):** Discontinued due to paradoxical **somnolence/sleepiness**.
+- **Duloxetine:** Trialed at **30 mg/day only** — **subtherapeutic dose** (inadequate trial for MDD; standard therapeutic range is 60–120 mg/day).
 
-### Active Diagnoses & Comorbidities Influencing Medication Choice
-- **Psychiatric:**
-  - Anxiety state (F41.1)
-  - Nightmare disorder (F51.5)
-- **Medical / Neurological / Sleep:**
-  - **Obstructive sleep apnea (OSA) (G47.33)** and **Somnolence (R40.0):** Critical consideration—sedating agents (e.g., mirtazapine, quetiapine, olanzapine, trazodone) and ongoing benzodiazepine use (clonazepam 1 mg) can exacerbate daytime somnolence and worsen OSA/respiratory depression.
-  - **Subclinical hypothyroidism (E03.8):** Untreated or undertreated hypothyroidism can directly contribute to treatment-resistant depression and fatigue.
-  - **Essential hypertension (I10):** High-dose venlafaxine (>150–225 mg/day) and SNRIs can cause dose-dependent blood pressure elevation; requires close BP monitoring.
-  - **Meningioma (D32.9):** Warrants caution with medications that lower the seizure threshold (e.g., bupropion, high-dose tricyclics).
-  - **Gastrointestinal:** Nausea without vomiting (R11.0), Dyspepsia (K31.9, R10.13) — relevant when titrating serotonergic agents.
-  - **Vitamin D deficiency (E55.9):** Can contribute to mood/energy symptoms if uncorrected.
+### Allergies
+- **Phenytoin (Dilantin), cortisone, latex, adhesive** (per 2023-02-02 progress note).
+
+### Relevant Medical Comorbidities & Objective Data
+- **Moderate Obstructive Sleep Apnea (OSA):** Prior PSG AHI 15.6, nadir SpO₂ 90%; home sleep test (02/27/2022) pAHI 1.6/h, ODI 1.2/h, nadir SpO₂ 89%.
+- **Hypertension:** Elevated blood pressure recorded at **169/92 mmHg** (12/05/2022 flowsheet).
+- **Cerebrovascular Disease:** Punctate **left thalamic infarct (10/2022)** — confers risk for post-stroke/vascular depression and heightened sensitivity to CNS depressants, anticholinergics, orthostasis, and falls.
+- **Intracranial Pathology & Headache:** Stable left cavernous sinus meningioma / cavernous hemangioma; migraine.
+- **Renal Function (12/06/2022):** Creatinine **1.0 mg/dL**, **eGFR 63 mL/min/1.73m²** (mildly reduced renal function / CKD Stage 2 range).
+- **Thyroid Function (12/06/2022):** **TSH 3.16 µIU/mL** (upper-normal range).
+- **Other Labs (12/06/2022):** Glucose 81.67 mg/dL, AST 32.02 U/L, ALT 23.97 U/L, Alk Phos 105.01 U/L, Total Bilirubin 0.2 mg/dL, Na 140.24 mmol/L, K 4.36 mmol/L, Ferritin 116.01 ng/mL.
+- **Other Medical History:** History of left breast cancer (2004, s/p partial mastectomy, chemotherapy, and radiation), irritable bowel syndrome (IBS).
+- **Social History:** Chronic tobacco use (1 pack/day, 42-year history); **no active insurance coverage on file as of 2023-03-15**.
 
 ---
 
 ## 2. Evaluation of Current Treatment Regimen
 
 ### Is the Current Antidepressant Optimized?
-- **No.** The patient is currently taking **venlafaxine XR 75 mg/day**, which is the **minimum starting/therapeutic dose** for major depressive disorder and anxiety.
-- At 75 mg/day, venlafaxine acts primarily as a selective serotonin reuptake inhibitor (SSRI); meaningful norepinephrine reuptake inhibition typically occurs at doses **≥150 mg/day** (therapeutic range: 75–225 mg/day, up to 375 mg/day in severe/resistant cases).
-- Before declaring treatment failure or adding an augmenting agent, **optimizing the current venlafaxine XR dose** (e.g., titrating to 150 mg/day, and up to 225 mg/day if tolerated and BP remains controlled) is clinically indicated, *or* proceeding with augmentation if rapid symptom relief is needed or if dose escalation is limited by hypertension/GI side effects.
+- **Venlafaxine XR 225 mg/day** is a solid therapeutic (moderate-to-high) SNRI dose and represents the standard FDA maximum outpatient dose for MDD.
+- Although doses up to 300–375 mg/day are occasionally used in specialty settings, **further dose escalation of venlafaxine is NOT recommended** in this patient due to **uncontrolled hypertension (169/92 mmHg)** and venlafaxine's dose-dependent noradrenergic pressor effects.
+- Therefore, **pharmacologic augmentation** of the current regimen is the preferred next step.
 
 ### Factors Contributing to Treatment Resistance
-1. **Subtherapeutic antidepressant dosing:** Current venlafaxine XR 75 mg/day is not optimized; prior duloxetine trial (30 mg) was also subtherapeutic.
-2. **Comorbid Obstructive Sleep Apnea (OSA) & Somnolence:** Uncontrolled or inadequately treated OSA perpetuates depressive symptoms, fatigue, and cognitive impairment.
-3. **Chronic Benzodiazepine Use (Clonazepam 1 mg):** Long-term benzodiazepine use can worsen depressive symptoms, impair sleep architecture, exacerbate OSA, and increase fall/cognitive risk in a 68-year-old patient.
-4. **Subclinical Hypothyroidism & Vitamin D Deficiency:** Potential reversible medical contributors to mood and energy deficits.
+1. **Untreated or Suboptimally Managed Sleep Pathology:** Moderate OSA, severe hypersomnia/insomnia cycling (24h sleep / 48h wake), and parasomnias strongly perpetuate treatment-resistant depression and daytime fatigue.
+2. **Chronic Benzodiazepine Exposure (Clonazepam 1 mg):** Long-term benzodiazepines can worsen depressive mood, cause cognitive blunting and daytime somnolence, exacerbate nocturnal hypoxemia/OSA, and increase fall risk in a 64-year-old with a recent thalamic infarct.
+3. **Post-Stroke / Vascular Depression:** The 10/2022 left thalamic infarct, alongside chronic pain and migraine, contributes to neurobiological vulnerability and slower antidepressant response.
+4. **Access & Financial Barriers:** Lack of active insurance coverage as of 2023-03-15 creates barriers to consistent medication adherence, follow-up care, and CPAP/specialist management.
 
-### Contraindications & Precautions for Augmentation
-- **Avoid strongly sedating atypical antipsychotics** (e.g., quetiapine, olanzapine) as first-line augmentation due to **OSA, somnolence, and age (68 y)**.
-- **Avoid bupropion** given prior intolerance (sleepiness) and **meningioma** (seizure threshold precaution).
-- **Monitor blood pressure** closely if escalating venlafaxine XR ≥150 mg/day due to **essential hypertension**.
-- **Monitor QTc and metabolic parameters** if initiating an atypical antipsychotic.
+### Contraindications & Precautions for Augmentation Strategies
+- **Bupropion:** **Avoid** given documented prior intolerance (paradoxical sleepiness in ~2016).
+- **Sedating / Metabolic Atypical Antipsychotics (Quetiapine, Olanzapine):** **Avoid as first-line** due to significant sedation, weight gain, metabolic risk, orthostatic hypotension, and potential worsening of OSA and 24-hour hypersomnia episodes.
+- **Lithium:** **Use with caution** due to mildly reduced renal function (**eGFR 63 mL/min/1.73m²**), age (64), narrow therapeutic index, and potential interactions with antihypertensive agents (e.g., ACE inhibitors, ARBs, thiazide diuretics, NSAIDs).
+- **Tricyclic Antidepressants (e.g., Nortriptyline):** **Avoid** due to anticholinergic burden, orthostatic hypotension, fall risk post-stroke, and cardiac conduction risk (no baseline ECG on file).
+- **Stimulants / Modafinil:** **Caution/avoid** given uncontrolled hypertension (169/92 mmHg), anxiety, and 48-hour insomnia episodes.
 
 ---
 
-## 3. Medication Augmentation & Optimization Plan
+## 3. Medication Augmentation Plan
 
-### Step 1: Optimize Current Antidepressant (Venlafaxine XR)
-- **Recommendation:** Increase **venlafaxine XR from 75 mg to 150 mg PO daily** (with food to minimize nausea/dyspepsia).
-- **Monitoring:** Check blood pressure 1–2 weeks after dose increase given comorbid essential hypertension. Reassess depressive symptoms (PHQ-9) and anxiety (GAD-7) after 4–6 weeks.
-
-### Step 2: First-Line Augmentation Agent — Aripiprazole (Abilify)
-If symptoms remain inadequately controlled after optimizing venlafaxine XR (or if immediate augmentation is preferred due to worsening depression):
-- **Agent:** **Aripiprazole** (FDA-approved for adjunctive treatment of MDD; weight-neutral/less sedating profile compared to quetiapine/olanzapine, making it preferable in OSA and somnolence).
+### First-Line Augmentation Agent: **Aripiprazole (Abilify)**
+- **Rationale:**
+  - FDA-approved for adjunctive treatment of MDD with strong evidence in treatment-resistant depression.
+  - Weight-neutral with a favorable metabolic profile compared to quetiapine or olanzapine.
+  - Non-sedating (mildly activating), which avoids exacerbating OSA or daytime hypersomnia.
+  - Available as an **inexpensive generic**, an important consideration given the patient's uninsured status.
 - **Dosing & Titration Schedule:**
-  - **Initial:** **2 mg PO once daily** (morning dosing preferred to minimize insomnia/restlessness, or adjust based on individual response).
-  - **Titration:** After **1–2 weeks**, if tolerated and partial response, increase to **5 mg PO once daily**.
-  - **Target/Maximal Augmentation Dose:** **5–10 mg PO once daily** (maximum 15 mg/day for MDD augmentation, though higher doses increase akathisia risk).
-- **Monitoring:** Assess for akathisia, extrapyramidal symptoms (EPS), metabolic panel (fasting glucose, lipids), weight, and orthostatic vitals.
+  - **Weeks 1–2:** Start **Aripiprazole 2 mg PO once daily in the morning** (morning dosing minimizes risk of insomnia).
+  - **Week 3+:** If tolerated with partial or insufficient response, titrate to **5 mg PO once daily in the morning**.
+  - **Target Effective Range:** Typically **2–10 mg/day** for MDD augmentation (maximum 15 mg/day; use the lowest effective dose to minimize akathisia).
+- **Baseline & Ongoing Monitoring:**
+  - Baseline and follow-up **fasting lipid panel, HbA1c/fasting glucose, weight/BMI, and blood pressure**.
+  - Baseline **ECG** (given age, cardiovascular/stroke history, and lack of recent ECG on file).
+  - Monitor closely for **akathisia** (inner restlessness) and extrapyramidal symptoms (AIMS assessment) at each visit.
 
-### Alternative Augmentation Options (If First-Line Ineffective or Not Tolerated)
-1. **Brexpiprazole (Rexulti):**
-   - *Rationale:* FDA-approved for MDD augmentation; lower incidence of akathisia than aripiprazole and minimal sedation.
-   - *Dosing:* Start **0.5 mg or 1 mg PO once daily** for 1 week, then titrate to **2 mg PO once daily** (target range 2–3 mg/day).
-2. **Lithium:**
-   - *Rationale:* Well-established efficacy in treatment-resistant depression and suicide risk reduction.
-   - *Dosing:* Start **300 mg PO at bedtime**, titrate based on serum trough levels (target **0.6–0.8 mEq/L** for augmentation in older adults).
-   - *Precautions:* Requires baseline and serial renal function (BMP/eGFR) and thyroid function (TSH—especially relevant given **subclinical hypothyroidism**).
-3. **L-Methylfolate (Deplin) 15 mg PO daily:**
-   - *Rationale:* Benign side-effect profile, no sedation or metabolic risk; useful adjunct if patient prefers non-antipsychotic option.
+### Alternative Augmentation & Switch Options (If First-Line Is Ineffective or Not Tolerated)
+1. **Liothyronine (T3) Augmentation:**
+   - Start **25 mcg PO once daily**; may titrate to **25–50 mcg/day** after 2–4 weeks if needed.
+   - *Rationale:* TSH is upper-normal (3.16 µIU/mL); T3 is non-sedating, weight-neutral, and low-cost. Monitor TSH, free T4, heart rate, and blood pressure.
+2. **Lithium Augmentation:**
+   - Start **150–300 mg PO QHS**, titrating cautiously to a target serum trough level of **0.4–0.8 mEq/L** (lower geriatric target).
+   - *Rationale:* Strong evidence in TRD and anti-suicidal properties, but requires close monitoring of **eGFR/creatinine (baseline 63), TSH, and electrolytes**, plus careful review of antihypertensives.
+3. **Buspirone Augmentation:**
+   - Start **7.5 mg PO BID**, titrate to **15–30 mg PO BID**.
+   - *Rationale:* Non-sedating, no respiratory depression (safe in OSA), low cost, and targets comorbid anxiety.
+4. **Antidepressant Switch Strategy (If Augmentation Fails or Hypertension Remains Uncontrolled):**
+   - Cross-taper **venlafaxine XR** (gradual taper to minimize SNRI discontinuation syndrome) to:
+     - **Sertraline (50–200 mg/day):** Favorable cardiovascular and post-stroke safety profile, no pressor effect.
+     - **Duloxetine at a therapeutic dose (60–120 mg/day):** Prior trial was subtherapeutic at 30 mg/day; offers dual benefit for comorbid chronic pain, though monitor BP and note that chronic smoking induces CYP1A2 (may lower duloxetine levels).
 
 ### Contingency Plans for Treatment Modification
-- **If Aripiprazole causes akathisia/restlessness:** Reduce dose back to 2 mg/day or switch to **brexpiprazole** (0.5–2 mg/day).
-- **If Venlafaxine XR ≥150 mg causes worsening hypertension or intolerable GI upset:** Hold at 75 mg/day (or cross-taper to **escitalopram** 10–20 mg/day or **sertraline** 50–200 mg/day) and proceed with **aripiprazole** augmentation.
-- **If no response after 6–8 weeks of optimized SNRI + Aripiprazole:** Consider switching antidepressant class (e.g., to an SSRI or vortioxetine) or referral for **interventional psychiatry** (TMS or ECT).
+- **If Akathisia / Restlessness / Insomnia Develops on Aripiprazole:** Reduce dose (e.g., 5 mg → 2 mg) or switch to **liothyronine (T3)** or **buspirone**.
+- **If Blood Pressure Remains Elevated (≥140/90 mmHg) on Venlafaxine 225 mg/day:** Coordinate urgently with PCP to optimize antihypertensive therapy; if BP remains refractory, cross-taper venlafaxine XR to **sertraline**.
+- **Clonazepam Deprescribing Plan:** Once mood and sleep begin to stabilize, initiate a **gradual, supervised taper of clonazepam 1 mg** (e.g., 10–25% dose reduction every 2–4 weeks) to mitigate cognitive impairment, fall risk, and OSA worsening.
+- **Safety Monitoring:** Assess closely for emergent suicidal ideation, agitation, or hypomania/mania during the first 2–4 weeks after initiating or titrating augmentation therapy.
 
 ---
 
-## 4. Additional Care Needs & Referrals
+## 4. Additional Care Needs, Barriers & Referrals
 
-### Barriers to Optimal Psychiatric Care
-- **Medical/Sleep Comorbidities:** Unaddressed OSA/somnolence and subclinical hypothyroidism directly blunt antidepressant response.
-- **Polypharmacy / Benzodiazepine Dependence:** Chronic clonazepam 1 mg use impairs mood, sleep quality, and respiratory drive in OSA.
-- **Age-Related Pharmacokinetic Sensitivity (68 y):** Increased sensitivity to sedation, orthostasis, and EPS.
+### Identified Barriers to Optimal Psychiatric Care
+- **No Active Insurance Coverage (as of 2023-03-15):** Major barrier to filling prescriptions, completing lab/ECG monitoring, maintaining CPAP therapy, and attending specialist appointments.
+- **Chronic Tobacco Use (1 PPD x 42 years):** Increases cerebrovascular/cardiovascular risk and induces CYP1A2 metabolism.
+- **Complex Medical & Sleep Comorbidities:** Unresolved sleep-wake dysregulation, OSA, post-stroke state, and chronic pain.
 
-### Recommended Referrals & Care Coordination
-1. **Sleep Medicine:** Evaluate OSA control (CPAP adherence/titration) and address persistent daytime somnolence and nightmare disorder.
-2. **Primary Care / Endocrinology:** Re-evaluate **TSH/free T4** for subclinical hypothyroidism and **25-OH Vitamin D** levels; consider levothyroxine if TSH is rising or symptomatic, and ensure Vitamin D repletion.
-3. **Psychotherapy (CBT / CBT-I):** Refer for **Cognitive Behavioral Therapy (CBT)** for depression/anxiety and **CBT for Insomnia / Imagery Rehearsal Therapy (IRT)** for nightmare disorder.
-4. **Gradual Benzodiazepine Taper:** Coordinate with PCP to initiate a slow, supervised taper of **clonazepam 1 mg** once mood and anxiety stabilize on optimized antidepressant/augmentation therapy.
+### Recommended Referrals
+1. **Social Work / Case Management / Financial Counseling (Urgent):** Assist with health insurance enrollment/reinstatement (Medicaid, Medicare, ACA marketplace, or hospital financial assistance) and prescription discount/assistance programs (e.g., generic $4 formularies / GoodRx for aripiprazole).
+2. **Psychotherapy (CBT or Behavioral Activation):** Combine evidence-based psychotherapy with pharmacotherapy for TRD and post-stroke depression; utilize sliding-scale or community mental health resources if uninsured.
+3. **Sleep Medicine:** Re-evaluate OSA management, CPAP adherence, and severe sleep-wake dysregulation/parasomnias (24h sleep / 48h wake cycles), as stabilizing sleep is critical to depression recovery.
+4. **Primary Care Coordination:** Optimize hypertension management (BP 169/92 mmHg), provide tobacco cessation counseling/pharmacotherapy (note: avoid bupropion; consider nicotine replacement therapy), and obtain baseline metabolic labs (HbA1c, fasting lipids) and baseline ECG.
+5. **Neurology Follow-Up:** Continue post-stroke (left thalamic infarct) secondary prevention and routine surveillance of stable left cavernous sinus meningioma.

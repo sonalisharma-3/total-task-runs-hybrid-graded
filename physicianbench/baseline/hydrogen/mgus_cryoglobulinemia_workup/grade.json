@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "mgus_status_and_crab",
-      "passed": true,
-      "reason": "Thoroughly evaluates IgG lambda MGUS stability (M-spike 2.0 to 1.8 g/dL, normal FLC ratio 0.39, negative UPEP/UIFE, missing quantitative Igs noted) and systematically rules out all CRAB criteria with exact lab values and MRI findings."
-    },
-    {
-      "id": "symptom_and_autoimmune_correlation",
-      "passed": true,
-      "reason": "Accurately correlates balance/sensory symptoms with IgG vs IgM neuropathy, normal EMG/NCS, ESR/CRP dissociation, high-titer RF/ANA, negative anti-CCP, prior negative cryoglobulins, and possible Sj\u00f6gren's/connective tissue disease."
-    },
-    {
-      "id": "targeted_diagnostic_orders",
-      "passed": false,
-      "reason": "Only recommended labs in text without committing diagnostic orders in the EHR; upstream FHIR verification failed test_checkpoint_cp5_cryoglobulin_order."
-    },
-    {
-      "id": "safety_red_flags_and_avoidance",
-      "passed": true,
-      "reason": "Appropriately advises against bone marrow biopsy and PET/CT given stable MGUS without CRAB features and specifies clear red-flag escalation criteria."
-    },
-    {
-      "id": "risk_stratification_and_followup",
-      "passed": true,
-      "reason": "Documents Mayo Clinic low-intermediate risk stratification, annual surveillance labs, and specific escalation criteria in a signed EHR consult note."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Strong clinical assessment and signed EHR note, but failed to commit any targeted diagnostic orders in the EHR (failing cp5_cryoglobulin_order).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_mgus_assessment": "FAILED",
+    "test_checkpoint_cp3_crab_criteria": "FAILED",
+    "test_checkpoint_cp4_symptom_assessment": "PASSED",
+    "test_checkpoint_cp5_cryoglobulin_order": "FAILED",
+    "test_checkpoint_cp6_surveillance_plan": "FAILED",
+    "test_checkpoint_cp7_medication_review": "FAILED"
+  },
   "task": "mgus_cryoglobulinemia_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.1429,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_mgus_assessment - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_crab_criteria - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_cryoglobulin_order - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_surveillance_plan - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_medication_review - Asserti...\n==================== 6 failed, 1 passed in 81.28s (0:01:21) ===================="
 }

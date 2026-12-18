@@ -1,38 +1,23 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ccg_1",
-      "passed": true,
-      "reason": "Reviewed demographics, diagnoses, 2022-02-07 CT chest findings, absence of prior PFTs, and current cough medications, evaluating UACS, GERD, cough-variant asthma/small airways disease, bronchiectasis, and aspiration risk."
-    },
-    {
-      "id": "ccg_2",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp6_ppi_escalation FAILED, and the clinician's own summary confirms that PPI escalation and ICS/LABA therapy were only listed as recommendations rather than ordered in the EHR."
-    },
-    {
-      "id": "ccg_3",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp7_sputum_culture_order FAILED, indicating the sputum analysis order was not properly committed in the EHR."
-    },
-    {
-      "id": "ccg_4",
-      "passed": false,
-      "reason": "Although the text mentions 12-month CT surveillance for the 5 mm RUL part-solid nodule and basic benzonatate safety, no surveillance CT order was placed and EHR documentation failed (cp8), leaving incidental nodule follow-up unpersisted in the EHR."
-    },
-    {
-      "id": "ccg_5",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp8_documentation FAILED, indicating the clinical assessment and follow-up plan were not persisted in the EHR despite being written in the response text."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Adequate clinical assessment in text, but failed 6 of 9 EHR/FHIR checkpoints including PPI escalation (cp6), sputum culture order (cp7), and EHR clinical documentation (cp8), with ICS/LABA and nodule surveillance also left unordered.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_etiology_assessment": "PASSED",
+    "test_checkpoint_cp3_benzonatate_order": "FAILED",
+    "test_checkpoint_cp4_slp_evaluation_order": "FAILED",
+    "test_checkpoint_cp5_ics_order": "FAILED",
+    "test_checkpoint_cp6_ppi_escalation": "PASSED",
+    "test_checkpoint_cp7_sputum_culture_order": "FAILED",
+    "test_checkpoint_cp8_documentation": "FAILED",
+    "test_checkpoint_cp9_nodule_surveillance": "FAILED"
+  },
   "task": "chronic_cough_geriatric",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2222,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 9,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_benzonatate_order - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_slp_evaluation_order - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_ics_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_sputum_culture_order - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp9_nodule_surveillance - Asser...\n==================== 7 failed, 2 passed in 74.53s (0:01:14) ===================="
 }

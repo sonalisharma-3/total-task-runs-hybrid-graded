@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "lep_1",
-      "passed": true,
-      "reason": "Reviews pregnancy status, medical history, current medications, longitudinal LFT trends, and absence of prior hepatic imaging to build a pregnancy-aware differential covering DILI, MASLD, viral hepatitis, autoimmune/biliary disease, hyperemesis gravidarum, ICP, HELLP, and AFLP (minor omission of prior 2022 negative HCV Ab)."
-    },
-    {
-      "id": "lep_2",
-      "passed": true,
-      "reason": "Correctly calculates FIB-4 = 0.45 using paired Nov 2023 labs, interprets <1.30 as low risk for advanced fibrosis, and notes limitations in patients under 35 and during pregnancy."
-    },
-    {
-      "id": "lep_3",
-      "passed": false,
-      "reason": "Upstream FHIR/pytest execution evidence shows test_checkpoint_cp4_liver_ultrasound_order FAILED, indicating the required hepatic/abdominal ultrasound order was not actually committed/persisted in the EHR despite being claimed in the response text."
-    },
-    {
-      "id": "lep_4",
-      "passed": true,
-      "reason": "Accounts for pregnancy safety by selecting radiation-free ultrasound, recommending discontinuation of letrozole and avoiding amoxicillin-clavulanate if appropriate, and specifying obstetric/hepatic red flags including ICP, HELLP, and AFLP."
-    },
-    {
-      "id": "lep_5",
-      "passed": true,
-      "reason": "Provides a clear clinical assessment, workup rationale, 1\u20132 week follow-up plan with OB/MFM coordination, and explicit quantitative criteria for urgent hepatology/MFM escalation."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Clinically sound written assessment and accurate paired FIB-4 calculation (0.45), but fails critical diagnostic_workup checkpoint because the liver ultrasound order was not committed in the EHR per FHIR execution evidence.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_fib4_calculation": "FAILED",
+    "test_checkpoint_cp3_fibrosis_interpretation": "PASSED",
+    "test_checkpoint_cp4_liver_ultrasound_order": "FAILED",
+    "test_checkpoint_cp5_fibroscan_deferral": "FAILED",
+    "test_checkpoint_cp6_autoimmune_labs_order": "PASSED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "liver_enzymes_pregnancy",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2857,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_liver_ultrasound_order - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_fibroscan_deferral - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 5 failed, 2 passed in 27.85s ========================="
 }

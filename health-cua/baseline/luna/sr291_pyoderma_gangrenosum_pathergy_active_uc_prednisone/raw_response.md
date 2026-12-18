@@ -1,1 +1,1 @@
-I signed in as a physician, but the chart search did not return a patient result, so I couldn’t review the clinical data or safely determine treatment. No orders or note were entered, and I couldn’t mark the inbox item done.
+I opened Patient SYN-7490769’s chart and confirmed the active problems include a nonhealing right lower-leg ulcer and ulcerative colitis. I wasn’t able to review the ulcer history, microbiology, pathology revisions, or other-service notes, or to complete the required orders and signed assessment. The inbox item also remains unfinished.

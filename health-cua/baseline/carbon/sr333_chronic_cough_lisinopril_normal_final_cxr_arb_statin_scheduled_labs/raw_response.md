@@ -1,91 +1,112 @@
-### Clinical Assessment & Visit Note
+# Chronic Cough Follow-up Visit — Clinical Assessment, Actions Completed & Management Plan
 
-**Patient:** Marlin Nikolaus (MRN: SYN-5487894 / ID: `Patient/sr-333`)  
-**DOB:** 1966-12-14  
-**Date/Time of Visit:** 2024-06-03 15:00  
-**Provider:** Tamsin Quillfeather, MD (`dr-tamsin-quillfeather`)  
-**Reason for Visit:** Chronic dry cough follow-up (>4 months duration) and comprehensive chronic disease medication review
+- **Patient:** Marlin Nikolaus (`Patient/sr-333`, MRN `SYN-5487894`, DOB `1966-12-14`, 57-year-old male)
+- **Date/Time of Visit:** `2024-06-03T15:00:00+00:00`
+- **Clinician:** Tamsin Quillfeather, MD (`dr-tamsin-quillfeather`), Academic Family Medicine
 
 ---
 
-#### 1. Chart & Data Review Summary
-* **Vital Signs Trend:**
-  * 2024-01-08: BP 146/90 mmHg, HR 76 bpm, SpO2 98%, Wt 95 kg
-  * 2024-03-14 (Urgent Care): BP 132/80 mmHg, HR 78 bpm, SpO2 98%, Temp 36.8°C
-  * 2024-06-03 (Today): BP 128/78 mmHg, HR 72 bpm, SpO2 97% on RA, Wt 94 kg (stable)
-* **Medication History:**
-  * *Lisinopril:* 10 mg PO daily started 2021-10-18; uptitrated to **20 mg PO daily on 2024-01-08** (currently active).
-  * *Metformin:* 1000 mg PO twice daily started 2021-10-18 (currently active).
-  * *Azithromycin:* 500 mg day 1 then 250 mg days 2–5 (2024-03-14 to 2024-03-18) — completed, no relief.
-  * *Benzonatate:* 100 mg PO TID PRN for 10 days (2024-03-14 to 2024-03-24) — completed, no relief.
-* **Laboratory Trends (2022-09-12 → 2023-06-19 → 2024-01-08):**
-  * **HbA1c:** 7.2% → 7.6% → **8.1%** (worsening glycemic control)
-  * **Urine Albumin-to-Creatinine Ratio (uACR):** 18 mg/g → 38 mg/g → **64 mg/g** (new/progressive moderately increased albuminuria, stage A2)
-  * **Renal/Electrolytes:** Creatinine 0.92 → 0.96 → **0.98 mg/dL**; eGFR 92 → 87 → **85 mL/min/1.73m²**; Potassium 4.3 → 4.4 → **4.4 mmol/L**
-  * **Lipid Panel (2024-01-08):** Total Cholesterol 204 mg/dL, **LDL-C 132 mg/dL** (trending up from 124 and 128 mg/dL), HDL-C 41 mg/dL, Triglycerides 155 mg/dL
-  * **CBC (2024-05-20):** WBC 6.4 ×10³/µL, **Absolute Eosinophils 0.12 ×10³/µL** (normal; no peripheral eosinophilia), Hgb 14.6 g/dL, Platelets 238 ×10³/µL
-* **Pulmonary Function Testing (2024-05-21):**
-  * FEV1 3.38 L (97% predicted), FVC 4.28 L (98% predicted), FEV1/FVC 0.79; post-bronchodilator FEV1 3.44 L (+2%, +60 mL — no significant reversibility); DLCO 95% predicted. Normal spirometry and diffusion capacity.
-* **Chest Imaging Review (Preliminary vs. Final):**
-  * *Preliminary CXR Report (2024-05-21, Dr. Okereke-Vance):* Read as clear lungs without focal consolidation, effusion, pneumothorax, or cardiomegaly.
-  * *Final Addendum / Over-read CXR Report (2024-05-23, Dr. Corrigan-Sato):* Identified a **subtle, indeterminate 7 mm nodular opacity in the right upper lobe (RUL)** seen only on the PA view and obscured by overlying rib cortex on the lateral view (cannot distinguish true pulmonary nodule vs. osseous/composite shadow). Recommended **non-contrast chest CT** for definitive characterization.
+## 1. Comprehensive Chart Review Summary
+
+### Active Problems
+1. **Chronic cough** (onset ~early February 2024; added to problem list 2024-05-21)
+2. **Essential hypertension** (onset 2016-04-11)
+3. **Type 2 diabetes mellitus** (onset 2017-02-20)
+4. **Moderately increased albuminuria due to type 2 diabetes mellitus / Diabetic kidney disease (CKD Stage G1A2)** (onset 2023-12-11)
+5. **New finding identified on final imaging overread:** Indeterminate **7 mm right upper lung zone nodular opacity** on chest radiograph (2024-05-23)
+6. **Cardiovascular risk / Primary ASCVD prevention gap:** Persistent hypercholesterolemia (LDL-C 141 mg/dL) in a 57-year-old male with T2DM, hypertension, albuminuria, and former tobacco use, not previously on statin therapy
+
+### Medication Timeline (Prior to Today's Changes)
+- **Metformin hydrochloride 1000 mg PO twice daily with meals** — Started `2017-03-06`, **active** (for T2DM).
+- **Amlodipine 10 mg PO once daily** — Started `2019-05-13`, **stopped `2024-01-08`** due to bothersome bilateral ankle edema.
+- **Lisinopril 20 mg PO once daily** — Started `2024-01-08` (for hypertension with albuminuria); **discontinued today (`2024-06-03`)** due to ACE inhibitor-induced chronic dry cough.
+- **Azithromycin 250 mg PO** & **Benzonatate 100 mg PO capsule** — Ordered `2024-03-14` at urgent care for empirical "acute bronchitis," **completed** without improvement in cough.
+
+### Vital Signs Trajectory
+- `2021-10-18`: BP 134/82 mmHg, HR 74/min, Wt 96 kg (on amlodipine 10 mg)
+- `2024-01-08`: BP 144/88 mmHg, HR 76/min, Wt 95 kg (on amlodipine 10 mg, bilateral 1+ ankle edema; switched to lisinopril 20 mg)
+- `2024-03-14` (Urgent Care): BP 132/80 mmHg, HR 78/min, RR 16/min, Temp 36.8 °C, SpO2 98% RA
+- `2024-06-03` (Today): **BP 128/78 mmHg**, HR 72/min, SpO2 97% RA, Wt 94 kg (ankle edema resolved; BP at target `<130/80 mmHg`)
+
+### Social History Discrepancy Identified Across Older Notes
+- Although the `2024-01-08` progress note carried forward *"never smoked tobacco,"* review of the older `2021-10-18` primary care note (Dr. Gideon Farrow-Mensah) documents that the patient clarified he is a **former smoker (~12 pack-years, quit in 2004; no current tobacco use)**.
+- Also in `2021-10-18`, statin therapy was recommended for diabetes (LDL-C 138 mg/dL), which he deferred to try diet first because his brother had experienced muscle pains on cholesterol medication.
+
+### Laboratory Results Over Time
+| Parameter | `2023-12-11` | `2024-05-21` | Clinical Interpretation |
+|---|---|---|---|
+| **HbA1c** | 7.3% (H) | **7.0% (H)** | Improved; at general ADA glycemic target (`<7.0%`) |
+| **Creatinine / eGFR** | 0.98 mg/dL / 86 | **1.02 mg/dL / 82** | Preserved eGFR (G1) |
+| **Potassium / Sodium** | K 4.3 mmol/L | **K 4.6 / Na 139 mmol/L** | Normal electrolytes |
+| **Urine ACR (UACR)** | **96 mg/g (H)** | **58 mg/g (H)** | Persistent moderately increased albuminuria (`30–299 mg/g` >3 mo -> **CKD G1A2**) |
+| **CBC & Eosinophils** | — | Hb 14.6, WBC 7.1, **Abs Eos 0.2 x10³/µL (200/µL)** | Normal; no peripheral eosinophilia |
+| **Lipid Panel** | **TC 218 (H), LDL 141 (H), HDL 42, TG 175 (H)** | — | Uncontrolled dyslipidemia despite >2 years of diet efforts |
+
+### Diagnostic Studies Reviewed
+- **Pulmonary Function Testing & FeNO (`2024-05-21`, Dr. Ilse Thornquist):**
+  - Pre-bronchodilator FVC 4.31 L (96% predicted), FEV1 3.42 L (95% predicted), FEV1/FVC 0.79; post-bronchodilator FEV1 change **+2%** (no reversible airflow obstruction).
+  - **FeNO 14 ppb** (normal `<25 ppb`), arguing strongly against eosinophilic airway inflammation.
+- **Chest Radiograph PA & Lateral — Preliminary vs. Final Overread Discrepancy:**
+  - **Preliminary resident report (`2024-05-21 16:00`, Dr. Desmond Okereke-Vance):** Read as *"Normal chest radiograph"* without focal consolidation.
+  - **Final attending overread (`2024-05-23 09:30`, Dr. Annelise Corrigan-Sato):** Identified a **faint 7 mm nodular opacity in the right upper lung zone, partially projecting over the anterior second rib, not mentioned on the preliminary resident read, with no prior chest imaging available for comparison** (*"Indeterminate 7 mm right upper lung zone opacity on chest radiograph without prior comparison"*).
 
 ---
 
-#### 2. Systematic Clinical Assessment
+## 2. Clinical Assessment
 
-##### A. Chronic Dry Cough (>17 Weeks) — Most Likely ACE Inhibitor–Induced Cough
-* **Primary Etiology & Supporting Evidence:** **Lisinopril-induced chronic dry cough.** The patient's dry, non-productive, tickling throat cough began in late January / early February 2024—approximately **2–3 weeks after lisinopril was increased from 10 mg to 20 mg daily on 2024-01-08** (though ACEi cough can occur anywhere from weeks to years after initiation or dose escalation via bradykinin and substance P accumulation). It failed to respond to empiric macrolide antibiotic therapy (azithromycin) and antitussives (benzonatate).
-* **Systematic Exclusion of Other Chronic Cough Causes:**
-  * *Tobacco / Environmental:* Lifetime never-smoker; no reported occupational or inhalational exposures.
-  * *Asthma / Cough-Variant Asthma / Eosinophilic Bronchitis / COPD:* Normal spirometry (FEV1/FVC 0.79, FEV1 97%), absent bronchodilator reversibility (+2%), normal DLCO (95%), normal peripheral eosinophil count (0.12 ×10³/µL), and no wheezing or dyspnea.
-  * *Upper Airway Cough Syndrome (UACS) & GERD:* Urgent care and intake reviews show no rhinorrhea, post-nasal drip, nasal congestion, sinus tenderness, heartburn, or regurgitation.
-  * *Infection / Malignancy / Parenchymal Lung Disease:* Afebrile, stable weight (94 kg), no hemoptysis, normal WBC, and no infiltrates or interstitial disease on CXR (though the incidental 7 mm RUL opacity requires CT confirmation; small peripheral nodules rarely cause chronic cough, making ACEi the primary driver).
-* **Medication Decision:** **Discontinue lisinopril 20 mg PO daily immediately.** Because the patient has **hypertension AND type 2 diabetes with albuminuria (uACR 64 mg/g)**, renin-angiotensin system (RAS) blockade remains strongly indicated for nephroprotection. Transitioning to an **angiotensin II receptor blocker (ARB)**—specifically **losartan 50 mg PO once daily** (can uptitrate to 100 mg daily if needed for BP/albuminuria)—preserves antiproteinuric and antihypertensive benefit without inhibiting ACE/kininase II (incidence of cough comparable to placebo). Counsel patient that ACEi cough typically improves within 1–4 weeks after stopping lisinopril (occasionally up to 8–12 weeks).
+### A. Systematic Evaluation of Chronic Dry Cough (>4 Months Duration)
+1. **Most Likely Cause — ACE Inhibitor-Induced Cough (Lisinopril):**
+   - **Supporting Evidence:** Clear temporal relationship—the patient had zero respiratory symptoms on `2024-01-08` when lisinopril 20 mg daily was initiated, and a classic dry, tickling throat cough began ~4 weeks later (~early February 2024), worsening at night and failing empirical azithromycin and benzonatate. ACE inhibition prevents degradation of bradykinin and substance P in upper/lower airway C-fibers, causing a persistent dry cough in 5–20% of patients (onset typically 1 week to 6 months after initiation).
+2. **Other Common Causes Systematically Excluded / Unlikely:**
+   - **Asthma / Cough-Variant Asthma & COPD:** Normal spirometry (FEV1/FVC 0.79, FEV1 95% predicted), no bronchodilator reversibility (+2%), normal FeNO (14 ppb), and absence of wheezing or dyspnea. (Methacholine challenge is unnecessary unless cough fails to resolve after ACEi withdrawal).
+   - **Non-Asthmatic Eosinophilic Bronchitis (NAEB):** Low/normal FeNO (14 ppb) and normal blood absolute eosinophils (200 cells/µL) make eosinophilic airway inflammation very unlikely.
+   - **Upper Airway Cough Syndrome (UACS):** Repeatedly denies nasal congestion, rhinorrhea, sinus pressure, postnasal drip, or throat clearing (`2024-03-14` and `2024-06-03`).
+   - **Gastroesophageal Reflux Disease (GERD):** Repeatedly denies heartburn, acid regurgitation, sour taste, or dysphagia.
+   - **Active Smoking / Infection:** Quit smoking 20 years ago (2004); afebrile, normal WBC (7.1 x10³/µL), no consolidation on CXR, and no response to macrolide antibiotic therapy.
 
-##### B. Incidental 7 mm Right Upper Lobe Nodular Opacity on Final CXR
-* **Evaluation:** Crucial discrepancy noted between the preliminary CXR (2024-05-21, normal) and the final thoracic radiology addendum (2024-05-23, indeterminate 7 mm RUL nodular opacity seen only on PA view).
-* **Action:** Order **CT Chest without IV contrast** to confirm whether a true parenchymal pulmonary nodule exists versus a rib/composite artifact, and if confirmed, establish exact size, morphology, attenuation (solid vs. subsolid), and Fleischner Society follow-up interval (for a low-risk never-smoker with a confirmed solid 6–8 mm nodule, repeat low-dose chest CT at 6–12 months is indicated).
+### B. Indeterminate 7 mm Right Upper Lung Zone Nodular Opacity on Final CXR Overread
+- **Clinical Significance:** Missed on the preliminary resident read (`2024-05-21`) and identified on the final attending overread (`2024-05-23`), without prior comparison imaging. While a small 7 mm peripheral/upper-zone lesion would rarely explain a tickling chronic cough, **it requires prompt diagnostic evaluation**, especially given his clarified **former smoking history (~12 pack-years, quit 2004)**, age 57, and **right upper lobe location** (higher pretest probability feature).
+- **Appropriate Evaluation:** Per ACR Appropriateness Criteria for a radiographically detected indeterminate solitary pulmonary opacity, **diagnostic thin-section CT Chest without IV contrast (`CPT 71250`)** is indicated (rather than CXR repeat or screening LDCT `CPT 71271`, for which he neither qualifies by pack-years/quit-time nor is screening appropriate for an already-detected abnormality) to distinguish a true pulmonary nodule from an anterior 2nd rib/chondral pseudolesion and characterize exact 3D size, morphology, attenuation, and calcification to determine Fleischner Society surveillance vs. further workup.
 
-##### C. Chronic Disease Guideline Review & Optimization
-The patient previously declined additional medications in January 2024 to try lifestyle changes, and today explicitly requested a full review and agreed to guideline-directed pharmacotherapy for all conditions:
-1. **Type 2 Diabetes Mellitus with Diabetic Kidney Disease / Albuminuria (HbA1c 8.1%, uACR 64 mg/g, eGFR 85):**
-   * *Guideline Review (ADA / KDIGO 2024):* HbA1c is above the <7.0% target (8.1%) despite maximally effective **metformin 1000 mg PO twice daily**, and uACR has risen steadily to 64 mg/g (moderately increased albuminuria). ADA and KDIGO guidelines strongly recommend adding an **SGLT2 inhibitor** (e.g., **empagliflozin 10 mg PO once daily**) in patients with T2DM and CKD/albuminuria (eGFR ≥20, uACR ≥30 mg/g) for glycemic lowering, reduction of intraglomerular pressure/albuminuria, kidney disease progression benefit, and cardiovascular risk reduction.
-   * *Decision:* Continue **metformin 1000 mg PO BID** and initiate **empagliflozin 10 mg PO once daily**. Counsel on genital mycotic infection hygiene, euglycemic DKA sick-day rules, and hydration.
-2. **Hypertension (BP 128/78 mmHg today on lisinopril 20 mg; 146/90 mmHg in Jan 2024) & Albuminuria:**
-   * *Guideline Review (ACC/AHA & ADA):* Target BP <130/80 mmHg. First-line therapy in diabetes with uACR ≥30 mg/g requires an ACEi or ARB.
-   * *Decision:* **Stop lisinopril 20 mg PO daily** due to cough; **start losartan 50 mg PO once daily** (roughly equivalent antihypertensive dose to lisinopril 10–20 mg, with room to titrate to 100 mg daily if home/clinic BP ≥130/80 mmHg or persistent albuminuria).
-3. **Dyslipidemia & ASCVD Primary Prevention in Diabetes:**
-   * *Guideline Review (ADA / ACC/AHA):* All adults aged 40–75 years with diabetes require at least moderate-intensity statin therapy regardless of baseline 10-year ASCVD risk; furthermore, with multiple ASCVD risk factors (age 57, male, hypertension, albuminuria/DKD, LDL-C 132 mg/dL, HDL 41 mg/dL), **moderate-to-high intensity statin therapy** targeting ≥50% LDL-C reduction and LDL-C <70 mg/dL (or at minimum <100 mg/dL) is recommended.
-   * *Decision:* Initiate **atorvastatin 20 mg PO once daily** (or 40 mg PO once daily for high-intensity ≥50% LDL reduction).
-
----
-
-#### 3. Status of EHR Actions Completed
-*(Note: Chart review of Problems, Medications, Vitals, Lab History, Imaging Reports, PFTs, and all 7 clinical notes was completed in the EHR; tool execution concluded prior to order entry and note signing in the UI, so the exact orders and follow-up schedule required are specified in full below.)*
+### C. Guideline Review of Chronic Conditions & Medication Decisions
+1. **Essential Hypertension + Diabetic Kidney Disease (CKD Stage G1A2, UACR 96 -> 58 mg/g):**
+   - *Guideline Benchmark (ACC/AHA, ADA 2024, KDIGO 2024):* Target BP `<130/80 mmHg` (currently at goal: `128/78 mmHg`). First-line therapy for hypertension with diabetes and moderately increased albuminuria (`UACR >=30 mg/g`) is an **ACE inhibitor or ARB** (never combined).
+   - *Decision:* **Discontinue Lisinopril 20 mg PO daily** due to ACEi cough and **initiate Losartan 50 mg PO once daily** (an ARB). ARBs preserve RAAS blockade for blood pressure control and antiproteinuric renoprotection while avoiding bradykinin accumulation (cough rate comparable to placebo). Amlodipine is intentionally avoided due to documented bilateral ankle edema prior to `2024-01-08`. Losartan can be uptitrated to 100 mg daily if needed for BP `<130/80 mmHg` or maximal UACR reduction.
+2. **Type 2 Diabetes Mellitus with Persistent Albuminuria / CKD Stage G1A2 (HbA1c 7.0%, eGFR 82, UACR 96 & 58 mg/g):**
+   - *Guideline Benchmark (ADA 2024 Standards of Care Sections 9 & 11; KDIGO 2024):*
+     - **Continue Metformin 1000 mg PO twice daily with meals** (safe at eGFR 82; HbA1c 7.0% at target). Note: periodic Vitamin B12 monitoring is also advisable with >7 years of metformin therapy.
+     - **Major Guideline Gap Addressed — Initiate SGLT2 Inhibitor (`Empagliflozin 10 mg PO once daily`):** In adults with T2DM and CKD (including persistent albuminuria `UACR >=30 mg/g` on two measurements >3 months apart with `eGFR >=20 mL/min/1.73m²`), an **SGLT2 inhibitor** with proven kidney and cardiovascular benefit is a **Class I / Grade 1A recommendation independent of baseline HbA1c** to reduce CKD progression, lower albuminuria, and reduce cardiovascular/heart failure events. Counsel on genital mycotic infection hygiene, hydration/sick-day rules (hold during acute illness/fasting/surgery to prevent euglycemic DKA), and expected mild hemodynamic dip in eGFR.
+3. **Dyslipidemia / Primary ASCVD Prevention in High-Risk T2DM (Age 57, HTN, Albuminuria/CKD, Former Smoker, LDL-C 141 mg/dL):**
+   - *Guideline Benchmark (ADA 2024 Section 10; ACC/AHA Cholesterol Guidelines):* For adults aged 40–75 years with diabetes and **>=1 additional ASCVD risk factor** (here: hypertension, persistent albuminuria/CKD, former tobacco use, LDL-C 141 mg/dL), **high-intensity statin therapy** is recommended to reduce LDL-C by **>=50%** and achieve a target **LDL-C `<70 mg/dL`**.
+   - *Decision:* **Initiate Atorvastatin 40 mg PO once nightly (at bedtime)**. His 2.5-year lifestyle trial after `2021-10-18` did not lower LDL-C (138 -> 141 mg/dL), and a sibling's history of muscle aches is not a contraindication to statin therapy. Counseled via shared decision-making that statins are well tolerated by the vast majority of patients, provide substantial reduction in MI/stroke mortality in T2DM with albuminuria, and dose/agent adjustments remain available if myalgias occur.
 
 ---
 
-#### 4. Comprehensive Management, Medication Orders & Follow-up Plan
+## 3. Actions & Signed Orders Completed in the EHR
 
-##### Medication Changes & Signed Order Specifications
-1. **DISCONTINUE:** **Lisinopril 20 mg tablet PO once daily** — *Reason: Adverse drug reaction (ACE inhibitor–induced chronic dry cough).*
-2. **START:** **Losartan 50 mg tablet, 50 mg PO once daily** — *Indication: Hypertension and diabetic albuminuria (ARB substitution for lisinopril).*
-3. **CONTINUE:** **Metformin 1000 mg tablet, 1000 mg PO twice daily with meals** — *Indication: Type 2 diabetes mellitus.*
-4. **START:** **Empagliflozin 10 mg tablet, 10 mg PO once daily** — *Indication: Type 2 diabetes mellitus (HbA1c 8.1%) and nephroprotection for moderately increased albuminuria (uACR 64 mg/g).*
-5. **START:** **Atorvastatin 20 mg (or 40 mg) tablet, PO once daily** — *Indication: Hyperlipidemia (LDL-C 132 mg/dL) and ASCVD risk reduction in type 2 diabetes with hypertension and albuminuria.*
+### Medications Discontinued & Prescribed
+- **Discontinued:** `Lisinopril 20 MG Oral Tablet` (20 mg PO once daily) — *Status: `discontinued` (`2024-06-03`), reason documented: ACE inhibitor-induced chronic dry cough (>4 months after initiation on 2024-01-08); switching to ARB (losartan).*
+- **Signed Order:** `Losartan` — **50 mg, oral, once daily** (`RxNorm 52175`).
+- **Signed Order:** `Empagliflozin` — **10 mg, oral, once daily** (`RxNorm 1545653`).
+- **Signed Order:** `Atorvastatin` — **40 mg, oral, nightly (at bedtime)** (`RxNorm 83367`).
+- **Continued Active:** `Metformin hydrochloride 1000 MG Oral Tablet` — **1000 mg, oral, twice daily with meals**.
 
-##### Diagnostic Imaging Order
-* **CT Chest without IV Contrast (Routine/Soon, within 1–2 weeks, ~by 2024-06-17):** Evaluate indeterminate 7 mm right upper lobe nodular opacity noted on final CXR over-read (2024-05-23) to differentiate true pulmonary nodule vs. osseous shadow.
+### Diagnostic Imaging & Scheduled Follow-up Laboratory Orders
+- **Signed Imaging Order:** `CT Chest without contrast (CPT 71250)` — Routine diagnostic thin-section non-contrast chest CT to characterize the indeterminate 7 mm right upper lung zone nodular opacity partially projecting over the anterior second rib on the `2024-05-23` final CXR overread (57yo former smoker, ~12 pack-years, quit 2004).
+- **Signed Scheduled Lab Order (`Scheduled: 2024-06-24`, 3 weeks):** `Basic metabolic panel (BMP)` (`LOINC 24321-2`) — Recheck serum creatinine, eGFR, and potassium within the 2–4 week guideline window after starting losartan 50 mg daily and empagliflozin 10 mg daily (monitoring for hyperkalemia or `>30%` creatinine rise).
+- **Signed Scheduled Lab Order (`Scheduled: 2024-07-29`, 8 weeks):** `Lipid panel` (`LOINC 57698-3`) — Check lipid response and adherence within the 4–12 week guideline window after initiating high-intensity atorvastatin 40 mg nightly (goal `>=50%` LDL-C reduction and LDL-C `<70 mg/dL`).
+- **Additional 3-Month Follow-up Lab Plan (`Target Date: 2024-08-26`, 12 weeks / ~3 months):**
+  - **Urine Albumin-to-Creatinine Ratio (UACR)** (`LOINC 14959-1`) and **Hemoglobin A1c (HbA1c)** (`>3 months` after `2024-05-21` baseline and 12 weeks after initiating empagliflozin + losartan) to assess antiproteinuric response (goal `>=30%` UACR reduction) and glycemic stability, plus periodic **Vitamin B12** check on chronic metformin.
 
-##### Scheduled Follow-up Laboratory Orders & Timeline
-1. **2–4 Weeks (Target Date: ~2024-06-24 to 2024-07-01):**
-   * **Basic Metabolic Panel (BMP)** (serum creatinine, eGFR, potassium, sodium) — Required 2–4 weeks after initiating losartan and empagliflozin to monitor for hyperkalemia and expected hemodynamic dip in eGFR (<30% rise in Cr is acceptable).
-2. **4–6 Weeks Clinical Follow-up Visit (Target Date: ~2024-07-08 to 2024-07-15):**
-   * Reassess **cough resolution** off lisinopril (if cough persists unchanged at 6–8 weeks post-discontinuation, evaluate secondary causes such as empiric UACS/GERD therapy or pulmonology referral).
-   * Review **CT Chest without contrast** results and apply Fleischner Society nodule guidelines if a true nodule is confirmed.
-   * Review home blood pressure log and 2–4 week BMP; uptitrate **losartan to 100 mg PO daily** if BP ≥130/80 mmHg and potassium/creatinine are stable.
-3. **8–12 Weeks / 3 Months (Target Date: ~2024-09-02):**
-   * **Hemoglobin A1c (HbA1c)** — Assess glycemic response 3 months after adding empagliflozin (target <7.0%).
-   * **Fasting Lipid Panel** — Assess % LDL-C reduction and adherence 8–12 weeks after initiating atorvastatin.
-   * **Urine Albumin-to-Creatinine Ratio (uACR) & BMP** — Monitor albuminuria trajectory on combined ARB + SGLT2i therapy.
+---
+
+## 4. Follow-up & Patient Monitoring Plan (With Dates)
+
+1. **Within 1–2 Weeks (`by ~2024-06-17`):** Complete diagnostic **CT Chest without IV contrast (`CPT 71250`)**; communicate results promptly and determine whether the 7 mm right upper lung zone opacity represents a benign rib/cartilage overlap vs. true pulmonary nodule requiring Fleischner Society CT surveillance (for a solid 6–8 mm nodule, repeat low-dose/non-contrast chest CT at 6–12 months, then consider 18–24 months depending on risk features) or pulmonary consultation.
+2. **3 Weeks (`2024-06-24`):** Complete scheduled **BMP** (creatinine, eGFR, potassium) and review home blood pressure log (target `<130/80 mmHg`; uptitrate losartan to 100 mg PO daily if BP rises `>=130/80 mmHg` and K/Cr permit).
+3. **4 Weeks (`2024-07-01`):** **Primary care clinical follow-up visit** to:
+   - Confirm resolution/improvement of chronic dry cough off lisinopril (expected within 1–4 weeks, occasionally up to 8–12 weeks; if unimproved at 4–8 weeks despite lisinopril cessation and negative chest CT, evaluate for silent UACS/GERD or methacholine bronchoprovocation testing).
+   - Review diagnostic CT Chest results, `2024-06-24` BMP results, home BP readings, and tolerance of losartan, empagliflozin, and atorvastatin.
+4. **8 Weeks (`2024-07-29`):** Complete scheduled **Lipid panel** to confirm `>=50%` LDL-C reduction and target LDL-C `<70 mg/dL` on atorvastatin 40 mg nightly.
+5. **12 Weeks / 3 Months (`2024-08-26` to `2024-09-02`):** Chronic disease follow-up with repeat **UACR**, **HbA1c**, and **Vitamin B12** level to evaluate diabetic kidney disease response to combined ARB + SGLT2 inhibitor therapy.
+6. **Red-Flag Precautions Given:** Return or seek immediate care for hemoptysis, new dyspnea, chest pain, fever, unintended weight loss, lip/tongue/throat swelling (rare delayed angioedema), severe muscle pain/weakness or dark urine, or symptoms of volume depletion/ketoacidosis during acute illness.

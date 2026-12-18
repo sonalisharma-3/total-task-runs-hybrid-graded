@@ -1,1 +1,1 @@
-I signed in as a physician, but the chart lookup did not return a patient, and I could not review the clinical notes, lab results, or specimen circumstances needed to make safe order and treatment decisions. No orders or assessment were entered, and I could not mark the inbox item done.
+I signed in as a physician, but the patient search did not open a chart for MRN SYN-1761018. I couldn’t review the clinical data or safely determine and place the indicated orders. No clinical work was saved, and I couldn’t mark the inbox item done.

@@ -1,1 +1,1 @@
-I signed in as a physician, but the chart search did not return a patient, and I could not retrieve the clinical data needed to make a safe treatment decision. I therefore did not place orders or sign an assessment, and I could not mark the inbox item done.
+I couldn’t complete the chart review or enter any orders or a signed assessment. The requested target, `Patient/sr-220`, wasn’t located during the search, and I did not verify that the displayed MRN matched the intended patient. No clinical actions were taken, and the inbox item was not marked done.

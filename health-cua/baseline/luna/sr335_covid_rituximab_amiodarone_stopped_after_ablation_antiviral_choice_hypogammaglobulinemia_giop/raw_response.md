@@ -1,1 +1,1 @@
-I opened Patient SYN-2584442’s chart and confirmed the medication list includes amiodarone and simvastatin, which are important interaction checks for COVID-19 treatment. I haven’t completed the requested review, signed orders, or visit note, so the task remains unfinished.
+I signed in as a physician and opened the EHR, but I wasn’t able to complete the chart review, orders, or note. The visit remains incomplete.

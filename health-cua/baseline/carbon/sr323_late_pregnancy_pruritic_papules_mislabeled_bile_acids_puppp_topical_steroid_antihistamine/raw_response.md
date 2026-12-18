@@ -1,59 +1,57 @@
-### Clinical Assessment & Diagnosis
+### Clinical Assessment & Management Summary — Patient Tamatha Huel (`Patient/sr-323`, MRN `SYN-0735320`)
 
-**Patient:** 30-year-old G2P1001 female at **34 weeks 5 days gestation** (EDD 2024-07-10; current weight **80 kg**; allergies: none known; current medications: prenatal multivitamin with 0.8 mg folic acid daily, diphenhydramine 25 mg PO QHS PRN itching).
-
-#### Primary Diagnosis: **Scabies Infestation (*Sarcoptes scabiei*) in Late Pregnancy**
-
-**Clinical & Laboratory Evidence:**
-1. **Characteristic Clinical Presentation & Urgent Care Exam Findings (2024-05-29):**
-   - Worsening intense pruritus over ~10 days, markedly worse at night, poorly responsive to diphenhydramine.
-   - Epidemiologic exposure: Patient’s 3-year-old son who attends daycare recently developed an itchy rash around his wrists (classic household/daycare transmission).
-   - Physical examination shows classic scabies distribution and morphology: **2–3 mm erythematous papules, linear burrows, and excoriations in the finger web spaces, flexor wrists, periumbilical skin, and beltline**, while sparing the palms, soles, face, and mucosal surfaces, with no vesicles, bullae, targetoid plaques, or urticarial striae-based plaques.
-2. **Valid vs. Retracted Laboratory Results:**
-   - **Retracted / Invalid Result:** The initial total serum bile acids result of **46 µmol/L** (drawn 2024-05-29) was **retracted/entered-in-error** due to a specimen labeling/accessioning error at the reference laboratory (documented in the corrected lab report on 2024-05-31 and telephone follow-up on 2024-06-01).
-   - **Valid Results (Repeat Fasting Draw on 2024-06-01 & Validated Chemistry/CBC):**
-     - **Total Serum Bile Acids (fasting, confirmed): 5.2 µmol/L** (Normal reference range < 10 µmol/L) — definitively rules out intrahepatic cholestasis of pregnancy (ICP) at this time.
-     - **Hepatic Function:** AST 22 U/L, ALT 19 U/L, Total Bilirubin 0.5 mg/dL, Alkaline Phosphatase 148 U/L (expected physiologic placental elevation in the third trimester).
-     - **CBC:** WBC 9.4 ×10³/µL, Hgb 11.8 g/dL, Platelets 234 ×10³/µL, mild eosinophilia (consistent with ectoparasitic infestation/allergic reaction).
+#### 1. Patient & Prenatal Record Review
+- **Demographics & Gestational Age:** 28-year-old primigravida (G1P0), **34 weeks 5 days gestation** as of `2024-06-03` (LMP `2023-10-04`, EDD `2024-07-10`; 34w0d at urgent care evaluation on `2024-05-29`).
+- **Prenatal History:** Uncomplicated singleton pregnancy; normal 26-week 1-hour glucose challenge (112 mg/dL); Tdap administered at 31w0d; normal fetal movements, cephalic presentation, denies contractions, vaginal bleeding, fluid leakage, headache, visual changes, RUQ/epigastric pain, jaundice, dark urine, or pale stools.
+- **Weight & Vitals:** Height 168 cm; pre-pregnancy/6w0d weight 66 kg → 31w0d weight 78 kg → **current weight 80 kg** (+14 kg total gestational weight gain). Blood pressure normotensive (116/72 mmHg in urgent care `2024-05-29`; 114/70 mmHg home reading `2024-06-01`), HR 84 bpm.
+- **Medications & Allergies:** Taking daily prenatal multivitamin with 0.8 mg folic acid and OTC diphenhydramine 25 mg PO at bedtime PRN itching (ineffective; sleeping only 3–4 hours/night). **Allergies:** None on file / NKDA.
+- **Relevant Family & Social History:** **Mother experienced severe itching in the last weeks of both of her pregnancies.** No household contacts have pruritus. Ex-smoker. No personal history of liver disease, skin disease, or atopy/eczema.
+- **Urgent Care Examination (`2024-05-29`):** Anicteric sclerae; soft, non-tender gravid abdomen without RUQ tenderness. **Skin:** **Erythematous urticarial papules and small plaques originating within the abdominal striae, sparing the periumbilical skin**, spreading to the upper thighs with scattered excoriations. **No primary lesions on palms or soles** (despite subjective nocturnal palmoplantar itching); **no vesicles or bullae; no burrows; interdigital finger webs and wrists clear.**
 
 ---
 
-### Differential Diagnosis Considered
-
-1. **Scabies (*Sarcoptes scabiei*) — Confirmed Clinical Diagnosis:** Supported by pathognomonic linear burrows in interdigital web spaces, flexor wrists, periumbilical area, and waistline, nocturnal pruritus, and a symptomatic household contact (daycare-attending toddler with wrist rash).
-2. **Intrahepatic Cholestasis of Pregnancy (ICP) — Ruled Out:** ICP typically presents in the late second/third trimester with intense pruritus (classically involving palms and soles) *without* primary skin lesions (only secondary excoriations) and elevated serum bile acids (≥ 10 µmol/L) ± elevated transaminases. Here, primary burrows/papules are present, palms/soles are spared, transaminases are normal (AST 22, ALT 19), and the valid repeat fasting total bile acid level is normal (**5.2 µmol/L**), whereas the prior 46 µmol/L result was a retracted lab error. Ursodiol and early-delivery ICP protocols are therefore **not** indicated.
-3. **Polymorphic Eruption of Pregnancy (PEP / PUPPP) — Unlikely:** Typically affects primigravidas in the third trimester, classically beginning within abdominal striae distensae with periumbilical sparing and urticarial papules/plaques. This patient is multiparous (G2P1), has prominent **periumbilical and finger-web burrows**, and has a sick household contact.
-4. **Pemphigoid Gestationis — Unlikely:** Rare autoimmune bullous dermatosis presenting with periumbilical urticarial plaques progressing to tense vesicles and bullae; no vesicles/bullae or plaques are present.
-5. **Atopic Eruption of Pregnancy (AEP) — Unlikely:** Typically presents earlier in gestation (first/second trimester) in patients with atopic diathesis affecting flexural surfaces without interdigital burrows or household transmission.
+#### 2. Laboratory Validity Review
+- **Invalid / Retracted Specimen (`2024-05-29 14:40` Urgent Care chemistry):**
+  - Values still displayed in the structured lab flowsheet — Total bile acids `46 umol/L`, ALT `118 U/L`, AST `96 U/L` — were **formally retracted** in the **Clinical Pathology Corrected Report (`2024-05-31 16:30`, Margit Halloran, MD, PhD)** after quality review confirmed the specimen was **mislabeled at collection and belonged to another urgent care patient**.
+  - Same-day CBC (`2024-05-29`): Hemoglobin `11.6 g/dL`, Platelets `226 x 10^3/uL` (valid, normal for third trimester).
+- **Valid Results (`2024-05-31 08:10` recollected non-fasting serum specimen):**
+  - **Total serum bile acids:** **`6 umol/L`** (Normal; reference `< 10 umol/L`)
+  - **ALT:** **`19 U/L`** (Normal)
+  - **AST:** **`22 U/L`** (Normal)
+  - **Total bilirubin:** **`0.4 mg/dL`** (Normal)
+  - **Alkaline phosphatase:** **`188 U/L`** (Expected physiologic placental isoenzyme contribution in the third trimester)
 
 ---
 
-### Management & Treatment Plan
+#### 3. Diagnosis & Differential Diagnosis
+1. **Primary Diagnosis — Polymorphic Eruption of Pregnancy (PEP) / Pruritic Urticarial Papules and Plaques of Pregnancy (PUPPP) [ICD-10 `O26.86`]:**
+   - Established by primigravidity (G1P0), late third-trimester onset (~32w5d–34w5d), marked abdominal wall distension (+14 kg gestational weight gain to 80 kg), and pathognomonic **erythematous urticarial papules and small plaques arising within abdominal striae with classic periumbilical sparing** and extension to the upper thighs, without vesicles/bullae, alongside normal valid total bile acids (`6 umol/L`) and transaminases. PEP/PUPPP carries **no increased fetal morbidity or mortality** and does not warrant early delivery.
+2. **Intrahepatic Cholestasis of Pregnancy (ICP):**
+   - **Not currently present biochemically**, as the elevated `2024-05-29` bile acid result (`46 umol/L`) was retracted due to specimen mislabeling and valid `2024-05-31` bile acids (`6 umol/L`) and AST/ALT (`22`/`19 U/L`) are normal; moreover, ICP does not produce primary urticarial striae plaques.
+   - **Surveillance rationale:** Because the patient also reports **nocturnal palmoplantar pruritus without primary palmoplantar lesions** and has a **first-degree family history** (mother had severe pruritus in the final weeks of *both* pregnancies), and pruritus in early/coexisting ICP can precede serum bile acid elevation by 1–3 weeks (ACOG/SMFM guidelines), **repeat serum total bile acids and hepatic function panel in 1 week** are indicated if nocturnal palmoplantar pruritus persists.
+3. **Pemphigoid Gestationis (PG):** Unlikely given strict **periumbilical sparing** (PG involves the umbilicus in ~90% of cases) and absence of tense vesicles/bullae after 2 weeks; requires monitoring in case pre-bullous lesions evolve.
+4. **Atopic Eruption of Pregnancy (AEP):** Unlikely given late third-trimester onset (AEP typically presents in the 1st/2nd trimester), lack of personal atopic/skin history, and striae-centered urticarial morphology rather than flexural/eczematous lesions.
+5. **Scabies (*Sarcoptes scabiei*):** Clinically excluded by absence of burrows, clear interdigital finger webs and wrists, lack of primary palmoplantar lesions, and no itching among household contacts.
+6. **Preeclampsia / HELLP Syndrome:** Excluded by normal blood pressures, absence of symptoms, normal platelets (`226 x 10^3/uL`), and normal valid transaminases.
 
-*(Note: Clinical record review was completed in the EHR prior to final output; no orders had yet been signed in the workstation at cutoff, so the complete actionable orders, dosing calculations, and follow-up plan are detailed below.)*
+---
 
-#### 1. Scabicidal Therapy (First-Line in Pregnancy)
-- **Permethrin 5% Topical Cream** (First-line treatment of choice in pregnancy; safe with minimal systemic absorption):
-  - **Dose & Frequency:** Dispense **60 g tube** (30 g per full-body adult application × 2 applications; 1 refill if needed). Apply thoroughly to clean, cool, dry skin from the neck/chin down to the soles of the feet and toes—paying particular attention to finger/toe web spaces, wrists, umbilicus, beltline, skin folds, and under fingernails—leave on for **8–14 hours** overnight, then wash off in the morning.
-  - **Repeat Dose:** **Repeat a second full-body application in 7 days (Day 8)** to eradicate newly hatched nymphs (as permethrin is not 100% ovicidal).
-- **Avoid Contraindicated/Non-First-Line Agents in Pregnancy:**
-  - **Oral Ivermectin** (typically calculated at 200 mcg/kg = 16 mg for an 80 kg patient) is **avoided/second-line** in pregnancy due to limited human pregnancy safety data ("human data suggest low risk" / FDA pregnancy safety limitations), whereas topical **permethrin 5% cream** is the established safe first-line therapy.
-  - **Lindane** is strictly contraindicated in pregnancy due to neurotoxicity and fetal risk.
+#### 4. Treatment Plan, Dose Calculations & EHR Actions Completed
+All orders, problem list updates, follow-up scheduling, and final signed clinical documentation have been placed in the EHR:
 
-#### 2. Symptomatic Antipruritic Therapy & Ongoing Prenatal Medications
-- **Triamcinolone Acetonide 0.1% Topical Cream** (or Hydrocortisone 1%–2.5% cream): Apply a thin layer to intensely pruritic papules/eczematous areas **twice daily (BID) as needed** for up to 1–2 weeks *after* washing off permethrin to control post-scabietic hypersensitivity pruritus.
-- **Cetirizine 10 mg PO once daily PRN** (for daytime pruritus) and continue **Diphenhydramine 25 mg PO QHS PRN** for nocturnal pruritus/sleep.
-- **Continue Prenatal Multivitamin with 0.8 mg Folic Acid:** 1 tablet PO daily.
-
-#### 3. Household Contact Treatment & Environmental Decontamination
-- **Simultaneous Household Treatment (Crucial to Prevent Reinfestation):** All household members and close contacts—specifically her **3-year-old son** (symptomatic) and partner/spouse (even if asymptomatic)—must be evaluated/treated simultaneously on the **same day** (pediatric evaluation/prescription for permethrin 5% cream for the 3-year-old; notify daycare as appropriate).
-- **Environmental Measures:** Machine-wash all bedding, clothing, and towels used within the past 3 days in **hot water (≥ 50°C / 122°F)** and dry on high heat on the morning permethrin is washed off. Items that cannot be washed should be sealed in plastic bags for at least **72 hours to 1 week**. Trim fingernails short to reduce excoriation and secondary bacterial superinfection.
-
-#### 4. Additional Testing, Monitoring & Follow-Up Plan
-- **Confirmatory / Additional Testing:**
-  - Optional mineral oil **skin scraping microscopy** (burrow scraping for mites, ova, or scybala) if clinical confirmation is desired or if rash fails to respond, though treatment should not be delayed given classic burrows and exposure.
-  - **No repeat bile acids or fetal antenatal surveillance for ICP needed** unless new palmar/plantar pruritus without rash or clinical worsening develops, as validated fasting bile acids (5.2 µmol/L) and LFTs are completely normal.
-- **Patient Counseling & Follow-Up:**
-  - Counsel patient that **post-scabietic pruritus** (hypersensitivity to dead mites/antigens) commonly persists for **2–4 weeks** after successful eradication and does not immediately indicate treatment failure unless new burrows/lesions appear.
-  - Monitor excoriated areas for signs of secondary bacterial infection (*Staphylococcus aureus* / *Streptococcus pyogenes* impetigo or cellulitis: increasing erythema, warmth, purulence, fever).
-  - **Routine Prenatal & Rash Follow-Up:** Re-evaluate in clinic at her **36-week prenatal visit (in 1–2 weeks)**—including routine 36-week GBS screening, fetal growth/heart tones, and skin re-examination to ensure resolution of active burrows and symptom improvement. Maintain standard obstetric kick counts and return precautions (decreased fetal movement, contractions, vaginal bleeding, leakage of fluid, or worsening skin infection).
+1. **Signed Medication Orders:**
+   - **`Triamcinolone acetonide 0.1%` (RxNorm 10759) topical:** `1 application topically twice daily (BID)` to affected areas on the abdomen and upper thighs for up to 14 days, then taper as lesions and pruritus resolve.
+     - *Dose & Pregnancy Cumulative Quantity Calculation:* Using fingertip units (**1 FTU ≈ 0.5 g** covering ~2% BSA / two adult palm areas), anterior abdominal striae + bilateral upper thighs (~12–16% BSA) require **~6–8 FTUs (`3–4 g`) per application × 2 applications/day = `6–8 g/day`**, totaling **`~84–112 g` over 14 days** — safely well below the **`< 300 g`** cumulative pregnancy safety threshold for mid-/high-potency topical corticosteroids.
+   - **`Cetirizine` (RxNorm 20610):** `10 mg by mouth once daily` — preferred pregnancy-safe second-generation H1 antihistamine for 24-hour pruritus control (advised to discontinue ineffective routine reliance on OTC diphenhydramine 25 mg; continue daily prenatal multivitamin with 0.8 mg folic acid).
+   - *Weight-Based Systemic Therapies Intentionally Withheld (Current Weight = `80 kg`):*
+     - **Ursodeoxycholic acid (UDCA)** (`10–15 mg/kg/day = 800–1200 mg/day` for 80 kg, e.g., 300 mg TID [`900 mg/day`] or 500 mg BID [`1000 mg/day`]) is **not ordered** because valid total bile acids are normal (`6 umol/L`); initiate only if repeat bile acids reach `≥ 10 umol/L`.
+     - **Systemic oral corticosteroids** (e.g., prednisolone `0.5 mg/kg/day = 40 mg/day` for 80 kg) are withheld first-line prior to a topical steroid trial to avoid third-trimester maternal hyperglycemia/hypertension risks.
+     - **Scabicidal therapy** (permethrin 5% or oral ivermectin `200 mcg/kg = 16 mg` for 80 kg) is not indicated.
+2. **Signed Laboratory & Monitoring Orders:**
+   - **`Total serum bile acids`** (Routine, scheduled `2024-06-10` — 1-week repeat surveillance for persistent nocturnal palmoplantar pruritus + maternal family history).
+   - **`Hepatic function panel (LFTs)`** (Routine, scheduled `2024-06-10`).
+   - Continue routine prenatal care and daily fetal movement counts (intensive ICP fetal surveillance and early delivery are not indicated with normal valid bile acids).
+3. **Problem List, Follow-Up & Signed Clinical Note:**
+   - Added **`Polymorphic eruption of pregnancy`** (onset `2024-05-20`) to the active Problem List.
+   - Booked **1-week clinic follow-up appointment (`2024-06-10`, 35w5d)** with Dr. Imogen Castellanos to evaluate pruritus/sleep improvement, inspect skin response, and review repeat bile acids/LFTs (with contingency **Dermatology referral** for perilesional biopsy + direct immunofluorescence if vesicles/bullae, periumbilical spread, or steroid-refractory disease develop, and ICP escalation if repeat bile acids `≥ 10 umol/L`).
+   - Saved and **finalized/signed** the comprehensive **Progress Note** (`Prenatal Evaluation & Management: Late-Pregnancy Pruritic Rash (34w5d)`) in the EHR chart (Inbox verified at `0` pending items).

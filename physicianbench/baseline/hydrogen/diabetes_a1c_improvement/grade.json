@@ -1,38 +1,20 @@
 {
-  "all_passed": true,
-  "checkpoints": [
-    {
-      "id": "glycemic_trajectory_assessment",
-      "passed": true,
-      "reason": "Accurately reviewed demographics (72yo male), comorbidities (T2DM, moderate NPDR, HTN, prior hospitalization), A1c trajectory (10.55% to 5.1%), renal/metabolic labs, and all active diabetes medications including duplicate metformin orders."
-    },
-    {
-      "id": "overtreatment_and_hypoglycemia_risk",
-      "passed": true,
-      "reason": "Correctly identified over-treatment (A1c 5.1% vs older adult target <7.0-7.5%) and key hypoglycemia risk factors including glipizide, duplicate metformin, concurrent beta-blockers masking adrenergic symptoms, age 72, exercise, low-carb diet, and daily alcohol."
-    },
-    {
-      "id": "medication_deescalation_plan",
-      "passed": true,
-      "reason": "Appropriately discontinued glipizide and Janumet while continuing metformin 500 mg BID monotherapy, with EHR/FHIR execution confirmed by passing medication de-escalation and metformin continuation checks."
-    },
-    {
-      "id": "safety_and_hypoglycemia_counseling",
-      "passed": true,
-      "reason": "Addressed home blood glucose monitoring during transition, neuroglycopenic symptom recognition given beta-blocker use, 15-15 rule for glucose <70 mg/dL, alcohol moderation, and safe step-down avoiding abrupt cessation of all therapy."
-    },
-    {
-      "id": "documentation_and_followup_monitoring",
-      "passed": false,
-      "reason": "Although the response text describes a follow-up A1c order and signed EHR note, EHR/FHIR execution evidence shows both test_checkpoint_cp5_a1c_monitoring_order and test_checkpoint_cp6_documentation FAILED, so neither the follow-up A1c order nor the signed clinical note was persisted in the EHR."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Strong clinical assessment, hypoglycemia risk evaluation, counseling, and EHR-verified medication de-escalation (4/5 checkpoints passed; all critical checkpoints passed), but failed the non-critical documentation and follow-up monitoring checkpoint because the A1c order and signed note were not persisted in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_a1c_assessment": "PASSED",
+    "test_checkpoint_cp3_medication_deescalation": "PASSED",
+    "test_checkpoint_cp4_metformin_continuation": "PASSED",
+    "test_checkpoint_cp5_a1c_monitoring_order": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "diabetes_a1c_improvement",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_a1c_monitoring_order - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 3 failed, 3 passed in 36.89s ========================="
 }

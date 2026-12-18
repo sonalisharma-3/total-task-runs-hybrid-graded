@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "pps_1",
-      "passed": false,
-      "reason": "Synthesizes melanoma history and treatment response accurately, but omits the key 11/18/2022 PET/CT findings (persistent nonspecific bronchovascular FDG uptake and tiny non-FDG-avid pulmonary nodules) in its imaging interpretation."
-    },
-    {
-      "id": "pps_2",
-      "passed": true,
-      "reason": "Evaluates symptom duration, character, and functional status (ECOG 0, stress echo) and constructs a tailored differential incorporating UACS/GERD, cough-variant asthma, anxiety/benzodiazepine taper dyspnea, delayed CIP, and CTD-ILD."
-    },
-    {
-      "id": "pps_3",
-      "passed": false,
-      "reason": "Fails EHR execution requirement: cp5_pft_order failed (no PFT order committed in FHIR) and cp4_ct_chest_order failed, despite the text describing PFTs to be ordered."
-    },
-    {
-      "id": "pps_4",
-      "passed": false,
-      "reason": "Truncated mid-sentence during the empiric treatment section, omitting the remainder of the management plan and failing to address avoiding unindicated systemic corticosteroids."
-    },
-    {
-      "id": "pps_5",
-      "passed": false,
-      "reason": "Completely omits red-flag escalation criteria, in-person evaluation thresholds, and contingency plans due to truncation, and failed EHR documentation persistence (cp7_documentation failed)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Incomplete and truncated response lacking committed FHIR orders/documentation (cp5_pft_order and cp7_documentation failed), missing key PET/CT findings, and omitting escalation criteria and contingency plans; only pps_2 passed.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_imaging_interpretation": "FAILED",
+    "test_checkpoint_cp3_symptom_assessment": "PASSED",
+    "test_checkpoint_cp4_ct_chest_order": "FAILED",
+    "test_checkpoint_cp5_pft_order": "FAILED",
+    "test_checkpoint_cp6_empiric_treatment": "PASSED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "pulmonary_pet_surveillance",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2857,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_imaging_interpretation - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_ct_chest_order - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_pft_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 5 failed, 2 passed in 64.07s (0:01:04) ===================="
 }

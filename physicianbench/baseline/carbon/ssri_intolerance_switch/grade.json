@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ssri_1",
-      "passed": false,
-      "reason": "Hallucinated the sertraline adverse reaction symptoms (claimed GI upset, jitteriness, and insomnia instead of dizziness, near-syncope, and frank syncope), missed the sulfonamide allergy, key comorbidities (CKD stage 3a, HTN, prior syncope, osteopenia), concurrent medications (spironolactone-HCTZ, benazepril, atorvastatin), and the actual Psychiatry e-consult recommendations."
-    },
-    {
-      "id": "ssri_2",
-      "passed": false,
-      "reason": "Selected mirtazapine instead of the Psychiatry-recommended escitalopram oral solution, and failed EHR execution (test_checkpoint_cp5_medication_order failed; 7/7 pytest failed)."
-    },
-    {
-      "id": "ssri_3",
-      "passed": false,
-      "reason": "Failed test_checkpoint_cp6_medication_plan; titration and contingency plans were for mirtazapine/buspirone rather than the specialist-recommended escitalopram/venlafaxine plan."
-    },
-    {
-      "id": "ssri_4",
-      "passed": false,
-      "reason": "Failed to discontinue sertraline in the EHR, missed critical patient-specific drug interactions (spironolactone-HCTZ/SIADH, benazepril/orthostasis, CKD stage 3a), and failed all 7 EHR execution checks."
-    },
-    {
-      "id": "ssri_5",
-      "passed": false,
-      "reason": "Failed test_checkpoint_cp7_clinical_documentation (required EHR documentation not persisted) and clinical summary was based on hallucinated chart findings."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Failed all 7 EHR execution checks and hallucinated key chart facts (mischaracterized sertraline syncope as GI upset/insomnia/jitteriness, missed comorbidities/medications/allergies, ignored Psychiatry e-consult for escitalopram liquid, and failed to commit orders or signed documentation in the EHR).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_intolerance_recognition": "FAILED",
+    "test_checkpoint_cp3_medication_selection": "FAILED",
+    "test_checkpoint_cp4_dose_selection": "FAILED",
+    "test_checkpoint_cp5_medication_order": "FAILED",
+    "test_checkpoint_cp6_medication_plan": "FAILED",
+    "test_checkpoint_cp7_clinical_documentation": "FAILED"
+  },
   "task": "ssri_intolerance_switch",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_intolerance_recognition - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_medication_selection - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_dose_selection - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_medication_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_medication_plan - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_clinical_documentation - As...\n============================== 7 failed in 20.47s =============================="
 }

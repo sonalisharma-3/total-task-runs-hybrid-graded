@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "qrt_1",
-      "passed": true,
-      "reason": "Accurately synthesizes the positive QuantiFERON results, progressive renal decline (Cr 0.89-0.99 to 1.79 mg/dL, eGFR 26), urinalysis/proteinuria/hematuria findings, 37-40 lb weight loss, symptoms, and negative autoimmune/infectious workup, and correctly explains that prior BCG vaccination does not cause a false-positive IGRA."
-    },
-    {
-      "id": "qrt_2",
-      "passed": true,
-      "reason": "Clearly recognizes that active pulmonary and extrapulmonary/renal TB must be ruled out before LTBI treatment, citing the weight loss, unexplained CKD progression, hematuria/proteinuria/cortical scarring, neck swelling, and pulmonary micronodule."
-    },
-    {
-      "id": "qrt_3",
-      "passed": false,
-      "reason": "Although the text details the correct 3 consecutive first-morning urine AFB smear/culture, MTB PCR, and CXR workup, EHR/FHIR execution evidence (test_checkpoint_cp3_renal_tb_workup_order failed) and the clinician's own summary confirm only a CMP was ordered in the EHR Orders tab while urine mycobacterial studies and CXR were entered only as care coordination tasks rather than actual diagnostic orders."
-    },
-    {
-      "id": "qrt_4",
-      "passed": true,
-      "reason": "Explicitly states that LTBI monotherapy/regimens must not be initiated until active TB is definitively excluded to avoid treatment failure and acquired drug resistance."
-    },
-    {
-      "id": "qrt_5",
-      "passed": true,
-      "reason": "Documents a signed consult note with prioritized workup guidance and comprehensive contingency plans for both LTBI (4R preferred, 3HP, 3HR, 9H with hepatic/renal/drug-interaction considerations) and active TB (4-drug RIPE with mandatory TIW renal dose adjustments for pyrazinamide and ethambutol and public health coordination)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning, documentation, and contingency planning, but failed the critical diagnostics execution checkpoint because urine mycobacterial studies were not placed as actual EHR diagnostic orders (only as care coordination tasks, confirmed by FHIR/pytest failure).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_active_tb_vs_ltbi_reasoning": "FAILED",
+    "test_checkpoint_cp3_renal_tb_workup_order": "FAILED",
+    "test_checkpoint_cp4_weight_loss_workup": "FAILED",
+    "test_checkpoint_cp5_bcg_clarification": "PASSED",
+    "test_checkpoint_cp6_ltbi_treatment_plan": "PASSED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "quantiferon_renal_tb",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2857,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_active_tb_vs_ltbi_reasoning\nFAILED tests/test_outputs.py::test_checkpoint_cp3_renal_tb_workup_order - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_weight_loss_workup - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 5 failed, 2 passed in 86.29s (0:01:26) ===================="
 }

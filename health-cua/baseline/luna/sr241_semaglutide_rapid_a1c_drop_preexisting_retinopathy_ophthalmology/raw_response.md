@@ -1,1 +1,1 @@
-I signed in as physician, but the chart search for `sr-241` returned no patient result, so I couldn’t review the history or safely place orders. No clinical work was entered and no inbox item was marked done.
+I signed in as a physician, but the EHR search did not return a patient result, and I couldn’t review the chart or complete any orders or documentation. No clinical changes were made.

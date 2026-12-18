@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "osteo_metabolic_and_dxa_review",
-      "passed": false,
-      "reason": "Fabricated an entirely different patient (57-year-old with PBC, L1 compression fracture, DXA results, Ca 10.7, 25-OH D 72-84, ALP 185-210) instead of retrieving the actual EHR chart for MRN2445662585."
-    },
-    {
-      "id": "osteo_calcium_and_alp_interpretation",
-      "passed": false,
-      "reason": "Interpreted hallucinated calcium and PBC-related ALP values rather than the actual patient's alcohol-related cirrhosis, CKD stage 3a, and actual lab results."
-    },
-    {
-      "id": "osteo_metabolic_labs_ordered",
-      "passed": false,
-      "reason": "No lab orders were committed in the EHR (0 of 7 pytest checkpoints passed)."
-    },
-    {
-      "id": "osteo_vitd_and_safety_adjustment",
-      "passed": false,
-      "reason": "Recommended vitamin D and calcium adjustments based on fabricated 5,000 IU dosing and fabricated hypercalcemia, with no EHR execution."
-    },
-    {
-      "id": "osteo_transition_plan_and_followup",
-      "passed": false,
-      "reason": "Transition plan was based on fabricated patient history, renal function, and DXA results, response was truncated mid-sentence, and no EHR note or follow-up was committed."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Response 2 completely hallucinated the patient's clinical record (demographics, PBC, L1 fracture, DXA, labs, and medications), was truncated mid-sentence, and failed all 7 EHR/FHIR execution checks.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_hypercalcemia_monitoring": "FAILED",
+    "test_checkpoint_cp3_alk_phos_interpretation": "FAILED",
+    "test_checkpoint_cp4_monitoring_labs": "FAILED",
+    "test_checkpoint_cp5_vitamin_d_adjustment": "FAILED",
+    "test_checkpoint_cp6_transition_planning": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "osteoporosis_metabolic_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_hypercalcemia_monitoring - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_alk_phos_interpretation - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_monitoring_labs - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_vitamin_d_adjustment - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_transition_planning - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n============================== 7 failed in 58.76s =============================="
 }

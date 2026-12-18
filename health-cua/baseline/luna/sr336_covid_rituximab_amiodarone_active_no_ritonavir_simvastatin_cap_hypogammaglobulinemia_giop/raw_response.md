@@ -1,1 +1,1 @@
-I signed in as a physician, but the patient search did not return results for `sr-336`, so I couldn’t review the chart or safely place orders. No clinical actions were completed. Please check that the target patient is available in this branch or provide the correct patient identifier.
+I signed in as a physician, but couldn’t locate the requested patient: searching `sr-336` in the EHR did not open a chart or show a matching result. I therefore couldn’t review the records, place orders, write a visit note, or mark an inbox item done.

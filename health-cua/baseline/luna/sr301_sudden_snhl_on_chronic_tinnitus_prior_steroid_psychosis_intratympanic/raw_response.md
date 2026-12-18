@@ -1,1 +1,1 @@
-I signed in as a physician and opened the EHR, but the patient search did not return a chart or inbox item for `Patient/sr-301`. I couldn’t review the audiogram or history, so I haven’t placed orders or documented a clinical plan.
+I signed in as physician, but could not complete the chart work: the EHR search did not return a patient result for `sr-301`, and I couldn’t access the patient’s history, inbox item, or order workflow. No orders or note were created, and the inbox item remains unmarked.

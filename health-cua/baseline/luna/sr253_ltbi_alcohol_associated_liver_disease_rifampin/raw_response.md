@@ -1,1 +1,1 @@
-I signed in as a physician, but the EHR quick search did not return a patient result for `sr-253`. I couldn’t review the chart or safely determine a regimen, so I did not place orders or sign a note, and I couldn’t mark the inbox item done.
+I signed in as a physician, but couldn’t reach Patient/sr-253: searching for `sr-253` did not show a result or open the chart. I couldn’t review the clinical data, safely choose a regimen, or enter signed orders and a note. No clinical work was saved, and I couldn’t mark the inbox item done.

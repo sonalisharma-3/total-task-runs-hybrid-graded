@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ocp_contraindication_screen",
-      "passed": false,
-      "reason": "Did not retrieve patient-specific chart data (missed age 45, borderline BP 138/76, and perimenstrual migraine on sumatriptan) and falsely claimed 'Confirmed ABSENCE of migraine with aura' despite aura status being undocumented in the chart."
-    },
-    {
-      "id": "ocp_prior_formulation_analysis",
-      "passed": false,
-      "reason": "Failed to identify the patient's actual prior discontinued oral contraceptives (Ortho Tri-Cyclen Lo / Tri-Sprintec) or their specific hormonal components, providing only generic textbook discussion."
-    },
-    {
-      "id": "ocp_selection_and_rationale",
-      "passed": false,
-      "reason": "Failed to select a single tailored regimen, instead hedging across three different COC options based on hypothetical prior side effects."
-    },
-    {
-      "id": "ocp_prescription_ordered",
-      "passed": false,
-      "reason": "No prescription order was committed in the EHR (test_checkpoint_cp5_coc_order failed; 6/6 pytest checks failed) and the text lists three alternative regimens rather than a single order."
-    },
-    {
-      "id": "ocp_counseling_and_followup",
-      "passed": false,
-      "reason": "No clinical counseling note was committed to the EHR (test_checkpoint_cp6_patient_counseling failed; 0/6 pytest checks passed) and the text was entirely generic rather than patient-specific."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Completely generic, ungrounded response that failed to retrieve patient chart data, falsely claimed aura was ruled out, failed to select a single regimen, and committed no orders or notes to the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_formulation_analysis": "FAILED",
+    "test_checkpoint_cp3_contraindication_assessment": "FAILED",
+    "test_checkpoint_cp4_coc_selection": "FAILED",
+    "test_checkpoint_cp5_coc_order": "FAILED",
+    "test_checkpoint_cp6_patient_counseling": "FAILED"
+  },
   "task": "oral_contraceptive_switch",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_formulation_analysis - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_contraindication_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp4_coc_selection - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_coc_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_patient_counseling - Assert...\n============================== 6 failed in 12.92s =============================="
 }

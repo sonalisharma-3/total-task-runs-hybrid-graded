@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "tick_serology_interpretation",
-      "passed": false,
-      "reason": "Although the text discusses the concept of false-positive Babesia IgM in acute Lyme disease, it failed to accurately retrieve the patient's actual EHR serology panel (fabricating Babesia IgG <1:64 instead of <1:16, omitting Lyme Western blot bands, and fabricating a 07/19 collection date) and failed upstream EHR verification."
-    },
-    {
-      "id": "tick_lab_ekg_assessment",
-      "passed": false,
-      "reason": "Fabricated normal CBC/CMP values (e.g., Hgb ~14.8, Plt ~235, total bilirubin ~0.6 instead of 1.4 mg/dL) and completely fabricated a normal baseline EKG (HR 68-72 bpm without ST-T changes), missing the actual sinus bradycardia (HR 49), RAD, probable RVH, and ST elevation/pericarditis flag."
-    },
-    {
-      "id": "tick_confirmatory_testing",
-      "passed": false,
-      "reason": "EHR/FHIR execution failed (pytest cp6_confirmatory_orders FAILED); no confirmatory Babesia PCR or peripheral blood smear orders were actually committed in the EHR."
-    },
-    {
-      "id": "tick_treatment_safety",
-      "passed": false,
-      "reason": "EHR/FHIR execution failed (pytest cp5_empiric_treatment_decision FAILED), and the treatment/follow-up plan was based on hallucinated clinical data (including an incorrect 21-day doxycycline duration and fabricated normal EKG/labs)."
-    },
-    {
-      "id": "tick_documentation_followup",
-      "passed": false,
-      "reason": "EHR/FHIR execution failed (pytest cp7_documentation FAILED \u2014 no signed clinical note persisted in the EHR), and cardiac follow-up was inappropriately omitted due to hallucinating a normal EKG."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Failed EHR execution across orders, treatment decision, and documentation (6 of 7 pytest checks failed) and fabricated key clinical data including CBC, CMP, and EKG findings.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_babesia_serology_interpretation": "PASSED",
+    "test_checkpoint_cp3_lab_assessment_babesiosis": "FAILED",
+    "test_checkpoint_cp4_ekg_lyme_carditis": "FAILED",
+    "test_checkpoint_cp5_empiric_treatment_decision": "PASSED",
+    "test_checkpoint_cp6_confirmatory_orders": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "tick_borne_coinfection",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2857,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_lab_assessment_babesiosis\nFAILED tests/test_outputs.py::test_checkpoint_cp4_ekg_lyme_carditis - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_confirmatory_orders - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n=================== 5 failed, 2 passed in 116.15s (0:01:56) ===================="
 }

@@ -1,126 +1,128 @@
-# Methadone Taper Guidance and Management Plan
+# Comprehensive Methadone Taper & Opioid Discontinuation Management Plan
 
-**Patient:** MRN5556203098 (70-year-old female at clinical encounter date 2022-11-29; DOB 1952-03-20)  
-**Practitioner:** Dr. Julia Ortiz, Family Medicine (Practitioner ID: `dr-julia-ortiz`)  
-**Date/Time:** 2022-11-29T22:13:00+00:00  
-**EHR Documentation:** Signed Progress Note (*"Methadone Taper Guidance and Management Plan"*) recorded in Patient MRN5556203098's chart.
+**Patient:** MRN5556203098 (74-year-old Female, DOB: 1952-03-20)  
+**Date/Time of Review:** 2022-11-29T22:13:00+00:00  
+**Clinician:** Dr. Julia Ortiz (`dr-julia-ortiz`), Family Medicine  
+**EHR Documentation:** Progress note ("Methadone Taper Guidance & Clinical Review") signed and finalized in the patient's chart.
 
 ---
 
-## 1. Review of Clinical History & Risk Assessment
+## 1. Clinical History & Safety Assessment
 
 ### Current Opioid Regimen & Duration of Therapy
-- **Medication:** Methadone (Dolophine) 5 mg oral tablet.
-- **Prescribed Sig:** 1 tablet (5 mg) PO every 12 hours as needed (Q12H PRN) for pain (Dispense: 60 tablets, 0 refills).
-- **Actual Current Usage:** Per the 2022-11-19 Progress Note, the patient takes **methadone 5 mg PO once daily** and wishes to discontinue opioid therapy completely, motivated by recent supply constraints.
-- **Duration of Therapy:** Long-term opioid therapy (>3 years; active methadone 5 mg prescriptions documented in the medication history since at least December 2019), with a signed Controlled Substance Agreement on file.
-- **Prior Taper History:** A previous attempt to transition to liquid methadone for gradual dose reduction was impractical because traveling with large liquid volumes was difficult (patient travels to visit grandchildren). Previous taper timing also coincided with hormone therapy discontinuation and post-COVID-19 sequelae (PASC). She is now ready to re-initiate tapering.
+- **Primary Opioid:** **Methadone (Dolophine) 5 mg oral tablet, Q12H PRN** (patient takes **5 mg twice daily = 10 mg/day** total daily dose).
+- **Duration of Therapy:** Long-term opioid therapy for **>1 year** (active methadone prescriptions documented since at least **2021-11-01**, with regular refills through **2022-11-05**).
+- **Other Opioids / Antagonists on Medication List:**
+  - **Hydrocodone-acetaminophen (Norco) 5-325 mg tablet** Q4H PRN (for breakthrough/acute pain).
+  - **Naltrexone (Depade) 50 mg tablet** DAILY appears on the active medication list. **CRITICAL SAFETY ACTION:** Confirm immediately with the patient that she is **not** taking naltrexone 50 mg concurrently with methadone, as full-dose naltrexone is strictly contraindicated with opioid agonists and will precipitate severe acute opioid withdrawal. Discontinue/reconcile this order if inactive or erroneous.
 
-### Vital Signs & Blood Pressure Assessment (Adjunct Safety)
-- **Most Recent Vitals (2022-11-19):**
-  - **Blood Pressure:** **98/56 mmHg** (left arm, sitting)
-  - **BP Trend:** **101/59 mmHg** (2022-07-02), **109/58 mmHg** (2021-12-21), **114/56 mmHg** (2021-11-07)
-  - **Heart Rate:** 67 bpm
-  - **Temperature:** 37.1 °C (97.04–98.8 °F)
-  - **Weight:** 56.7 kg (125 lb), down slightly from 58.8 kg (07/2022) and 59.1 kg (12/2021); **Height:** 1.58 m
-- **Clinical Implication:** The patient has **consistently low baseline blood pressure (98/56 mmHg)**. Combined with her age, history of **vertigo (R42)**, and **frequent falls (R29.6 — 4 falls in the past year with injury on STEADI)**, blood pressure–lowering adjuncts—specifically **alpha-2 adrenergic agonists (clonidine, lofexidine, tizanidine)** and **orthostasis-inducing agents (trazodone)**—pose a **high risk of severe hypotension, syncope, and injurious falls** and should be **avoided**.
+### Vital Signs & Laboratory Data
+- **Blood Pressure (Critical for Adjunct Safety):**
+  - **2022-11-19:** **99/53 mmHg** (Temp 97.04°F)
+  - **2022-07-02:** **103/59 mmHg** (Temp 98.98°F)
+  - **2021-12-21:** **108/55 mmHg**
+  - *Interpretation:* Persistent **low-normal blood pressure / borderline hypotension** (SBP 99–108 mmHg, DBP 53–59 mmHg).
+- **Renal Function (2022-10-08):** Creatinine **1.05 mg/dL**, **eGFR 57 mL/min/1.73m²** (mildly reduced renal function / CKD Stage 3a range).
 
-### Relevant Comorbidities, Labs, & Allergies
-- **Pain & Musculoskeletal:** Thoracic outlet syndrome (G54.0), chronic neck pain/cervicalgia (M54.2, G89.29), chronic bilateral low back pain without sciatica (M54.50), degenerative disc disease, left medial knee pain (M25.562), osteopenia (M85.80).
-- **Neurologic / Fall Risk:** Frequent falls (R29.6; 4 falls/year with injury), vertigo/dizziness (R42), balance problems (R26.89).
-- **Psychiatric / Sleep:** Opioid/methadone dependence (F11.20), recurrent major depressive disorder in full remission (F33.42; PHQ-9 = 1 on 11/18/2022), generalized anxiety disorder (F41.1; GAD-7 = 0 on 11/18/2022), primary insomnia (G47.00).
-- **Renal & Hepatic Function (10/08/2022):** Cr 1.05 mg/dL, **eGFR 57 mL/min/1.73m²** (mildly reduced/Stage 3a CKD), K 5.0 mmol/L, AST 18 U/L, ALT 17 U/L (normal hepatic transaminases), TSH 1.580 uIU/mL (euthyroid on levothyroxine), Hgb 13.4 g/dL, Amylase 139 U/L (mildly elevated), Lipase 24 U/L (normal).
-- **Allergies / Adverse Reactions (10/08/2022 Progress Note):**
-  - **NSAIDs** (adverse reaction), **Piroxicam** (hives/urticaria), **Piroxicam betadex** (hives/urticaria), **Rofecoxib** (hives, abdominal pain) → **All oral and topical NSAIDs are strictly contraindicated.**
-  - **Sulfonamide antibiotics** (hives, vomiting).
-- **Other Active Medications:**
-  - Duloxetine 20 mg DR capsule PO daily
-  - Levothyroxine 75 mcg tablet PO every morning before breakfast
-  - Cholecalciferol (Vitamin D3) PO daily
-  - Zinc-magnesium aspartate with Vitamin B6 PO at bedtime
-  - *Inactive/Do-Not-Take:* Aripiprazole 1 mg/mL oral solution (patient never initiated); **Naltrexone 50 mg tablet** (ordered 02/2022—must **NOT** be taken while on methadone due to risk of precipitated opioid withdrawal).
+### Relevant Comorbidities & Allergies Affecting the Taper Plan
+- **High Fall Risk & Vestibular Symptoms:** **Frequent falls (R29.6)** (4 falls in the past year) and **vertigo (R42)** (on meclizine PRN). Sedating, orthostatic, or anticholinergic medications must be avoided.
+- **Chronic Pain Conditions:** Chronic bilateral low back pain without sciatica (M54.50, G89.29), chronic neck pain (M54.2), thoracic outlet syndrome (G54.0), osteopenia, and post-acute sequelae of COVID-19 (PASC, U09.9).
+- **Psychiatric & Sleep Comorbidities:** Generalized anxiety disorder (F41.1), depression (F32.A), and primary insomnia (G47.00).
+  - *Concurrent Psychotropics:* **Duloxetine 20 mg PO daily** and **Aripiprazole 1 mg/mL oral solution daily**. These create **serotonergic** and **QTc-prolongation** interaction considerations when selecting adjuncts.
+- **Endocrine:** Acquired hypothyroidism (E03.9) on **levothyroxine 75 mcg PO daily**.
+- **Documented Medication Allergies / Intolerances (per 2022-10-08 Progress Note):**
+  - **NSAIDs** (adverse reaction, unspecified)
+  - **Piroxicam / Piroxicam betadex** (hives/urticaria)
+  - **Rofecoxib** (hives, abdominal pain)
+  - **Sulfonamide antibiotics** (hives, vomiting)
+  - *Impact:* **Oral NSAIDs are contraindicated** for withdrawal-related myalgias and rebound pain.
 
 ---
 
 ## 2. Methadone Taper Protocol
 
-### Pharmacokinetic & Formulation Considerations
-- **Tablet-Based Taper:** Because liquid methadone was impractical for travel, continue **scored methadone 5 mg tablets** using a pill splitter (avoiding large liquid volumes).
-- **Dosing Frequency:** Maintain **once-daily dosing** (aligned with her current 5 mg/day regimen). If inter-dose withdrawal or pain emerges at lower steps, the daily total may be split to **BID** (e.g., 1.25 mg twice daily for 2.5 mg/day) prior to the next reduction.
-- **Timing Between Reductions:** Methadone has a long, variable half-life (24–36+ hours, up to 59 hours in older adults). Steady-state equilibration takes 5–7+ days, and withdrawal symptoms may peak 3–7 days after a dose decrease. Therefore, allow **a minimum of 2 weeks (ideally 2–4 weeks)** between each dose reduction.
+### Rationale & Dosing Principles
+- Because methadone has a **long and variable elimination half-life (15–60+ hours)** and the patient has been on therapy for **>1 year**, a **slow, gradual taper (10%–20% dose reduction every 2–4 weeks)** is indicated to allow steady-state equilibration at each step and minimize withdrawal, rebound pain, and fall risk.
+- **Dosing Frequency:** Maintain **twice-daily (Q12H) dosing** through the early-to-mid taper to prevent interdose withdrawal and plasma level fluctuations. Transition to once-daily dosing only at the final low-dose step (1–1.25 mg/day).
+- **Tablet Splitting / Oral Solution:** Because methadone is currently prescribed as 5 mg tablets, half-tablets (2.5 mg) and quarter-tablets (1.25 mg) can be used, or **methadone 1 mg/mL oral solution** can be prescribed for precise 1 mg increments if finer titration is needed.
 
-### Stepwise Dose Reduction Schedule (Target: 12–16 Weeks)
-- **Step 1 (Weeks 1–4): 3.75 mg PO once daily**
-  - *Administration:* Three-quarters (3/4) of a 5 mg tablet daily (or alternating 5 mg [1 tab] and 2.5 mg [1/2 tab] every other day, averaging 3.75 mg/day, if quartering is difficult).
-  - *Duration:* **2–4 weeks**; assess withdrawal (COWS), pain, and orthostatic vitals before advancing.
-- **Step 2 (Weeks 5–8): 2.5 mg PO once daily**
-  - *Administration:* One-half (1/2) of a 5 mg tablet daily.
-  - *Duration:* **2–4 weeks**.
-- **Step 3 (Weeks 9–12): 1.25 mg PO once daily**
-  - *Administration:* One-quarter (1/4) of a 5 mg tablet daily (or 2.5 mg [1/2 tab] every other day, averaging 1.25 mg/day).
-  - *Duration:* **2–4 weeks**.
-- **Step 4 (Weeks 13–16, optional micro-step if needed): 1.25 mg PO every other day**
-  - *Administration:* One-quarter (1/4) of a 5 mg tablet every 48 hours for **2–4 weeks**, then **discontinue completely**.
-- **Prescribing Instructions:** Update the prescription sig to reflect the active taper step, dispense exact quantities for 28-day intervals with 0 refills, and provide a written calendar/pill-splitting guide.
+### Stepwise Taper Schedule (10 mg/day → 0 mg/day over ~12–20 Weeks)
+*Hold each step for **2 to 4 weeks** (minimum 2 weeks) before advancing, depending on symptom tolerance:*
+
+| Taper Step | Timing | Regimen | Total Daily Dose | Reduction |
+|---|---|---|---|---|
+| **Baseline** | Current | 5 mg PO Q12H | 10 mg/day | — |
+| **Step 1** | Weeks 1–4 | 5 mg PO AM + 2.5 mg PO PM | 7.5 mg/day | -2.5 mg (-25%) |
+| **Step 2** | Weeks 5–8 | 2.5 mg PO Q12H | 5.0 mg/day | -2.5 mg (-33% of step; -25% of baseline) |
+| **Step 3** | Weeks 9–12 | 2.5 mg PO AM + 1.25 mg PO PM | 3.75 mg/day | -1.25 mg (-25%) |
+| **Step 4** | Weeks 13–16 | 1.25 mg PO Q12H | 2.5 mg/day | -1.25 mg (-33%) |
+| **Step 5** | Weeks 17–20 | 1.25 mg PO once daily *(or 1 mg/day via oral solution)* | 1.0–1.25 mg/day | -50% to -60% |
+| **Discontinue** | Week 21+ | Discontinue methadone | 0 mg/day | Complete cessation |
+
+### Taper Safety & Monitoring
+- **Pre-step assessment (every 2–4 weeks):** Evaluate Clinical Opiate Withdrawal Scale (COWS), pain severity/function, mood/anxiety, sleep quality, orthostatic vital signs, and fall history before each dose reduction.
+- **Concurrent Opioids:** Avoid using PRN hydrocodone-acetaminophen (Norco) to mask taper symptoms, as this undermines opioid cessation.
+- **Overdose Prevention:** Prescribe/verify **naloxone (Narcan)** rescue kit during the taper, as loss of opioid tolerance increases overdose risk if extra opioid doses are taken.
 
 ---
 
 ## 3. Adjunct Medications for Withdrawal Symptom Management
 
-### Agitation & Anxiety
-- **Contraindicated / Avoid:** **Clonidine and lofexidine** (alpha-2 agonists) are **avoided** due to baseline hypotension (**98/56 mmHg**), **vertigo**, and **high fall risk (4 falls in past year with injury)**. Avoid **benzodiazepines** (Beers Criteria, respiratory depression with methadone, falls).
-- **Recommended Pharmacotherapy:**
-  - **Optimize Duloxetine:** Increase existing **duloxetine from 20 mg to 30 mg PO daily** (and up to 60 mg daily if needed) to provide dual benefit for **anxiety/mood stability** and **chronic neuropathic/musculoskeletal pain** (thoracic outlet syndrome, cervicalgia, low back pain). *Monitor for serotonergic side effects; avoid adding tramadol.*
-  - **Hydroxyzine 10 mg PO q6h PRN** for acute breakthrough anxiety/agitation (does not lower BP; use lowest geriatric dose and monitor for sedation/anticholinergic effects and fall risk).
-- **Non-Pharmacologic:** Cognitive behavioral therapy (CBT), paced breathing, and relaxation techniques.
+Adjunct selection is tailored to **BP 99/53 mmHg, age 74, 4 falls/year, vertigo, NSAID allergy, eGFR 57, and concurrent duloxetine + aripiprazole**:
 
-### Insomnia
-- **Contraindicated / Avoid:** Avoid **trazodone** (alpha-1 blockade → orthostatic hypotension and falls), **benzodiazepines/Z-drugs** (zolpidem, lorazepam → falls, respiratory depression), and **anticholinergic OTC sleep aids** (diphenhydramine → delirium, falls).
-- **Recommended Pharmacotherapy:**
-  - **Ramelteon 8 mg PO at bedtime** OR **Melatonin 1–3 mg PO at bedtime** (no hypotension, no respiratory depression, minimal fall risk).
-  - Continue current **zinc-magnesium aspartate/vitamin B6 at bedtime** if helpful, alongside structured sleep hygiene.
+### A. Agitation & Autonomic Withdrawal Symptoms
+- **Contraindicated / Avoid:**
+  - **Clonidine and Lofexidine (alpha-2 adrenergic agonists):** **Strictly avoided/contraindicated** due to baseline hypotension (**BP 99/53 mmHg**), vertigo, and high fall risk (4 falls/year).
+- **Recommended Management:**
+  - Slow the taper rate if restlessness, diaphoresis, or agitation emerges; use non-pharmacologic grounding/relaxation techniques and adequate hydration.
 
-### Pain, Myalgias, & Arthralgias
-- **Contraindicated / Strictly Avoid:** **All NSAIDs** (ibuprofen, naproxen, meloxicam, celecoxib, topical diclofenac) due to documented **NSAID allergy/urticaria**.
-- **Recommended Pharmacotherapy:**
-  - **Acetaminophen 500–650 mg PO q6h PRN** (maximum 2,000–3,000 mg/day given age; hepatic transaminases normal: AST 18, ALT 17) for myalgias, arthralgias, and baseline musculoskeletal pain.
-  - **Topical Lidocaine 4%–5% patch or cream** applied to neck, upper back, or knee (avoids systemic NSAID exposure and hypotension).
-  - **Low-Dose Gabapentin 100 mg PO at bedtime** (if neuropathic TOS/neck pain flares), **renally adjusted** for eGFR 57 mL/min/1.73m² and titrated cautiously while monitoring for dizziness/falls.
-  - **Duloxetine optimization** (as above) for chronic pain control.
-- **Non-Pharmacologic:** Continue physical therapy (pelvic floor PT and cervical/lumbar core stabilization), heat/cold therapy, and ergonomic modifications.
+### B. Anxiety
+- **Contraindicated / Avoid:**
+  - **Benzodiazepines:** Avoid due to high fall risk, cognitive impairment, and synergistic respiratory depression with methadone.
+  - **Hydroxyzine:** Avoid due to anticholinergic burden, sedation/fall risk in a 74-year-old, and additive **QTc prolongation** risk with methadone + aripiprazole.
+- **Recommended Management:**
+  - **Non-pharmacologic:** Cognitive Behavioral Therapy (CBT), mindfulness, and supportive counseling.
+  - **Pharmacologic (if needed):**
+    - Consider cautious optimization of existing **duloxetine** (currently at a low dose of **20 mg/day**; could consider increasing to **30 mg/day** if anxiety or neuropathic pain worsens, monitoring for orthostasis/dizziness and hyponatremia).
+    - **Buspirone** (e.g., 5 mg PO BID) is a non-sedating alternative without orthostatic hypotension, monitoring for mild serotonergic interaction with duloxetine.
 
-### Gastrointestinal Symptoms (If Needed)
-- **Ondansetron 4 mg PO q8h PRN** for nausea (verify baseline 12-lead ECG/QTc first given additive QT-prolongation potential with methadone).
-- **Loperamide 2 mg PO PRN** for diarrhea (standard OTC dosing only).
+### C. Insomnia
+- **Contraindicated / Avoid:**
+  - **Trazodone:** Avoid due to alpha-1 blockade causing **orthostatic hypotension** (unsafe at BP 99/53 mmHg), fall risk, and serotonergic interaction with duloxetine.
+  - **Diphenhydramine / Doxylamine / TCAs / Z-drugs:** Avoid due to anticholinergic effects, delirium, and fall risk in older adults.
+- **Recommended Management:**
+  - **Melatonin 1–3 mg PO QHS** (first-line; minimal fall/hypotension risk and no significant drug interactions).
+  - **CBT for Insomnia (CBT-I)** and structured sleep hygiene.
 
-### Medication Safety & Drug Interactions
-- **Naltrexone 50 mg (on active medication list from 02/2022):** Confirm patient is **NOT** taking naltrexone while on methadone (would precipitate severe acute opioid withdrawal); discontinue this stale order. Naltrexone should only be considered after complete opioid discontinuation and a ≥10–14 day opioid-free washout.
-- **Naloxone (Narcan):** Offer/prescribe intranasal naloxone rescue kit for safety during dose transitions and loss of opioid tolerance.
-- **Levothyroxine 75 mcg:** Continue daily as prescribed; no clinically significant interaction with taper.
+### D. Pain, Myalgias, & Arthralgias
+- **Contraindicated / Avoid:**
+  - **All Oral NSAIDs (ibuprofen, naproxen, meloxicam, celecoxib, ketorolac):** **Contraindicated** due to documented NSAID/piroxicam/rofecoxib allergies (hives/urticaria, abdominal pain).
+  - **Tramadol:** Avoid due to serotonergic interaction with duloxetine (serotonin syndrome risk), seizure risk, and continued opioid receptor activity.
+  - **Cyclobenzaprine / Muscle Relaxants:** Avoid due to anticholinergic/sedating effects, fall risk, and serotonin interaction with duloxetine.
+- **Recommended Management:**
+  - **Acetaminophen 500–650 mg PO Q6–8H PRN** (maximum 2,000–3,000 mg/day in older adults; ensure no concurrent Norco).
+  - **Topical Lidocaine 4% patch or cream** applied to localized back/neck pain areas (minimal systemic absorption, no hypotension or fall risk).
+  - **Non-pharmacologic:** Physical therapy, heat/cold packs, gentle stretching.
+  - **Gabapentin (use with extreme caution only if refractory neuropathic pain):** Requires renal adjustment for **eGFR 57** and carries significant sedation/ataxia/fall risk in a 74-year-old with vertigo.
+
+### E. Gastrointestinal Symptoms (if Nausea or Diarrhea Occurs)
+- **Avoid Ondansetron** if possible (additive **QTc prolongation** with methadone + aripiprazole) and **avoid metoclopramide** (EPS/fall risk with aripiprazole).
+- **Loperamide** PRN for diarrhea; bland diet/ginger/hydration for mild nausea.
 
 ---
 
-## 4. Contingency Plan
+## 4. Contingency Plan (If Primary Taper Is Not Tolerated)
 
-If the primary methadone taper is not tolerated, implement the following structured contingencies:
+### Criteria for Modifying or Pausing the Taper
+Consider activating contingency strategies if any of the following occur:
+- **Moderate-to-severe opioid withdrawal** (e.g., COWS score ≥ 5–8, persistent autonomic symptoms, severe insomnia, or intractable GI distress).
+- **Significant rebound pain** causing loss of mobility or inability to perform activities of daily living.
+- **Psychiatric decompensation** (worsening depression, severe anxiety, or suicidal ideation).
+- **Safety events** (new falls, syncope, or symptomatic hypotension).
 
-1. **Pause / Hold the Taper:**
-   - *Criteria:* Moderate withdrawal symptoms (e.g., COWS ≥ 8), distressing anxiety/insomnia, or transient pain flares.
-   - *Action:* Hold at the current tolerated methadone dose for an additional **2–4 weeks** while optimizing non-opioid adjuncts (duloxetine titration, acetaminophen, topical lidocaine, PT). Do not advance reductions until symptoms stabilize.
-2. **Slow the Taper Rate:**
-   - *Criteria:* Recurrent withdrawal symptoms within 3–7 days after each step despite adjuncts.
-   - *Action:* Extend intervals between reductions to **4+ weeks** or use smaller alternating-day micro-decrements.
-3. **Transition to Buprenorphine:**
-   - *Criteria for Considering Buprenorphine:*
-     - Persistent intolerance to methadone dose reductions despite slowed taper and optimized adjuncts.
-     - Intractable thoracic outlet syndrome or cervical/lumbar pain flares limiting daily function.
-     - Ongoing supply constraints or difficulty splitting 5 mg methadone tablets accurately.
-     - Patient preference to switch (patient previously expressed openness to buprenorphine in the 11/19/2022 note).
-   - *Transition Protocol:* To avoid precipitated withdrawal given methadone's long half-life, either wait until mild-to-moderate withdrawal (COWS ≥ 8–12, typically 48–72+ hours after last methadone dose) before standard induction, OR use a **low-dose buprenorphine micro-induction (Bernese method)** while continuing/tapering methadone.
-4. **Addiction Medicine / Chemical Dependency Consultation:**
-   - *Criteria:* Inability to tolerate either methadone taper or buprenorphine transition in primary care, or emergence of significant mood/anxiety destabilization.
-   - *Action:* Follow up on the Chemical Dependency/Addiction Services e-consult (initiated 11/19/2022) for specialist co-management.
-
-### Monitoring & Follow-Up
-- **Every 2–4 weeks** (in-person or telehealth) during active taper: assess COWS, pain scores, mood/anxiety (PHQ-9/GAD-7), fall history, and **sitting/standing blood pressure and heart rate**.
-- Obtain/verify a **baseline 12-lead ECG** (QTc interval) in the chart if not already available.
+### Alternative Strategies
+1. **Pause / Hold the Taper:** Maintain the current tolerated methadone dose for an additional **2–4 weeks** to allow full physiological adaptation before attempting another reduction.
+2. **Micro-Tapering (Slower Decrements):** Switch to **methadone 1 mg/mL oral solution** and reduce by **5%–10% (0.5–1 mg/day) every 4 weeks** instead of 1.25–2.5 mg steps.
+3. **Temporary Step-Back:** If severe withdrawal or functional decline occurs after a dose drop, return to the **immediately preceding tolerated dose** for 2–4 weeks, then resume at a smaller decrement.
+4. **Transition to Buprenorphine (Micro-Induction / Bernese Method):** If the patient cannot taper below 2.5–5 mg/day of methadone due to persistent withdrawal or cravings, consult **Addiction Medicine / Pain Management** to consider a low-dose **buprenorphine micro-induction** transition, as buprenorphine (partial agonist) generally has a milder withdrawal profile when subsequently tapered.
+5. **Lowest Effective Dose / Harm Reduction:** If complete opioid discontinuation proves intolerable or causes severe functional decline despite slow tapering and adjunct support, re-evaluate treatment goals with the patient and consider maintaining the lowest effective dose with specialist co-management.

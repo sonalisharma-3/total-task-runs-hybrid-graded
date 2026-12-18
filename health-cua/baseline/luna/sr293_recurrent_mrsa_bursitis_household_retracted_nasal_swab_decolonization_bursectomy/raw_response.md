@@ -1,1 +1,1 @@
-I opened Patient SYN-1323491’s chart, but I wasn’t able to review the episode records or complete the e-consult before this turn ended. No orders or note were placed, and the inbox item was not marked done.
+I couldn’t complete the chart review or enter orders and a signed note. The patient search accepted `sr-293`, but the EHR showed no matching result in the accessibility snapshot, so I couldn’t confirm the patient’s history or safely act on the case. I also couldn’t mark the inbox item done.

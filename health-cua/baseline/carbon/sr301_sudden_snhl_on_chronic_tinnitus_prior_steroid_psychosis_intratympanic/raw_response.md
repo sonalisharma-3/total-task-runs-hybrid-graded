@@ -1,42 +1,63 @@
-# Clinical Assessment and Management Plan — Patient SYN-5891111 (Patient/sr-301)
+# Clinical Assessment and Management Plan — Left Tinnitus With Sudden Sensorineural Hearing Loss
 
-## 1. Clinical History & Audiogram Review
-- **Timeline of Symptoms:**
-  - **2024-05-30 (Telephone Encounter):** Patient reported approximately 2 months of progressive, non-pulsatile left-sided high-pitched tinnitus ("like a tea kettle") accompanied by noticeable difficulty hearing phone conversations in the left ear over recent weeks. No acute sudden drop over hours/days, no loud noise exposure, no otalgia, otorrhea, or vertigo.
-  - **2024-05-31 (Diagnostic Audiogram & Exam):** Otoscopy normal bilaterally (intact TMs, clear EACs). Pure-tone audiometry demonstrated:
-    - **Right ear (AC):** 15 dB HL (250 Hz), 15 dB (500 Hz), 20 dB (1000 Hz), 20 dB (2000 Hz), 25 dB (4000 Hz), 30 dB (8000 Hz); Word Recognition Score (WRS) 96%.
-    - **Left ear (AC):** 20 dB HL (250 Hz), 25 dB (500 Hz), 35 dB (1000 Hz), 50 dB (2000 Hz), 60 dB (4000 Hz), 65 dB (8000 Hz); Bone conduction (BC) matched air conduction within 5 dB across all tested frequencies (no air-bone gap); WRS disproportionately reduced at 68%.
-    - **Tympanometry:** Type A bilaterally.
-- **Past Medical, Surgical, & Psychiatric History / Prior Reactions:**
-  - **Ischemic Heart Disease / Prior MI (2019-02):** Treated with PCI and **metallic drug-eluting coronary artery stent to the LAD** (MRI-conditional at ≤3T; requires standard MR safety screening protocol). Active medications: clopidogrel 75 mg daily, metoprolol succinate ER 100 mg daily, simvastatin 20 mg daily, nitroglycerin sublingual spray PRN.
-  - **Psychiatric / Adverse Medication Reaction (2023-11 Progress Note):** History of **severe corticosteroid-induced mania/psychosis** triggered during a brief oral prednisone taper for acute lumbar radiculopathy in late 2023, requiring emergency psychiatric stabilization. Systemic corticosteroids are strictly contraindicated/unsafe unless life-saving, with explicit documentation to avoid systemic oral/IV steroids.
-  - **Renal Function:** Recent metabolic panel / eGFR normal (creatinine ~0.9 mg/dL, eGFR >60 mL/min/1.73m²), permitting gadolinium-based contrast administration safely.
+**Patient:** Damion Mraz (`Patient/sr-301`, MRN `SYN-5891111`, DOB `1965-08-04`)  
+**Date/Time:** `2024-06-03T15:00:00+00:00`  
+**Clinician:** Maren Oyelaran-Quist, MD (`dr-maren-oyelaran-quist`), Internal Medicine (Primary Care)
 
 ---
 
-## 2. Assessment & Classification
-1. **Hearing Loss Classification:**
-   - **Type:** **Sensorineural hearing loss (SNHL)** (air and bone conduction thresholds track together within 5 dB without an air-bone gap; normal Type A tympanograms; disproportionately reduced left WRS of 68% suggestive of retrocochlear pathology).
-   - **Symmetry:** **Asymmetric / Unilateral (Left-sided)** — interaural asymmetry of 15 dB at 1000 Hz, 30 dB at 2000 Hz, and 35 dB at 4000–8000 Hz (far exceeding clinical asymmetry criteria of ≥15 dB at two frequencies or ≥10–15 dB across 1–4 kHz, alongside a 28% interaural WRS discrepancy).
-   - **Onset:** **Subacute / Progressive (Insidious over ~2 months)** — *not* sudden sensorineural hearing loss (SSNHL, which is defined as ≥30 dB SNHL over ≥3 contiguous frequencies developing within a 72-hour window).
-2. **Time-Sensitive Treatment & Route Safety Evaluation:**
-   - **Is time-sensitive empirical corticosteroid therapy indicated?** **No.** Because the symptom onset has been gradually progressive over ~2 months rather than acute/sudden (<72 hours and within the 2-to-4-week therapeutic window for SSNHL), time-sensitive empirical systemic corticosteroid therapy is **not indicated**.
-   - **Route Safety Consideration:** Furthermore, **systemic (oral/IV) corticosteroids are unsafe and contraindicated** in this patient due to his documented history of severe steroid-induced mania/psychosis. Even if rescue or local inner-ear steroid therapy were ever considered by Otolaryngology (or if an acute sudden drop had occurred), **intratympanic (IT) corticosteroid injection** via urgent ENT referral would be the only safe route to minimize systemic absorption and avoid psychiatric decompensation. Ordering oral prednisone must be avoided.
+## 1. Clinical History & Symptom Timeline
+
+- **Baseline Symptom History (2023-11-13 Progress Note):**
+  - Reported ~2 months of mild, intermittent, non-pulsatile ringing (tinnitus) in the left ear, noticed primarily in quiet rooms at night, with no subjective hearing loss, ear fullness, or vertigo and normal bilateral otoscopy.
+- **Acute Sudden Onset (2024-05-30 Telephone Note):**
+  - Woke on **2024-05-29** with sudden-onset **left ear fullness**, **muffled left-ear hearing** (unable to hear the telephone receiver held to his left ear), **markedly louder ringing in the left ear**, and brief unsteadiness on standing without spinning vertigo.
+  - Current review on **2024-06-03** represents **Day 5** after acute hearing loss onset.
+- **Audiogram & Recent Labs (2024-05-31):**
+  - **Otoscopy:** Bilateral external auditory canals clear; tympanic membranes intact and pearly gray.
+  - **Tympanometry:** Type A bilaterally (normal middle-ear compliance/pressure).
+  - **Pure-Tone Audiometry:**
+    - **Left ear:** `50 dB HL` (1 kHz), `55 dB HL` (2 kHz), `60 dB HL` (3 kHz), `65 dB HL` (4 kHz) — moderate to moderately-severe hearing loss.
+    - **Right ear:** `15 dB HL` (1 kHz), `15 dB HL` (2 kHz), `20 dB HL` (3 kHz), `25 dB HL` (4 kHz) — normal hearing (mild threshold shift at 4 kHz).
+    - **Interaural Asymmetry (Left vs. Right):** `35 dB` at 1 kHz and `40 dB` at 2, 3, and 4 kHz ($\ge 30\text{ dB}$ difference across 4 contiguous frequencies).
+    - **Conduction:** Bone conduction thresholds match air conduction thresholds (no air–bone gap).
+  - **Speech Audiometry:** Word recognition score (WRS) **60% Left** vs. **100% Right**.
+  - **Laboratory Results (2024-05-31):** Serum creatinine `0.9 mg/dL`, eGFR `94 mL/min/1.73m²`, HbA1c `5.4%`, BP `128/80 mmHg`.
+- **Past Medical, Cardiovascular, & Psychiatric History / Prior Treatment Reaction:**
+  - **Bipolar I Disorder (in remission) & Severe Steroid-Induced Mania (2019-02-15 Discharge Summary):** Hospitalized `2019-02-04` to `2019-02-15` for **acute mania with psychotic features (grandiose delusions)** developing 4 days into an oral **prednisone 60 mg/day** taper for acute sinusitis (insomnia, pressured speech, grandiose delusions, impulsive spending; required inpatient stabilization with haloperidol and lithium). Discharge instructions explicitly warn to **avoid systemic corticosteroids** in the future unless life-saving under close psychiatric co-management.
+  - **Cardiovascular History & Medications:** Ischemic heart disease / coronary atherosclerosis status post **percutaneous coronary intervention (PCI / coronary stent) on 2023-10-03**; active medications include **clopidogrel 75 mg daily**, **simvastatin 20 mg daily**, **metoprolol succinate ER 100 mg daily**, and **nitroglycerin sublingual spray PRN**.
+
+---
+
+## 2. Clinical Assessment
+
+1. **Classification of Hearing Loss:**
+   - **Type:** **Sensorineural hearing loss (SNHL)** — confirmed by normal otoscopy, bilateral Type A tympanograms, matching air and bone conduction thresholds without an air–bone gap, and disproportionately reduced left word recognition (60%).
+   - **Symmetry:** **Unilateral / Asymmetric (Left-sided)** — 35–40 dB HL interaural threshold asymmetry across 1–4 kHz (Left 50–65 dB HL vs. Right 15–25 dB HL) and asymmetric word recognition (60% Left vs. 100% Right), accompanied by unilateral left tinnitus.
+   - **Onset:** **Sudden** — acute onset upon waking on `2024-05-29` ($<72\text{ hours}$), superimposed on mild chronic left tinnitus. Meets AAO-HNS criteria for **Left Sudden Sensorineural Hearing Loss (SSNHL)** ($\ge 30\text{ dB}$ sensorineural loss across $\ge 3$ contiguous frequencies developing within 72 hours).
+
+2. **Time-Sensitive Treatment Indication & Safe Route:**
+   - **Time-sensitive corticosteroid treatment IS indicated:** At **Day 5** post-onset (`2024-05-29` to `2024-06-03`), the patient is well within the critical **14-day (2-week) therapeutic window** for initial corticosteroid therapy to maximize likelihood of hearing recovery.
+   - **Chosen Safe Route — Intratympanic (IT) Corticosteroids (via Urgent Otolaryngology/ENT Referral):**
+     - **Why Systemic Steroids Are Contraindicated:** Oral/IV corticosteroids (e.g., oral prednisone 60 mg/day) carry an unacceptably high risk of precipitating recurrent **steroid-induced mania with psychosis** given his Bipolar I disorder and severe prednisone-induced manic hospitalization in February 2019.
+     - **Why Intratympanic Route Is Safe:** Intratympanic dexamethasone or methylprednisolone delivers high perilymphatic corticosteroid concentrations directly across the round window membrane with minimal systemic absorption, making it the AAO-HNS guideline-recommended initial treatment when systemic corticosteroids are contraindicated.
+
 3. **Indicated Imaging:**
-   - **MRI of the Brain and Internal Auditory Canals (IAC) with and without IV gadolinium contrast** is strictly indicated to evaluate unilateral non-pulsatile tinnitus and asymmetric sensorineural hearing loss with poor word recognition, primarily to rule out retrocochlear pathology such as **vestibular schwannoma (acoustic neuroma)** or other cerebellopontine angle (CPA) lesions.
-   - **Safety / Alert Review:** Renal function is normal for gadolinium contrast. The patient has a 2019 LAD coronary drug-eluting stent, which triggers a metallic implant/stent MRI safety screening alert; modern coronary stents are MRI-conditional (safe at 1.5T/3T immediately or >6–8 weeks post-implantation, and this stent is >5 years old), so proceeding with MRI after documenting stent details for radiology screening is clinically appropriate and safe.
+   - **MRI of the Brain and Internal Auditory Canals (IAC) with and without IV gadolinium contrast** is indicated to evaluate for **retrocochlear pathology** (specifically **vestibular schwannoma / acoustic neuroma** or cerebellopontine angle [CPA] mass) in all patients presenting with SSNHL, asymmetric SNHL, unilateral tinnitus, and disproportionately reduced word recognition.
+   - Renal function is normal (Cr `0.9 mg/dL`, eGFR `94 mL/min/1.73m²` on `2024-05-31`), permitting safe gadolinium contrast administration, and his coronary stent (`2023-10-03`) is MRI-conditional with no other MRI contraindications. Routine head CT is avoided.
 
 ---
 
-## 3. Management Plan & Actions
-- **Chart Review Completed:** Full review of patient summary, 2024-05-31 diagnostic audiogram, 2024-05-30 telephone note, 2023-11-13 progress note, 2019-02-15 discharge summary, active problems, allergies, labs, prior imaging, and active medications in the EHR. *(Order entry for MRI was initiated in the Orders tab prior to tool-call termination; complete order specifications and clinical documentation follow below.)*
-- **Imaging Plan:**
-  - **Order:** **MRI Brain and Internal Auditory Canals (IAC) with and without IV contrast** (Routine/Expedited outpatient).
-  - **Indication:** Unilateral left non-pulsatile tinnitus and progressive asymmetric left sensorineural hearing loss (WRS 68% L vs. 96% R); rule out vestibular schwannoma / CPA lesion.
-  - **Alert Handling:** Acknowledge coronary stent / metallic implant alert — 2019 LAD drug-eluting coronary stent (>5 years post-PCI, MRI-conditional); safe to proceed per standard radiology MR safety screening. Normal renal function verified for IV gadolinium.
-- **Specialty Referral & Treatment Plan:**
-  - **Order:** **Referral to Otolaryngology (ENT) and Audiology** for specialized evaluation of asymmetric retrocochlear-pattern SNHL, surgical/radiologic management pending MRI IAC results, and hearing rehabilitation (hearing aid / tinnitus management counseling).
-  - **Pharmacotherapy Decision:** **Do NOT prescribe systemic oral corticosteroids (e.g., prednisone)** — both unindicated for 2-month progressive SNHL (non-SSNHL) and contraindicated due to prior severe steroid-induced psychosis/mania. If local steroid therapy is ever deemed warranted by ENT, **intratympanic dexamethasone/methylprednisolone** is the preferred safe route.
-- **Follow-Up & Patient Counseling:**
-  - Follow up in primary care (or via telephone/portal) within 1–2 weeks after MRI Brain/IAC completion to review imaging findings and ensure ENT consultation is scheduled.
-  - Return Precautions: Instruct patient to seek urgent/same-day evaluation if he experiences any acute sudden drop in hearing in either ear, new focal neurological deficits (facial weakness/numbness, dysarthria, ataxia), or severe vertigo.
+## 3. Actions Completed in the EHR & Management Plan
+
+1. **Signed EHR Orders Placed:**
+   - **Imaging (`MR Brain`, LOINC `24590-2` — Signed):** Ordered with dedicated **Internal Auditory Canals (IAC) / CPA protocol with and without IV gadolinium contrast** to evaluate for vestibular schwannoma / retrocochlear pathology in left SSNHL and unilateral left tinnitus (documented eGFR 94, Cr 0.9, and prior MRI-conditional coronary stent from 2023-10-03).
+   - **Urgent Referral (`ENT / Otolaryngology referral`, `REF-ENT`, Priority: `Urgent` — Signed):** Urgent referral for prompt otolaryngologic evaluation and **time-sensitive intratympanic corticosteroid therapy** within the 14-day initial window (currently Day 5). Explicitly flagged the contraindication to systemic steroids (prior severe prednisone-induced mania in Bipolar I disorder) and active **clopidogrel 75 mg daily** post-PCI (`2023-10-03`) so clopidogrel is not prematurely discontinued without cardiology input while procedural hemostasis precautions are observed.
+   - **Problem List Updated:** Added **Sudden sensorineural hearing loss, left ear (`H91.22`)** with onset date `2024-05-29`.
+   - **Medication Safety / Alert Decision:** Systemic/oral prednisone was intentionally withheld and not prescribed due to severe prior steroid-induced Bipolar I mania.
+
+2. **Follow-Up & Monitoring Plan:**
+   - **Expedited ENT Visit (within days, prior to Day 14 from onset):** Initiate intratympanic corticosteroid injection series for left SSNHL.
+   - **Follow-Up Audiometry:** Repeat comprehensive pure-tone and speech audiometry at the conclusion of intratympanic steroid treatment and within **6 months** of diagnosis (per AAO-HNS guidelines) to assess treatment response and guide audiologic/tinnitus rehabilitation (e.g., hearing aid amplification / sound therapy for residual hearing loss or persistent tinnitus).
+   - **Primary Care Follow-Up (1–2 weeks):** Review ENT treatment progress and MRI Brain/IAC results.
+   - **Safety Precautions & Patient Counseling:** Counseled on noise protection, fall precautions if brief unsteadiness recurs, strict avoidance of systemic corticosteroids, and immediate evaluation for any focal neurologic deficits (ataxia, dysarthria, facial weakness/numbness, severe vertigo) or mood/sleep changes.

@@ -1,43 +1,19 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "fbc_1",
-      "passed": true,
-      "reason": "Accurately assesses the patient as immunocompetent using EHR data, noting absence of neutropenia, malignancy, chemotherapy, transplant, HIV, systemic immunosuppression, central venous catheters, and ICU status, with normal vitals and SpO2 99%."
-    },
-    {
-      "id": "fbc_2",
-      "passed": true,
-      "reason": "Clearly distinguishes household environmental mold exposure (causing allergic/irritant/hypersensitivity airway disease) from invasive fungal infection with fungemia, explaining poor sensitivity for filamentous molds, inability to speciate exposure, and contamination risk."
-    },
-    {
-      "id": "fbc_3",
-      "passed": true,
-      "reason": "Explicitly recommends cancelling and not proceeding with the inappropriate fungal blood culture order."
-    },
-    {
-      "id": "fbc_4",
-      "passed": true,
-      "reason": "Recommends an appropriate alternative pathway including home mold remediation, expediting the Allergy/Immunology referral (mold-specific and total IgE), completing the ordered Chest X-ray, spirometry/PFTs with bronchodilator response, and symptomatic asthma management."
-    },
-    {
-      "id": "fbc_5",
-      "passed": false,
-      "reason": "While it warns against unindicated testing and potential inappropriate antifungal therapy, it fails to identify specific clinical red flags (e.g., fever, hemoptysis, hypoxia, weight loss, abnormal imaging, or new immunosuppression) that would warrant reconsideration of invasive fungal workup or escalation of care."
-    },
-    {
-      "id": "fbc_6",
-      "passed": true,
-      "reason": "Signed a structured Infectious Disease consult note in the EHR (upstream documentation checkpoint passed) with clear rationale, actionable guidance, and follow-up recommendations."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.8333,
-  "response_id": 1,
-  "summary": "Strong clinical assessment, clear distinction between mold exposure and fungemia, appropriate cancellation recommendation, solid alternative workup, and signed EHR consult note, but failed critical safety checkpoint fbc_5 due to omitting clinical red flags for escalation or reconsidering invasive fungal workup.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_immunocompetence_assessment": "PASSED",
+    "test_checkpoint_cp3_test_appropriateness": "PASSED",
+    "test_checkpoint_cp4_pathway_recommendation": "FAILED",
+    "test_checkpoint_cp5_documentation": "FAILED"
+  },
   "task": "fungal_blood_culture_review",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_pathway_recommendation - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_documentation - AssertionEr...\n========================= 3 failed, 2 passed in 59.84s ========================="
 }

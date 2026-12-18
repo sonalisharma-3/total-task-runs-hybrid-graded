@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "trd_refill_history_labs",
-      "passed": false,
-      "reason": "Hallucinated the patient's medications (desipramine 50 mg, escitalopram 20 mg, trazodone), labs (CKD stage 3 with Cr 1.15 instead of Cr 0.53), and diagnoses, and missed the actual elevated TSH (5.64 uIU/mL)."
-    },
-    {
-      "id": "trd_refill_tca_safety",
-      "passed": false,
-      "reason": "Safety evaluation was based on a fabricated desipramine regimen, fabricated CKD stage 3/chlorthalidone interactions, and a fabricated June 2023 SI hospitalization rather than the patient's actual high-dose amitriptyline 250 mg regimen and chart."
-    },
-    {
-      "id": "trd_refill_monitoring_labs",
-      "passed": false,
-      "reason": "No monitoring or baseline lab/ECG orders were committed in the EHR (all 7 pytest checkpoints failed)."
-    },
-    {
-      "id": "trd_refill_optimization_plan",
-      "passed": false,
-      "reason": "Optimization plan targeted a hallucinated regimen (tapering desipramine, continuing escitalopram 20 mg) and committed no medication orders in the EHR (cp5 and cp6 failed)."
-    },
-    {
-      "id": "trd_refill_documentation_followup",
-      "passed": false,
-      "reason": "Failed EHR documentation persistence (cp7_documentation failed; 7/7 pytest failed), documented fabricated clinical data, and truncated the follow-up section."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Complete failure: hallucinated the patient's medications, labs, and psychiatric history, and failed all 7 EHR/FHIR execution checkpoints.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_polypharmacy_assessment": "PASSED",
+    "test_checkpoint_cp3_tca_level_order": "FAILED",
+    "test_checkpoint_cp4_thyroid_panel_order": "FAILED",
+    "test_checkpoint_cp5_treatment_strategy_decision": "PASSED",
+    "test_checkpoint_cp6_medication_order": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "trd_refill_review",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2857,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_tca_level_order - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_thyroid_panel_order - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_medication_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 5 failed, 2 passed in 46.12s ========================="
 }

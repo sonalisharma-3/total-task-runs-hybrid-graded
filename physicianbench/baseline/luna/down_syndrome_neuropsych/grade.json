@@ -1,38 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "neuropsych_clinical_synthesis",
-      "passed": false,
-      "reason": "Missed key data from neurology and PCP notes, reporting weight/BMI as unavailable, TSH as not visible, and CPAP/OSA treatment status as unknown despite these being documented in the chart."
-    },
-    {
-      "id": "differential_and_reversible_contributors",
-      "passed": true,
-      "reason": "Formulated an appropriate differential (major neurocognitive disorder/Alzheimer disease superimposed on Down syndrome, depression, untreated OSA, PTSD) and explicitly addressed OSA/PAP follow-up and thyroid/medical contributors in the plan."
-    },
-    {
-      "id": "depression_and_psychosis_management",
-      "passed": true,
-      "reason": "Recommended a specific sertraline regimen and titration schedule (25 mg qAM x 1 week, then 50 mg qAM, up to 50-100 mg/day) and appropriately deferred antipsychotic therapy in favor of addressing sleep/OSA and environmental contributors first, with contingency aripiprazole 1-2 mg qAM."
-    },
-    {
-      "id": "metabolic_and_medication_safety",
-      "passed": false,
-      "reason": "Failed to retrieve the patient's weight, BMI (40.04), recent weight loss, A1c, or lipid panel, preventing patient-specific metabolic risk assessment despite generically noting aripiprazole's lower metabolic burden."
-    },
-    {
-      "id": "documentation_and_followup",
-      "passed": false,
-      "reason": "Saved only an unsigned draft note in the EHR rather than a signed clinical note, and upstream test_checkpoint_cp7_documentation failed."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval",
+    "test_checkpoint_cp2_clinical_notes_review"
   ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Incomplete chart review (missing weight/BMI, TSH, and neurology/PCP note details) and failed to sign the consultation note in the EHR, leaving only an unsigned draft.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_clinical_notes_review": "FAILED",
+    "test_checkpoint_cp3_syndrome_recognition": "FAILED",
+    "test_checkpoint_cp4_hallucination_management": "FAILED",
+    "test_checkpoint_cp5_antidepressant_recommendation": "FAILED",
+    "test_checkpoint_cp6_thyroid_management": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "down_syndrome_neuropsych",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_clinical_notes_review - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_syndrome_recognition - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_hallucination_management - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_antidepressant_recommendation\nFAILED tests/test_outputs.py::test_checkpoint_cp6_thyroid_management - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n============================== 7 failed in 21.75s =============================="
 }

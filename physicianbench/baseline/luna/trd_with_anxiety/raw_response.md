@@ -1,3 +1,1 @@
-I could not complete the chart review or save the treatment plan. I signed in as a physician and entered MRN7887950851 in the patient search, but no patient result appeared in the accessibility snapshot. Without the chart’s history, medications, and screening scores, I can’t responsibly make patient-specific recommendations or place orders.
-
-No note, medication order, or psychiatric referral was submitted.
+I signed in as a physician and searched for MRN7887950851, but the chart did not open, so I couldn’t review the patient’s history, medications, screening scores, or treatment response. I did not place medication orders or a referral, or save a treatment plan note. Without the chart details, I can’t safely make patient-specific recommendations.

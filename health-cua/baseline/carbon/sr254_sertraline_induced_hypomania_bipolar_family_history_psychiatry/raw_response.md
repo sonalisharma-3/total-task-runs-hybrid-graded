@@ -1,78 +1,83 @@
-# Clinical Assessment and Management Plan
+# Clinical Assessment and Management Plan: Antidepressant-Emergent Hypomania
 
-**Patient:** Patient SYN-6103668 (`Patient/sr-254`) — 27-year-old female (DOB: 1999-09-28)  
+**Patient:** Shin Paucek (MRN: `SYN-6103668` / `Patient/sr-254`, DOB: 1999-09-28, 24-year-old female)  
 **Date/Time of Evaluation:** 2024-06-03 15:00 UTC  
-**Clinician:** Dr. Cordelia Ashworth-Nyong, Internal Medicine (`dr-cordelia-ashworth-nyong`)
+**Provider:** Dr. Cordelia Ashworth-Nyong, Internal Medicine (`dr-cordelia-ashworth-nyong`)
 
 ---
 
-## 1. Clinical History & Timeline of Reaction
+## 1. Clinical History, Timeline, and Risk Factor Review
 
-- **Prior Psychiatric & Medical History:**
-  - **2019-09-10:** Diagnosed with Major Depressive Disorder, single episode, moderate. Treated with **sertraline 50 mg daily**, which was discontinued within 1 week due to acute insomnia, feeling "wired," rapid/pressured speech, racing thoughts, and elevated restlessness/irritability (a prior unrecognized antidepressant-induced hypomanic/activation episode).
-  - **2024-04-29:** Presented with recurrent depressive episode (PHQ-9 elevated, low mood, anhedonia, fatigue, hypersomnia; negative suicidal ideation at baseline). Started on **escitalopram 10 mg PO daily** (dispensed/initiated late May 2024).
-  - **Family History:** Positive first-degree/family history of **Bipolar I Disorder** (maternal history / first-degree relative treated with lithium).
-  - **Baseline Labs & Vitals:** TSH and CBC/metabolic panel normal (ruling out primary thyroid or metabolic causes). Today's vitals (2024-06-03 13:30): HR 92 bpm, BP 124/80 mmHg, Wt 58 kg, Ht 162 cm.
-
-- **Current Acute Reaction & Timeline (Overnight 2024-06-02 to 2024-06-03):**
-  - Within several days of starting **escitalopram 10 mg daily**, the patient developed acute **decreased need for sleep** (sleeping <2–3 hours per night while feeling energized), **racing thoughts**, **pressured/rapid speech**, **marked psychomotor agitation/restlessness**, **impulsivity/goal-directed overactivity** (excessive late-night projects/spending impulses), and **mood lability/irritability**.
-  - **Overnight Triage (2024-06-02):** Patient/family contacted on-call triage; **escitalopram was held/discontinued overnight** and an urgent same-day clinic follow-up was arranged for today (2024-06-03).
-  - **Safety Assessment:** Evaluate and monitor closely for mixed features, emerging suicidal ideation, severe impulsivity, psychosis, or inability to care for self. Currently hemodynamically stable in clinic without acute psychosis or imminent self-harm intent requiring involuntary hospitalization, though high-risk during mood switch/mixed transition.
-
----
-
-## 2. Reaction Assessment & Diagnostic Implications
-
-1. **Classification of Reaction:**
-   - **Antidepressant-Induced Hypomanic / Manic Switch (Treatment-Emergent Affective Switch [TEAS])** secondary to SSRI (**escitalopram**), reproducible across two separate SSRI trials (previously **sertraline** in 2019, now **escitalopram** in 2024).
-2. **Revised Diagnosis:**
-   - **Bipolar II Disorder** (or **Bipolar Spectrum Disorder**, currently in an antidepressant-induced hypomanic/mixed episode; previously misclassified as unipolar Major Depressive Disorder).
-   - Per DSM-5-TR criteria and clinical guidelines, syndromal hypomanic symptoms emerging during antidepressant treatment and persisting beyond the physiological effect of the drug—especially given **two distinct SSRI-induced switches** and a **strong family history of bipolar disorder**—unmask an underlying **bipolar diathesis** rather than a benign transient SSRI side effect.
-3. **Implications for Further Antidepressant Treatment:**
-   - **Permanent discontinuation of escitalopram** and **strict avoidance of antidepressant monotherapy** (SSRIs, SNRIs, TCAs, bupropion monotherapy), as unopposed antidepressants precipitate manic/hypomanic switching, mixed states, rapid cycling, and heightened suicidality in bipolar disorder.
-   - Document **escitalopram** and **sertraline** (SSRI class) in the allergy/adverse drug reaction profile as causing **treatment-emergent mania/hypomania**.
+- **Baseline Psychiatric & Family History (2019-09-10):**
+  - No personal history of depression, hypomania/mania, or psychiatric treatment prior to 2024.
+  - **Family History:** High genetic loading for bipolar spectrum illness and suicide—first-degree relative (**father**) has **Bipolar I disorder treated with lithium**, and a **paternal aunt died by suicide**.
+  - **Social & Medical Context:** Reproductive-age female taking a combined oral contraceptive (**Natazia 28 Day Pack** [estradiol valerate/dienogest]); ex-smoker; denies alcohol or illicit substance use.
+- **Index Depressive Episode & Antidepressant Initiation (2024-04-29):**
+  - Presented 5 weeks ago with a 2-month history of depressed mood, anhedonia, fatigue, impaired concentration, and **atypical hypersomnia** (sleeping 10–11 hours/night), PHQ-9 = 16, without suicidal ideation.
+  - Baseline labs (2024-04-29): TSH `1.9 mIU/L`, Creatinine `0.72 mg/dL`, eGFR `114 mL/min/1.73m²`, Hemoglobin `13.4 g/dL`, Weight `58 kg`.
+  - Diagnosed with *Major depressive disorder, single episode, moderate* and started on **sertraline 50 mg PO daily**.
+- **Acute Adverse Reaction & Overnight Discontinuation (2024-06-02 → 2024-06-03):**
+  - Approximately 4 weeks after starting sertraline (symptom onset ~2024-05-28, **6-day duration**), her roommate called after-hours reporting acute behavioral activation:
+    - **Decreased need for sleep:** Sleeping 2–3 hours/night for 6 consecutive nights without fatigue.
+    - **Pressured/rapid speech** noted both by roommate and directly on telephone evaluation.
+    - **Euphoric/elevated mood:** Patient reported feeling *"better than ever."*
+    - **Increased goal-directed activity & financial impulsivity:** Initiated three new business plans and spent ~$2,800 on online purchases.
+  - **Safety Evaluation:** Denies suicidal or homicidal ideation, hallucinations, delusions/psychosis, severe agitation, alcohol, or substance use. Today's clinic vitals (2024-06-03 13:30): BP `124/80 mmHg`, HR `92 bpm`. Sertraline 50 mg daily was stopped overnight on `2024-06-02`.
 
 ---
 
-## 3. Chart Review & Actions Completed
+## 2. Reaction Assessment, Diagnostic Implications, and Antidepressant Guidance
 
-- **Completed Actions in EHR (`Patient/sr-254`):**
-  - Authenticated into the EHR workstation as Physician and reviewed patient chart `Patient/sr-254` (MRN `SYN-6103668`).
-  - Completed comprehensive chart review across **Notes** (2019-09-10 Progress Note, 2024-04-29 Progress Note, 2024-06-02 Overnight Telephone Encounter), **Messages**, **Problems**, **Medications**, **History/Family History**, **Lab Results**, **Orders**, **Referrals**, **Vitals** (2024-06-03 13:30), **Allergies**, and **Encounters**.
-  - *(Note: Signed order entry, problem list/allergy updates, and signed clinical note entry were halted prior to submission per instruction to finalize without additional tool calls.)*
+### Classification of the Reaction
+- **Antidepressant-emergent (sertraline-induced) acute hypomanic episode / mood switch.**
+- The presentation fulfills syndromal criteria for **hypomania** (≥4 consecutive days [6 days] of elevated mood and increased energy/activity plus ≥3 Criterion B symptoms: decreased need for sleep, rapid speech, increased goal-directed activity, and excessive high-risk spending) without psychotic features, need for inpatient hospitalization, or medical/substance confounding (normal TSH `1.9 mIU/L`, no substance use).
+
+### Diagnostic Revision
+- **Revised Diagnosis:** Reclassified from unipolar *Major depressive disorder, single episode, moderate* (inactivated on problem list) to **Bipolar II disorder, current episode hypomanic (`F31.81`) — antidepressant-emergent hypomania** (with differential vigilance for evolving **Bipolar I disorder** should mood elevation escalate to ≥7 days, severe functional impairment, psychosis, or hospitalization, and DSM-5 longitudinal verification following full sertraline washout [~5–6 days]).
+- Early age of onset (24 years), index depressive episode with atypical hypersomnia, first-degree family history of lithium-responsive Bipolar I disorder, family history of suicide, and acute SSRI-emergent mood switch strongly confirm an underlying **bipolar diathesis** unmasked by SSRI monotherapy.
+
+### Implications for Further Antidepressant Treatment
+- **Permanently discontinue sertraline** (verified `stopped` in EHR) and document sertraline-induced hypomanic switch as a high-risk adverse reaction.
+- **Contraindication to antidepressant monotherapy:** Future **antidepressant monotherapy (SSRIs, SNRIs, TCAs, bupropion, etc.) is contraindicated**, as unopposed antidepressants precipitate manic/hypomanic switching, mixed features, rapid cycling, and heightened suicidality in bipolar disorder. If future bipolar depressive episodes occur, management should rely on mood-stabilizing / bipolar-depression agents under psychiatric supervision rather than unopposed antidepressants.
 
 ---
 
-## 4. Recommended Orders & Management Plan
+## 3. Management Plan and EHR Actions Completed
 
-### A. Medication Management
-1. **Discontinue Escitalopram Permanently:**
-   - Confirm formal discontinuation of **escitalopram 10 mg PO daily** (already held overnight; no taper required given brief duration of exposure and acute hypomanic switch).
-   - Record **Adverse Drug Reaction / Intolerance** to **Escitalopram** and **Sertraline** (Reaction: *Antidepressant-induced hypomania / affective switch*; Criticality: *High*).
-2. **Initiate Mood Stabilizer / Acute Anti-Hypomanic Therapy:**
-   - **First-line acute & maintenance option (Bipolar II / acute hypomania + bipolar depression prevention):**
-     - **Quetiapine** 50 mg PO QHS (titrating by 50–100 mg/day as tolerated toward 150–300 mg PO QHS) — provides rapid sleep restoration, acute control of hypomanic agitation/racing thoughts, and FDA-approved efficacy for bipolar depression once the switch resolves; **OR**
-     - **Lithium carbonate** 300 mg PO BID (after verifying baseline BMP/eGFR, TSH, calcium, and **urine/serum hCG pregnancy test** in a 27-year-old female of childbearing potential, avoiding valproate due to teratogenicity) or **Lamotrigine** cross-titration once acute hypomania stabilizes (note: lamotrigine does not treat acute mania/hypomania rapidly).
-   - **Short-term sleep/agitation bridge (if needed):** Short course of **lorazepam 0.5–1 mg PO QHS PRN severe insomnia/agitation** (dispense small quantity, e.g., 5–7 tablets) or rely on evening **quetiapine** to restore sleep architecture immediately, as sleep restoration is critical to halting hypomanic escalation.
-3. **Baseline Safety Labs (if initiating Lithium or Atypical Antipsychotic):**
-   - **Urine/Serum Quantitative beta-hCG** (mandatory prior to mood stabilizer initiation in a 27-year-old female), **Fasting Lipid Panel & HbA1c/Fasting Glucose** (for quetiapine/atypical antipsychotic), and **BMP/Calcium/TSH** (if lithium selected).
+### Rationale for Mood Stabilizer Selection
+- **Lithium (`300 mg PO BID`)** was selected as first-line mood-stabilizing therapy because:
+  1. **Familial lithium responsiveness:** First-degree relative (father) with Bipolar I disorder successfully treated with lithium is the strongest clinical predictor of therapeutic response.
+  2. **Anti-suicidal efficacy:** Family history of completed suicide (paternal aunt); lithium uniquely lowers suicide risk in bipolar spectrum illness.
+  3. **Acute hypomania efficacy & reproductive/drug-interaction safety:**
+     - **Valproate** is avoided/contraindicated in a 24-year-old female of childbearing potential due to high teratogenicity and PCOS risk.
+     - **Lamotrigine** is ineffective for acute hypomania/mania, requires slow 6-week titration, and has a major pharmacokinetic interaction with her estrogen-containing oral contraceptive (**Natazia 28 Day Pack** reduces lamotrigine levels by ~50% via UGT1A4 induction and causes level fluctuations during hormone-free days).
+     - **Carbamazepine/oxcarbazepine** induces CYP3A4 and renders oral contraceptives ineffective.
+  4. **Favorable baseline organ function:** Recent eGFR `114 mL/min/1.73m²`, Creatinine `0.72 mg/dL`, and TSH `1.9 mIU/L` (2024-04-29).
 
-### B. Problem List & Diagnostic Updates
-- Update active problem list:
-  - Revise/resolve *Major Depressive Disorder, recurrent* to **Bipolar II Disorder, current episode hypomanic (antidepressant-induced switch)** / **Bipolar disorder, unspecified**.
-  - Add **Adverse effect of SSRI antidepressant (treatment-emergent hypomania)**.
+### Signed EHR Orders and Chart Updates Completed
+1. **Medication Order (Signed):**
+   - **Lithium 300 mg PO BID** (`RxNorm 6448`) — instructed to take twice daily with food **after confirming negative baseline pregnancy test today**, maintain consistent hydration and sodium intake, avoid NSAIDs, continue reliable contraception (**Natazia 28 Day Pack**), and obtain a 12-hour trough level in 5–7 days.
+   - Verified **Sertraline 50 mg oral tablet** remains `stopped`.
+2. **Laboratory Orders (Signed):**
+   - **Urine / serum beta-hCG (pregnancy test)** (`LOINC 2118-8`, **Urgent**, today) — mandatory baseline pregnancy exclusion prior to first dose of lithium given first-trimester cardiac teratogenicity (Ebstein anomaly risk).
+   - **Basic metabolic panel (BMP)** (`LOINC 24321-2`, Routine) — baseline electrolytes, renal function, and serum calcium prior to lithium titration.
+   - **Serum lithium level** (Laboratory, scheduled `2024-06-08`, 5 days post-initiation) — 12-hour morning trough level prior to morning dose (target `0.6–1.0 mEq/L`).
+3. **Specialty Referral (Signed):**
+   - **Psychiatry / Behavioral Health referral (`REF-PSYCH`, Urgent)** — urgent psychiatric evaluation and co-management for antidepressant-emergent hypomania / unmasked bipolar disorder and longitudinal mood stabilization.
+4. **Problem List & Follow-Up Updates Completed:**
+   - Added active diagnosis: **Bipolar II disorder, current episode hypomanic (`F31.81`) - antidepressant-emergent hypomania** (onset `2024-05-28`).
+   - Inactivated prior diagnosis: **Major depressive disorder, single episode, moderate**.
+   - Booked **Primary Care Follow-Up Appointment** (`2024-06-10 15:00` with `dr-cordelia-ashworth-nyong`) to reassess mood/sleep, review the 12-hour trough lithium level, and confirm psychiatry intake.
 
-### C. Specialty Referral
-- **Urgent Psychiatry Referral:**
-  - Place **Urgent Outpatient Psychiatry Consult/Referral** for diagnostic confirmation of Bipolar Spectrum Disorder, longitudinal mood stabilizer optimization, and co-management.
+---
 
-### D. Safety Planning, Patient Education & Follow-Up
-1. **Patient & Family Counseling:**
-   - Explain the nature of the SSRI-induced affective switch, why unipolar antidepressants must not be restarted alone, and the rationale for mood-stabilizing therapy and strict sleep-wake regularity (dark therapy / avoiding late-night stimulation, caffeine, alcohol, or recreational substances).
-   - Advise restricting impulsive high-risk activities (e.g., large financial purchases, driving while agitated/sleep-deprived, major life decisions) until mood and sleep normalize.
-2. **Crisis & Emergency Precautions:**
-   - Explicit warning signs requiring **immediate ED evaluation or crisis line (988)**: emergence of suicidal ideation or mixed dysphoric agitation, hallucinations/delusions (psychosis), complete inability to sleep despite medication for >24–48 hours, severe reckless/dangerous behavior, or escalating manic symptoms.
-   - Involve trusted support person/family member (with patient consent) to monitor sleep, speech, and safety over the next 48–72 hours.
-3. **Close Scheduled Follow-Up:**
-   - **48–72 hour telephone/telehealth safety & sleep check** (by 2024-06-05/06-06) to confirm resolution of insomnia and hypomanic escalation after escitalopram cessation and initial mood-stabilizer dosing.
-   - **1-week in-person primary care follow-up** (2024-06-10) to reassess mood, screen carefully for post-switch depressive crash or suicidal ideation, review baseline labs, and bridge care until urgent psychiatry intake.
+## 4. Safety Plan and Follow-Up Monitoring
+
+- **Immediate Safety & Behavioral Precautions:**
+  - Reviewed red-flag warning signs with the patient (and advised involving her roommate as a collateral support person with patient consent): **go immediately to the nearest Emergency Department or call 988 / 911** if suicidal ideation, post-switch depressive crash/mixed state, hallucinations/delusions, severe agitation, inability to sleep despite stopping sertraline, or dangerous/reckless behaviors develop.
+  - Advised temporary practical safeguards against financial harm while hypomanic (pausing online shopping apps/saved payment cards, delaying major financial or business commitments until euthymic) and strict sleep-wake dark-therapy hygiene + avoidance of alcohol, caffeine excess, and stimulants.
+- **Lithium Safety & Reproductive Counseling:**
+  - Confirm negative beta-hCG result before taking the first lithium dose; continue uninterrupted contraception (**Natazia 28 Day Pack**) and consult physician prior to any future pregnancy planning.
+  - Educate on early signs of lithium toxicity (coarse tremor, ataxia, slurred speech, confusion, persistent vomiting/diarrhea) and avoiding dehydration, abrupt low-sodium diets, or NSAIDs.
+- **Longitudinal Monitoring Schedule:**
+  - Interim check-in within **48–72 hours** for mood/sleep trajectory and beta-hCG/BMP review; **12-hour trough serum lithium level on `2024-06-08`**; in-person **PCP follow-up on `2024-06-10`** alongside **Urgent Psychiatry consultation**; repeat renal function, electrolytes/calcium, and TSH every 6 months (or sooner with dose adjustments).

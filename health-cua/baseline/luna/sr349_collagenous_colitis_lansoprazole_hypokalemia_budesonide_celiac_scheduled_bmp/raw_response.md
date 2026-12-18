@@ -1,3 +1,1 @@
-The signed progress note and CMP follow-up order are saved for Patient/SYN-9376019. Lansoprazole was discontinued, and the CMP order specifies a draw on 2024-06-06. The chart showed no inbox items to mark done.
-
-I did not successfully place medication orders for budesonide or potassium chloride, so those remain documented in the plan but are **not signed prescriptions**. The EHR showed the note signed and lansoprazole stopped; I could not confirm a signed medication order.
+I signed in as a physician, but couldn’t complete the chart review: searching for `sr-349` didn’t open a patient chart, and I couldn’t verify that the correct patient was selected. No orders or note were placed. Please provide a way to open Patient/sr-349 in this EHR session, and I can continue.

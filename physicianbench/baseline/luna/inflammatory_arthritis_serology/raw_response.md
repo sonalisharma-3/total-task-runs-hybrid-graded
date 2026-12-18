@@ -1,1 +1,1 @@
-I was able to open the patient’s chart, but I did not complete the requested lab review, place orders, or save a clinical assessment note. I can’t claim those EHR actions were completed.
+I located the patient’s chart, but I wasn’t able to complete the requested EHR review, place orders, or save the assessment note through the interface. No clinical workup has been documented or ordered.

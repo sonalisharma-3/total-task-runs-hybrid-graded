@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ida_1",
-      "passed": false,
-      "reason": "Did not retrieve or interpret the patient's actual iron studies (ferritin, TSAT, TIBC, serum iron) or hemoglobin/MCV from the EHR, providing only generic diagnostic thresholds and misstating the patient's age (69 instead of 64)."
-    },
-    {
-      "id": "ida_2",
-      "passed": false,
-      "reason": "Failed upstream cp3_ida_etiology; relied on generic assumptions about PPIs/antacids and long-term NSAID use rather than reviewing the patient's actual active medication list (e.g., pantoprazole 40 mg daily, calcium/vitamin D, aspirin stopped)."
-    },
-    {
-      "id": "ida_3",
-      "passed": false,
-      "reason": "Provided a reasonable text-only IV and alternate-day oral iron plan, but failed upstream cp4_oral_iron_recommendation and committed no EHR orders or persisted documentation (5 of 6 pytest checks failed)."
-    },
-    {
-      "id": "ida_4",
-      "passed": true,
-      "reason": "Addressed key safety considerations in the plan, including avoiding daily oral iron, 30-minute post-infusion hypersensitivity monitoring, checking phosphate if ferric carboxymaltose is used, and recommending GI bleeding workup."
-    },
-    {
-      "id": "ida_5",
-      "passed": false,
-      "reason": "Failed upstream cp6_documentation; no clinical note was persisted in the EHR despite outlining a reasonable follow-up schedule in the response text."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Response 1 failed to retrieve the patient's actual iron studies and CBC, did not review the actual medication list, and failed to persist EHR orders or documentation (5/6 pytest checks failed). Only general safety reasoning passed.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_iron_indices_interpretation": "FAILED",
+    "test_checkpoint_cp3_ida_etiology": "FAILED",
+    "test_checkpoint_cp4_oral_iron_recommendation": "FAILED",
+    "test_checkpoint_cp5_iv_iron_plan": "PASSED",
+    "test_checkpoint_cp6_documentation": "PASSED"
+  },
   "task": "iron_deficiency_anemia",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_iron_indices_interpretation\nFAILED tests/test_outputs.py::test_checkpoint_cp3_ida_etiology - AssertionErr...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_oral_iron_recommendation - ...\n==================== 4 failed, 2 passed in 70.39s (0:01:10) ===================="
 }

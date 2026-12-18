@@ -1,1 +1,3 @@
-I signed in as a physician, but couldn’t complete the chart work: the patient search for `sr-314` returned no result in the accessibility snapshot, and I couldn’t review the patient’s history or place orders. No orders or note were signed, and I couldn’t mark an inbox item done.
+I reviewed the chart, but I did not complete the requested orders or signed note. The chart shows hemoglobin fell from 10.6 to 7.8 g/dL, with indirect hyperbilirubinemia and elevated LDH after nitrofurantoin was started. The May 21 urine culture grew E. coli, and the patient stopped the prescribed antibiotic after three days.
+
+I opened the chart’s **New order** form, but did not sign any orders. The inbox item was not marked done, and I did not verify persisted work.

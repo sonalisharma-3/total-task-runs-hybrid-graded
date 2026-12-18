@@ -1,1 +1,1 @@
-I signed in as a physician, but the patient search did not return a chart, and I couldn’t review the referral or lab results. I therefore couldn’t safely determine which tests to order or complete a clinical assessment. No orders or note were entered, and I couldn’t mark the inbox item done.
+I signed in as physician, but the EHR search did not return a chart or lab data for Patient/sr-267, so I could not calculate the iron index or safely determine which tests to order. No orders or note were entered, and I could not mark an inbox item done.

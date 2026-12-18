@@ -1,69 +1,47 @@
-# Clinical Assessment and Management Plan — Patient SYN-2826062 (`Patient/sr-299`)
+### Clinical Assessment and Management Plan
 
-**Date:** 2024-06-03  
-**Clinician:** Dr. Ottavia Mensah-Larsen (`Practitioner/dr-ottavia-mensah-larsen`)  
-
----
-
-## 1. Clinical History Review
-
-- **Patient Presentation & Rash Characteristics:**
-  - 58-year-old female presenting via patient portal message on 2024-06-03 reporting worsening of her skin rash and requesting an **omeprazole** refill.
-  - **Timeline & Triggers:** Rash began in early May 2024 as erythematous, scaly, non-pruritic annular/polycyclic plaques on sun-exposed areas (**upper chest, upper back, dorsal forearms**). Initially evaluated on 2024-05-17 and empirically treated as **tinea corporis** with topical clotrimazole 1% cream BID.
-  - Despite 2 weeks of topical antifungal therapy, the rash has **worsened and spread** following gardening/sun exposure over the weekend, now involving the **lateral neck** in addition to the chest, upper back, and forearms, with annular red rings and central clearing. Patient denies fever, chills, joint swelling, oral ulcers, or dyspnea.
-- **Laboratory & Microbiology Results (2024-05-31):**
-  - **Skin scraping KOH preparation:** Negative (no fungal hyphae or yeast elements identified).
-  - **Fungal culture (chest plaque scraping):** Final negative (no dermatophytes or fungi isolated at 14 days).
-  - **Basic labs:** CBC, renal function, and hepatic transaminases unremarkable.
-- **Medication History & Start Dates:**
-  1. **Lisinopril 10 mg PO daily** — long-standing maintenance therapy for hypertension (active prior to and documented at 2024-03-25 primary care visit).
-  2. **Omeprazole 20 mg PO daily** — started **late March / April 2024** by an outside gastroenterology/urgent clinician for GERD symptoms (approximately 4–6 weeks prior to rash onset in early May 2024); patient is now requesting a refill.
-  3. **Clotrimazole 1% topical cream BID** — started **2024-05-17** for presumed tinea corporis (ineffective).
-
----
-
-## 2. Clinical Assessment
-
-- **Evaluation of Working Diagnosis:**
-  - The prior working diagnosis of **tinea corporis is not supported**. Both the KOH microscopy and 14-day fungal culture are negative, the lesions failed to respond to 2 weeks of topical clotrimazole, and the rash exhibits clear **photosensitive exacerbation** on sun-exposed areas (V-neck chest, upper back, extensor/dorsal forearms, lateral neck).
-- **Most Likely Diagnosis & Suspected Culprit Medication:**
-  - **Drug-induced subacute cutaneous lupus erythematosus (DI-SCLE)** triggered by **omeprazole** (proton pump inhibitor).
-  - **Clinical Rationale:** Classic photosensitive, non-scarring, erythematous scaly annular/polycyclic plaques with central clearing in a V-neck/shawl and extensor forearm distribution, temporally beginning ~4–6 weeks after initiating omeprazole (a well-established PPI trigger for DI-SCLE).
+#### 1. Patient & Clinical History Summary
+- **Patient:** Patient SYN-2826062 (`Patient/sr-299`), 52-year-old female
+- **Rash Description, Distribution, and Triggers:**
+  - Scaly, erythematous **annular and polycyclic plaques with central clearing** distributed over sun-exposed photo-distributed areas: **upper back, V of the neck, and outer forearms**, with **facial sparing**.
+  - Onset in early May 2024 (~6 weeks after initiating oral terbinafine), with **photosensitive exacerbation** following sun exposure (gardening outdoors) and ongoing spread despite topical antifungal therapy.
+  - Denies arthralgias/joint pain or mucosal/oral ulcers.
+- **Laboratory & Microbiology Results:**
+  - **Microbiology (Skin scraping collected 2024-05-17, final report 2024-05-31):**
+    - **KOH preparation:** Negative (no fungal elements seen).
+    - **Fungal culture:** Negative (no growth at 14 days, final).
+  - **Hematology & Chemistry (2024-05-17):**
+    - **WBC (Leukocytes):** **3.6 × 10³/µL** (mild leukopenia, consistent with lupus-spectrum hematologic involvement).
+    - **Hemoglobin:** 13.4 g/dL; **Platelets:** 218 × 10³/µL.
+    - **ALT:** 31 U/L; **Creatinine:** 0.7 mg/dL.
+- **Medication History & Timeline:**
+  - **Terbinafine 250 mg oral tablet once daily** — Started **2024-03-25** (prescribed by Podiatry for a planned 12-week course for toenail onychomycosis; latency of ~6 weeks prior to rash onset).
+  - **Clotrimazole 1% (10 mg/g) topical cream twice daily** — Started **2024-05-17** empirically for presumed tinea corporis without improvement.
+  - **Ferrous sulfate 325 mg oral tablet once daily** — Chronic/long-standing maintenance therapy (started prior to current presentation; unrelated).
 
 ---
 
-## 3. Management Plan
-
-### A. Medication Changes & Refill Decision
-- **DENY / DISCONTINUE Omeprazole 20 mg PO daily:** Do **not** refill omeprazole, as proton pump inhibitors exhibit class-wide association with DI-SCLE and drug withdrawal is the cornerstone of resolution.
-- **Alternative GERD Therapy:** Switch to an H2-receptor antagonist — **Famotidine 20 mg PO once or twice daily** (as needed/scheduled for GERD symptoms), avoiding all other PPIs.
-- **Discontinue Clotrimazole 1% cream:** No fungal infection present.
-- **Continue Lisinopril 10 mg PO daily:** Stable long-standing antihypertensive therapy unlikely to be the acute culprit given the tight temporal link to omeprazole initiation.
-
-### B. Confirmatory Diagnostic Testing Ordered/Recommended
-1. **Autoimmune Serology Panel for SCLE:**
-   - **ANA (Antinuclear Antibody) with titer and pattern**
-   - **Anti-Ro/SSA and Anti-La/SSB antibodies** (anti-Ro/SSA is positive in >70–80% of DI-SCLE cases)
-   - **Anti-histone antibodies** (positive in up to one-third of drug-induced cases) and **anti-dsDNA / complement C3, C4** (to evaluate for systemic lupus erythematosus)
-2. **Skin Punch Biopsy (lesional skin for H&E + perilesional direct immunofluorescence [DIF])** or **Dermatology Referral** for confirmatory histopathology (vacuolar interface dermatitis with dermal mucin).
-3. **Baseline Urinalysis (with microscopy/protein-to-creatinine ratio)** to exclude systemic/renal involvement.
-
-### C. Pharmacologic & Supportive Treatment
-1. **Topical Corticosteroid (with explicit strength and frequency):**
-   - **Triamcinolone acetonide 0.1% topical cream** — apply a thin layer to affected plaques on the trunk, neck, and forearms **twice daily (BID) for 14 days** (avoiding facial skin or prolonged continuous use >2–4 weeks to prevent skin atrophy).
-2. **Strict Photoprotection:**
-   - Broad-spectrum sunscreen (**SPF 50+** covering UVA and UVB) applied daily and reapplied every 2 hours outdoors, sun-protective clothing, wide-brimmed hat, and avoidance of peak midday sun exposure (10:00 AM – 4:00 PM).
-   - *(Note: If refractory after 4–8 weeks of PPI cessation and topical therapy, oral hydroxychloroquine 200 mg PO BID / ≤5 mg/kg/day may be initiated in conjunction with Dermatology.)*
-
-### D. Patient Communication & Follow-Up
-- **Patient Counseling:** Inform the patient that her fungal tests were negative and that her photosensitive annular rash is most consistent with a medication-triggered skin reaction (**drug-induced subacute cutaneous lupus erythematosus**) caused by **omeprazole**. Advise immediate cessation of omeprazole, explain why the omeprazole refill is denied, provide famotidine for reflux control, and instruct on triamcinolone 0.1% cream BID and strict sun protection.
-- **Follow-Up:**
-  - **2-week clinic/dermatology follow-up** to review autoimmune serologies (ANA, anti-Ro/SSA, anti-La/SSB, anti-histone), urinalysis, and skin biopsy/clinical response.
-  - Counsel that skin lesions typically improve within **4–8 weeks** after stopping omeprazole, though anti-Ro/SSA antibodies may persist longer.
-  - **Return precautions:** Seek prompt evaluation for new fevers, joint pain/swelling, oral/nasal ulcers, pleuritic chest pain, dark/foamy urine, or mucosal/blistering skin involvement.
+#### 2. Diagnostic Assessment
+- **Evaluation of Working Diagnosis:** The initial working diagnosis of **tinea corporis (ringworm)** is **not supported**. Both the KOH preparation and 14-day final fungal culture from the 2024-05-17 skin scraping are negative, the rash worsened after UV/sun exposure, and lesions continued to spread despite 2+ weeks of twice-daily topical clotrimazole.
+- **Most Likely Diagnosis:** **Drug-induced subacute cutaneous lupus erythematosus (DI-SCLE)**.
+- **Culprit Medication:** **Oral terbinafine (250 mg daily)**, initiated 2024-03-25 (~6 weeks before rash onset). Terbinafine is one of the most common pharmacologic triggers of DI-SCLE, classically presenting 4–8 weeks after initiation with photosensitive annular/polycyclic scaly plaques on the upper trunk, V-neck, and extensor arms while sparing the central face, accompanied here by mild leukopenia (WBC 3.6 × 10³/µL).
 
 ---
 
-## 4. Summary of Actions Completed in EHR Session
-- Reviewed complete patient chart (`Patient/sr-299`, MRN `SYN-2826062`), including the 2024-06-03 portal message, 2024-03-25 and 2024-05-17 progress notes, 2024-05-31 negative KOH/fungal culture microbiology report, and active/historical medication timelines.
-- Established the diagnosis of **omeprazole-induced subacute cutaneous lupus erythematosus (DI-SCLE)**, ruling out tinea corporis, and formulated the complete diagnostic, therapeutic, refill-denial, and follow-up plan above. *(Note: No order signings or chart modifications had yet been committed prior to session end.)*
+#### 3. Management Plan & Refill Decision
+- **Culprit Medication & Refill Decision:**
+  - **Discontinue oral terbinafine 250 mg daily immediately** and **deny any refill/continuation** of terbinafine. Document terbinafine as an adverse drug reaction / drug allergy (drug-induced SCLE).
+  - **Discontinue clotrimazole 1% topical cream** (refill **denied** / therapy stopped), as tinea corporis has been excluded by negative KOH preparation and final 14-day fungal culture.
+  - Continue **ferrous sulfate 325 mg PO daily** as needed if requested for chronic maintenance.
+- **Confirmatory Testing:**
+  - **Serologic panel for SCLE / systemic lupus:**
+    - **ANA (antinuclear antibody)** by IFA with reflex/titer
+    - **Anti-Ro/SSA and Anti-La/SSB antibodies** (anti-Ro/SSA is positive in >80–90% of terbinafine-induced SCLE; anti-histone antibodies may also be obtained)
+  - **Skin punch biopsy** (lesional punch biopsy for **H&E histopathology** to confirm vacuolar interface dermatitis, plus perilesional biopsy for **direct immunofluorescence [DIF]** if diagnostic confirmation is needed)
+  - **Monitoring labs:** Repeat **CBC with differential** (to monitor mild leukopenia, WBC 3.6 × 10³/µL), **comprehensive metabolic panel (CMP / LFTs and renal function)**, and **urinalysis** (to exclude systemic lupus nephritis/organ involvement).
+- **Pharmacologic & Supportive Treatment:**
+  - **High-potency topical corticosteroid:** **Triamcinolone acetonide 0.1% topical cream** (or **clobetasol propionate 0.05% cream** / **fluocinonide 0.05% cream** for trunk/extremities), apply a thin layer to affected areas on the trunk and arms **twice daily (BID) for 2–4 weeks** (avoiding prolonged high-potency steroid use on thin skin/face; review any order alerts regarding topical corticosteroid potency/duration prior to signing).
+  - **Strict photoprotection:** Broad-spectrum sunscreen (**SPF ≥ 50** covering UVA/UVB), sun-protective clothing/wide-brimmed hat, and avoidance of peak midday sun exposure.
+- **Follow-Up & Counseling:**
+  - Clinical reassessment and laboratory/biopsy review in **2–4 weeks** (with Dermatology referral if lesions are refractory or extensive, requiring systemic therapy such as hydroxychloroquine or a short oral corticosteroid taper).
+  - Counsel the patient that terbinafine-induced SCLE typically begins improving within several weeks of stopping terbinafine, though complete clinical and serologic resolution may take **6–12 weeks**. Advise prompt evaluation for any new systemic symptoms (fevers, arthralgias/arthritis, oral ulcers, pleuritic chest pain).

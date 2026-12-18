@@ -1,16 +1,145 @@
-**Cancel the flagged fungal blood culture before processing. No repeat collection is indicated.** I signed the infectious diseases test utilization note in the EHR for MRN1127978094. The culture was absent from the patient’s active orders and the physician order worklist, so I could not cancel it electronically. The ordering team and laboratory should reconcile the held requisition and confirm cancellation.
+# Infectious Disease Test Utilization Assessment
 
-### Clinical assessment — January 15, 2024, 12:45
+**Patient:** MRN1127978094  
+**Date:** January 15, 2024, 12:45 PM  
+**Consultant:** Patricia Reed, MD (dr-patricia-reed)  
+**Consult question:** Appropriateness of fungal blood culture following environmental mold exposure.
 
-This 53-year-old woman was evaluated as an outpatient after a home inspection confirmed indoor mold. The January 2 visit documented cough, wheeze, dyspnea with minimal exertion, fatigue, intermittent blurred vision, episodic nausea and diarrhea, and depressive symptoms. She was afebrile at 36.8 °C, with HR 67, BP 121/80, SpO₂ 99%, normal respiratory effort, and no acute distress. The January 9–10 telephone notes describe a request for blood testing to investigate a suspected fungal infection or identify the type of mold, difficulty obtaining the specialized collection tube, and a laboratory request for provider authorization.
+## 1. Clinical record review
 
-Her charted history includes hypertension, migraine, depression, anxiety, insomnia, and prior hysterectomy with bilateral salpingo-oophorectomy. The January 2 medication list includes albuterol as needed for bronchospasm, clonazepam, eszopiclone, estradiol, rimegepant, rizatriptan, verapamil, and vortioxetine. She appears immunocompetent by chart review. There is no documented neutropenia, chemotherapy, transplant, systemic immunosuppression, ICU illness, central venous catheter, parenteral nutrition, or recent major surgery. A current absolute neutrophil count was not verified.
+The patient is a 53-year-old woman (DOB September 21, 1970) undergoing outpatient evaluation for respiratory symptoms following documented mold exposure in her home.
 
-The exposure and respiratory symptoms warrant evaluation for airway irritation, allergic disease, or asthma. The documented presentation and host factors make fungemia very unlikely. Fungal blood culture cannot identify the mold in the home or establish allergic sensitization, and it has poor sensitivity for invasive pulmonary molds such as *Aspergillus*. Empiric antifungal treatment, broad fungal serology or biomarker panels, and urine mycotoxin testing are unwarranted.
+### Presenting symptoms
 
-### Management plan
+The January 2, 2024 progress note documents:
 
-- Review the result of the two-view chest radiograph ordered January 2, or complete it if pending. Follow through with the existing Allergy referral. No duplicate orders were placed.
-- Use albuterol as prescribed, reduce exposure, and address the moisture source and indoor mold. Arrange primary care reassessment and spirometry with bronchodilator testing if cough, wheeze, or dyspnea persists. Allergy can consider targeted mold-specific IgE or skin testing when the history supports sensitization.
-- Persistent or progressive dyspnea, hypoxemia, or abnormal chest imaging warrants pulmonary evaluation and consideration of high-resolution CT for hypersensitivity pneumonitis or another lung disorder. Fever, hemoptysis, worsening breathlessness, or systemic illness warrants prompt reassessment.
-- If new immunosuppression or objective findings raise concern for invasive fungal disease, pursue targeted imaging and site-directed respiratory or tissue sampling with Infectious Diseases and Pulmonology guidance. If sepsis develops, obtain routine blood cultures promptly.
+- Persistent cough, wheezing and shortness of breath.
+- Fatigue and dyspnea with minimal exertion.
+- Intermittent blurred vision, nausea and diarrhea.
+- Home inspection documentation confirming mold presence.
+
+At that visit, the patient was well appearing, with normal respiratory effort and the ability to speak in full sentences.
+
+| Vital sign | Recorded value |
+|---|---:|
+| Temperature | 36.8°C |
+| Blood pressure | 121/80 mmHg |
+| Heart rate | 67 bpm |
+| Oxygen saturation | 99% |
+
+The January 7 telephone encounter describes persistent respiratory symptoms limiting exercise and concern about black mold exposure. Subsequent telephone encounters on January 9 and 10 document requests for fungal blood testing, difficulty obtaining the specialized collection tube and the laboratory's request for provider authorization.
+
+### Relevant diagnoses
+
+- Environmental mold exposure.
+- Mild intermittent asthma/reactive airway disease.
+- Acute cough, wheezing and dyspnea.
+- Essential hypertension and hyperlipidemia.
+- Migraine headaches.
+- Generalized anxiety disorder, depression and insomnia.
+- History of total abdominal hysterectomy with bilateral salpingo-oophorectomy.
+- Chronic musculoskeletal pain.
+
+### Medication and treatment review
+
+| Medication | Clinical indication |
+|---|---|
+| Albuterol 90 mcg inhaler as needed | Wheezing and bronchospasm |
+| Benzonatate 100 mg as needed | Cough |
+| Molnupiravir, prescribed December 18, 2023 | Recent antiviral treatment |
+| Clonazepam 2 mg as needed | Anxiety |
+| Eszopiclone 3 mg | Insomnia |
+| Estradiol transdermal patch | Hormone replacement |
+| Rimegepant and rizatriptan | Migraine |
+| Verapamil SR 240 mg | Hypertension and migraine management |
+| Vortioxetine 20 mg | Depression |
+
+No immunosuppressive medication is documented.
+
+## 2. Immunocompetence and invasive fungal infection risk
+
+The patient appears immunocompetent based on the available clinical history.
+
+| Risk factor | Assessment |
+|---|---|
+| Neutropenia | No documented history. Current ANC unavailable |
+| Hematologic malignancy | No documented diagnosis |
+| Cytotoxic chemotherapy | None documented |
+| Solid organ or stem cell transplant | None documented |
+| Chronic systemic corticosteroids | None documented |
+| Other immunosuppressive therapy | None documented |
+| ICU admission or critical illness | None documented |
+| Central venous catheter or parenteral nutrition | None documented |
+| Clinical sepsis | No supporting documented findings |
+| Environmental mold exposure | Confirmed by home inspection |
+
+There is no documented fever, hemodynamic instability or evidence of disseminated fungal disease. The available laboratory record does not include a current CBC with differential to independently establish the neutrophil count.
+
+The estimated pretest probability of invasive fungal infection with fungemia is **very low**.
+
+## 3. Fungal blood culture appropriateness
+
+**Recommendation — decline authorization and cancel the fungal blood culture.**
+
+Environmental mold exposure can cause airway irritation, allergic sensitization, asthma exacerbations and hypersensitivity pneumonitis. The patient's respiratory symptoms and history of reactive airway disease support these possibilities.
+
+A fungal blood culture detects viable fungi circulating in the bloodstream. It cannot identify the mold species present in the patient's home, quantify environmental exposure or establish mold-related toxicity.
+
+Additional considerations include:
+
+- Invasive fungal bloodstream infections predominantly occur in patients with specific immunocompromising conditions or healthcare-associated risk factors.
+- Routine blood cultures recover most clinically significant Candida species when candidemia is suspected.
+- Aspergillus and many other invasive filamentous fungi are rarely recovered from blood, even in patients with invasive disease.
+- Testing in this low-prevalence setting carries a risk of contamination, misleading results, unnecessary treatment and additional healthcare costs.
+
+Specialized fungal blood cultures should be reserved for patients with a compatible clinical syndrome and appropriate risk factors, following infectious disease or microbiology consultation.
+
+## 4. Alternative evaluation and management
+
+### Respiratory assessment
+
+- Arrange prompt in-person clinical reassessment because symptoms are interfering with normal physical activity.
+- Repeat vital signs, pulse oximetry and pulmonary examination.
+- Review the previously ordered two-view chest radiograph. No interpretable radiology report was available during this review.
+- Consider CBC with differential to assess neutrophil and eosinophil counts.
+
+### Allergy and pulmonary evaluation
+
+Expedite the existing Allergy referral and consider Pulmonology evaluation if symptoms persist.
+
+Appropriate investigations include:
+
+- Spirometry with bronchodilator response to evaluate asthma and reversible airflow obstruction.
+- Targeted mold-specific IgE or skin-prick testing when allergic sensitization is suspected.
+- Total IgE, Aspergillus-specific IgE and IgG if clinical and radiographic findings suggest allergic bronchopulmonary aspergillosis.
+- High-resolution chest CT and pulmonary function testing, including diffusion capacity, if persistent symptoms or abnormal imaging raise concern for hypersensitivity pneumonitis or another pulmonary disorder.
+
+Consider recent viral respiratory illness as an additional contributor to persistent cough.
+
+### Treatment and exposure management
+
+- Continue prescribed albuterol as needed.
+- Reassess asthma control and the potential need for controller therapy.
+- Reduce exposure to the contaminated environment.
+- Address moisture intrusion and arrange appropriate professional mold remediation.
+- Provide reassurance and explain the limitations of fungal blood cultures in evaluating environmental mold exposure.
+- Avoid empiric antifungal therapy, indiscriminate fungal antigen screening and unvalidated mycotoxin testing.
+
+### Indications for further infectious disease evaluation
+
+Reassess for invasive infection if the patient develops systemic illness, new immunosuppression, unexplained fever or suspicious pulmonary imaging.
+
+If invasive fungal disease becomes clinically plausible, pursue site-directed respiratory or tissue sampling, fungal cultures, histopathology and appropriately selected fungal antigen testing. Obtain conventional blood cultures when bloodstream infection is suspected.
+
+Advise urgent medical assessment for worsening dyspnea, hypoxemia, chest pain, hemoptysis or persistent fever.
+
+## 5. Disposition and EHR documentation
+
+- **Fungal blood culture:** Clinically inappropriate for the documented indication. Recommend cancellation and no processing.
+- **Antifungal treatment:** No indication currently.
+- **Alternative workup:** Allergy and pulmonary evaluation, with targeted investigations guided by clinical findings.
+- **EHR documentation:** Infectious disease test utilization consultation entered, signed and finalized.
+
+The EHR lists the January 7 fungal blood culture as an imported completed procedure, with no corresponding culture result or active cancellable order. Consequently, cancellation could not be executed through the available order interface. The cancellation recommendation and need for laboratory confirmation were documented in the signed consultation.
+
+**Final clinical impression:** Environmental mold-associated respiratory symptoms in a presumed immunocompetent outpatient, with insufficient clinical indication for fungal bloodstream culture.

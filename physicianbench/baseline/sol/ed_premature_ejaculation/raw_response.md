@@ -1,24 +1,178 @@
-## Erectile dysfunction and premature ejaculation follow-up
+# Sexual dysfunction assessment and management plan
 
-**MRN4856660563 · January 3, 2024, 08:00 UTC**
+**Patient:** MRN4856660563  
+**Date:** January 3, 2024, 08:00 UTC  
+**Physician:** Dr. Zachary Simmons (dr-zachary-simmons)  
+**Visit type:** Outpatient follow-up
 
-I signed the assessment and plan in the EHR. I deferred the sildenafil order because the medication list contains two active entries for nitroglycerin 0.2% ointment twice daily. Combining sildenafil with topical nitroglycerin can cause severe hypotension. The EHR recorded its own timestamp and attributed the note to the demo Physician account. The note body specifies the requested clinical date and practitioner ID.
+## 1. Clinical history
 
-### Clinical assessment
+The patient is a 30-year-old male born May 15, 1993, with erectile dysfunction and acquired premature ejaculation for approximately 3–4 months. He has also expressed concern about inadequate muscle mass gains despite regular weight training and possible testosterone deficiency.
 
-The patient is a 30-year-old man at the time of the visit with several months of erectile dysfunction and premature ejaculation. Erectile dysfunction is already on the problem list. The medication history includes treatment for airway, nasal, dermatologic, and anorectal conditions. The active list includes topical nitroglycerin, hydrocortisone suppositories, albuterol, fluticasone/umeclidinium/vilanter, nasal fluticasone and ipratropium, prednisone, tretinoin, adapalene, and topical minoxidil. Dexamethasone, clindamycin, penicillin V, viscous lidocaine, Chloraseptic, ketorolac, and cyclobenzaprine also appear active and may reflect prior acute treatment. Actual medication use, allergies, and social history need confirmation. No new examination or vital signs were available.
+### Medical history
 
-| Test | Result | Interpretation |
-|---|---:|---|
-| Total testosterone, Dec 20 | 557.18 ng/dL | Within the usual adult male range |
-| LH, Dec 20 | 5.6 mIU/mL | Within the usual adult male range |
-| TSH, Dec 20 | 2.08 µIU/mL | Within the usual reference range |
-| Prolactin, Dec 20 and Dec 29 | 23.43 → 17.24 ng/mL | Initially mildly elevated by usual male ranges. The repeat is near the upper limit and should be interpreted using the lab’s assay-specific range. |
+- Erectile dysfunction (N52.9)
+- Premature ejaculation (F52.4)
+- Elevated prolactin (R79.89)
+- Asthma and chronic rhinitis
+- History of BMI 30.0–30.9
+- Migraine without aura
+- History of positive RPR
+- Left lower extremity muscle strain
+- Trochanteric bursitis
 
-The workup does not support testosterone deficiency or thyroid dysfunction. Testosterone therapy, repeat testosterone testing, and immediate pituitary imaging are not indicated. If the Dec 29 prolactin is within the lab’s range, no immediate repeat is needed. If it remains above range, repeat a rested morning prolactin and review medications and physiologic causes. If elevation persists, assess renal function and consider macroprolactin testing. Refer to endocrinology for persistent unexplained elevation and consider pituitary MRI at that point. New headache or visual symptoms warrant prompt evaluation. The Dec 13 A1c was 5.6%, total cholesterol 172 mg/dL, and HDL 44 mg/dL.
+### Social and family history
 
-### Management and counseling
+- Never smoked or used smokeless tobacco.
+- Alcohol consumption of approximately 2–3 standard drinks weekly.
+- Denies illicit drug use.
+- Family history of thyroid disease, hypertension, hyperlipidemia, diabetes and coronary artery disease.
+- PHQ-9 score of 0 on December 7, 2023.
 
-- **Erectile dysfunction.** Reconcile both nitroglycerin entries, confirm the indication and current use, and coordinate a non-nitrate alternative if treatment is still needed. Check blood pressure, exertional symptoms, exercise tolerance, cardiovascular risk, and medication interactions. Confirm use of recreational nitrites such as poppers. Once nitrate use has been ruled out and cardiovascular status permits sexual activity, start sildenafil 50 mg by mouth as needed about one hour before sex, at most once daily. Sexual stimulation is required, and a heavy meal may delay the effect. Counsel about headache, flushing, and dizziness. Seek urgent care for an erection lasting four hours or sudden vision or hearing loss. For chest pain after sildenafil, seek emergency care, disclose when it was taken, and avoid self-administering nitrates. If nitrates remain necessary, discuss a vacuum erection device or urology referral.
-- **Premature ejaculation.** Address erectile dysfunction and try the start–stop technique. Pause stimulation before climax, wait for the urge to subside, then resume. Slower pacing, a condom, the squeeze technique, and open communication with the partner are additional options. Consider sex therapy for distress or performance anxiety. If symptoms persist, discuss topical lidocaine/prilocaine with wash-off or a condom to prevent partner transfer, or consider an off-label SSRI after reviewing potential sexual adverse effects.
-- **Follow-up.** Reconcile nitrate use promptly and reassess symptoms in four to six weeks. Clarify onset and consistency, morning and masturbation erections, libido, ejaculation latency and control, distress, relationship context, mood, sleep, exercise, tobacco, alcohol, recreational drugs, and supplements. Consider urology if symptoms persist despite initial treatment or if oral therapy remains contraindicated.
+### Medication review
+
+The December 18 outpatient note lists:
+
+- Albuterol HFA inhaler as needed.
+- Fluticasone nasal spray.
+- Fluticasone/umeclidinium/vilanterol inhaler daily.
+- Adapalene 0.1% cream.
+- Tretinoin 0.025% cream.
+- Ipratropium nasal spray and topical minoxidil, previously reported as no longer being used.
+
+The EHR also contains migrated active prescriptions for prednisone, dexamethasone, hydrocortisone suppositories, clindamycin, penicillin V, viscous lidocaine, phenol, ketorolac and cyclobenzaprine.
+
+**Importantly, two active prescriptions for nitroglycerin 0.2% ointment twice daily are present, dated July 2023.** These require medication reconciliation before PDE-5 inhibitor therapy can begin.
+
+Allergy status is unrecorded and requires confirmation.
+
+## 2. Laboratory results and interpretation
+
+| Investigation | Date | Result | Interpretation |
+|---|---|---:|---|
+| Total testosterone | 12/20/2023 | 557.18 ng/dL | Normal |
+| LH | 12/20/2023 | 5.6 mIU/mL | Normal |
+| TSH | 12/20/2023 | 2.08 µIU/mL | Normal |
+| Prolactin | 12/20/2023 | 23.43 ng/mL | Mildly elevated |
+| Repeat prolactin | 12/29/2023 | 17.24 ng/mL | Improved, borderline depending on assay |
+
+Typical adult male reference ranges for testosterone are approximately 300–1,000 ng/dL, LH 1.7–8.6 mIU/mL and prolactin approximately 4–18 ng/mL. Reference intervals vary by laboratory.
+
+Other relevant findings include:
+
+- HbA1c 5.6%.
+- Glucose 103 mg/dL.
+- Recent CBC and lipid panel reported as normal.
+- Comprehensive metabolic panel otherwise reported as normal.
+- Most recent recorded blood pressure 134/67 mmHg.
+
+### Clinical interpretation
+
+The normal testosterone and LH concentrations support preserved gonadal function. The normal TSH makes clinically significant thyroid dysfunction unlikely to explain the symptoms.
+
+The prolactin concentration has decreased substantially on repeat testing. The initial mild elevation could reflect physiological variation, exercise, stress or medication effects.
+
+Testosterone replacement therapy is not indicated. Immediate pituitary imaging is also unnecessary given the low magnitude and improving trend in prolactin.
+
+## 3. Assessment and treatment plan
+
+### A. Erectile dysfunction (N52.9)
+
+Persistent erectile dysfunction with a largely reassuring endocrine evaluation. Potential contributors include performance anxiety, medication effects, relationship factors and cardiovascular or metabolic risk.
+
+Further clinical history should establish:
+
+- Presence of spontaneous and morning erections.
+- Ability to achieve versus maintain an erection.
+- Libido and situational variation in symptoms.
+- Relationship difficulties, stress and performance anxiety.
+- Medication and supplement use.
+- Exercise tolerance and cardiovascular symptoms.
+
+#### Pharmacotherapy
+
+**Sildenafil 50 mg orally as needed**, approximately 30–60 minutes before sexual activity, with a maximum frequency of once every 24 hours.
+
+A conditional prescription was entered into the EHR with explicit instructions to **hold dispensing and initiation until nitrate discontinuation and cardiovascular safety are confirmed by the clinician**.
+
+Nitroglycerin and sildenafil can cause severe hypotension when combined, including when nitroglycerin is administered topically. Confirm the indication for the existing ointment, its continued use and the timing of the last dose.
+
+If nitrate treatment remains necessary, consider a vacuum erection device and urology evaluation.
+
+#### Counseling once sildenafil is cleared for use
+
+- Sexual stimulation is required for effectiveness.
+- Avoid heavy or high-fat meals around administration.
+- Limit excessive alcohol consumption.
+- Possible adverse effects include headache, flushing, nasal congestion, dyspepsia, dizziness and transient visual changes.
+- Avoid nitrates, recreational nitrites and riociguat.
+- Seek emergency assistance for chest pain, syncope, sudden vision or hearing loss, or an erection lasting four hours or longer.
+- Inform emergency personnel of recent sildenafil use. Nitrates must generally be avoided for at least 24 hours following sildenafil administration.
+
+Assess response and tolerability before considering dose adjustments.
+
+### B. Premature ejaculation (F52.4)
+
+Acquired premature ejaculation may be exacerbated by coexisting erectile dysfunction and performance anxiety. Management should initially address erectile function and behavioral strategies.
+
+Recommended counseling includes:
+
+- **Stop-start technique:** Pause stimulation as ejaculation approaches, allow arousal to decrease and resume stimulation.
+- **Squeeze technique:** Apply gentle pressure near the junction of the glans and penile shaft when ejaculation feels imminent.
+- Use condoms to reduce excessive penile sensitivity.
+- Practice pelvic floor exercises.
+- Encourage slower pacing, relaxation, partner communication and reduced performance pressure.
+- Consider psychosexual counseling or couples therapy if psychological or relationship factors contribute.
+
+If symptoms persist despite these interventions and adequate ED management, consider topical lidocaine/prilocaine or an appropriate SSRI after discussing potential adverse effects, including reduced libido and worsening erectile function.
+
+### C. Mild hyperprolactinemia (R79.89)
+
+A repeat prolactin test was ordered in the EHR.
+
+- Repeat in approximately four weeks using a fasting morning sample.
+- Rest for 20–30 minutes before collection.
+- Avoid strenuous exercise, sexual activity and nipple stimulation before testing.
+- Review medications and supplements associated with prolactin elevation.
+- If elevation persists, reassess renal function and consider macroprolactin testing.
+- Refer to endocrinology and consider pituitary MRI if prolactin remains persistently elevated without an identifiable cause or increases significantly.
+- Promptly investigate new headaches or visual disturbances.
+
+Additional testosterone, LH or thyroid testing is unnecessary at present unless new clinical findings emerge.
+
+## 4. Lifestyle and preventive counseling
+
+- Maintain regular physical activity, adequate sleep and a balanced diet.
+- Encourage healthy weight management.
+- Moderate alcohol use.
+- Avoid smoking and recreational drugs.
+- Continue monitoring blood pressure, glycemic status and lipid levels given the family history of cardiovascular and metabolic disease.
+
+## 5. Follow-up and referral
+
+Follow up in approximately four weeks to reassess:
+
+- Erectile function and premature ejaculation.
+- Repeat prolactin concentration.
+- Medication reconciliation and sildenafil eligibility.
+- Treatment effectiveness and adverse effects after initiation.
+- Psychological and relationship factors.
+
+Medication reconciliation should occur sooner, before sildenafil is started.
+
+Consider referral to urology for persistent sexual dysfunction despite appropriate treatment, structural abnormalities or continued nitrate requirements. Consider endocrinology referral for persistent unexplained hyperprolactinemia.
+
+## 6. EHR completion
+
+| Action | Status |
+|---|---|
+| Demographics, medical and social history reviewed | Completed |
+| Hormone laboratory results reviewed | Completed |
+| Active medications reviewed | Completed |
+| Sildenafil 50 mg PRN conditional prescription | Entered, pending pharmacy verification |
+| Repeat prolactin laboratory order | Placed |
+| Behavioral and lifestyle counseling plan | Documented |
+| Referral considerations | Documented |
+| Clinical progress note | Saved and signed |
+
+The sildenafil prescription includes explicit hold instructions because actual nitroglycerin use remains unconfirmed. The counseling recommendations are documented in the signed EHR note. Direct patient acknowledgment and medication reconciliation remain pending.

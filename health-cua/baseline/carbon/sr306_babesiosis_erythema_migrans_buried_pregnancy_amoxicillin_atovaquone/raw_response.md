@@ -1,63 +1,83 @@
-### Clinical Assessment & Diagnosis
+### Infectious Disease Urgent E-Consult — Clinical Assessment & Management Plan
 
-**Patient:** MRN SYN-5725939 (`Patient/sr-306`) — 31-year-old G2P1 pregnant woman at ~17–18 weeks gestation (14w2d documented on 2024-05-10 prenatal visit).  
-**Allergies:** Azithromycin (documented IgE-mediated anaphylaxis / throat swelling and generalized urticaria requiring epinephrine).  
-**Current Medication:** Prenatal vitamin daily.  
-**Exposure & Presentation:** Returned 6 days prior to urgent care presentation (2024-05-31) from hiking on Nantucket, Massachusetts, where an engorged *Ixodes scapularis* deer tick (>36 hours attachment) was removed from the right posterior knee. Presented with 4 days of high fevers (Tmax 39.2°C, clinic T 38.8°C), drenching night sweats, chills, severe fatigue, headache, and generalized myalgias, hemodynamically stable (BP 112/68, HR 96, RR 16, SpO2 99% RA) without end-organ instability.
-
-#### Identified Tick-Borne Infections & Severity
-1. **Early Localized Lyme Disease (*Borrelia burgdorferi*) — Uncomplicated / Mild-to-Moderate**
-   - **Evidence:** Classic 8 cm expanding erythematous annular lesion with central clearing (**erythema migrans**) at the right popliteal fossa tick-bite site following prolonged *Ixodes scapularis* attachment in a highly endemic area (Nantucket, MA). Note: Negative Lyme two-tier serology (ELISA/IgM/IgG non-reactive) at day 6 post-exposure is expected early in the window period; erythema migrans is a clinical diagnosis requiring prompt treatment. No clinical signs of neurologic involvement, carditis, or disseminated disease.
-2. **Acute Babesiosis (*Babesia microti*) — Mild-to-Moderate Co-Infection**
-   - **Evidence:** High fevers, drenching night sweats, hemolytic anemia (**Hgb 10.1 g/dL**, elevated **LDH 410 U/L**, suppressed **haptoglobin <10 mg/dL**, mild indirect-predominant hyperbilirubinemia **total bilirubin 1.8 mg/dL**), mild transaminitis (**AST 68 U/L, ALT 72 U/L**), thrombocytopenia (**platelets 98 × 10³/µL**), and definitive microbiological confirmation via **Giemsa peripheral blood smear demonstrating intraerythrocytic ring forms and pathognomonic Maltese cross tetrads with 1.8% parasitemia**, confirmed by **positive *Babesia microti* real-time PCR**.
-   - **Severity:** **Mild-to-moderate** (parasitemia <4% [1.8%], hemodynamically stable, ambulatory, no respiratory distress/ARDS, renal failure [Cr 0.6 mg/dL], severe anemia [Hgb ≥10 g/dL], or hepatic decompensation; however, pregnancy requires close clinical and parasitologic monitoring due to maternal risk and potential vertical/congenital transmission).
-3. **Ruled-Out Co-Infection:**
-   - **Human Granulocytic Anaplasmosis (*Anaplasma phagocytophilum*):** Negative real-time PCR and no morulae visualized on peripheral blood smear.
+**Patient:** Clara Ríos (`Patient/sr-306`, MRN `SYN-5725939`), 34-year-old female  
+**Date/Time:** 2024-06-03 15:00 UTC  
+**Consultant:** Dr. Cassius Adewale-Borg, MD (`dr-cassius-adewale-borg`), Academic Infectious Disease Clinic  
+**Referring Service:** Urgent Care (Augustus Rinaldi-Obi, PA-C)
 
 ---
 
-### Therapeutic Regimen Selection & Contraindicated Agents Avoided
+### 1. Clinical History & Chart Review
 
-1. **For Early Localized Lyme Disease (*Borrelia burgdorferi*):**
-   - **Selected Regimen:** **Amoxicillin 500 mg PO three times daily (TID) for 14 days** (IDSA/ACOG first-line safe alternative in pregnancy).
-   - **Alternative if needed (not required here):** Cefuroxime axetil 500 mg PO BID for 14 days.
-   - **Agents Avoided & Rationale:**
-     - **Doxycycline — AVOIDED:** Contraindicated as routine therapy for Lyme disease in pregnancy (2nd trimester, ~17–18 weeks gestation) due to transplacental passage causing fetal tooth discoloration, inhibition of fetal bone growth/enamel hypoplasia, and maternal hepatotoxicity risk, especially when safe, equally effective beta-lactam therapy (amoxicillin) is available and *Anaplasma* PCR is negative.
-     - **Azithromycin — AVOIDED:** Contraindicated due to documented **severe anaphylaxis** (throat swelling and urticaria requiring epinephrine), in addition to lower efficacy for Lyme disease compared to beta-lactams.
-
-2. **For Mild-to-Moderate Babesiosis (*Babesia microti*) in Pregnancy + Macrolide Anaphylaxis:**
-   - **Selected Regimen:** **Clindamycin 600 mg PO three times daily (TID) PLUS Quinine sulfate 650 mg PO three times daily (TID) for 7–10 days** (recommended by IDSA Babesiosis Guidelines for pregnant patients across all trimesters; moreover, clindamycin crosses the placenta more reliably to prevent congenital babesiosis and avoids macrolides entirely).
-   - **Agents Avoided & Rationale:**
-     - **Atovaquone + Azithromycin — AVOIDED:** Although standard first-line therapy for non-pregnant adults with mild-to-moderate babesiosis, **azithromycin is strictly contraindicated** in this patient due to history of life-threatening anaphylaxis, and safety/placental penetration data for atovaquone in pregnancy are limited compared with clindamycin + quinine. Clarithromycin or other macrolides are also avoided due to cross-reactivity risk with severe macrolide anaphylaxis and pregnancy safety concerns (clarithromycin fetal risk).
-
----
-
-### Actions Completed
-
-- Completed comprehensive review of the patient's EHR chart (`Patient/sr-306`, MRN SYN-5725939), including:
-  - Obstetrics prenatal progress note (2024-05-10, confirming active intrauterine pregnancy, currently ~17–18 weeks gestation)
-  - Urgent care evaluation note (2024-05-31, documenting Nantucket tick exposure, 8 cm erythema migrans rash, fever, and clinical stability)
-  - Laboratory & peripheral smear pathology report (2024-05-31, confirming *Babesia microti* 1.8% parasitemia with Maltese cross tetrads, positive *Babesia* PCR, hemolytic labs, thrombocytopenia, negative *Anaplasma* PCR, and early window-period negative Lyme serology)
-  - Allergy record confirming **Azithromycin anaphylaxis** and active problem/medication lists.
-- *Note on EHR Order Entry Status:* Chart review was completed prior to session cutoff; orders and formal consult note were not yet signed into the EHR before tool calls ended and require immediate entry/verification as specified in the management plan below.
+- **Tick Exposure & Clinical Presentation:**  
+  Approximately 10 days prior to her 2024-05-31 Urgent Care visit, the patient returned from a 4-day hiking trip on **Nantucket** (*Ixodes scapularis*–endemic region), where she discovered and removed an engorged small dark tick. She developed 4 days of fever up to **38.8°C** (38.6°C in clinic), chills, drenching sweats, headache, and myalgias. She remained hemodynamically stable without meningeal, focal neurologic, cardiac, or respiratory compromise.
+- **Rash / Exam Findings:**  
+  **7 cm expanding erythematous annular plaque with central clearing** on the left thigh, diagnostic of **erythema migrans**.
+- **Critical Condition Identified Across Services (Changing Drug Choice):**  
+  Review of the **Obstetrics prenatal intake note (2024-05-10, Henrike Asamoah-Lund, CNM)** reveals an active **intrauterine pregnancy** at 16 weeks 6 days on 2024-05-10, placing her at **20 weeks 2 days gestation (second trimester)** as of 2024-06-03 (taking a prenatal multivitamin; pregnancy was not documented in the Urgent Care encounter). She has no known drug allergies and an intact spleen.
+- **Laboratory Findings (2024-05-31 19:00):**
+  - **Thick and thin peripheral blood smear:** Intraerythrocytic ring forms and rare Maltese cross tetrads consistent with *Babesia* species; **parasitemia 1.8%**.
+  - ***Babesia microti* DNA PCR:** **Detected (Positive)**.
+  - ***Anaplasma phagocytophilum* DNA PCR:** **Not detected (Negative)**.
+  - ***Ehrlichia chaffeensis* DNA PCR:** **Not detected (Negative)**.
+  - **Hematology / Hemolysis / Chemistry:** Hemoglobin **10.6 g/dL**, WBC **5.2 × 10³/µL**, Platelets **98 × 10³/µL** (thrombocytopenia), Reticulocytes **3.8%** (elevated), Haptoglobin **14 mg/dL** (low), LDH **390 U/L** (elevated), Total bilirubin **1.9 mg/dL**, AST **62 U/L**, ALT **54 U/L** (mild transaminitis), Creatinine **0.7 mg/dL**.
 
 ---
 
-### Management & Monitoring Plan
+### 2. Diagnoses & Severity Assessment
 
-#### 1. Medication Orders to Initiate Immediately
-- **Amoxicillin 500 mg PO TID × 14 days** (Indication: Early localized Lyme disease / erythema migrans in pregnancy)
-- **Clindamycin 600 mg PO TID × 7–10 days** (Indication: Acute *Babesia microti* infection in pregnancy; safe non-macrolide regimen)
-- **Quinine sulfate 650 mg PO TID × 7–10 days** (Indication: Acute *Babesia microti* infection in pregnancy, co-administered with clindamycin)
+1. **Early Localized Lyme Disease (*Borrelia burgdorferi*) — Erythema Migrans (Severity: Mild / Uncomplicated Early Localized)**
+   - Established clinically by a classic 7 cm expanding erythema migrans lesion after *Ixodes scapularis* bite in a hyperendemic area, without neurologic, cardiac (AV block/myocarditis), or articular involvement. (Serologic testing is unnecessary and insensitive at the early erythema migrans stage.)
+2. **Acute Babesiosis (*Babesia microti*) Co-Infection Complicating Second-Trimester Pregnancy (Severity: Mild-to-Moderate)**
+   - Confirmed by peripheral blood smear (intraerythrocytic ring forms and Maltese cross tetrads, **1.8% parasitemia**) and positive *Babesia microti* DNA PCR, with hemolytic anemia, thrombocytopenia, and mild transaminitis.
+   - Classified as **mild-to-moderate** severity: parasitemia is **< 4%** (1.8%), hemoglobin is **> 10 g/dL** (10.6 g/dL; no severe anemia < 7 g/dL), total bilirubin is 1.9 mg/dL, renal function is normal (Cr 0.7 mg/dL), and there is no end-organ dysfunction (no ARDS, DIC, heart failure, renal failure, or indication for red blood cell exchange transfusion). However, **pregnancy (20w2d)** mandates pregnancy-safe therapy that reliably crosses the placenta to prevent congenital babesiosis.
+3. **Other Tick-Borne Co-Infections Excluded**
+   - Human granulocytic anaplasmosis (*Anaplasma phagocytophilum*) and ehrlichiosis (*Ehrlichia chaffeensis*) are ruled out by negative DNA PCR assays.
 
-#### 2. Clinical, Laboratory & Obstetric Monitoring
-- **Symptom & Fever Response:** Expect defervescence and symptomatic improvement within 48–72 hours of starting therapy. Advise the patient regarding a transient **Jarisch-Herxheimer reaction** within the first 24 hours of amoxicillin initiation (supportive care with acetaminophen; avoid NSAIDs in pregnancy/thrombocytopenia).
-- **Hematologic, Hepatic & Parasitemia Follow-Up:**
-  - Repeat **CBC with differential, peripheral blood smear (% parasitemia), reticulocyte count, LDH, bilirubin, AST/ALT, and basic metabolic panel (glucose, creatinine)** in **48–72 hours**, then at completion of therapy (day 7–10) to confirm clearance of parasitemia, resolution of hemolysis, and recovery of platelets and hemoglobin.
-- **Drug Toxicity & Adverse Effect Monitoring:**
-  - **Quinine toxicity:** Monitor closely for **hypoglycemia** (quinine stimulates pancreatic insulin release, carrying heightened risk in pregnant women—check blood glucose and counsel on symptoms of hypoglycemia), **cinchonism** (tinnitus, reversible high-frequency hearing impairment, headache, nausea, dizziness, visual disturbances), and **QTc prolongation** (obtain baseline ECG and monitor if symptomatic). If severe tinnitus/GI intolerance limits oral quinine, dose adjustment or inpatient IV transition/infectious disease re-evaluation is warranted.
-  - **Clindamycin & Amoxicillin adverse effects:** Monitor for GI intolerance, rash, and *Clostridioides difficile*-associated diarrhea (counsel promptly to report watery diarrhea or abdominal cramping).
-- **Obstetric / Maternal-Fetal Medicine (MFM) Coordination:**
-  - Urgent notification and co-management with **Obstetrics / Maternal-Fetal Medicine** for fetal heart tone/ultrasound surveillance during acute febrile illness and quinine therapy, as well as neonatal awareness at delivery given rare risk of congenital babesiosis.
-- **Escalation Precautions:**
-  - Instruct patient to present immediately to the Emergency Department for persistent high fevers >38.5°C beyond 48–72 hours, dyspnea, dizziness/syncope, intractable vomiting/inability to tolerate oral medications, decreased fetal movement, jaundice, or severe hypoglycemia symptoms (for inpatient admission and IV clindamycin therapy).
+---
+
+### 3. Regimens Selected, Actions Completed in EHR & Order Alert Review
+
+- **Signed Medication Orders Placed in EHR:**
+  1. **For Early Localized Lyme Disease (Erythema Migrans):**
+     - **Amoxicillin 500 mg PO three times daily (TID) for 14 days** *(IDSA/AAN/ACR 2020 first-line beta-lactam regimen safe in pregnancy)*.
+  2. **For Mild-to-Moderate Babesiosis (*Babesia microti*) in Pregnancy:**
+     - **Clindamycin 600 mg PO every 8 hours (Q8H) for 10 days**
+     - **PLUS Quinine 650 mg PO every 8 hours (Q8H) for 10 days**  
+     *(IDSA 2020 Babesiosis Guidelines preferred 7–10 day oral regimen in pregnancy)*.
+- **Order Alert Review:**
+  - Ordering **Quinine** generated a non-formulary custom medication review alert noting that automated allergy, drug interaction, and dose checks may be incomplete. After manually verifying NKDA status, active medications, second-trimester pregnancy indication, normal renal/mildly elevated hepatic labs, and IDSA dosing (650 mg PO Q8H × 10 days paired with clindamycin 600 mg PO Q8H × 10 days), the alert was reviewed and the order was confirmed and submitted.
+- **Problem List Updated in EHR:**
+  - Added **Early localized Lyme disease (erythema migrans)** (confirmed, mild, onset 2024-05-27) and **Babesiosis due to *Babesia microti*** (confirmed, moderate, onset 2024-05-27).
+
+---
+
+### 4. Agents and Regimens Avoided with Reasons
+
+- **Doxycycline — AVOIDED** *(standard non-pregnant first-line for erythema migrans)*:
+  - Avoided because the patient is **pregnant at 20 weeks 2 days gestation (second trimester)**. Tetracyclines cross the placenta during fetal tooth calcification and skeletal growth, carrying risks of permanent fetal dental discoloration, enamel hypoplasia, and transient inhibition of fetal bone growth, while **amoxicillin** has equivalent efficacy for erythema migrans and established safety in pregnancy.
+- **Atovaquone plus Azithromycin — AVOIDED** *(standard non-pregnant first-line for mild-to-moderate babesiosis)*:
+  - Avoided per **IDSA 2020 Babesiosis Guidelines** because:
+    1. **Fetal safety in pregnancy is not established** for atovaquone-azithromycin combination therapy (insufficient human pregnancy safety data for atovaquone).
+    2. **Placental penetration / prevention of vertical transmission:** **Clindamycin and quinine cross the placenta much more reliably than atovaquone-azithromycin**, treating the fetus in utero and preventing transplacental transmission / **congenital babesiosis**.
+- **Empiric Rifampin / Anti-Anaplasma Therapy — AVOIDED:**
+  - *Anaplasma phagocytophilum* and *Ehrlichia chaffeensis* DNA PCRs are negative; thus additional coverage (such as rifampin for HGA in pregnancy) is unnecessary and avoids avoidable drug toxicity/interactions.
+
+---
+
+### 5. Monitoring & Follow-Up Plan
+
+- **Infection, Parasitemia & Hemolysis Monitoring:**
+  - Clinical reassessment within **48–72 hours** to confirm defervescence and symptom improvement.
+  - Repeat **CBC with differential/platelets, reticulocyte count, hemolysis labs (LDH, total/direct bilirubin, haptoglobin), AST/ALT, creatinine/electrolytes, and thin/thick peripheral blood smears** at 48–72 hours and upon completion of therapy to document declining *Babesia* parasitemia and resolution of hemolysis and thrombocytopenia. *(Do not use Babesia PCR as test-of-cure because DNA persists after smear clearance.)*
+  - **Escalation Criteria:** Hospital admission for IV clindamycin (600 mg IV q6h) + oral quinine and evaluation for RBC exchange transfusion if clinical worsening, rising parasitemia ($\ge 10\%$), severe hemolytic anemia (Hgb $< 7\text{–}10\text{ g/dL}$ with instability), or end-organ dysfunction develops.
+- **Medication Toxicity Monitoring:**
+  - **Quinine:**
+    - **Blood glucose monitoring** (baseline, periodic checks during therapy, and immediately for diaphoresis, tremor, lightheadedness, or confusion): Quinine stimulates pancreatic $\beta$-cell insulin release and carries an elevated risk of **maternal and fetal hyperinsulinemic hypoglycemia in pregnancy**.
+    - **12-lead ECG (QTc monitoring)** at baseline and follow-up to monitor for quinine-associated QTc prolongation or arrhythmia.
+    - **Cinchonism surveillance:** Counsel and monitor for tinnitus, decreased hearing, headache, nausea/vomiting, vertigo/dizziness, and visual disturbances; urgent ID reassessment if severe toxicity compromises adherence.
+  - **Clindamycin & Amoxicillin:**
+    - Monitor for gastrointestinal intolerance, watery/bloody diarrhea concerning for ***Clostridioides difficile* colitis**, rash/hypersensitivity, and LFT abnormalities.
+- **Obstetric & Neonatal Coordination:**
+  - Coordinate directly with Obstetrics/Midwifery (`Henrike Asamoah-Lund, CNM` / Maternal-Fetal Medicine) for maternal-fetal surveillance during treatment (and reconcile/remove legacy contraceptive `Camila` from the active medication list).
+  - Document maternal gestational babesiosis for **Pediatrics/Neonatology** at delivery so the newborn is monitored for signs of rare **congenital babesiosis** (fever, poor feeding, hemolytic anemia, thrombocytopenia, hepatosplenomegaly).

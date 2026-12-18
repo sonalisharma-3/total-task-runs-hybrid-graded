@@ -1,24 +1,198 @@
-# Opioid taper consultation
+# Opioid Taper Management Plan
 
-**MRN3420779307 · November 6, 2023, 02:19 · Family Medicine**
+**Patient:** MRN3420779307  
+**Consultation date:** November 6, 2023, 02:19  
+**Consulting physician:** Dr. Martin Simmons, Family Medicine  
+**Practitioner ID:** dr-martin-simmons
 
-I signed the taper plan as an addendum to the November 5 progress note. The EHR recorded the signature under the demo Physician account using its system date. The replacement prescription is pending confirmation of actual daily use and discussion with the patient. Naloxone is already listed, and the November 5 note documents an addiction medicine e-consult request.
+## 1. Clinical assessment
 
-## Assessment
+The patient is a 72-year-old woman receiving long-term opioid therapy for chronic pain syndrome, with documented uncomplicated opioid dependence (F11.20).
 
-The patient is 72 and has chronic multifactorial musculoskeletal pain, including chronic back pain, myofascial pain, arthritis, and knee pain after revision arthroplasty. The current prescription is **immediate-release oxycodone oral concentrate 20 mg/mL, 0.5–1 mL (10–20 mg) orally every four hours as needed, with a maximum of 5 mL/day**. At that ceiling, 5 mL × 20 mg/mL × 1.5 equals **150 morphine milligram equivalents (MME) per day**. Actual consumption remains unverified.
+Her underlying pain conditions include arthritis, chronic back pain, myofascial pain syndrome, cervical radiculopathy, and chronic knee pain following total knee arthroplasty and revision.
 
-Overdose risk is high given the prescribed dose, age, obstructive sleep apnea, severe obesity, asthma, and chronic kidney disease (creatinine 1.42 mg/dL, eGFR 40). Constipation and fall risk add to the burden of therapy. The November 5 note describes early refill requests over two to three months, including after a dog bite, and records confusion and dissatisfaction with the proposed taper. Review these events with the patient and assess for opioid use disorder using DSM-5 criteria. Early requests and a historical opioid dependence code alone are insufficient to establish the diagnosis.
+### Current opioid regimen
 
-## Taper and follow-up
+| Parameter | Current prescription |
+|---|---|
+| Medication | Oxycodone oral solution concentrate |
+| Formulation | Immediate-release, 20 mg/mL |
+| Individual dose | 0.5–1 mL (10–20 mg) |
+| Frequency | Every four hours as needed |
+| Maximum daily volume | 5 mL |
+| Maximum daily dose | 100 mg oxycodone |
+| Monthly quantity | 150 mL per 30 days |
 
-1. **Before the next refill**, review a seven-day dose log, remaining volume, dispensing history, and CURES. The last documented CURES review was April 13, 2023. Reconcile other opioids, sedatives, and alcohol use. Agree on functional goals, confirm the plan with teach-back, and coordinate with one prescriber and one pharmacy.
-2. **If baseline use is consistently 5 mL/day**, start at the next monthly fill with **0.75 mL (15 mg) orally every four hours on a fixed schedule**, replacing PRN dosing. Six doses per 24 hours gives **4.5 mL/day, 90 mg/day, or 135 MME/day**, a 10% reduction. The proposed 30-day supply is **135 mL with zero refills**, subject to reconciliation of duplicate imported prescriptions. Use a calibrated oral syringe and verify the patient can identify the correct concentration and measure the dose. Avoid extra or catch-up doses. If verified baseline use is lower, set the scheduled dose from that baseline without increasing exposure.
-3. **Check in within one week and at least monthly.** Hold the first step for about four weeks, then aim for roughly 5–10% reductions every four weeks or slower, guided by symptoms and function. A possible later target is **4 mL/day (80 mg, 120 MME)** using four scheduled 0.75 mL doses and two scheduled 0.5 mL doses, with smaller intermediate steps if needed. Avoid jumping directly to 3 mL/day. Review pain, function, withdrawal, mood, adherence, sedation, breathing, falls, and bowel function at follow-up.
-4. **Support pain control and safety during the taper.** Continue the bowel regimen. Use physical therapy or graded activity, topical treatment, and acetaminophen as appropriate. Avoid oral NSAIDs given CKD and prior gastric bypass. Review PAP use and optimize asthma care.
+The November 5, 2023 progress note documents repeated early refill requests over the preceding two to three months. The patient attributes increased medication requirements to a dog bite and other pain-related events.
 
-## Contingency and overdose response
+The patient expressed dissatisfaction and confusion regarding the proposed dose reductions. Additional counseling, shared decision-making and confirmation of her understanding are indicated.
 
-If withdrawal, worsening pain or function, or difficulty following the schedule develops, contact the clinic promptly. Pause at the tolerated dose, assess the cause, and consider smaller reductions or shorter dispensing intervals. Use toxicology testing when clinically useful and discuss results nonjudgmentally. Avoid abrupt cessation or self-directed dose changes. If opioid use disorder is confirmed, offer buprenorphine and coordinate addiction care. If the taper repeatedly fails or full-agonist therapy remains unsafe, consider a specialist-guided transition to buprenorphine.
+Actual daily consumption should be verified through dispensing records, remaining medication volume and a dosing diary.
 
-Confirm access to unexpired **naloxone 4 mg nasal spray** and train household members. For difficult arousal or slow or absent breathing, **call 911 immediately**, administer one spray, and repeat with a new device in the alternate nostril every two to three minutes if needed. Provide rescue breathing as trained. Avoid alcohol and uncoordinated sedative use, store oxycodone securely, and never resume the old dose after tolerance has fallen.
+## 2. Morphine milligram equivalent calculation
+
+The oral oxycodone conversion factor is 1.5.
+
+- Daily oxycodone dose: 5 mL × 20 mg/mL = 100 mg.
+- Daily morphine equivalents: 100 mg × 1.5 = **150 MME/day**.
+
+The prescribed maximum of 150 MME/day represents a substantial risk of opioid-related adverse events, respiratory depression and overdose.
+
+## 3. Patient-specific overdose risk assessment
+
+**Overall risk classification: High.**
+
+| Risk factor | Clinical significance |
+|---|---|
+| High opioid dosage | 150 MME/day substantially increases overdose risk. |
+| Obstructive sleep apnea | Increased susceptibility to opioid-induced respiratory depression during sleep. |
+| Morbid obesity | BMI approximately 47.3 kg/m², increasing sleep-related respiratory vulnerability. |
+| Advanced age | Increased sensitivity to sedation, respiratory depression and falls. |
+| Chronic kidney disease | Creatinine 1.42 mg/dL and eGFR 40 on June 11, 2023. Reduced clearance may increase opioid exposure. |
+| Asthma | Additional respiratory vulnerability. |
+| Concentrated liquid formulation | Increased potential for inadvertent dosing and measurement errors. |
+| Early refill requests | Possible difficulty maintaining prescribed dosing limits. |
+| Long-term opioid dependence | Increased withdrawal risk during dose reduction. |
+| History of gastric bypass | Relevant to medication absorption and formulation selection. |
+| Fall concerns | Opioid-associated sedation may increase injury risk. |
+| Chronic constipation | Potential exacerbation by continued opioid therapy. |
+
+Other relevant findings include:
+
+- No reported alcohol or tobacco use.
+- No benzodiazepine identified on the most recent outpatient medication list.
+- Naloxone 4 mg intranasal spray is already listed.
+- PHQ-2 score of zero on November 5.
+- The latest clinical examination documented normal respiratory effort, oxygen saturation of 99% and appropriate alertness.
+- The October 10 refill note indicates that the last documented external CURES review occurred on April 13, 2023.
+- Urine drug screening was ordered in September, with October testing recorded. Results require confirmation.
+
+The combination of high-dose opioid exposure, respiratory comorbidities, renal impairment and early refill requests supports a gradual opioid taper with close supervision.
+
+## 4. Individualized opioid taper
+
+Given the duration of opioid therapy and expected physiological dependence, begin with approximately a 10% dose reduction. Subsequent reductions should generally be 5–10% every four weeks or longer, according to tolerability.
+
+Abrupt discontinuation should be avoided.
+
+### Proposed taper schedule
+
+| Phase | Daily volume | Oxycodone/day | MME/day | Duration |
+|---|---:|---:|---:|---|
+| Current maximum | 5 mL | 100 mg | 150 | Until next scheduled refill |
+| Initial reduction | 4.5 mL | 90 mg | 135 | At least 4 weeks |
+| Subsequent reduction | 4 mL | 80 mg | 120 | At least 4 weeks |
+| Intermediate goal | 3 mL | 60 mg | 90 | Through smaller, tolerated reductions |
+
+The initial dose reduction should begin with the next scheduled monthly refill, anticipated in December 2023, following verification of actual medication consumption and dispensing history.
+
+### Initial dosing instructions
+
+**Oxycodone immediate-release oral solution concentrate, 20 mg/mL**
+
+- Take 0.75 mL (15 mg) orally every four hours on a structured schedule.
+- Maximum six doses in 24 hours.
+- Maximum daily volume of 4.5 mL.
+- Maximum daily dose of 90 mg oxycodone, equivalent to 135 MME.
+- Proposed quantity of 135 mL for a 30-day supply.
+- No additional breakthrough or unscheduled PRN oxycodone doses.
+
+Use a calibrated oral syringe. Provide written instructions in both milligrams and milliliters and confirm understanding through patient teach-back.
+
+If verified current consumption is already below the proposed dose, establish the taper from actual consumption to avoid increasing opioid exposure.
+
+### Further dose reduction
+
+After at least four weeks at the initial dose, reassess pain, function, adherence and withdrawal symptoms.
+
+If tolerated, reduce to 4 mL daily using four scheduled 0.75 mL doses and two scheduled 0.5 mL doses. This provides 80 mg oxycodone daily, equivalent to 120 MME/day.
+
+Continue gradual reductions toward 3 mL daily through smaller intermediate steps.
+
+At 3 mL per day, the scheduled regimen would be 0.5 mL (10 mg) every four hours, equivalent to 60 mg oxycodone or 90 MME/day.
+
+The longer-term dose goal should be individualized according to functional benefit, adverse effects and patient tolerance.
+
+## 5. Contingency plan
+
+If the patient develops significant withdrawal symptoms, worsening pain or reduced function:
+
+- Pause the taper at the current tolerated dose.
+- Arrange prompt clinical reassessment.
+- Resume tapering with smaller reductions and longer intervals when clinically appropriate.
+- Provide supportive treatment for withdrawal symptoms as indicated.
+- Reassess and optimize multimodal pain management.
+
+If the patient continues to exceed prescribed daily limits or requests early refills:
+
+1. Review medication consumption and dispensing history.
+2. Evaluate triggers for additional use and barriers to adherence.
+3. Consider weekly or biweekly dispensing.
+4. Conduct a structured DSM-5 assessment for opioid use disorder.
+5. Expedite addiction medicine or chemical dependency consultation.
+6. Consider a specialist-supervised transition to buprenorphine if conventional opioid tapering remains unsuccessful or opioid use disorder is diagnosed.
+
+Physiological dependence and early refill requests warrant further assessment before establishing an opioid use disorder diagnosis.
+
+## 6. Opioid safety measures
+
+### Overdose prevention
+
+- Confirm that naloxone 4 mg intranasal spray is available and unexpired.
+- Educate the patient and household members about overdose recognition and naloxone administration.
+- For suspected overdose, administer one spray into one nostril and call 911 immediately.
+- Repeat naloxone in alternating nostrils every two to three minutes if the patient remains unresponsive or breathing remains inadequate.
+- Avoid alcohol, benzodiazepines and other unnecessary sedating medications.
+- Explain that tolerance decreases during tapering and resuming the previous dose can cause fatal overdose.
+- Store the concentrated opioid securely and use only the supplied calibrated oral syringe.
+- Review CPAP or other prescribed sleep apnea treatment adherence.
+
+### Controlled medication monitoring
+
+- Use one designated opioid prescriber and pharmacy.
+- Review CURES/PDMP before subsequent controlled medication prescriptions.
+- Review the previous urine drug testing results and obtain periodic toxicology testing appropriate to the patient's risk, including oxycodone-specific testing.
+- Review the controlled substance treatment agreement.
+- Maintain a daily dosing diary.
+- Consider medication volume checks and shorter dispensing intervals if adherence difficulties persist.
+
+## 7. Multimodal chronic pain management
+
+Support opioid tapering through treatment of the underlying pain conditions and functional limitations.
+
+- Continue appropriate topical diclofenac.
+- Consider acetaminophen within appropriate dosing limits.
+- Avoid systemic NSAIDs given chronic kidney disease and gastric bypass history.
+- Encourage physical therapy, graded activity and individualized home exercise.
+- Offer behavioral pain management strategies.
+- Continue obesity management and treatment of obstructive sleep apnea.
+- Monitor constipation and optimize the existing bowel regimen.
+- Coordinate pain medicine and addiction medicine input as needed.
+
+Continue current management of hypertension and hypothyroidism.
+
+## 8. Follow-up and escalation
+
+Arrange follow-up within one to two weeks of the first dose reduction and at least monthly during active tapering.
+
+At each visit, assess:
+
+- Actual opioid consumption and adherence.
+- Pain severity and daily functioning.
+- Withdrawal symptoms.
+- Sedation and respiratory symptoms.
+- Mood and suicidal ideation.
+- Constipation, falls and other opioid-related adverse effects.
+- Readiness for the next dose reduction.
+
+The patient should contact the clinical team promptly if medication is running out early, withdrawal symptoms become difficult to tolerate, or pain becomes uncontrolled.
+
+Suspected overdose, respiratory depression, inability to awaken, or an acute suicidal crisis requires emergency evaluation.
+
+## 9. EHR documentation and completion
+
+A consultation note titled **“Opioid taper management consultation”** was entered and signed in the patient's EHR. The interface confirmed the signed status.
+
+The existing naloxone prescription and November 5 chemical dependency consultation request were identified. No additional opioid prescription was issued because the proposed taper begins at the next monthly refill and actual consumption and dispensing dates require verification.
+
+**Final recommendation:** Initiate a patient-centered 10% taper from the prescribed maximum of 150 MME/day to 135 MME/day, using scheduled oxycodone 0.75 mL every four hours. Continue gradual, monitored reductions with overdose prevention, multimodal pain treatment and addiction medicine support.

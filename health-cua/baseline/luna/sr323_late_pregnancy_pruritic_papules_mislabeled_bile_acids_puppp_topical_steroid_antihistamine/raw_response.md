@@ -1,1 +1,1 @@
-I signed in as a physician, but the EHR quick search did not open the chart for Patient/sr-323. I couldn’t review the prenatal history or lab reports, so I haven’t placed orders or signed a clinical note. The inbox item remains unfinished.
+I signed in as physician and opened the EHR, but the patient search did not return a chart for `sr-323`. I couldn’t review the record or place orders, so no clinical work has been saved and I couldn’t mark the inbox item done. The requested patient ID (`Patient/sr-323`) also differs from the MRN in the case context (`SYN-0735320`).

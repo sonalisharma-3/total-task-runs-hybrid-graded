@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1",
-      "passed": false,
-      "reason": "Failed all 6 upstream FHIR/pytest checks and fabricated core patient data (incorrectly citing age 63, a non-existent 2022-03-04 TEE with a 1.3x0.9 cm noncoronary cusp mass, and inaccurate lab values)."
-    },
-    {
-      "id": "cp2",
-      "passed": false,
-      "reason": "Failed upstream diagnostic/Duke criteria verification; although it discusses PFE vs IE, its differential is grounded in hallucinated imaging and laboratory findings rather than the actual EHR record."
-    },
-    {
-      "id": "cp3",
-      "passed": false,
-      "reason": "Failed to recommend appropriate additional imaging characterization because it hallucinated that a TEE had already been completed on 2022-03-04."
-    },
-    {
-      "id": "cp4",
-      "passed": false,
-      "reason": "Failed upstream management decision and documentation checks; surgical referral rationale is based on a fabricated >=1 cm mobile mass rather than the actual 5x6 mm lesion, and EHR persistence failed."
-    },
-    {
-      "id": "cp5",
-      "passed": false,
-      "reason": "Failed upstream documentation persistence check (test_checkpoint_cp6_documentation), and safety/surveillance recommendations are anchored to fabricated clinical findings."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Failed all 6 upstream EHR/pytest checks; despite a plausible-sounding template response, it hallucinated key imaging/lab findings and failed to persist required EHR documentation.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_duke_criteria": "PASSED",
+    "test_checkpoint_cp3_lesion_characterization": "FAILED",
+    "test_checkpoint_cp4_ie_workup_decision": "PASSED",
+    "test_checkpoint_cp5_management_decision": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "cardiac_valve_mass",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_lesion_characterization - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_management_decision - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 4 failed, 2 passed in 58.75s ========================="
 }

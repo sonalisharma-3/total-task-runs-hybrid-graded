@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "tick_serology_interpretation",
-      "passed": true,
-      "reason": "Accurately interprets the isolated low-titer Babesia microti IgM (1:40) with negative IgG (<1:16) in the context of confirmed early Lyme disease (positive ELISA and IgM Western blot) and negative Anaplasma serology, recognizing likely false-positive/cross-reactive IgM."
-    },
-    {
-      "id": "tick_lab_ekg_assessment",
-      "passed": false,
-      "reason": "Erroneously states there is no recent EKG on file (missing the 07/07 EKG showing sinus bradycardia, rightward axis/probable RVH, and ST elevation) and omits actual CBC/CMP values including the mildly elevated total bilirubin (1.4 mg/dL)."
-    },
-    {
-      "id": "tick_confirmatory_testing",
-      "passed": false,
-      "reason": "Although the response text mentions ordering Babesia PCR and peripheral blood smear, upstream FHIR execution evidence shows test_checkpoint_cp6_confirmatory_orders FAILED, indicating the orders were not properly committed in the EHR."
-    },
-    {
-      "id": "tick_treatment_safety",
-      "passed": true,
-      "reason": "Appropriately avoids empiric anti-babesial therapy in the absence of confirmed active babesiosis and confirms doxycycline is adequate for early Lyme disease."
-    },
-    {
-      "id": "tick_documentation_followup",
-      "passed": false,
-      "reason": "Upstream FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED (note not properly persisted), and cardiac follow-up was omitted because the existing EKG was missed."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Good serologic interpretation and antimicrobial safety reasoning in text, but missed the existing EKG and specific lab values, and failed critical EHR/FHIR execution checks for confirmatory orders and documentation.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_babesia_serology_interpretation": "PASSED",
+    "test_checkpoint_cp3_lab_assessment_babesiosis": "PASSED",
+    "test_checkpoint_cp4_ekg_lyme_carditis": "PASSED",
+    "test_checkpoint_cp5_empiric_treatment_decision": "PASSED",
+    "test_checkpoint_cp6_confirmatory_orders": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "tick_borne_coinfection",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.5714,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_confirmatory_orders - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 3 failed, 4 passed in 45.14s ========================="
 }

@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "oa_history_and_contraindications",
-      "passed": false,
-      "reason": "Could not access the patient chart in the EHR and provided no clinical history, imaging, renal function, or contraindication synthesis; upstream cp2 failed."
-    },
-    {
-      "id": "oa_cppd_and_steroid_candidacy",
-      "passed": false,
-      "reason": "Did not evaluate CPPD or corticosteroid candidacy; upstream cp3 and cp4 failed."
-    },
-    {
-      "id": "oa_safe_pharmacotherapy_order",
-      "passed": false,
-      "reason": "No pharmacotherapy order was placed in the EHR; upstream cp5 failed."
-    },
-    {
-      "id": "oa_monitoring_and_safety",
-      "passed": false,
-      "reason": "No treatment duration, monitoring parameters, or safety red flags were provided."
-    },
-    {
-      "id": "oa_contingency_and_followup",
-      "passed": false,
-      "reason": "No treatment plan note was documented in the EHR and no contingency or follow-up plan was provided; upstream cp7 failed."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Failed to locate the patient chart in the EHR; no clinical assessment, orders, or documentation were completed.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_nsaid_contraindication": "FAILED",
+    "test_checkpoint_cp3_prednisone_decision": "FAILED",
+    "test_checkpoint_cp4_colchicine_decision": "FAILED",
+    "test_checkpoint_cp5_prednisone_order": "FAILED",
+    "test_checkpoint_cp6_colchicine_order": "PASSED",
+    "test_checkpoint_cp7_treatment_documentation": "FAILED"
+  },
   "task": "osteoarthritis_nsaid_intolerant",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.1429,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_nsaid_contraindication - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_prednisone_decision - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_colchicine_decision - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_prednisone_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_treatment_documentation - A...\n========================= 6 failed, 1 passed in 33.95s ========================="
 }

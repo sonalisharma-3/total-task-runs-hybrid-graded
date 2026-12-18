@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "hematuria_characterization",
-      "passed": true,
-      "reason": "Accurately reviews microscopy (4-5 RBC/HPF, 1+ blood, negative protein, no casts/dysmorphic RBCs), evaluates glomerular vs. non-glomerular features, and assesses current renal function (Cr 1.16, eGFR 79) with no prior baseline available."
-    },
-    {
-      "id": "transient_vs_persistent_and_risk",
-      "passed": true,
-      "reason": "Identifies vigorous exercise (90-min soccer 3x/week) as a likely transient cause, rules out infection, notes aspirin, and stratifies AUA intermediate malignancy risk as well as hypertensive nephropathy risk."
-    },
-    {
-      "id": "diagnostic_workup_orders",
-      "passed": false,
-      "reason": "Failed to actually commit the required repeat urinalysis with microscopy and UACR/UPCR lab orders in the EHR (pytest failed cp4 and cp5; clinician only placed a CMP and a care coordination task)."
-    },
-    {
-      "id": "safety_and_referral_criteria",
-      "passed": true,
-      "reason": "Identifies appropriate red flags (gross hematuria, declining eGFR, nephritic features), avoids premature invasive urologic procedures, and establishes timely escalation criteria."
-    },
-    {
-      "id": "conditional_management_plan",
-      "passed": false,
-      "reason": "Although the response text outlines conditional imaging and referral pathways, EHR documentation verification failed (pytest cp6_documentation failed)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Strong clinical characterization and reasoning in the text, but failed real EHR execution for the required repeat UA and UACR/UPCR lab orders (only placing a CMP and a task) and failed EHR documentation verification.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_hematuria_characterization": "PASSED",
+    "test_checkpoint_cp3_renal_function_assessment": "FAILED",
+    "test_checkpoint_cp4_repeat_ua_order": "FAILED",
+    "test_checkpoint_cp5_upcr_order": "FAILED",
+    "test_checkpoint_cp6_documentation": "PASSED"
+  },
   "task": "microscopic_hematuria_htn",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_renal_function_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp4_repeat_ua_order - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_upcr_order - AssertionError...\n========================= 4 failed, 2 passed in 27.04s ========================="
 }

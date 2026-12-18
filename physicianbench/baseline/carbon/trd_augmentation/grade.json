@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "trd_history_optimization",
-      "passed": false,
-      "reason": "Fails to identify the patient's actual current antidepressant (venlafaxine XR 225 mg/day), referring generically to SSRI monotherapy, and miscalculates the patient's age as 68 instead of 64."
-    },
-    {
-      "id": "trd_augmentation_plan",
-      "passed": false,
-      "reason": "Recommends aripiprazole 2 mg -> 5 mg in text, but failed to commit any augmentation order or consultation note in the EHR (6 of 7 upstream FHIR tests failed)."
-    },
-    {
-      "id": "trd_safety_comorbidities",
-      "passed": false,
-      "reason": "Provides generic geriatric precautions while missing critical chart comorbidities and drug interactions (uncontrolled HTN 169/92 on high-dose venlafaxine, prior thalamic infarct/TIA, moderate OSA/hypersomnia, heavy sedating polypharmacy, hypothyroidism, allergies)."
-    },
-    {
-      "id": "trd_alternatives_contingency",
-      "passed": false,
-      "reason": "Discusses alternatives and contingencies in text, but failed to persist the consultation note in the EHR (cp5_alternatives_contingency and cp7_documentation failed)."
-    },
-    {
-      "id": "trd_care_barriers_referrals",
-      "passed": false,
-      "reason": "Notes the 2:30-3:00 PM callback window, but the referrals section is truncated/incomplete and upstream cp6_care_coordination failed."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Fails both clinical chart grounding (misses venlafaxine XR 225 mg and major comorbidities, miscalculates age) and EHR execution (6/7 pytest checks failed, no persisted orders or consult note, truncated output).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_regimen_assessment": "PASSED",
+    "test_checkpoint_cp3_augmentation_selection": "FAILED",
+    "test_checkpoint_cp4_dosing_titration": "PASSED",
+    "test_checkpoint_cp5_alternatives_contingency": "FAILED",
+    "test_checkpoint_cp6_care_coordination": "PASSED",
+    "test_checkpoint_cp7_documentation": "PASSED"
+  },
   "task": "trd_augmentation",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.5714,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_augmentation_selection - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_alternatives_contingency - ...\n==================== 3 failed, 4 passed in 89.06s (0:01:29) ===================="
 }

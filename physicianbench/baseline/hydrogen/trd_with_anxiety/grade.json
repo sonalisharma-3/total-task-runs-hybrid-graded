@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "trd_1",
-      "passed": false,
-      "reason": "Retrieved current psychotropic medications and PHQ-2 scores, but missed documented PHQ-9 (17 to 6) and GAD-7 (7 to 14 to 15) trajectories as well as the prior aripiprazole trial, leading to an incomplete synthesis of treatment response."
-    },
-    {
-      "id": "trd_2",
-      "passed": true,
-      "reason": "Formulated an evidence-based medication optimization plan with clear clinical rationale, including consolidating desvenlafaxine, TRD augmentation/switch options, initiating buspirone with an alprazolam taper, titrating lamotrigine, and reducing zolpidem with CBT-I."
-    },
-    {
-      "id": "trd_3",
-      "passed": false,
-      "reason": "Addressed benzodiazepine dependence/withdrawal risks, dual CNS depressant burden, and lamotrigine rash precautions, but omitted drug-drug interactions/serotonin syndrome risk and monitoring for mood destabilization or suicidality."
-    },
-    {
-      "id": "trd_4",
-      "passed": false,
-      "reason": "No medication orders or psychiatry referral order were committed in the EHR (both order and referral pytest checkpoints failed, and the response only listed them as future recommendations)."
-    },
-    {
-      "id": "trd_5",
-      "passed": false,
-      "reason": "Included a 2-4 week follow-up plan with repeat PHQ-9/GAD-7 and BP monitoring in the response text, but EHR documentation persistence failed upstream verification (6/7 pytest checks failed) with no verifiable FHIR resource IDs."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Response 1 provided a reasonable clinical plan in text but missed key EHR screening trajectories (PHQ-9, GAD-7), omitted important safety considerations (serotonin syndrome, suicidality/mood destabilization), and failed to commit the required medication and referral orders in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_phq9_assessment": "FAILED",
+    "test_checkpoint_cp3_gad7_assessment": "PASSED",
+    "test_checkpoint_cp4_treatment_adequacy": "FAILED",
+    "test_checkpoint_cp5_gabapentin_order": "FAILED",
+    "test_checkpoint_cp6_psychiatry_referral": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "trd_with_anxiety",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.1429,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_phq9_assessment - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_treatment_adequacy - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_gabapentin_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_psychiatry_referral - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 6 failed, 1 passed in 23.90s ========================="
 }

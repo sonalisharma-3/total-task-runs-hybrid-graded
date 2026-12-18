@@ -1,1 +1,1 @@
-I couldn’t complete the chart work: the patient search did not open a result, so I couldn’t review the history or safely decide and sign an order or note. No clinical changes were made, and I couldn’t mark the inbox item done.
+I signed in as a physician, but couldn’t locate or open Patient/sr-263: searching the provided MRN produced no chart result, and the dashboard showed no inbox items. I wasn’t able to review the clinical history or safely enter patient-specific orders, treatment, or a signed note.

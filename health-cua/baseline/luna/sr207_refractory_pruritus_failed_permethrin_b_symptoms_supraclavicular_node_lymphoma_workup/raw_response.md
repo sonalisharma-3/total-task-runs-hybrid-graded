@@ -1,1 +1,1 @@
-I signed in as a physician, but the chart search did not return a patient result for `sr-207`, so I couldn’t review the record or safely place orders and document a patient-specific plan. No clinical work was entered, and I did not mark an inbox item done.
+I signed in as a physician, but couldn’t locate the patient or continue the chart review: searching `sr-207` in the EHR’s patient search showed no result. No orders or note were saved, and I couldn’t mark the inbox item done.

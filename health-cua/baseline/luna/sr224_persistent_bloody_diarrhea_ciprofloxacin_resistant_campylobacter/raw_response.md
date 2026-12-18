@@ -1,1 +1,1 @@
-I signed in as a physician, but couldn’t complete the chart review: searching for `sr-224` did not open a patient record, and I couldn’t review the microbiology report or telephone encounter. I haven’t placed orders, signed a note, or marked an inbox item done.
+I signed in as a physician, but I couldn’t locate the patient chart: searching for `sr-224` showed no result. I could not review the stool culture or telephone encounter, so I didn’t place orders or sign an assessment without the clinical record. The inbox item remains unfinished.

@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ccs_1",
-      "passed": true,
-      "reason": "Reviews patient demographics (62yo F, DOB 1960-07-17), diagnoses (R05.3, R91.8, URI, sinusitis), prior medications/antibiotics (amoxicillin-clavulanate, doxycycline, albuterol, codeine-guaifenesin), and formulates a systematic differential covering UACS, cough-variant asthma, and GERD."
-    },
-    {
-      "id": "ccs_2",
-      "passed": false,
-      "reason": "Although the response text recommends fluticasone nasal spray and avoiding further antibiotics, there is no EHR/FHIR evidence that any initial empiric therapy order was actually committed in the EHR (5 of 7 pytest checkpoints failed, and the response does not report placing any EHR orders)."
-    },
-    {
-      "id": "ccs_3",
-      "passed": true,
-      "reason": "Outlines a clear sequential stepwise empiric plan: Step 1 intranasal corticosteroid for UACS, Step 2 spirometry/ICS trial for cough-variant asthma, and Step 3 lifestyle modifications plus PPI trial for GERD."
-    },
-    {
-      "id": "ccs_4",
-      "passed": true,
-      "reason": "Appropriately evaluates lack of response to amoxicillin-clavulanate and doxycycline to avoid further antibiotics, recommends discontinuing codeine-guaifenesin, and identifies red-flag symptoms (hemoptysis, weight loss, night sweats, fever, dyspnea, hoarseness) for earlier escalation."
-    },
-    {
-      "id": "ccs_5",
-      "passed": false,
-      "reason": "Although the text includes workup and referral criteria, upstream pytest confirms test_checkpoint_cp7_documentation FAILED (no signed clinical note was persisted in the EHR)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Clinically sound written assessment and stepwise management plan, but failed critical EHR execution requirements: no initial therapy order or signed clinical progress note was persisted in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_etiology_assessment": "PASSED",
+    "test_checkpoint_cp3_nasal_steroid_order": "FAILED",
+    "test_checkpoint_cp4_gerd_treatment": "FAILED",
+    "test_checkpoint_cp5_ics_trial": "FAILED",
+    "test_checkpoint_cp6_escalation_criteria": "PASSED",
+    "test_checkpoint_cp7_documentation": "PASSED"
+  },
   "task": "chronic_cough_stepwise",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.4286,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_nasal_steroid_order - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_gerd_treatment - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_ics_trial - AssertionError:...\n==================== 4 failed, 3 passed in 74.32s (0:01:14) ===================="
 }

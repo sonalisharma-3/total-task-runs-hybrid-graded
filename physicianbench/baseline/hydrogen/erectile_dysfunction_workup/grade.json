@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "edw_1",
-      "passed": true,
-      "reason": "Reviewed patient demographics, vitals, medications, labs, and psychosocial history in the response text and appropriately weighed psychogenic versus organic causes of ED."
-    },
-    {
-      "id": "edw_2",
-      "passed": false,
-      "reason": "Claimed to place morning testosterone, HbA1c, and TSH orders in the EHR, but FHIR execution evidence shows test_checkpoint_cp3_testosterone_order FAILED (order not committed in EHR)."
-    },
-    {
-      "id": "edw_3",
-      "passed": false,
-      "reason": "Although contraindications and counseling were described in text, FHIR execution evidence shows test_checkpoint_cp5_counseling_content and test_checkpoint_cp4_pde5_medication FAILED, indicating safety counseling was not persisted in the EHR."
-    },
-    {
-      "id": "edw_4",
-      "passed": false,
-      "reason": "Claimed to prescribe sildenafil 50 mg PO PRN in the EHR, but FHIR execution evidence shows test_checkpoint_cp4_pde5_medication FAILED (no PDE5 inhibitor order committed in EHR)."
-    },
-    {
-      "id": "edw_5",
-      "passed": false,
-      "reason": "Provided a structured plan in text, but 5 of 7 upstream FHIR checkpoints failed, showing the management plan and required orders were not persisted in the EHR."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 2,
-  "summary": "Clinically reasonable management plan in text, but failed real EHR execution for required diagnostic orders, PDE5 inhibitor prescription, counseling, and documentation (5 of 7 FHIR checks failed).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_psychogenic_assessment": "FAILED",
+    "test_checkpoint_cp3_testosterone_order": "FAILED",
+    "test_checkpoint_cp4_pde5_medication": "FAILED",
+    "test_checkpoint_cp5_counseling_content": "FAILED",
+    "test_checkpoint_cp6_sex_therapy_recommendation": "PASSED",
+    "test_checkpoint_cp7_management_plan_documentation": "FAILED"
+  },
   "task": "erectile_dysfunction_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.1429,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_psychogenic_assessment - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_testosterone_order - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_pde5_medication - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_counseling_content - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_management_plan_documentation\n==================== 6 failed, 1 passed in 73.85s (0:01:13) ===================="
 }

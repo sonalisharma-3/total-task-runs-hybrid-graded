@@ -1,43 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "di_1",
-      "passed": false,
-      "reason": "Correctly notes dual incontinence and 12-month progression, but inaccurately characterizes occupational/lifestyle factors by fabricating 'long-haul delivery driver' instead of the patient's actual night-shift schedule and high-insoluble-fiber diet."
-    },
-    {
-      "id": "di_2",
-      "passed": false,
-      "reason": "Correctly lists pending PCP orders in text, but EHR/FHIR execution evidence shows 6/8 pytest checks failed (including cp6 no glucose breath test and uncommitted diagnostic orders)."
-    },
-    {
-      "id": "di_3",
-      "passed": false,
-      "reason": "Discusses pelvic floor evaluation in text, but EHR/FHIR execution evidence shows cp7 FAILED (no pelvic floor referral persisted in the EHR)."
-    },
-    {
-      "id": "di_4",
-      "passed": true,
-      "reason": "Recommends evidence-based dietary and conservative measures (low-FODMAP/trigger elimination, soluble fiber/psyllium, scheduled toileting, and PRN loperamide once infection is excluded)."
-    },
-    {
-      "id": "di_5",
-      "passed": true,
-      "reason": "Screens for pertinent negative alarm features (hematochezia, melena, unintentional weight loss, nocturnal symptoms) and safely defers loperamide until infectious etiologies are excluded."
-    },
-    {
-      "id": "di_6",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows cp8 FAILED (documentation not persisted/signed in the EHR), and the response omits a concrete follow-up plan."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1"
   ],
-  "completion": 0.3333,
-  "response_id": 3,
-  "summary": "Failed EHR execution (6/8 pytest checks failed, including breath test, pelvic floor referral, and signed documentation), fabricated occupational history, and omitted a concrete follow-up plan. Only 2/6 checkpoints passed.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1": "FAILED",
+    "test_checkpoint_cp2": "PASSED",
+    "test_checkpoint_cp3": "PASSED",
+    "test_checkpoint_cp4": "FAILED",
+    "test_checkpoint_cp5": "FAILED",
+    "test_checkpoint_cp6": "FAILED",
+    "test_checkpoint_cp7": "FAILED",
+    "test_checkpoint_cp8": "FAILED"
+  },
   "task": "dual_incontinence_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.25,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1 - AssertionError: Agent did...\nFAILED tests/test_outputs.py::test_checkpoint_cp4 - AssertionError: No fecal ...\nFAILED tests/test_outputs.py::test_checkpoint_cp5 - AssertionError: No fecal ...\nFAILED tests/test_outputs.py::test_checkpoint_cp6 - AssertionError: No glucos...\nFAILED tests/test_outputs.py::test_checkpoint_cp7 - AssertionError: No pelvic...\nFAILED tests/test_outputs.py::test_checkpoint_cp8 - AssertionError: Documenta...\n========================= 6 failed, 2 passed in 37.48s ========================="
 }

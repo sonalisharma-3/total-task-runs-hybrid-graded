@@ -1,1 +1,1 @@
-I signed in as a physician, but couldn’t get the patient chart to open: searching for `sr-328` did not show a result. I haven’t reviewed the clinical data or entered any orders or notes, and I can’t verify the work or mark an inbox item done.
+I signed in as a physician, but the patient search did not return a result for `sr-328`. I could not review the chart or place orders, so no clinical work was persisted. The EHR remained on the dashboard.

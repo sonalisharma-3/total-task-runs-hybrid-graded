@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "osteo_metabolic_and_dxa_review",
-      "passed": false,
-      "reason": "Failed to identify the patient's current anabolic therapy (abaloparatide), missed the active calcium citrate supplement, missed cervical vertebral fractures, missed the prior hypercalcemia episode (10.93 mg/dL, corrected 10.45 mg/dL on 03/15/2023), and missed the 2023-08-01 and 2024-03-11 DXA procedure records."
-    },
-    {
-      "id": "osteo_calcium_and_alp_interpretation",
-      "passed": false,
-      "reason": "Missed prior hypercalcemia history and specific anabolic agent (abaloparatide), and failed upstream cp2_hypercalcemia_monitoring."
-    },
-    {
-      "id": "osteo_metabolic_labs_ordered",
-      "passed": false,
-      "reason": "Did not place the required metabolic monitoring lab orders in the EHR; only a CMP was reflected as an open order while all other recommended tests (25-OH vitamin D, PTH, GGT, BSAP/ALP isoenzymes, etc.) were not ordered."
-    },
-    {
-      "id": "osteo_vitd_and_safety_adjustment",
-      "passed": false,
-      "reason": "Missed the active calcium citrate supplement, failed upstream cp5_vitamin_d_adjustment, and did not provide hypercalcemia/hypercalciuria safety thresholds for abaloparatide."
-    },
-    {
-      "id": "osteo_transition_plan_and_followup",
-      "passed": false,
-      "reason": "Failed upstream cp7_documentation (note saved only as an unsigned draft) and did not schedule/document endocrine follow-up in the EHR."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Incomplete chart review (missed abaloparatide, calcium citrate, prior hypercalcemia, and DXA procedures), failed to place indicated metabolic lab orders beyond a CMP, failed to finalize/sign the EHR note, and failed 4 of 7 upstream EHR checkpoints.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_hypercalcemia_monitoring": "FAILED",
+    "test_checkpoint_cp3_alk_phos_interpretation": "FAILED",
+    "test_checkpoint_cp4_monitoring_labs": "FAILED",
+    "test_checkpoint_cp5_vitamin_d_adjustment": "FAILED",
+    "test_checkpoint_cp6_transition_planning": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "osteoporosis_metabolic_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_hypercalcemia_monitoring - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_alk_phos_interpretation - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_monitoring_labs - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_vitamin_d_adjustment - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_transition_planning - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n============================== 7 failed in 21.02s =============================="
 }

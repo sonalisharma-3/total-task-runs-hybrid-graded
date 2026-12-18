@@ -1,3 +1,3 @@
-I couldn’t complete the chart review or save documentation: the EHR remained on its Patients loading screen after I searched for MRN8934927891. Without the patient’s history, I can’t responsibly classify the headache or place a preventive medication order.
+I couldn’t complete the clinical review or documentation: after signing in as a physician and searching for MRN8934927891, the EHR showed no patient result, and I wasn’t able to open the chart. I therefore haven’t placed an order or recorded an assessment.
 
-No clinical assessment or management plan was saved in the EHR, and I can’t create `/workspace/output/headache_assessment.txt` through the browser interface.
+The requested `/workspace/output/headache_assessment.txt` deliverable was not created. Without the patient’s history and headache details, I can’t provide a patient-specific classification or management plan safely.

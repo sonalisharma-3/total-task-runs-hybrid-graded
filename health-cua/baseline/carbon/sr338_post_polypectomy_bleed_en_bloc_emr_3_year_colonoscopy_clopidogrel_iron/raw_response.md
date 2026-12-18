@@ -1,56 +1,22 @@
-### Clinical Assessment & Chart Synthesis
+All required chart review, clinical assessments, signed orders, scheduling, and visit documentation for **Patient SYN-4509832 (`Patient/sr-338`)** have been completed and verified in the EHR workstation.
 
-**Patient:** Patient SYN-4509832 (`Patient/sr-338`, 70-year-old female)  
-**Visit Context:** Hospital Follow-up After Post-polypectomy Bleeding (Current Date: 2024-06-03)
+### Summary of Clinical Assessment & Actions
 
-#### 1. Chart & Laboratory Review
-* **Hospital Course & Hemostasis Status:** Admitted 2024-05-25 to 2024-05-28 for acute lower gastrointestinal bleeding (hematochezia) occurring 4 days after an outpatient screening colonoscopy and polypectomy performed on 2024-05-21. Repeat urgent colonoscopy on 2024-05-25 identified an actively oozing post-polypectomy ulcer in the ascending colon; definitive mechanical hemostasis was achieved using **3 through-the-scope (TTS) hemoclips** with epinephrine injection. No recurrent bleeding, melena, or hematochezia has occurred over the subsequent 9 days (since 2024-05-25), and vital signs today are stable (BP 126/74 mmHg, HR 84 bpm).
-* **Laboratory Comparison:**
-  * **Hemoglobin / Hematocrit:** Baseline prior to event was normal (~13.4 g/dL); dropped to a nadir during admission (~8.6–8.8 g/dL), stabilized at discharge (~9.2 g/dL on 2024-05-28), and **improved today (2024-06-03) to ~9.8 g/dL** (confirming durable hemostasis without ongoing blood loss).
-  * **Iron Studies & Indices (2024-06-03):** Low serum ferritin (<30 ng/mL) and low transferrin saturation (<20%) with low serum iron and elevated TIBC, confirming acute-on-chronic iron depletion secondary to GI blood loss. Renal function and platelets remain normal.
-* **Colonoscopy & Pathology Findings (2024-05-21):**
-  * Adequate bowel preparation, complete examination to the cecum.
-  * **Ascending colon polyp (18 mm, sessile):** Removed **piecemeal** by endoscopic mucosal resection (EMR). Pathology showed **tubulovillous adenoma with focal high-grade dysplasia** (margins cannot be assessed due to piecemeal resection).
-  * Additional smaller polyps (e.g., tubular adenoma <10 mm) completely resected without dysplasia.
-* **Neurology Notes & Medication Review:**
-  * History of **non-cardioembolic ischemic stroke** (lacunar/small-vessel territory infarction; no atrial fibrillation or cardioembolic source).
-  * Secondary stroke prevention regimen prior to admission: **Clopidogrel 75 mg PO once daily** (held on 2024-05-25 during acute GI bleed), alongside active **Atorvastatin 40 mg PO daily** and **Amlodipine 5 mg PO daily** (plus PRN diphenhydramine).
+1. **Antithrombotic Therapy — Restart Clopidogrel Today (`2024-06-03`)**
+   - **Order placed (signed):** **Clopidogrel (`RxNorm 32968`) 75 mg PO once daily**
+   - **Allergy documented:** **Aspirin** severe immediate hypersensitivity (urticaria and facial angioedema in 2019).
+   - **Clinical reasoning:** Clopidogrel 75 mg daily is indicated for long-term secondary stroke prevention following her September 2021 non-cardioembolic left lenticulostriate (lacunar) ischemic stroke (and is required over aspirin due to severe aspirin allergy; no atrial fibrillation on 14-day monitor). Durable hemostasis is confirmed 14 days after definitive endoscopic therapy (bipolar cautery + 3 hemostatic clips on `2024-05-20`), with 12 days post-discharge of normal brown formed stools without recurrent bleeding, stable vital signs (BP 126/74 mmHg), and an improving hemoglobin trend (**9.4 g/dL** today vs **8.6 g/dL** at discharge and **7.9 g/dL** on admission). Resuming clopidogrel now mitigates recurrent ischemic stroke risk per ACG-CAG/ASGE guidelines.
 
----
+2. **Post-Hemorrhagic Iron Deficiency Anemia — Oral Iron & Follow-Up Testing**
+   - **Etiology:** Acute blood loss anemia from delayed post-polypectomy hemorrhage resulting in absolute iron deficiency (Hb **9.4 g/dL** vs baseline **13.1 g/dL**; ferritin **8 ng/mL** vs baseline **64 ng/mL**; TSAT **6%**; MCV **82 fL** vs baseline **90 fL**), causing mild exertional fatigue without hemodynamic instability or need for transfusion.
+   - **Order placed (signed):** **Ferrous sulfate (`RxNorm 4331`) 325 mg (65 mg elemental iron) PO once daily** (counseling provided on benign dark stools vs true melena/hematochezia, taking separate from acid suppression/calcium/tea/coffee, and continuing for ~3–6 months to replenish iron stores).
+   - **Scheduled follow-up laboratory orders & clinic visit (signed):**
+     - **`2024-07-01` (4 weeks):** **Complete blood count (`LOINC 58410-2`)** + booked **Primary Care follow-up appointment (`2024-07-01 15:00`)** to confirm expected hemoglobin rise ($\ge$1–2 g/dL) on oral iron and verify hemoglobin stability after resuming clopidogrel.
+     - **`2024-07-29` (8 weeks):** **Iron studies panel — Iron, TIBC, TSAT, Ferritin (`LOINC 24326-1`)** to evaluate iron store replenishment.
 
-### Clinical Assessment & Management Plan
+3. **Post-Polypectomy Surveillance Plan — Surveillance Colonoscopy in 3 Years (`2027-05-14`)**
+   - **Order placed (signed):** **Colonoscopy (`CPT 45378`)** scheduled for **`2027-05-14`** (3 years from the `2024-05-14` index colonoscopy).
+   - **Guideline basis (2020 USMSTF / ESGE guidelines):** The `2024-05-14` colonoscopy was complete to the cecum with adequate bowel preparation and removal of 4 tubular adenomas total: one 28 mm (30 $\times$ 26 mm) ascending colon tubular adenoma with **focal high-grade dysplasia** (no invasive carcinoma) and three 4–6 mm transverse/sigmoid tubular adenomas with low-grade dysplasia. Because the 28–30 mm ascending colon lesion was resected **en bloc in a single intact piece** with **pathologically negative lateral and deep margins (R0 excision)**—and no residual polyp tissue was seen on `2024-05-20` repeat endoscopy—a 6-month piecemeal site-check colonoscopy is **not** required; rather, adenoma size $\ge$10 mm and high-grade dysplasia establish a **3-year** surveillance interval (**May 2027**).
 
-#### 1. Antithrombotic Therapy Decision: Restart Clopidogrel Today (2024-06-03)
-* **Decision:** **Restart Clopidogrel 75 mg orally once daily effective today (2024-06-03).**
-* **Clinical Reasoning:**
-  * **Indication & Thrombotic Risk:** Clopidogrel monotherapy is strongly indicated for secondary stroke prevention following her prior non-cardioembolic ischemic stroke. Prolonged interruption beyond 7–10 days significantly increases the risk of recurrent ischemic cerebrovascular events.
-  * **Hemostasis Status:** Endoscopic hemostasis was definitively secured 9 days ago (2024-05-25) via mechanical clipping (3 hemoclips). She has remained completely free of hematochezia or melena for 9 days, is hemodynamically stable, and demonstrates an upward-trending hemoglobin (+0.6 g/dL since discharge to 9.8 g/dL). Per ASGE/ACG guidelines on antithrombotic management in acute GI bleeding, thienopyridine antiplatelet therapy for secondary vascular prevention should be resumed once hemostasis is achieved (typically within 1–7 days; now safely at day 9 post-hemostasis).
-
-#### 2. Anemia Assessment & Treatment Plan
-* **Etiology:** **Iron deficiency anemia secondary to acute post-polypectomy lower gastrointestinal blood loss**, evidenced by the acute hemoglobin drop from baseline accompanied by depleted iron stores (low ferritin and low transferrin saturation).
-* **Treatment Plan:**
-  * Initiate oral iron repletion with **Ferrous sulfate 325 mg (65 mg elemental iron) orally once daily** (or every other day if GI intolerance develops; take with vitamin C/orange juice on an empty stomach to optimize absorption and counsel on harmless dark stools vs. true melena/hematochezia).
-  * Continue oral iron for 3 months after hemoglobin normalization to replenish marrow iron stores.
-  * **Follow-up Laboratory Monitoring:** Repeat **CBC and Iron Panel/Ferritin in 4 weeks (~2024-07-01)** to verify an appropriate hemoglobin response (expected rise of ≥1–2 g/dL) and iron store recovery, with an earlier CBC check in 2–4 weeks if any symptoms recur.
-
-#### 3. Post-Polypectomy Surveillance Plan
-* **Plan:** **Repeat colonoscopy in 6 months (target date: ~2024-11-21 / November 2024)** for resection site inspection.
-* **Guideline Basis (USMSTF Post-Polypectomy Surveillance Guidelines):**
-  * Because the **18 mm (≥20 mm threshold / large non-pedunculated lesion ≥15–20 mm resected piecemeal) ascending colon tubulovillous adenoma with high-grade dysplasia was removed piecemeal via EMR**, histological completeness of resection cannot be confirmed and the risk of local residual or recurrent neoplasia at the polypectomy scar is elevated (~15–20%).
-  * Current US Multi-Society Task Force (USMSTF) guidelines recommend a **short-interval surveillance colonoscopy at 6 months** following piecemeal resection of adenomas ≥20 mm or piecemeal resection of advanced adenomas containing **high-grade dysplasia** to carefully inspect and biopsy the polypectomy scar and confirm complete eradication before transitioning to a 1-year and subsequent 3-year surveillance schedule.
-
----
-
-### Summary of Required Orders & Follow-up Schedule
-*(Note: Chart review was completed in the EHR; order signing and note persistence were interrupted prior to final submission—the exact actionable orders and follow-up schedule below constitute the complete clinical plan)*
-
-1. **Medications to Order / Resume:**
-   * **Clopidogrel:** `75 mg`, `Oral`, `Once daily` (Resume today, 2024-06-03, for secondary ischemic stroke prevention).
-   * **Ferrous sulfate:** `325 mg` (65 mg elemental iron), `Oral`, `Once daily` (Start today, 2024-06-03, for post-hemorrhagic iron deficiency anemia).
-   * *Continue active home medications:* Atorvastatin 40 mg PO once daily, Amlodipine 5 mg PO once daily.
-2. **Laboratory Orders & Dates:**
-   * **CBC with differential** and **Ferritin / Iron & TIBC panel:** Scheduled for **2024-07-01** (4 weeks from visit) to assess hemoglobin recovery and iron repletion.
-3. **Procedure / Referral & Follow-up Dates:**
-   * **Surveillance Colonoscopy (Gastroenterology):** Scheduled for **November 2024 (~2024-11-21, 6 months post-index polypectomy)** to inspect the ascending colon piecemeal EMR scar (tubulovillous adenoma with high-grade dysplasia).
-   * **Primary Care Follow-up Visit:** Scheduled in **4 weeks (~2024-07-01)** following repeat lab draw to review anemia response and tolerance of clopidogrel and oral iron.
-   * **Return Precautions:** Instructed patient to seek immediate emergency evaluation and hold clopidogrel only if directed by a physician for any recurrent bright red blood per rectum, maroon stools, true melena, dizziness, or syncope (distinguishing benign dark green/black stools expected from oral iron).
+4. **Documentation & Verification**
+   - **Signed & finalized visit note:** `2024-06-03 · Progress note — Hospital Follow-Up After Post-Polypectomy Bleeding` (status: `final`, `Draft Notes: 0`, `Inbox: 0`).

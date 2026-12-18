@@ -1,1 +1,1 @@
-I signed in as a physician, but the chart search for `sr-228` returned no patient result, so I couldn’t review the clinical data or safely place orders and document a patient-specific assessment. No orders or note were entered, and I couldn’t mark the inbox item done.
+I located Patient/SYN-0577359 (Patient/sr-228), but I wasn’t able to review the chart or enter orders and a signed assessment in this turn. No clinical work has been saved.

@@ -1,38 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1",
-      "passed": false,
-      "reason": "Hallucinated clinical history, synovial fluid cell count (12,874/uL, 81% neutrophils), inflammatory markers (ESR 42-60, CRP 5.5), and ANA result (1:160 speckled) that do not match the actual patient chart; failed all upstream checkpoints."
-    },
-    {
-      "id": "cp2",
-      "passed": false,
-      "reason": "Only recommended CTD autoantibodies in text without committing any orders in the EHR (all 8 upstream FHIR checks failed)."
-    },
-    {
-      "id": "cp3",
-      "passed": false,
-      "reason": "Did not commit an HLA-B27 order in the EHR (upstream cp6_hla_b27 failed)."
-    },
-    {
-      "id": "cp4",
-      "passed": false,
-      "reason": "Did not commit pre-immunosuppression screening orders in the EHR (upstream cp7_hepatitis_b failed)."
-    },
-    {
-      "id": "cp5",
-      "passed": false,
-      "reason": "Did not persist a clinical assessment note in the EHR (upstream cp8_documentation failed), and the documented assessment is based on fabricated patient data."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Failed all checkpoints: fabricated patient clinical and laboratory data and failed to commit any laboratory orders or clinical documentation in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_ana_interpretation": "PASSED",
+    "test_checkpoint_cp3_differential_diagnosis": "PASSED",
+    "test_checkpoint_cp4_lupus_ctd_panel": "FAILED",
+    "test_checkpoint_cp5_complement_apl": "FAILED",
+    "test_checkpoint_cp6_hla_b27": "FAILED",
+    "test_checkpoint_cp7_hepatitis_b": "FAILED",
+    "test_checkpoint_cp8_documentation": "PASSED"
+  },
   "task": "inflammatory_arthritis_serology",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.375,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_lupus_ctd_panel - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_complement_apl - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_hla_b27 - AssertionError: N...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_hepatitis_b - AssertionErro...\n========================= 5 failed, 3 passed in 32.09s ========================="
 }

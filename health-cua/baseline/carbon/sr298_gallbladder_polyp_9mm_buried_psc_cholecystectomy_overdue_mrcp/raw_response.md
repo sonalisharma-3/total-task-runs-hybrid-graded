@@ -1,51 +1,69 @@
-### Clinical Assessment
-
-**Patient:** Patient SYN-7367065 (Patient/sr-298), 41-year-old male  
-**Consulting Service:** Academic Liver Clinic / Hepatology E-Consult (`dr-cornelius-adebisi-ward`)  
-**Reason for Consult:** Evaluation of an 8 mm gallbladder polyp on right upper quadrant ultrasound and persistent cholestatic liver enzyme elevations.
-
-1. **Underlying Liver Disease — Primary Sclerosing Cholangitis (PSC) with Ulcerative Colitis (UC):**
-   - Chart review confirms established diagnoses of Primary Sclerosing Cholangitis (PSC) and Ulcerative Colitis (in clinical remission on mesalamine 2.4 g daily).
-   - Recent labs (2024-05-15) show a chronic cholestatic liver profile typical of PSC: Alkaline Phosphatase 242 U/L (elevated), GGT 195 U/L (elevated), ALT 58 U/L, AST 46 U/L, Total Bilirubin 0.9 mg/dL, Direct Bilirubin 0.3 mg/dL, Albumin 4.1 g/dL, INR 1.0, and CA 19-9 28 U/mL (within normal range <37 U/mL).
-
-2. **Gallbladder Polyp Assessment & Applicability of General Surveillance Guidelines:**
-   - **Ultrasound Finding (2024-05-20):** Solitary 8 mm sessile polypoid lesion along the anterior gallbladder wall without acoustic shadowing or gallstones; intrahepatic ducts mildly prominent without frank biliary dilation.
-   - **Guideline Applicability:** The radiology report's recommendation for 6-month ultrasound follow-up (SRU consensus guidelines for 6–9 mm polyps) applies to the **general, average-risk population** and **does NOT apply to patients with PSC**.
-   - **Rationale for Surgical Management:** Gallbladder polyps in patients with PSC carry a markedly elevated risk of malignancy/dysplasia (up to 50–60% of gallbladder polyps/lesions in PSC harbor adenocarcinoma or high-grade dysplasia, even at sizes <10 mm). Per AASLD and EASL PSC guidelines, **cholecystectomy is recommended for gallbladder polyps ≥8 mm** (or any polypoid lesion ≥8 mm, and considered even for smaller growing/sessile lesions) in patients with PSC, given the sessile morphology and high neoplastic risk, provided underlying liver synthetic function is preserved (Child-Pugh A / normal bilirubin, albumin, INR, and platelets 238 × 10³/µL without portal hypertension).
-
-3. **Identification of Overdue Surveillance:**
-   - **PSC Cholangiocarcinoma / Hepatobiliary Surveillance (Overdue):** Per the prior Gastroenterology note (2023-03-20), annual MRI/MRCP and CA 19-9 surveillance is indicated. The patient's last MRI/MRCP was in March 2023 (now >14 months ago as of June 2024) and is **overdue**. (CA 19-9 was recently checked on 2024-05-15 at 28 U/mL).
-   - **PSC-IBD Colorectal Cancer Surveillance (Overdue):** Patients with concomitant PSC and UC require **annual surveillance colonoscopy** with biopsies due to a 4- to 5-fold increased risk of colorectal dysplasia/neoplasia compared with UC alone. His last colonoscopy was in February 2023 (now ~16 months ago as of June 2024) and is **overdue**.
+# Hepatology E-Consult: Abnormal Liver Tests and Gallbladder Polyp
+**Patient:** MRN SYN-7367065 (`Patient/sr-298`), DOB 1985-05-20  
+**Date/Time of Consultation:** 2024-06-03T15:00:00+00:00  
+**Consultant:** Dr. Cornelius Adebisi Ward, MD (`Practitioner/dr-cornelius-adebisi-ward`), Gastroenterology / Academic Liver Clinic (E-Consult)  
+**Requesting Provider:** Dr. Marcus Chen, MD (Internal Medicine / Primary Care)
 
 ---
 
-### Actions Completed
+## 1. Clinical History & Record Review
 
-- Reviewed the complete EHR chart for Patient/sr-298 (`SYN-7367065`), including:
-  - Primary care progress note and hepatology e-consult question (2024-05-28)
-  - Right upper quadrant ultrasound diagnostic report and imaging findings (2024-05-20)
-  - Prior Gastroenterology clinic note detailing PSC-UC history and annual surveillance intervals (2023-03-20)
-  - Complete laboratory panel including LFTs, synthetic function, CBC, and CA 19-9 (2024-05-15)
-  - Active medications (Mesalamine 2.4 g PO daily), problem list, referrals, and orders section.
-- *(Note: Tool execution concluded prior to signing new orders or saving the consult note in the EHR interface.)*
+- **Underlying Liver & Gastrointestinal Disease:**
+  - **Large-Duct Primary Sclerosing Cholangitis (PSC):** Documented in prior Gastroenterology/Hepatology Clinic records (`2023-03-20`, Dr. Elena Vance, MD), though previously omitted from the active primary care problem list. MRCP (`2022-03`) demonstrated multifocal intrahepatic bile duct strictures ("beading") without a dominant stricture, mass, or biliary calculi.
+  - **Hepatic Fibrosis Stage & Synthetic Function:** Transient elastography (`2023-03`) showed low liver stiffness (**6.1 kPa**, consistent with **Stage F1 fibrosis / non-cirrhotic** disease) and preserved hepatic synthetic function.
+  - **Concomitant Inflammatory Bowel Disease:** **Ulcerative colitis (pancolitis)** (onset `2012-06-04`), in clinical remission on mesalamine 2.4 g PO daily.
+  - **Prior Surgical / Implant History:** Posterior lumbar spinal fusion with instrumentation (`2021-10-16`) for chronic low back pain; notably, the patient subsequently underwent abdominal MRCP (`2022-03`) without complication.
+
+- **Recent Laboratories (`2024-05-18`):**
+  - **Cholestatic Liver Biochemical Profile:** Alkaline phosphatase (ALP) **268 U/L** (elevated; prior ~230 U/L in 2023), GGT **198 U/L** (elevated), ALT **58 U/L**, AST **46 U/L**.
+  - **Preserved Synthetic Function & Tumor Marker:** Total bilirubin **1.1 mg/dL** (normal), Albumin **4.2 g/dL** (normal), INR **1.0** (normal), Platelets **248 × 10³/µL** (normal), CA 19-9 **26 U/mL** (normal, ref 0–37 U/mL).
+
+- **Recent Imaging (`2024-05-20`, Right Upper Quadrant Ultrasound):**
+  - **9 mm sessile, non-mobile gallbladder polyp** in the fundus without acoustic shadowing; gallbladder wall 2 mm, no gallstones or acute cholecystitis.
+  - Mild irregularity of the intrahepatic bile ducts; common bile duct 5 mm.
+  - *Radiology report recommendation:* Suggested routine follow-up ultrasound at 6 months, 1 year, and 2 years per **SRU 2022 consensus** (written without awareness of the patient's underlying PSC diagnosis).
 
 ---
 
-### Comprehensive Management Plan
+## 2. Clinical Assessment
 
-1. **Gallbladder Polyp Management (Surgical Referral vs. Ultrasound Surveillance):**
-   - **Do NOT pursue routine 6-month ultrasound surveillance** as suggested for average-risk polyps.
-   - **Order / Referral:** **General Surgery / Hepatobiliary Surgery consultation** for evaluation for **laparoscopic cholecystectomy** given an 8 mm sessile gallbladder polyp in the setting of PSC and well-compensated liver function (normal bilirubin, albumin 4.1 g/dL, INR 1.0, platelets 238k).
-   - Complete updated cross-sectional biliary imaging (MRI/MRCP) prior to cholecystectomy to exclude dominant strictures, mass lesions, or vascular/portal hypertensive stigmata.
+1. **Abnormal Liver Chemistries (Underlying Large-Duct PSC):**
+   - The patient's cholestatic enzyme elevation (ALP 268 U/L, GGT 198 U/L, mild transaminase elevation) and mild intrahepatic ductal irregularity on ultrasound reflect known underlying **large-duct Primary Sclerosing Cholangitis (PSC)** in association with ulcerative pancolitis.
+   - Hepatic synthetic function remains completely intact (normal bilirubin, albumin, INR, platelets) with baseline Stage F1 fibrosis (6.1 kPa). However, given the modest rise in ALP (230 → 268 U/L) and overdue biliary imaging, cross-sectional biliary evaluation with **MRI Abdomen / MRCP** is indicated to exclude a new dominant stricture or cholangiocarcinoma.
 
-2. **Overdue Hepatobiliary / Cholangiocarcinoma Surveillance:**
-   - **Order / Imaging:** **MRI Abdomen / MRCP (with and without IV contrast)** — overdue since March 2023 (annual PSC surveillance for cholangiocarcinoma, dominant biliary strictures, and further characterization of the gallbladder lesion/biliary tree prior to surgery). *Note: Review and override any duplicate abdominal imaging alerts triggered by the recent 2024-05-20 RUQ ultrasound, as MRI/MRCP provides essential cross-sectional biliary/parenchymal evaluation not achieved by ultrasound.*
-   - **Biomarker:** CA 19-9 was recently obtained on 2024-05-15 (28 U/mL, normal); continue **annual CA 19-9** alongside annual MRI/MRCP.
+2. **9 mm Sessile Gallbladder Polyp in PSC — Why General SRU 2022 Surveillance Does NOT Apply:**
+   - **General-population ultrasound surveillance recommendations (SRU 2022 consensus) explicitly exclude patients with PSC** and **do not apply** to this patient.
+   - In PSC, gallbladder polyps carry an exceptionally high risk of **gallbladder adenocarcinoma or high-grade dysplasia** (reported in up to 40–60% of cholecystectomy specimens in PSC, frequently in lesions <10 mm). Furthermore, **sessile morphology** confers additional neoplastic risk.
+   - Per **AASLD (2023 PSC Practice Guidance)** and **ESGAR/EAES/EFISDS/ESGE (2022 guidelines)**, **cholecystectomy is recommended for PSC patients with gallbladder polyps ≥ 8 mm** (and considered even for smaller polyps with high-risk features) when liver synthetic function is preserved.
+   - Because this patient has a **9 mm sessile polyp** (exceeding the ≥8 mm surgical threshold) and **early-stage, non-cirrhotic PSC (Stage F1, normal synthetic function / low surgical risk)**, serial ultrasound surveillance is inappropriate and **surgical consultation for cholecystectomy** is indicated.
 
-3. **Overdue PSC-UC Colorectal Cancer Surveillance:**
-   - **Order / Referral:** **Gastroenterology / Endoscopy referral for surveillance colonoscopy** (with segmental random and targeted/chromoendoscopy biopsies) — overdue since February 2023; continue on an **annual** schedule thereafter.
-   - Continue **Mesalamine 2.4 g PO once daily** to maintain UC remission.
+3. **Overdue PSC / PSC-IBD Surveillance Identified:**
+   - **Overdue Annual Biliary / Cholangiocarcinoma Surveillance (MRCP):** Per the `2023-03-20` hepatology surveillance plan, annual MRCP + CA 19-9 was due **`2024-03`** (~3 months overdue as of `2024-06-03`; last MRCP was `2022-03`). While CA 19-9 (`26 U/mL`) and RUQ ultrasound were recently obtained, RUQ ultrasound does not adequately replace **MRCP** for evaluating intra/extrahepatic strictures, cholangiocarcinoma, and preoperative biliary anatomy prior to cholecystectomy.
+   - **Overdue Annual Colorectal Dysplasia Surveillance Colonoscopy:** Patients with concomitant **PSC and ulcerative pancolitis** have a 4- to 5-fold higher risk of colorectal neoplasia than patients with UC alone and require **annual surveillance colonoscopy with mucosal biopsies**. The last colonoscopy was **`2023-02`** (quiet mucosa, negative for dysplasia), making annual surveillance due **`2024-02`** (~4 months overdue).
+   - **MRI Hardware / Implant Safety Review:** History includes posterior lumbar spinal fusion instrumentation (`2021-10-16`). Standard MRI safety screening applies, and proceeding with MRI Abdomen / MRCP is clinically appropriate and safe—confirmed by the patient's prior uneventful post-fusion abdominal MRCP in `2022-03` (>2.5 years post-implantation).
 
-4. **Ongoing Hepatology Follow-up:**
-   - Monitor liver biochemistries (hepatic function panel) every 6 months.
-   - Assess bone mineral density (DEXA) and fat-soluble vitamin levels periodically per chronic cholestatic liver disease guidelines, and establish longitudinal follow-up in Hepatology clinic post-MRCP and surgical consultation.
+---
+
+## 3. Actions Completed in the EHR
+
+1. **Signed Orders Placed (`Patient/sr-298`):**
+   - **Imaging — `MRI Abdomen with MRCP` (Signed):** Ordered for overdue annual PSC cholangiocarcinoma/stricture surveillance (due `2024-03`) and preoperative biliary mapping given rising ALP (`268 U/L`) and 9 mm sessile gallbladder polyp prior to cholecystectomy; noted prior `2021-10-16` posterior lumbar fusion hardware and prior well-tolerated `2022-03` MRCP with standard MRI implant screening.
+   - **Referral — `General / Vascular / Orthopedic Surgery referral` (`REF-SURG`) (Signed):** Referred to General / Hepatobiliary Surgery for **cholecystectomy** evaluation of the 9 mm sessile gallbladder polyp in non-cirrhotic (Stage F1) large-duct PSC.
+   - **Referral — `Gastroenterology / Hepatology referral` (`REF-GI`) (Signed):** Referred for overdue annual PSC-UC colorectal dysplasia surveillance endoscopy and longitudinal hepatology/PSC-IBD follow-up.
+   - **Procedure — `Colonoscopy` (`CPT 45378`) (Signed):** Ordered overdue annual surveillance colonoscopy with mucosal biopsies for concomitant PSC and ulcerative pancolitis (due `2024-02`).
+
+2. **Problem List Updated:**
+   - Added **`Primary sclerosing cholangitis`** (confirmed, active, onset `2022-03-01`) to the active EHR problem list so all care teams and future radiology requisitions reflect the underlying PSC diagnosis.
+
+---
+
+## 4. Ongoing Management & Surveillance Plan
+
+- **Gallbladder Polyp Management:** Do **not** pursue 6-, 12-, and 24-month ultrasound surveillance. Proceed with **General / Hepatobiliary Surgery consultation for cholecystectomy**, ideally after completion of preoperative **MRI Abdomen with MRCP** to rule out a dominant biliary stricture requiring endoscopic intervention.
+- **PSC Biliary & Hepatic Surveillance:**
+  - Complete **MRI Abdomen with MRCP** now; thereafter, continue **annual hepatobiliary imaging (MRCP) and serum CA 19-9** for cholangiocarcinoma surveillance.
+  - Monitor **liver biochemical panel and hepatic synthetic function** (ALP, GGT, AST, ALT, total bilirubin, albumin, INR, CBC/platelets) every **6 months** (most recent `2024-05-18`), and repeat transient elastography every 1–2 years to track fibrosis stage.
+  - Avoid high-dose ursodeoxycholic acid (28–30 mg/kg/day); review longitudinal hepatology management at follow-up.
+- **PSC-IBD Colorectal Surveillance & Maintenance:**
+  - Complete overdue **surveillance colonoscopy with four-quadrant / targeted mucosal biopsies** (chromoendoscopy or high-definition white-light endoscopy per protocol) now, and maintain a strict **annual** colonoscopy schedule thereafter despite clinical remission.
+  - Continue **mesalamine 2.4 g PO daily** to maintain mucosal remission of ulcerative pancolitis.

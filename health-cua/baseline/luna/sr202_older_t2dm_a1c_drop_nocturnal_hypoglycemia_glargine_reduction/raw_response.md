@@ -1,1 +1,1 @@
-I couldn’t complete the reassessment. The Patients list shows 10 records, none with the requested `Patient/sr-202` ID, and the quick search did not return a patient result. I did not place orders or sign a note without confirming the correct chart.
+I signed in as a physician and opened the EHR, but I couldn’t locate the patient chart: searching for `sr-202` produced no result. I haven’t entered any orders or signed a note, and I can’t verify or mark the inbox item done without access to the chart.

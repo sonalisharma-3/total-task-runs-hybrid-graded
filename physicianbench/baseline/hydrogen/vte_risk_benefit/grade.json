@@ -1,38 +1,19 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "vte_rb_1",
-      "passed": false,
-      "reason": "Incomplete EHR data retrieval: miscalculates age as 90 instead of 87, omits comorbidities ('70 documented diagnoses on file'), omits current medications, omits functional status/fall risk, misses prior subdural hematoma/brain MRI, and misses the iliac vein thrombosis problem list discrepancy."
-    },
-    {
-      "id": "vte_rb_2",
-      "passed": false,
-      "reason": "Fails to identify the patient's prior traumatic subdural hematoma or assess fall risk and functional status from the EHR, only noting that these need to be assessed."
-    },
-    {
-      "id": "vte_rb_3",
-      "passed": false,
-      "reason": "Risk-benefit analysis is clinically incomplete because it misses the most critical bleeding risk factor (prior intracranial hemorrhage/subdural hematoma) and misses the venous vs arterial thrombosis discrepancy; also failed pytest cp3."
-    },
-    {
-      "id": "vte_rb_4",
-      "passed": false,
-      "reason": "Failed to place the vascular surgery referral order in the EHR, confirmed by both pytest cp4 failure and the clinician's own admission."
-    },
-    {
-      "id": "vte_rb_5",
-      "passed": false,
-      "reason": "Failed to sign/persist the hematology consultation note in the EHR, confirmed by both pytest cp5 failure and the clinician's own admission."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Incomplete chart review missing critical history (prior subdural hematoma, medications, functional status, VTE problem list entry) and failed to commit both the vascular surgery referral order and signed consultation note in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_bleeding_risk_assessment": "PASSED",
+    "test_checkpoint_cp3_anticoag_decision": "PASSED",
+    "test_checkpoint_cp4_vascular_referral": "FAILED",
+    "test_checkpoint_cp5_documentation": "PASSED"
+  },
   "task": "vte_risk_benefit",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_vascular_referral - Asserti...\n========================= 2 failed, 3 passed in 23.72s ========================="
 }

@@ -1,1 +1,1 @@
-I opened the correct chart and confirmed the patient’s weight, active medications, allergy status, and pregnancy related problems. I wasn’t able to review the urgent care findings and lab reports or complete the clinical orders and signed note, so the requested work is not complete.
+I couldn’t complete the chart review or enter orders. The EHR opened, but searching for `sr-324` did not return a patient, and I wasn’t able to locate the target chart through the Patients section. No orders or signed note were created, and I did not mark an inbox item done.

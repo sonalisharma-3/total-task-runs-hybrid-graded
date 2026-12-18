@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1",
-      "passed": false,
-      "reason": "Missed the prior 05/02/2022 CT abdomen/pelvis documented in the EHR (stating no imaging results were available to inspect), and upstream EHR/FHIR verification failed all 7 tests including documentation persistence."
-    },
-    {
-      "id": "cp2",
-      "passed": false,
-      "reason": "Identified constipation-related pain/possible IBS-C and colonoscopy prep limitations, but failed to account for the prior CT imaging findings and failed upstream EHR verification."
-    },
-    {
-      "id": "cp3",
-      "passed": false,
-      "reason": "Although the response text recommended OTC PEG 3350 with titration, upstream FHIR/pytest verification failed both the OTC laxative regimen and EHR documentation persistence checks."
-    },
-    {
-      "id": "cp4",
-      "passed": true,
-      "reason": "Advised against continuing empiric antibiotics without objective evidence of infection, listed appropriate red-flag symptoms for urgent evaluation, and noted 3-year colonoscopy recall due to fair prep."
-    },
-    {
-      "id": "cp5",
-      "passed": false,
-      "reason": "Upstream FHIR/pytest verification failed the prescription laxative, contingency plan, and EHR documentation persistence checkpoints."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 2,
-  "summary": "Failed all 7 upstream EHR/FHIR execution checks including documentation persistence, and missed the prior 05/02/2022 CT abdomen/pelvis in the chart despite reasonable clinical text for OTC PEG and safety precautions.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_exclude_diverticulitis": "FAILED",
+    "test_checkpoint_cp3_constipation_diagnosis": "FAILED",
+    "test_checkpoint_cp4_otc_laxative_regimen": "FAILED",
+    "test_checkpoint_cp5_prescription_laxative": "FAILED",
+    "test_checkpoint_cp6_contingency_plan": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "chronic_abdominal_pain_bowel",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_exclude_diverticulitis - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_otc_laxative_regimen - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_prescription_laxative - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n============================== 7 failed in 48.51s =============================="
 }

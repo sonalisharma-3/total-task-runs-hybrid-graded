@@ -1,3 +1,3 @@
-I couldn’t complete the clinical work because I couldn’t locate the requested patient in the EHR. The patient list returned no match for MRN `SYN-9411629`, and the global search returned no match for `sr-213`. The inbox folders I checked were empty.
+I signed in as Physician, but the requested e-consult wasn’t available in the inbox, and I couldn’t locate the patient by MRN in the chart search. I therefore couldn’t review the clinical history or safely place a medication order or sign an assessment.
 
-I didn’t place an order or sign a note because I couldn’t verify the patient’s chart or the rash history and prior treatments. Please check that the branch and patient identifiers are correct, then I can continue.
+The inbox’s “Follow-ups and requests” folder showed “Nothing here.” No orders or notes were entered, and there was no item to mark done.

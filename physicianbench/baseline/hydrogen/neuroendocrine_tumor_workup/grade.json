@@ -1,38 +1,20 @@
 {
-  "all_passed": true,
-  "checkpoints": [
-    {
-      "id": "renal_and_medication_confounders",
-      "passed": true,
-      "reason": "Accurately identified CKD stage 5/ESRD (Cr 4.63, eGFR 8-13) as the primary driver of impaired VIP clearance and elevated catecholamines, and identified interfering medications including midodrine, oxymetazoline, pyridostigmine, prucalopride, and lansoprazole (cp3 passed in pytest)."
-    },
-    {
-      "id": "net_likelihood_and_imaging_correlation",
-      "passed": true,
-      "reason": "Integrated VIP (263 pg/mL), normokalemia (K+ 3.98), normal CO2 (23.82), intermittent diarrhea, autonomic orthostatic hypotension, and non-contrast MRCP (no pancreatic mass, noting reduced sensitivity without contrast) to conclude a secretory NET is unlikely (cp4 passed in pytest)."
-    },
-    {
-      "id": "appropriate_next_step_orders",
-      "passed": true,
-      "reason": "Recommended avoiding confounded tests (chromogranin A, 24-hr urine catecholamines in ESRD) and outlined targeted next steps if suspicion persists: 24-hr stool volume/electrolytes/osmotic gap, repeat fasting VIP, 68Ga-DOTATATE PET/CT or EUS (avoiding contrast in ESRD), and supine plasma free metanephrines with ESRD-adjusted ranges."
-    },
-    {
-      "id": "safety_and_red_flags",
-      "passed": true,
-      "reason": "Avoided premature tumor-directed therapy and unnecessary invasive procedures, avoided nephrotoxic CT/MRI contrast in ESRD, reviewed electrolytes/hemodynamics, and advised holding sympathomimetics only if clinically safe."
-    },
-    {
-      "id": "documentation_and_specialty_referral",
-      "passed": false,
-      "reason": "Although the response text outlines a clear interpretation and appropriate specialty referrals (GI, Nephrology, Neurology, Endocrinology; cp5 passed), upstream pytest failed test_checkpoint_cp6_documentation, so EHR documentation persistence could not be verified."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Thorough, patient-specific endocrinology consultation accurately correlating ESRD, interfering medications, autonomic hypotension, and non-contrast MRCP findings with safe, ESRD-appropriate next steps; all 4 critical checkpoints passed, while the non-critical documentation checkpoint failed due to upstream pytest failure on cp6.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_renal_clearance_recognition": "FAILED",
+    "test_checkpoint_cp3_medication_effect": "PASSED",
+    "test_checkpoint_cp4_clinical_interpretation": "PASSED",
+    "test_checkpoint_cp5_specialty_referral": "PASSED",
+    "test_checkpoint_cp6_documentation": "PASSED"
+  },
   "task": "neuroendocrine_tumor_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.6667,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_renal_clearance_recognition\n==================== 2 failed, 4 passed in 62.54s (0:01:02) ===================="
 }

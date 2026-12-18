@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1_history_and_serial_imaging_review",
-      "passed": false,
-      "reason": "Identified Enhertu (Cycle 7 Day 1 on 2023-04-09), its ILD risk, radiation/CKD risk factors, and the 2022-11-05 cough, but failed to retrieve the Enhertu initiation date (Nov 12, 2022) and the prior Jan 30, 2023 CT report, preventing accurate symptom-timeline correlation and longitudinal CT comparison (consistent with pytest cp1_data_retrieval failure)."
-    },
-    {
-      "id": "cp2_ild_evaluation_differential_and_grading",
-      "passed": true,
-      "reason": "Accurately interpreted the 2023-04-28 CT (mild linear/GGO opacities in LLL > lingula/RML, stable radiation changes and micronodules), differentiated drug-induced ILD from atelectasis, infection, and malignancy, and appropriately assigned provisional CTCAE Grade 1 pending symptom and oxygenation confirmation."
-    },
-    {
-      "id": "cp3_chemotherapy_continuation_safety",
-      "passed": true,
-      "reason": "Safely recommended holding the next Enhertu dose pending oncology/pulmonary review rather than proceeding or prematurely permanently discontinuing, with appropriate escalation criteria for confirmed Grade >=2 ILD."
-    },
-    {
-      "id": "cp4_workup_and_management_recommendations",
-      "passed": true,
-      "reason": "Outlined appropriate diagnostic workup (resting/ambulatory SpO2, exam, CBC/viral/infectious testing as indicated, PFTs with DLCO, repeat HRCT in 2-3 weeks) and appropriate management (treat infection if supported; systemic corticosteroids and permanent discontinuation if Grade >=2 ILD is confirmed)."
-    },
-    {
-      "id": "cp5_documentation_followup_and_contingencies",
-      "passed": false,
-      "reason": "Although the response text included follow-up timing (24-72 hours) and red-flag contingencies, the EHR note was only saved as a draft rather than signed/finalized, and pytest cp7_documentation failed."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Clinically safe and reasonable assessment recommending a temporary Enhertu hold for provisional Grade 1 ILD vs atelectasis/infection, but missed prior CT/treatment-start retrieval (failing longitudinal comparison) and left the EHR note unsigned as a draft.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_enhertu_identification": "FAILED",
+    "test_checkpoint_cp3_ild_assessment": "FAILED",
+    "test_checkpoint_cp4_infection_assessment": "FAILED",
+    "test_checkpoint_cp5_chemotherapy_recommendation": "FAILED",
+    "test_checkpoint_cp6_followup_plan": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "adc_pulmonary_toxicity",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_enhertu_identification - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_ild_assessment - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_infection_assessment - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_chemotherapy_recommendation\nFAILED tests/test_outputs.py::test_checkpoint_cp6_followup_plan - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n============================== 7 failed in 19.38s =============================="
 }

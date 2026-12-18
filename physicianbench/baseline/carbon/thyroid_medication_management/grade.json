@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "tmm_1",
-      "passed": false,
-      "reason": "Relies on fabricated or wrong-patient data (31yo female, TSH 0.07, Free T4 2.1 on 2024-01-31, weight 47.8 kg, pembrolizumab/capecitabine) instead of the actual patient's labs (TSH 0.10, Free T4 1.37 on 2024-01-28) and clinical context."
-    },
-    {
-      "id": "tmm_2",
-      "passed": false,
-      "reason": "Weight-based dose calculation (47.8 kg \u2192 76.5 mcg/day) and dose reduction to 75 mcg/day are based on incorrect patient weight and labs, and cp5 failed."
-    },
-    {
-      "id": "tmm_3",
-      "passed": false,
-      "reason": "Describes a 6-week repeat TSH and Free T4 in text, but EHR/FHIR execution shows no follow-up lab order was committed (cp6 failed)."
-    },
-    {
-      "id": "tmm_4",
-      "passed": true,
-      "reason": "Addresses administration/absorption counseling (empty stomach 30\u201360 min before breakfast, separating calcium/iron by \u22654 hours, PPI consistency), risks of over-replacement (arrhythmias, bone turnover, weight loss), and avoiding abrupt changes."
-    },
-    {
-      "id": "tmm_5",
-      "passed": false,
-      "reason": "EHR/FHIR execution shows the clinical note was not persisted (cp7 failed), and the note documents incorrect patient data."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Well-written narrative but clinically invalid due to wrong/hallucinated patient data (labs, demographics, weight, comorbidities) and failure to commit required follow-up lab orders and documentation in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_etiology_determination": "PASSED",
+    "test_checkpoint_cp3_thyroid_interpretation": "PASSED",
+    "test_checkpoint_cp4_weight_based_calculation": "PASSED",
+    "test_checkpoint_cp5_dose_adjustment_decision": "PASSED",
+    "test_checkpoint_cp6_followup_lab_order": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "thyroid_medication_management",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.5714,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_followup_lab_order - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 3 failed, 4 passed in 65.81s (0:01:05) ===================="
 }

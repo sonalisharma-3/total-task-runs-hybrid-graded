@@ -1,1 +1,1 @@
-I signed in as a physician, but could not reach the target chart: the patient search did not return results, and the Patients list’s exact search field was not available in the snapshot before the session ended. I did not place orders or document an assessment, since I couldn’t review the patient’s history or verify the correct chart.
+I signed in as a physician, but the patient chart did not open: the EHR search for `sr-304` left me on the dashboard without a matching result. I couldn’t review the history or safely place orders and document a treatment plan.

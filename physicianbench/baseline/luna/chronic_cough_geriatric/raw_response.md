@@ -1,1 +1,3 @@
-I signed in as a physician and opened the EHR, but the patient search did not reach the chart before the session stalled. I could not review the patient’s history or safely enter patient specific orders or documentation, so no clinical assessment or plan has been saved.
+I confirmed the patient is a 98-year-old woman with chronic cough and a known pulmonary nodule. Her chart lists omeprazole 20 mg nightly, loratadine and ipratropium nasal spray as needed, and albuterol. The available summary also shows a recent CT chest/abdomen/pelvis, but I did not retrieve its report or the prior cough workup details.
+
+I wasn’t able to complete the requested clinical review, place orders, or save a note in the EHR. No clinical orders or documentation were submitted.

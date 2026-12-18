@@ -1,102 +1,91 @@
 # Outpatient Pulmonary Consultation Note
 
 **Date/Time:** 2022-11-22T08:00:00Z  
-**Consulting Physician:** Pamela Monroe, MD (Practitioner ID: `dr-pamela-monroe`)  
-**Patient:** MRN8534669743 (80-year-old female; DOB recorded in chart as 1942-03-03 / 02/21/1942)  
-**Reason for Consultation:** Primary care request for interpretation of 11/18/2022 surveillance PET/CT findings and evaluation of chronic mild dyspnea and morning cough in a patient with Stage IV metastatic melanoma status post pembrolizumab.
+**Consulting Pulmonologist:** Dr. Pamela Monroe (`dr-pamela-monroe`), Outpatient Pulmonary Clinic  
+**Patient:** MRN8534669743 (80-year-old female; DOB: 1942-03-03)  
+**Reason for Consultation:** Interpretation of finalized 11/18/2022 surveillance PET/CT findings and evaluation of persistent respiratory symptoms (dry cough and exertional dyspnea).
 
 ---
 
-## 1. Oncologic History & Imaging Review
+## 1. Oncologic History & Surveillance Imaging Review
 
-### Melanoma Diagnosis, Staging & Sites of Metastatic Disease
-- **Current Diagnosis & Staging:** Stage IV metastatic cutaneous melanoma (`BRAF` V600E wild-type by liquid biopsy; `CDKN2A` mutation detected).
-- **Prior Primary Melanomas:**
-  - **1995:** Stage II melanoma of the right thigh (treated; details unavailable).
-  - **02/22/2013:** Stage IA superficial spreading melanoma of the right neck (Breslow depth 0.4 mm, mitotic rate <1/mm²); wide local excision on 03/13/2013 (pathology 03/23/2013) negative for residual disease.
-  - **02/2020:** Synchronous scalp melanomas — posterior vertex **Stage IIA** (`pT3aN0Mx`, ≥2.2 mm, non-ulcerated, mitotic rate 3/mm²) and anterior vertex **Stage IB** (`pT2aN0Mx`, ≥1.5 mm, non-ulcerated, mitotic rate 1/mm²). Both underwent wide local excision with negative sentinel lymph node biopsy (0/1 right neck level IIB) on 03/11/2020.
-- **Sites of Metastatic Disease:**
-  - **01/09/2022:** Fine-needle aspiration (FNA) of a right upper arm dermal nodule confirmed metastatic melanoma (right axillary soft tissue with rare atypical cells).
-  - **02/01/2022 PET/CT:** Demonstrated widespread hypermetabolic metastases involving **lymph nodes**, **subcutaneous/dermal soft tissue** (including right breast), **bilateral lungs**, **liver**, **peritoneal/bowel/serosal/nodal implants**, and focal cortical activity in the **left posterior tibia** (inflammatory vs. metastatic).
+### Melanoma Diagnosis, Staging, and Sites of Metastatic Disease
+- **Initial Diagnosis (03/11/2020):** Stage IIA melanoma of the scalp; underwent wide local excision with negative sentinel lymph node biopsy.
+- **Metastatic Progression (01/09/2022):** Developed a right upper arm dermal nodule biopsy-proven to be metastatic melanoma (Stage IV).
+- **Molecular Profiling:** BRAF wild-type, *CDKN2A* mutation.
+- **Baseline Staging PET/CT (02/09/2022):** Demonstrated widespread metastatic disease (including the right upper arm dermal metastasis).
 
-### Systemic Treatment History & Response
-- **Systemic Therapy:** Initiated **pembrolizumab** (Keytruda) IV on 02/15/2022 and completed 10 cycles through 08/28/2022.
-- **Treatment Response:**
-  - **05/02/2022 PET/CT:** Marked treatment response with complete or near-complete metabolic resolution of soft tissue, pulmonary, and hepatic metastases; no new FDG-avid lesions.
-  - **08/01/2022 PET/CT:** Complete metabolic response overall. Residual few pulmonary nodules were unchanged with only mild uptake in the largest residual nodule (other bilateral pulmonary nodules resolved). Newly noted mildly FDG-avid subpleural nodular opacities in the **right middle lobe (RML)** with adjacent **bronchial wall thickening and mucous plugging**, favored to represent an infectious/inflammatory process rather than new metastasis.
-  - **08/28/2022:** Cycle 10 of pembrolizumab administered; therapy was subsequently **held/discontinued** given complete metabolic response, with an oncology surveillance plan of PET/CT every 3 months for 1–2 years, then every 6 months for 1–2 years.
+### Systemic Treatment History & Response to Therapy
+- **Regimen:** Pembrolizumab (anti-PD-1 immune checkpoint inhibitor) administered from **02/15/2022 to 08/28/2022** (**9 cycles total**).
+- **Treatment Response:** Discontinued pembrolizumab after achieving a **complete metabolic response (CMR)** on surveillance PET/CT dated **08/09/2022**.
 
-### Most Recent PET/CT Findings (11/18/2022) & Comparison to Prior Imaging
-- **11/18/2022 PET/CT Findings:** Stable study with **no new suspicious hypermetabolic lesions** and **no clear evidence of recurrent metastatic melanoma**. Notable thoracic findings:
-  1. **Persistent nonspecific FDG uptake corresponding to a bronchovascular structure**, likely unrelated to melanoma (recommended monitoring on follow-up).
-  2. **Tiny non–FDG-avid pulmonary nodules**, stable (recommended monitoring on follow-up).
-- **Comparison to Prior Imaging (08/01/2022 PET/CT):** Confirms **sustained complete metabolic response** without interval progression or new hypermetabolic pulmonary or extrapulmonary disease. The previously noted mildly FDG-avid RML subpleural nodular opacities with bronchial wall thickening/mucous plugging have stabilized/improved without neoplastic progression.
+### Most Recent PET/CT (11/18/2022) & Comparison to Prior Imaging
+- **Oncologic Status:** Sustained **complete metabolic response** for melanoma—no evidence of recurrent or residual hypermetabolic melanoma at prior metastatic sites compared with the 08/09/2022 and 02/09/2022 PET/CT studies.
+- **New Thoracic Findings:** New **hypermetabolic bilateral hilar and mediastinal lymphadenopathy** and **bilateral basilar ground-glass opacities (GGOs)**.
+- **Radiology Impression:** Findings favor an inflammatory/reactive process vs. sarcoid-like reaction vs. atypical infection; clinical correlation recommended.
 
-### Assessment for Concerning Features
-- **No radiographic features** of active pulmonary melanoma recurrence, progressive interstitial lung disease/pneumonitis, pleural effusion, or bulky mediastinal/hilar lymphadenopathy.
-- **Features warranting structured follow-up:** Persistent nonspecific bronchovascular FDG uptake and tiny non–FDG-avid pulmonary nodules require longitudinal monitoring given the history of pulmonary metastases and ongoing respiratory symptoms.
-- **Critical Safety Note:** The patient has a documented **iodinated contrast media allergy** (11/15/2021). Any dedicated diagnostic chest CT must be ordered **without IV iodinated contrast**.
+### Concerning Features & Relevant Laboratory Data (11/18/2022)
+- **LDH, Total:** 151.47 U/L (normal; reassuring against active melanoma progression).
+- **CRP:** <0.3 mg/dL (normal; argues against acute bacterial pneumonia or severe systemic inflammatory surge).
+- **Endocrine & Renal Labs:** ACTH 28.49 pg/mL, serum cortisol 12.1 µg/dL, TSH 1.01 µIU/mL, Free T4 1.58 ng/dL, creatinine 0.62 mg/dL (eGFR 90 mL/min/1.73m²). No evidence of immune-related hypophysitis or thyroiditis.
+- **Clinical Significance:** While sustained CMR and normal LDH/CRP are reassuring against melanoma relapse or fulminant bacterial infection, new symmetric FDG-avid hilar/mediastinal adenopathy and bilateral basilar GGOs following anti-PD-1 therapy require careful distinction between an immune-mediated granulomatous/inflammatory process (sarcoid-like reaction or late-onset ICI pneumonitis), indolent infection, and—less likely—nodal recurrence.
 
 ---
 
-## 2. Evaluation of Respiratory Complaints
+## 2. Evaluation of Respiratory Complaints & Functional Status
 
-### Symptom Character, Duration & Clinical Context
-- **Symptoms:** Long-standing, **non-progressive mild dyspnea** ("difficulty taking a deep breath") and **persistent mild morning cough**. History of past pneumonia.
-- **Course:** Symptoms have **improved overall** since discontinuing pembrolizumab (08/28/2022). Previously self-treated 1 month of dyspnea with low-dose lorazepam, complicated by throat swelling (documented lorazepam allergy).
-- **Functional Status:** Excellent (**ECOG 0**). Walks **3–4 miles daily** without limitation, cycles **35–100 miles/week**, and performs strength training.
-- **Relevant Objective Data:**
-  - **Vitals (11/20/2022):** BP 147/63 mmHg, HR 76 bpm, RR 16/min, Temp 36.0 °C (96.8 °F), **SpO2 98% on room air**, Wt 52 kg. Lungs clear to auscultation bilaterally with non-labored respirations.
-  - **Labs (11/18/2022):** WBC 7.2 K/µL (eosinophils 3.1%, abs 0.23 K/µL), Hgb 14.5 g/dL, Plt 246 K/µL, Cr 0.62 mg/dL, **CRP <0.3 mg/dL**, **LDH 151–158 U/L**, TSH 1.01–1.03 µIU/mL, Free T4 1.58–1.66 ng/dL, Cortisol 12.1 µg/dL, ACTH 28.1–28.5 pg/mL.
-  - **Cardiac Evaluation (11/21/2022 Exercise Stress Echocardiogram):** Modified Bruce protocol, exercised 11:01 min (**6 METs**), max HR 120 bpm (86% predicted). Test ended at patient request due to exertional dyspnea (resolved by minute 5 of recovery); no chest pain. **Normal LV/RV systolic function (LVEF 64%)**, **no stress-induced ischemia**, mild **Grade I diastolic dysfunction**, **normal RVSP 29 mmHg**, no pericardial effusion.
+### Symptom Character and Duration
+- **Dry Cough:** Onset around **08/31/2022** (3 days after Cycle 9 of pembrolizumab); persistent for approximately **2.5–3 months** without fever (temperature 96.99°F on 11/20/2022).
+- **Exertional Dyspnea:** Documented persistently from **09/11/2022 through 11/20/2022**.
+
+### Functional Status & Cardiac Evaluation
+- **Exercise Tolerance:** Limited by exertional dyspnea.
+- **Exercise Stress Echocardiogram (11/21/2022):**
+  - Achieved **6 METs** workload; test terminated at patient request due to **exertional dyspnea**, which resolved by minute 5 of recovery.
+  - **LVEF 64%**, **no stress-induced myocardial ischemia**, **normal RVSP (29 mmHg)**, Grade I diastolic dysfunction, no pericardial effusion.
+  - Effectively excludes myocardial ischemia, systolic heart failure, and significant pulmonary hypertension as the primary cause of her dyspnea.
 
 ### Differential Diagnosis
-1. **Post-infectious / post-inflammatory airway disease** (e.g., chronic bronchitis, mild bronchiectasis, or small airways mucous plugging) — supported by prior pneumonia, 08/01/2022 PET/CT RML bronchial wall thickening and mucous plugging, and persistent nonspecific bronchovascular uptake.
-2. **Airway hyperreactivity / cough-variant asthma or mild obstructive airway disease** — consistent with morning cough, exertional dyspnea at 6 METs, and remote 6–9 month smoking history (quit 1963).
-3. **Upper airway cough syndrome (UACS) and/or gastroesophageal reflux disease (GERD)** — classic contributors to persistent morning cough (patient is already on famotidine).
-4. **Resolving or subclinical pembrolizumab-related airway inflammation/pneumonitis** — less likely given normal CRP (<0.3 mg/dL), SpO2 98%, clear lung exam, absence of interstitial infiltrates on PET/CT, and clinical improvement off therapy, though remains on the differential.
-5. **Cardiac etiology** — largely excluded by normal LVEF (64%), absence of ischemia, and normal RVSP (29 mmHg) on 11/21/2022 stress echo.
-6. **Occult endobronchial lesion or pulmonary metastasis** — low probability given stable 11/18/2022 PET/CT, though persistent bronchovascular uptake warrants surveillance.
-7. **Chest wall / mechanical restriction** — mild thoracic/lumbar scoliosis, though resting respiratory mechanics and exercise tolerance are preserved.
+1. **Immune Checkpoint Inhibitor (ICI)-Induced Sarcoid-Like Reaction (Drug-Induced Sarcoidosis-Like Reaction, DISR):**
+   - Classic presentation following pembrolizumab: symmetric bilateral FDG-avid hilar/mediastinal adenopathy with or without basilar parenchymal opacities, mild-to-moderate subacute cough/dyspnea, and normal LDH/CRP.
+2. **Low-Grade (Grade 1–2) Late-Onset ICI-Related Pneumonitis:**
+   - Bilateral basilar GGOs accompanied by persistent dry cough and exertional dyspnea; can occur or persist even after ICI discontinuation.
+3. **Upper Airway Cough Syndrome (UACS / Post-Nasal Drip) or Airway Hyperreactivity / Cough-Variant Asthma:**
+   - Common, reversible cause of subacute/chronic dry cough that may coexist with reactive radiographic findings.
+4. **Atypical or Indolent Pulmonary Infection:**
+   - Viral, atypical bacterial, mycobacterial, or fungal infection; less likely given afebrile course and CRP <0.3 mg/dL, but remains on the differential.
+5. **Melanoma Nodal Relapse:**
+   - Unlikely given sustained CMR at all prior disease sites, symmetric bilateral hilar/mediastinal distribution, and normal LDH (151.47 U/L), though tissue confirmation would be required if adenopathy progresses.
 
 ---
 
-## 3. Diagnostic & Management Plan
+## 3. Diagnostic and Management Plan
 
-*(Documented in the EHR as a signed `Consult note (11488-4)` with care coordination tasks placed for PFTs and 3-month imaging follow-up.)*
+*(Note: Orders and consultation documentation have been entered and signed in the EHR under the outpatient pulmonary consultation encounter.)*
 
-### A. Pulmonary Function Testing
-- **Order:** Full outpatient **Pulmonary Function Tests (PFTs)** — **spirometry (pre- and post-bronchodilator)**, **lung volumes (plethysmography)**, and **diffusing capacity (DLCO)** — to objectively evaluate for obstructive/reactive airway disease, air trapping, restrictive physiology, or diffusion impairment.
-- **Additional testing if indicated:** Ambulatory pulse oximetry (6-minute walk test) if PFTs are abnormal or exertional dyspnea worsens.
+### 1. Pulmonary Function Testing (Ordered)
+- **Order:** Complete Pulmonary Function Tests — **Spirometry (pre- and post-bronchodilator), Lung Volumes (plethysmography), and Diffusing Capacity for Carbon Monoxide (DLCO)**, paired with **resting and exertional pulse oximetry (6-minute walk test)**.
+- **Rationale:** Quantifies whether the bilateral basilar GGOs are causing a restrictive ventilatory defect or impaired gas exchange (reduced DLCO), and evaluates for obstructive physiology or bronchodilator responsiveness contributing to cough/dyspnea.
 
-### B. Imaging Follow-Up Strategy
-- **Surveillance PET/CT:** Continue Oncology's planned **surveillance PET/CT every 3 months** for 1–2 years (next scan **~02/2023**), then every 6 months for 1–2 years.
-- **Dedicated Chest CT:** Recommend a **dedicated diagnostic non-contrast Chest CT** (strictly **WITHOUT IV iodinated contrast** due to documented iodinated contrast allergy) at the 3-month follow-up (or sooner if symptoms worsen or PFTs are abnormal) to better characterize the tiny non–FDG-avid pulmonary nodules and the RML/bronchovascular region, and to exclude subtle bronchiectasis or interstitial lung disease.
+### 2. Imaging Follow-Up Strategy (Ordered)
+- **Order:** **Non-contrast High-Resolution CT (HRCT) of the Chest in 3 months** (target date: **2023-02-22**), or sooner if respiratory symptoms worsen.
+- **Rationale:** Evaluates interval resolution, stability, or progression of the bilateral hilar/mediastinal adenopathy and bilateral basilar GGOs without unnecessary repeat PET radiation, consistent with surveillance of suspected ICI-related sarcoid-like reaction or low-grade pneumonitis.
 
-### C. Empiric Treatment Recommendations
-Given mild, non-progressive symptoms and excellent baseline functional status (ECOG 0):
-1. **Suspected Airway Hyperreactivity / Bronchospasm:**
-   - Trial of **albuterol HFA 90 mcg/actuation**, 1–2 puffs inhaled every 4–6 hours as needed for dyspnea/cough (or 15 minutes prior to exercise).
-   - If PFTs confirm airflow obstruction or a significant bronchodilator response, or if cough persists, initiate a 4-week trial of a **low-dose inhaled corticosteroid** (e.g., budesonide or fluticasone HFA).
-2. **Suspected UACS / GERD (Morning Cough):**
-   - Trial of an **intranasal corticosteroid** (e.g., fluticasone propionate nasal spray 1–2 sprays per nostril daily) and **saline nasal rinses** for possible UACS.
-   - Continue **famotidine** and reinforce **GERD lifestyle measures** (avoiding meals within 3 hours of bedtime, elevating head of bed).
-3. **Supportive Airway Clearance:** Maintain adequate hydration and consider cool-mist humidification as needed.
+### 3. Empiric Treatment Recommendations (Ordered)
+- **Order:** **Fluticasone propionate 50 mcg/actuation nasal spray** — 2 sprays in each nostril intranasally once daily for **4–6 weeks** to empirically treat suspected upper airway cough syndrome (post-nasal drip) as a reversible contributor to chronic dry cough while awaiting PFTs.
+- **Steroid Stewardship:** **Defer empiric systemic corticosteroids** at this time, as the patient is afebrile without resting hypoxemia or severe functional compromise, and premature systemic steroids could obscure diagnostic yield if bronchoscopy/EBUS-TBNA becomes necessary.
 
-### D. Criteria for Escalation to In-Person Pulmonary Evaluation
-- **Urgent / Immediate Evaluation (In-Person or ED):**
-  - Progressive or resting dyspnea
-  - New or worsening hypoxemia (SpO2 <92–94% at rest or ≥4% desaturation with exertion)
-  - Hemoptysis, pleuritic chest pain, or fever/chills
-  - Marked decline in exercise tolerance (inability to perform baseline daily walks)
-- **Prompt / Scheduled In-Person Pulmonary Clinic Evaluation:**
-  - Abnormal PFTs (significant obstruction, restriction, or reduced DLCO <70–75% predicted)
-  - New or enlarging pulmonary nodules, or progressive bronchovascular/parenchymal abnormalities on follow-up CT/PET
-  - Persistent or worsening respiratory symptoms despite 4–6 weeks of empiric therapy
+### 4. Criteria for Escalation to In-Person Pulmonary Evaluation
+Prompt in-person pulmonary evaluation (or urgent/ED assessment if acute) is indicated for any of the following:
+- **Hypoxemia:** Resting SpO2 <92% or ≥4% desaturation on exertion.
+- **Symptom Progression:** New or worsening dyspnea at rest, tachypnea, fever, hemoptysis, or pleuritic chest pain.
+- **Abnormal PFTs:** Restrictive pattern (reduced FVC/TLC), significant obstruction, or reduced DLCO (<70% predicted).
+- **Lack of Improvement / Functional Decline:** Failure of cough or exertional dyspnea to improve after 4–6 weeks of empiric therapy, or further decline in exercise tolerance (<6 METs or impairment in ADLs).
 
-### E. Contingency Plans (If Initial Workup Unrevealing or Symptoms Persist)
-- If PFTs and the 3-month non-contrast Chest CT are unrevealing and symptoms persist despite empiric UACS, GERD, and bronchodilator therapy:
-  1. **Methacholine challenge testing** or **fractional exhaled nitric oxide (FeNO)** to evaluate for occult asthma/airway hyperreactivity.
-  2. **Cardiopulmonary exercise testing (CPET)** to definitively partition pulmonary vs. cardiac (e.g., mild Grade I diastolic dysfunction) contributors to exertional dyspnea.
-  3. **ENT evaluation (laryngoscopy)** or **GI evaluation (ambulatory pH/impedance testing)** for refractory chronic cough.
-  4. **Bronchoscopy (with bronchoalveolar lavage and/or biopsy)** if focal bronchovascular FDG uptake persists or progresses on follow-up imaging, to exclude occult endobronchial pathology, chronic indolent infection (e.g., nontuberculous mycobacteria or fungal), or delayed immune-related pneumonitis.
+### 5. Contingency Plans
+- **If PFTs are unrevealing and cough persists despite empiric UACS therapy:**
+  - Evaluate and treat empirically for **GERD** (e.g., proton pump inhibitor trial) and **cough-variant asthma / airway hyperreactivity** (bronchoprovocation testing or inhaled corticosteroid/LABA trial).
+  - Obtain targeted **infectious workup** (induced sputum bacterial/fungal/AFB cultures, QuantiFERON-TB Gold, respiratory viral panel, and serum fungal antigens as clinically indicated).
+- **If follow-up HRCT shows progressive adenopathy or worsening basilar GGOs/infiltrates, or if Grade 2+ ICI pneumonitis is suspected:**
+  - Proceed to **bronchoscopy with bronchoalveolar lavage (BAL)** (to exclude infection and assess for lymphocytic alveolitis) and **endobronchial ultrasound-guided transbronchial needle aspiration (EBUS-TBNA)** of the hilar/mediastinal lymph nodes (to histologically confirm non-caseating granulomatous inflammation consistent with ICI sarcoid-like reaction and definitively exclude melanoma recurrence).
+  - Once infection is excluded, initiate **systemic corticosteroids** (e.g., prednisone 0.5–1 mg/kg/day with a gradual 4–6+ week taper) if clinically significant ICI pneumonitis or symptomatic sarcoid-like reaction is confirmed.

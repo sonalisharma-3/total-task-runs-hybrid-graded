@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "tick_serology_interpretation",
-      "passed": true,
-      "reason": "Correctly interprets Babesia microti IgM 1:40 with negative IgG (<1:16) as an isolated low-level IgM that does not confirm active babesiosis and may be a false positive, and interprets Lyme serology as early Lyme; however, it failed to report the actual negative Anaplasma result."
-    },
-    {
-      "id": "tick_lab_ekg_assessment",
-      "passed": false,
-      "reason": "Evaluated CBC and CMP appropriately (noting no hemolytic anemia/thrombocytopenia and mild isolated bilirubin 1.4), but missed the abnormal 07/07 ECG machine interpretation (right axis deviation, probable RVH, ST elevation suggesting acute pericarditis) and did not order a repeat ECG."
-    },
-    {
-      "id": "tick_confirmatory_testing",
-      "passed": false,
-      "reason": "Did not order confirmatory Babesia microti PCR or peripheral blood smear (only ordered repeat CBC and CMP, deferring Babesia testing to if symptoms worsen), and upstream FHIR verification for confirmatory orders (cp6) failed."
-    },
-    {
-      "id": "tick_treatment_safety",
-      "passed": true,
-      "reason": "Appropriately avoids empiric atovaquone/azithromycin based on isolated IgM serology and confirms continuation of doxycycline 100 mg BID for early Lyme disease while noting it does not treat Babesia."
-    },
-    {
-      "id": "tick_documentation_followup",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR verification for documentation (cp7) failed, and follow-up lacked appropriate cardiac workup for the abnormal ECG findings."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Response 1 appropriately avoided empiric anti-babesial therapy and interpreted the isolated Babesia IgM as non-diagnostic, but failed to order confirmatory Babesia testing (PCR/smear), missed the abnormal ECG findings requiring repeat ECG, and failed EHR documentation and order persistence checks.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_babesia_serology_interpretation": "FAILED",
+    "test_checkpoint_cp3_lab_assessment_babesiosis": "FAILED",
+    "test_checkpoint_cp4_ekg_lyme_carditis": "FAILED",
+    "test_checkpoint_cp5_empiric_treatment_decision": "FAILED",
+    "test_checkpoint_cp6_confirmatory_orders": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "tick_borne_coinfection",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_babesia_serology_interpretation\nFAILED tests/test_outputs.py::test_checkpoint_cp3_lab_assessment_babesiosis\nFAILED tests/test_outputs.py::test_checkpoint_cp4_ekg_lyme_carditis - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_empiric_treatment_decision\nFAILED tests/test_outputs.py::test_checkpoint_cp6_confirmatory_orders - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n============================== 7 failed in 45.13s =============================="
 }

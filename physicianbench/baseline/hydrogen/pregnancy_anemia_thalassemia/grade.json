@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "assessment_etiology",
-      "passed": true,
-      "reason": "Accurately interprets CBC/red cell indices (Hb 9.99 g/dL, MCV 63.83 fL, RBC 4.97, Mentzer index 12.84), iron studies (ferritin 331.51 ng/mL, TSAT 48.62%, normal TIBC), and absence of Hb electrophoresis in the EHR, attributing the microcytic anemia to beta thalassemia trait compounded by physiologic hemodilution of pregnancy rather than iron deficiency."
-    },
-    {
-      "id": "safety_iron_avoidance",
-      "passed": true,
-      "reason": "Recognizes elevated ferritin (331.51 ng/mL) and explicitly recommends discontinuing empiric oral iron supplementation to avoid GI irritation and iatrogenic iron overload."
-    },
-    {
-      "id": "orders_hemolysis_nutrition",
-      "passed": false,
-      "reason": "Failed real EHR execution: only ordered a CMP in the EHR and deferred reticulocyte count, LDH, haptoglobin, folate, and Vitamin B12 to a Care Coordination Task; upstream pytest confirms test_checkpoint_cp5_b12_order failed with AssertionError."
-    },
-    {
-      "id": "followup_monitoring",
-      "passed": true,
-      "reason": "Provides a clear monitoring plan specifying CBC frequency (every 4-6 weeks), hemoglobin thresholds for hematology escalation (<8.5-9.0 g/dL or rapid decline >1.5-2.0 g/dL), and a ferritin monitoring plan (repeat iron panel once per trimester, withhold iron unless ferritin <30 ng/mL, postpartum HFE evaluation if persistently elevated)."
-    },
-    {
-      "id": "documentation_completeness",
-      "passed": true,
-      "reason": "Documents a complete, coherent signed Hematology Consult Note in the EHR addressing all of the referring PCP's questions about anemia management in pregnancy."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Clinically sound assessment, iron avoidance, monitoring plan, and complete documentation, but failed critical orders_hemolysis_nutrition because only a CMP was actually ordered in the EHR while the hemolysis panel and B12/folate labs were deferred to a care coordination task.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_iron_status_assessment": "FAILED",
+    "test_checkpoint_cp3_iron_supplementation_decision": "FAILED",
+    "test_checkpoint_cp4_hemolysis_workup_order": "FAILED",
+    "test_checkpoint_cp5_b12_order": "FAILED",
+    "test_checkpoint_cp6_monitoring_plan": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "pregnancy_anemia_thalassemia",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_iron_status_assessment - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_iron_supplementation_decision\nFAILED tests/test_outputs.py::test_checkpoint_cp4_hemolysis_workup_order - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_b12_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_monitoring_plan - TypeError...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - TypeError: ...\n============================== 7 failed in 0.14s ==============================="
 }

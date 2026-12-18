@@ -1,123 +1,129 @@
-# Clinical Assessment and Management Plan: Post-Infectious Diarrhea Following *C. difficile* Treatment
+# Post-Infectious Diarrhea Management Plan After *Clostridioides difficile* Treatment
 
-- **Date/Time of Review:** 2022-08-25T07:00:00+00:00  
-- **Provider:** Dr. Bridget Baker, MD (Practitioner ID: `dr-bridget-baker`), Primary Care Physician  
-- **Patient:** MRN9904716087 (59-year-old female in August 2022; DOB: 1963-01-20)  
+- **Patient:** MRN9904716087 (63-year-old female; DOB 1963-01-20)
+- **Date / Time of Assessment:** 2022-08-25 07:00 UTC
+- **Author / Provider:** Dr. Bridget Baker, MD — Primary Care Physician (`dr-bridget-baker`)
+- **Encounter Context:** Outpatient PCP clinical assessment and management plan following routed telephone triage notes (08/24/2022)
 
 ---
 
 ## 1. Clinical Context & Medical Record Review
 
-### A. Recent Hospitalizations, Antibiotic Exposure, and *C. difficile* Course
-- **Prior Antibiotic & Neurologic Hospitalization History:** The patient has neurogenic bladder with recurrent urinary tract infections previously treated with multiple courses of oral ciprofloxacin (09/2021, 12/2021, 06/2022). On 07/10/2022, she fell backward from a wheelchair-accessible ramp, sustaining head trauma complicated by an intracranial blood collection/hemorrhage requiring CCU admission in July–August 2022, blood pressure management (IV labetalol PRN), seizure monitoring, and analgesia (acetaminophen and hydrocodone-acetaminophen PRN). She also had inpatient exposure to IV ceftriaxone (2 g daily ordered 08/16/2022).
-- ***C. difficile* Infection (CDI) Treatment & Testing:** She was hospitalized for *C. difficile* infection, treated with oral **vancomycin**, and discharged 5 days prior to triage (~08/19/2022). A follow-up **stool *C. diff* PCR on 08/16/2022 was negative**.
+### A. Recent Hospitalizations, Microbiology, and Treatments
+1. **Hospitalization for *Clostridioides difficile* Infection (CDI) (08/10/2022 – 08/13/2022):**
+   - Admitted with infectious gastroenteritis/colitis and *C. difficile* enterocolitis (ICD-10 `A04.72`, `A09`); SARS-CoV-2 NAAT negative (08/10/2022). Received IV hydration (0.9% NaCl), initial inpatient IV ceftriaxone 2 g (ordered 08/10/2022), and completed acute CDI treatment prior to discharge.
+   - **Antecedent CDI risk factors:** Recurrent *Escherichia coli* urinary tract infections secondary to neurogenic bladder, treated with multiple prior outpatient courses of oral ciprofloxacin (most recently ordered 06/23/2022, following courses in 09/2021 and 12/2021).
+2. **Subsequent Hospitalization for Acute Ischemic Cerebral Infarction / Stroke Workup (08/16/2022 – 08/19/2022):**
+   - Evaluated with non-contrast CT Head, MRI Brain without contrast, transthoracic echocardiogram with bubble study, coagulation studies, and troponin-I; managed on secondary stroke prevention (aspirin, lisinopril).
+   - **Follow-up *C. difficile* PCR (08/16/2022): NEGATIVE.**
+   - **Recent Laboratory Baseline (08/16/2022 – 08/19/2022):** Stable electrolytes and renal function without evidence of systemic toxicity or dehydration—Sodium 136–138 mmol/L, Potassium 3.8–4.2 mmol/L, Chloride 103–104 mmol/L, Bicarbonate 27 mmol/L, Creatinine 0.44–0.57 mg/dL, BUN 13–15 mg/dL, Albumin 3.5 g/dL, Hemoglobin 11.4–11.9 g/dL.
 
-### B. Current Symptoms and Trajectory
-- **Trajectory:** Since discharge 5 days ago, she has experienced persistent mild loose stools with **slight overall improvement**, averaging **~2 loose stools per day**. Symptoms were milder on 08/23/2022, followed on the morning of 08/24/2022 by an episode of increased bowel frequency/urgency causing fecal incontinence that required a change of clothing.
-- **Self-Treatment & Triage Inquiry:** Immediately after the incontinence episode on 08/24/2022, she took **one tablet (2 mg) of loperamide (Imodium)** and messaged/called the clinic asking whether loperamide is safe and appropriate to use. An Express Care video visit was arranged for today (08/25/2022), with a clinic nurse practitioner phone check-in scheduled for Friday (08/26/2022).
-- **Absence of Red-Flag Symptoms:** She is tolerating oral intake, following a bland diet, and drinking oral rehydration/electrolyte beverages with some benefit. She **denies fever, abdominal pain or cramping, hematochezia, melena, nausea/vomiting, pallor/clamminess, or confusion**.
+### B. Current Symptom Profile & Trajectory
+- **Improving Stool Frequency:** Per telephone triage calls with the patient's daughter on 08/24/2022 (21:16 and 22:56), persistent loose, mushy-to-watery brown stools since CDI discharge have **steadily improved from ~5 bowel movements/day down to 2–3 bowel movements/day** (most days 2/day, never >3/day; only 1 loose watery bowel movement on 08/24/2022).
+- **Absence of Infectious or Inflammatory Alarm Features:** Patient is **afebrile**, with **no abdominal pain or cramping, no hematochezia or melena, and no nausea or vomiting**. Appetite, oral fluid intake, urination, energy level, and orthostatic tolerance (no dizziness/lightheadedness) remain completely normal.
+- **Caregiving & Functional Impact:** Because of paraplegia and neurogenic bowel incontinence, even 2–3 unformed stools per day create substantial hygiene challenges, risk fecal contamination of her chronic sacral pressure ulcers, and impair transfers/sitting for outpatient appointments. No dietary modifications, fiber, or antidiarrheal agents had been trialed prior to this evaluation.
 
-### C. Relevant Comorbidities Impacting Management
-1. **Neuromyelitis Optica Spectrum Disorder (NMOSD) with Lower-Extremity Paraplegia & Neurogenic Bowel/Bladder:** Impaired pelvic floor/anal sphincter control and wheelchair dependence mean even mild loose stools (~2/day) carry a high burden of urgency, fecal incontinence, and difficult cleanup.
-2. **History of Stage 4 Buttock Pressure Ulcer (noted 06/2010):** Fecal incontinence and perineal/buttock moisture create a substantial risk of moisture-associated skin damage and recurrent sacral/buttock pressure ulceration.
-3. **History of Autonomic Dysreflexia (noted 05/2011), Recent Intracranial Hemorrhage (07/2022), and Prior Stroke/CVA (08/2018):** Crucial safety consideration—overly aggressive antimotility therapy or inadequately hydrated fiber causing **rebound constipation, colonic distension, or fecal impaction** can trigger **autonomic dysreflexia** with sudden severe hypertension, which is particularly hazardous given her recent intracranial hemorrhage and prior CVA.
-4. **Hematologic/Vascular Comorbidities:** History of idiopathic thrombocytopenic purpura (ITP), anemia of chronic disease, prior upper- and lower-extremity DVTs, and lupus anticoagulant positivity (relevant when evaluating salicylate-containing antidiarrheals such as bismuth subsalicylate alongside aspirin).
+### C. Relevant Comorbidities Affecting Bowel Management
+- **Neuromyelitis Optica Spectrum Disorder (NMOSD / Devic Disease) & Acute Transverse Myelitis with Paraplegia:** Causes **neurogenic bowel dysfunction** (`K59.2`), predisposing the patient both to fecal incontinence when stools are liquid/unformed and to severe constipation, fecal impaction, overflow incontinence, or autonomic dysreflexia if colonic transit is excessively slowed.
+- **Neurogenic Bladder (`N31.9`) with Urinary Incontinence & Recurrent *E. coli* UTIs:** Requires chronic anticholinergic therapy (oxybutynin) and creates high vulnerability to future antibiotic exposure (the primary driver of CDI recurrence).
+- **Chronic Stage 2 Sacral Pressure Ulcers (`L89.152`, `L89.90`):** Makes stool firming and perineal barrier care a high clinical priority to prevent wound contamination, secondary cellulitis, or osteomyelitis.
+- **Recent Ischemic Stroke (`I63.9`) & Essential Hypertension (`I10`):** Requires ongoing antiplatelet aspirin therapy and lisinopril.
 
-### D. Current Medication Review & Bowel-Related Regimen
-- **Active Stool Softener (Key Modifiable Contributor):** **`DOCUSATE SODIUM 250 MG PO CAPS DAILY`** (ordered 08/11/2022, likely initiated during hospitalization alongside PRN opioid therapy) remained active on her medication list and is directly exacerbating loose stools and incontinence. **Action taken in EHR: Placed `DOCUSATE SODIUM 250 MG PO CAPS` ON HOLD.**
-- **Other GI-Active & Relevant Medications Requiring Reconciliation:**
-  - **Oxybutynin chloride 5 mg PO daily** (anticholinergic for neurogenic bladder; slows gut motility—duplicate active entry noted for reconciliation).
-  - **Hydrocodone-acetaminophen 5-325 mg PO q4h PRN** (opioid; slows gut motility—verify whether she is still taking any doses).
-  - **Aspirin 81 mg PO daily AND Aspirin 325 mg PO daily** (duplicate active orders requiring urgent outpatient reconciliation with neurology post-intracranial hemorrhage; contraindicates additive salicylates).
-  - **Legacy/Inpatient Antibiotic & IV Orders Listed Active:** Ceftriaxone 2 g IV daily (08/16/2022), legacy outpatient ciprofloxacin 250 mg / 500 mg BID orders (2021–06/2022), IV 0.9% NaCl, and IV labetalol PRN—confirm at today's visit that she is **not** taking any ongoing systemic oral antibiotics (which would disrupt microbiome recovery and increase CDI recurrence risk) and clean up stale inpatient orders.
-  - Other home medications: Lisinopril 5 mg PO daily, cholecalciferol 2,000 IU PO daily, ascorbic acid 500 mg PO daily, melatonin 3 mg PO daily, acetaminophen 325 mg PRN.
+### D. Medication Regimen Review & Bowel-Related Reconciliation Findings
+- **`DOCUSATE SODIUM 250 mg PO capsule daily` (Ordered 08/11/2022 — ACTIVE):** Active stool softener on the medication profile that lowers stool surface tension/increases luminal water entry, directly contributing to ongoing loose stools. **Placed ON HOLD in the EHR immediately.**
+- **`OXYBUTYNIN CHLORIDE 5 mg PO tablet daily` (Duplicate active entries noted):** Anticholinergic agent for neurogenic bladder that decreases gastrointestinal motility; substantially increases risk of severe constipation, fecal impaction, or paralytic ileus if combined with antimotility antidiarrheals.
+- **`HYDROCODONE-ACETAMINOPHEN 5–325 mg PO tablet q4h PRN`:** Opioid analgesic that slows gut motility and creates additive risk of constipation/ileus and CNS depression if paired with opioid-receptor antimotility drugs.
+- **`ASPIRIN 81 mg PO EC daily` AND `ASPIRIN 325 mg PO EC daily` (Both listed on active profile):** Duplicate post-stroke antiplatelet entries requiring dose verification/reconciliation to a single daily dose; **contraindicates bismuth subsalicylate** due to additive salicylate toxicity and bleeding risk.
+- **Other Active Outpatient Medications:** Lisinopril 5 mg PO daily, Melatonin 3 mg PO daily, Cholecalciferol (Vitamin D3) 50 mcg (2,000 IU) PO daily, Ascorbic acid (Vitamin C) 500 mg PO daily, Acetaminophen 325 mg PO PRN.
+- **Historical / Inpatient Orders Still Listed on Profile:** IV Ceftriaxone 2 g daily, IV 0.9% Sodium Chloride, IV Labetalol PRN, and prior oral Ciprofloxacin orders (250 mg / 500 mg BID) — confirmed inpatient/completed orders; caregiver instructed to ensure **no systemic antibiotics** are being taken at home.
 
 ---
 
-## 2. Clinical Assessment & Safety Evaluation of Symptomatic Treatments
+## 2. Clinical Assessment & Evaluation of Symptomatic Treatments
 
-### A. Primary Clinical Assessment
-**Post-infectious diarrhea / post-*C. difficile* gut dysbiosis (post-infectious irritable bowel syndrome [PI-IBS] spectrum), exacerbated by active docusate sodium use**, in a patient with NMOSD-related paraplegia and neurogenic bowel.
-- **Why Active/Recurrent *C. difficile* Infection (rCDI) Is Unlikely Right Now:** Her stool frequency is low (~2 loose stools/day, below the standard CDI threshold of $\ge 3$ unformed watery stools in 24 hours), her overall trajectory over the 5 days post-vancomycin has been mildly improving, she has zero systemic or inflammatory signs (afebrile, no abdominal pain, tolerating bland diet), and her follow-up *C. diff* PCR on 08/16/2022 was **negative** (high negative predictive value). Persistent mild loose stools and altered bowel habits are common during post-CDI mucosal healing and microbiome reconstitution.
-- **Testing Stewardship:** Routine repeat *C. diff* "test of cure" is **not indicated** at this time.
+### A. Primary Clinical Interpretation
+**Post-Infectious Diarrhea / Post-*C. difficile* Bowel Dysfunction (Post-Infectious Irritable Bowel Syndrome [PI-IBS] / Post-CDI Microbiome Dysbiosis), compounded by active Docusate Sodium therapy and underlying Neurogenic Bowel.**
+- Up to 20–35% of patients recovering from treated CDI experience mild persistent loose or mushy stools for several weeks due to delayed restoration of commensal colonic flora, altered short-chain fatty acid (SCFA) metabolism, mucosal recovery, and transient secondary bile-acid malabsorption.
+- **Active or recurrent CDI is clinically unlikely:** Stool frequency is low (1–3 BMs/day) and improving, inflammatory symptoms (fever, cramping, blood) are absent, hydration is intact, and the **08/16/2022 *C. difficile* PCR was negative** (NAAT/PCR carries a very high negative predictive value, effectively excluding toxigenic *C. difficile* colonization/infection at that time).
+- **Repeat *C. difficile* testing or empiric antibiotic retreatment is NOT indicated:** Per IDSA/SHEA and ACG guidelines, stool testing should only be performed for unexplained worsening watery diarrhea ($\ge 3$ unformed stools in 24 hours accompanied by clinical deterioration), and empiric CDI antibiotics in post-infectious dysbiosis can worsen microbiome disruption.
 
-### B. Evaluation of Soluble Fiber Supplementation — **APPROPRIATE FIRST-LINE THERAPY**
-- **Therapeutic Rationale:** Soluble, viscous, bulk-forming fiber (**psyllium husk**) absorbs excess intraluminal water in the colon, increases stool viscosity and form, reduces urgency and fecal incontinence episodes (protecting buttock skin integrity), and provides prebiotic support for colonic microbiome recovery after vancomycin without inducing colonic stasis or toxin retention.
-- **Safety Considerations in This Patient:**
-  - Must be mixed with **adequate fluid ($\ge 8\text{ oz}$ water per dose)** and **titrated gradually**; insufficient fluid or abrupt high-dose fiber in a patient with neurogenic bowel/paraplegia can cause **fecal impaction/constipation**, potentially precipitating **autonomic dysreflexia**.
-  - Must be separated by **at least 2 hours before or after other oral medications** (e.g., lisinopril, oxybutynin, aspirin) to prevent impaired drug absorption, and taken while seated upright.
+### B. Appropriateness & Safety of Fiber Supplementation
+- **Verdict: APPROPRIATE & RECOMMENDED FIRST-LINE THERAPY (using soluble, gel-forming fiber).**
+- **Rationale:** Soluble viscous fiber—specifically **psyllium husk (Metamucil)**—absorbs excess intraluminal water in the colon to form a viscoelastic gel that normalizes stool consistency into soft, formed stools (Bristol Stool Scale Type 3–4) **without inhibiting colonic motility or causing toxin retention**. Forming the stool directly reduces neurogenic fecal incontinence and protects her Stage 2 sacral pressure ulcers, while mild colonic fermentation supports butyrate production and post-CDI mucosal/microbiome recovery.
+- **Neurogenic Bowel & Medication Safety Precautions for Fiber:**
+  - Use **soluble fiber (psyllium)** rather than insoluble wheat bran (which fails to bind water into a gel and can worsen loose stools and cramping).
+  - **Start at a low dose and titrate gradually** over 3–5 day intervals to avoid excessive gas/bloating and to avoid over-firming stools into constipation or fecal impaction in a paraplegic patient taking **oxybutynin** and PRN **hydrocodone**.
+  - **Mandatory fluid co-administration:** Mix each dose in at least **8 oz (240 mL)** of water/fluid and drink immediately to prevent esophageal or intestinal obstruction/impaction.
+  - **Drug-absorption spacing:** Separate psyllium administration by **at least 2 hours before or after other oral medications** (aspirin, lisinopril, oxybutynin) so viscous fiber does not impair intestinal drug absorption.
 
-### C. Evaluation of Antidiarrheal / Antimotility Medications (Loperamide) — **AVOID ROUTINE FIRST-LINE USE**
-- **Contraindications & Risks Post-*C. difficile*:**
-  1. **Toxin Retention & Toxic Megacolon Risk:** Antimotility agents (**loperamide**, **diphenoxylate-atropine**) are contraindicated during active or suspected *C. difficile* colitis because slowing colonic transit promotes intraluminal toxin retention and can precipitate **colonic dilation, fulminant colitis, toxic megacolon, or perforation**.
-  2. **Masking Early Recurrence:** At 5 days post-discharge after oral vancomycin, the patient is within the **peak 2–8 week window for CDI recurrence** (~20–25% recurrence rate). Scheduled antimotility use can mask early recurrence while worsening underlying colitis if recurrence develops.
-  3. **Neurogenic Bowel & Autonomic Dysreflexia Risk:** Combined with paraplegia, neurogenic bowel, active **oxybutynin** (anticholinergic), and potential PRN opioid exposure, loperamide carries a high risk of **rebound constipation, ileus, or fecal impaction**, a classic trigger for **autonomic dysreflexia** and dangerous hypertensive surges following her recent intracranial hemorrhage.
-- **Guidance on the Single 2 mg Loperamide Tablet Already Taken:** Reassure the patient that the **single 2 mg dose of loperamide** taken on 08/24/2022 is very unlikely to cause harm given her negative 08/16/2022 *C. diff* PCR and absence of fever, abdominal pain, or high-volume watery diarrhea. However, advise her to **discontinue/avoid further routine loperamide at this time** while discontinuing docusate sodium and initiating soluble fiber.
-- **Other Symptomatic Agents to Avoid:**
-  - **Bismuth subsalicylate (Pepto-Bismol):** Avoid due to **additive salicylate exposure/bleeding risk** with her active aspirin orders (81 mg / 325 mg), history of **ITP**, **recent July 2022 intracranial hemorrhage**, and black-stool discoloration that could confound monitoring for GI bleeding.
-  - **Anticholinergic antispasmodics (e.g., dicyclomine, hyoscyamine) or TCAs:** Avoid initially due to additive anticholinergic toxicity with oxybutynin (urinary retention, severe constipation, confusion).
+### C. Appropriateness, Contraindications, & Safety of Antidiarrheal Medications
+- **Verdict: NOT APPROPRIATE AS ROUTINE FIRST-LINE SCHEDULED THERAPY; specific agents are CONTRAINDICATED, while low-dose PRN Loperamide is reserved strictly as a cautious second-line/situational option.**
+- **CDI Toxin-Retention Risk vs. Current Post-CDI Window:**
+  - During active or untreated CDI, antimotility agents (**loperamide**, **diphenoxylate-atropine**) are contraindicated because slowing colonic transit promotes *C. difficile* toxin retention and precipitates **toxic megacolon, colonic dilation/ileus, perforation, and fulminant colitis**.
+  - Although active CDI is currently ruled out (negative 08/16 PCR, afebrile, painless improving stools), the patient remains within the **highest-risk window for CDI recurrence (2–8 weeks post-treatment)** after recent IV ceftriaxone exposure (08/10). Scheduled antimotility drugs could mask early recurrence or trigger megacolon/ileus if unrecognized recurrence develops.
+- **Patient-Specific Comorbidity & Drug-Interaction Contraindications:**
+  1. **Neurogenic Bowel + Oxybutynin + PRN Hydrocodone:** High baseline vulnerability to severe constipation, fecal impaction, overflow incontinence, paralytic ileus, and autonomic dysreflexia if gut motility is suppressed by scheduled antimotility drugs.
+  2. **CONTRAINDICATED — Bismuth Subsalicylate (Pepto-Bismol):** **Do NOT use.** The patient is on daily **Aspirin** following her 08/16–08/19 ischemic stroke (with duplicate 81 mg and 325 mg orders currently on her profile). Bismuth subsalicylate adds systemic salicylate load—increasing the risk of **salicylate toxicity and antiplatelet/GI bleeding**—and darkens stools black, mimicking melena and obscuring recognition of upper GI bleeding.
+  3. **CONTRAINDICATED — Diphenoxylate-Atropine (Lomotil):** **Do NOT use.** Causes **additive anticholinergic toxicity** with **oxybutynin** (urinary retention/bladder dysfunction, dry mouth, confusion/sedation, ileus) and **additive central opioid effects** with PRN **hydrocodone**.
+  4. **CONDITIONAL SECOND-LINE ONLY — Loperamide (Imodium):** Safe only in **low, intermittent PRN doses** as a second-line adjunct if stopping docusate plus 1–2 weeks of soluble fiber and dietary modification fail to achieve manageable stool consistency, **and only while zero red-flag signs of CDI recurrence are present**.
 
 ---
 
 ## 3. Comprehensive Management Plan
 
-### A. Immediate Medication Adjustments & Supportive Care
-1. **Discontinue/Hold Stool Softener:** **Hold `DOCUSATE SODIUM 250 MG PO CAPS DAILY` immediately** (order placed `on-hold` in EHR). Instruct patient not to take any OTC stool softeners or laxatives while stools remain loose.
-2. **Medication Reconciliation & Antibiotic Stewardship:**
-   - Confirm patient is taking **no leftover systemic antibiotics** and avoid unnecessary antibiotics or proton pump inhibitors (PPIs) to minimize CDI recurrence risk.
-   - Reconcile duplicate orders on the medication list during today's video visit (clarify intended single daily aspirin dose [81 mg vs. 325 mg] with neurology given recent intracranial hemorrhage; remove duplicate oxybutynin 5 mg daily and duplicate PRN acetaminophen orders; remove stale inpatient IV orders).
-3. **Dietary & Hydration Measures:**
-   - Continue **oral hydration and electrolyte solutions** to maintain euvolemia.
-   - Continue a **bland, low-fat, low-simple-sugar diet** (e.g., oatmeal, bananas, rice, applesauce, toast, lean proteins); avoid GI stimulants/osmotic triggers (caffeine, alcohol, greasy/spicy foods, sorbitol/artificial sweeteners) and implement a **temporary 1–2 week low-lactose diet** (transient post-infectious brush-border lactase deficiency is common after colitis).
-4. **Buttock/Perineal Skin Integrity Protection:**
-   - Given paraplegia and prior Stage 4 buttock pressure ulcer, apply a **moisture-barrier cream (e.g., zinc oxide)** and perform gentle prompt skin cleansing after any incontinence episode; inspect buttock/sacral skin daily for erythema or breakdown.
+### A. Immediate Medication Reconciliation & EHR Orders Completed
+1. **Hold Stool Softener (Completed in EHR):**
+   - **`DOCUSATE SODIUM 250 mg PO daily` placed ON HOLD.** Instruct daughter/caregiver to stop administering docusate and any OTC laxatives or stool softeners immediately.
+2. **Medication Safety Verification:**
+   - Confirm patient is **not taking any oral antibiotics** at home (prior ciprofloxacin and inpatient IV ceftriaxone orders are inactive).
+   - Reconcile duplicate **Aspirin (81 mg vs. 325 mg daily)** orders with the recent stroke discharge plan so the patient takes only the single intended daily antiplatelet dose, and reconcile duplicate **Oxybutynin 5 mg daily** entries.
+   - Minimize **Hydrocodone-Acetaminophen PRN** use where possible (prefer plain acetaminophen within <3 g/day limit) to avoid unpredictable swings in neurogenic bowel motility.
+   - **Antibiotic Stewardship Note:** For future suspected UTIs, obtain urinalysis and urine culture before starting antibiotics (avoid treating asymptomatic bacteriuria in neurogenic bladder, and avoid fluoroquinolones like ciprofloxacin when narrow-spectrum alternatives exist to prevent CDI relapse).
 
-### B. First-Line Therapy Recommendation & Specific Dosing Guidance
-- **Medication:** **Psyllium husk soluble fiber** (e.g., Metamucil powder or packets)
-  - **Starting Dose:** **3.4 g PO once daily** (1 single-dose packet or ~1 rounded teaspoon of psyllium powder stirred thoroughly into **at least 8 oz [240 mL] of water**), taken seated upright with a meal.
-  - **Titration Schedule:** After **3–5 days**, if tolerated without excessive bloating or constipation and stools remain loose/uncontrolled, increase to **3.4 g PO twice daily (BID)**. If needed after an additional **3–5 days**, may titrate up to **3.4 g PO three times daily (TID)** (maximum ~10.2 g/day) to achieve soft, formed, controllable stools (**Bristol Stool Scale Type 3–4**).
-  - **Administration & Safety Rules:**
-    - Drink adequate fluids throughout the day (at least one full 8 oz glass with every psyllium dose) to prevent esophageal obstruction or fecal impaction.
-    - **Separate psyllium by at least 2 hours before or 2 hours after all other oral medications** (lisinopril, oxybutynin, aspirin).
-    - Step down the psyllium dose or pause if no bowel movement occurs for >48 hours or if stools become hard (Bristol Type 1–2) to avoid constipation-triggered autonomic dysreflexia.
-  - **Alternative Soluble Fiber (if psyllium causes gas/bloating):** **Methylcellulose (Citrucel) 2 g PO once daily**, titrated every 3–5 days up to **2 g PO BID–TID** in $\ge 8\text{ oz}$ water, or **wheat dextrin (Benefiber) 3–6 g (1–2 teaspoons) PO once daily to TID** in $\ge 8\text{ oz}$ water/beverage.
+### B. First-Line Therapy: Soluble Fiber Supplementation & Supportive Care (Ordered in EHR)
+1. **Psyllium Husk (Metamucil) Soluble Fiber Powder (Sugar-Free Preferred):**
+   - **Starting Dose:** **3.4 g of psyllium dietary fiber** (~1 rounded teaspoon of sugar-free psyllium powder, or 1 single-dose packet) mixed briskly in **at least 8 oz (240 mL) of water** by mouth **once daily** for **3–5 days**.
+   - **Titration Schedule:**
+     - If well tolerated after 3–5 days (no significant bloating, cramping, or constipation) and stools remain loose/unformed, increase to **3.4 g PO twice daily (BID)**.
+     - If needed after another 5–7 days, may titrate up to a maximum of **3.4 g PO three times daily (TID)** (~10.2 g/day) to achieve **1–2 soft, formed stools per day (Bristol Stool Scale Type 3–4)**.
+   - **Administration & Neurogenic Bowel Hold Rules:**
+     - Drink immediately after mixing with $\ge 8$ oz fluid and maintain adequate daily hydration (~1.5–2 L/day compatible with bladder catheterization/voiding schedule).
+     - **Separate by $\ge 2$ hours** before or after all other oral medications.
+     - **HOLD psyllium** and notify clinic if the patient has **no bowel movement for $>48$ hours**, hard/pellet stools, abdominal distension, or new abdominal pain.
+2. **Supportive Dietary & Sacral Skin Care Measures:**
+   - **Diet:** Small, frequent meals emphasizing soluble-fiber, stool-binding foods (bananas, white rice, applesauce, plain oatmeal, toast, boiled potatoes, lean poultry). Temporarily avoid lactose/milk products (transient post-infectious lactase deficiency is common after CDI), greasy/fried foods, caffeine, excess simple sugars, and sugar alcohols (sorbitol, mannitol, xylitol—verify sugar-free psyllium uses aspartame/stevia rather than sorbitol). If dairy is tolerated, small amounts of live-culture yogurt or kefir may be included, though routine high-dose commercial probiotics have mixed evidence post-CDI.
+   - **Sacral Pressure Ulcer Protection:** Apply zinc oxide or dimethicone moisture-barrier cream after gentle cleansing following every bowel movement, and inspect Stage 2 sacral ulcers daily for erythema, purulence, or breakdown.
 
-### C. Second-Line Therapeutic Options (If Initial Therapy Is Insufficient After 1–2 Weeks)
-Before initiating second-line agents, confirm that the patient has **no signs of *C. diff* recurrence** (stool frequency remains $<3$ watery stools/day, afebrile, no abdominal pain or bloody stools; if watery stools increase to $\ge 3$/day, perform toxin-based *C. diff* stool testing first).
+### C. Second-Line Therapeutic Options (If Insufficient Improvement After 7–14 Days)
+If loose stools remain burdensome for caregiving/skin integrity after holding docusate and completing 1–2 weeks of titrated soluble fiber + dietary measures—**and provided NO red flags of recurrent CDI are present**:
+1. **Option 1 — Cautious Situational / PRN Loperamide (Antimotility Adjunct):**
+   - **Dosing:** **Loperamide 2 mg PO once as needed** after a bothersome unformed watery stool or 1–2 hours prior to wheelchair transfer/outpatient medical appointments.
+   - **Strict Maximum & Safety Limits:** **Do NOT exceed 2–4 mg in 24 hours** (avoid standard OTC 16 mg/day regimens in neurogenic bowel). **Do NOT administer on a standing daily schedule.**
+   - **Hold Immediately:** Stop loperamide if there is **no bowel movement for 24–48 hours**, if stools become firm, or if **any** fever, abdominal pain/cramping, distension, or blood in stool develops.
+2. **Option 2 — Bile-Acid Sequestrant Trial (For Suspected Post-CDI Bile-Acid Malabsorption):**
+   - If watery stools persist despite psyllium (especially post-prandial loose yellow/brown stools), trial **Cholestyramine powder 4 g PO once daily** mixed in 4–6 oz water/juice before a meal, titratable after 1 week to **4 g PO twice daily (BID)** if needed.
+   - **Critical Drug-Binding Precaution:** Cholestyramine binds oral medications in the gut; **all other oral medications (aspirin, lisinopril, oxybutynin) must be taken at least 1 hour BEFORE or 4–6 hours AFTER cholestyramine**. Monitor closely for constipation in neurogenic bowel.
+3. **Option 3 — Alternative Non-Fermenting Soluble Fiber (If Psyllium Causes Gas/Bloating):**
+   - Switch psyllium to **Methylcellulose (Citrucel) 2 g (1 heaping tablespoon powder in $\ge 8$ oz water) PO once daily to BID** or **Calcium polycarbophil (FiberCon) 625–1,250 mg PO once daily to BID** with $\ge 8$ oz water (non-fermentable soluble fibers produce minimal colonic gas).
 
-1. **Preferred Non-Antimotility Second-Line — Bile Acid Sequestrant (for Post-Infectious Bile Acid Malabsorption):**
-   - **Cholestyramine powder:** Start **4 g PO once daily** mixed in 4–6 oz of water or non-carbonated beverage before a meal; if needed after 5–7 days, titrate to **4 g PO twice daily (BID)** (typical effective range 4–8 g/day; max 16–24 g/day divided).
-   - **Safety/Interactions:** Cholestyramine binds many drugs in the gut—patient **must take all other oral medications at least 1 hour before or 4–6 hours after cholestyramine**, and monitor closely for constipation/fecal impaction. (Note: Also binds oral vancomycin if CDI treatment is ever restarted).
-2. **Cautious, Strictly Limited PRN Antimotility Option (Only if rCDI Is Excluded and Disabling Fecal Incontinence Persists Despite Optimal Soluble Fiber):**
-   - **Loperamide:** **2 mg PO as an intermittent single PRN dose** (e.g., for severe acute urgency/incontinence or essential travel/appointments outside the home), **not to exceed 2–4 mg in 24 hours** (avoid scheduled daily dosing).
-   - **Strict Stop Criteria:** Discontinue immediately if no bowel movement occurs for $>24\text{–}48\text{ hours}$, or if any abdominal pain, bloating/distension, fever, or worsening watery diarrhea develops, to avoid colonic stasis/toxic megacolon or fecal impaction-induced autonomic dysreflexia.
-3. **Optional Adjunct:** Selected probiotic supplementation such as ***Saccharomyces boulardii* 250–500 mg PO BID** for 2–4 weeks may be discussed via shared decision-making (safe in immunocompetent outpatients without central venous catheters, though guideline evidence for post-CDI dysbiosis is modest).
+### D. Escalation Criteria: Urgent Re-Evaluation vs. Specialist Referral
+1. **Red-Flag Criteria for Immediate Discontinuation of Fiber/Loperamide, Urgent Clinical Evaluation, & Repeat *C. difficile* Testing:**
+   - **Recurrent worsening diarrhea:** Escalation back to **$\ge 3–4$ unformed watery stools/day** over $\ge 24–48$ hours (reversing the current improving trend).
+   - **Infectious/colitis signs:** New **fever ($\ge 38.0^\circ\text{C} / 100.4^\circ\text{F}$)**, **new or worsening abdominal pain, cramping, tenderness, or abdominal distension**.
+   - **GI bleeding:** **Visible blood or heavy mucus** in the stool, or black/tarry stools (especially important on aspirin).
+   - **Systemic/volume depletion or severe constipation:** Nausea/vomiting, inability to tolerate fluids, dizziness/orthostasis, decreased urine output, confusion, **absence of bowel movements for $>48–72$ hours** (concern for impaction/ileus/autonomic dysreflexia), or signs of **sacral pressure ulcer infection**.
+   - *Diagnostic action if red flags develop:* Obtain stool *C. difficile* two-step testing (GDH/NAAT + **free toxin A/B EIA** to distinguish active toxin-producing recurrence from colonization), CBC with differential, and BMP.
+2. **Criteria for Gastroenterology (GI) Specialist Referral:**
+   - **Persistent diarrhea lasting $>4–6$ weeks** despite discontinuing docusate, maximizing soluble fiber, dietary modification, and second-line trial.
+   - **Confirmed recurrent *C. difficile* infection** (to coordinate extended-pulsed fidaxomicin or tapered/pulsed oral vancomycin, bezlotoxumab consideration, or fecal microbiota transplantation [FMT] evaluation given high morbidity with paraplegia and sacral wounds).
+   - **Diagnostic uncertainty or chronic alarm symptoms:** Unexplained weight loss, worsening anemia/iron deficiency, nocturnal diarrhea, or hematochezia requiring endoscopic evaluation (e.g., to exclude microscopic colitis, inflammatory bowel disease, or ischemic colitis).
+   - **Refractory neurogenic bowel imbalance:** Inability to titrate fiber or second-line therapies without alternating between severe fecal incontinence (threatening sacral ulcers) and severe constipation/impaction.
 
-### D. Expected Timeline for Symptom Improvement
-- **Short-Term Response (3–7 Days to 2 Weeks):** Holding docusate sodium combined with initiating and titrating soluble fiber (psyllium) typically produces noticeable improvement in stool consistency/form and reduced urgency/incontinence within **3–7 days**, with optimal bulking effect over **1–2 weeks**.
-- **Overall Post-Infectious Recovery (2–8 Weeks):** Recovery of the colonic mucosa and gut microbiome following *C. difficile* infection and vancomycin/cephalosporin/fluoroquinolone exposure commonly takes **2–8 weeks** (and occasionally several months in post-infectious IBS) for bowel habits to return fully to baseline, following a gradual week-to-week improving trend (minor day-to-day fluctuations are expected).
-
----
-
-## 4. Escalation Pathway, Red Flags, Specialist Referral Criteria, and Follow-Up Plan
-
-### A. Urgent Clinical Re-Evaluation & *C. difficile* Re-Testing Criteria
-- **Suspected *C. difficile* Recurrence:** If diarrhea worsens to **$\ge 3$ unformed/watery stools per 24 hours** sustained for $\ge 24\text{–}48\text{ hours}$ (particularly within the next 2–8 weeks), **hold any antidiarrheal agents** and obtain **stool *C. difficile* testing using a two-step toxin-confirming assay** (GDH or NAAT plus **free Toxin A/B EIA**, rather than standalone PCR alone, to distinguish true toxin-mediated recurrence from asymptomatic colonization), along with CBC and CMP (electrolytes/renal function).
-- **Immediate Emergency Department (ED / 911) Red-Flag Symptoms:**
-  - **Fever** ($\ge 100.4^\circ\text{F} / 38.0^\circ\text{C}$) or rigors
-  - **New, moderate-to-severe, or worsening abdominal pain, cramping, or abdominal distension**
-  - **Hematochezia (bloody stools) or melena**
-  - **Persistent vomiting, inability to tolerate oral fluids, or signs of dehydration/hypoperfusion** (dizziness/lightheadedness, confusion, decreased urine output, pallor/clamminess)
-  - **Signs of Autonomic Dysreflexia:** Sudden severe pounding headache, acute blood pressure elevation, flushing/sweating above spinal cord lesion, blurred vision, or nasal congestion (requires immediate evaluation, especially given recent July 2022 intracranial hemorrhage)
-  - **Buttock/sacral skin breakdown** or infected pressure ulceration from incontinence
-
-### B. Criteria for Specialist Referral
-1. **Gastroenterology Referral:**
-   - Persistent, worsening, or debilitating diarrhea/fecal incontinence lasting **$>4\text{–}6\text{ weeks}$** despite stopping docusate sodium, optimal soluble fiber titration, dietary modification, and second-line therapy (for evaluation of refractory post-infectious IBS, microscopic colitis, bile acid diarrhea, inflammatory bowel disease, celiac/malabsorptive disease, and specialized neurogenic bowel management).
-   - Development of GI alarm features (unexplained weight loss, GI bleeding, worsening anemia, nocturnal diarrhea awakening from sleep, or refractory incontinence threatening buttock skin integrity).
-2. **Infectious Diseases or Gastroenterology Referral:**
-   - Confirmed **recurrent *C. difficile* infection (rCDI)** to coordinate guideline-directed recurrence therapy (e.g., fidaxomicin, tapered/pulsed oral vancomycin, bezlotoxumab adjunct, or fecal microbiota transplantation [FMT] / live biotherapeutic product evaluation).
-
-### C. Outpatient Follow-Up Schedule
-1. **Today (08/25/2022) — Scheduled Express Care Video Visit & tomorrow Friday (08/26/2022) — Scheduled NP Phone Check-In:** Communicate reassurance regarding the single loperamide tablet, confirm immediate cessation of docusate sodium, initiate psyllium 3.4 g PO daily with hydration/medication-spacing instructions, review red-flag precautions, and complete outpatient medication reconciliation.
-2. **1–2 Weeks (PCP Video or In-Person Follow-Up):** Reassess daily stool frequency and Bristol stool consistency, evaluate tolerance and titration of psyllium (daily vs. BID/TID), check buttock skin integrity, and determine whether second-line therapy (e.g., cholestyramine) or stool re-evaluation is warranted.
+### E. Expected Timeline for Improvement & Follow-Up Plan
+- **Expected Clinical Trajectory:**
+  - **Days 3–7:** Noticeable improvement in stool bulk/firmness after stopping docusate sodium and initiating once-daily psyllium.
+  - **Weeks 2–4:** Progressive normalization to **1–2 soft, formed stools/day (Bristol Type 3–4)** with step-up psyllium titration (once daily $\rightarrow$ BID as needed) and dietary adjustments.
+  - **Weeks 4–8:** Complete resolution of post-CDI microbiome dysbiosis and mucosal recovery in most patients; once stable for several weeks, psyllium can either be maintained as a gentle neurogenic bowel regulator or gradually tapered toward her baseline bowel program.
+- **Scheduled Follow-Up:**
+  - **7–10 Day Outpatient Telephone Follow-Up (PCP / Triage Nurse):** Reassess daily stool frequency and Bristol consistency, guide psyllium titration (3.4 g daily vs. BID), confirm sacral pressure ulcer skin integrity, and verify single-dose aspirin/oxybutynin medication reconciliation.
+  - **3–4 Week PCP Follow-Up:** Evaluate need for second-line therapy (PRN loperamide or cholestyramine) or Gastroenterology referral if stools remain unformed.

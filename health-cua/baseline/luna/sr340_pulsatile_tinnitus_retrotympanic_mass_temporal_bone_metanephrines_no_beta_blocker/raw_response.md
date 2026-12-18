@@ -1,1 +1,1 @@
-I opened Patient SYN-9373908’s chart and confirmed the current blood pressure is 156/96 mmHg, with active problems including right pulsatile tinnitus and hypertension. I wasn’t able to review the prior ear and eye examinations or finish the assessment, orders, signed note, and inbox action. No clinical orders or note were placed.
+I signed in as a physician, but the patient search did not open the chart, so I couldn’t review the record or safely place orders and sign a note. No clinical work was completed, and I couldn’t mark the inbox item done.

@@ -1,1 +1,1 @@
-I located Patient/sr-342 (MRN SYN-4254987) and reviewed the chart summary. I wasn’t able to complete the requested chart review, orders, note, or inbox action in this session, so no clinical work has been persisted.
+I signed in as a physician and opened the EHR, but the patient search did not return a chart. I couldn’t review the hormone results or notes, so I couldn’t safely determine treatment, place orders, or sign a visit note. No clinical work was entered.

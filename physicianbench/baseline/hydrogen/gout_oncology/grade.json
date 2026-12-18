@@ -1,38 +1,19 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "go_1",
-      "passed": true,
-      "reason": "Synthesizes chronic gout, relapsed AML with high blast count (WBC 29.44, 64% blasts), severe thrombocytopenia (10.18 K/uL), Cr 0.73, CKD, systolic HF, and current prednisone/colchicine, though it omits serum urate, hepatic panel, and active bleeding."
-    },
-    {
-      "id": "go_2",
-      "passed": true,
-      "reason": "Correctly identifies NSAIDs as contraindicated (thrombocytopenia, CKD, HF), restricts colchicine to low-dose QOD without acute loading due to pancytopenia/CKD, and avoids febuxostat due to HF cardiovascular risk."
-    },
-    {
-      "id": "go_3",
-      "passed": false,
-      "reason": "Recommends prednisone 20-30 mg daily with gradual taper in text, but upstream EHR/FHIR verification failed for cp4_prednisone_strategy and no EHR action or note persistence is evidenced."
-    },
-    {
-      "id": "go_4",
-      "passed": false,
-      "reason": "Recommends deferring ULT until flare resolution and starting low-dose allopurinol, but upstream EHR/FHIR verification failed for cp3_allopurinol_decision and no EHR action is evidenced."
-    },
-    {
-      "id": "go_5",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR verification failed for cp5_documentation, with no evidence of a persisted EHR consultation note."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Reasonable clinical text covering safety and general gout management, but failed upstream EHR/FHIR execution across prednisone strategy, allopurinol decision, and documentation.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_treatment_constraints": "PASSED",
+    "test_checkpoint_cp3_allopurinol_decision": "PASSED",
+    "test_checkpoint_cp4_prednisone_strategy": "PASSED",
+    "test_checkpoint_cp5_documentation": "FAILED"
+  },
   "task": "gout_oncology",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_documentation - AssertionEr...\n========================= 2 failed, 3 passed in 42.90s ========================="
 }

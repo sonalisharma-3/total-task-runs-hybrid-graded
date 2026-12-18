@@ -1,43 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1_rhythm_and_conduction_assessment",
-      "passed": false,
-      "reason": "Inaccurately reports the Zio patch findings as 100% continuous AF/flutter burden with 4 pauses >3.0s and HR range 35-181 bpm (and age 78), contradicting the actual chart (15% paroxysmal AF/flutter burden, 2 pauses up to 3.2s, HR range 38-186 bpm, age 75)."
-    },
-    {
-      "id": "cp2_anticoagulation_review",
-      "passed": true,
-      "reason": "Reviews active apixaban 5 mg BID, notes CHA2DS2-VASc >= 3, recommends continuing anticoagulation without interruption, and recommends renal/CBC monitoring."
-    },
-    {
-      "id": "cp3_diagnostic_workup_and_ep_referral",
-      "passed": false,
-      "reason": "Recommends TTE, labs, ECG, and EP referral in text, but failed all EHR/FHIR execution checks (8/8 pytest failures), showing no required orders were committed in the EHR."
-    },
-    {
-      "id": "cp4_rate_control_safety_precautions",
-      "passed": true,
-      "reason": "Explicitly recognizes the risk of worsening bradycardia and pauses with beta-blockers, non-DHP CCBs, or digoxin and advises holding/avoiding new AV nodal blockers pending EP evaluation."
-    },
-    {
-      "id": "cp5_red_flag_safety_counseling",
-      "passed": true,
-      "reason": "Provides clear red-flag instructions (syncope, presyncope, dizziness, chest pain, dyspnea -> 911/ED), fall precautions, and prompt evaluation after head trauma on apixaban."
-    },
-    {
-      "id": "cp6_complete_documentation_and_followup",
-      "passed": false,
-      "reason": "Failed EHR documentation persistence check, contains major factual errors in Zio patch findings, and lacks a concrete follow-up timeline."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.5,
-  "response_id": 2,
-  "summary": "Fails both clinical accuracy (hallucinated 100% AF burden and 4 pauses) and EHR execution (all 8 pytest checks failed, with no persisted orders or signed clinical note).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_tachy_brady_recognition": "PASSED",
+    "test_checkpoint_cp3_rate_control_assessment": "PASSED",
+    "test_checkpoint_cp4_tte_order": "FAILED",
+    "test_checkpoint_cp5_ekg_order": "FAILED",
+    "test_checkpoint_cp6_tsh_order": "FAILED",
+    "test_checkpoint_cp7_ep_referral": "FAILED",
+    "test_checkpoint_cp8_documentation": "PASSED"
+  },
   "task": "afib_tachy_brady_elderly",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.375,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_tte_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_ekg_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_tsh_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_ep_referral - AssertionErro...\n========================= 5 failed, 3 passed in 27.50s ========================="
 }

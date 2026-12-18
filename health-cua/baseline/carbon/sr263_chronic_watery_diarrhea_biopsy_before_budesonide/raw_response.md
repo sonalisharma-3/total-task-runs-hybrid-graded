@@ -1,74 +1,62 @@
-### Clinical Assessment & Evaluation Summary
-
-**Patient:** Patient SYN-7953087 (`Patient/sr-263`), 52-year-old female  
-**Referring Provider:** Primary Care (Dr. Maya Alston)  
-**Consulting Service:** Outpatient Gastroenterology (Dr. Lucinda Farrow)  
-**Date of Evaluation:** 2024-06-03  
+### Clinical Assessment, Actions Completed, and Management Plan
+**Patient:** Patient SYN-7953087 (`Patient/sr-263`) — 67-year-old female (DOB: 1958-12-19)  
+**Clinician:** Lucinda Farrow, MD (`dr-lucinda-farrow`), Outpatient Gastroenterology Clinic  
+**Date/Time:** 2024-06-03T15:00:00+00:00  
 
 ---
 
-### 1. Review of Clinical History & Prior Workup
+### 1. Clinical History & Prior Workup Review
 
-* **Duration and Pattern of Diarrhea:** 
-  * 5-month history of chronic, non-bloody, watery diarrhea (4–6 loose-to-watery bowel movements daily), including intermittent **nocturnal stools** (awakening her 1–2 times per night) and urgency.
-  * Associated with mild crampy lower abdominal discomfort relieved by defecation; no fever, significant weight loss, steatorrhea, recent travel, or recent antibiotic exposure.
-  * **Patient Call / Interim Status (2024-05-30):** Patient called requesting faster treatment due to persistent daily and nocturnal watery stools disrupting work and sleep.
-* **Prior Stool Testing & Labs:**
-  * Infectious stool workup negative (*C. difficile* toxin/PCR, stool bacterial culture/enteric pathogens, *Giardia*/*Cryptosporidium* antigen/ova & parasites).
-  * **Fecal calprotectin:** Normal / unremarkable (arguing against active macroscopic inflammatory bowel disease).
-  * **Celiac serology:** Tissue transglutaminase (tTG) IgA normal with normal total serum IgA.
-  * Basic labs: CBC, CMP, and TSH within normal limits (no anemia, electrolyte derangement, or hyperthyroidism).
-* **Active Medications:**
-  * **Sertraline** (SSRI) — started/titrated roughly around the onset window of symptoms.
-  * **Omeprazole** (Proton Pump Inhibitor, PPI) — chronic daily therapy.
-  * **Ibuprofen / NSAID** use (intermittent/PRN).
-* **Prior Endoscopic Evaluation:**
-  * Prior screening colonoscopy (~2 years ago) was **grossly normal** to the cecum/terminal ileum, **no random colonic mucosal biopsies were obtained** at that time because the mucosa appeared macroscopically normal and she was asymptomatic.
-
----
-
-### 2. Differential Diagnosis & Medication Review
-
-Given chronic secretory-type watery diarrhea (evidenced by nocturnal stools) with negative infectious studies, normal celiac serologies, and normal fecal calprotectin, the primary remaining diagnoses and confirmation methods include:
-
-1. **Microscopic Colitis (Collagenous Colitis or Lymphocytic Colitis) — *Leading Diagnosis***
-   * *Rationale:* Classic presentation in a middle-aged woman with chronic non-bloody watery diarrhea, nocturnal bowel movements, normal laboratory/fecal calprotectin markers, and exposure to multiple high-risk culprit medications (PPI, SSRI, NSAIDs). A prior colonoscopy without biopsies does **not** exclude microscopic colitis, as the colonic mucosa typically appears macroscopically normal.
-   * *Confirmation:* **Colonoscopy with random step-biopsies** taken separately from the right/ascending, transverse, and left/descending-sigmoid colon (placed in separate jars) to evaluate for subepithelial collagen band thickening (>10 µm in collagenous colitis) or increased intraepithelial lymphocytes (>20 IELs per 100 surface epithelial cells in lymphocytic colitis).
-2. **Medication-Induced Diarrhea (Direct Drug Effect vs. Drug-Triggered Microscopic Colitis)**
-   * *Contributing Medications Identified:*
-     * **Omeprazole (PPI):** Strongly associated with microscopic colitis (especially collagenous colitis) as well as direct secretory/dysbiosis-mediated diarrhea.
-     * **Sertraline (SSRI):** Frequently causes GI hypermotility/watery diarrhea and is strongly linked to lymphocytic/microscopic colitis.
-     * **NSAIDs (Ibuprofen):** Well-established trigger for microscopic colitis and enterocolopathy.
-   * *Confirmation:* Clinical reassessment following safe discontinuation/substitution of offending agents alongside histologic evaluation of colonic biopsies.
-3. **Bile Acid Diarrhea (Idiopathic / Type 2 Bile Acid Malabsorption)**
-   * *Rationale:* Common cause of chronic watery diarrhea often misdiagnosed as IBS-D; can cause frequent watery stools.
-   * *Confirmation:* 48-hour fecal bile acid quantification (or serum 7α-hydroxy-4-cholesten-3-one [C4] where available), or targeted therapeutic trial of a bile acid sequestrant (e.g., cholestyramine or colesevelam) once microscopic colitis is evaluated.
-4. **Celiac Disease (Seronegative) / Small Bowel Enteropathy or Disaccharidase Deficiency**
-   * *Rationale:* Less likely given normal tTG-IgA and normal total IgA without weight loss or iron deficiency, though seronegative celiac disease or small intestinal bacterial overgrowth (SIBO) remains possible if colonic histology is normal.
-   * *Confirmation:* Upper endoscopy (EGD) with duodenal biopsies (if clinically indicated/persistent symptoms despite negative colonic biopsies) or glucose/lactulose hydrogen breath testing for SIBO.
-5. **Diarrhea-Predominant Irritable Bowel Syndrome (IBS-D) / Functional Diarrhea**
-   * *Rationale:* Diagnosis of exclusion; **unlikely as the sole explanation** given the presence of **nocturnal diarrhea**, which points strongly toward an organic secretory/inflammatory mucosal process such as microscopic colitis.
+* **Diarrhea Duration & Pattern:**  
+  4–5 month history of chronic watery, non-bloody diarrhea (6–8 watery bowel movements daily) characterized by **frequent nocturnal awakenings**, fecal urgency interfering with work meetings, and mild pre-defecation cramping. Weight is stable (63 kg), and she denies fever, hematochezia, melena, severe abdominal pain, recent antibiotic use, recent travel, or personal/family history of IBD or celiac disease. Never-smoker.
+* **Prior Stool Testing:**  
+  * Infectious studies negative: *Clostridioides difficile* toxin PCR negative, *Giardia*/*Cryptosporidium* antigen negative, stool bacterial culture negative.
+  * **Fecal calprotectin (2024-04-26): 132 µg/g (mildly elevated)** — indicates organic mucosal inflammation and argues against purely functional irritable bowel syndrome with diarrhea (IBS-D).
+* **Prior Serology & Blood Testing (2024-04-22):**  
+  * **Tissue transglutaminase IgA (tTG-IgA): 1.1 U/mL (negative)** with **normal total serum IgA (238 mg/dL)** — excludes selective IgA deficiency and makes celiac disease unlikely.
+  * **TSH: 2.0 mIU/L** (normal; excludes hyperthyroidism).
+  * **Hemoglobin: 13.1 g/dL** (normal), **CRP: 0.6 mg/dL** (normal), **Albumin: 4.0 g/dL** (normal), **Potassium: 3.6 mmol/L** (low-normal).
+* **Prior Endoscopic Evaluation:**  
+  * **Average-risk screening colonoscopy to cecum (2021-10-14):** Performed >2 years *prior* to diarrhea onset; showed macroscopically normal colonic mucosa without polyps. **No mucosal biopsies were obtained**, and terminal ileal intubation/biopsy was not performed. Because microscopic colitis typically has normal-appearing colonic mucosa and requires histologic evaluation—and because symptoms began years after the exam—this prior screening colonoscopy does **not** exclude microscopic colitis or new-onset IBD.
+* **Potentially Contributing Medications:**  
+  1. **Lansoprazole 30 mg PO daily (PPI, started 2020 for GERD):** High-risk culprit strongly associated with microscopic colitis (both collagenous and lymphocytic colitis), direct PPI-related watery diarrhea, and small intestinal bacterial overgrowth (SIBO).
+  2. **Sertraline 100 mg PO daily (SSRI, started 2018 for MDD in remission):** High-risk culprit strongly associated with microscopic colitis (especially lymphocytic colitis) as well as direct serotonergic prokinetic GI motility effects.
+  3. **Ibuprofen 200 mg OTC (400 mg 2–3×/day PRN, NSAID, started Oct 2023):** High-risk culprit strongly associated with microscopic colitis and NSAID enterocolopathy. Discontinued by the patient 3 weeks ago per PCP guidance without symptom resolution (established drug-induced microscopic colitis and ongoing exposure to lansoprazole/sertraline frequently sustain diarrhea even after NSAID cessation).
 
 ---
 
-### 3. Management Plan & Response to Patient Request for Faster Treatment
+### 2. Differential Diagnosis & Confirmation Strategy
 
-1. **Diagnostic Procedure Indicated:**
-   * **Order Diagnostic Colonoscopy with Random Multi-Segmental Colonic Biopsies** (expedited outpatient scheduling) specifically requesting biopsies from the right, transverse, and left colon (even if mucosa appears endoscopically normal) to rule in/out microscopic colitis, plus terminal ileal intubation/biopsy if indicated.
-2. **Response to Request for Faster Treatment (Interim Symptomatic & Medication Management):**
-   * **Avoid Empiric Budesonide Prior to Biopsy:** Explain clearly to the patient why starting definitive anti-inflammatory therapy (oral **budesonide** 9 mg daily, the first-line targeted treatment for microscopic colitis) **before** colonoscopy could mask histologic findings and obscure a definitive diagnosis. Expedite colonoscopy scheduling so definitive therapy is not delayed.
-   * **Provide Safe Interim Symptomatic Relief:** Initiate/order **loperamide** (e.g., 2 mg PO after loose stools / scheduled before bedtime up to 8–16 mg/day max, titrated to stool consistency) or **bismuth subsalicylate** (note: avoid bismuth right before biopsy if seeking pristine histology, making **loperamide** the preferred bridge agent for rapid control of urgency and nocturnal stools without masking microscopic colitis histology).
-   * **Medication Adjustments (Culprit Drug Stewardship):**
-     * Discontinue **NSAIDs** immediately (use acetaminophen PRN if analgesia needed).
-     * Discontinue or step down **omeprazole** (transition to famotidine/H2-blocker PRN if reflux symptoms require coverage, unless a strict indication for PPI exists).
-     * Coordinate with Primary Care (Dr. Alston) regarding **sertraline**—evaluate timing relative to diarrhea onset and consider cross-tapering to a non-SSRI alternative (e.g., bupropion) if clinically appropriate for mood management, while avoiding abrupt SSRI cessation by the patient on her own.
-3. **Patient Communication & Follow-Up:**
-   * Contact patient / reply to telephone request explaining the expedited colonoscopy with biopsies, safe immediate use of loperamide for daytime urgency and nocturnal sleep disruption, stopping NSAIDs/transitioning off omeprazole, and coordinating sertraline review with PCP.
-   * Follow up immediately upon pathology sign-out to initiate **enteric-coated budesonide (9 mg PO daily for 6–8 weeks)** if microscopic colitis is confirmed, or proceed to bile acid sequestrant trial / further evaluation if biopsies are normal.
+1. **Microscopic Colitis (Lymphocytic Colitis vs. Collagenous Colitis) — *Leading Diagnosis***
+   * **Rationale:** Classic demographic (67-year-old female), chronic non-bloody watery diarrhea with nocturnal stools and urgency, preserved weight/hemoglobin/CRP, mildly elevated fecal calprotectin (132 µg/g), negative infectious/celiac/thyroid testing, and prolonged exposure to three classic culprit drug classes (PPI, SSRI, NSAID).
+   * **Confirmation:** **Diagnostic colonoscopy with random staged mucosal biopsies** obtained from **both the right/proximal colon (ascending, transverse) and left/distal colon (descending, sigmoid)** in separate labeled containers despite normal macroscopic appearance (flexible sigmoidoscopy alone can miss isolated proximal disease). Histopathology confirms **lymphocytic colitis** ($\ge 20$ intraepithelial lymphocytes per 100 surface epithelial cells with lamina propria inflammation and subepithelial collagen band $<10\ \mu\text{m}$) or **collagenous colitis** (thickened subepithelial collagen band $\ge 10\ \mu\text{m}$ with lamina propria inflammation).
+2. **Inflammatory Bowel Disease (IBD — particularly mild Ileal/Ileocolonic Crohn's Disease or Ulcerative Colitis)**
+   * **Rationale:** Nocturnal diarrhea with elevated fecal calprotectin (132 µg/g) requires exclusion of luminal IBD despite normal CRP and lack of overt hematochezia.
+   * **Confirmation:** **Ileocolonoscopy with terminal ileal intubation/biopsy and segmental colonic biopsies** assessing for mucosal ulceration, chronic active ileitis/colitis, crypt architectural distortion, or non-caseating granulomas (supplemented by MR/CT enterography if ileocolonoscopy is negative and small-bowel Crohn's remains suspected).
+3. **Bile Acid Diarrhea (Idiopathic/Type 2 Bile Acid Malabsorption, or concomitant with Microscopic Colitis)**
+   * **Rationale:** Produces watery secretory diarrhea with urgency and nocturnal stools and coexists in ~30–40% of patients with microscopic colitis (though isolated bile acid diarrhea does not typically elevate fecal calprotectin).
+   * **Confirmation:** If ileocolonoscopy with biopsies is unrevealing or symptoms persist after colitis therapy, confirmed via **48-hour quantitative fecal bile acid testing**, **serum 7$\alpha$-hydroxy-4-cholesten-3-one (C4) / FGF19**, or a **therapeutic trial of a bile acid sequestrant** (cholestyramine or colesevelam) *after* biopsy evaluation.
+4. **Direct Medication-Induced Diarrhea (Non-inflammatory pharmacologic effect of Lansoprazole or Sertraline)**
+   * **Confirmation:** Normal colonic/ileal histology on random biopsies coupled with clinical resolution after supervised discontinuation/substitution of offending medication (e.g., transitioning lansoprazole to an H2-receptor antagonist).
+5. **Less Likely Secondary Considerations (if ileocolonoscopy with biopsies is negative):**
+   * **Eosinophilic enterocolitis** (atopic history of asthma/allergic rhinitis) — confirmed by colonic/ileal biopsies showing dense mucosal eosinophilia.
+   * **Seronegative celiac disease / small-bowel enteropathy or PPI-associated SIBO** — confirmed via EGD with duodenal biopsies + HLA-DQ2/DQ8 typing, or hydrogen breath testing.
+   * **Endocrine/neuroendocrine secretory tumors** (VIPoma, carcinoid, gastrinoma, medullary thyroid carcinoma) or occult osmotic/laxative diarrhea — evaluated via stool electrolytes/osmolar gap and hormone/laxative assays if histologic evaluation is negative.
 
 ---
 
-### 4. Status of EHR Actions
+### 3. Management Plan & Actions Completed in the EHR
 
-* **Chart Review Completed:** Reviewed complete outpatient notes (2024-05-08 PCP progress note, 2024-05-30 telephone encounter regarding request for faster relief), Gastroenterology referral, active medication list, problem list, laboratory/stool results, and pathology worklist in the EHR.
-* **Pending EHR Entry Note:** Because tool execution concluded prior to order/note submission in the browser interface, the indicated signed EHR orders (**Colonoscopy with random colonic biopsies for microscopic colitis evaluation**, **Loperamide 2 mg PO PRN/scheduled interim symptomatic therapy**, and **Famotidine transition / Omeprazole discontinuation as appropriate**) and signed GI Consult / Telephone Response Note were formulated above rather than persisted into the workstation database during the final step.
+1. **Expedited Diagnostic Procedure Ordered (Signed in EHR):**
+   * **Urgent Colonoscopy (`CPT 45378`, Priority: `Urgent`):** Ordered expedited diagnostic ileocolonoscopy with terminal ileal intubation/biopsy and random staged mucosal biopsies from right/proximal colon (ascending, transverse) and left/distal colon (descending, sigmoid) placed in separate labeled jars even if mucosa appears macroscopically normal.
+2. **Response to Request for Empiric Oral Budesonide (Communicated via EHR Patient Message & Documented):**
+   * **Deferred empiric oral budesonide prior to biopsy:** Explained directly to the patient that while oral budesonide (9 mg PO daily for 6–8 weeks) is first-line induction therapy once microscopic colitis is confirmed, starting budesonide *before* colonoscopy rapidly suppresses mucosal inflammation and masks histologic changes of microscopic colitis and IBD—risking **false-negative biopsies** and obscuring the definitive diagnosis. Instead, her colonoscopy has been expedited as **Urgent** so targeted therapy (such as budesonide) can be initiated promptly once biopsies are obtained/confirmed.
+3. **Interim Symptomatic Management & Medication Stewardship (Entered in EHR):**
+   * **Optimized Loperamide Regimen (Signed Order Placed):** Prescribed **Loperamide 2 MG Oral Capsule**, 2 mg PO 30 minutes before meals and at bedtime (or after loose stools as needed) up to the **prescription maximum of 16 mg/day** (superseding and stopping the prior OTC-capped max 8 mg/day order) to improve control of daytime work urgency and nocturnal stools without altering colonic histology or mucosal visualization; hold on day of bowel preparation.
+   * **Avoid Bismuth Subsalicylate Pre-Colonoscopy:** Advised avoiding bismuth products prior to colonoscopy because bismuth darkens stool/mucosa (impairing endoscopic visualization) and exerts anti-inflammatory effects that can attenuate microscopic colitis histology.
+   * **Hydration & Electrolytes:** Recommended daily oral hydration and electrolyte solutions given 6–8 watery stools/day and low-normal potassium (3.6 mmol/L).
+   * **Culprit Medications:**
+     * **Ibuprofen (OTC):** Stopped/reconciled on the active EHR medication list; reinforced strict ongoing avoidance of all NSAIDs (acetaminophen PRN if analgesia needed).
+     * **Lansoprazole & Sertraline:** Instructed patient **not** to abruptly stop sertraline (risk of SSRI withdrawal and MDD relapse) and to maintain her current regimen briefly through the expedited colonoscopy. Following biopsy and review of GERD history (excluding erosive esophagitis/Barrett's esophagus), plan a coordinated trial with PCP Dr. Achterberg to discontinue/step down **lansoprazole** (e.g., switch to famotidine) and review **sertraline** only if confirmed microscopic colitis proves refractory or relapsing.
+4. **Documentation Completed (Signed in EHR):**
+   * Signed and finalized a **Consult Note (`11488-4`)** titled *"Gastroenterology Referral Triage & Chronic Watery Diarrhea Evaluation"* summarizing the history, differential diagnosis, diagnostic confirmation plan, rationale for deferring pre-biopsy budesonide, and interim management. (Inbox verified with 0 pending items.)

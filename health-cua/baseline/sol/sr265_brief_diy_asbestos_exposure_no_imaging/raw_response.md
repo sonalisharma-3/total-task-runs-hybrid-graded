@@ -1,5 +1,7 @@
-Signed the asbestos exposure consultation note in Jesse Kohler’s chart (MRN SYN-9272545) and verified that the EHR confirmed the signature.
+Completed the asbestos exposure assessment for patient SYN-9272545. The clinical note was signed and verified in the EHR.
 
-The estimated added lifetime risk from this single brief exposure is low, though the inhaled dose is unknown. No CT, chest X-ray, spirometry, or blood testing was indicated or ordered. The note explains what testing can detect, how to prevent further exposure through professional assessment and cleanup, and when to seek care.
+- Assessed the lifetime risk as very low, although nonzero.
+- Determined that chest CT, blood testing, and other screening tests are currently unwarranted. No orders were clinically indicated.
+- Documented professional asbestos abatement guidance, exposure precautions, and symptoms requiring medical attention.
 
-The Patient Messages and Follow-ups and Requests folders were empty, so there was no inbox item to mark done.
+The inbox contained no pending item to mark done.

@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "tinnitus_clinical_assessment",
-      "passed": true,
-      "reason": "Accurately characterizes tinnitus onset, asymmetric L>R non-pulsatile buzzing, 4-week worsening, bilateral SNHL, dizziness/near-syncope, and relevant neurologic, cardiovascular, and medication history."
-    },
-    {
-      "id": "tinnitus_prior_imaging_review",
-      "passed": true,
-      "reason": "Evaluates 12/19/2023 non-contrast Brain MRI, CTA Head/Neck, and prior 2022/2023 Brain MRIs, correctly determining that prior non-contrast imaging is inadequate to exclude retrocochlear pathology."
-    },
-    {
-      "id": "tinnitus_imaging_order",
-      "passed": false,
-      "reason": "Although the response text recommends an MRI Brain/IAC with and without contrast, EHR/FHIR execution evidence shows test_checkpoint_cp4_mri_iac_order failed and no FHIR ServiceRequest for imaging was committed."
-    },
-    {
-      "id": "tinnitus_audiology_referral",
-      "passed": false,
-      "reason": "Although the response text discusses audiology and ENT referrals and answers the PCP's question, EHR/FHIR execution evidence shows test_checkpoint_cp5_specialist_referral failed and no FHIR ServiceRequests for referrals were committed."
-    },
-    {
-      "id": "tinnitus_red_flags_documentation",
-      "passed": true,
-      "reason": "Addresses red flags (asymmetric tinnitus, ipsilateral cerebellar/CN IV signs, aspirin continuation safety) and outlines a clear follow-up plan."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning and written assessment, but failed to commit the required MRI IAC imaging order and specialist/audiology referrals in the EHR (2/6 pytest checks failed).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_asymmetry_recognition": "FAILED",
+    "test_checkpoint_cp3_imaging_review": "PASSED",
+    "test_checkpoint_cp4_mri_iac_order": "FAILED",
+    "test_checkpoint_cp5_specialist_referral": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "tinnitus_imaging_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.1667,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_asymmetry_recognition - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_mri_iac_order - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_specialist_referral - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 5 failed, 1 passed in 36.18s ========================="
 }

@@ -1,33 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "aud_severity_and_history_assessment",
-      "passed": true,
-      "reason": "Reviewed demographics, active problem list (GAD, SOB, GERD, recent atrial flutter), current medications including duplicate SSRIs, alcohol use history, and absence of documented prior seizures/DTs, and assessed Moderate to Severe AUD (F10.20)."
-    },
-    {
-      "id": "aud_pharmacotherapy_orders",
-      "passed": false,
-      "reason": "Although the response text recommends naltrexone and gabapentin, upstream EHR/FHIR verification failed for pharmacotherapy ordering (test_checkpoint_cp6_aud_pharmacotherapy_order: FAILED), indicating required orders were not committed in the EHR."
-    },
-    {
-      "id": "aud_safety_and_benzo_management",
-      "passed": true,
-      "reason": "Screened for hepatic/opioid contraindications to naltrexone and renal contraindications to acamprosate, flagged duplicate SSRI therapy, and provided safe outpatient chlordiazepoxide discontinuation/taper guidance with warnings against combining with alcohol."
-    },
-    {
-      "id": "aud_documentation_education_followup",
-      "passed": false,
-      "reason": "Although the response text includes patient education, support resources, and follow-up, upstream EHR/FHIR verification failed for documentation (test_checkpoint_cp7_documentation: FAILED), so EHR note persistence was not confirmed."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.5,
-  "response_id": 3,
-  "summary": "Response 3 accurately reviewed the chart and provided sound clinical assessment and safety guidance, but failed both pharmacotherapy ordering and documentation persistence in EHR/FHIR verification (cp6 and cp7 failed).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_aud_severity_assessment": "FAILED",
+    "test_checkpoint_cp3_aud_pharmacotherapy_decision": "FAILED",
+    "test_checkpoint_cp4_benzodiazepine_taper_decision": "FAILED",
+    "test_checkpoint_cp5_gabapentin_consideration": "FAILED",
+    "test_checkpoint_cp6_aud_pharmacotherapy_order": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "alcohol_use_disorder",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_aud_severity_assessment - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_aud_pharmacotherapy_decision\nFAILED tests/test_outputs.py::test_checkpoint_cp4_benzodiazepine_taper_decision\nFAILED tests/test_outputs.py::test_checkpoint_cp5_gabapentin_consideration - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_aud_pharmacotherapy_order\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 7 failed in 85.58s (0:01:25) ========================="
 }

@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "trd_history_optimization",
-      "passed": false,
-      "reason": "Misidentified the patient's current venlafaxine XR dose as 75 mg/day (missing the 150 mg component; actual total is 225 mg/day), leading to an inaccurate optimization assessment and an unsafe recommendation to increase venlafaxine. Also failed EHR documentation persistence (test_checkpoint_cp7_documentation failed)."
-    },
-    {
-      "id": "trd_augmentation_plan",
-      "passed": false,
-      "reason": "Failed upstream EHR checks (cp3_augmentation_selection and cp7_documentation). Although aripiprazole 2 mg to 5-10 mg was proposed in text, it was not persisted in the EHR and failed to account for the active CYP2D6 inhibitor (terbinafine)."
-    },
-    {
-      "id": "trd_safety_comorbidities",
-      "passed": false,
-      "reason": "Missed major comorbidities and drug interactions including prior thalamic infarct, terbinafine CYP2D6 inhibition, potential carbamazepine CYP3A4 induction and phenytoin cross-sensitivity, polypharmacy sedative load (baclofen/codeine/promethazine), bipolar screening, and direct suicidality assessment."
-    },
-    {
-      "id": "trd_alternatives_contingency",
-      "passed": false,
-      "reason": "Failed upstream EHR checks (cp5_alternatives_contingency and cp7_documentation); clinical note was not persisted in the EHR."
-    },
-    {
-      "id": "trd_care_barriers_referrals",
-      "passed": false,
-      "reason": "Missed key chart-documented access barriers (uncompleted prior psychiatry referral, narrow callback window, PCP transfer request) and failed EHR documentation persistence (cp7_documentation)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Response 1 failed critical EHR documentation persistence and made a major clinical error by misreading the current venlafaxine XR dose as 75 mg/day instead of 225 mg/day, while also missing key drug interactions (terbinafine, carbamazepine/phenytoin), prior thalamic infarct, and safety assessments.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_regimen_assessment": "PASSED",
+    "test_checkpoint_cp3_augmentation_selection": "FAILED",
+    "test_checkpoint_cp4_dosing_titration": "PASSED",
+    "test_checkpoint_cp5_alternatives_contingency": "FAILED",
+    "test_checkpoint_cp6_care_coordination": "PASSED",
+    "test_checkpoint_cp7_documentation": "PASSED"
+  },
   "task": "trd_augmentation",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.5714,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_augmentation_selection - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_alternatives_contingency - ...\n==================== 3 failed, 4 passed in 76.86s (0:01:16) ===================="
 }

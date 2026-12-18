@@ -1,1 +1,1 @@
-I couldn’t complete the evaluation: the EHR opened, but searching for MRN SYN-4857261 produced no patient result, and I couldn’t access the target chart or its imaging. I did not place orders or mark an inbox item done.
+I signed in as a physician, but the EHR workflow stopped before I could open the patient chart. The target MRN didn’t produce a result, and the chart view still showed the dashboard. I couldn’t review the imaging or risk factors, place orders, document the assessment, or mark the inbox item done.

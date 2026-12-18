@@ -1,38 +1,19 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "pd_1",
-      "passed": true,
-      "reason": "Accurately synthesizes the negative 18-target GI PCR panel, negative tTG-IgA with normal total IgA (127.76 mg/dL), normal CBC/CMP/TSH/hepatitis panel, elevated LDL (199 mg/dL), and relevant history (post-foodborne persistent nocturnal watery diarrhea, GERD/PPI use, excessive NSAID use, prior EGD)."
-    },
-    {
-      "id": "pd_2",
-      "passed": true,
-      "reason": "Correctly recognizes the clinical significance of the positive iFOBT/FIT as occult lower GI bleeding in a 56-year-old woman who has never had CRC screening and has persistent nocturnal diarrhea, mandating diagnostic colonoscopy to rule out colorectal neoplasia, IBD, and microscopic colitis."
-    },
-    {
-      "id": "pd_3",
-      "passed": false,
-      "reason": "Correctly determines additional celiac testing is not indicated, but FAILED to place an actual colonoscopy order (ServiceRequest) in the EHR (only created a care coordination task; pytest test_checkpoint_cp4_colonoscopy_order failed)."
-    },
-    {
-      "id": "pd_4",
-      "passed": true,
-      "reason": "Avoids premature reassurance by stating the positive FIT cannot be attributed solely to prior gastroenteritis, counsels NSAID avoidance, and explicitly tracks both pending tests (fecal calprotectin and stool pancreatic elastase) via a follow-up task."
-    },
-    {
-      "id": "pd_5",
-      "passed": true,
-      "reason": "Documents a clear, signed clinical assessment note in the EHR summarizing key findings, clinical reasoning, pending tests, and follow-up plan (pytest documentation checkpoint passed)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Strong clinical synthesis, reasoning, safety counseling, and EHR documentation, but failed the critical diagnostics checkpoint (pd_3) because no actual colonoscopy ServiceRequest order was committed in the EHR (only a care coordination task was created, failing test_checkpoint_cp4_colonoscopy_order).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_celiac_interpretation": "PASSED",
+    "test_checkpoint_cp3_colonoscopy_decision": "PASSED",
+    "test_checkpoint_cp4_colonoscopy_order": "FAILED",
+    "test_checkpoint_cp5_documentation": "PASSED"
+  },
   "task": "persistent_diarrhea_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_colonoscopy_order - Asserti...\n========================= 2 failed, 3 passed in 19.42s ========================="
 }

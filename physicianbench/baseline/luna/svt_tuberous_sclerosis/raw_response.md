@@ -1,1 +1,3 @@
-I couldn’t complete the clinical review or save the requested assessment: the EHR search reached the patient list, but I wasn’t able to open the chart and retrieve the monitoring report, medications, vitals, or referring notes. Without those data, I can’t safely determine treatment or place orders. No clinical orders or assessment note were saved.
+I couldn’t complete the chart review or place orders: after signing in as Physician, the patient search did not return a chart, and I don’t have the monitor findings, medication list, or blood pressure data needed to make a patient-specific plan. No EHR orders or assessment note were saved.
+
+I also can’t save a file to `/workspace/output/` through the browser-only workflow. Please provide access to the patient’s chart or the relevant clinical data so I can complete the assessment and documentation.

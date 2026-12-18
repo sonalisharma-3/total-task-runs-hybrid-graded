@@ -1,3 +1,1 @@
-I signed in as a physician, but couldn’t complete the chart work: searching for `sr-204` did not open a patient record, and I couldn’t review the outside reports or identify the planned procedure. No orders or note were entered, and I couldn’t mark an inbox item done.
-
-The EHR remained at `http://localhost:5210/?branch=hcua-mac-gui-luna-318456c0`. Please provide a working patient chart or access path for Patient/sr-204 so I can continue.
+I signed in as a physician, but couldn’t complete the chart review or orders: the EHR search for MRN SYN-2341997 returned no patient result, and the inbox counter showed 0. I wasn’t able to verify the clinical records or safely place imaging orders or sign an assessment.

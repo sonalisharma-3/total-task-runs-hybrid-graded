@@ -1,1 +1,1 @@
-I couldn’t complete the chart review or enter orders: the Patients list showed 10 unrelated records, and I wasn’t able to locate `Patient/sr-327`. No clinical orders or signed note were created, and I did not mark an inbox item done.
+I signed in as a physician, but I couldn’t locate or open Patient/sr-327: the patient search returned no visible result. I therefore couldn’t review the chart, assess the documented risks, or safely place orders or sign a note. No clinical work was entered, and I couldn’t mark the inbox item done.

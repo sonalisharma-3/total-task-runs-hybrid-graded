@@ -1,3 +1,1 @@
-I signed in as a physician, but the EHR search for `sr-247` returned no patient result, so I couldn’t review the substance-use history or safely place orders. No orders or note were entered, and I couldn’t mark the inbox item done. The page remained on the requested branch.
-
-Please check that `Patient/sr-247` is the correct patient identifier in this branch, or provide the patient’s MRN so I can continue.
+I couldn’t complete the treatment plan because the chart search did not open a patient record, so I could not review the substance use history, drug screen, or liver and kidney function needed to choose safe treatment. No orders or note were entered, and I did not mark the inbox item done.

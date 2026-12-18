@@ -1,1 +1,1 @@
-I signed in as physician and opened the EHR, but the patient search did not return results for `sr-312`. I could not review the chart or safely determine the diagnosis and dose, so I did not place orders or sign a note, and I could not mark the inbox item done.
+I signed in as a physician, but couldn’t locate Patient/sr-312: the chart search showed no matching result. I wasn’t able to review the clinical data or safely determine the diagnosis, dose, or orders, so I haven’t placed orders or documented an assessment. The inbox item also remains unfinished.

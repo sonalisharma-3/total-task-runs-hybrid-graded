@@ -1,1 +1,1 @@
-I signed in as a physician, but couldn’t complete the chart review: the Patients list shows records with SYN MRNs, and the exact search field for patient ID `sr-203` didn’t return a result. I wasn’t able to verify the target patient or their clinical history, so I didn’t place orders or sign an assessment.
+I signed in as a physician, but the patient search did not return a chart, so I couldn’t review the clinical history or enter orders and a signed note. No clinical work has been persisted.

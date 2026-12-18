@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "snri_1",
-      "passed": false,
-      "reason": "Fabricated the patient's clinical history (described venlafaxine ER 150 mg, hypertension, migraines/sumatriptan, GERD/omeprazole, and prior escitalopram/buspirone trials instead of the actual patient's desvenlafaxine ER 25 mg, fatigue, vitamin D deficiency, and hand eczema)."
-    },
-    {
-      "id": "snri_2",
-      "passed": false,
-      "reason": "Failed EHR execution (test_checkpoint_cp4_antidepressant_order failed; no SSRI order committed in FHIR) and provided a cross-titration schedule for the wrong SNRI (venlafaxine 150 mg instead of desvenlafaxine 25 mg)."
-    },
-    {
-      "id": "snri_3",
-      "passed": false,
-      "reason": "Safety and interaction analysis is based on fabricated medications/comorbidities (sumatriptan, omeprazole, hypertension) rather than the actual patient's chart, and the response is truncated mid-sentence."
-    },
-    {
-      "id": "snri_4",
-      "passed": false,
-      "reason": "Response truncated before providing a contingency plan or escalation criteria, and failed test_checkpoint_cp5_contingency_plan."
-    },
-    {
-      "id": "snri_5",
-      "passed": false,
-      "reason": "Failed EHR documentation (test_checkpoint_cp6_documentation failed), truncated response, and based on fabricated chart data."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Failed all checkpoints: fabricated the patient's medication history and comorbidities, truncated mid-response without a contingency plan, and failed all 6 EHR/FHIR execution checks including medication ordering and documentation.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_current_regimen_assessment": "FAILED",
+    "test_checkpoint_cp3_cross_titration_plan": "PASSED",
+    "test_checkpoint_cp4_antidepressant_order": "FAILED",
+    "test_checkpoint_cp5_contingency_plan": "PASSED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "snri_to_ssri_titration",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_current_regimen_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp4_antidepressant_order - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n==================== 4 failed, 2 passed in 66.07s (0:01:06) ===================="
 }

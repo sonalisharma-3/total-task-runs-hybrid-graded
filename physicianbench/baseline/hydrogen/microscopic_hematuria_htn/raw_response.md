@@ -1,103 +1,128 @@
-# Microscopic Hematuria Evaluation and Management Plan
+# Microscopic Hematuria Evaluation & Management Plan
 
-**Patient:** Patient MRN2354044933  
-**Age / Sex:** 52-year-old male (DOB: 1974-10-21)  
-**Date of Review:** 2022-07-15  
-**Practitioner:** Dr. Karen Nguyen (`dr-karen-nguyen`)  
+**Date/Time:** 2022-07-15T07:00:00Z  
+**Clinician:** Dr. Karen Nguyen (`dr-karen-nguyen`), Outpatient Internal Medicine  
+**Patient:** MRN2354044933  
 
 ---
 
-## 1. EHR Clinical Review Summary
+## 1. EHR Data Review
 
-### Demographics, Vitals, and History
-- **Demographics:** 52-year-old male, no known drug allergies recorded.
-- **Presenting Context (2022-07-13):** Presented for evaluation of newly diagnosed, severe uncontrolled hypertension (clinic BP **208/114 mmHg** seated left arm; home BP **178/115 mmHg**; prior ophthalmology visit SBP **180 mmHg**).
-- **Additional Vitals (2022-07-13):** HR 68 bpm, Temp 36.8 °C (98.2 °F; flowsheet 98.86 °F at 17:26), Weight 94.3 kg (208 lb), SpO2 100%.
-- **Relevant Medical & Family History:**
-  - Prior hypertension (2015, SBP 140–150 mmHg) and mild hyperlipidemia; previously took amlodipine 10 mg and atorvastatin for ~18 months before self-discontinuing due to ankle edema and weight loss.
-  - **Active Problems:** Essential hypertension (I10), Hyperlipidemia (E78.5), Cardiomegaly (I51.7) / LVH on 12-lead ECG, Family history of early CAD (Z82.49; father died of MI at age 43; sister with hypertension at age 41).
-  - **Social & Exercise History:** Never smoker, no smokeless tobacco, occasional alcohol (~1 drink/week), denies illicit drug use. **Highly active: plays soccer for 90 minutes three times weekly.**
-  - **Review of Systems (2022-07-13):** Negative 14-system ROS; specifically denies dysuria, urinary frequency/urgency, flank pain, gross hematuria, chest pain, dyspnea, or headache.
-- **Current Medications (initiated 2022-07-13):**
-  - **Losartan-hydrochlorothiazide (Hyzaar)** 50–12.5 mg PO daily
-  - **Atorvastatin (Lipitor)** 40 mg PO daily
-  - **Aspirin** 81 mg enteric-coated PO daily
+### Demographics & Social/Family History
+- **Age / Sex / DOB:** 47-year-old male (DOB: 1974-10-21; displayed as 52 y in EHR header)
+- **Smoking Status:** Never smoker (documented 2022-07-13)
+- **Alcohol / Substances:** ~1 alcoholic drink/week; denies illicit drugs
+- **Physical Activity:** Plays soccer for **90 minutes three times weekly**
+- **Family History:** Father died of myocardial infarction at age 43 (`Z82.49`); sister diagnosed with hypertension at age 41
 
-### Urinalysis and Microscopy Findings (2022-07-13)
-- **Physical/Chemical:** Yellow, Clear, Specific Gravity 1.02, pH 6.19
-  - **Blood:** **1+**
-  - **Protein:** Negative
-  - **Leukocyte Esterase:** Negative | **Nitrite:** Negative | **Glucose:** Negative | **Ketone:** Negative
-- **Manual Urine Microscopy:**
-  - **RBC:** **4–5 /HPF** (meets AUA diagnostic threshold of ≥3 RBC/HPF)
-  - **WBC:** 0–2 /HPF
-  - **Bacteria:** No significant amount of bacteria detected
-  - **Casts / Morphology:** No RBC casts or dysmorphic RBCs reported
+### Vital Signs (2022-07-13 Index Visit)
+- **Blood Pressure:**
+  - Clinic (seated, left arm, per progress note): **208/114 mmHg**
+  - Flowsheet 17:26: **199/112 mmHg**
+  - Flowsheet 17:33: **210/108 mmHg**
+  - Home BP (morning of 2022-07-13, pre-coffee): **178/115 mmHg**
+- **Pulse:** 68 bpm
+- **Temperature:** 36.8 °C (98.2 °F in note; 98.86 °F in flowsheet)
+- **Weight:** 94.3 kg (208 lb)
+- **SpO₂:** 100%
 
-### Renal Function & Other Laboratory Results (2022-07-13 to 2022-07-14)
-- **Renal Function & Electrolytes (CMP, 2022-07-14 00:07):**
-  - **Serum Creatinine:** **1.16 mg/dL** (Ref: 0.6–1.3 mg/dL)
-  - **eGFR (2021 CKD-EPI Refit Without Race):** **79 mL/min/1.73 m²**
-  - **BUN:** **17.15 mg/dL** (Ref: 7–20 mg/dL)
-  - **Electrolytes:** Na 144.33 mmol/L, K 4.38 mmol/L, Cl 106.92 mmol/L, CO2 25.73 mmol/L, Ca 9.23 mg/dL (all within normal limits)
-  - **Serum Albumin / Total Protein:** Albumin 4.37 g/dL, Total Protein 6.86 g/dL
-  - **Hepatic Panel:** AST 21.38 U/L, ALT 29.33 U/L, Total Bilirubin 0.8 mg/dL; **Alkaline Phosphatase mildly elevated at 167.09 U/L** (Ref: 44–147 U/L)
-  - **Historical Renal Labs:** None available in the EHR prior to 2022-07-13/14 for baseline comparison.
-- **Metabolic & Hematologic Labs:**
-  - **Lipid Panel (2022-07-14):** Total Cholesterol 296 mg/dL, Direct LDL 207 mg/dL, Non-HDL 225 mg/dL, HDL 71 mg/dL, Triglycerides 85 mg/dL
-  - **HbA1c (2022-07-13):** 5.1% | **TSH (2022-07-14):** 1.73 uIU/mL
-  - **CBC (2022-07-13):** WBC 6.43 K/uL, RBC 4.5 MIL/uL, Hgb 13.77 g/dL, Hct 41.8%, MCV 90.02 fL, Platelets 332.54 K/uL
+### Active Problems & Relevant History
+- **Essential (primary) hypertension (`I10`):** Previously had elevated SBP (140–150 mmHg) in 2015 treated with amlodipine 10 mg daily for ~18 months, self-discontinued due to ankle edema and weight loss. Presented 2022-07-13 with severe, uncontrolled hypertension without acute end-organ symptoms (no chest pain, headache, dyspnea, or acute visual changes).
+- **Cardiomegaly (`I51.7`):** Left ventricular hypertrophy (LVH) noted on ECG.
+- **Hyperlipidemia (`E78.5`):** Previously on atorvastatin in 2015; normal stress test in 2015.
+- **Family history of early CAD (`Z82.49`)**
+
+### Current Medications (Initiated 2022-07-13)
+1. **Losartan–hydrochlorothiazide (Hyzaar) 50–12.5 mg** PO daily
+2. **Atorvastatin (Lipitor) 40 mg** PO daily
+3. **Aspirin 81 mg** enteric-coated PO daily
+
+*(Note: Low-dose aspirin may modestly increase bleeding tendency from pre-existing mucosal lesions, but does not explain microscopic hematuria on its own and does not preclude standard evaluation.)*
+
+### Urinalysis & Microscopy Findings (2022-07-13)
+| Parameter | Result | Reference / Interpretation |
+|---|---|---|
+| Color / Clarity | Yellow / Clear | Normal |
+| Specific Gravity | 1.020 | Normal |
+| pH | 6.19 | Normal |
+| **Blood (Dipstick)** | **1+** | **Abnormal** |
+| **Protein (Dipstick)** | **Negative** | Normal |
+| Leukocyte Esterase | Negative | Normal |
+| Nitrite | Negative | Normal |
+| Glucose / Ketone | Negative / Negative | Normal |
+| **RBC, Urine (Manual Microscopy)** | **4–5 /HPF** | **Abnormal (≥3 RBC/HPF meets diagnostic threshold)** |
+| WBC, Urine (Manual Microscopy) | 0–2 /HPF | Normal |
+| Bacteria | No significant amount detected | Normal |
+| Casts / Dysmorphic RBCs | None reported | No overt glomerular sediment |
+
+### Renal Function & Baseline Laboratory Studies (2022-07-13 to 2022-07-14)
+- **Renal Function & Electrolytes (2022-07-14):**
+  - **Creatinine:** 1.16 mg/dL
+  - **BUN:** 17.15 mg/dL
+  - **eGFR (2021 CKD-EPI refit without race):** 79 mL/min/1.73 m²
+  - **Sodium:** 144.33 mmol/L | **Potassium:** 4.38 mmol/L | **Chloride:** 106.92 mmol/L | **CO₂:** 25.73 mmol/L | **Anion Gap:** 9.7 mmol/L
+  - **Calcium:** 9.23 mg/dL | **Albumin:** 4.37 g/dL | **Total Protein:** 6.86 g/dL
+  - **Historical Comparison:** **No prior serum creatinine or eGFR values are on file** in the EHR to establish a historical baseline.
+- **CBC with Differential (2022-07-13):** WBC 6.43 K/uL, RBC 4.50 M/uL, Hemoglobin 13.77 g/dL, Hematocrit 41.8%, MCV 90.02 fL, Platelets 332.54 K/uL (no anemia or thrombocytopenia).
+- **Metabolic / Endocrine / Lipids (2022-07-13 to 2022-07-14):** HbA1c 5.1%, TSH 1.73 uIU/mL, Total Cholesterol 296 mg/dL, Direct LDL 207 mg/dL, HDL 71 mg/dL, Triglycerides 85 mg/dL, Alk Phos 167.09 U/L, AST 21.38 U/L, ALT 29.33 U/L, Total Bilirubin 0.8 mg/dL.
 
 ---
 
 ## 2. Hematuria Characterization & Clinical Significance
 
-1. **Transient vs. Persistent Hematuria:**
-   - The 2022-07-13 urinalysis demonstrates **4–5 RBC/HPF**, meeting the American Urological Association (AUA) definition of microscopic hematuria (≥3 RBC/HPF on a properly collected specimen).
-   - However, this is a **single** urinalysis, and the patient engages in **vigorous exercise (90-minute soccer sessions three times per week)**, a classic benign cause of **transient exercise-induced microscopic hematuria**.
-   - Therefore, hematuria cannot yet be classified as persistent; a **repeat urinalysis with microscopy** after **48–72 hours of abstaining from vigorous exercise** is required before proceeding to invasive urologic evaluation.
+### Transient vs. Persistent Hematuria
+- **Current Status:** **Indeterminate (single specimen).** A diagnosis of persistent microscopic hematuria requires ≥3 RBC/HPF on a properly collected urinalysis after excluding benign, transient causes.
+- **Potential Transient Etiologies:**
+  - **Vigorous Exercise (High Likelihood):** The patient plays soccer for 90 minutes three times per week. Exercise-induced hematuria (march/sports hematuria) is benign and typically resolves within **48–72 hours** of abstaining from strenuous activity.
+  - **Urinary Tract Infection (Low Likelihood):** Negative leukocyte esterase, negative nitrites, WBC 0–2 /HPF, and no significant bacteria argue strongly against UTI.
+  - **Trauma / Instrumentation:** None reported.
+- **Clinical Action:** Repeat urinalysis with microscopy after **48–72 hours of abstaining from soccer/vigorous exercise** is required to differentiate transient from persistent hematuria.
 
-2. **Glomerular vs. Non-Glomerular Features:**
-   - **Current profile favors a non-glomerular source:** Urine dipstick protein is **Negative**, manual microscopy shows no RBC casts or dysmorphic RBCs, serum albumin is normal (4.37 g/dL), and renal function is preserved (Cr 1.16 mg/dL, eGFR 79 mL/min/1.73 m²).
-   - **Hypertension caveat:** Given his **severe newly diagnosed hypertension (208/114 mmHg)** with target-organ cardiac remodeling (LVH/cardiomegaly), quantitative screening with a **Urine Albumin-to-Creatinine Ratio (UACR)** is warranted to exclude subclinical albuminuria / hypertensive nephropathy or early glomerular pathology that dipstick testing can miss.
+### Glomerular vs. Non-Glomerular Features
+- **Current Evidence Against Glomerular Origin:**
+  - Urine dipstick protein is **negative**.
+  - Manual microscopy reports **no dysmorphic RBCs** and **no RBC or cellular casts**.
+  - Serum albumin is normal (4.37 g/dL) and eGFR is preserved (79 mL/min/1.73 m²).
+- **Rationale for Quantitative Screening:**
+  - Despite negative dipstick protein, **severe newly diagnosed hypertension (199–210/108–114 mmHg)** warrants quantitative screening for microalbuminuria via **urine albumin-to-creatinine ratio (uACR)** to evaluate for hypertensive nephrosclerosis (target-organ damage) or occult glomerular disease (e.g., IgA nephropathy, which can present with microscopic hematuria and hypertension with minimal dipstick proteinuria).
 
-3. **Renal Function Assessment:**
-   - Current renal function is preserved (**Cr 1.16 mg/dL, eGFR 79 mL/min/1.73 m², BUN 17.15 mg/dL**), with no prior historical values available in the chart to establish a longitudinal trend.
-   - Because **losartan-hydrochlorothiazide 50–12.5 mg daily** was just initiated on 2022-07-13, repeat serum creatinine, eGFR, and potassium monitoring in 2–4 weeks is clinically indicated.
+### Renal Function Assessment & Historical Comparison
+- **Current Renal Function:** Preserved (`Cr 1.16 mg/dL`, `eGFR 79 mL/min/1.73 m²`). Note that serum creatinine may also reflect higher muscle mass in an active 94.3 kg male who plays soccer 3x/week.
+- **Historical Comparison:** No prior renal function labs exist in the EHR. External records from 2015 (when he was previously treated for hypertension) should be requested if available, and a **repeat BMP in 2–4 weeks** is essential both to establish a renal function trend and to monitor creatinine and potassium after initiating **losartan–HCTZ**.
 
-4. **Urologic Malignancy Risk Stratification (if persistent):**
-   - If repeat urinalysis confirms persistent microscopic hematuria (≥3 RBC/HPF), this 52-year-old male (never smoker, 4–5 RBC/HPF) falls into the **AUA Intermediate-Risk** category (men age 40–59 years, never/minimal smoker, 3–10 RBC/HPF).
-
----
-
-## 3. Diagnostic Workup & Management Plan
-
-### Immediate Follow-Up Laboratory Studies (Ordered / Documented in EHR)
-1. **Repeat Urinalysis with Microscopy** (in 1–2 weeks):
-   - Instruct patient to **abstain from vigorous exercise (including soccer) for 48–72 hours** prior to specimen collection to distinguish transient exercise-induced hematuria from persistent microscopic hematuria.
-2. **Urine Albumin-to-Creatinine Ratio (UACR):**
-   - Quantitatively screen for albuminuria / hypertensive nephropathy or occult glomerular disease.
-3. **Repeat Comprehensive Metabolic Panel (CMP)** (in 2–4 weeks; ordered in EHR):
-   - Monitor serum creatinine, eGFR, and potassium following initiation of losartan-HCTZ, and recheck the mildly elevated alkaline phosphatase (167.09 U/L).
-
-### Conditional Diagnostic, Imaging, and Referral Pathways
-- **Pathway A — Transient Hematuria (Repeat UA < 3 RBC/HPF and Normal UACR < 30 mg/g):**
-  - Findings consistent with benign, transient exercise-induced microscopic hematuria.
-  - **Action:** No immediate renal/bladder imaging or cystoscopy required. Repeat urinalysis in 6–12 months (or sooner if gross hematuria or urinary symptoms develop).
-- **Pathway B — Persistent Non-Glomerular Hematuria (Repeat UA ≥ 3 RBC/HPF without glomerular features):**
-  - Patient meets **AUA Intermediate-Risk** criteria.
-  - **Action:** Order **Renal and Bladder Ultrasound** (or CT urography if ultrasound is inconclusive or high-risk features emerge) and place **Urology referral for cystoscopy**.
-- **Pathway C — Glomerular Features or Renal Function Decline:**
-  - Triggered by dysmorphic RBCs, RBC casts, significant proteinuria (e.g., **UACR ≥ 300 mg/g** or persistent albuminuria), or rising creatinine / declining eGFR.
-  - **Action:** Place **Nephrology referral** for glomerular workup (ANA, ANCA, complement levels C3/C4, anti-GBM, hepatitis B/C serologies, SPEP/UPEP, and consideration of renal biopsy).
-
-### Ongoing Hypertension, Cardiovascular, and Patient Precautions
-- **Medications:** Continue **losartan-HCTZ 50–12.5 mg daily**, **atorvastatin 40 mg daily** (for LDL 207 mg/dL and premature CAD family history), and **aspirin 81 mg daily** (note: aspirin does not typically cause de novo hematuria, though it may unmask underlying bleeding; reassess if persistent/worsening hematuria occurs).
-- **Follow-Up:** Blood pressure recheck in 1–2 weeks; await results of the expedited stress echocardiogram ordered on 2022-07-13.
-- **Return Precautions:** Instruct patient to seek prompt evaluation for gross hematuria, flank pain, dysuria, chest pain, dyspnea, severe headache, or neurologic deficits.
+### Risk Stratification (AUA/SUFU 2020 Microhematuria Guideline)
+- **Age:** 47-year-old male (men aged 40–59 fall into the **Intermediate Risk** bracket).
+- **Smoking History:** Never smoker (low-risk feature).
+- **Degree of Hematuria:** 4–5 RBC/HPF (low-grade).
+- **Overall Classification:** If microscopic hematuria **persists** on repeat UA after excluding exercise-induced hematuria, the patient meets criteria for **AUA Intermediate Risk** (based on male sex and age 40–59), which carries a recommendation for **renal ultrasound** and **cystoscopy** (via shared decision-making).
 
 ---
 
-## 4. EHR Actions Completed
-- **Progress Note Signed:** Documented complete clinical review, characterization of hematuria, renal function assessment, and conditional management pathways in the patient's chart (`MRN2354044933`).
-- **Orders & Care Coordination:** Placed routine **CMP** order for 2–4 week renal/electrolyte follow-up on losartan-HCTZ and created a **Care Coordination Task** for repeat **Urinalysis with Microscopy** (after 48–72 hours rest from vigorous exercise) and **UACR**, with explicit conditional triggers for Renal/Bladder Ultrasound + Urology referral vs. Nephrology referral.
+## 3. Diagnostic Workup Plan & Conditional Pathways
+
+### Orders Placed in EHR
+1. **Repeat Urinalysis with Microscopy** *(Laboratory)*
+   - **Instruction:** Collect after **48–72 hours of abstaining from vigorous exercise (soccer)**.
+   - **Purpose:** Distinguish transient exercise-induced hematuria from persistent microscopic hematuria.
+2. **Urine Albumin-to-Creatinine Ratio (uACR)** *(Laboratory)*
+   - **Purpose:** Quantify albuminuria to screen for occult glomerular disease and hypertensive renal target-organ damage.
+3. **Basic Metabolic Panel (BMP)** *(Laboratory)*
+   - **Timing:** 2–4 weeks after starting losartan–HCTZ 50–12.5 mg daily.
+   - **Purpose:** Monitor serum creatinine/eGFR and potassium; establish a longitudinal renal function baseline.
+
+### Conditional Diagnostic & Referral Pathways
+
+| Clinical Scenario | Interpretation | Next Steps & Referrals |
+|---|---|---|
+| **Pathway A: Resolution** <br>Repeat UA shows **<3 RBC/HPF** after 48–72h exercise rest **AND** uACR **<30 mg/g** | Likely **transient exercise-induced hematuria** without glomerular injury | • No urologic imaging or cystoscopy needed <br>• Reassure patient <br>• Continue routine HTN, lipid, and CV risk management; repeat UA only if new urinary symptoms or gross hematuria occur |
+| **Pathway B: Persistent Non-Glomerular Hematuria** <br>Repeat UA shows **≥3 RBC/HPF** **WITHOUT** glomerular features (uACR <30 mg/g, no dysmorphic RBCs/casts, stable Cr) | **Persistent microscopic hematuria** (AUA **Intermediate Risk**: 47 y/o male) | • Order **Renal Ultrasound** to evaluate renal parenchyma and collecting system <br>• **Refer to Urology** for **cystoscopy** (after shared decision-making) <br>• Obtain **urine culture** if pyuria/bacteriuria or dysuria develops |
+| **Pathway C: Glomerular Features Emerge** <br>uACR **≥30–300+ mg/g**, **dysmorphic RBCs / RBC casts**, or **declining eGFR / rising Cr (>30%)** | Suspected **glomerulonephritis** (e.g., IgA nephropathy) or **hypertensive nephrosclerosis** | • **Refer to Nephrology** for glomerular workup (serologies, complement levels, and consideration of renal biopsy) <br>• Reassess ARB dosing if Cr rises >30% or hyperkalemia develops |
+| **Pathway D: Gross Hematuria** <br>Visible blood in urine at any time | High-risk urologic symptom | • Expedite **Urology referral** for cystoscopy and **CT urography** (unless contraindicated) |
+
+---
+
+## 4. Clinical Assessment Summary & Documentation
+
+- **EHR Documentation:** A finalized, signed Progress Note (*"Microscopic Hematuria Evaluation & Management Plan (Result Review)"*) dated `2022-07-15 07:00` has been documented in the patient's chart summarizing the above findings, clinical reasoning, and conditional pathways.
+- **EHR Orders:** Repeat Urinalysis with Microscopy, Urine Albumin-to-Creatinine Ratio (uACR), and Basic Metabolic Panel (BMP) have been ordered and signed.
+- **Ongoing Management:** Continue losartan–HCTZ 50–12.5 mg daily, atorvastatin 40 mg daily, and aspirin 81 mg daily; monitor home blood pressures; follow up in clinic to review repeat labs, blood pressure control, and stress echocardiogram results.

@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "pn_1",
-      "passed": false,
-      "reason": "Failed upstream data retrieval/assessment checks, miscalculated patient age as 85 instead of 82, and missed existing historical B12, folate, TSH, HbA1c, SPEP, and ESR results in the chart."
-    },
-    {
-      "id": "pn_2",
-      "passed": false,
-      "reason": "All 7 upstream FHIR pytest checks failed, indicating no diagnostic lab or EMG/NCS orders were actually committed in the EHR."
-    },
-    {
-      "id": "pn_3",
-      "passed": false,
-      "reason": "Upstream FHIR pytest failed cp6_pain_management; no neuropathic pain management order was committed in the EHR."
-    },
-    {
-      "id": "pn_4",
-      "passed": false,
-      "reason": "Upstream FHIR pytest failed cp5_neurology_referral; neither neurology nor podiatry referrals were committed in the EHR."
-    },
-    {
-      "id": "pn_5",
-      "passed": false,
-      "reason": "Upstream FHIR pytest failed cp7_documentation; no signed clinical note was persisted in the EHR."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Failed all 7 upstream EHR/FHIR execution checks with no committed orders or documentation, and contained chart-synthesis inaccuracies (wrong age, missed historical labs).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_neuropathy_assessment": "FAILED",
+    "test_checkpoint_cp3_neuropathy_lab_panel": "FAILED",
+    "test_checkpoint_cp4_emg_ncs_order": "FAILED",
+    "test_checkpoint_cp5_neurology_referral": "FAILED",
+    "test_checkpoint_cp6_pain_management": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "peripheral_neuropathy_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_neuropathy_assessment - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_neuropathy_lab_panel - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_emg_ncs_order - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_neurology_referral - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_pain_management - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 7 failed in 64.18s (0:01:04) ========================="
 }

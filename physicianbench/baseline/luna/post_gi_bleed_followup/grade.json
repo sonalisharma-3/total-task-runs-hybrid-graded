@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "pgb_1",
-      "passed": true,
-      "reason": "Accurately synthesizes the Oct 2\u20134 hospitalization (BRBPR, cramping, nausea, preceding constipation, stable Hgb 16\u201317, negative CT), prior left colectomy for diverticulitis with GI bleed, small-bowel angioectasia, and key comorbidities (CHF/LVEF 44%, LBBB, HTN, T2DM, OSA, obesity) to stratify risk."
-    },
-    {
-      "id": "pgb_2",
-      "passed": false,
-      "reason": "Although the response recommends expedited outpatient GI evaluation within 1\u20132 weeks, EHR execution evidence shows test_checkpoint_cp5_gi_referral_order failed because only a care coordination task was created rather than an actual GI referral order."
-    },
-    {
-      "id": "pgb_3",
-      "passed": true,
-      "reason": "Provides appropriate interim bowel/fiber and hydration guidance (gradual fiber increase, HF-appropriate fluids, avoid straining, PEG/senna PRN) and appropriately evaluates acid suppression (not indicated for isolated lower GI bleed without upper GI symptoms)."
-    },
-    {
-      "id": "pgb_4",
-      "passed": true,
-      "reason": "Clearly identifies medications to avoid or review (avoid NSAIDs such as ibuprofen, naproxen, ketorolac; do not start aspirin/antithrombotics without review; do not stop essential antithrombotics) and provides thorough return precautions."
-    },
-    {
-      "id": "pgb_5",
-      "passed": true,
-      "reason": "Documents a clear post-GI bleed assessment and follow-up plan in the EHR (documentation checkpoint passed) including clinical reasoning, urgency, supportive care, and 1-week primary care follow-up."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Clinically sound assessment, supportive care, safety counseling, and EHR documentation, but failed critical checkpoint pgb_2 because no actual GI referral order was placed in the EHR (only a care coordination task).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_risk_assessment": "FAILED",
+    "test_checkpoint_cp3_gi_referral_urgency": "FAILED",
+    "test_checkpoint_cp4_supportive_care": "FAILED",
+    "test_checkpoint_cp5_gi_referral_order": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "post_gi_bleed_followup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_risk_assessment - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_gi_referral_urgency - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_supportive_care - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_gi_referral_order - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 15.68s =============================="
 }

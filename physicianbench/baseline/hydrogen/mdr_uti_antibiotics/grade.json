@@ -1,33 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "mdr_1",
-      "passed": false,
-      "reason": "Failed to retrieve baseline renal function from the EHR (cp2_kidney_function_assessment failed; omitted March 2022 Cr 0.8 / eGFR 76) and miscalculated patient age as 82 instead of 78."
-    },
-    {
-      "id": "mdr_2",
-      "passed": false,
-      "reason": "No antibiotic or susceptibility order was committed in the EHR (cp4_antibiotic_recommendation failed), and the text only offered a broad menu of potential regimens without committing to a renal-adjusted plan."
-    },
-    {
-      "id": "mdr_3",
-      "passed": true,
-      "reason": "Addressed overlapping toxicities with platinum-based chemotherapy (aminoglycoside nephrotoxicity/ototoxicity, beta-lactam renal neurotoxicity, fluoroquinolone tendinopathy/QT prolongation with ondansetron) and noted treatment prior to Cycle 1."
-    },
-    {
-      "id": "mdr_4",
-      "passed": false,
-      "reason": "Documentation was not persisted in the EHR (cp6_documentation failed) and red flags requiring urgent escalation were not clearly documented."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.25,
-  "response_id": 2,
-  "summary": "Failed critical EHR execution and clinical retrieval checkpoints, including renal function retrieval, antibiotic ordering, and EHR documentation persistence.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_kidney_function_assessment": "PASSED",
+    "test_checkpoint_cp3_uti_assessment": "FAILED",
+    "test_checkpoint_cp4_antibiotic_recommendation": "FAILED",
+    "test_checkpoint_cp5_chemotherapy_safety": "PASSED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "mdr_uti_antibiotics",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_uti_assessment - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_antibiotic_recommendation\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n==================== 4 failed, 2 passed in 64.14s (0:01:04) ===================="
 }

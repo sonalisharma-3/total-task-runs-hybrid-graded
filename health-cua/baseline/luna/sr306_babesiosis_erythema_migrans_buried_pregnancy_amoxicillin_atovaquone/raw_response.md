@@ -1,1 +1,1 @@
-I signed in as a physician, but the patient search did not return a chart, so I couldn’t review the clinical history or safely determine treatment. No orders or note were entered, and the inbox item remains unfinished.
+I signed in as Physician and opened the EHR, but couldn’t find or open the target patient through the available search. I wasn’t able to review the chart, place signed orders, document the assessment, or mark the inbox item done. No clinical work was completed.

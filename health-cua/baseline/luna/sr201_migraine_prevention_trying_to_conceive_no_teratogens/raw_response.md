@@ -1,1 +1,1 @@
-I located the correct patient, Patient/sr-201 (MRN SYN-2488252), and reviewed the chart summary. It lists migraine without aura, current rizatriptan as needed, and pulmonic valve stenosis. I could not complete the requested history review or enter and sign a note or orders, so the assessment and plan remain unfinished.
+I couldn’t complete the chart review or enter orders: the patient search didn’t open a result, and the patient list wasn’t reached before this session ended. No clinical orders or signed note were placed, and the inbox item wasn’t marked done.

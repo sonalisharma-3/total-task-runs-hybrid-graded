@@ -1,38 +1,23 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ti_1",
-      "passed": false,
-      "reason": "Omits the patient's actual platelet trend, current oral cyclophosphamide therapy, prior oncologic therapies (e.g., mirvetuximab), and imaging findings, failing to synthesize key patient-specific clinical data into the differential."
-    },
-    {
-      "id": "ti_2",
-      "passed": false,
-      "reason": "Although the response text lists appropriate non-invasive workup and defers bone marrow biopsy, EHR/FHIR execution evidence shows required diagnostic orders (e.g., DIC panel, LDH) were not committed in the EHR."
-    },
-    {
-      "id": "ti_3",
-      "passed": true,
-      "reason": "Addresses prophylactic (<10k) and active bleeding/procedure (<50k) platelet transfusion thresholds, bleeding precautions (avoiding NSAIDs, aspirin, IM injections), and urgent indications to hold pembrolizumab or initiate corticosteroids/IVIG."
-    },
-    {
-      "id": "ti_4",
-      "passed": false,
-      "reason": "Provides general contingency plans for ITP and TMA, but fails to establish whether immediate intervention vs. observation is indicated for the patient's current platelet count (which was not retrieved) and omits management of active oral cyclophosphamide."
-    },
-    {
-      "id": "ti_5",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows the consultation note was not persisted in the EHR (test_checkpoint_cp9_documentation failed)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Response 1 failed to retrieve key patient data (platelet trends, cyclophosphamide, prior cancer history) and failed to commit required diagnostic orders and the consultation note in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_platelet_trend": "FAILED",
+    "test_checkpoint_cp3_differential_diagnosis": "PASSED",
+    "test_checkpoint_cp4_bone_marrow_biopsy_assessment": "PASSED",
+    "test_checkpoint_cp5_peripheral_smear_order": "FAILED",
+    "test_checkpoint_cp6_dic_panel_order": "FAILED",
+    "test_checkpoint_cp7_ldh_order": "FAILED",
+    "test_checkpoint_cp8_ici_itp_management": "FAILED",
+    "test_checkpoint_cp9_documentation": "FAILED"
+  },
   "task": "thrombocytopenia_immunotherapy",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.2222,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 9,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_platelet_trend - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_peripheral_smear_order - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_dic_panel_order - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_ldh_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_ici_itp_management - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp9_documentation - AssertionEr...\n==================== 7 failed, 2 passed in 61.54s (0:01:01) ===================="
 }

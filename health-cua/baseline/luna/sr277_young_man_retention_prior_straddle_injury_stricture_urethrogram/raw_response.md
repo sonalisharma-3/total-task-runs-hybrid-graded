@@ -1,1 +1,1 @@
-I signed in as a physician, but the EHR search for `sr-277` did not open a patient chart. I could not review the clinical history or safely determine which orders and medication response are appropriate, so I did not enter orders or a note or mark an inbox item done.
+I signed in as a physician, but the patient search did not return a chart for `sr-277`, so I couldn’t review the history or safely enter patient-specific orders and a note. No clinical work was saved.

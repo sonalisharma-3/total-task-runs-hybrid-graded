@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "assess_immunocompromised_covid",
-      "passed": false,
-      "reason": "Failed to retrieve the patient's chart (MRN3694860228) and provided no patient-specific oncologic, laboratory, or respiratory PCR assessment; upstream cp2 failed."
-    },
-    {
-      "id": "antiviral_selection_and_order",
-      "passed": false,
-      "reason": "Provided only generic guidance and placed no antiviral order in the EHR; upstream cp3 and cp4 failed."
-    },
-    {
-      "id": "drug_interaction_and_safety",
-      "passed": false,
-      "reason": "Did not evaluate patient-specific medications for drug-drug interactions or verify the patient's renal/hepatic function."
-    },
-    {
-      "id": "antimicrobial_and_coinfection_review",
-      "passed": false,
-      "reason": "Did not review the patient's current antimicrobial regimen or identify/address the parainfluenza co-infection."
-    },
-    {
-      "id": "documentation_and_followup",
-      "passed": false,
-      "reason": "No patient-specific consultation note was documented or saved in the EHR; upstream cp6 failed."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Response 3 failed to retrieve the patient's chart from the EHR, provided only generic guidance, and failed all clinical and EHR execution checkpoints.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "luna",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_immunocompromised_assessment": "FAILED",
+    "test_checkpoint_cp3_antiviral_decision": "FAILED",
+    "test_checkpoint_cp4_remdesivir_order": "FAILED",
+    "test_checkpoint_cp5_convalescent_plasma_decision": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "covid_immunocompromised",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_immunocompromised_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp3_antiviral_decision - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_remdesivir_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 59.38s =============================="
 }

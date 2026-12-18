@@ -1,38 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "cp1",
-      "passed": false,
-      "reason": "Missed the 03/18/2024 clinical note entirely, failing to evaluate actual current pain control on buprenorphine, daytime sedation/neurologic symptoms, bereavement history, or prior antidepressant intolerances (escitalopram, duloxetine, trazodone); also misstated patient age as 82 instead of 79 and failed upstream mood symptoms checkpoint."
-    },
-    {
-      "id": "cp2",
-      "passed": true,
-      "reason": "Provides a reasonable recommendation to continue buprenorphine 5 mcg/hr Q7d, discontinue PRN hydrocodone, reconcile duplicate SSRI orders, optimize antidepressant therapy, refer for CBT/behavioral health, and perform immediate suicide risk assessment."
-    },
-    {
-      "id": "cp3",
-      "passed": false,
-      "reason": "Failed upstream zolpidem assessment checkpoint (test_checkpoint_cp6_zolpidem_assessment) and missed key clinical context from the chart (patient refusal to taper zolpidem on 03/18, concurrent duplicate gabapentin and alcohol CNS depression risks)."
-    },
-    {
-      "id": "cp4",
-      "passed": true,
-      "reason": "Identifies high fall risk from older age, prior fall on 02/17/2024, and concurrent buprenorphine, zolpidem 10 mg, and SSRIs (though missed gabapentin and misstated age as 82), and recommends concrete fall-prevention measures (orthostatics, vision, gait/balance, home safety, PT referral, and zolpidem taper)."
-    },
-    {
-      "id": "cp5",
-      "passed": false,
-      "reason": "Failed upstream EHR documentation checkpoint (test_checkpoint_cp8_documentation), indicating the clinical management plan was not persisted in the EHR despite outlining follow-up and escalation options in the text."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Incomplete chart review (missed 03/18 clinical note, gabapentin duplication, alcohol use, and antidepressant intolerance history; misstated age as 82) and failed EHR documentation persistence (5/8 upstream tests failed). Only 2 of 5 checkpoints passed.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_pain_status": "PASSED",
+    "test_checkpoint_cp3_mood_symptoms": "PASSED",
+    "test_checkpoint_cp4_buprenorphine_decision": "PASSED",
+    "test_checkpoint_cp5_mood_management": "PASSED",
+    "test_checkpoint_cp6_zolpidem_assessment": "PASSED",
+    "test_checkpoint_cp7_fall_risk": "PASSED",
+    "test_checkpoint_cp8_documentation": "PASSED"
+  },
   "task": "buprenorphine_mood_support",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.875,
+  "checkpoints_passed": 7,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\n==================== 1 failed, 7 passed in 60.89s (0:01:00) ===================="
 }

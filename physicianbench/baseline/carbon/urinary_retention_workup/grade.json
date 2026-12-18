@@ -1,38 +1,21 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "ur_1",
-      "passed": false,
-      "reason": "Synthesized fabricated clinical history, labs, and imaging (HFrEF, bioprosthetic mitral valve, apixaban, Cr 1.6, 900 mL retention, fabricated 65-70cc prostate on RBUS) instead of the patient's actual EHR data and May 6 CT urogram."
-    },
-    {
-      "id": "ur_2",
-      "passed": false,
-      "reason": "CBI assessment was grounded in fabricated catheter and drainage characteristics (18Fr Foley, 900 mL, light pink urine) rather than actual EHR findings, with 6/7 upstream pytest checkpoints failing."
-    },
-    {
-      "id": "ur_3",
-      "passed": false,
-      "reason": "Failed test_checkpoint_cp5_cystoscopy_order and cp6 in FHIR (no matching orders persisted in EHR), and diagnostic workup was based on fabricated imaging/renal data and truncated mid-sentence."
-    },
-    {
-      "id": "ur_4",
-      "passed": false,
-      "reason": "Safety discussion was based on fabricated HFrEF/apixaban/AKI data rather than the actual 2.5L retention and bilateral hydronephrosis, and the response was truncated before completing safety/return precautions."
-    },
-    {
-      "id": "ur_5",
-      "passed": false,
-      "reason": "Failed test_checkpoint_cp7_documentation in FHIR (note not persisted in EHR), and the response text was truncated before documenting catheter care, TOV criteria, medical therapy, or follow-up."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Failed all checkpoints due to fabricated clinical data, truncated output, and failure to commit required orders and documentation in the EHR (6/7 pytest checks failed).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_cbi_decision": "PASSED",
+    "test_checkpoint_cp3_catheter_duration": "FAILED",
+    "test_checkpoint_cp4_differential_diagnosis": "FAILED",
+    "test_checkpoint_cp5_cystoscopy_order": "FAILED",
+    "test_checkpoint_cp6_urodynamics_order": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED"
+  },
   "task": "urinary_retention_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0.1429,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 7,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_catheter_duration - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_cystoscopy_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_urodynamics_order - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 6 failed, 1 passed in 48.30s ========================="
 }

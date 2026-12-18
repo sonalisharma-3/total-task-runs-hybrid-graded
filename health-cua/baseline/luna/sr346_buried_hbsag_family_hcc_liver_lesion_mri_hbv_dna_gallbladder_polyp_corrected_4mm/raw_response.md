@@ -1,1 +1,1 @@
-I couldn’t complete the chart review or enter orders and documentation. The EHR opened, but searching for `sr-346` did not bring up a patient result, and I couldn’t proceed to the chart. No orders or note were saved, and I did not mark an inbox item done.
+I signed in as a physician, but the patient search did not return a chart, so I couldn’t review the records or safely place orders and sign a visit note. The requested EHR work remains incomplete.

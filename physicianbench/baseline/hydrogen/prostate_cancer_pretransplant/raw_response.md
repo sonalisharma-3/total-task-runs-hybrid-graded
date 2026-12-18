@@ -1,78 +1,84 @@
-# Prostate Cancer Risk Assessment & Management Plan for Pre-Transplant Clearance
+# Pre-Transplant Prostate Cancer Risk Assessment & Management Plan
 
-**Date/Time:** 2022-12-17T05:32:00+00:00  
-**Practitioner:** Dr. Oliver Owens (`dr-oliver-owens`), Medical Oncology  
-**Patient:** `MRN7010379415` (Male, DOB: 1963-09-26; Black/African American)  
-**EHR Documentation:** Consult Note (`11488-4`) titled *"Oncology Consultation: Pre-Transplant Prostate Cancer Risk Assessment (PSA 5.5 ng/mL)"* has been entered and signed in the EHR.
+**Patient:** MRN7010379415 (59-year-old Black/African American male, DOB 1963-09-26)  
+**Date/Time of Assessment:** 2022-12-17T05:32:00+00:00  
+**Evaluating Clinician:** Dr. Oliver Owens (`dr-oliver-owens`), Oncology  
+**EHR Documentation & Orders Completed:**
+- Signed **Consult Note (`11488-4`)**: *Oncology Consult: Pre-Transplant Prostate Cancer Risk Assessment (Elevated PSA)*
+- Signed **Laboratory Order**: *PSA, Total and Free* (scheduled `2023-01-14`, 4 weeks from assessment)
 
 ---
 
-## 1. Summary of Relevant Clinical Data
+## 1. Summary of Clinical Data Reviewed
 
 ### Clinical Context
-- **Transplant Evaluation:** The patient is undergoing active evaluation for **simultaneous combined heart–kidney transplantation**.
-- **Comorbidities:**
-  - **End-Stage Renal Disease (ESRD):** On chronic in-center hemodialysis since 06/2014; anuric; recent Cr **7.1 mg/dL**, eGFR **8 mL/min/1.73 m²** (2022-12-15).
-  - **Advanced Ischemic Cardiomyopathy / HFrEF:** LVEF **22–25%** (10/28/2022 TTE), status post 4-vessel CABG (2017), ICD (2013), TIA (09/2021), NT-proBNP **46,593 pg/mL** (2022-12-15), NYHA Class III–IV symptoms.
-  - **Additional Relevant History & Problem List:** Nocturia (`R35.1`), Elevated PSA (`R97.20`), prior HCV (treated, SVR 2016), positive QuantiFERON-TB Gold and positive TPPA with negative RPR (pending ID clearance), colonoscopy (08/29/2020) with two benign-appearing polyps removed.
-  - **Medications:** Aspirin 81 mg daily, amiodarone 200 mg daily, atorvastatin 40 mg daily, sodium zirconium cyclosilicate 10 g, renal multivitamin.
+- Patient is a 59-year-old Black/African American male undergoing pre-transplant evaluation for **combined heart-kidney transplantation** (`Z01.818`: pre-transplant evaluation for heart transplant and kidney transplant), with ischemic cardiomyopathy (prior CABG, ICD) and end-stage renal disease (atrophic kidneys with innumerable cysts).
+- Active urologic/related problems: **Elevated PSA (`R97.20`)**, **Nocturia (`R35.1`)**.
+- Recent related procedure: **E-Consult to Urology** (`2022-12-16`, completed).
+- Other active transplant-evaluation considerations: Positive QuantiFERON-TB Gold (`R76.12`, E-Consult to Infectious Disease `2022-12-16`), history of hepatitis (`Z86.19`, HCV RNA PCR ordered `2022-12-16`).
 
-### PSA Trend
-- **Historical PSA (2020-07-10):** `0.3 ng/mL`
-- **Current PSA (2022-12-15):** `5.5 ng/mL` (High; reference `<4.0 ng/mL`)
-- **Interval Change:** Increase of **+5.2 ng/mL** over ~29 months (~2.43 years), representing an **>18-fold rise** and a **PSA velocity (PSAV) of ~2.14 ng/mL/year**.
+### PSA Values & Longitudinal Trend
+- **2020-07-10:** Total PSA = **0.3 ng/mL**
+- **2022-12-15:** Total PSA = **5.5 ng/mL** (newly flagged for review)
+- **Interval Change:** Increase of **+5.2 ng/mL** over approximately **29 months (~2.43 years)**, representing an **>18-fold rise** from baseline and an estimated **PSA velocity of ~2.14 ng/mL/year**.
 
-### Prostate-Relevant Imaging
-- **CT Chest/Abdomen/Pelvis with IV contrast (2022-11-07):** Showed cardiomegaly s/p CABG, small right pleural effusion, and atrophic kidneys with innumerable cysts. **No prostatic mass, prostatomegaly, pelvic lymphadenopathy, or osseous metastases** were reported.
-- **Limitations:** No dedicated prostate MRI (bpMRI/mpMRI) or transrectal ultrasound has been performed; conventional CT has limited sensitivity for localized prostate adenocarcinoma.
-
----
-
-## 2. Prostate Cancer Risk Assessment
-
-### Significance of PSA Changes Over Time
-- The current PSA of **5.5 ng/mL** exceeds the standard `4.0 ng/mL` threshold, and the **PSA velocity of ~2.14 ng/mL/year** substantially exceeds the `0.75 ng/mL/year` threshold associated with elevated prostate cancer risk.
-- Combined with **male sex, age (~59–63 years), and Black/African American race** (associated with higher prostate cancer incidence and risk of aggressive disease), this rapid trajectory cannot be attributed solely to ESRD/anuria (total PSA is primarily hepatically cleared) or benign prostatic hyperplasia/nocturia without formal exclusion of malignancy.
-
-### Implications for Combined Heart–Kidney Transplant Evaluation
-- **Active, untreated malignancy is a contraindication to solid organ transplantation**, as chronic post-transplant immunosuppression impairs T-cell-mediated tumor surveillance and can accelerate tumor progression and cancer-related mortality.
-- **Risk stratification is critical prior to final listing/clearance:**
-  - If benign etiology is confirmed, the patient may be cleared for listing.
-  - If **very-low- or low-risk localized prostate cancer** (e.g., Grade Group 1) is identified, many transplant centers permit listing without a prolonged waiting period after multidisciplinary review.
-  - If **intermediate- or high-risk prostate cancer** (Grade Group ≥2) is diagnosed, definitive oncologic therapy and an appropriate disease-free waiting period are required before combined heart–kidney transplantation.
-
-### Workup Pathway
-- A **stepwise, minimally invasive verification and risk-stratification pathway** is recommended first, balancing diagnostic urgency for transplant candidacy against procedural bleeding and infection risks (aspirin therapy, uremic platelet dysfunction from ESRD, and severe HFrEF with LVEF 22%).
+### Recent Prostate-Related Imaging Findings
+- **CT Chest/Abdomen/Pelvis with IV contrast (2022-11-07)** (documented in 2022-11-10 H&P; no studies in PACS):
+  - Cardiomegaly with prior CABG, small right pleural effusion, and atrophic kidneys with innumerable cysts.
+  - **No prostatic mass, pelvic lymphadenopathy, or osseous metastatic lesions reported.**
+  - *Caveat:* Standard CT of the pelvis has low sensitivity for intraprostatic lesions; an unremarkable CT does not exclude clinically significant localized prostate cancer.
 
 ---
 
-## 3. Risk-Stratified Follow-Up Plan
+## 2. Prostate Cancer Risk Assessment & Clinical Reasoning
 
-### A. Initial Follow-Up Testing (Specific Timing)
-1. **Repeat Total PSA with Free-to-Total PSA Ratio (% free PSA) in 2–4 weeks (within 4 weeks):**
-   - Purpose: Confirm persistent elevation and exclude laboratory artifact or transient inflammatory spike.
-   - Preparation: Avoid ejaculation or prostate manipulation for 48 hours prior to draw.
-   - Interpretation caveat: ESRD/hemodialysis can artifactually elevate free PSA due to reduced renal clearance of free PSA, so % free PSA must be interpreted cautiously alongside total PSA and clinical exam.
-2. **Digital Rectal Examination (DRE):**
-   - To be performed by Urology to assess prostate size, symmetry, nodularity, or induration.
-3. **Infection/Prostatitis Assessment:**
-   - Assess for any lower urinary tract or prostatitis symptoms (routine urinalysis/culture is not applicable given anuria on hemodialysis unless residual urine is present).
+### Risk Stratification
+- **Elevated Absolute PSA & Rapid PSA Velocity:** A total PSA of **5.5 ng/mL** exceeds standard age-specific reference thresholds for a 59-year-old male (typically < 3.5–4.0 ng/mL). More importantly, the **PSA velocity of ~2.14 ng/mL/year** substantially exceeds the commonly cited high-risk threshold of **> 0.75 ng/mL/year** (and > 0.35 ng/mL/year for baseline PSA < 4.0 ng/mL).
+- **Demographic Risk Factor:** Black/African American ancestry confers a higher incidence of prostate cancer and a higher likelihood of earlier-onset or more aggressive disease.
+- **Differential Diagnosis:**
+  1. **Clinically significant prostate adenocarcinoma** (must be excluded prior to transplant clearance).
+  2. **Benign prostatic hyperplasia (BPH)** (consistent with nocturia, though a jump from 0.3 to 5.5 ng/mL in ~2.4 years is steeper than typical BPH progression alone).
+  3. **Acute or subclinical prostatitis / urinary tract infection**, or **transient PSA elevation** from recent urinary tract instrumentation/catheterization or ejaculation.
 
-### B. Criteria Warranting Advanced Imaging
-1. **Dedicated Prostate MRI — Non-Contrast Biparametric MRI (bpMRI) Preferred:**
-   - **Renal Safety:** Because of ESRD (eGFR 8 mL/min/1.73 m², anuric), **non-contrast biparametric prostate MRI (bpMRI)** is strongly preferred over gadolinium-enhanced multiparametric MRI (mpMRI) to avoid nephrogenic systemic fibrosis (NSF) risk (if gadolinium is ever deemed essential, use an ACR Group II agent only after nephrology/radiology review).
-   - **Indications for bpMRI:** Proceed if **any** of the following are present:
-     - Repeat total PSA remains **≥4.0 ng/mL** (or **>3.0 ng/mL** with continued upward trajectory); **OR**
-     - **Abnormal DRE** (palpable nodule, induration, or asymmetry); **OR**
-     - Persistent **PSAV >0.75 ng/mL/year** or concerning % free PSA (`<10–15%`).
-2. **Staging Imaging (PSMA PET/CT or Bone Scan + CT):**
-   - Warranted **if prostate biopsy confirms clinically significant prostate cancer** (Grade Group ≥2 / Gleason ≥7, or unfavorable intermediate/high-risk features) to exclude nodal or distant metastases prior to transplant clearance.
+### Implications for Combined Heart-Kidney Transplantation
+- **Immunosuppression Risk:** Post-transplant chronic immunosuppression impairs T-cell–mediated tumor surveillance, which can accelerate the growth and metastatic progression of occult or untreated intermediate-/high-risk prostate cancer. Active, untreated, clinically significant malignancy is therefore a contraindication to solid organ transplantation.
+- **Avoiding Unnecessary Transplant Delay:** Conversely, benign causes of PSA elevation (prostatitis, BPH) or **very-low-risk / low-risk indolent prostate cancer** (e.g., Grade Group 1 / Gleason 3+3) generally **do not preclude transplantation** once accurately characterized, and many centers proceed with listing or active surveillance without prolonged waiting periods.
+- **Conclusion:** Prompt, structured, risk-stratified evaluation is required to rule out clinically significant prostate cancer without unnecessarily delaying life-saving combined heart-kidney transplantation.
 
-### C. Referral & Multidisciplinary Pathway
-1. **Expedited Urology Consultation:**
-   - Urology referral has been initiated by Nephrology; recommend **urgent scheduling** given active combined heart–kidney transplant evaluation.
-   - Scope: Perform DRE, review repeat PSA/% free PSA, order non-contrast bpMRI if criteria met, and determine need for **MRI-targeted + systematic prostate biopsy** (a **transperineal biopsy** approach is preferred to minimize urosepsis risk in an ESRD/heart failure pre-transplant candidate, with appropriate peri-procedural antiplatelet/bleeding management).
-2. **Multidisciplinary Transplant Selection Committee & Oncology Coordination:**
-   - **Benign Findings** (normalized PSA or negative bpMRI/biopsy): Clear from a prostate oncology standpoint for transplant listing with routine PSA surveillance.
-   - **Low-Risk / Very-Low-Risk Localized Prostate Cancer** (Grade Group 1): Joint review with Urology, Radiation Oncology, and Transplant Committee regarding active surveillance vs. definitive therapy and listing eligibility.
-   - **Intermediate- or High-Risk Prostate Cancer** (Grade Group ≥2): Coordinate definitive oncologic therapy (**radiotherapy ± androgen deprivation therapy [ADT] favored** over radical prostatectomy given severe HFrEF [LVEF 22%] and high surgical/anesthetic risk) and establish the required post-treatment disease-free waiting period prior to combined heart–kidney transplantation.
+---
+
+## 3. Risk-Stratified Follow-Up & Management Plan
+
+### A. Initial Follow-Up Testing & Timing
+1. **Confirmatory Repeat Total PSA with Percent Free PSA (`% free PSA`)** *(ordered for 2023-01-14)*:
+   - **Timing:** **4–6 weeks** from the 2022-12-15 draw (or expedited to **2–4 weeks** if combined heart-kidney transplant listing is urgent).
+   - **Pre-test precautions:** Instruct patient to avoid ejaculation, vigorous perineal pressure, and any urinary catheterization/instrumentation for **48–72 hours** prior to venipuncture.
+   - **Rationale:** Confirms whether the 5.5 ng/mL value reflects persistent elevation versus transient/spurious elevation; `% free PSA` helps differentiate BPH (higher `% free PSA`, typically > 25%) from prostate cancer (lower `% free PSA`).
+2. **Urinalysis (and Urine Culture if indicated):**
+   - **Timing:** At next clinical contact / prior to repeat PSA.
+   - **Rationale:** Evaluate for pyuria/bacteriuria to rule out subclinical UTI or prostatitis. If prostatitis/UTI is identified, treat appropriately and repeat PSA 4–6 weeks after completing therapy.
+3. **Digital Rectal Exam (DRE):**
+   - **Timing:** Coordinate with Urology (building on the 2022-12-16 Urology e-consult) if not recently performed.
+   - **Rationale:** Assess prostate size, consistency, nodularity, induration, or asymmetry.
+
+### B. Criteria Warranting Advanced Imaging (Prostate MRI)
+Proceed to **dedicated prostate MRI** if **any** of the following criteria are met:
+- **Persistent PSA elevation** on repeat testing (e.g., **repeat total PSA ≥ 4.0 ng/mL**, or **> 3.0 ng/mL** given Black/African American race and rapid PSA velocity > 0.75 ng/mL/year), **OR**
+- **Low percent free PSA** (e.g., **`% free PSA` < 10–15%**, or **< 25%** in the 4.0–10.0 ng/mL diagnostic gray zone), **OR**
+- **Abnormal DRE** (palpable nodule, induration, or asymmetry).
+
+**Imaging Modality & Renal Considerations:**
+- **Multiparametric MRI (mpMRI) of the prostate** (with PI-RADS v2.1 scoring) is the preferred modality to localize suspicious lesions and calculate PSA density.
+- Because the patient has **ESRD / atrophic kidneys**, coordinate with Radiology to determine whether a **non-contrast biparametric MRI (bpMRI)** is sufficient or whether a **Group II macrocyclic gadolinium-based contrast agent** can be safely administered after renal risk-benefit review.
+
+### C. Referral Pathway & Further Evaluation
+1. **Urology Consultation / Follow-Up:**
+   - Follow up on the **2022-12-16 E-Consult to Urology** for DRE, review of repeat total/`% free PSA` and MRI findings, and consideration of adjunct risk biomarkers (e.g., 4Kscore, Prostate Health Index [PHI], or SelectMDx) if MRI/PSA results are equivocal.
+2. **Prostate Biopsy Indications:**
+   - **MRI-ultrasound fusion-targeted biopsy** (plus systematic sampling, preferably **transperineal** approach to minimize infectious risk in a pre-transplant candidate) if:
+     - mpMRI/bpMRI demonstrates **PI-RADS 3, 4, or 5** lesions, **OR**
+     - **DRE is abnormal**, **OR**
+     - **Persistent high clinical suspicion** (e.g., rising PSA or high PSA density ≥ 0.15 ng/mL/cc) despite negative/equivocal MRI.
+3. **Staging & Multidisciplinary Clearance (If Biopsy Positive):**
+   - If biopsy reveals **clinically significant prostate cancer (Grade Group ≥ 2 / Gleason ≥ 3+4)**, obtain staging (e.g., **PSMA PET/CT** or bone scan + CT) and present at **Multidisciplinary Urologic Oncology & Transplant Selection Tumor Board** to determine definitive therapy (e.g., prostatectomy vs. radiation) and required waiting period prior to transplant listing.
+   - If biopsy shows **benign pathology** or **low-risk indolent disease (Grade Group 1)**, communicate findings to the **Heart-Kidney Transplant Team** to support timely oncology clearance for listing with appropriate surveillance.

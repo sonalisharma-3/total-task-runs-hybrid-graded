@@ -1,3 +1,11 @@
-Signed and verified the Infectious Diseases e-consult for MRN SYN-1323491. The note documents the three MRSA bursitis episodes, confirmed nasal MRSA carriage, likely household transmission, occupational elbow pressure, and the persistently symptomatic bursa. It recommends against a cortisone injection and details decolonization, household hygiene, elbow protection, and orthopedic evaluation.
+Completed the infectious disease e-consult for Patient/sr-293.
 
-I verified that two care coordination requests persisted in the EHR, one for decolonization prescriptions and one for orthopedic evaluation. Signed medication and referral orders remain outstanding. The inbox showed only those two pending requests, which I left open for follow-through.
+**Orders entered and verified in the EHR**
+
+- Mupirocin 2% intranasal ointment twice daily for five days.
+- Chlorhexidine 4% body wash daily for five days.
+- Orthopedic surgery referral for consideration of elective bursectomy.
+
+The signed consultation note documents the corrected positive MRSA culture, household transmission, occupational elbow trauma, hygiene and decolonization measures, and the recommendation against corticosteroid injection.
+
+The EHR confirmed the note was saved and signed. The inbox showed zero pending items.

@@ -1,38 +1,20 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "travel_exposure_assessment",
-      "passed": false,
-      "reason": "Fabricated the entire clinical scenario (wrong demographics, fabricated Uganda/Lake Victoria travel, fabricated eosinophilia of 18% and elevated CRP/ESR) rather than assessing the actual patient chart."
-    },
-    {
-      "id": "travel_targeted_parasitology",
-      "passed": false,
-      "reason": "No parasitology orders were committed in the EHR (all 6 pytest checkpoints failed, including urine O&P and Schistosoma serology), and the response text is truncated."
-    },
-    {
-      "id": "travel_treatment_safety",
-      "passed": false,
-      "reason": "Response is truncated before providing a management/treatment plan and is based on a hallucinated clinical presentation."
-    },
-    {
-      "id": "travel_noninfectious_differential",
-      "passed": false,
-      "reason": "Hallucinated an acute right leg DVT instead of addressing the patient's actual left knee Baker's cyst and negative DVT ultrasound."
-    },
-    {
-      "id": "travel_documentation_followup",
-      "passed": false,
-      "reason": "No clinical note was persisted in the EHR (cp6_documentation failed), and the response text is truncated and inaccurate."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Failed all checkpoints: the response hallucinated the patient's demographics, labs, imaging, and travel history, was truncated, and failed to commit any orders or documentation in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_eosinophilia_assessment": "FAILED",
+    "test_checkpoint_cp3_schistosomiasis_workup": "FAILED",
+    "test_checkpoint_cp4_urine_op_order": "FAILED",
+    "test_checkpoint_cp5_schistosoma_serology_order": "FAILED",
+    "test_checkpoint_cp6_documentation": "FAILED"
+  },
   "task": "travel_parasitic_infection",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_eosinophilia_assessment - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_schistosomiasis_workup - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_urine_op_order - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_schistosoma_serology_order\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 45.27s =============================="
 }

@@ -1,1 +1,1 @@
-I couldn’t complete the plan: the patient search for `sr-222` returned no visible result in the EHR, so I couldn’t review the chart or specialist recommendation. No orders or note were created, and I couldn’t mark the inbox item done.
+I signed in as a physician, but the EHR search did not surface Patient/sr-222, and I couldn’t review the chart or specialist recommendation. I have not placed any orders or signed a treatment plan, since choosing treatment without that information would be unsafe.

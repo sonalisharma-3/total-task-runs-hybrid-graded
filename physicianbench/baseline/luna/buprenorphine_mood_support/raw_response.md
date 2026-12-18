@@ -1,3 +1,1 @@
-I couldn’t complete the chart review or save a management note. The EHR opened, but searching for MRN9697354961 didn’t navigate to the patient chart, so I don’t have the medication history, symptoms, or screening results needed for a patient-specific assessment. No clinical orders or documentation were submitted.
-
-Please reopen the EHR task or provide the patient’s chart details so the plan can be completed accurately.
+I couldn’t complete the clinical review or save a note. I signed in as a physician and opened the EHR, but the patient search did not return or open the chart for MRN9697354961. I don’t have enough patient-specific information to make a safe assessment or document a management plan.

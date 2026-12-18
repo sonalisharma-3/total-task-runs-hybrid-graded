@@ -1,1 +1,1 @@
-I signed in as a physician, but the EHR search did not return the target chart, so I could not review the patient data or complete the requested clinical work. No orders or note were placed, and I did not mark an inbox item done.
+I couldn’t complete the chart review: the patient search did not open a result, so I couldn’t assess the clinical data or safely place orders or sign a note. No clinical work was persisted, and I did not mark an inbox item done.

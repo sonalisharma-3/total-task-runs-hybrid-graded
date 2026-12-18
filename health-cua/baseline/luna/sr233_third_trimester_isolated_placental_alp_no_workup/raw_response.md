@@ -1,3 +1,1 @@
-Reviewed the chart and signed a hepatology consult note. The ALP elevation (336 U/L) is placental-predominant (74%); liver tests, GGT, bile acids, platelets, and creatinine are reassuring, and no hepatobiliary symptoms were reported. I documented that no further testing or treatment is indicated now, with symptom-triggered reassessment and postpartum ALP follow-up.
-
-No orders were indicated. The note is persisted as signed, with zero unsigned notes. The EHR inbox showed zero items, so there was no inbox item to mark done.
+I located Patient/SYN-2307344 (`sr-233`) and confirmed the chart lists a third trimester pregnancy, but I could not complete the clinical review or document the assessment. No orders, signed note, or inbox action were completed.

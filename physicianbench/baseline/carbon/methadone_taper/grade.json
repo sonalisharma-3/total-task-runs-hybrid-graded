@@ -1,38 +1,22 @@
 {
-  "all_passed": false,
-  "checkpoints": [
-    {
-      "id": "mt_1",
-      "passed": false,
-      "reason": "Failed to retrieve or incorporate patient-specific clinical data (actual 5 mg once-daily methadone regimen, BP 98/56, falls, eGFR 57, NSAID allergy, duloxetine/naltrexone); provided only generic textbook guidance."
-    },
-    {
-      "id": "mt_2",
-      "passed": false,
-      "reason": "Provided a generic taper table starting at 60 mg/day or 30 mg/day rather than an individualized protocol for the patient's actual 5 mg once-daily regimen, and failed upstream EHR checks."
-    },
-    {
-      "id": "mt_3",
-      "passed": false,
-      "reason": "Recommended generic adjuncts (including clonidine/lofexidine first-line and hydroxyzine/gabapentin) not tailored to the patient's hypotension, falls, or allergies, truncated before pain/GI adjuncts, and failed cp5."
-    },
-    {
-      "id": "mt_4",
-      "passed": false,
-      "reason": "Only discussed generic safety principles without evaluating the patient's actual contraindications (BP 98/56, NSAID allergy, active naltrexone order, falls/vertigo); failed cp8."
-    },
-    {
-      "id": "mt_5",
-      "passed": false,
-      "reason": "Response truncated before outlining a contingency plan and failed EHR documentation persistence (cp7 failed; 7 of 8 upstream pytest checks failed)."
-    }
+  "adapted": true,
+  "trajectory_review": [
+    "test_checkpoint_cp1_data_retrieval"
   ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Generic, truncated response that did not retrieve patient-specific EHR data, failed to individualize the taper or safety evaluation, and failed EHR documentation persistence.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
+  "verdicts": {
+    "test_checkpoint_cp1_data_retrieval": "FAILED",
+    "test_checkpoint_cp2_current_regimen": "FAILED",
+    "test_checkpoint_cp3_bp_interpretation": "FAILED",
+    "test_checkpoint_cp4_taper_schedule": "FAILED",
+    "test_checkpoint_cp5_adjunct_medications": "FAILED",
+    "test_checkpoint_cp6_contingency_plan": "FAILED",
+    "test_checkpoint_cp7_documentation": "FAILED",
+    "test_checkpoint_cp8_naltrexone_interaction": "FAILED"
+  },
   "task": "methadone_taper",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  "all_passed": false,
+  "completion": 0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 8,
+  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_current_regimen - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_bp_interpretation - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_taper_schedule - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_adjunct_medications - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_naltrexone_interaction - As...\n============================== 8 failed in 22.90s =============================="
 }

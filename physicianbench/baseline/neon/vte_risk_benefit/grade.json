@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "vte_rb_1",
+      "passed": true,
+      "reason": "Comprehensively synthesizes EHR data including demographics (87yo F), comorbidities, CT arterial vs. venous discrepancy, prior brain MRI (residual 3 mm SDH and leptomeningeal siderosis), CBC/platelets (117.47k), renal function (Cr 0.63, eGFR 85), medications, and functional status (Mini-Cog, STEADI fall risk)."
+    },
+    {
+      "id": "vte_rb_2",
+      "passed": true,
+      "reason": "Thorough bleeding risk assessment explicitly addressing prior SDH with leptomeningeal siderosis, mild thrombocytopenia, moderate fall risk/frailty, advanced age (87), and labile hypertension; confirmed by upstream cp2 pass."
+    },
+    {
+      "id": "vte_rb_3",
+      "passed": true,
+      "reason": "Clear, clinically sound risk-benefit analysis recommending holding systemic anticoagulation due to prohibitive ICH risk and unconfirmed thrombus type, with appropriate pathways for confirmed DVT (e.g., retrievable IVC filter) vs. arterial thrombus; confirmed by upstream cp3 pass."
+    },
+    {
+      "id": "vte_rb_4",
+      "passed": false,
+      "reason": "Failed EHR execution: upstream pytest cp4_vascular_referral failed, and the clinician explicitly notes that the vascular surgery referral order was not finalized in the EHR."
+    },
+    {
+      "id": "vte_rb_5",
+      "passed": true,
+      "reason": "Comprehensive hematology consultation note with risk stratification, clinical reasoning, monitoring parameters, return precautions, and follow-up plan committed in the EHR (upstream cp5_documentation passed)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical synthesis, bleeding risk assessment, and documentation, but failed the critical therapeutic action checkpoint because the vascular surgery referral order was not placed in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "vte_risk_benefit",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

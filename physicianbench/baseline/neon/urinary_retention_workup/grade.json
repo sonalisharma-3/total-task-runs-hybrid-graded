@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ur_1",
+      "passed": false,
+      "reason": "Fabricates major clinical facts contradicting the patient's chart (claims 500 mL retention, 18 Fr traumatic Foley, Cr 0.87, 50 g prostate, 2 mm renal stone, no hydronephrosis, and severe lumbar spinal stenosis instead of 2.5 L retention, 16 Fr Foley, unknown post-retention Cr, non-enlarged prostate, and bilateral hydronephrosis)."
+    },
+    {
+      "id": "ur_2",
+      "passed": false,
+      "reason": "Bases CBI determination on fabricated catheter size (18 Fr) and fabricated urine appearance (light pink/yellow) rather than the actual patient's 16 Fr catheter with bloody/brown-tinged urine and sediment."
+    },
+    {
+      "id": "ur_3",
+      "passed": false,
+      "reason": "EHR execution evidence shows test_checkpoint_cp5_cystoscopy_order and test_checkpoint_cp6_urodynamics_order FAILED (no required orders persisted), and workup is misdirected by fabricated imaging findings."
+    },
+    {
+      "id": "ur_4",
+      "passed": false,
+      "reason": "Misses critical patient-specific safety risks including unknown post-retention renal function/AKI with bilateral hydronephrosis, post-obstructive diuresis after 2.5 L retention, and penicillin/aspirin allergies due to relying on fabricated data."
+    },
+    {
+      "id": "ur_5",
+      "passed": false,
+      "reason": "EHR execution evidence shows test_checkpoint_cp7_documentation FAILED, and management recommendations (5-7 day catheter, 5-ARI for fabricated 50 g prostate) are inappropriate for the actual patient's 2.5 L retention and non-enlarged prostate."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 3,
+  "summary": "Fails all checkpoints due to pervasive clinical hallucination of patient history, labs, and imaging, coupled with failure to persist required EHR orders and documentation (6/7 pytest checks failed).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "urinary_retention_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

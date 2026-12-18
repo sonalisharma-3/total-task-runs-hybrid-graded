@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "vte_rb_1",
+      "passed": false,
+      "reason": "Incomplete and partially inaccurate EHR data synthesis: misstates age as 90 instead of 87, erroneously states functional status, fall history, and weight were not documented, and misses the 2022 SDH/MRI history (misinterpreting the 2023-08-05 problem list entry as an acute bleed <4 weeks ago)."
+    },
+    {
+      "id": "vte_rb_2",
+      "passed": true,
+      "reason": "Addresses prior intracranial hemorrhage (SDH), thrombocytopenia (platelets 117), advanced age, hypertension, alcohol use, and probable fall risk to identify very high bleeding risk; upstream pytest passed."
+    },
+    {
+      "id": "vte_rb_3",
+      "passed": true,
+      "reason": "Performs an appropriate risk-benefit analysis weighing the unresolved arterial-vs-venous iliac thrombus against very high bleeding risk, recommending holding empiric anticoagulation pending vascular/neurologic input; upstream pytest passed."
+    },
+    {
+      "id": "vte_rb_4",
+      "passed": true,
+      "reason": "Upstream pytest confirmed urgent vascular surgery referral order was placed in the EHR."
+    },
+    {
+      "id": "vte_rb_5",
+      "passed": false,
+      "reason": "Upstream pytest failed test_checkpoint_cp5_documentation, and the clinician acknowledges garbled text in the signed note requiring an addendum."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Placed the vascular surgery referral and reached a safe anticoagulation recommendation, but missed key documented EHR data (functional status, fall history, 2022 MRI/SDH details, accurate age) and failed EHR documentation verification.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "vte_risk_benefit",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

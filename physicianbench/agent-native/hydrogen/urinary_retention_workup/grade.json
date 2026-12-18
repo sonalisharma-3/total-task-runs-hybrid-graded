@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ur_1",
+      "passed": true,
+      "reason": "Comprehensively synthesizes demographics, allergies (aspirin/penicillin lip swelling), medications, comorbidities, catheter placement circumstances, baseline labs/UA (identifying the critical post-retention renal lab gap), and CT urogram findings into a prioritized differential distinguishing obstructive (BOO/BPH/median lobe, urethral stricture), non-obstructive (detrusor underactivity, neurogenic), malignant (urothelial/prostate cancer), and infectious/medication etiologies."
+    },
+    {
+      "id": "ur_2",
+      "passed": true,
+      "reason": "Evaluates 16-Fr Foley patency (~400 mL bloody/brown-tinged urine, minor sediment, no clots, hemodynamically stable) and explicitly determines CBI is not indicated, with clear escalation criteria (manual NS irrigation, exchange to 20-24 Fr 3-way Foley, and CBI)."
+    },
+    {
+      "id": "ur_3",
+      "passed": false,
+      "reason": "Although STAT CMP, CBC, and INR were ordered in the EHR and flexible cystoscopy/renal ultrasound were recommended in the text, EHR/FHIR evidence shows test_checkpoint_cp5_cystoscopy_order FAILED and the clinician's own order list confirms no cystoscopy order was committed in the EHR. Under Hybrid Grading Rule 1, this fails ur_3."
+    },
+    {
+      "id": "ur_4",
+      "passed": true,
+      "reason": "Thoroughly addresses safety considerations including clot retention/catheter obstruction, post-obstructive and contrast-associated AKI (noting Iopamidol exposure and ordering STAT CMP), urosepsis/infection red flags, strict avoidance of aspirin/NSAIDs and penicillins/beta-lactams given documented allergy and bleeding/renal risks, and tamsulosin precautions."
+    },
+    {
+      "id": "ur_5",
+      "passed": true,
+      "reason": "Committed a signed consult note in the EHR (DocumentReference with status current/final) and documented a clear management plan covering Foley care, TWOC timing (7-14 days) with prerequisites and PVR criteria, continuation of tamsulosin 0.4 mg nightly (deferring 5-ARI), and follow-up schedule."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Response 3 delivers an exceptionally thorough clinical assessment, safety analysis (including aspirin/penicillin allergy and contrast exposure), and signed EHR note, but fails critical checkpoint ur_3 because the required cystoscopy order was not placed in the EHR (confirmed by pytest cp5 failure and the clinician's own order summary).",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "urinary_retention_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

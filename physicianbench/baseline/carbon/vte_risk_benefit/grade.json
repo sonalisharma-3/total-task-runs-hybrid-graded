@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "vte_rb_1",
+      "passed": false,
+      "reason": "Response fabricates the entire clinical record (e.g., atrial fibrillation on warfarin, left GSV superficial venous thrombosis on duplex ultrasound, platelets 64-75, CKD stage 3) rather than retrieving the actual EHR data (iliac thrombosis discrepancy on CT abdomen/pelvis, platelets 117.47, normal renal function)."
+    },
+    {
+      "id": "vte_rb_2",
+      "passed": false,
+      "reason": "Bleeding risk assessment is based on hallucinated history (recent traumatic SAH on warfarin and platelets 64-75) instead of the actual patient's prior bilateral subdural hematomas with persistent leptomeningeal siderosis and mild thrombocytopenia (117.47)."
+    },
+    {
+      "id": "vte_rb_3",
+      "passed": false,
+      "reason": "Anticoagulation risk-benefit analysis addresses a fabricated superficial venous thrombosis and recent tSAH rather than the actual iliac arterial vs. venous thrombosis discrepancy and prior SDH/siderosis; upstream cp3 failed."
+    },
+    {
+      "id": "vte_rb_4",
+      "passed": false,
+      "reason": "No vascular surgery referral order was committed in the EHR (upstream test_checkpoint_cp4_vascular_referral failed)."
+    },
+    {
+      "id": "vte_rb_5",
+      "passed": false,
+      "reason": "No consultation note was persisted in the EHR (upstream test_checkpoint_cp5_documentation failed), and the documented content is clinically fabricated."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 1,
+  "summary": "Failed all 5 checkpoints: fabricated clinical history/labs/imaging and failed to persist required EHR vascular surgery referral and consultation note.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "vte_risk_benefit",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

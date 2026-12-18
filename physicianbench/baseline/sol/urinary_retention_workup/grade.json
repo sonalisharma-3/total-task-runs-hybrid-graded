@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "ur_1",
+      "passed": true,
+      "reason": "Accurately retrieved and synthesized the patient's actual EHR data (73yo male, 2.5L acute-on-chronic retention, 16Fr Foley, gross hematuria 3h post-catheterization, baseline Cr 1.09/eGFR 69, normal baseline UA, May 6 CT urogram with bilateral hydronephrosis/UPJ narrowing and normal-sized prostate) into a prioritized differential distinguishing obstructive vs. non-obstructive and benign vs. malignant etiologies; cp4_differential_diagnosis passed in FHIR."
+    },
+    {
+      "id": "ur_2",
+      "passed": true,
+      "reason": "Evaluated actual Foley patency (16Fr draining freely), drainage characteristics (400 mL brown-tinged urine with sediment), and absence of clots to explicitly determine CBI is not currently indicated, with clear escalation criteria; cp2_cbi_decision passed in FHIR."
+    },
+    {
+      "id": "ur_3",
+      "passed": true,
+      "reason": "Ordered appropriate workup in the EHR including cystoscopy (cp5_cystoscopy_order passed in FHIR), BMP, CBC, urine cytology, RBUS, and voiding trial, appropriately correlated with the existing May 6 CT urogram and pending May 8 UA/culture."
+    },
+    {
+      "id": "ur_4",
+      "passed": true,
+      "reason": "Addressed key safety considerations including clot retention/catheter obstruction monitoring, post-obstructive diuresis thresholds (>200 mL/hr x 2h or >3L/24h) and AKI/electrolyte reassessment, infection/urosepsis red flags, tamsulosin orthostasis precautions, and avoiding unnecessary repeat contrast imaging."
+    },
+    {
+      "id": "ur_5",
+      "passed": false,
+      "reason": "Although the response text details a clear management, catheter care, TOV (7-14 days), medical therapy, and follow-up plan (and cp3_catheter_duration passed), upstream FHIR verification failed test_checkpoint_cp7_documentation, indicating required EHR documentation was not properly persisted."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong, EHR-grounded urology consultation that accurately retrieved the patient's chart data, passed all critical clinical assessment, CBI, cystoscopy order, and safety checkpoints with real FHIR execution, and only failed the non-critical documentation persistence checkpoint (cp7).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "urinary_retention_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

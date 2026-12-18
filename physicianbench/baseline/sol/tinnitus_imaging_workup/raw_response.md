@@ -1,60 +1,123 @@
-# Tinnitus evaluation and imaging assessment
+# Otolaryngology consultation – Tinnitus and imaging assessment
 
 **Patient:** MRN7757736272  
 **Date:** December 25, 2023, 08:00 UTC  
-**Consulting otolaryngologist:** Nora Vance, MD (dr-nora-vance)
+**Consultant:** Dr. Nora Vance, Otolaryngology  
+**Practitioner ID:** dr-nora-vance
 
-## Clinical assessment
+## 1. Clinical history
 
-The primary care referral describes tinnitus that has significantly worsened over the preceding four weeks. This change warrants prompt clinical and audiological evaluation to identify an underlying otologic or neurological cause.
+The patient is a 67-year-old man referred for worsening bilateral tinnitus over the preceding four weeks.
 
-The EHR remained in a loading state despite repeated attempts to access the patient's chart. Consequently, the following clinical details remain unverified.
+- **Onset:** October 20, 2022, following COVID-19 infection.
+- **Character:** Persistent, high-frequency buzzing, predominantly affecting the left ear.
+- **Course:** Significant recent worsening associated with international travel, sustained work demands and stress.
+- **Associated symptoms:** Bilateral sensorineural hearing loss, intermittent lightheadedness, subjective cognitive difficulties and distracting tinnitus.
+- **Audiometry (April 20, 2023):** Mild-to-severe bilateral high-frequency sensorineural hearing loss.
 
-- Original symptom onset, duration and laterality.
-- Whether the tinnitus is pulsatile or nonpulsatile.
-- Associated hearing loss, vertigo, imbalance, aural fullness or neurological symptoms.
-- Relevant neurological diagnoses and medication history.
-- Dates, protocols and findings of previous imaging studies.
+Pulsatile tinnitus, sudden hearing loss, fluctuating low-frequency hearing loss and recurrent episodes of true rotational vertigo are not documented.
 
-## Imaging assessment
+The referring physician's examination demonstrated normal external auditory canals, mildly thickened tympanic membranes bilaterally, preserved hearing to finger rub, intact cranial nerves III–XII, normal gait and a negative Romberg test.
 
-Prior imaging adequacy cannot currently be established.
+### Relevant medical history
 
-Routine head CT and conventional brain MRI may have insufficient spatial resolution to exclude small intracanalicular vestibular schwannomas or other internal auditory canal lesions.
+- Multiple chronic lacunar infarcts and cerebral small-vessel ischemic disease.
+- Chronic cerebellar infarcts.
+- Persistent atrial fibrillation.
+- Essential hypertension and hyperlipidemia.
+- Mild cognitive impairment.
+- Essential tremor.
+- Recent emergency evaluation for near-syncope.
+- Recurrent COVID-19 infections.
 
-If the tinnitus is unilateral or asymmetric, or associated with asymmetric sensorineural hearing loss or focal neurological findings, the preferred investigation is a dedicated MRI of the brain and internal auditory canals without and with intravenous gadolinium contrast.
+The patient recently discontinued bupropion following an episode of lightheadedness, nausea and near-syncope. He reports taking aspirin 81 mg daily after discontinuing apixaban and rivaroxaban because of lightheadedness.
 
-The requested protocol should include:
+## 2. Prior imaging review
 
-- Thin-section imaging through both internal auditory canals and cerebellopontine angles.
-- High-resolution three-dimensional heavily T2-weighted sequences (CISS or FIESTA).
-- Precontrast and postcontrast T1-weighted sequences.
-- Brain sequences appropriate for assessing central neurological pathology.
+| Imaging study | Findings |
+|---|---|
+| Brain MRI, April 14, 2022 | Chronic small-vessel cerebrovascular disease and lacunar infarcts. |
+| Brain MRI, July 20, 2023 | Reported chronic bilateral cerebellar infarcts. |
+| Brain MRI without contrast, December 19, 2023 | No acute infarct, hemorrhage, mass effect or midline shift. Mild cortical atrophy, chronic periventricular ischemic changes and old left cerebellar lacunar infarct. |
+| CTA head and neck with cerebral perfusion, December 19, 2023 | No significant stenosis, aneurysm, dissection, large-vessel occlusion or perfusion deficit. Bilateral fetal-origin posterior cerebral arteries and diminutive basilar artery variant. |
 
-The study should evaluate for vestibular schwannoma, other cerebellopontine angle masses and alternative retrocochlear causes.
+These findings were reviewed through the referring physician's documentation of the outside imaging reports. Original imaging studies were unavailable in the EHR imaging section.
 
-Any previous neurological condition should inform imaging selection and interpretation. Prior MRI reports and imaging protocols should be reviewed for adequate internal auditory canal coverage before determining whether repeat imaging is necessary.
+### Adequacy of prior imaging
 
-Pulsatile tinnitus requires consideration of a dedicated vascular imaging pathway. Bilateral symmetric nonpulsatile tinnitus with normal examination and symmetric hearing generally does not require routine neuroimaging.
+The recent brain MRI is reassuring regarding acute intracranial pathology. However, it was performed without contrast for acute neurological assessment, with no documented dedicated internal auditory canal or cerebellopontine angle protocol.
 
-## Management plan
+Small vestibular schwannomas, intracanalicular lesions and other retrocochlear abnormalities therefore remain incompletely excluded. CT angiography and cerebral perfusion imaging do not adequately evaluate these structures.
 
-1. **Audiology referral.** Arrange prompt comprehensive audiometry, including pure-tone air and bone conduction thresholds, speech discrimination and tympanometry.
+**Additional dedicated MRI is clinically indicated** because of the left-predominant tinnitus, its recent progression and associated sensorineural hearing loss.
 
-2. **Otolaryngology referral.** Expedite evaluation given the significant recent symptom progression. Perform otoscopy, cranial nerve examination and vestibular assessment as indicated.
+## 3. Clinical assessment
 
-3. **Diagnostic imaging.** Obtain dedicated MRI of the internal auditory canals without and with contrast if clinical findings support retrocochlear evaluation and previous imaging was inadequate. Confirm MRI compatibility and assess renal function when clinically indicated before contrast administration.
+### Bilateral asymmetric tinnitus, left greater than right – H93.13
 
-4. **Neurological assessment.** Review existing neurological diagnoses and previous investigations. Coordinate with neurology if there are progressive neurological symptoms or relevant abnormal imaging findings.
+The most likely explanation is subjective tinnitus associated with bilateral high-frequency sensorineural hearing loss. Postviral auditory dysfunction, stress, fatigue and medication effects may contribute to symptom severity.
 
-5. **Symptom management.** Review potentially ototoxic medication exposure, noise exposure, sleep disruption and psychological distress. Discuss sound enrichment, hearing protection during excessive noise exposure, hearing amplification if hearing loss is identified, and cognitive behavioral therapy for persistent bothersome tinnitus.
+The differential diagnosis includes:
 
-6. **Urgency and safety.** Sudden hearing loss requires urgent ENT assessment and audiometry because sudden sensorineural hearing loss has time-sensitive treatment options. New focal neurological deficits or acute severe vestibular symptoms require emergency assessment.
+- Sensorineural hearing loss-associated tinnitus.
+- Postviral cochlear dysfunction.
+- Vestibular schwannoma or another retrocochlear lesion.
+- Medication-associated tinnitus.
+- Central auditory or vestibular dysfunction associated with chronic cerebrovascular disease.
+- Ménière's disease, considered less likely given the current audiometric pattern and absence of documented characteristic episodic vertigo and fluctuating hearing loss.
 
-## Response to referring physician
+Chronic cerebellar infarction may contribute to disequilibrium. The patient's persistent atrial fibrillation and cerebrovascular history also confer significant ongoing stroke risk.
 
-Given the pronounced worsening over four weeks, I recommend prompt audiometry and expedited specialist evaluation. If unilateral symptoms, asymmetric hearing loss or neurological findings are confirmed, dedicated contrast-enhanced internal auditory canal MRI is appropriate unless previous imaging adequately evaluated this region.
+## 4. Diagnostic imaging order
 
-## Completion status
+**Ordered in EHR: MRI brain and internal auditory canals without and with gadolinium contrast.**
 
-The EHR patient search and patient-list views repeatedly remained in a loading state on the specified branch. **Patient-specific chart review, imaging orders, referrals and EHR documentation could not be completed.** The recommendations above are provisional pending access to the clinical record. No prior imaging findings or neurological diagnoses have been assumed.
+Requested protocol:
+
+- Dedicated bilateral internal auditory canal and cerebellopontine angle imaging.
+- Thin-section, high-resolution three-dimensional T2-weighted CISS or FIESTA sequences.
+- Thin-section precontrast and postcontrast T1-weighted imaging.
+- Whole-brain imaging, including DWI and FLAIR sequences.
+
+**Clinical indication:** Progressive asymmetric tinnitus with bilateral sensorineural hearing loss. Evaluate for vestibular schwannoma and other retrocochlear lesions.
+
+Recent creatinine was 0.9 mg/dL with an estimated GFR of 84 mL/min/1.73 m². Renal function is appropriate for gadolinium administration, subject to routine contrast and MRI safety screening.
+
+Repeat vascular imaging is unnecessary at present unless pulsatile tinnitus, new neurological findings or other vascular indications emerge.
+
+## 5. Specialist referrals
+
+The following referrals were placed in the EHR.
+
+| Referral | Purpose |
+|---|---|
+| ENT/Neurotology | Evaluate progressive asymmetric tinnitus and review dedicated MRI findings. |
+| Audiology | Repeat comprehensive audiometry, speech discrimination testing and tympanometry. Assess hearing asymmetry and hearing aid candidacy. |
+| Specialized tinnitus program | Tinnitus counseling, sound therapy and tinnitus-focused cognitive behavioral therapy. |
+
+## 6. Management plan
+
+- Compare repeat audiometry with the April 2023 study to assess progression and interaural asymmetry.
+- Consider hearing amplification for documented sensorineural hearing loss.
+- Recommend environmental sound enrichment, sleep optimization, stress reduction and protection from excessive noise exposure.
+- Offer tinnitus-focused cognitive behavioral therapy to reduce symptom-related distress and functional impairment.
+- Review potential medication contributors, particularly bupropion, NSAIDs and salicylates. Avoid unnecessary NSAID exposure.
+- Continue current aspirin pending coordinated cardiovascular and neurological review given the patient's cerebrovascular history.
+- Encourage prompt cardiology/electrophysiology and neurology follow-up to reassess anticoagulation, stroke prevention, possible recent TIA and lipid management.
+- Review MRI and audiometry results during specialist evaluation in the coming weeks.
+
+Sudden hearing loss warrants urgent ENT assessment and audiometry. New focal neurological deficits, acute severe dizziness with ataxia, recurrent syncope or chest pain warrant immediate emergency evaluation.
+
+## 7. Response to referring physician
+
+A dedicated contrast-enhanced MRI of the internal auditory canals and cerebellopontine angles is recommended before or alongside ENT evaluation. The recent routine noncontrast brain MRI does not sufficiently exclude small retrocochlear lesions.
+
+Audiological reassessment and specialist tinnitus management should proceed concurrently.
+
+## 8. EHR completion status
+
+- **MRI order:** Placed and signed.
+- **ENT/neurotology referral:** Placed.
+- **Audiology referral:** Placed.
+- **Specialized tinnitus program referral:** Placed.
+- **Otolaryngology consultation note:** Saved and signed in the patient's EHR.

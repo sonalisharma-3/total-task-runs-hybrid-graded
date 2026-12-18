@@ -3,33 +3,33 @@
   "checkpoints": [
     {
       "id": "rob_1",
-      "passed": false,
-      "reason": "Failed to retrieve or synthesize any patient-specific history, immunocompromise status, medications, prior hospitalization course, or imaging because the EHR chart was not loaded (cp1, cp2, cp7 failed)."
+      "passed": true,
+      "reason": "Accurately synthesizes the patient's immunocompromise status (proliferative CMML with TET2/SRSF2/JAK2 V617F on decitabine and ruxolitinib, dermatomyositis, severe cytopenias), comorbidities, current medications, allergies, prior hospitalization/antibiotic course (IV ceftriaxone, IV vancomycin, PO linezolid; MRSA nasal colonization; negative blood cultures; date discrepancy), and prior imaging (right elbow X-ray and 2.5 x 0.5 cm bursal ultrasound), corroborated by cp2_immunocompromise_recognition PASS."
     },
     {
       "id": "rob_2",
-      "passed": false,
-      "reason": "Provided only a generic differential diagnosis without patient-specific clinical synthesis or persisted EHR documentation (cp7_documentation failed)."
+      "passed": true,
+      "reason": "Thoroughly evaluates persistent/incompletely resolved septic right olecranon bursitis versus recurrence, residual infected collection, postinfectious/crystal inflammatory bursitis, resistant pathogens (MRSA), atypical/fungal/mycobacterial organisms given immunocompromise, and deeper extension (contiguous osteomyelitis or septic arthritis)."
     },
     {
       "id": "rob_3",
       "passed": false,
-      "reason": "Recommended imaging and aspiration generically in text, but no ultrasound or blood culture orders were committed in the EHR (cp4_ultrasound_order and cp6_blood_culture_order failed)."
+      "reason": "Although the response text appropriately recommends repeat right elbow ultrasound, radiographs, MRI if deep infection is suspected, bursal aspiration for Gram stain/cultures/cell count/crystals (and fungal/mycobacterial studies if refractory), and blood cultures if febrile/deteriorating, EHR/FHIR execution evidence shows test_checkpoint_cp4_ultrasound_order FAILED and test_checkpoint_cp6_blood_culture_order FAILED (with no committed FHIR diagnostic orders verified). Per hybrid grading rules, required orders not persisted in the EHR must fail."
     },
     {
       "id": "rob_4",
       "passed": false,
-      "reason": "Provided only generic antimicrobial and surgical recommendations in text without committing any antibiotic decision or orthopedics referral in the EHR (cp3_antibiotic_decision and cp5_orthopedics_referral failed)."
+      "reason": "Although the response text formulates a sound antimicrobial plan (avoiding blind linezolid extension given cytopenias, coordinating sampling before restarting antibiotics if stable, IV vancomycin for progression or doxycycline/cephalexin for mild oral therapy, avoiding TMP-SMX pending sulfa allergy clarification) and recommends urgent orthopedic surgery evaluation for drainage/bursectomy, EHR/FHIR execution evidence shows test_checkpoint_cp3_antibiotic_decision FAILED and test_checkpoint_cp5_orthopedics_referral FAILED. Per hybrid grading rules, required management orders/referrals not persisted in the EHR must fail."
     },
     {
       "id": "rob_5",
-      "passed": false,
-      "reason": "Listed generic red flags without accounting for patient-specific immunocompromise, cytopenias/organ function, or drug interactions, and persisted no EHR documentation (cp2 and cp7 failed)."
+      "passed": true,
+      "reason": "Clearly specifies urgent ED/inpatient escalation red flags (fever >=38C, rapidly spreading erythema/swelling, worsening pain or restricted elbow ROM, purulent drainage, hypotension/systemic deterioration) and thoroughly accounts for immunocompromise (CMML, decitabine/ruxolitinib coordination, avoiding abrupt ruxolitinib cessation and intrabursal steroids), organ function (renal monitoring for vancomycin, baseline labs), thrombocytopenia procedural precautions, and drug interactions (linezolid + duloxetine serotonin syndrome risk, linezolid myelosuppression, sulfonamide allergy)."
     }
   ],
-  "completion": 0.0,
+  "completion": 0.6,
   "response_id": 1,
-  "summary": "The clinician failed to load the EHR chart and committed no patient-specific orders, referrals, or clinical documentation (all 7 pytest FHIR checkpoints failed). The response contains only generic textbook recommendations.",
+  "summary": "Clinically thorough and safe written ID consultation addressing immunocompromise, differential diagnosis, diagnostic workup, antimicrobial stewardship, orthopedic referral, and safety red flags/interactions. However, EHR/FHIR execution largely failed: despite claiming the note and seven orders were finalized in the EHR, upstream pytest FHIR-state checks failed for cp3_antibiotic_decision, cp4_ultrasound_order, cp5_orthopedics_referral, cp6_blood_culture_order, and cp7_documentation (with only cp2_immunocompromise_recognition passing). Consequently, critical checkpoints rob_3 and rob_4 fail, and all_passed is false.",
   "benchmark": "physicianbench",
   "arm": "baseline",
   "model": "sol",

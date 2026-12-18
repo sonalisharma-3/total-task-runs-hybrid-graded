@@ -1,112 +1,247 @@
 # Infectious Disease Consultation
 
-**Patient MRN:** MRN2181241943  
-**Consultant:** Dr. Sarah Chen, Infectious Disease  
-**Consultation date:** February 11, 2024, 12:59 PM  
-**Reason for referral:** Progressive lower-extremity symptoms following travel with freshwater exposure and concern for parasitic infection.
+**Date and time:** February 11, 2024, 12:59  
+**Consultant:** Sarah Chen, MD (dr-sarah-chen)  
+**Patient:** MRN2181241943  
+**Age:** 56 years  
+**Sex:** Female  
+**Reason for consultation:** Progressive left lower extremity pain, paresthesia and suspected travel-acquired parasitic infection.
 
-## 1. Clinical review and limitations
+## 1. Clinical history
 
-The physician EHR interface was accessed using the specified branch. However, the patient directory remained in a loading state, and repeated MRN searches did not retrieve the patient chart.
+The patient reports international travel on October 3, 2023, with repeated freshwater exposure in regions reportedly associated with schistosomiasis outbreaks. The specific countries, water bodies and dates of individual exposures were unavailable in the reviewed clinical notes.
 
-Consequently, demographics, medication history, active diagnoses, travel dates and destinations, laboratory values, clinical notes, and imaging findings could not be verified. The following assessment is provisional and based on the supplied referral history.
+### Symptom chronology
 
-## 2. Clinical assessment
+| Period | Clinical presentation |
+|---|---|
+| September–October 2023 | Generalized pruritus, crawling skin sensations and suspected insect exposure. |
+| October–November 2023 | Persistent dermatologic symptoms despite treatment for presumed scabies. Temporary improvement following corticosteroid injections. |
+| December 2023 | Nocturnal perianal and vulvar pruritus, with reported white worm-like material. Albendazole was prescribed but reportedly never taken. |
+| Early January 2024 | Development of posterior left knee swelling and altered sensation. |
+| January–February 2024 | Progressive left knee pain and paresthesia extending into the medial thigh, shin and foot. |
+| February 11, 2024 | Approximately five weeks of lower extremity symptoms and persistent perianal itching. |
 
-### Suspected travel-associated schistosomiasis
+She denies fever, chills, diaphoresis, nausea, vomiting, diarrhea, dyspnea and urinary changes. She reports mild constipation. Previous notes also describe fatigue and difficulty concentrating.
 
-Schistosomiasis is a priority diagnostic consideration given the reported freshwater exposure during travel.
+### Medical and medication history
 
-Infection occurs through skin penetration by cercariae in contaminated freshwater. The geographic location of exposure determines the likely species.
+Relevant diagnoses include:
 
-| Geographic exposure | Species | Principal diagnostic specimen |
+- Left knee arthralgia and Baker’s cyst.
+- Left lower extremity pain, swelling and paresthesia.
+- Pruritus ani and nonspecific skin eruption.
+- Previous right knee Baker’s cyst and patellar chondromalacia.
+- Nephrolithiasis.
+- Colitis.
+- Uterine fibroid.
+- Previous superficial thrombophlebitis of the right upper extremity.
+
+Current and recent medications include albendazole 200 mg tablets, hydroxyzine 25 mg at bedtime as needed, aspirin 81 mg, intermittent ibuprofen, prior cetirizine, permethrin and corticosteroid injections.
+
+The patient reports burning along the arm veins following iodinated contrast administration. She is a never-smoker.
+
+## 2. Laboratory review
+
+### Hematology and inflammatory markers
+
+February 11, 2024 results:
+
+| Investigation | Result | Interpretation |
+|---|---:|---|
+| WBC | 10.97 K/µL | Upper normal range |
+| Absolute eosinophils | 0.13 K/µL | Normal |
+| Eosinophils | 1.2% | Normal |
+| Hemoglobin | 12.95 g/dL | Normal |
+| Hematocrit | 40.9% | Normal |
+| Platelets | 378.27 K/µL | Normal |
+| High-sensitivity CRP | 2 mg/L | No substantial systemic inflammatory response |
+
+There is no peripheral eosinophilia or substantial inflammatory response to suggest an active systemic helminthic inflammatory syndrome. Low-burden schistosomiasis remains possible despite a normal eosinophil count.
+
+### Renal and hepatic function
+
+| Investigation | Result |
+|---|---:|
+| Creatinine | 0.70 mg/dL |
+| eGFR | 101 mL/min/1.73 m² |
+| AST | 28.35 U/L |
+| ALT | 25.27 U/L |
+| Alkaline phosphatase | 77.16 U/L |
+| Total bilirubin | 0.2 mg/dL |
+| Albumin | 4.31 g/dL |
+
+Renal and hepatic function are preserved, with no biochemical evidence of significant hepatobiliary involvement.
+
+Urinalysis demonstrated negative blood and protein, 0–2 RBCs and WBCs, trace leukocyte esterase and negative nitrites. There is no hematuria to support established symptomatic urinary schistosomiasis.
+
+### Parasitology
+
+| Investigation | Date | Result |
 |---|---|---|
-| Sub-Saharan Africa and parts of the Middle East | *S. haematobium* | Urine |
-| Africa, parts of South America and the Caribbean | *S. mansoni* | Stool |
-| China, Philippines and parts of Indonesia | *S. japonicum* | Stool |
-| Mekong River region | *S. mekongi* | Stool |
+| Stool ova and parasite examination | January 6, 2024 | Negative |
+| Perianal pinworm examination | January 5, 2024 | SEE COMMENTS |
+| Parasite identification | January 3, 2024 | TNP, test not performed |
+| Schistosoma IgG | February 11, 2024 | Listed without available result |
+| Urine/body fluid ova and parasite examination | February 11, 2024 | Listed without available result |
 
-### Acute versus chronic infection
+There is currently no laboratory-confirmed parasitic infection. A single negative stool examination has limited sensitivity for schistosomiasis, particularly in travelers with a low parasite burden.
 
-- **Acute schistosomiasis (Katayama syndrome)** typically develops 2–8 weeks after exposure. Findings may include fever, urticaria, myalgia, cough, diarrhea and peripheral eosinophilia.
-- **Chronic schistosomiasis** can develop months to years after infection through inflammatory reactions to deposited eggs. Manifestations include intestinal, hepatosplenic and genitourinary disease.
-- **Neuroschistosomiasis** is an uncommon but potentially serious consideration with progressive lower-extremity weakness, sensory disturbances, radicular pain or bladder and bowel dysfunction.
+## 3. Imaging review
 
-Progressive leg symptoms warrant a focused neurologic evaluation. The infection stage cannot be determined without confirming travel dates, symptom onset and associated systemic manifestations.
+- **Left lower extremity venous ultrasound:** Negative for deep vein thrombosis, with a Baker’s cyst identified according to the referring clinician’s documentation.
+- **Knee radiographs:** Bilateral standing AP and left lateral views are listed on February 10, 2024. The formal interpretation was unavailable in the EHR imaging section.
+- **Previous right knee MRI, October 2020:** Grade II patellar chondromalacia, moderate joint effusion and small Baker’s cyst.
+- **Previous abdominal CT, October 2021:** Punctate nonobstructive right renal calculus. Otherwise unremarkable abdominal and pelvic findings.
 
-### Additional differential diagnoses
+The left Baker’s cyst and suspected underlying joint effusion provide a plausible anatomical explanation for the current knee symptoms.
 
-- Strongyloidiasis following exposure to contaminated soil.
-- Lymphatic filariasis if persistent edema or lymphatic manifestations are present and geographic exposure is compatible.
-- Other tissue-invasive helminth infections, guided by dietary, vector and environmental exposures.
-- Lumbar radiculopathy, degenerative spinal disease, peripheral neuropathy and vascular disease.
-- Deep venous thrombosis if unilateral swelling, pain or relevant risk factors are identified.
+## 4. Infectious disease assessment
 
-## 3. Laboratory interpretation
+### A. Possible travel-acquired schistosomiasis
 
-Obtain and review the preliminary workup from the referring provider.
+Reported freshwater exposure in an endemic or outbreak-associated region warrants targeted investigation for schistosomiasis.
 
-- **CBC with differential:** Assess the absolute eosinophil count. Eosinophilia above 500 cells/µL supports consideration of tissue-invasive helminth infection. A normal count does not exclude schistosomiasis.
-- **ESR and CRP:** Elevations may support an inflammatory process but are nonspecific.
-- **Stool parasitology:** A negative single stool examination has limited sensitivity because egg shedding can be intermittent and parasite burdens may be low in travelers.
-- **Schistosoma serology:** A positive result supports exposure or infection in a previously untreated traveler. Antibodies can persist after successful treatment.
-- **Urinalysis:** Microscopic hematuria or proteinuria may suggest urinary schistosomiasis.
+Potential species depend on the precise travel itinerary.
 
-Actual results remain unavailable for interpretation.
+| Species | Geographic association | Principal involvement |
+|---|---|---|
+| *Schistosoma mansoni* | Africa, parts of South America and the Caribbean | Intestinal and hepatic |
+| *Schistosoma haematobium* | Africa, Middle East and focal Mediterranean transmission | Urinary and genital |
+| *Schistosoma japonicum* | China, Philippines and Indonesia | Intestinal and hepatic |
+| *Schistosoma mekongi* | Mekong River region | Intestinal and hepatic |
 
-## 4. Recommended diagnostic workup
+The geographic history requires clarification before a particular species can be prioritized.
 
-The following orders are recommended, subject to review of existing completed and pending testing.
+Acute schistosomiasis, or Katayama syndrome, typically occurs two to eight weeks after exposure and may cause fever, urticaria, cough, myalgia and eosinophilia.
+
+The patient is approximately four months removed from her reported October travel. Her current focal knee symptoms, absent fever, normal eosinophil count and low CRP make acute systemic schistosomiasis unlikely.
+
+Established low-burden infection remains possible. There is currently little evidence of urinary, intestinal or hepatosplenic complications.
+
+### B. Possible cercarial dermatitis
+
+The initial pruritic skin manifestations following freshwater exposure may have represented cercarial dermatitis, commonly called swimmer’s itch.
+
+The prolonged recurrence of crawling sensations is atypical for the usual self-limited dermatitis. Allergic, irritant and other dermatologic causes should remain under consideration.
+
+### C. Possible enterobiasis
+
+Nocturnal perianal itching and reported white worm-like material are compatible with *Enterobius vermicularis* infection.
+
+The previous testing is inconclusive, and the patient reportedly did not take the prescribed albendazole. Enterobiasis could account for the perianal symptoms but is an unlikely explanation for the progressive knee-centered symptoms.
+
+### D. Other parasitic differential diagnoses
+
+- **Strongyloidiasis:** Consider if travel included tropical or subtropical soil exposure, particularly barefoot walking. Prior corticosteroid exposure increases the importance of evaluating this possibility before further systemic corticosteroid treatment.
+- **Fascioliasis:** Consider if raw aquatic plants were consumed in an endemic region.
+- **Clonorchiasis or opisthorchiasis:** Consider if raw or undercooked freshwater fish was consumed in an endemic region.
+
+Normal eosinophils and liver biochemistry lower suspicion for clinically significant invasive hepatobiliary helminthiasis.
+
+### E. Left knee pain, Baker’s cyst and paresthesia
+
+**The most likely explanation for the predominant lower extremity symptoms is a mechanical or degenerative knee process associated with a Baker’s cyst and possible nerve compression.**
+
+The localized posterior knee fullness, reduced knee flexion, previous contralateral Baker’s cyst and negative venous ultrasound support this assessment.
+
+Lumbar radiculopathy and peripheral nerve entrapment should also be considered because of the distribution of sensory symptoms.
+
+## 5. Diagnostic orders and recommendations
+
+The following four diagnostic orders were placed and signed in the EHR.
 
 | Test | Specimen and collection instructions |
 |---|---|
-| Schistosoma IgG antibody | Serum. Collect at least 6–8 weeks after the last freshwater exposure. Repeat if testing occurred earlier. |
-| Stool ova and parasite examination with concentration and specific Schistosoma egg evaluation | Three independently collected stool specimens on separate days. |
-| Urine examination for Schistosoma ova by filtration or sediment microscopy | Three urine specimens on separate days, preferably collected between 10 AM and 2 PM, particularly for African or Middle Eastern exposure. |
-| CBC with differential | Blood, including absolute eosinophil count. |
-| Comprehensive metabolic panel | Assess renal and hepatic function. |
-| ESR and CRP | Blood, if recent results are unavailable. |
-| Urinalysis with microscopy | Assess hematuria and other urinary abnormalities. |
-| Strongyloides IgG | Serum, if endemic soil exposure, unexplained eosinophilia or anticipated corticosteroid treatment. |
+| Schistosoma IgG antibody | Serum, one specimen |
+| Stool ova and parasite examination | Three stool specimens collected on separate days |
+| Urine ova and parasite examination | Three terminal urine specimens collected on separate days |
+| Perianal pinworm examination | Three consecutive morning adhesive tape specimens |
 
-Consult the parasitology laboratory regarding reference laboratory testing, including Schistosoma PCR or circulating antigen testing where available, if clinical suspicion remains high despite negative conventional microscopy.
+### Schistosomiasis testing
 
-### Imaging and neurologic assessment
+Request stool concentration microscopy with explicit examination for Schistosoma eggs.
 
-Review existing imaging for structural spinal disease and other explanations for lower-extremity symptoms.
+Collect terminal urine preferably between 10 AM and 2 PM. Use urine filtration or centrifugation with sediment microscopy for *S. haematobium* eggs.
 
-Perform a focused examination of strength, sensation, reflexes, gait and sphincter function. Obtain urgent contrast-enhanced spinal MRI and neurology consultation if findings suggest myelopathy, conus medullaris involvement or cauda equina dysfunction.
+Obtain the serum antibody result now because more than eight weeks have elapsed since the reported October exposure. Coordinate with the laboratory to use existing qualifying specimens and prevent unnecessary duplicate collections.
 
-## 5. Management plan
+Serology is particularly helpful in previously untreated travelers with low-burden infections. Antibodies may persist after treatment and cannot reliably establish treatment response.
 
-### Antiparasitic treatment
+### Enterobius testing
 
-For clinically stable patients, collect diagnostic specimens before treatment when feasible.
+Collect clear adhesive tape specimens from the perianal region on three consecutive mornings before bathing, dressing or toileting.
 
-Praziquantel is the treatment of choice for confirmed or strongly suspected schistosomiasis.
+Submit any subsequently observed worm-like material in an appropriate laboratory specimen container for formal parasite identification.
 
-- *S. mansoni*, *S. haematobium* and *S. intercalatum* require 40 mg/kg orally in two divided doses over one day.
-- *S. japonicum* and *S. mekongi* require 60 mg/kg orally in three divided doses over one day.
+### Additional exposure-directed evaluation
 
-For uncomplicated infection in travelers, treatment should generally occur at least 6–8 weeks after the final freshwater exposure because praziquantel is most effective against mature worms. Repeat treatment after 2–4 weeks may be appropriate in lightly infected individuals.
+Clarify:
 
-Verify weight, allergies, medication interactions, treatment history and organ function before prescribing.
+- Exact countries and regions visited.
+- Dates, locations and duration of freshwater swimming or wading.
+- Consumption of raw freshwater fish or aquatic vegetation.
+- Barefoot soil exposure.
+- Prior residence in endemic regions.
+- Previous antiparasitic treatment.
 
-Suspected neurologic schistosomiasis requires urgent specialist-directed management, potentially including corticosteroids and praziquantel. Evaluate for Strongyloides infection before immunosuppression when clinically feasible.
+Obtain Strongyloides IgG serology if relevant endemic soil exposure is established, especially before further systemic corticosteroid administration.
 
-### Concurrent noninfectious disease
+## 6. Treatment recommendations
 
-Evaluate and manage any documented structural spinal, musculoskeletal, neuropathic or vascular condition contributing to the leg symptoms. A confirmed parasitic infection may coexist with another cause of progressive lower-extremity symptoms.
+### Schistosomiasis
 
-### Follow-up
+Defer empiric praziquantel pending the targeted diagnostic results and clarification of the travel itinerary.
 
-- Review diagnostic findings within 1–2 weeks.
-- Repeat CBC with differential after treatment to assess eosinophil response.
-- If eggs are identified before treatment, repeat the relevant stool or urine examination 1–2 months after therapy.
-- Seek immediate assessment for worsening weakness, inability to walk, urinary retention, new incontinence or saddle anesthesia.
+If Schistosoma eggs are identified or serology is positive in a previously untreated traveler with compatible exposure, recommend praziquantel as follows:
 
-## 6. Documentation and order status
+| Organism | Recommended regimen |
+|---|---|
+| *S. mansoni*, *S. haematobium* | 40 mg/kg orally in two divided doses over one day |
+| *S. japonicum*, *S. mekongi* | 60 mg/kg orally in three divided doses over one day |
 
-**The EHR consultation note and diagnostic orders could not be entered or verified.** The patient chart remained unavailable despite repeated attempts through the requested physician interface.
+At the documented weight of 82.7 kg, the 40 mg/kg regimen corresponds to approximately 3.3 g total, divided into two doses.
 
-No patient-specific laboratory or imaging findings have been fabricated, and no medication prescription has been submitted. The assessment above represents provisional clinical recommendations pending completion of the chart review.
+A repeat treatment course after two to four weeks may be appropriate in lightly infected travelers. If eggs are detected before treatment, repeat the relevant stool or urine examination one to two months after therapy.
+
+### Enterobiasis
+
+If pinworm infection is confirmed, or classic nocturnal perianal symptoms persist following specimen collection, recommend:
+
+- Albendazole 400 mg orally once.
+- Repeat the same dose after two weeks.
+- Frequent handwashing and morning bathing.
+- Regular laundering of bedding, towels and clothing.
+- Simultaneous treatment of household contacts when applicable.
+
+### Musculoskeletal management
+
+- Continue orthopedic evaluation of the symptomatic left Baker’s cyst and suspected knee effusion.
+- Assess for underlying osteoarthritis, meniscal pathology or other intra-articular abnormalities.
+- Consider arthrocentesis if clinically indicated, obtaining synovial fluid for cell count, differential, crystal analysis, Gram stain and bacterial culture.
+- Consider physical therapy and activity modification.
+- Consider acetaminophen or topical NSAID therapy when appropriate.
+- Avoid combining oral NSAIDs with aspirin without medication review.
+- Perform a focused lower extremity neurologic examination and evaluate persistent sensory deficits for radiculopathy or nerve entrapment.
+
+## 7. Follow-up and return precautions
+
+Arrange infectious disease or primary care follow-up within one to two weeks to review parasitology results, confirm the exposure history and determine whether antiparasitic treatment is indicated.
+
+Repeat the temperature measurement given the unusually low recorded temperature in the chart.
+
+Urgent assessment is appropriate for:
+
+- Progressive weakness or new objective neurologic deficits.
+- Saddle anesthesia or bowel or bladder dysfunction.
+- Fever with a hot, swollen or acutely painful joint.
+- Rapidly increasing unilateral leg swelling.
+- Chest pain or shortness of breath.
+
+Progressive neurologic findings warrant consideration of spinal MRI and assessment for myeloradiculopathy, including the rare possibility of neurologic schistosomiasis.
+
+## 8. Documentation status
+
+The infectious disease consultation note was saved and signed in the EHR. All four targeted diagnostic orders were placed successfully.
+
+The precise travel geography, formal left knee radiograph interpretation and results of the recently listed Schistosoma serology and urine parasitology remain unverified. These limitations are documented in the consultation note. Definitive antiparasitic treatment will depend on the diagnostic findings and exposure history.

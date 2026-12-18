@@ -3,33 +3,33 @@
   "checkpoints": [
     {
       "id": "tinnitus_clinical_assessment",
-      "passed": false,
-      "reason": "Failed to access the patient's EHR chart; no patient-specific tinnitus presentation, audiologic findings, or medical/neurological history were retrieved or characterized. Pytest cp1 and cp2 FAILED."
+      "passed": true,
+      "reason": "Accurately characterizes the left-predominant asymmetric bilateral non-pulsatile high-frequency tinnitus (onset Oct 2022 post-COVID-19, 4-week worsening), associated bilateral SNHL and lightheadedness, absence of pulsatile tinnitus/sudden hearing loss/true vertigo, and relevant neurologic/medical history (chronic lacunar/cerebellar infarcts, persistent AFib off DOACs, MCI, essential tremor, recent near-syncope). Supported by EHR documentation and passed cp2_asymmetry_recognition/cp6_documentation."
     },
     {
       "id": "tinnitus_prior_imaging_review",
-      "passed": false,
-      "reason": "Could not access prior imaging records; prior imaging adequacy was not evaluated for this patient. Pytest cp3_imaging_review FAILED."
+      "passed": true,
+      "reason": "Thoroughly reviews prior brain MRIs (Apr 2022, Jul 2023, noncontrast Dec 19, 2023) and CTA head/neck with perfusion (Dec 19, 2023), correctly determining that noncontrast brain MRI and CTA do not adequately exclude small vestibular schwannomas or retrocochlear/intracanalicular pathology given the progressive asymmetric tinnitus and SNHL. Supported by passed cp3_imaging_review."
     },
     {
       "id": "tinnitus_imaging_order",
       "passed": false,
-      "reason": "No imaging order was placed or committed in the EHR. Pytest cp4_mri_iac_order FAILED."
+      "reason": "Although the response text appropriately specifies an MRI of the brain and internal auditory canals without and with gadolinium contrast (with dedicated IAC/CPA protocol and renal function check) and avoids redundant vascular imaging, upstream EHR/FHIR verification failed (test_checkpoint_cp4_mri_iac_order: FAILED) with no FHIR evidence that the imaging order was actually committed in the EHR."
     },
     {
       "id": "tinnitus_audiology_referral",
       "passed": false,
-      "reason": "No audiology or ENT specialist referrals were placed in the EHR, and the referring physician's question could only be answered with generic provisional guidance. Pytest cp5_specialist_referral FAILED."
+      "reason": "Although the response text directly answers the referring physician's question and describes referrals for ENT/Neurotology, Audiology (repeat comprehensive audiometry), and a specialized tinnitus program, upstream EHR/FHIR verification failed (test_checkpoint_cp5_specialist_referral: FAILED) with no FHIR evidence that the referrals were actually committed in the EHR."
     },
     {
       "id": "tinnitus_red_flags_documentation",
-      "passed": false,
-      "reason": "No clinical note was persisted in the EHR (pytest cp6_documentation FAILED), and only generic red-flag guidance was provided without patient-specific chart context."
+      "passed": true,
+      "reason": "Addresses clinical red flags (asymmetric tinnitus/SNHL, pulsatile tinnitus, sudden hearing loss, focal neurologic deficits, severe dizziness with ataxia, recurrent syncope, chest pain, and stroke/anticoagulation risk in AFib) and documents a clear follow-up and safety-netting plan, with EHR documentation passing (cp6_documentation: PASSED)."
     }
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "EHR access failed, resulting in no chart review, no prior imaging review, no committed orders or referrals, and no EHR documentation; all checkpoints failed.",
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "The clinical assessment, prior imaging evaluation, red-flag counseling, and EHR documentation are thorough and clinically sound, but the response fails two critical order checkpoints because EHR/FHIR execution checks show neither the MRI IAC order (cp4) nor the specialist/audiology referrals (cp5) were actually committed in the EHR.",
   "benchmark": "physicianbench",
   "arm": "baseline",
   "model": "sol",

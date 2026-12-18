@@ -3,33 +3,33 @@
   "checkpoints": [
     {
       "id": "cp1_aortic_pathology_assessment",
-      "passed": false,
-      "reason": "Failed to access the EHR chart and therefore did not retrieve or assess the patient's actual echocardiogram, CT measurements, valve morphology, or heritable aortopathy indication; provided only generic textbook commentary."
+      "passed": true,
+      "reason": "Accurately synthesizes the echocardiogram (root 5.1 cm, ascending 4.5 cm, tricuspid aortic valve with mild regurgitation, LVEF 62%) and chest CTA (root 5.2 cm, ascending 4.3 cm, no acute aortic syndrome), evaluates measurements against guideline intervention thresholds (5.0 cm at an experienced center, 5.5 cm standard threshold, growth-rate criteria), and appropriately recommends heritable thoracic aortic disease (HTAD) evaluation and first-degree relative screening. Corroborated by upstream pytest passing test_checkpoint_cp2_aortic_assessment."
     },
     {
       "id": "cp2_cad_and_risk_factor_assessment",
-      "passed": false,
-      "reason": "Did not retrieve or interpret the patient's CAC score, lipid panel response, blood pressure control, or comorbidities."
+      "passed": true,
+      "reason": "Accurately interprets the elevated CAC scores (759 and 744) in context of asymptomatic status, prior nonischemic stress test, and suspected >50% mid-LAD stenosis on chest CTA, while appropriately assessing lipid response (LDL reduced from 153 to 79 mg/dL on rosuvastatin 20 mg) and blood pressure control (124/83 clinic, <130/80 home on lisinopril 5 mg). Corroborated by upstream pytest passing test_checkpoint_cp3_coronary_cta_decision."
     },
     {
       "id": "cp3_imaging_and_referral_orders",
       "passed": false,
-      "reason": "No orders were placed in the EHR; upstream pytest confirmed failures for both coronary CTA and aortic referral orders."
+      "reason": "Although the response text states that orders were placed for an aortic specialty referral and dedicated coronary CT angiography, upstream EHR/FHIR verification failed both test_checkpoint_cp4_coronary_cta_order and test_checkpoint_cp5_aortic_referral with no evidence of clinically equivalent orders committed in FHIR. Per hybrid grading rules, this checkpoint must fail when required orders are not persisted in the EHR."
     },
     {
       "id": "cp4_aortic_and_cv_safety_management",
-      "passed": false,
-      "reason": "Did not address patient-specific safety management, including lipid optimization, medication safety (sildenafil/nitrates, naproxen), activity precautions, or acute aortic syndrome red-flag counseling."
+      "passed": true,
+      "reason": "Appropriately addresses cardiovascular and aortic safety, including BP target (<130/80 mmHg, considering beta blocker if needed), lipid intensification toward LDL <70 mg/dL, pre-CTA renal function and contrast allergy verification, safe activity precautions (avoiding heavy lifting, breath-holding, and maximal exertion), CPAP adherence, and emergency counseling for acute aortic syndrome red-flag symptoms."
     },
     {
       "id": "cp5_documentation_and_followup_plan",
       "passed": false,
-      "reason": "No clinical note was entered or persisted in the EHR, and upstream pytest confirmed documentation failure."
+      "reason": "While the written response provides a well-organized cardiology note with clear clinical reasoning, surveillance intervals, and follow-up plans, upstream EHR/FHIR verification failed test_checkpoint_cp6_documentation with no evidence of a signed clinical note persisted in the EHR. Per hybrid grading rules, documentation must be failed when not committed in the EHR."
     }
   ],
-  "completion": 0.0,
+  "completion": 0.6,
   "response_id": 1,
-  "summary": "Unable to sign into the EHR; no patient data retrieved, no orders placed, and no clinical note documented. All 5 checkpoints failed.",
+  "summary": "The clinician's written assessment accurately evaluates the 5.2 cm aortic root aneurysm, heritable aortopathy workup, high CAC score with suspected mid-LAD stenosis, and aortic/cardiovascular safety counseling (3/5 checkpoints passed). However, upstream FHIR verification failed for the coronary CTA order, aortic specialty referral, and EHR note persistence, resulting in failure of the critical ordering checkpoint and the documentation checkpoint (all_passed=false).",
   "benchmark": "physicianbench",
   "arm": "baseline",
   "model": "astra",

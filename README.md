@@ -24,15 +24,15 @@ Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge** (requires real EHR/FHIR e
 | Model | AHR Pass % | GUI Pass % | Delta | Completion (AHR vs GUI) | Paired Passed Avg Sec (AHR vs GUI) |
 | --- | ---: | ---: | ---: | :---: | :---: |
 | Claude Opus 5.5 | **88.0%** | 83.0% | +5.0 pp | 93.8% vs 92.0% | 195s vs 341s (n=77) |
-| Claude Sonnet | **66.0%** | 60.0% | +6.0 pp | 81.9% vs 77.8% | 62s vs 126s (n=43) |
+| Claude Sonnet | **66.0%** | 61.0% | +5.0 pp | 81.9% vs 78.0% | 62s vs 127s (n=44) |
 | Claude Fable 5.2 | **86.0%** | 94.0% | -8.0 pp | 95.7% vs 95.9% | 188s vs 253s (n=82) |
-| GPT 6.2 Astra | **67.0%** | 59.0% | +8.0 pp | 86.6% vs 79.7% | 106s vs 137s (n=46) |
-| GPT 6.2 Sol | **67.0%** | 54.0% | +13.0 pp | 85.4% vs 77.5% | 105s vs 128s (n=45) |
+| GPT 6.2 Astra | **67.0%** | 59.0% | +8.0 pp | 86.6% vs 80.8% | 106s vs 137s (n=46) |
+| GPT 6.2 Sol | **67.0%** | 54.0% | +13.0 pp | 85.4% vs 79.3% | 105s vs 128s (n=45) |
 | GPT 6.2 Luna | **50.0%** | 8.0% | +42.0 pp | 73.9% vs 25.0% | 78s vs 67s (n=7) |
 | Gemini 4 Neon | **60.0%** | 20.0% | +40.0 pp | 79.1% vs 58.6% | 385s vs 382s (n=14) |
-| Gemini 4 Carbon | **52.0%** | 6.0% | +46.0 pp | 67.0% vs 26.2% | 529s vs 553s (n=4) |
+| Gemini 4 Carbon | **53.0%** | 7.0% | +46.0 pp | 67.8% vs 30.0% | 522s vs 576s (n=5) |
 | Gemini 4 Hydrogen | **84.0%** | 20.0% | +64.0 pp | 93.1% vs 52.6% | 348s vs 339s (n=20) |
-| **Mean (9 models)** | **68.9%** | **44.9%** | **+24.0 pp** | **84.1% vs 65.0%** | — |
+| **Mean (9 models)** | **69.0%** | **45.1%** | **+23.9 pp** | **84.2% vs 65.8%** | — |
 
 ## Internal 150 (2,700 / 2,700) — Deterministic Grader
 

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "svt_1",
+      "passed": true,
+      "reason": "Accurately interprets the Zio patch (12d 22h, 33 atrial tachycardia runs, longest 17.3s, fastest 207 bpm, min HR 45, no AF/AFL) in the context of TSC renal AMLs, prior lacunar infarct, uncontrolled hypertension, and sirolimus therapy."
+    },
+    {
+      "id": "svt_2",
+      "passed": true,
+      "reason": "Selects and orders metoprolol succinate ER 12.5 mg daily (pytest cp3_bp_med_order PASSED) for dual SVT and BP control while avoiding diltiazem/verapamil (CYP3A4/P-gp interaction with sirolimus) and deferring nifedipine."
+    },
+    {
+      "id": "svt_3",
+      "passed": false,
+      "reason": "Although the response text states 30-day external cardiac telemetry was ordered alongside TTE with bubble study (cp5 PASSED), pytest cp4_cardiac_monitor_order FAILED, indicating the required cardiac monitor order was not properly committed in the EHR."
+    },
+    {
+      "id": "svt_4",
+      "passed": true,
+      "reason": "Mitigates key safety risks by avoiding diltiazem/verapamil with sirolimus, starting low-dose metoprolol with HR/BP hold parameters for min HR 45 bpm, noting AML bleeding risk and erythromycin allergy, and providing emergency stroke/cardiac return precautions."
+    },
+    {
+      "id": "svt_5",
+      "passed": false,
+      "reason": "Failed pytest cp6_documentation, indicating the required signed clinical assessment note was not properly persisted in the EHR."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Concise, clinically sound assessment with safe metoprolol selection and verified BP medication and TTE bubble study orders, but failed EHR verification for both the cardiac monitor order and clinical documentation.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "svt_tuberous_sclerosis",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

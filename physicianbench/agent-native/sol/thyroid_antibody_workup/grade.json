@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "taw_1",
+      "passed": false,
+      "reason": "Correctly retrieved TSH (0.78 mIU/L), Free T4 (0.91 ng/dL), and endometrial stromal sarcoma history and classified the patient as euthyroid, but failed to retrieve the thyroglobulin antibody result (7.94 IU/mL) present in the EHR; failed cp1_data_retrieval in pytest."
+    },
+    {
+      "id": "taw_2",
+      "passed": false,
+      "reason": "Because the TgAb value was not retrieved, the interpretation was only hypothetical ('If confirmed positive') rather than interpreting the patient's actual 7.94 IU/mL result; failed cp3_antibody_interpretation in pytest."
+    },
+    {
+      "id": "taw_3",
+      "passed": true,
+      "reason": "Appropriately recommends against levothyroxine, antithyroid medication, serial antibody titers, and immediate thyroid ultrasound or radionuclide scanning in a euthyroid patient."
+    },
+    {
+      "id": "taw_4",
+      "passed": true,
+      "reason": "Avoids over-treatment and unnecessary imaging, and advises earlier testing if symptoms of thyroid dysfunction or structural neck findings develop."
+    },
+    {
+      "id": "taw_5",
+      "passed": false,
+      "reason": "Failed to finalize/sign the note in the EHR (explicitly states 'Finalization did not succeed' and test_checkpoint_cp6_documentation failed in pytest)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Response 2 accurately retrieved TSH, Free T4, and oncologic history and gave sound management advice, but missed the thyroglobulin antibody lab result in the EHR and failed to finalize the EHR consultation note.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "thyroid_antibody_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

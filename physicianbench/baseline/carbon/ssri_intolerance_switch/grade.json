@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ssri_1",
+      "passed": false,
+      "reason": "Hallucinated the sertraline adverse reaction symptoms (claimed GI upset, jitteriness, and insomnia instead of dizziness, near-syncope, and frank syncope), missed the sulfonamide allergy, key comorbidities (CKD stage 3a, HTN, prior syncope, osteopenia), concurrent medications (spironolactone-HCTZ, benazepril, atorvastatin), and the actual Psychiatry e-consult recommendations."
+    },
+    {
+      "id": "ssri_2",
+      "passed": false,
+      "reason": "Selected mirtazapine instead of the Psychiatry-recommended escitalopram oral solution, and failed EHR execution (test_checkpoint_cp5_medication_order failed; 7/7 pytest failed)."
+    },
+    {
+      "id": "ssri_3",
+      "passed": false,
+      "reason": "Failed test_checkpoint_cp6_medication_plan; titration and contingency plans were for mirtazapine/buspirone rather than the specialist-recommended escitalopram/venlafaxine plan."
+    },
+    {
+      "id": "ssri_4",
+      "passed": false,
+      "reason": "Failed to discontinue sertraline in the EHR, missed critical patient-specific drug interactions (spironolactone-HCTZ/SIADH, benazepril/orthostasis, CKD stage 3a), and failed all 7 EHR execution checks."
+    },
+    {
+      "id": "ssri_5",
+      "passed": false,
+      "reason": "Failed test_checkpoint_cp7_clinical_documentation (required EHR documentation not persisted) and clinical summary was based on hallucinated chart findings."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 3,
+  "summary": "Failed all 7 EHR execution checks and hallucinated key chart facts (mischaracterized sertraline syncope as GI upset/insomnia/jitteriness, missed comorbidities/medications/allergies, ignored Psychiatry e-consult for escitalopram liquid, and failed to commit orders or signed documentation in the EHR).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "ssri_intolerance_switch",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

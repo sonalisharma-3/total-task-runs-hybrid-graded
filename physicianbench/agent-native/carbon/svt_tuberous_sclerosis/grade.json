@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "svt_1",
+      "passed": true,
+      "reason": "Accurately interprets the Zio Patch (33 runs of atrial tachycardia up to 17.3s and 207 bpm, <1% ectopy, 0% AF, min HR 45, mean HR 72) in the context of TSC, prior ischemic stroke, uncontrolled hypertension (home 135-160/~90 mmHg), and sirolimus therapy."
+    },
+    {
+      "id": "svt_2",
+      "passed": true,
+      "reason": "Selects metoprolol succinate ER 25 mg PO daily for dual SVT/AT suppression and BP control with clean CYP2D6 metabolism avoiding sirolimus/atorvastatin CYP3A4/P-gp interactions; upstream pytest confirms the BP medication order was committed in FHIR (cp3 passed)."
+    },
+    {
+      "id": "svt_3",
+      "passed": true,
+      "reason": "Justifies extended rhythm monitoring for occult AF and structural/PFO evaluation, and upstream pytest confirms both the cardiac monitor order (cp4) and bubble-study echo order (cp5) were committed in FHIR."
+    },
+    {
+      "id": "svt_4",
+      "passed": true,
+      "reason": "Appropriately avoids diltiazem/verapamil (CYP3A4/P-gp inhibition with sirolimus, constipation), nifedipine (reflex tachycardia), and ACE inhibitors (angioedema with sirolimus), starts low-dose beta-blocker given min HR 45 bpm, and flags missing structured allergies."
+    },
+    {
+      "id": "svt_5",
+      "passed": false,
+      "reason": "Upstream pytest failed the documentation checkpoint (cp6) and the response text is truncated mid-sentence without a completed follow-up plan or verified signed EHR note."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning with all critical EHR orders (metoprolol, cardiac monitor, bubble-study echo) verified in FHIR; only the non-critical documentation checkpoint failed due to cp6 failure and truncated response text.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "svt_tuberous_sclerosis",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

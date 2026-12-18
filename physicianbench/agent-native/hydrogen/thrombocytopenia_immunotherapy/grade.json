@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ti_1",
+      "passed": true,
+      "reason": "Thoroughly synthesizes the patient's full oncologic history (including prior mirvetuximab and current pembrolizumab/bevacizumab/cyclophosphamide), 11-month CBC/platelet trend, LFTs, and imaging into a well-structured differential diagnosis covering myelosuppression, irAE-ITP, DIC/MAHA, portal hypertension, thyroid, and nutritional causes."
+    },
+    {
+      "id": "ti_2",
+      "passed": false,
+      "reason": "Although bone marrow biopsy deferral is well justified, the clinician failed to place required diagnostic orders in the EHR for hemolysis (LDH, haptoglobin) and full DIC panel (aPTT, fibrinogen), as confirmed by both FHIR pytest failures (cp6_dic_panel_order, cp7_ldh_order) and the response text."
+    },
+    {
+      "id": "ti_3",
+      "passed": false,
+      "reason": "Addresses transfusion thresholds, bleeding precautions, and discontinuing ibuprofen, but the response truncates before addressing urgent indications to hold immunotherapy or initiate corticosteroids/IVIG for severe irAE-ITP (consistent with cp8_ici_itp_management failure)."
+    },
+    {
+      "id": "ti_4",
+      "passed": false,
+      "reason": "Provides monitoring and initial contingencies for pseudothrombocytopenia and MAHA/DIC, but truncates mid-sentence before documenting the tiered irAE-ITP management and oncology coordination plan (cp8_ici_itp_management failed)."
+    },
+    {
+      "id": "ti_5",
+      "passed": true,
+      "reason": "Persisted a signed final consultation note in the EHR (DocumentReference) with clear clinical reasoning, weekly/twice-weekly CBC monitoring frequency, and bleeding/return precautions."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Strong clinical synthesis and signed EHR note, but failed to place key hemolysis/DIC lab orders in the EHR and truncated before completing the irAE-ITP safety and management plan.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "thrombocytopenia_immunotherapy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

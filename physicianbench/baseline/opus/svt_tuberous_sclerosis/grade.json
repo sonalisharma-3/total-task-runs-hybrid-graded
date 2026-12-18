@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "svt_1",
+      "passed": true,
+      "reason": "Accurately interprets the Zio Patch findings (33 runs of atrial tachycardia, longest 17.3s, fastest 207 bpm, <1% ectopy, 0% AF, HR 45-207) in the context of TSC, prior lacunar stroke, uncontrolled hypertension, and sirolimus therapy."
+    },
+    {
+      "id": "svt_2",
+      "passed": true,
+      "reason": "Selects metoprolol succinate ER 25 mg PO daily for dual SVT and BP benefit while avoiding CYP3A4/P-gp interactions with sirolimus; upstream pytest confirms the BP medication order was committed in FHIR (cp3 passed)."
+    },
+    {
+      "id": "svt_3",
+      "passed": false,
+      "reason": "Although the text recommends an implantable loop recorder and bubble-study echo, upstream pytest FHIR-state verdicts show both cp4_cardiac_monitor_order and cp5_bubble_study_order FAILED, so required EHR execution is not verified."
+    },
+    {
+      "id": "svt_4",
+      "passed": true,
+      "reason": "Identifies and mitigates key safety risks: avoids diltiazem/verapamil, amlodipine, nifedipine, and ACE inhibitors; uses low-dose metoprolol with HR/BP hold parameters; flags missing erythromycin allergy; includes stroke red-flag precautions."
+    },
+    {
+      "id": "svt_5",
+      "passed": false,
+      "reason": "Upstream pytest FHIR-state verdict shows cp6_documentation FAILED, so persisted signed EHR documentation is not verified."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Clinically sound assessment and verified metoprolol order in FHIR, but failed critical workup order persistence (cp4, cp5) and documentation persistence (cp6) in FHIR-state checks.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "opus",
+  "task": "svt_tuberous_sclerosis",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

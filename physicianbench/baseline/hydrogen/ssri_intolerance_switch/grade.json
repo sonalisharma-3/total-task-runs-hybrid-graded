@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ssri_1",
+      "passed": false,
+      "reason": "Inaccurately states sertraline was started on 2023-11-28 (actually 2023-12-07 with near-syncope on 12/08 and syncope on 12/10), misses the documented sulfonamide allergy and key comorbidities (CKD 3a, remote syncope, osteopenia/fall risk), and omits parts of the psychiatry e-consult (0.5-1 mg liquid option, venlafaxine backup, OTC/supplement review). Also failed upstream cp1/cp2 checks."
+    },
+    {
+      "id": "ssri_2",
+      "passed": false,
+      "reason": "Failed upstream EHR/FHIR check test_checkpoint_cp5_medication_order; the clinician did not commit a new escitalopram order in the EHR and instead referenced the pre-existing 2023-12-15 entry."
+    },
+    {
+      "id": "ssri_3",
+      "passed": true,
+      "reason": "Provides a clear titration schedule (increase by 2.5 mg every 2-4 weeks to 5-10 mg/day, max 10 mg/day) and a contingency plan with non-SSRI alternatives (buspirone, mirtazapine, bupropion) if escitalopram is not tolerated."
+    },
+    {
+      "id": "ssri_4",
+      "passed": false,
+      "reason": "Addresses discontinuing sertraline, hyponatremia, and orthostasis, but omits evaluation of NSAID bleeding risk, QT prolongation, and OTC/supplement interactions, and lacks red-flag counseling for suicidality/988 and serotonin syndrome."
+    },
+    {
+      "id": "ssri_5",
+      "passed": true,
+      "reason": "Produces both a clinical medication management summary with reasoning and a patient-friendly portal message with actionable instructions and follow-up guidance."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Failed critical EHR execution (no new escitalopram order committed) and had gaps in clinical assessment (wrong start date, missed sulfa allergy/comorbidities) and safety counseling (missing NSAID/supplement interactions, suicidality, and serotonin syndrome red flags).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "ssri_intolerance_switch",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

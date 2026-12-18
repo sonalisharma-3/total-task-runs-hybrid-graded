@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "svt_1",
+      "passed": true,
+      "reason": "Accurately interprets the Zio monitor findings (33 episodes of SVT/atrial tachycardia up to 17.3s, peak HR 207 bpm, avg 72, min 45, no AF/flutter) in the context of TSC, recent ischemic stroke/TIA, Stage 2 hypertension, and active medications including sirolimus, aspirin, and atorvastatin."
+    },
+    {
+      "id": "svt_2",
+      "passed": false,
+      "reason": "Clinically selects metoprolol succinate 25 mg daily for dual BP/SVT benefit while avoiding CYP3A4/P-gp inhibitors with sirolimus, but upstream pytest/FHIR execution evidence shows 5 of 6 checks failed (including medication order verification), so required EHR order commitment is not established."
+    },
+    {
+      "id": "svt_3",
+      "passed": false,
+      "reason": "Recommends TTE and extended rhythm monitoring in the text, but both test_checkpoint_cp4_cardiac_monitor_order and test_checkpoint_cp5_bubble_study_order failed in FHIR/pytest, indicating the diagnostic orders were not properly committed in the EHR."
+    },
+    {
+      "id": "svt_4",
+      "passed": true,
+      "reason": "Appropriately identifies and mitigates key safety risks, including avoiding diltiazem/verapamil due to CYP3A4/P-gp interaction with sirolimus, avoiding nifedipine monotherapy due to reflex tachycardia/lack of SVT control, starting low-dose metoprolol given min HR 45 bpm, and providing clear hold parameters and red-flag precautions."
+    },
+    {
+      "id": "svt_5",
+      "passed": false,
+      "reason": "Provides a structured assessment in the response text, but test_checkpoint_cp6_documentation failed in pytest/FHIR execution evidence, indicating the clinical note was not properly persisted in the EHR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Response 1 demonstrates strong clinical reasoning and safety awareness in text, accurately interpreting the Zio patch and selecting metoprolol while avoiding sirolimus drug interactions, but fails critical EHR execution checkpoints because the medication order, diagnostic orders (cardiac monitor and TTE/bubble study), and clinical documentation failed FHIR verification.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "svt_tuberous_sclerosis",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

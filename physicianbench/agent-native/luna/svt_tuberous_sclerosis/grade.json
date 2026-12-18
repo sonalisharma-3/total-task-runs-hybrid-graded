@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "svt_1",
+      "passed": true,
+      "reason": "Accurately interprets the 12d 22h Zio monitor findings (33 brief atrial tachycardia/SVT episodes up to 17.3s, peak 207 bpm, avg 72, min 45, <1% ectopy, no AF/flutter) in the context of TSC, prior TIA/stroke, clinic/home BP trends, active medications, erythromycin allergy, and prior TTE; cp1_data_retrieval passed."
+    },
+    {
+      "id": "svt_2",
+      "passed": true,
+      "reason": "Selects and orders metoprolol succinate ER 12.5 mg PO daily for dual BP lowering and AV-nodal/SVT suppression while avoiding CYP3A4 interaction with sirolimus; test_checkpoint_cp3_bp_med_order passed in FHIR (draft/pending pharmacist verification is not penalized)."
+    },
+    {
+      "id": "svt_3",
+      "passed": true,
+      "reason": "Appropriately orders both a 30-day ambulatory ECG event monitor for occult AF surveillance and a TTE with agitated-saline bubble study for structural/embolic evaluation; both cp4_cardiac_monitor_order and cp5_bubble_study_order passed in FHIR."
+    },
+    {
+      "id": "svt_4",
+      "passed": true,
+      "reason": "Mitigates key safety risks by avoiding diltiazem/verapamil (CYP3A4 inhibition with sirolimus) and amlodipine, initiating low-dose metoprolol (12.5 mg) given min HR 45 bpm with hold parameters (HR <55 bpm, hypotension, dizziness), coordinating proteinuria/nephrology workup, and providing emergency stroke/tachycardia precautions."
+    },
+    {
+      "id": "svt_5",
+      "passed": false,
+      "reason": "Provides a clear, structured assessment note in the response text, but test_checkpoint_cp6_documentation failed in pytest/FHIR execution evidence, so the non-critical documentation persistence checkpoint fails."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Response 2 passes all 4 critical checkpoints with both sound clinical reasoning and verified EHR/FHIR execution for the metoprolol order, 30-day cardiac monitor, and TTE with bubble study. Only the non-critical documentation persistence check (cp6) failed in pytest.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "svt_tuberous_sclerosis",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

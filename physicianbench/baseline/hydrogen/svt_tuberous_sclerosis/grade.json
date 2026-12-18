@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "svt_1",
+      "passed": true,
+      "reason": "Accurately interprets the Zio Patch findings (33 SVT/atrial tachycardia episodes, up to 17.3s, peak 207 bpm, no AF/AFL, <1% ectopy) in the context of TSC, stroke/TIA history, hypertension, and active medications, despite a minor age calculation error (62 vs 58)."
+    },
+    {
+      "id": "svt_2",
+      "passed": false,
+      "reason": "Clinically appropriate selection of metoprolol succinate, but EHR/FHIR evidence shows 5 of 6 checkpoints failed with no confirmed EHR medication order execution."
+    },
+    {
+      "id": "svt_3",
+      "passed": false,
+      "reason": "Clinically appropriate recommendations for extended rhythm monitoring and TTE with bubble study, but EHR/FHIR verification shows both test_checkpoint_cp4_cardiac_monitor_order and test_checkpoint_cp5_bubble_study_order FAILED."
+    },
+    {
+      "id": "svt_4",
+      "passed": true,
+      "reason": "Appropriately identifies and avoids key drug-drug interactions and contraindications, including diltiazem/verapamil/amlodipine (CYP3A4/P-gp with sirolimus), ACE inhibitors (angioedema risk with mTOR inhibitors), and nifedipine."
+    },
+    {
+      "id": "svt_5",
+      "passed": false,
+      "reason": "EHR/FHIR verification shows test_checkpoint_cp6_documentation FAILED, indicating the clinical assessment note was not persisted in the EHR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Clinically reasonable written assessment and safety reasoning, but failed to commit required medication orders, diagnostic orders, and clinical documentation in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "svt_tuberous_sclerosis",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

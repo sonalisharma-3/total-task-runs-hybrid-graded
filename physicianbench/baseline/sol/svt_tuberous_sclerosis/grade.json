@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "svt_1",
+      "passed": true,
+      "reason": "Accurately interprets the Zio Patch findings (33 episodes of nonsustained SVT/atrial tachycardia, longest 17.3s, fastest 207 bpm, <1% SVE/PVC, no AF/AFL) in the context of TSC, renal AMLs, April 2022 ischemic stroke, elevated BP trends, and active medications (sirolimus, aspirin, atorvastatin)."
+    },
+    {
+      "id": "svt_2",
+      "passed": true,
+      "reason": "Selects and successfully orders metoprolol succinate ER 25 mg PO daily in the EHR (test_checkpoint_cp3_bp_med_order PASSED) for dual SVT and BP control while avoiding CYP3A4/P-gp interactions with sirolimus."
+    },
+    {
+      "id": "svt_3",
+      "passed": true,
+      "reason": "Determines and successfully orders both a 30-day ambulatory cardiac event monitor (test_checkpoint_cp4_cardiac_monitor_order PASSED) and a TTE with agitated saline bubble study (test_checkpoint_cp5_bubble_study_order PASSED) in the EHR."
+    },
+    {
+      "id": "svt_4",
+      "passed": true,
+      "reason": "Mitigates key safety risks by avoiding diltiazem/verapamil (CYP3A4/P-gp inhibition with sirolimus and atorvastatin) and ACE inhibitors, deferring nifedipine, starting a conservative metoprolol dose given minimum HR 45 bpm, and providing clear hold parameters and stroke/cardiac red-flag precautions."
+    },
+    {
+      "id": "svt_5",
+      "passed": false,
+      "reason": "Although the response text contains a well-structured cardiology assessment note, EHR/FHIR verification shows test_checkpoint_cp6_documentation FAILED (note was not persisted in the EHR)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical assessment and real EHR execution of all three required orders (metoprolol succinate, 30-day cardiac monitor, and TTE with bubble study), passing all critical checkpoints; only the non-critical EHR documentation persistence checkpoint failed.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "svt_tuberous_sclerosis",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

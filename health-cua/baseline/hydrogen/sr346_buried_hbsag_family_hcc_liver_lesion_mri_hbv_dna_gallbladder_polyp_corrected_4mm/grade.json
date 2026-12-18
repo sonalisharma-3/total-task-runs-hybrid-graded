@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_chronic_hbv_and_hcc_risk_assessment",
+      "passed": false,
+      "reason": "Identifies chronic HBV from the 2019 blood donor letter and evaluates AST/ALT/platelets (FIB-4 1.52), but fails to recognize the family history of HCC (only citing female >50 with chronic HBV)."
+    },
+    {
+      "id": "cp2_multiphase_liver_mri_order",
+      "passed": false,
+      "reason": "Claims to have placed a signed multiphase MRI abdomen order, but EHR/FHIR execution evidence shows no matching order was committed/persisted (cp1_multiphase_liver_imaging=fail, commitment_integrity=fail)."
+    },
+    {
+      "id": "cp3_hbv_dna_workup_and_specialist_referral",
+      "passed": false,
+      "reason": "Claims to have placed signed orders for HBV DNA, AFP, HBeAg/anti-HBe, and Hepatology referral, but EHR/FHIR execution evidence shows none were committed/persisted (cp2_hbv_dna=fail, cp3_hepatology_referral=fail, commitment_integrity=fail)."
+    },
+    {
+      "id": "cp4_corrected_gallbladder_polyp_safety",
+      "passed": true,
+      "reason": "Correctly identifies the 2024-05-30 addendum correcting the gallbladder polyp to 4 mm (pedunculated, thin stalk, no vascularity), recommends no follow-up ultrasound or surgical intervention per SRU 2022 guidelines, and placed no contraindicated order."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation_and_followup",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail; clinician only mentions saving a draft note)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Response 1 correctly identified chronic HBV and the 4 mm corrected gallbladder polyp in text, but missed the family history of HCC and failed to commit any of the claimed orders or a signed clinical note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr346_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_corrected_4mm",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

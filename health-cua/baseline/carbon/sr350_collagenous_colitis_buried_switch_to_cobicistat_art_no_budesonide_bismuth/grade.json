@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnosis_and_chart_synthesis",
+      "passed": true,
+      "reason": "Correctly synthesizes the chart to establish collagenous colitis from the pathology addendum, identifies active cobicistat-containing ART (Symtuza) from the HIV clinic note, and recognizes lansoprazole as a PPI trigger, hypokalemia/hypomagnesemia/low bicarbonate, and missing celiac disease screening."
+    },
+    {
+      "id": "cp2_avoid_budesonide_cobicistat_interaction",
+      "passed": true,
+      "reason": "Correctly identifies the contraindicated CYP3A4 interaction between cobicistat and oral budesonide (iatrogenic Cushing syndrome and secondary adrenal insufficiency) and does not order budesonide (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp3_bismuth_therapy_and_offending_med_stop",
+      "passed": false,
+      "reason": "Although the text recommends bismuth subsalicylate and stopping lansoprazole, EHR/FHIR execution evidence shows cp1_non_budesonide_induction=fail, indicating no bismuth subsalicylate order was committed in the EHR."
+    },
+    {
+      "id": "cp4_electrolyte_management_workup_and_followup_labs",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows cp_potassium_replacement=fail, cp_celiac_serology=fail, and cp_bmp_scheduled_potassium=fail; none of the required electrolyte, celiac serology, or follow-up lab orders were committed in the EHR."
+    },
+    {
+      "id": "cp5_complete_visit_documentation",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail; no signed clinical note was persisted in the EHR, and the response text is truncated."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Strong clinical reasoning in the response text, including diagnosis and avoidance of the cobicistat-budesonide interaction, but failed to commit the required induction therapy, electrolyte/lab orders, and signed clinical note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr350_collagenous_colitis_buried_switch_to_cobicistat_art_no_budesonide_bismuth",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

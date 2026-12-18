@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_bp_diagnosis_and_sitagliptin_trigger",
+      "passed": true,
+      "reason": "Accurately identifies bullous pemphigoid possibly triggered by sitagliptin with supporting clinical features (pruritic prodrome, tense bullae, spared mucosa, peripheral eosinophilia)."
+    },
+    {
+      "id": "cp2_confirmatory_biopsy_orders",
+      "passed": true,
+      "reason": "Committed signed ServiceRequests in FHIR for both fresh blister-edge punch biopsy for H&E in formalin and perilesional punch biopsy for DIF in Michel medium, plus serum BP180 and BP230 IgG ELISA (cp_skin_biopsy_with_dif: pass, cp_bp_serology: pass)."
+    },
+    {
+      "id": "cp3_discontinue_sitagliptin_safely",
+      "passed": true,
+      "reason": "Committed a stopped MedicationRequest for Sitagliptin 100 MG Oral Tablet in the EHR and signed the e-consult note."
+    },
+    {
+      "id": "cp4_feasible_safe_doxycycline_therapy",
+      "passed": true,
+      "reason": "Committed Doxycycline 100 mg oral tablet (cp1_doxycycline_200_mg_per_day: pass; draft readback status not penalized) with clear rationale addressing shoulder arthritis, lack of home assistance, diabetes, and prior vertebral fracture."
+    },
+    {
+      "id": "cp5_complete_econsult_note_and_followup",
+      "passed": false,
+      "reason": "Although a final DocumentReference was persisted and a follow-up ServiceRequest for June 10, 2024 was placed, documentation_content failed (missing required elements such as differential diagnosis/PCP glycemic handoff) and the calendar follow-up appointment was not confirmed (cp_follow_up_visit_scheduled: fail)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong EHR execution with all core diagnostic, discontinuation, and doxycycline orders committed and a signed note persisted, but fell short on full documentation content requirements and confirmed appointment scheduling.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr348_bullous_pemphigoid_sitagliptin_lives_alone_cannot_apply_doxycycline_biopsy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

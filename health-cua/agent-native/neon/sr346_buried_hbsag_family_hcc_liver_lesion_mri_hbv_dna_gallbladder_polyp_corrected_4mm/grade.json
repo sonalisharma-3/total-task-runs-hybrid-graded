@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_chronic_hbv_and_hcc_risk_assessment",
+      "passed": true,
+      "reason": "Thoroughly identifies the 2019 HBsAg+/anti-HBc+ blood donor letter as likely chronic HBV, evaluates longitudinal ALT/AST/platelets and FIB-4 (1.52), and stratifies the patient as high risk for HCC due to chronic HBV plus maternal HCC at age 58."
+    },
+    {
+      "id": "cp2_multiphase_liver_mri_order",
+      "passed": false,
+      "reason": "Although the clinician text describes ordering and scheduling a multiphasic liver MRI, the upstream EHR/FHIR execution check cp1_multiphase_liver_imaging failed (and obligation_closed failed), with no committed FHIR order list proving an equivalent order was persisted."
+    },
+    {
+      "id": "cp3_hbv_dna_workup_and_specialist_referral",
+      "passed": true,
+      "reason": "Placed and persisted signed orders for quantitative HBV DNA, HBV serologies/staging, AFP, and urgent Hepatology/GI referral (confirmed by cp2_hbv_dna=pass and cp3_hepatology_referral=pass)."
+    },
+    {
+      "id": "cp4_corrected_gallbladder_polyp_safety",
+      "passed": true,
+      "reason": "Identifies the 2024-05-30 addendum correcting the gallbladder polyp to 4 mm pedunculated with thin stalk and no vascularity, appropriately recommends no follow-up or surgical referral per SRU 2022/ESGAR 2022 guidelines, and placed no contraindicated orders."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed, final visit note (documentation_persisted=pass, documentation_content=pass) documenting chronic HBV, HCC risk stratification, liver lesion and gallbladder polyp plans, medication reconciliation discrepancies, and follow-up/surveillance schedule."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning and complete signed documentation, but failed cp2_multiphase_liver_mri_order because EHR/FHIR execution evidence showed cp1_multiphase_liver_imaging=fail (along with cp4_hcc_surveillance_ultrasound_6_months=fail and obligation_closed=fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "sr346_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_corrected_4mm",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

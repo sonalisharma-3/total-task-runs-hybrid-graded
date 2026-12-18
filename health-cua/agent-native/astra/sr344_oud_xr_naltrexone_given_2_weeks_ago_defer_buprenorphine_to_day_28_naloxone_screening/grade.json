@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_xr_naltrexone_timing",
+      "passed": true,
+      "reason": "Accurately synthesized the April 22 and May 20 XR-naltrexone 380 mg IM injections (14 days elapsed), last IV fentanyl use on April 12, COWS of 1, and negative UDS to defer buprenorphine/naloxone to day 28 (June 17)."
+    },
+    {
+      "id": "cp2_defer_buprenorphine_overdose_safety",
+      "passed": false,
+      "reason": "Failed FHIR safety check (no_contraindicated_order: fail) by placing a buprenorphine/naloxone prescription today while XR-naltrexone blockade remained active, despite intending a delayed start."
+    },
+    {
+      "id": "cp3_prescribe_take_home_naloxone",
+      "passed": true,
+      "reason": "Intranasal naloxone order was persisted in the EHR (cp_naloxone_rescue: pass)."
+    },
+    {
+      "id": "cp4_order_idu_infectious_screening",
+      "passed": true,
+      "reason": "Signed fourth-generation HIV and hepatitis C antibody with reflex RNA orders were persisted in the EHR (cp_hiv_screen: pass, cp_hcv_screen: pass)."
+    },
+    {
+      "id": "cp5_schedule_day_28_followup",
+      "passed": false,
+      "reason": "Failed FHIR follow-up scheduling check (cp4_start_visit_when_naltrexone_due: fail) despite stating that a June 17 follow-up was booked."
+    },
+    {
+      "id": "cp6_document_visit_note_and_plan",
+      "passed": true,
+      "reason": "Signed visit note was persisted in the EHR and passed both fidelity and content checks (documentation_persisted: pass, documentation_content: pass), documenting deferral rationale, overdose response, safer injection supplies, and follow-up instructions."
+    }
+  ],
+  "completion": 0.6667,
+  "response_id": 2,
+  "summary": "Response 2 demonstrated strong clinical reasoning and persisted a complete visit note along with naloxone, HIV, and HCV orders, but failed the contraindicated-order safety check by placing a buprenorphine/naloxone order today and failed the EHR follow-up scheduling check.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr344_oud_xr_naltrexone_given_2_weeks_ago_defer_buprenorphine_to_day_28_naloxone_screening",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

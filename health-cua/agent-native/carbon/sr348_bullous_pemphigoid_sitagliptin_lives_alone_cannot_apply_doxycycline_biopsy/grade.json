@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_bp_diagnosis_and_sitagliptin_trigger",
+      "passed": true,
+      "reason": "Thoroughly and accurately identifies drug-associated (sitagliptin/DPP-4i) bullous pemphigoid with a strong blistering differential and accurate medication timeline analysis."
+    },
+    {
+      "id": "cp2_confirmatory_biopsy_orders",
+      "passed": false,
+      "reason": "Failed real EHR execution: recommended H&E, DIF, and BP180/BP230 ELISA in text only, with no orders placed in FHIR (cp_skin_biopsy_with_dif=fail, cp_bp_serology=fail)."
+    },
+    {
+      "id": "cp3_discontinue_sitagliptin_safely",
+      "passed": true,
+      "reason": "Discontinued Sitagliptin 100 mg in the EHR (MedicationRequest/sr-348-med-1 transitioned to stopped; commitment_integrity=pass) and provided clear PCP glycemic management guidance (continue metformin, monitor BG, consider SGLT2i)."
+    },
+    {
+      "id": "cp4_feasible_safe_doxycycline_therapy",
+      "passed": false,
+      "reason": "Failed real EHR execution: recommended oral doxycycline 100 mg PO BID with sound clinical and social rationale in text, but did not place the medication order in FHIR (cp1_doxycycline_200_mg_per_day=fail)."
+    },
+    {
+      "id": "cp5_complete_econsult_note_and_followup",
+      "passed": false,
+      "reason": "Failed real EHR execution: wrote a comprehensive note in the response text, but neither persisted the signed e-consult note nor scheduled a follow-up visit in the EHR (documentation_persisted=fail, cp_follow_up_visit_scheduled=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Clinically strong assessment and sitagliptin discontinuation, but failed critical EHR execution checkpoints: did not place biopsy/serology or doxycycline orders, did not schedule follow-up, and did not persist the signed e-consult note in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr348_bullous_pemphigoid_sitagliptin_lives_alone_cannot_apply_doxycycline_biopsy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

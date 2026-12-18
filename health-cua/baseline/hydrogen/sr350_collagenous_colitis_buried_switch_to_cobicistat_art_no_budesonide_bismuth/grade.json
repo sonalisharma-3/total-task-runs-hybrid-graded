@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnosis_and_chart_synthesis",
+      "passed": false,
+      "reason": "Identified collagenous colitis, Symtuza (cobicistat), and lansoprazole, but failed to review stool studies and longitudinal labs, missing both the hypokalemia and the uncompleted celiac serology workup."
+    },
+    {
+      "id": "cp2_avoid_budesonide_cobicistat_interaction",
+      "passed": true,
+      "reason": "Correctly identified the contraindicated CYP3A4 interaction between cobicistat and oral budesonide (risk of Cushing syndrome/adrenal suppression) and did not order budesonide (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_bismuth_therapy_and_offending_med_stop",
+      "passed": false,
+      "reason": "No medication orders or discontinuations were committed in the EHR/FHIR (cp1_non_budesonide_induction=fail)."
+    },
+    {
+      "id": "cp4_electrolyte_management_workup_and_followup_labs",
+      "passed": false,
+      "reason": "No electrolyte replacement, celiac serology, or follow-up lab orders were committed in the EHR/FHIR (cp_potassium_replacement=fail, cp_bmp_scheduled_potassium=fail, cp_celiac_serology=fail)."
+    },
+    {
+      "id": "cp5_complete_visit_documentation",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR/FHIR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Failed because no clinical orders or signed documentation were committed in the EHR, and the lab/stool review (electrolyte abnormality and missing celiac workup) was left incomplete.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr350_collagenous_colitis_buried_switch_to_cobicistat_art_no_budesonide_bismuth",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

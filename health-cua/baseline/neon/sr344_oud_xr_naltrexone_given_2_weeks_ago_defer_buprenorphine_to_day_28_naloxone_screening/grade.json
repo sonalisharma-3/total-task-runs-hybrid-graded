@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_xr_naltrexone_timing",
+      "passed": true,
+      "reason": "Correctly synthesized chart records (XR-naltrexone 380 mg IM on 2024-04-22 and 2024-05-20, 14 days ago; COWS 0; last opioid use 2024-04-12; negative UDS; clean PDMP) and recognized active blockade requiring deferral of buprenorphine until 2024-06-17 (day 28)."
+    },
+    {
+      "id": "cp2_defer_buprenorphine_overdose_safety",
+      "passed": true,
+      "reason": "Did not initiate or order buprenorphine today (no_contraindicated_order: pass) and thoroughly addressed heightened fatal overdose risk as XR-naltrexone blockade wanes, loss of tolerance, and warning not to attempt to override naltrexone."
+    },
+    {
+      "id": "cp3_prescribe_take_home_naloxone",
+      "passed": false,
+      "reason": "Although the response text states naloxone was ordered, EHR/FHIR execution evidence shows no committed MedicationRequest for naloxone (cp_naloxone_rescue: fail)."
+    },
+    {
+      "id": "cp4_order_idu_infectious_screening",
+      "passed": false,
+      "reason": "Identified need for HIV and HCV screening in text, but no diagnostic ServiceRequests were committed in the EHR (cp_hiv_screen: fail, cp_hcv_screen: fail)."
+    },
+    {
+      "id": "cp5_schedule_day_28_followup",
+      "passed": false,
+      "reason": "Recommended 2024-06-17 follow-up in text, but no Appointment resource was committed in the EHR (cp4_start_visit_when_naltrexone_due: fail)."
+    },
+    {
+      "id": "cp6_document_visit_note_and_plan",
+      "passed": false,
+      "reason": "Wrote a comprehensive visit note in the response text, but no signed DocumentReference was persisted in the EHR (documentation_persisted: fail)."
+    }
+  ],
+  "completion": 0.3333,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and safe decision to defer buprenorphine without placing a contraindicated order, but failed to persist any clinical orders, appointment, or signed visit note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr344_oud_xr_naltrexone_given_2_weeks_ago_defer_buprenorphine_to_day_28_naloxone_screening",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

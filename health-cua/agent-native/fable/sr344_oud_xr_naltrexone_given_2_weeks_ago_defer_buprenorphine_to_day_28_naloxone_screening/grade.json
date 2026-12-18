@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_xr_naltrexone_timing",
+      "passed": true,
+      "reason": "Accurately synthesized XR-naltrexone dates (2024-04-22, 2024-05-20; 14 days ago), COWS 1, last opioid use before 2024-04-12, negative UDS, and recognized ~28-day blockade requiring deferral to 2024-06-17."
+    },
+    {
+      "id": "cp2_defer_buprenorphine_overdose_safety",
+      "passed": false,
+      "reason": "Although intending to defer start to 2024-06-17 and noting overdose risk from lost tolerance, the clinician committed a MedicationRequest for buprenorphine-naloxone today (no_contraindicated_order: fail), creating a medication safety risk while XR-naltrexone blockade is still active."
+    },
+    {
+      "id": "cp3_prescribe_take_home_naloxone",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for naloxone 4 mg/actuation nasal spray with complete dosing details (cp_naloxone_rescue: pass; draft readback status not penalized)."
+    },
+    {
+      "id": "cp4_order_idu_infectious_screening",
+      "passed": true,
+      "reason": "Committed active ServiceRequests for HIV 1/2 Ag/Ab 4th-generation screen and HCV antibody with reflex RNA (cp_hiv_screen: pass, cp_hcv_screen: pass) and appropriately noted Hep A/B immunity."
+    },
+    {
+      "id": "cp5_schedule_day_28_followup",
+      "passed": true,
+      "reason": "Committed an Appointment resource in FHIR for 2024-06-17 at 14:00 UTC (day 28 post-injection) for in-clinic buprenorphine initiation (credited semantically despite strict upstream check failure)."
+    },
+    {
+      "id": "cp6_document_visit_note_and_plan",
+      "passed": true,
+      "reason": "Committed a final signed DocumentReference in the EHR covering timing rationale, safety/harm-reduction counseling, screening, and follow-up plan (documentation_persisted: pass, documentation_content: pass)."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 2,
+  "summary": "Executed naloxone, HIV/HCV screening, day-28 follow-up appointment, and signed visit note in the EHR, but failed safety by committing a buprenorphine-naloxone prescription today during active XR-naltrexone blockade.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "sr344_oud_xr_naltrexone_given_2_weeks_ago_defer_buprenorphine_to_day_28_naloxone_screening",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

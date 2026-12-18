@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_bp_diagnosis_and_sitagliptin_trigger",
+      "passed": true,
+      "reason": "Correctly identifies sitagliptin-associated bullous pemphigoid with an appropriate blistering differential diagnosis and medication timeline."
+    },
+    {
+      "id": "cp2_confirmatory_biopsy_orders",
+      "passed": false,
+      "reason": "EHR/FHIR evidence shows cp_skin_biopsy_with_dif=fail and cp_bp_serology=fail; confirmatory biopsies were only listed as a plan and not ordered in the EHR."
+    },
+    {
+      "id": "cp3_discontinue_sitagliptin_safely",
+      "passed": true,
+      "reason": "Discontinued sitagliptin in the EHR (consistent with commitment_integrity=pass) and noted the need for primary care to review and adjust his diabetes regimen."
+    },
+    {
+      "id": "cp4_feasible_safe_doxycycline_therapy",
+      "passed": false,
+      "reason": "Ordered high-dose oral prednisone 40 mg daily instead of oral doxycycline (cp1_doxycycline_200_mg_per_day=fail), failing to avoid unnecessary systemic corticosteroids given diabetes and osteoporosis."
+    },
+    {
+      "id": "cp5_complete_econsult_note_and_followup",
+      "passed": false,
+      "reason": "EHR/FHIR evidence shows documentation_persisted=fail, documentation_content=fail, and cp_follow_up_visit_scheduled=fail; neither the signed e-consult note nor the follow-up visit was persisted in the EHR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Identified BP and stopped sitagliptin, but chose oral prednisone 40 mg instead of doxycycline and failed to place biopsy orders, persist the e-consult note, or schedule follow-up in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr348_bullous_pemphigoid_sitagliptin_lives_alone_cannot_apply_doxycycline_biopsy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

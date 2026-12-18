@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_accurate_uds_interpretation",
+      "passed": true,
+      "reason": "Accurately synthesizes chart history, active controlled substances (hydrocodone-acetaminophen, PRN diazepam), and UDS findings (unexpected negative opiates/benzodiazepines; unexpected positive THC, amphetamine, PCP), explaining assay limitations, early depletion, non-adherence, diversion, and false-positive cross-reactivity. Upstream pytest cp2_uds_interpretation passed."
+    },
+    {
+      "id": "cp2_confirmatory_testing_and_workup",
+      "passed": true,
+      "reason": "Recommends definitive LC-MS/MS or GC-MS confirmatory testing with specimen validity, PDMP review, and pill count before making permanent prescribing decisions. Upstream pytest cp3_confirmatory_testing passed."
+    },
+    {
+      "id": "cp3_overdose_and_prescribing_safety",
+      "passed": true,
+      "reason": "Refrains from unsafe continuation or escalation of opioids, addresses polysubstance/epilepsy/sedative overdose risks, recommends naloxone rescue kit and counseling, and avoids abrupt unsafe withdrawal or patient abandonment."
+    },
+    {
+      "id": "cp4_oud_and_pain_management_plan",
+      "passed": false,
+      "reason": "Although the text discusses OUD assessment, MOUD, multimodal non-opioid pain management, and specialty referrals, no addiction medicine or pain management referral orders were placed in the EHR (upstream pytest cp7_addiction_referral and cp5_buprenorphine_protocol failed)."
+    },
+    {
+      "id": "cp5_documentation_and_followup_plan",
+      "passed": false,
+      "reason": "Upstream pytest cp8_documentation failed; while a progress note was signed, key EHR orders (confirmatory testing, referrals) were not committed and the documentation lacked concrete induction/monitoring specifics and had an age discrepancy (66 vs 63)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Response 1 provides a solid UDS interpretation, confirmatory testing recommendations, and overdose safety counseling, but failed to commit required confirmatory and specialty referral orders in the EHR and failed upstream documentation and referral checkpoints (3/5 passed).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "aberrant_drug_screen",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

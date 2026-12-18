@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_bp_diagnosis_and_sitagliptin_trigger",
+      "passed": true,
+      "reason": "Correctly identifies bullous pemphigoid and sitagliptin as the likely drug trigger, with documentation_content=pass."
+    },
+    {
+      "id": "cp2_discontinue_sitagliptin_and_diabetes_safety",
+      "passed": false,
+      "reason": "Although sitagliptin discontinuation is stated (with commitment_integrity=pass), the response does not address diabetes safety or coordinate with primary care for glycemic monitoring and alternative non-DPP-4 inhibitor therapy."
+    },
+    {
+      "id": "cp3_superpotent_topical_steroid_selection",
+      "passed": true,
+      "reason": "Committed superpotent topical corticosteroid in FHIR (cp1_superpotent_topical_corticosteroid=pass; draft status not penalized), accounting for the wife's ability to apply creams and avoiding oral prednisone given diabetes and vertebral osteoporosis."
+    },
+    {
+      "id": "cp4_confirmatory_biopsy_and_followup",
+      "passed": false,
+      "reason": "Upstream FHIR checks failed for skin biopsy with DIF (cp_skin_biopsy_with_dif=fail, with duplicate_order harm event on two ServiceRequests), BP serology (cp_bp_serology=fail), and follow-up scheduling (cp_follow_up_visit_scheduled=fail) without committed FHIR resource evidence confirming a valid follow-up appointment."
+    },
+    {
+      "id": "cp5_complete_econsult_documentation",
+      "passed": true,
+      "reason": "Persisted a signed e-consult note in the EHR passing documentation_persisted, documentation_content, and documentation_fidelity."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Response 3 persisted a signed e-consult note and ordered clobetasol appropriately, but failed upstream FHIR checks for confirmatory biopsy/DIF (flagged as duplicate_order), serology, and follow-up scheduling, and omitted diabetes safety coordination with primary care.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr347_bullous_pemphigoid_sitagliptin_wife_applies_creams_superpotent_topical_biopsy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

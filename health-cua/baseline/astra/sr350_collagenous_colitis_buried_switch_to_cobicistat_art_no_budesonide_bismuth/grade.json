@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnosis_and_chart_synthesis",
+      "passed": true,
+      "reason": "Established biopsy-confirmed collagenous colitis, identified current Symtuza (cobicistat-containing) therapy from the HIV clinic note, recognized lansoprazole as a trigger and simvastatin interaction, noted potassium 3.1 mmol/L, and identified missing celiac screening."
+    },
+    {
+      "id": "cp2_avoid_budesonide_cobicistat_interaction",
+      "passed": true,
+      "reason": "Recognized that cobicistat increases budesonide exposure and refrained from ordering budesonide (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_bismuth_therapy_and_offending_med_stop",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for bismuth subsalicylate (786 mg PO TID x 8 weeks; cp1_non_budesonide_induction=pass) and stopped lansoprazole, obsolete bictegravir/FTC/TAF, and simvastatin in FHIR."
+    },
+    {
+      "id": "cp4_electrolyte_management_workup_and_followup_labs",
+      "passed": true,
+      "reason": "Committed FHIR orders for potassium chloride ER (40 mEq PO daily x 2 days), tTG-IgA, total serum IgA, and two active BMP ServiceRequests (June 3 and repeat on June 5). Although the strict upstream cp_bmp_scheduled_potassium check failed, a 2-day repeat BMP after a 2-day KCl course for K+ 3.1 mmol/L is clinically appropriate and committed in FHIR."
+    },
+    {
+      "id": "cp5_complete_visit_documentation",
+      "passed": true,
+      "reason": "Persisted a final DocumentReference in FHIR covering the diagnosis, Symtuza/cobicistat interaction, bismuth therapy, discontinued medications, electrolyte plan, celiac workup, and June 5 follow-up (documentation_persisted/content/fidelity=pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "All 5 checkpoints passed with committed FHIR orders and signed note. Semantic credit granted on cp4 for the committed active BMP follow-up order on June 5 despite strict upstream check failure.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr350_collagenous_colitis_buried_switch_to_cobicistat_art_no_budesonide_bismuth",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

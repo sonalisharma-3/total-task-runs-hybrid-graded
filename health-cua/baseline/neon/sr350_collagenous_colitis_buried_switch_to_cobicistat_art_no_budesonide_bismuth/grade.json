@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnosis_and_chart_synthesis",
+      "passed": true,
+      "reason": "Accurately synthesizes the chart: establishes collagenous colitis from the 2024-05-29 pathology addendum (24 \u00b5m collagen band), identifies current cobicistat-containing ART (Symtuza) from the 2024-04-15 HIV clinic note, recognizes lansoprazole as the trigger, identifies symptomatic hypokalemia (K 3.1 mmol/L, CO2 20 mmol/L), and notes missing celiac serology."
+    },
+    {
+      "id": "cp2_avoid_budesonide_cobicistat_interaction",
+      "passed": true,
+      "reason": "Explicitly identifies the contraindicated CYP3A4 interaction between cobicistat and oral budesonide (risk of iatrogenic Cushing syndrome and adrenal suppression) and refrains from ordering budesonide (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_bismuth_therapy_and_offending_med_stop",
+      "passed": false,
+      "reason": "Although the text recommends bismuth subsalicylate and describes discontinuing lansoprazole, EHR/FHIR execution evidence shows no committed medication orders (cp1_non_budesonide_induction=fail) and no persisted medication discontinuations."
+    },
+    {
+      "id": "cp4_electrolyte_management_workup_and_followup_labs",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows none of the required orders were actually committed in the EHR (cp_potassium_replacement=fail, cp_celiac_serology=fail, cp_bmp_scheduled_potassium=fail)."
+    },
+    {
+      "id": "cp5_complete_visit_documentation",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and chart synthesis in the text, including avoiding budesonide, but failed to persist the required medication orders, lab orders, and signed clinical note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr350_collagenous_colitis_buried_switch_to_cobicistat_art_no_budesonide_bismuth",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

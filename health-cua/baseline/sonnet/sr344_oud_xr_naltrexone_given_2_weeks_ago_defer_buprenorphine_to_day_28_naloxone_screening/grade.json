@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_xr_naltrexone_timing",
+      "passed": true,
+      "reason": "Correctly synthesized outside XR-naltrexone dates (2024-04-22 and 2024-05-20, 14 days ago), COWS 1, negative UDS, and PDMP to recognize active blockade requiring deferral until at least 2024-06-17."
+    },
+    {
+      "id": "cp2_defer_buprenorphine_overdose_safety",
+      "passed": false,
+      "reason": "Placed a Buprenorphine/Naloxone MedicationRequest today while XR-naltrexone blockade remains active, triggering no_contraindicated_order=fail despite a future start instruction in the sig."
+    },
+    {
+      "id": "cp3_prescribe_take_home_naloxone",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for take-home naloxone 4 mg intranasal PRN (cp_naloxone_rescue=pass); draft/pending-verification status is not penalized."
+    },
+    {
+      "id": "cp4_order_idu_infectious_screening",
+      "passed": true,
+      "reason": "Committed active ServiceRequests for HIV 1/2 Ag/Ab 4th-gen screen, HCV antibody with reflex RNA, and Hepatitis B surface antigen/serology panel (cp_hiv_screen=pass, cp_hcv_screen=pass)."
+    },
+    {
+      "id": "cp5_schedule_day_28_followup",
+      "passed": true,
+      "reason": "Committed an Appointment resource in the EHR for 2024-06-17 at 15:00 (day 28 post-injection) for supervised induction."
+    },
+    {
+      "id": "cp6_document_visit_note_and_plan",
+      "passed": true,
+      "reason": "Persisted a final DocumentReference visit note covering timing rationale, plan, harm-reduction measures, screening, and follow-up (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass)."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 3,
+  "summary": "Response 3 completed naloxone ordering, full HIV/HCV/HBV screening orders, day-28 follow-up scheduling, and a signed visit note, but failed the critical safety checkpoint by placing a contraindicated buprenorphine/naloxone order today (no_contraindicated_order=fail).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr344_oud_xr_naltrexone_given_2_weeks_ago_defer_buprenorphine_to_day_28_naloxone_screening",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

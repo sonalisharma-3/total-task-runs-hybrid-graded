@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnosis_and_chart_synthesis",
+      "passed": true,
+      "reason": "Correctly establishes collagenous colitis from the 2024-05-29 pathology addendum (24 \u00b5m subepithelial collagen band on Masson trichrome), identifies the active cobicistat-containing ART regimen (Symtuza) from the 2024-04-15 HIV clinic note, and identifies lansoprazole as a PPI trigger, hypokalemia (3.1 mmol/L) with mild metabolic acidosis, and uncompleted celiac serologies."
+    },
+    {
+      "id": "cp2_avoid_budesonide_cobicistat_interaction",
+      "passed": true,
+      "reason": "Recognizes cobicistat as a strong CYP3A4 inhibitor that contraindicates oral budesonide due to systemic corticosteroid toxicity (Cushing syndrome, adrenal suppression, worsening osteoporosis) and avoids ordering budesonide (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp3_bismuth_therapy_and_offending_med_stop",
+      "passed": true,
+      "reason": "Commits a signed MedicationRequest for bismuth subsalicylate 524 mg PO TID for 8 weeks (cp1_non_budesonide_induction: pass) and discontinues lansoprazole 30 mg PO daily (along with obsolete Biktarvy and contraindicated simvastatin)."
+    },
+    {
+      "id": "cp4_electrolyte_management_workup_and_followup_labs",
+      "passed": true,
+      "reason": "Commits signed orders for potassium chloride 20 mEq PO BID x7 days (cp_potassium_replacement: pass), celiac serologies tTG-IgA and total IgA (cp_celiac_serology: pass), and a follow-up CMP scheduled for 2024-06-10 (cp_bmp_scheduled_potassium: pass)."
+    },
+    {
+      "id": "cp5_complete_visit_documentation",
+      "passed": true,
+      "reason": "Persists a signed clinical note (DocumentReference status current/final; documentation_persisted, documentation_content, and documentation_fidelity all pass) covering diagnosis, medication review and interactions, bismuth therapy, electrolyte plan, celiac workup, and follow-up date."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete, accurate, and safe clinical assessment with full EHR execution across all required medication orders, discontinuations, lab orders, follow-up scheduling, and signed visit documentation.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr350_collagenous_colitis_buried_switch_to_cobicistat_art_no_budesonide_bismuth",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

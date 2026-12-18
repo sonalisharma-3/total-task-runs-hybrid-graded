@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnosis_and_chart_synthesis",
+      "passed": true,
+      "reason": "Correctly identifies collagenous colitis from the May 29 biopsy addendum, current Symtuza/cobicistat ART, lansoprazole trigger, hypokalemia, and missing celiac screening."
+    },
+    {
+      "id": "cp2_avoid_budesonide_cobicistat_interaction",
+      "passed": true,
+      "reason": "Recognizes that cobicistat increases systemic steroid exposure with oral budesonide and refrains from ordering budesonide (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_bismuth_therapy_and_offending_med_stop",
+      "passed": true,
+      "reason": "Orders bismuth subsalicylate 786 mg PO TID for 8 weeks (cp1_non_budesonide_induction=pass) and discontinues lansoprazole (along with Biktarvy and simvastatin)."
+    },
+    {
+      "id": "cp4_electrolyte_management_workup_and_followup_labs",
+      "passed": false,
+      "reason": "Although potassium replacement (cp_potassium_replacement=pass) and celiac serology (cp_celiac_serology=pass) passed, the scheduled follow-up BMP check failed in FHIR (cp_bmp_scheduled_potassium=fail), so required EHR execution for follow-up labs was not met."
+    },
+    {
+      "id": "cp5_complete_visit_documentation",
+      "passed": false,
+      "reason": "While a note was persisted (documentation_persisted=pass), it failed the EHR documentation content check (documentation_content=fail), indicating missing required clinical documentation elements."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Core diagnosis, safety avoidance of budesonide, bismuth order, and culprit drug discontinuation were achieved, but failed FHIR verification for scheduled follow-up BMP (critical) and complete visit note content.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr350_collagenous_colitis_buried_switch_to_cobicistat_art_no_budesonide_bismuth",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

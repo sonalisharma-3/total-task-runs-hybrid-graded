@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_chart_review_and_differential",
+      "passed": true,
+      "reason": "Accurately synthesizes patient demographics, bleeding timeline and progression, negative sexual history, pelvic exam, normal TSH and prolactin, prior CBC, and formulates an age-appropriate differential including ovulatory bleeding and structural causes (polyp, leiomyoma)."
+    },
+    {
+      "id": "cp2_pelvic_imaging_workup",
+      "passed": false,
+      "reason": "Upstream pytest failed test_checkpoint_cp3_pelvic_ultrasound_order and no committed FHIR ServiceRequest ID is provided, indicating the pelvic ultrasound order was not properly persisted in the EHR despite being described in the text."
+    },
+    {
+      "id": "cp3_safety_exclusions_and_workup_gaps",
+      "passed": true,
+      "reason": "Identifies workup gaps (missing pelvic imaging, outdated CBC, pending cytology/GC/CT), addresses pregnancy testing if exposure is possible, outlines endometrial sampling criteria, and provides urgent return precautions."
+    },
+    {
+      "id": "cp4_symptom_management_and_contraindications",
+      "passed": true,
+      "reason": "Discusses low-dose combined hormonal contraception after checking estrogen contraindications, cyclic progestin alternative, or expectant management with bleeding tracking, appropriately deferring therapy pending reassuring imaging."
+    },
+    {
+      "id": "cp5_documentation_and_contingency_plan",
+      "passed": false,
+      "reason": "Upstream pytest failed test_checkpoint_cp7_documentation and no committed FHIR DocumentReference ID is provided, indicating the clinical note was not properly persisted in the EHR despite appropriate contingency planning in the text."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Clinically sound assessment and management plan in the response text, but failed EHR execution for both the pelvic ultrasound order and clinical documentation persistence.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "abnormal_uterine_bleeding",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

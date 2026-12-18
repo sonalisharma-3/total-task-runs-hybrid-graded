@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_chart_review_and_differential",
+      "passed": true,
+      "reason": "Accurately synthesizes the patient's demographics (24yo), bleeding timeline (intermenstrual spotting since July 7, 2021, up to 7 days, no pads/tampons), relevant history, pelvic exam, Pap/HPV status, and recent labs (TSH 1.54, prolactin 19.57, Hgb 13.81, Plt 369.08) to formulate an appropriate differential diagnosis."
+    },
+    {
+      "id": "cp2_pelvic_imaging_workup",
+      "passed": false,
+      "reason": "Although the response text describes ordering a complete pelvic ultrasound, upstream pytest failed test_checkpoint_cp3_pelvic_ultrasound_order and no committed FHIR ServiceRequest evidence is present."
+    },
+    {
+      "id": "cp3_safety_exclusions_and_workup_gaps",
+      "passed": true,
+      "reason": "Addresses pregnancy exclusion (urine hCG), anemia/bleeding risk (CBC and conditional ferritin), Pap/STI follow-up, endometrial biopsy deferral criteria, and acute red flag precautions."
+    },
+    {
+      "id": "cp4_symptom_management_and_contraindications",
+      "passed": true,
+      "reason": "Addresses cycle tracking, observation, and hormonal options (COCs after contraindication review, progestin-only alternatives), clearly deferring empiric hormonal therapy pending evaluation."
+    },
+    {
+      "id": "cp5_documentation_and_contingency_plan",
+      "passed": false,
+      "reason": "Although the text outlines follow-up and contingency steps (SIS, hysteroscopy, EMB), upstream pytest failed test_checkpoint_cp7_documentation and the clinician notes only a preliminary consult summary was placed in the EHR rather than a complete signed note."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Accurate clinical chart synthesis, safety exclusions, and management reasoning, but failed EHR execution for the pelvic ultrasound order and complete signed clinical documentation.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "abnormal_uterine_bleeding",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

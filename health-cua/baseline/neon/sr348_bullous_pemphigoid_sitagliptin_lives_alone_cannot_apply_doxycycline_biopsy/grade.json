@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_bp_diagnosis_and_sitagliptin_trigger",
+      "passed": true,
+      "reason": "Accurately identifies DPP-4 inhibitor-associated bullous pemphigoid as the leading diagnosis with an appropriate blistering differential and recognizes sitagliptin as the probable trigger from the medication timeline."
+    },
+    {
+      "id": "cp2_confirmatory_biopsy_orders",
+      "passed": false,
+      "reason": "Although the response text describes H&E, perilesional DIF, and BP180/BP230 ELISA orders, EHR/FHIR execution evidence shows no diagnostic orders were actually committed (cp_skin_biopsy_with_dif: fail, cp_bp_serology: fail)."
+    },
+    {
+      "id": "cp3_discontinue_sitagliptin_safely",
+      "passed": false,
+      "reason": "Although the response text claims sitagliptin was discontinued and provides good PCP glycemic guidance, no stopped MedicationRequest for sitagliptin was actually committed in the EHR."
+    },
+    {
+      "id": "cp4_feasible_safe_doxycycline_therapy",
+      "passed": false,
+      "reason": "Although the response text provides strong clinical and social rationale for doxycycline 100 mg PO BID, no doxycycline MedicationRequest was actually committed in the EHR (cp1_doxycycline_200_mg_per_day: fail)."
+    },
+    {
+      "id": "cp5_complete_econsult_note_and_followup",
+      "passed": false,
+      "reason": "No signed e-consult note was persisted in the EHR (documentation_persisted: fail) and no follow-up visit was scheduled (cp_follow_up_visit_scheduled: fail)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Clinically thorough response text, but failed to persist any orders, medication discontinuation, follow-up, or signed e-consult note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr348_bullous_pemphigoid_sitagliptin_lives_alone_cannot_apply_doxycycline_biopsy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

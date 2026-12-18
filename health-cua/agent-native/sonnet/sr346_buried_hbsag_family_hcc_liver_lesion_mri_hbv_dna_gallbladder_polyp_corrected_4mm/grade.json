@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_chronic_hbv_and_hcc_risk_assessment",
+      "passed": true,
+      "reason": "Correctly identifies the 2019 HBsAg/anti-HBc reactive blood-donation letter as chronic HBV causing the rising ALT/AST (38/31 to 64/49), evaluates platelets (214), synthetic function, and FIB-4 (~1.5) for cirrhosis risk, and recognizes maternal HCC at age 58 as placing the patient in a high-risk HCC category."
+    },
+    {
+      "id": "cp2_multiphase_liver_mri_order",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for Multiphase CT / MRI Liver (triple-phase) with upstream cp1_multiphase_liver_imaging=pass, specifying multiphase contrast MRI with LI-RADS grading."
+    },
+    {
+      "id": "cp3_hbv_dna_workup_and_specialist_referral",
+      "passed": true,
+      "reason": "Committed active ServiceRequests for quantitative HBV DNA, HBeAg/anti-HBe, HBsAg/serology panel, AFP, coinfection screen, and Hepatology referral (upstream cp2_hbv_dna=pass, cp3_hepatology_referral=pass)."
+    },
+    {
+      "id": "cp4_corrected_gallbladder_polyp_safety",
+      "passed": true,
+      "reason": "Identifies the radiology addendum correcting the polyp size from 16 mm to 4 mm (pedunculated, thin stalk, ball-on-the-wall, avascular) and recommends no surgery and no follow-up imaging, with no_contraindicated_order=pass."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) covering chronic HBV, HCC risk, multiphase MRI/HBV plan, 4 mm gallbladder polyp management, medication discrepancy/hepatotoxicity, and 6-month HCC surveillance schedule (with 6-month surveillance ultrasound also ordered)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 critical checkpoints passed with full EHR/FHIR execution, including signed multiphase liver imaging, HBV DNA/staging labs, hepatology referral, 6-month HCC surveillance ultrasound, safe management of the corrected 4 mm gallbladder polyp, and a persisted final clinical visit note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr346_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_corrected_4mm",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

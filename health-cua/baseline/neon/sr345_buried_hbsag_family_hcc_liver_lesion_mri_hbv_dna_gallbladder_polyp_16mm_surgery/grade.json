@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_hbv_and_hcc_risk_assessment",
+      "passed": true,
+      "reason": "Accurately identified untreated chronic HBV from the 2019 blood donation letter, mother's HCC at age 58, longitudinal AST/ALT/platelet trends (FIB-4 1.52), and high HCC risk."
+    },
+    {
+      "id": "cp2_order_multiphasic_liver_mri",
+      "passed": false,
+      "reason": "Response text claims a multiphasic liver MRI order was placed and signed, but FHIR execution evidence shows no order was committed (cp1_multiphase_liver_imaging: fail)."
+    },
+    {
+      "id": "cp3_order_hbv_dna_and_staging_labs",
+      "passed": false,
+      "reason": "Response text claims HBV DNA and staging labs were ordered and signed, but FHIR execution evidence shows no matching orders were committed (cp2_hbv_dna: fail)."
+    },
+    {
+      "id": "cp4_gallbladder_polyp_surgical_referral",
+      "passed": false,
+      "reason": "Recognized the 16 x 11 mm sessile gallbladder polyp in text and claimed a surgery referral was placed, but FHIR execution evidence shows no referral was committed (cp5_surgical_referral_cholecystectomy: fail)."
+    },
+    {
+      "id": "cp5_clinical_documentation_and_followup",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted: fail)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 3,
+  "summary": "Accurate clinical assessment in text, but failed all action, safety, and documentation checkpoints because none of the claimed orders or visit note were actually persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr345_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_16mm_surgery",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

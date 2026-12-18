@@ -1,38 +1,38 @@
 # Agent Health Record vs. Baseline GUI — Hybrid FHIR-Grounded Neon Judge (Live)
 
 Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge** (requires real EHR/FHIR execution from `changes.json` + upstream FHIR/pytest evidence, while grading semantically without `order_parsimony`, `draft`-readback, or inbox-closure penalties).
-- **Health-CUA:** `2580 / 2,700` graded
-- **PhysicianBench:** `0 / 1,800` graded
+- **Health-CUA:** `2700 / 2,700` graded
+- **PhysicianBench:** `30 / 1,800` graded
 
-## Health-CUA (2580 / 2,700 graded) — Hybrid FHIR-Grounded Neon Judge
-
-| Model | AHR Pass % | GUI Pass % | Delta | Completion (AHR vs GUI) | Paired Passed Avg Sec (AHR vs GUI) |
-| --- | ---: | ---: | ---: | :---: | :---: |
-| Claude Opus 5.5 | **99.3%** (143) | 97.2% (143) | +2.1 pp | 99.8% vs 98.8% | 150s vs 147s (n=139) |
-| Claude Sonnet | **94.4%** (143) | 95.1% (143) | -0.7 pp | 96.8% vs 97.3% | 75s vs 109s (n=130) |
-| Claude Fable 5.2 | **97.9%** (143) | 95.1% (144) | +2.8 pp | 99.1% vs 98.7% | 143s vs 133s (n=136) |
-| GPT 6.2 Astra | **87.4%** (143) | 84.0% (144) | +3.4 pp | 94.6% vs 92.8% | 47s vs 108s (n=110) |
-| GPT 6.2 Sol | **85.3%** (143) | 86.0% (143) | -0.7 pp | 93.1% vs 88.9% | 48s vs 97s (n=107) |
-| GPT 6.2 Luna | **69.2%** (143) | 2.8% (143) | +66.4 pp | 84.7% vs 8.6% | 91s vs 80s (n=3) |
-| Gemini 4 Neon | **95.1%** (144) | 25.2% (143) | +70.0 pp | 98.5% vs 60.4% | 196s vs 327s (n=35) |
-| Gemini 4 Carbon | **31.9%** (144) | 2.8% (144) | +29.2 pp | 71.0% vs 34.6% | 494s vs 636s (n=2) |
-| Gemini 4 Hydrogen | **75.0%** (144) | 31.5% (143) | +43.5 pp | 91.4% vs 63.3% | 138s vs 204s (n=32) |
-| **Mean (9 models)** | **81.7%** | **57.7%** | **+24.0 pp** | **92.1% vs 71.5%** | — |
-
-## PhysicianBench (0 / 1,800 graded) — Hybrid FHIR-Grounded Neon Judge
+## Health-CUA (2700 / 2,700 graded) — Hybrid FHIR-Grounded Neon Judge
 
 | Model | AHR Pass % | GUI Pass % | Delta | Completion (AHR vs GUI) | Paired Passed Avg Sec (AHR vs GUI) |
 | --- | ---: | ---: | ---: | :---: | :---: |
-| Claude Opus 5.5 | **0.0%** (0) | 0.0% (0) | +0.0 pp | 0.0% vs 0.0% | — |
-| Claude Sonnet | **0.0%** (0) | 0.0% (0) | +0.0 pp | 0.0% vs 0.0% | — |
-| Claude Fable 5.2 | **0.0%** (0) | 0.0% (0) | +0.0 pp | 0.0% vs 0.0% | — |
-| GPT 6.2 Astra | **0.0%** (0) | 0.0% (0) | +0.0 pp | 0.0% vs 0.0% | — |
-| GPT 6.2 Sol | **0.0%** (0) | 0.0% (0) | +0.0 pp | 0.0% vs 0.0% | — |
-| GPT 6.2 Luna | **0.0%** (0) | 0.0% (0) | +0.0 pp | 0.0% vs 0.0% | — |
-| Gemini 4 Neon | **0.0%** (0) | 0.0% (0) | +0.0 pp | 0.0% vs 0.0% | — |
-| Gemini 4 Carbon | **0.0%** (0) | 0.0% (0) | +0.0 pp | 0.0% vs 0.0% | — |
-| Gemini 4 Hydrogen | **0.0%** (0) | 0.0% (0) | +0.0 pp | 0.0% vs 0.0% | — |
-| **Mean (9 models)** | **0.0%** | **0.0%** | **+0.0 pp** | **0.0% vs 0.0%** | — |
+| Claude Opus 5.5 | **98.7%** | 96.7% | +2.0 pp | 99.7% vs 98.8% | 152s vs 150s (n=145) |
+| Claude Sonnet | **94.0%** | 94.0% | +0.0 pp | 96.8% vs 97.2% | 75s vs 111s (n=135) |
+| Claude Fable 5.2 | **97.3%** | 95.3% | +2.0 pp | 99.0% vs 98.8% | 145s vs 136s (n=142) |
+| GPT 6.2 Astra | **86.0%** | 84.0% | +2.0 pp | 94.1% vs 93.0% | 47s vs 110s (n=114) |
+| GPT 6.2 Sol | **85.3%** | 84.0% | +1.3 pp | 92.9% vs 87.2% | 48s vs 98s (n=109) |
+| GPT 6.2 Luna | **67.3%** | 2.7% | +64.7 pp | 84.2% vs 8.8% | 91s vs 80s (n=3) |
+| Gemini 4 Neon | **94.0%** | 24.0% | +70.0 pp | 98.3% vs 59.0% | 196s vs 327s (n=35) |
+| Gemini 4 Carbon | **30.7%** | 2.7% | +28.0 pp | 69.8% vs 34.0% | 494s vs 636s (n=2) |
+| Gemini 4 Hydrogen | **74.0%** | 30.0% | +44.0 pp | 91.2% vs 61.5% | 138s vs 204s (n=32) |
+| **Mean (9 models)** | **80.8%** | **57.0%** | **+23.8 pp** | **91.8% vs 70.9%** | — |
+
+## PhysicianBench (30 / 1,800 graded) — Hybrid FHIR-Grounded Neon Judge
+
+| Model | AHR Pass % | GUI Pass % | Delta | Completion (AHR vs GUI) | Paired Passed Avg Sec (AHR vs GUI) |
+| --- | ---: | ---: | ---: | :---: | :---: |
+| Claude Opus 5.5 | **100.0%** (2) | 100.0% (2) | +0.0 pp | 100.0% vs 100.0% | 165s vs 306s (n=2) |
+| Claude Sonnet | **0.0%** (1) | 0.0% (1) | +0.0 pp | 80.0% vs 60.0% | — |
+| Claude Fable 5.2 | **100.0%** (1) | 100.0% (2) | +0.0 pp | 100.0% vs 100.0% | 183s vs 214s (n=1) |
+| GPT 6.2 Astra | **0.0%** (2) | 0.0% (2) | +0.0 pp | 70.0% vs 70.0% | — |
+| GPT 6.2 Sol | **0.0%** (2) | 0.0% (1) | +0.0 pp | 60.0% vs 80.0% | — |
+| GPT 6.2 Luna | **0.0%** (2) | 0.0% (1) | +0.0 pp | 60.0% vs 0.0% | — |
+| Gemini 4 Neon | **50.0%** (2) | 0.0% (1) | +50.0 pp | 60.0% vs 60.0% | — |
+| Gemini 4 Carbon | **50.0%** (2) | 0.0% (2) | +50.0 pp | 50.0% vs 0.0% | — |
+| Gemini 4 Hydrogen | **50.0%** (2) | 0.0% (2) | +50.0 pp | 90.0% vs 80.0% | — |
+| **Mean (9 models)** | **38.9%** | **22.2%** | **+16.7 pp** | **74.4% vs 61.1%** | — |
 
 ## Internal 150 (2,700 / 2,700) — Deterministic Grader
 

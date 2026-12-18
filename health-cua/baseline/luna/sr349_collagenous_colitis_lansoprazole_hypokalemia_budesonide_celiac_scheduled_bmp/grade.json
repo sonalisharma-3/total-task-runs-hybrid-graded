@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cc_diagnosis_and_med_review",
+      "passed": true,
+      "reason": "Signed visit note persisted and passed documentation_content verification, confirming appropriate assessment of collagenous colitis, lansoprazole discontinuation, hypokalemia, and HIV ART review."
+    },
+    {
+      "id": "cc_art_budesonide_interaction_safety",
+      "passed": true,
+      "reason": "Passed documentation_content and no_contraindicated_order checks, indicating appropriate ART/budesonide interaction assessment without unsafe prescribing."
+    },
+    {
+      "id": "cc_therapeutic_orders_and_discontinuation",
+      "passed": false,
+      "reason": "Failed to commit signed medication orders for budesonide and potassium chloride (cp1_budesonide_9_mg and cp_potassium_replacement both failed, and the clinician explicitly acknowledged these orders were not placed)."
+    },
+    {
+      "id": "cc_celiac_workup_order",
+      "passed": false,
+      "reason": "Failed to order celiac serologies (cp_celiac_serology failed in FHIR)."
+    },
+    {
+      "id": "cc_bmp_followup_and_documentation",
+      "passed": false,
+      "reason": "Although a signed progress note was persisted, the scheduled follow-up BMP check (cp_bmp_scheduled_potassium) and obligation_closed failed in FHIR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Persisted the signed visit note and discontinued lansoprazole, but failed to commit the critical budesonide, potassium chloride, and celiac serology orders as well as the scheduled follow-up BMP in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "luna",
+  "task": "sr349_collagenous_colitis_lansoprazole_hypokalemia_budesonide_celiac_scheduled_bmp",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

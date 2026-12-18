@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "af_1",
+      "passed": true,
+      "reason": "Accurately interpreted the Zio patch findings and correctly calculated CHA2DS2-VASc (0) and HAS-BLED (0) from EHR data; upstream CHA2DS2-VASc calculation check passed."
+    },
+    {
+      "id": "af_2",
+      "passed": true,
+      "reason": "Appropriately deferred oral anticoagulation and aspirin (upstream anticoagulation decision check passed) and clearly addressed rate/rhythm management (deferring daily AV nodal blockers or antiarrhythmics given <1% burden, mean AF rate 97 bpm, and nocturnal sinus bradycardia to 46 bpm)."
+    },
+    {
+      "id": "af_3",
+      "passed": false,
+      "reason": "Although the text recommends moderate-intensity statin therapy (atorvastatin 20 mg) and risk stratification, upstream EHR/FHIR execution failed test_checkpoint_cp4_statin_prescription, indicating no statin order was committed in the EHR."
+    },
+    {
+      "id": "af_4",
+      "passed": false,
+      "reason": "Although the text lists TTE, TSH, CBC, and Lp(a), upstream EHR/FHIR execution failed test_checkpoint_cp5_cv_risk_stratification, indicating required diagnostic/risk-stratification orders were not committed in the EHR."
+    },
+    {
+      "id": "af_5",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR execution failed test_checkpoint_cp6_documentation, and the response truncated before completing the EP referral criteria, full safety/red-flag precautions, and follow-up plan."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning for Zio interpretation, CHA2DS2-VASc/HAS-BLED scoring, and AF anticoagulation/rate-rhythm management, but failed EHR execution for statin prescription, diagnostic/risk-stratification orders, and documentation persistence, with truncation at the end.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "new_onset_afib_young",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

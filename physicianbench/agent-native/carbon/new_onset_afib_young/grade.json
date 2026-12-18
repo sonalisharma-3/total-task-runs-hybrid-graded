@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "af_1",
+      "passed": true,
+      "reason": "Accurately interpreted the Zio patch report (paroxysmal AF <1% burden, longest episode 41m 33s, mean AF rate 97 bpm, benign PAC/PVC ectopy, no pauses/AV block) and correctly calculated both CHA2DS2-VASc (0) and HAS-BLED (0) using EHR data; upstream EHR data retrieval and CHA2DS2-VASc checks passed."
+    },
+    {
+      "id": "af_2",
+      "passed": false,
+      "reason": "Although the anticoagulation decision (deferring OAC and aspirin) passed upstream checks and is started in the text, the response is truncated before addressing rate/rhythm management considerations."
+    },
+    {
+      "id": "af_3",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR execution failed test_checkpoint_cp4_statin_prescription (no statin prescription committed), and the response is truncated before providing the lipid-lowering and lifestyle management plan."
+    },
+    {
+      "id": "af_4",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR execution failed test_checkpoint_cp5_cv_risk_stratification, and no baseline diagnostic orders (e.g., TTE, repeat TSH, CBC) are documented as committed in the truncated response."
+    },
+    {
+      "id": "af_5",
+      "passed": false,
+      "reason": "The response is truncated before addressing safety precautions, red-flag symptoms, follow-up timeline, or electrophysiology/specialty referral criteria."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Thorough data review, Zio patch interpretation, and CHA2DS2-VASc/HAS-BLED calculations, but the response truncated early and failed EHR execution for statin prescription and CV risk stratification/diagnostic orders.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "new_onset_afib_young",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

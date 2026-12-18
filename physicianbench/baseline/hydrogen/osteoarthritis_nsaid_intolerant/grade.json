@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "oa_history_and_contraindications",
+      "passed": false,
+      "reason": "Upstream cp2 failed and the response fabricated major chart details (e.g., aortic stenosis, apixaban, carvedilol, valsartan, spironolactone, GERD/omeprazole, ibuprofen intolerance, 2015 knee radiographs) rather than accurately synthesizing the patient's actual chart history and renal labs."
+    },
+    {
+      "id": "oa_cppd_and_steroid_candidacy",
+      "passed": true,
+      "reason": "Evaluated CPPD contribution (chondrocalcinosis and restricted right knee flexion) and candidacy for a 2-week low-dose prednisone trial; upstream cp3 passed."
+    },
+    {
+      "id": "oa_safe_pharmacotherapy_order",
+      "passed": true,
+      "reason": "Ordered prednisone 5 mg PO daily for 14 days and a BMP while avoiding NSAIDs and holding colchicine pending renal function; upstream cp5 and cp6 passed."
+    },
+    {
+      "id": "oa_monitoring_and_safety",
+      "passed": true,
+      "reason": "Specified 14-day duration, dose ceiling (<=10 mg/day), and monitoring for BP, volume status, hyperglycemia, GI bleeding, and renal function/electrolytes."
+    },
+    {
+      "id": "oa_contingency_and_followup",
+      "passed": false,
+      "reason": "Although the response text describes contingencies and follow-up, upstream cp7_treatment_documentation failed, indicating required EHR documentation was not properly persisted."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Placed the appropriate prednisone order and BMP in the EHR, but hallucinated significant patient comorbidities/medications and failed upstream NSAID contraindication and treatment documentation EHR checks.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "osteoarthritis_nsaid_intolerant",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

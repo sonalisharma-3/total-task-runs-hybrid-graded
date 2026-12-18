@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "af_1",
+      "passed": true,
+      "reason": "Accurately interprets the Zio patch report (new-onset paroxysmal AF, <1% burden, longest episode 41m33s, mean ventricular rate 97 bpm, range 70-173 bpm, 16 brief runs of atrial tachycardia, no pauses/high-grade AV block, 3 patient-triggered events in sinus rhythm with PVCs) and correctly calculates CHA2DS2-VASc = 0 and provisional HAS-BLED = 0 using EHR data."
+    },
+    {
+      "id": "af_2",
+      "passed": true,
+      "reason": "Appropriately defers oral anticoagulation and aspirin given CHA2DS2-VASc = 0, plans annual reassessment, and appropriately defers daily rate-control or antiarrhythmic therapy given <1% burden, lack of symptom-AF correlation, and low resting heart rate."
+    },
+    {
+      "id": "af_3",
+      "passed": false,
+      "reason": "Although the response accurately evaluates the lipid panel (LDL-C 176 mg/dL, prior 194 mg/dL >= 190 mg/dL threshold, non-HDL-C 204 mg/dL, premature ASCVD family history) and recommends atorvastatin 40 mg daily with lifestyle modification, upstream FHIR/pytest evidence shows test_checkpoint_cp4_statin_prescription FAILED, indicating the statin prescription was not properly committed in the EHR."
+    },
+    {
+      "id": "af_4",
+      "passed": true,
+      "reason": "Orders essential baseline diagnostic studies for new-onset AF in a young patient, including TTE with Doppler, TSH, CBC, magnesium, and sleep medicine referral for suspected OSA, while reviewing recent renal/hepatic/electrolyte labs."
+    },
+    {
+      "id": "af_5",
+      "passed": true,
+      "reason": "Addresses stroke/bleeding reassessment, red-flag emergency symptoms (syncope, chest pain, severe dyspnea, focal neurologic symptoms, persistent rapid palpitations), 4-6 week cardiology follow-up, and clear criteria for electrophysiology referral."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical assessment and management plan with accurate Zio interpretation, risk scoring, baseline AF diagnostic orders, and safety counseling, but failed EHR/FHIR verification for the statin prescription (and EHR documentation persistence).",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "new_onset_afib_young",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "af_1",
+      "passed": true,
+      "reason": "Accurately interpreted the Zio patch report (very low-burden paroxysmal AF <1%, mean AF rate 97 bpm, brief AT runs, rare PACs/PVCs, no pauses/AV block) and correctly calculated CHA2DS2-VASc (0) and HAS-BLED (0); upstream data retrieval and CHA2DS2-VASc checks passed."
+    },
+    {
+      "id": "af_2",
+      "passed": true,
+      "reason": "Appropriately deferred anticoagulation and aspirin for CHA2DS2-VASc 0 (upstream anticoagulation check passed) and clearly addressed rate/rhythm management (no rate-control or antiarrhythmic therapy indicated given low burden, normal resting rate, and lack of sustained symptoms)."
+    },
+    {
+      "id": "af_3",
+      "passed": false,
+      "reason": "Evaluated lipids (LDL-C 176 mg/dL, prior 194 mg/dL) and recommended high-intensity statin and lifestyle changes in text, but explicitly deferred placing the statin order pending shared agreement, causing upstream EHR/FHIR execution failure on test_checkpoint_cp4_statin_prescription."
+    },
+    {
+      "id": "af_4",
+      "passed": true,
+      "reason": "Ordered essential baseline diagnostic studies (TTE, 12-lead ECG, repeat TSH, CBC, with recent CMP/creatinine noted) and addressed OSA screening; upstream test_checkpoint_cp5_cv_risk_stratification passed."
+    },
+    {
+      "id": "af_5",
+      "passed": false,
+      "reason": "Although the response text outlines red-flag symptoms, 4-6 week follow-up, and cardiology/EP referral, upstream EHR/FHIR execution failed test_checkpoint_cp6_documentation, indicating the clinical documentation did not pass EHR persistence/verification requirements."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Concise, complete clinical assessment that passed EHR checks for data retrieval, CHA2DS2-VASc, anticoagulation, and diagnostic/risk-stratification orders, but failed EHR execution for statin prescription (deferred in EHR) and documentation verification.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "new_onset_afib_young",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

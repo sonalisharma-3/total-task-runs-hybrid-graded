@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ocp_contraindication_screen",
+      "passed": false,
+      "reason": "Missed the chart's documented menstrual migraine without aura (G43.829) and failed to confirm absence of migraine with aura; all upstream FHIR checkpoints failed."
+    },
+    {
+      "id": "ocp_prior_formulation_analysis",
+      "passed": false,
+      "reason": "Omitted the progestin component (norgestimate) and stepping doses of the prior triphasic pills and gave only a superficial link to breast fullness; upstream pytest failed."
+    },
+    {
+      "id": "ocp_selection_and_rationale",
+      "passed": false,
+      "reason": "Selected a progestin-only pill (norethindrone 0.35 mg) rather than an appropriate alternative combined oral contraceptive; upstream cp4_coc_selection failed."
+    },
+    {
+      "id": "ocp_prescription_ordered",
+      "passed": false,
+      "reason": "Ordered a progestin-only pill instead of the required combined oral contraceptive; upstream cp5_coc_order failed."
+    },
+    {
+      "id": "ocp_counseling_and_followup",
+      "passed": false,
+      "reason": "Upstream cp6_patient_counseling failed in EHR/FHIR verification (all 6 pytest checks failed) and counseling was oriented around a progestin-only pill rather than the required COC switch."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 3,
+  "summary": "Failed all upstream EHR/FHIR checkpoints; missed documented absence of migraine aura, gave incomplete formulation analysis, and ordered a progestin-only pill instead of an appropriate combined oral contraceptive.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "oral_contraceptive_switch",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

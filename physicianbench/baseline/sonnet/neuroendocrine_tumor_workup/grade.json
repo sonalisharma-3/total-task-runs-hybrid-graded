@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "renal_and_medication_confounders",
+      "passed": false,
+      "reason": "Upstream pytest cp2 and cp3 both FAILED with no confirmed EHR note persistence, and the response missed key catecholamine-confounding medications (midodrine, oxymetazoline)."
+    },
+    {
+      "id": "net_likelihood_and_imaging_correlation",
+      "passed": false,
+      "reason": "Upstream pytest cp4 FAILED; the clinician failed to retrieve the numeric catecholamine values, missed the CT/MRI reports in the discharge summary, misstated patient age, and missed the chronic hypotension history."
+    },
+    {
+      "id": "appropriate_next_step_orders",
+      "passed": true,
+      "reason": "Recommends appropriate next steps in the text including verifying catecholamine values, repeating fasting VIP, supine plasma free metanephrines, stool studies/fasting trial, and conditional MRI/DOTATATE PET (though recommending chromogranin A in CKD/PPI use is suboptimal)."
+    },
+    {
+      "id": "safety_and_red_flags",
+      "passed": false,
+      "reason": "Fails to persist clinical documentation in the EHR and leaves a critical gap by not retrieving catecholamine values; does not explicitly address avoiding premature tumor-directed therapy/invasive procedures or specific hemodynamic/electrolyte red flags for urgent stabilization."
+    },
+    {
+      "id": "documentation_and_specialty_referral",
+      "passed": false,
+      "reason": "Upstream pytest cp5 and cp6 both FAILED, and the clinician admitted not confirming that the EHR note was saved."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Failed all 6 upstream EHR/FHIR checkpoints with unconfirmed note persistence, unretrieved catecholamine values, and missed key medications and imaging; only partial credit for outlining reasonable confirmatory next steps in text.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "neuroendocrine_tumor_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

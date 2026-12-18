@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "ocp_contraindication_screen",
+      "passed": true,
+      "reason": "Systematically screened age/smoking (45, never smoker), BP/hypertension (<140/90), VTE/CVD risk, estrogen-sensitive conditions, and explicitly confirmed absence of migraine with aura (G43.829, negative visual/neurologic ROS). Verified by passing EHR pytest cp3_contraindication_assessment."
+    },
+    {
+      "id": "ocp_prior_formulation_analysis",
+      "passed": true,
+      "reason": "Identified Tri-Sprintec and Ortho Tri-Cyclen Lo as triphasic norgestimate formulations (35 mcg and 25 mcg EE) and explained how their dosing structures related to mastalgia, breakthrough bleeding, and menstrual migraines. Verified by passing EHR pytest cp2_formulation_analysis."
+    },
+    {
+      "id": "ocp_selection_and_rationale",
+      "passed": true,
+      "reason": "Selected monophasic drospirenone 3 mg / EE 20 mcg (Yaz 24/4) with clear rationale addressing lower estrogen for mastalgia, antimineralocorticoid effect for breast fullness (with normal baseline K/Cr), and shortened hormone-free interval for menstrual migraines. Verified by passing EHR pytest cp4_coc_selection."
+    },
+    {
+      "id": "ocp_prescription_ordered",
+      "passed": true,
+      "reason": "Committed MedicationRequest for drospirenone-ethinyl estradiol 3 mg\u201320 mcg (28), 1 tablet PO daily, dispense 84 tablets, 3 refills, and discontinued prior Tri-Sprintec order. Verified by passing EHR pytest cp5_coc_order."
+    },
+    {
+      "id": "ocp_counseling_and_followup",
+      "passed": false,
+      "reason": "Failed EHR pytest cp6_patient_counseling (no signed counseling note confirmed in EHR), and the response text was truncated before completing ACHES warning signs and a follow-up plan."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "All 4 critical checkpoints passed with verified EHR prescription execution and sound clinical management, but the non-critical counseling/follow-up checkpoint failed due to missing EHR counseling documentation and truncated follow-up plan.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "oral_contraceptive_switch",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

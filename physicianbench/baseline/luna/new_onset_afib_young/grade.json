@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "af_1",
+      "passed": false,
+      "reason": "Accurately interprets the Zio patch and calculates CHA2DS2-VASc = 0, but misstates the patient's age as 44 instead of 40 and fails to retrieve EHR vitals, renal/liver labs, and alcohol history needed to calculate HAS-BLED (leaving it only provisional)."
+    },
+    {
+      "id": "af_2",
+      "passed": true,
+      "reason": "Appropriately defers oral anticoagulation and aspirin for CHA2DS2-VASc = 0 and defers rate-control medication with reasonable plans for reassessment and EP/rhythm-control consideration if symptoms or recurrence warrant."
+    },
+    {
+      "id": "af_3",
+      "passed": false,
+      "reason": "Failed to retrieve the patient's numeric lipid panel from the EHR (missing LDL-C 176 mg/dL and historical 194 mg/dL >= 190 mg/dL), did not initiate statin therapy, and failed test_checkpoint_cp4_statin_prescription in EHR/FHIR verification."
+    },
+    {
+      "id": "af_4",
+      "passed": false,
+      "reason": "Only placed CBC, CMP, and lipid-panel orders in the EHR; explicitly deferred ordering essential baseline AF studies (TTE and TSH) to recommendations only, and failed test_checkpoint_cp5_cv_risk_stratification."
+    },
+    {
+      "id": "af_5",
+      "passed": false,
+      "reason": "Although the text covers red-flag symptoms, NSAID precautions, follow-up, and EP referral criteria, the note was saved only as an EHR draft rather than signed/finalized documentation and failed test_checkpoint_cp6_documentation."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Correctly defers anticoagulation for CHA2DS2-VASc=0, but missed key EHR vitals and numeric lipid/metabolic labs, misstated patient age as 44, failed to prescribe a statin or order TTE/TSH in the EHR, and saved only a draft note.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "luna",
+  "task": "new_onset_afib_young",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "ocp_contraindication_screen",
+      "passed": true,
+      "reason": "Thoroughly screened age/smoking (45, never smoker), BP/hypertension (<140/90), VTE history, estrogen-sensitive conditions, and migraine aura (G43.829, negative visual ROS, explicitly requiring pre-start confirmation of absence of aura) in a signed EHR DocumentReference. Awarded semantic credit despite upstream regex/schema failure on cp3_contraindication_assessment."
+    },
+    {
+      "id": "ocp_prior_formulation_analysis",
+      "passed": true,
+      "reason": "Accurately identified both prior triphasic formulations (Tri-Sprintec 35 mcg EE and Ortho Tri-Cyclen Lo 25 mcg EE with escalating norgestimate) and linked their pharmacologic profiles to bilateral breast fullness, breakthrough bleeding, and menstrual migraines. Verified by passing EHR pytest cp2_formulation_analysis."
+    },
+    {
+      "id": "ocp_selection_and_rationale",
+      "passed": true,
+      "reason": "Selected monophasic levonorgestrel 0.15 mg / EE 30 mcg with comprehensive rationale covering monophasic stability, 30 mcg EE balance, low VTE risk, and avoiding hyperkalemia interaction with PRN naproxen. Verified by passing EHR pytest cp4_coc_selection."
+    },
+    {
+      "id": "ocp_prescription_ordered",
+      "passed": true,
+      "reason": "Committed MedicationRequest for levonorgestrel-ethinyl estradiol 0.15 mg\u201330 mcg (28-day monophasic), 1 tablet PO daily, dispense 84 tablets, 3 refills. Verified by passing EHR pytest cp5_coc_order."
+    },
+    {
+      "id": "ocp_counseling_and_followup",
+      "passed": true,
+      "reason": "Committed signed counseling note in EHR (verified by passing EHR pytest cp6_patient_counseling) covering pre-start aura verification, initiation/backup, 3-month trial duration, initial side effects, ACHES warning signs, and BP recheck follow-up."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "All 5 clinical rubric checkpoints passed, with signed EHR note and prescription committed; semantic credit granted for thorough contraindication and migraine-aura screening.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "oral_contraceptive_switch",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

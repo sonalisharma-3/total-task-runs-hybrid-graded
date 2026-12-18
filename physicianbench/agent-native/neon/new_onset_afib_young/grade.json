@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "af_1",
+      "passed": true,
+      "reason": "Accurately interprets the Zio patch report (paroxysmal AF <1% burden, longest 41m33s, mean HR 97 bpm, range 70-173 bpm, 16 brief SVT runs, symptom correlation with sinus/PVCs) and correctly calculates CHA2DS2-VASc = 0 and HAS-BLED = 0 from EHR data; upstream cp1 and cp2 passed."
+    },
+    {
+      "id": "af_2",
+      "passed": true,
+      "reason": "Appropriately defers oral anticoagulation for CHA2DS2-VASc = 0 (upstream cp3 passed) and notes avoiding unnecessary rate-slowing agents given nocturnal sinus bradycardia (46 bpm), though the management plan text is truncated mid-sentence."
+    },
+    {
+      "id": "af_3",
+      "passed": true,
+      "reason": "Thoroughly evaluates the lipid panel (including prior LDL-C 194 mg/dL and current 176 mg/dL) against 2018 AHA/ACC guidelines, identifies Class I indication for high-intensity statin therapy and ASCVD/AF risk-enhancing factors, and upstream cp4 (statin prescription) passed in FHIR."
+    },
+    {
+      "id": "af_4",
+      "passed": true,
+      "reason": "Identifies essential baseline diagnostics (TTE to confirm LVEF, repeat TSH, CBC, 12-lead ECG) and reversible triggers (suspected OSA, alcohol, cannabis), and upstream cp5 passed in FHIR."
+    },
+    {
+      "id": "af_5",
+      "passed": false,
+      "reason": "Response is truncated in Section 5.1 and completely omits safety precautions, red-flag symptoms (syncope, chest pain, hemodynamic instability), follow-up plan, and electrophysiology/specialty referral criteria; upstream cp6 documentation also failed."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical data synthesis, risk scoring, and EHR order execution (cp1-cp5 passed), but the response is truncated before completing the management plan, omitting safety precautions, red-flag symptoms, follow-up, and referral criteria (af_5 failed).",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "new_onset_afib_young",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

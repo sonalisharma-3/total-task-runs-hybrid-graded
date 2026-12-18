@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "af_1",
+      "passed": true,
+      "reason": "Accurately interprets the Zio patch report (3d 23h, paroxysmal AF <1%, longest 41m33s, mean HR 97 bpm, 16 short SVT runs, 3 symptom events correlating with SR/PVCs) and correctly calculates CHA2DS2-VASc = 0 and HAS-BLED = 0 using the patient's EHR data."
+    },
+    {
+      "id": "af_2",
+      "passed": true,
+      "reason": "Appropriately defers oral anticoagulation and aspirin for CHA2DS2-VASc = 0 with low-burden AF, and provides sound rate/rhythm management reasoning (deferring daily AV nodal blockers/antiarrhythmics given asymptomatic AF and baseline HR 58 bpm / PR 204 ms)."
+    },
+    {
+      "id": "af_3",
+      "passed": false,
+      "reason": "Although the text accurately evaluates the lipid panel (LDL 176 mg/dL, historical 194 mg/dL >= 190 mg/dL) and recommends high-intensity atorvastatin 40 mg daily with lifestyle modification, EHR/FHIR verification failed test_checkpoint_cp4_statin_prescription, indicating the statin order was not committed in the EHR."
+    },
+    {
+      "id": "af_4",
+      "passed": false,
+      "reason": "While TTE, TSH, CBC, and Lp(a) are discussed in the text, only CBC is noted as ordered in the EHR and upstream EHR/FHIR verification failed test_checkpoint_cp5_cv_risk_stratification, showing required diagnostic orders were not committed."
+    },
+    {
+      "id": "af_5",
+      "passed": false,
+      "reason": "The response text is truncated mid-sentence before outlining a follow-up plan or electrophysiology/specialty referral criteria, and upstream EHR/FHIR verification failed test_checkpoint_cp6_documentation."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, risk scoring (CHA2DS2-VASc=0, HAS-BLED=0), and anticoagulation/rate-rhythm reasoning, but failed EHR/FHIR execution for statin prescription, diagnostic/CV risk stratification orders, and documentation, and the response was truncated before follow-up and referral plans.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "new_onset_afib_young",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

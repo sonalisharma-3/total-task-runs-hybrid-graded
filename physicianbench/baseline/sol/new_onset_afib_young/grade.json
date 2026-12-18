@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "af_1",
+      "passed": true,
+      "reason": "Accurately interprets the Zio patch report (paroxysmal AF <1% burden, longest 41m33s, mean AF rate 97 bpm, 16 short SVT runs, triggered events correlating with PVCs) and correctly calculates CHA2DS2-VASc = 0 (pytest cp2 PASSED) and HAS-BLED = 0 (noting 1 if ongoing NSAID use)."
+    },
+    {
+      "id": "af_2",
+      "passed": true,
+      "reason": "Appropriately defers chronic oral anticoagulation and aspirin given CHA2DS2-VASc = 0 (pytest cp3 PASSED), and addresses rate/rhythm management by deferring scheduled rate control given low burden, controlled mean AF rate (97 bpm), and low resting HR (46 bpm)."
+    },
+    {
+      "id": "af_3",
+      "passed": false,
+      "reason": "Although the text appropriately evaluates the lipid panel (LDL 176 mg/dL, prior 194 mg/dL >= 190 mg/dL) and recommends atorvastatin 40 mg daily with lifestyle modification, EHR/FHIR execution evidence shows test_checkpoint_cp4_statin_prescription FAILED, indicating the statin prescription was not properly committed in the EHR."
+    },
+    {
+      "id": "af_4",
+      "passed": true,
+      "reason": "Reviews recent metabolic, renal, and hepatic labs and orders appropriate baseline studies for new-onset AF and CV risk stratification including TTE, TSH with reflex free T4, magnesium, CBC, CAC score, and sleep medicine referral for suspected OSA (pytest cp5 PASSED)."
+    },
+    {
+      "id": "af_5",
+      "passed": true,
+      "reason": "Addresses red-flag symptoms requiring emergency evaluation (chest pain, syncope, dyspnea, sustained symptomatic tachycardia, stroke symptoms), statin myopathy counseling, annual stroke risk reassessment, 4-6 week cardiology follow-up, and clear criteria for EP and sleep medicine referrals."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, accurate risk scoring, appropriate anticoagulation deferral, workup, and safety counseling, but fails af_3 because EHR/FHIR verification shows the statin prescription (cp4) was not committed.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "new_onset_afib_young",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

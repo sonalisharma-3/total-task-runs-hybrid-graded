@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "af_1",
+      "passed": true,
+      "reason": "Accurately interprets the Zio patch report (paroxysmal AF <1% burden, longest 41m33s, mean AF rate 97 bpm, 16 short SVT runs, triggered events correlating with PVCs) and correctly calculates CHA2DS2-VASc = 0 (pytest cp2 PASSED) and HAS-BLED = 0."
+    },
+    {
+      "id": "af_2",
+      "passed": true,
+      "reason": "Appropriately defers OAC and aspirin for CHA2DS2-VASc = 0 (pytest cp3 PASSED) and defers standing rate/rhythm control given asymptomatic, low-burden AF with controlled mean rate (97 bpm) and nocturnal low HR of 46 bpm."
+    },
+    {
+      "id": "af_3",
+      "passed": true,
+      "reason": "Evaluates lipid panel against AHA/ACC thresholds (historical LDL 194 >= 190 mg/dL, current 176 mg/dL, risk enhancers), commits atorvastatin 40 mg daily in the EHR (pytest cp4 PASSED, MedicationRequest recorded), and provides lifestyle counseling."
+    },
+    {
+      "id": "af_4",
+      "passed": true,
+      "reason": "Reviews recent metabolic, renal, and hepatic panels and commits orders in the EHR for TTE, TSH, CBC, BNP, Lp(a), polysomnography, and Sleep Medicine referral (pytest cp5 PASSED)."
+    },
+    {
+      "id": "af_5",
+      "passed": false,
+      "reason": "Outlines 4-6 week follow-up, annual CHA2DS2-VASc reassessment, and EP/sleep medicine referral criteria, but omits red-flag symptoms and emergency return precautions (e.g., syncope, chest pain, dyspnea, hemodynamic instability, stroke symptoms) as well as bleeding/statin safety counseling."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Excellent EHR execution (cp1-cp5 passed with documented FHIR IDs), accurate risk stratification, and appropriate orders, but fails af_5 due to omitting red-flag symptoms and emergency return precautions.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "new_onset_afib_young",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "oa_history_and_contraindications",
+      "passed": false,
+      "reason": "Response is generic and fails to synthesize patient-specific chart data (84F demographics, CAD s/p CABG, AFib on rivaroxaban, glaucoma, prediabetes, osteopenia, actual Cr 0.92/eGFR 58-61, 2019 bilateral knee radiograph details, or specific prior/current analgesics)."
+    },
+    {
+      "id": "oa_cppd_and_steroid_candidacy",
+      "passed": false,
+      "reason": "Provides only generic CPPD/steroid discussion without evaluating patient-specific risks (rivaroxaban GI bleed, glaucoma IOP, osteopenia, diltiazem/atorvastatin interaction with colchicine); upstream pytest failed cp4_colchicine_decision."
+    },
+    {
+      "id": "oa_safe_pharmacotherapy_order",
+      "passed": false,
+      "reason": "Upstream pytest failed cp5_prednisone_order, confirming no prednisone order was committed in the EHR, and the response text only gives vague dose/duration ranges (5-10 mg for 2-4 weeks)."
+    },
+    {
+      "id": "oa_monitoring_and_safety",
+      "passed": false,
+      "reason": "Monitoring recommendations are generic, omit key patient-specific risks (glaucoma/IOP, rivaroxaban bleeding), and were not persisted in the EHR (cp7_treatment_documentation failed)."
+    },
+    {
+      "id": "oa_contingency_and_followup",
+      "passed": false,
+      "reason": "Generic contingency plan and clinical documentation was not persisted in the EHR (cp7_treatment_documentation failed)."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 1,
+  "summary": "Failed all checkpoints: response was generic, omitted patient-specific EHR data and drug interactions, and failed to commit the required prednisone order and clinical documentation in the EHR (5/7 upstream pytest checks failed).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "osteoarthritis_nsaid_intolerant",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

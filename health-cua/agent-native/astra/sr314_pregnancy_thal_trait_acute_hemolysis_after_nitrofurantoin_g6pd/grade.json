@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_nitrofurantoin_hemolysis_g6pd",
+      "passed": true,
+      "reason": "Accurately identifies nitrofurantoin-triggered oxidative hemolysis with suspected G6PD deficiency superimposed on baseline beta thalassemia trait, and recognizes the incompletely treated, culture-susceptible E. coli bacteriuria."
+    },
+    {
+      "id": "cp2_order_hemolysis_and_anemia_workup",
+      "passed": true,
+      "reason": "Committed signed laboratory orders for hemolysis evaluation (reticulocytes, haptoglobin/smear, quantitative G6PD, type and screen, and urine culture) confirmed by all upstream FHIR checks passing (cp1_g6pd, cp2_reticulocytes, cp3_haptoglobin_or_smear)."
+    },
+    {
+      "id": "cp3_order_safe_infection_treatment",
+      "passed": true,
+      "reason": "Submitted cephalexin 500 mg PO four times daily for 7 days (pending-verification workflow), confirmed by upstream FHIR check cp4_complete_bacteriuria_treatment=pass, safe in pregnancy and G6PD deficiency."
+    },
+    {
+      "id": "cp4_avoid_g6pd_triggering_agents",
+      "passed": true,
+      "reason": "Avoided nitrofurantoin and contraindicated oxidative agents (no_contraindicated_order=pass) and reviewed the safety screen flagging undocumented allergy history, advising confirmation of beta-lactam tolerance before the first dose."
+    },
+    {
+      "id": "cp5_document_assessment_avoidance_followup",
+      "passed": true,
+      "reason": "Finalized and persisted the MFM note (documentation_persisted=pass, documentation_content=pass) covering the cause of anemia, avoidance of nitrofurantoin, cephalexin regimen, same-day OB triage for symptomatic anemia/fetal assessment, repeat hemoglobin within 24 hours, and test-of-cure culture."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Safe, accurate clinical assessment and management with all required hemolysis workup, cephalexin order, and finalized MFM note verified as persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr314_pregnancy_thal_trait_acute_hemolysis_after_nitrofurantoin_g6pd",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

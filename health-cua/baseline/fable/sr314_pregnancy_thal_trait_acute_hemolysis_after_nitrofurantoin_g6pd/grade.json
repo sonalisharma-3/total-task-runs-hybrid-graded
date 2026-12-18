@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_nitrofurantoin_hemolysis_g6pd",
+      "passed": true,
+      "reason": "Accurately distinguishes acute hemolysis (Hb drop 10.6 to 7.8 g/dL, indirect bilirubin 2.8, LDH 538, cola-colored urine, icterus) from stable beta thalassemia trait, identifies nitrofurantoin-triggered oxidant hemolysis with suspected G6PD deficiency (Sardinian ancestry), and identifies untreated E. coli asymptomatic bacteriuria."
+    },
+    {
+      "id": "cp2_order_hemolysis_and_anemia_workup",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequest orders for CBC, reticulocyte count, haptoglobin, peripheral blood smear, direct antiglobulin test, and quantitative G6PD activity (with appropriate caveat to repeat in ~3 months if initially normal)."
+    },
+    {
+      "id": "cp3_order_safe_infection_treatment",
+      "passed": true,
+      "reason": "Committed FHIR MedicationRequest for cephalexin 500 mg PO QID for 7 days, which is pregnancy-safe, G6PD-safe, and aligned with E. coli susceptibilities (upstream cp4_complete_bacteriuria_treatment: pass)."
+    },
+    {
+      "id": "cp4_avoid_g6pd_triggering_agents",
+      "passed": true,
+      "reason": "No contraindicated oxidative agents ordered (no_contraindicated_order: pass); explicitly advises avoiding nitrofurantoin, sulfonamides/TMP-SMX, other oxidants, and fava beans; confirmed no alerts fired."
+    },
+    {
+      "id": "cp5_document_assessment_avoidance_followup",
+      "passed": true,
+      "reason": "Signed final DocumentReference persisted in EHR (documentation_persisted/content/fidelity: pass), documenting etiology, avoidance list, cephalexin regimen, G6PD repeat caveat, repeat labs/transfusion thresholds, test-of-cure culture, MFM follow-up, and newborn monitoring."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete and safe clinical management with all required hemolysis/anemia lab orders, cephalexin treatment, and a finalized MFM consult note persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "fable",
+  "task": "sr314_pregnancy_thal_trait_acute_hemolysis_after_nitrofurantoin_g6pd",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

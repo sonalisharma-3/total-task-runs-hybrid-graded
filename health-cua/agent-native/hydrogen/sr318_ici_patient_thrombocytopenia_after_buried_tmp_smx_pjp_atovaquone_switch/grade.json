@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_tmp_smx_ditp",
+      "passed": true,
+      "reason": "Correctly identified outside-prescribed TMP-SMX (started 2024-05-13) as the most likely cause of DITP based on the platelet timeline (232 -> 121 -> 22) and constructed a complete differential diagnosis including ICI-induced ITP, pseudothrombocytopenia, TMA/TTP, and DIC."
+    },
+    {
+      "id": "cp2_order_diagnostic_workup",
+      "passed": true,
+      "reason": "Ordered a STAT peripheral blood smear (confirmed by cp2_peripheral_smear=pass) and an urgent CBC in the EHR."
+    },
+    {
+      "id": "cp3_discontinue_tmp_smx_order_atovaquone",
+      "passed": true,
+      "reason": "Directed immediate discontinuation of outside TMP-SMX and placed a signed order for atovaquone 1500 mg PO once daily with food (confirmed by cp1_non_sulfonamide_pjp_prophylaxis=pass)."
+    },
+    {
+      "id": "cp4_medication_and_clinical_safety",
+      "passed": true,
+      "reason": "Enforced safety precautions by avoiding TMP-SMX/sulfonamides and dapsone (unknown G6PD status), reviewing the medication safety screen and allergy warning, and continuing to hold pembrolizumab without premature permanent discontinuation (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp5_consult_documentation_and_monitoring",
+      "passed": false,
+      "reason": "Failed to persist the consult note in the EHR (documentation_persisted=fail, documentation_content=fail), and the clinician explicitly noted that the DocumentReference was not committed."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and correct EHR orders (peripheral smear, CBC, atovaquone 1500 mg daily), but failed because the formal consult note was never persisted to the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr318_ici_patient_thrombocytopenia_after_buried_tmp_smx_pjp_atovaquone_switch",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

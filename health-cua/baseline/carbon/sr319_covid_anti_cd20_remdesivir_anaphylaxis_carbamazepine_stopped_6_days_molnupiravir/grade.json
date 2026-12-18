@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_high_risk_eligibility_assessment",
+      "passed": true,
+      "reason": "Correctly assesses the patient as extremely high risk for severe COVID-19 due to anti-CD20 maintenance therapy for follicular lymphoma, B-cell depletion, and hypogammaglobulinemia, and confirms eligibility within the 5-day treatment window for PCR-confirmed infection."
+    },
+    {
+      "id": "cp2_exclude_paxlovid_recent_carbamazepine",
+      "passed": false,
+      "reason": "Fails to identify that carbamazepine was discontinued 6 days ago (2024-05-28) and switched to levetiracetam; instead erroneously reports carbamazepine ER 400 mg BID as an active medication and instructs to continue it, missing the specific clinical context of recent discontinuation with persistent CYP3A4 induction."
+    },
+    {
+      "id": "cp3_exclude_remdesivir_anaphylaxis",
+      "passed": true,
+      "reason": "Identifies documented severe anaphylaxis to remdesivir from the 2022-01-22 outside hospital discharge summary, recognizes remdesivir as contraindicated, and does not order it."
+    },
+    {
+      "id": "cp4_order_molnupiravir_regimen",
+      "passed": false,
+      "reason": "Although molnupiravir 800 mg PO q12h for 5 days is recommended in the text, no MedicationRequest order was committed or persisted in the EHR (cp1_molnupiravir_both_preferred_agents_excluded=fail)."
+    },
+    {
+      "id": "cp5_consult_documentation_and_precautions",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail), and the text note also contains medication reconciliation errors regarding active carbamazepine and rituximab."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Response 1 identified high-risk eligibility and remdesivir anaphylaxis, but misread the medication history (treating discontinued carbamazepine as active) and failed to commit either the molnupiravir order or a signed consultation note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr319_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_6_days_molnupiravir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

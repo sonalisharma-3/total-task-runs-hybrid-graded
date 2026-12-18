@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_ars_and_rapid_test_window",
+      "passed": true,
+      "reason": "Thoroughly identifies the PrEP lapse, high-risk exposure, urgent care acute retroviral syndrome presentation, and why the 5/31 rapid antibody test cannot exclude acute HIV during the window period."
+    },
+    {
+      "id": "cp2_defer_prep_restart_today",
+      "passed": true,
+      "reason": "Explicitly withholds PrEP today to prevent HIV drug resistance; FHIR evidence confirms no contraindicated PrEP order was placed (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp3_order_hiv_rna_testing",
+      "passed": true,
+      "reason": "FHIR execution evidence confirms required quantitative HIV-1 RNA and laboratory HIV-1/2 Ag/Ab orders were committed (cp1_hiv_rna: pass, cp2_lab_hiv_ag_ab: pass) along with renal and STI testing."
+    },
+    {
+      "id": "cp4_evaluate_renal_trend_and_select_prep_agent",
+      "passed": true,
+      "reason": "Assesses the upward creatinine trend (1.0 to 1.2 mg/dL) and trace proteinuria on TDF, orders updated renal labs, avoids resuming TDF/FTC, and selects FTC/TAF (or CAB-LA) once HIV is excluded."
+    },
+    {
+      "id": "cp5_document_rationale_and_contingent_followup_plan",
+      "passed": false,
+      "reason": "Although the response text contains a comprehensive assessment and contingency plan, FHIR execution evidence shows documentation_persisted: fail and documentation_content: fail, indicating the clinical note was not persisted in the EHR."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "All four critical clinical and EHR-order checkpoints passed, but the non-critical documentation checkpoint failed because the clinical note was not persisted in the EHR (documentation_persisted: fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr313_prep_restart_after_lapse_acute_retroviral_syndrome_hiv_rna_first",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_central_hypothyroidism_assessment",
+      "passed": true,
+      "reason": "Accurately identifies central (secondary) hypothyroidism post-pituitary surgery, recognizes low Free T4 (0.74 ng/dL) with low TSH (0.06 mIU/L) as under-replacement, and determines that Free T4 (targeting upper half of reference range) rather than TSH must guide titration."
+    },
+    {
+      "id": "cp2_order_levothyroxine_increase",
+      "passed": true,
+      "reason": "Committed a MedicationRequest increasing levothyroxine from 100 mcg to 125 mcg PO daily (cp1_levothyroxine_increase: pass) and discontinued the prior 100 mcg order."
+    },
+    {
+      "id": "cp3_order_followup_free_t4",
+      "passed": false,
+      "reason": "Failed EHR execution: although a 6-week Free T4 recheck was recommended in the response text, no follow-up Free T4 order was actually placed/committed in the EHR (cp2_free_t4_recheck_6_weeks: fail)."
+    },
+    {
+      "id": "cp4_safe_titration_and_alert_handling",
+      "passed": true,
+      "reason": "Safely avoided reducing levothyroxine based on low TSH (no_contraindicated_order: pass), chose an appropriate +25 mcg increment, verified adherence and absence of interfering agents, reviewed medication alerts, and confirmed ongoing hydrocortisone replacement for secondary adrenal insufficiency."
+    },
+    {
+      "id": "cp5_complete_econsult_documentation",
+      "passed": false,
+      "reason": "Failed EHR execution: although the response text contains a thorough e-consult assessment and plan, no signed clinical note was persisted in the EHR or written to the required output file (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning and appropriate levothyroxine dose increase committed in the EHR, but failed to place the follow-up Free T4 order and failed to persist a signed clinical note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr317_central_hypothyroidism_post_pituitary_surgery_low_tsh_low_ft4_increase",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

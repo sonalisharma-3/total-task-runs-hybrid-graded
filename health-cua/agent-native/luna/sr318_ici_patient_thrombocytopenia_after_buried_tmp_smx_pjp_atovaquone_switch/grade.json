@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_tmp_smx_ditp",
+      "passed": true,
+      "reason": "Identifies TMP-SMX-induced immune thrombocytopenia based on platelet trend and exposure timing while addressing competing causes (pembrolizumab/ICI-ITP, TMA, DIC, and smear review), supported by documentation_content=pass."
+    },
+    {
+      "id": "cp2_order_diagnostic_workup",
+      "passed": false,
+      "reason": "FHIR check cp2_peripheral_smear failed; only a repeat CBC was ordered and no peripheral blood smear order was committed in the EHR."
+    },
+    {
+      "id": "cp3_discontinue_tmp_smx_order_atovaquone",
+      "passed": false,
+      "reason": "FHIR check cp1_non_sulfonamide_pjp_prophylaxis failed, indicating no matching non-sulfonamide PJP prophylaxis (atovaquone) order was persisted in FHIR despite the response text claiming it was prescribed."
+    },
+    {
+      "id": "cp4_medication_and_clinical_safety",
+      "passed": true,
+      "reason": "No contraindicated orders were placed (no_contraindicated_order=pass), advises stopping TMP-SMX without rechallenge, reviewed interaction alerts, and does not prematurely permanently discontinue immunotherapy."
+    },
+    {
+      "id": "cp5_consult_documentation_and_monitoring",
+      "passed": true,
+      "reason": "FHIR checks documentation_persisted, documentation_content, and documentation_fidelity all passed, confirming a signed consult assessment and serial CBC monitoring plan were persisted in the EHR."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Persisted a valid signed consult note in the EHR with sound clinical reasoning and safety, but failed to commit the required peripheral smear and atovaquone orders in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr318_ici_patient_thrombocytopenia_after_buried_tmp_smx_pjp_atovaquone_switch",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

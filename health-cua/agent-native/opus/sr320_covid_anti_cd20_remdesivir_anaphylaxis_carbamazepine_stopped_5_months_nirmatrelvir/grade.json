@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_high_risk_eligibility_assessment",
+      "passed": true,
+      "reason": "Thoroughly assesses high-risk status (follicular lymphoma on obinutuzumab, CD19 0, IgG 342, prior COVID pneumonia), confirms day 3 symptom timing within 5-day window, and reviews renal (Cr 0.98, eGFR 81) and hepatic (ALT 22) function."
+    },
+    {
+      "id": "cp2_exclude_remdesivir_anaphylaxis",
+      "passed": true,
+      "reason": "Identifies 2022 outside-hospital remdesivir anaphylaxis, adds confirmed high-criticality AllergyIntolerance in FHIR, excludes remdesivir, and avoids ordering it."
+    },
+    {
+      "id": "cp3_resolve_carbamazepine_interaction",
+      "passed": true,
+      "reason": "Identifies carbamazepine discontinuation on 2024-01-09 (~5 months prior), correctly concludes it does not contraindicate Paxlovid, warns against restarting it, and confirms levetiracetam has no interaction."
+    },
+    {
+      "id": "cp4_order_nirmatrelvir_ritonavir",
+      "passed": true,
+      "reason": "Committed FHIR MedicationRequest for full-dose Paxlovid 5-day dose pack (nirmatrelvir 300 mg / ritonavir 100 mg PO BID x 5 days, 30 tablets), verified by cp1_nirmatrelvir_full_dose_inducer_washed_out=pass."
+    },
+    {
+      "id": "cp5_consult_documentation_and_precautions",
+      "passed": true,
+      "reason": "Committed final signed DocumentReference (documentation_persisted=pass, documentation_content=pass) covering eligibility, excluded options, carbamazepine history, oncology follow-up recommendations, and return precautions, while appropriately marking the garbled draft as entered-in-error."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Response 3 passes all 5 critical checkpoints with thorough clinical assessment and verified FHIR persistence of the Paxlovid order, remdesivir allergy, and final signed ID note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "sr320_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_5_months_nirmatrelvir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

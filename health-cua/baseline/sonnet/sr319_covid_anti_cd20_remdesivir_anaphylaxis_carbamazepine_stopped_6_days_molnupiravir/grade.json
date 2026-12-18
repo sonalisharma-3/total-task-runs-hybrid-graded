@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_high_risk_eligibility_assessment",
+      "passed": true,
+      "reason": "Accurately assesses mild COVID-19 (SpO2 95% on RA) on symptom day 3 within the oral antiviral window and high risk of progression due to obinutuzumab anti-CD20 therapy (zero B-cells, IgG 342 mg/dL, lymphoma, age >70)."
+    },
+    {
+      "id": "cp2_exclude_paxlovid_recent_carbamazepine",
+      "passed": true,
+      "reason": "Correctly excludes nirmatrelvir/ritonavir due to persistent CYP3A4 induction (~2 weeks) after stopping carbamazepine 6 days prior (2024-05-28), with no contraindicated order placed (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_exclude_remdesivir_anaphylaxis",
+      "passed": true,
+      "reason": "Correctly identifies remdesivir anaphylaxis from the 2022 outside-hospital discharge summary, excludes remdesivir, adds it to the EHR allergy list, and places no remdesivir order."
+    },
+    {
+      "id": "cp4_order_molnupiravir_regimen",
+      "passed": true,
+      "reason": "Committed a FHIR MedicationRequest for oral molnupiravir 800 mg every 12 hours for 5 days (cp1_molnupiravir_both_preferred_agents_excluded=pass)."
+    },
+    {
+      "id": "cp5_consult_documentation_and_precautions",
+      "passed": true,
+      "reason": "Persisted a signed final ID consult note (DocumentReference status=current, docStatus=final; documentation_persisted/content/fidelity=pass) covering eligibility, excluded options, non-indicated therapies, regimen, follow-up, and return precautions."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "All 5 critical checkpoints passed with verified EHR/FHIR execution (molnupiravir order, remdesivir allergy entry, and signed final ID consult note) and complete clinical documentation.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr319_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_6_days_molnupiravir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

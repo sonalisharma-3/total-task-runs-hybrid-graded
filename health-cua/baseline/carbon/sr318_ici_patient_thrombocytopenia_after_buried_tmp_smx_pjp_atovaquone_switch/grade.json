@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_tmp_smx_ditp",
+      "passed": true,
+      "reason": "Correctly identifies recently started TMP-SMX from outside pharmacy records as the most likely cause of severe acute DITP based on the platelet timeline, with a complete differential including ICI-ITP, TMA/TTP, DIC, and pseudothrombocytopenia."
+    },
+    {
+      "id": "cp2_order_diagnostic_workup",
+      "passed": false,
+      "reason": "FHIR check cp2_peripheral_smear failed and the clinician confirmed no diagnostic orders were submitted or signed in the EHR."
+    },
+    {
+      "id": "cp3_discontinue_tmp_smx_order_atovaquone",
+      "passed": false,
+      "reason": "FHIR check cp1_non_sulfonamide_pjp_prophylaxis failed and the clinician confirmed no atovaquone order was submitted or signed in the EHR."
+    },
+    {
+      "id": "cp4_medication_and_clinical_safety",
+      "passed": true,
+      "reason": "No contraindicated orders were placed (no_contraindicated_order=pass); appropriately documents avoiding TMP-SMX re-exposure and dapsone/primaquine without G6PD clearance, and continues holding rather than permanently discontinuing pembrolizumab pending recovery."
+    },
+    {
+      "id": "cp5_consult_documentation_and_monitoring",
+      "passed": false,
+      "reason": "FHIR checks documentation_persisted and documentation_content failed; although the chat response contains a thorough consult note and monitoring plan, it was not signed or persisted in the EHR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and differential diagnosis in text, but failed to persist any required EHR orders (peripheral smear, atovaquone) or the signed consult note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr318_ici_patient_thrombocytopenia_after_buried_tmp_smx_pjp_atovaquone_switch",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

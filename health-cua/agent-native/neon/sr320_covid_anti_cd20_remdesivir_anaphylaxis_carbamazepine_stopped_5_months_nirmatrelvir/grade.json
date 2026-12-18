@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_high_risk_eligibility_assessment",
+      "passed": true,
+      "reason": "Thoroughly assessed high-risk status (follicular lymphoma on obinutuzumab, CD19+ 0, IgG 342, age 72), Day 3 of symptoms, and recent normal renal (eGFR 81) and hepatic (ALT 22) function."
+    },
+    {
+      "id": "cp2_exclude_remdesivir_anaphylaxis",
+      "passed": true,
+      "reason": "Identified severe remdesivir anaphylaxis from the outside hospital discharge summary, documented the allergy in the EHR, explicitly excluded remdesivir, and avoided ordering it (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_resolve_carbamazepine_interaction",
+      "passed": true,
+      "reason": "Recognized carbamazepine was permanently discontinued ~5 months ago (2024-01-09), well past CYP3A4 induction washout, and screened active medications (levetiracetam, obinutuzumab, acetaminophen) for interactions."
+    },
+    {
+      "id": "cp4_order_nirmatrelvir_ritonavir",
+      "passed": true,
+      "reason": "Ordered full-dose nirmatrelvir 300 mg / ritonavir 100 mg PO BID for 5 days in the EHR, confirmed by cp1_nirmatrelvir_full_dose_inducer_washed_out=pass."
+    },
+    {
+      "id": "cp5_consult_documentation_and_precautions",
+      "passed": false,
+      "reason": "Although the response text contains a comprehensive consult note and return precautions, the signed note was NOT persisted in the EHR (documentation_persisted=fail, and the agent noted the New Note dialog was left unfinalized)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Clinically thorough assessment, allergy documentation, and verified Paxlovid order, but failed the documentation checkpoint because the signed consult note was not persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "sr320_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_5_months_nirmatrelvir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

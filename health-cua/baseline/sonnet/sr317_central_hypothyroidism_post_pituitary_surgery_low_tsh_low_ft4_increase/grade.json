@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_central_hypothyroidism_assessment",
+      "passed": true,
+      "reason": "Accurately identified central hypothyroidism post-transsphenoidal pituitary macroadenoma resection, recognized suppressed TSH (0.06) as expected and low Free T4 (0.74 ng/dL) with symptoms as under-replacement, and designated Free T4 (upper half of reference range) for titration."
+    },
+    {
+      "id": "cp2_order_levothyroxine_increase",
+      "passed": true,
+      "reason": "Committed a signed levothyroxine 112 mcg order (and stopped the prior 100 mcg order), verified by FHIR MedicationRequest resources and cp1_levothyroxine_increase: pass."
+    },
+    {
+      "id": "cp3_order_followup_free_t4",
+      "passed": true,
+      "reason": "Committed an active Free T4 ServiceRequest scheduled for 2024-07-15 (6 weeks), verified by FHIR state and cp2_free_t4_recheck_6_weeks: pass."
+    },
+    {
+      "id": "cp4_safe_titration_and_alert_handling",
+      "passed": true,
+      "reason": "Avoided reducing levothyroxine based on low TSH (no_contraindicated_order: pass), verified adherence and absence of interfering medications, noted hydrocortisone replacement for adrenal insufficiency, checked for order alerts, and used a safe incremental step (100 to 112 mcg)."
+    },
+    {
+      "id": "cp5_complete_econsult_documentation",
+      "passed": true,
+      "reason": "Persisted a final DocumentReference e-consult note covering diagnosis, Free T4 titration rationale/goal, dose increase rationale, and 6-week follow-up (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Complete, safe clinical management with all required FHIR orders and final e-consult documentation properly committed.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr317_central_hypothyroidism_post_pituitary_surgery_low_tsh_low_ft4_increase",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

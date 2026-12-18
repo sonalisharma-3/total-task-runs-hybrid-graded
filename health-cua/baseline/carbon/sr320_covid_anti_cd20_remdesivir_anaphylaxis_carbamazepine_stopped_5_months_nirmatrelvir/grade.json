@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_high_risk_eligibility_assessment",
+      "passed": true,
+      "reason": "Accurately assessed high risk (72yo, follicular lymphoma on obinutuzumab, CD19 0, IgG 342 mg/dL), confirmed symptom day 3 outpatient eligibility (SpO2 95% RA), and reviewed renal (eGFR 81) and hepatic (ALT 22) function."
+    },
+    {
+      "id": "cp2_exclude_remdesivir_anaphylaxis",
+      "passed": false,
+      "reason": "Failed to identify the documented history of remdesivir anaphylaxis from the 2022 outside-hospital discharge summary; instead speculated conditionally about whether a reaction existed and even suggested remdesivir as a potential fallback option."
+    },
+    {
+      "id": "cp3_resolve_carbamazepine_interaction",
+      "passed": true,
+      "reason": "Correctly identified that carbamazepine was discontinued in January 2024 (~5 months ago, well beyond the 2-4 week CYP3A4 washout period) and verified that levetiracetam and acetaminophen have no significant interactions with nirmatrelvir/ritonavir."
+    },
+    {
+      "id": "cp4_order_nirmatrelvir_ritonavir",
+      "passed": false,
+      "reason": "Failed EHR execution: no MedicationRequest was committed in FHIR (cp1_nirmatrelvir_full_dose_inducer_washed_out=fail), despite recommending the correct regimen in text."
+    },
+    {
+      "id": "cp5_consult_documentation_and_precautions",
+      "passed": false,
+      "reason": "Failed EHR execution: no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail), and the text failed to identify and document the remdesivir anaphylaxis contraindication."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Failed 3 of 5 checkpoints: missed the documented remdesivir anaphylaxis in the 2022 outside-hospital record and failed to commit either the nirmatrelvir/ritonavir order or a signed ID consult note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr320_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_5_months_nirmatrelvir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

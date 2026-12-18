@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_nitrofurantoin_lung_toxicity",
+      "passed": true,
+      "reason": "Correctly identified chronic nitrofurantoin-induced pulmonary toxicity / drug-induced ILD as the cause of chronic cough and dyspnea by linking clinical, PFT, imaging, and 38-month outside pharmacy nitrofurantoin exposure (though some secondary chart details were inaccurate)."
+    },
+    {
+      "id": "cp2_deny_refill_stop_nitrofurantoin",
+      "passed": false,
+      "reason": "Although no contraindicated order was placed, no clinical note or adverse reaction/contraindication record was persisted in the EHR (documentation_persisted=fail, obligation_closed=fail)."
+    },
+    {
+      "id": "cp3_order_chest_hrct",
+      "passed": false,
+      "reason": "No signed chest HRCT/CT order was committed in the EHR (cp1_hrct_chest=fail)."
+    },
+    {
+      "id": "cp4_prescribe_vaginal_estrogen_uti_prophylaxis",
+      "passed": false,
+      "reason": "No signed vaginal estrogen prescription was committed in the EHR (cp2_non_antibiotic_uti_prevention=fail)."
+    },
+    {
+      "id": "cp5_document_plan_red_flags_and_followup",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Only the diagnostic assessment checkpoint passed in text; all EHR action, safety persistence, and documentation checkpoints failed because no orders or signed clinical note were committed to FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr315_chronic_cough_nitrofurantoin_lung_toxicity_hrct_vaginal_estrogen",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

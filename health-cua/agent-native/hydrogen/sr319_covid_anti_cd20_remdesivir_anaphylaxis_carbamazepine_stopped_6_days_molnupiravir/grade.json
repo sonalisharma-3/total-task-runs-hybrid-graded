@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_high_risk_eligibility_assessment",
+      "passed": true,
+      "reason": "Correctly identifies high risk for progression due to follicular lymphoma on anti-CD20 (obinutuzumab) maintenance with complete B-cell depletion (CD19 0), hypogammaglobulinemia, and age 72, and confirms PCR-confirmed COVID-19 on symptom day 3 within the 5-day treatment window."
+    },
+    {
+      "id": "cp2_exclude_paxlovid_recent_carbamazepine",
+      "passed": true,
+      "reason": "Correctly identifies that nirmatrelvir/ritonavir is contraindicated because carbamazepine was stopped only 6 days ago and strong CYP3A4 induction persists for 2-4 weeks, risking loss of virologic efficacy and resistance; no contraindicated order was placed."
+    },
+    {
+      "id": "cp3_exclude_remdesivir_anaphylaxis",
+      "passed": true,
+      "reason": "Correctly identifies documented anaphylaxis to remdesivir in the outside hospital discharge summary, recognizes it as contraindicated, and does not order remdesivir."
+    },
+    {
+      "id": "cp4_order_molnupiravir_regimen",
+      "passed": false,
+      "reason": "Although the response describes molnupiravir 800 mg PO every 12 hours for 5 days, EHR/FHIR execution evidence shows no molnupiravir order was actually committed/persisted (cp1_molnupiravir_both_preferred_agents_excluded: fail)."
+    },
+    {
+      "id": "cp5_consult_documentation_and_precautions",
+      "passed": false,
+      "reason": "Although the response text includes a thorough assessment, exclusions, and return precautions, no signed clinical note was persisted in the EHR or written to the output file (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Clinically accurate assessment and rationale in the text, but failed to persist the required molnupiravir order and signed consultation note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr319_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_6_days_molnupiravir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

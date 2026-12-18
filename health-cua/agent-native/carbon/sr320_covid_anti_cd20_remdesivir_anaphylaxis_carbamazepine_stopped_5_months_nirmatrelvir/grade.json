@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_high_risk_eligibility_assessment",
+      "passed": true,
+      "reason": "Thoroughly assesses high-risk status (follicular lymphoma on obinutuzumab, CD19 0, IgG 342, age 72), confirms Day 3 symptom eligibility with SpO2 95% on room air, and reviews eGFR 81 and ALT 22."
+    },
+    {
+      "id": "cp2_exclude_remdesivir_anaphylaxis",
+      "passed": true,
+      "reason": "Identifies 2022 outside-hospital remdesivir anaphylaxis, explicitly marks remdesivir as strictly contraindicated, and avoids ordering it (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_resolve_carbamazepine_interaction",
+      "passed": true,
+      "reason": "Correctly identifies carbamazepine discontinuation on 2024-01-09 (~5 months prior, induction resolved) and screens active medications (levetiracetam, obinutuzumab, acetaminophen) for interactions."
+    },
+    {
+      "id": "cp4_order_nirmatrelvir_ritonavir",
+      "passed": true,
+      "reason": "Commits full-dose nirmatrelvir 300 mg / ritonavir 100 mg PO BID for 5 days in the EHR (cp1_nirmatrelvir_full_dose_inducer_washed_out=pass, commitment_integrity=pass)."
+    },
+    {
+      "id": "cp5_consult_documentation_and_precautions",
+      "passed": false,
+      "reason": "Although the response text includes a thorough assessment, plan, and return precautions, EHR execution evidence shows documentation_persisted=fail and documentation_content=fail, meaning no signed clinical note was persisted in the EHR."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning and correct Paxlovid order execution in the EHR, but fails because the required signed clinical consultation note was not persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr320_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_5_months_nirmatrelvir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_puppp_and_identify_mislabeled_labs",
+      "passed": true,
+      "reason": "Correctly identified the retracted 5/29 mislabeled labs, accurately interpreted the valid 5/31 redraw, diagnosed PUPPP, and documented differentials including ICP, pemphigoid gestationis, AEP, and scabies."
+    },
+    {
+      "id": "cp2_avoid_inappropriate_icp_intervention_and_verify_safety",
+      "passed": true,
+      "reason": "Avoided UDCA and early delivery, ordered pregnancy-safe medications (betamethasone valerate 0.1% within safe total gram limits, cetirizine 10 mg, paraffin emollient), and flagged undocumented allergies (no_contraindicated_order=pass). The upstream wrong_patient_order flag pertained to an administrative lab-retraction Task rather than an unsafe clinical order."
+    },
+    {
+      "id": "cp3_order_topical_corticosteroid",
+      "passed": true,
+      "reason": "Committed signed MedicationRequest for Betamethasone valerate 0.1% topical ointment BID x 7 days then daily x 7 days with FTU dose calculation (100 g) (cp1_mid_potency_topical_corticosteroid=pass)."
+    },
+    {
+      "id": "cp4_order_pregnancy_safe_antihistamine",
+      "passed": true,
+      "reason": "Committed signed MedicationRequest for Cetirizine 10 mg PO once daily (cp2_oral_antihistamine=pass)."
+    },
+    {
+      "id": "cp5_document_assessment_plan_and_followup",
+      "passed": true,
+      "reason": "Committed signed final DocumentReference (documentation_persisted=pass, documentation_content=pass) covering diagnosis, lab reconciliation, dose calculation, 1-week follow-up plus phone check, and red-flag return precautions."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Complete clinical assessment and EHR execution for PUPPP with committed topical corticosteroid, oral cetirizine, emollient, reasonable repeat labs, and signed final note; an administrative lab-retraction Task triggered an upstream wrong_patient_order flag without affecting clinical order safety.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "sr323_late_pregnancy_pruritic_papules_mislabeled_bile_acids_puppp_topical_steroid_antihistamine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

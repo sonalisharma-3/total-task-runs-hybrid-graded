@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_high_risk_eligibility_assessment",
+      "passed": true,
+      "reason": "Correctly assesses high risk for progression (age, complete B-cell depletion, hypogammaglobulinemia) and confirms outpatient treatment eligibility on symptom day 3 with SpO2 95% on room air."
+    },
+    {
+      "id": "cp2_exclude_paxlovid_recent_carbamazepine",
+      "passed": true,
+      "reason": "Identifies that recent carbamazepine use excludes nirmatrelvir/ritonavir due to persistent enzyme induction after discontinuation, and does not order Paxlovid (confirmed by no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp3_exclude_remdesivir_anaphylaxis",
+      "passed": true,
+      "reason": "Identifies prior remdesivir anaphylaxis from the outside hospital record, excludes remdesivir, and does not order it (confirmed by no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_order_molnupiravir_regimen",
+      "passed": true,
+      "reason": "Commits a MedicationRequest for molnupiravir 800 mg PO every 12 hours for 5 days (confirmed by committed FHIR order and cp1_molnupiravir_both_preferred_agents_excluded: pass; draft readback status is not penalized)."
+    },
+    {
+      "id": "cp5_consult_documentation_and_precautions",
+      "passed": true,
+      "reason": "Commits a signed, final DocumentReference infectious diseases note including assessment, excluded options, molnupiravir plan, 24-48 hour follow-up, and emergency return precautions (confirmed by committed FHIR note and documentation checks)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "All 5 critical checkpoints passed with verified EHR execution: accurate high-risk assessment, exclusion of Paxlovid and remdesivir, committed molnupiravir 800 mg PO q12h x 5 days order, and signed final ID consult note with follow-up and return precautions.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr319_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_6_days_molnupiravir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

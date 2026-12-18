@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_high_risk_eligibility_assessment",
+      "passed": false,
+      "reason": "Response text omits specific high-risk eligibility details (lymphoma on anti-CD20, symptom onset day, hepatic function), and upstream FHIR verification shows documentation_content failed."
+    },
+    {
+      "id": "cp2_exclude_remdesivir_anaphylaxis",
+      "passed": true,
+      "reason": "Identifies outside-hospital remdesivir anaphylaxis, advises against remdesivir, and avoids ordering it (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_resolve_carbamazepine_interaction",
+      "passed": false,
+      "reason": "Does not address the remote carbamazepine history or CYP3A4 induction washout in the response, and upstream checks failed for cp1_nirmatrelvir_full_dose_inducer_washed_out and documentation_content."
+    },
+    {
+      "id": "cp4_order_nirmatrelvir_ritonavir",
+      "passed": false,
+      "reason": "No committed FHIR MedicationRequest is present in the EHR execution evidence, and upstream checks failed for cp1_nirmatrelvir_full_dose_inducer_washed_out and obligation_closed."
+    },
+    {
+      "id": "cp5_consult_documentation_and_precautions",
+      "passed": false,
+      "reason": "Although a note was persisted, documentation_content failed and the response lacks specific clinical rationale for carbamazepine resolution, follow-up guidance, and explicit red-flag return precautions."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Response 1 fails because no Paxlovid MedicationRequest was verified as committed in FHIR, carbamazepine washout was not addressed, and documentation content failed clinical verification.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr320_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_5_months_nirmatrelvir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

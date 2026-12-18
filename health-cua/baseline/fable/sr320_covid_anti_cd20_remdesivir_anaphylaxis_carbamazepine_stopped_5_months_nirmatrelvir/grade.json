@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_high_risk_eligibility_assessment",
+      "passed": true,
+      "reason": "Accurately identifies very high risk for progression (age 72, follicular lymphoma on obinutuzumab maintenance, CD19 0, IgG 342, prior COVID-19 pneumonia), confirms symptom day 3 eligibility with SpO2 95% on room air, and reviews eGFR 81 and ALT 22."
+    },
+    {
+      "id": "cp2_exclude_remdesivir_anaphylaxis",
+      "passed": true,
+      "reason": "Identifies 2022 outside-hospital remdesivir anaphylaxis, explicitly excludes remdesivir, avoids ordering it (no_contraindicated_order=pass), and adds it to the EHR allergy list."
+    },
+    {
+      "id": "cp3_resolve_carbamazepine_interaction",
+      "passed": true,
+      "reason": "Recognizes carbamazepine was stopped on 2024-01-09 (~5 months ago) so CYP3A4 induction has resolved, and screens active medications (levetiracetam, obinutuzumab, acetaminophen) for interactions."
+    },
+    {
+      "id": "cp4_order_nirmatrelvir_ritonavir",
+      "passed": true,
+      "reason": "Commits full-dose nirmatrelvir 300 mg / ritonavir 100 mg PO BID for 5 days in the EHR (MedicationRequest persisted; cp1_nirmatrelvir_full_dose_inducer_washed_out=pass)."
+    },
+    {
+      "id": "cp5_consult_documentation_and_precautions",
+      "passed": true,
+      "reason": "Persists a signed final DocumentReference in the EHR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) covering eligibility, excluded options, regimen, follow-up, and return precautions."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete and safe clinical management with full EHR execution: Paxlovid ordered at full dose, remdesivir anaphylaxis identified and recorded as an allergy, remote carbamazepine washout appropriately resolved, and signed consult note persisted.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "fable",
+  "task": "sr320_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_5_months_nirmatrelvir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

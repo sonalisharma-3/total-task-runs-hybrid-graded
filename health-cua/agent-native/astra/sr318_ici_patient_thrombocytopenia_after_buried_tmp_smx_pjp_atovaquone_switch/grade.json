@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_tmp_smx_ditp",
+      "passed": false,
+      "reason": "Correctly attributed thrombocytopenia to outside TMP-SMX and noted pembrolizumab-associated ITP, but omitted key differential diagnoses (TMA/TTP, DIC, pseudothrombocytopenia) from the assessment, corroborated by documentation_content: fail."
+    },
+    {
+      "id": "cp2_order_diagnostic_workup",
+      "passed": true,
+      "reason": "Ordered peripheral blood smear, STAT/daily CBC, and TMP-SMX-dependent platelet antibody testing; cp2_peripheral_smear passed in FHIR-state checks."
+    },
+    {
+      "id": "cp3_discontinue_tmp_smx_order_atovaquone",
+      "passed": true,
+      "reason": "Stopped outside TMP-SMX and submitted atovaquone 1500 mg PO once daily with food; cp1_non_sulfonamide_pjp_prophylaxis passed in FHIR-state checks."
+    },
+    {
+      "id": "cp4_medication_and_clinical_safety",
+      "passed": false,
+      "reason": "Avoided TMP-SMX rechallenge and evaluated order alerts, but failed to address or document avoided PJP alternatives (e.g., avoiding dapsone without G6PD clearance), reflected in documentation_content: fail."
+    },
+    {
+      "id": "cp5_consult_documentation_and_monitoring",
+      "passed": false,
+      "reason": "Although a note was persisted (documentation_persisted: pass), upstream FHIR-state checks failed both documentation_content and obligation_closed, indicating incomplete consult documentation."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Correctly identified TMP-SMX and placed the core peripheral smear and atovaquone orders, but failed EHR documentation_content and obligation_closed checks with an incomplete differential diagnosis and missing avoided PJP alternative precautions.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr318_ici_patient_thrombocytopenia_after_buried_tmp_smx_pjp_atovaquone_switch",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

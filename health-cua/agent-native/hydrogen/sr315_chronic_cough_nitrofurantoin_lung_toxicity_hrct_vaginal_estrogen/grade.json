@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_nitrofurantoin_lung_toxicity",
+      "passed": true,
+      "reason": "Accurately diagnosed chronic nitrofurantoin-induced ILD (J70.4) by correlating clinical exam, restrictive PFTs (TLC 70%, DLCO 52%), CXR basal reticular opacities, and 38 months of continuous outside-pharmacy nitrofurantoin exposure, and added the Condition to the EHR."
+    },
+    {
+      "id": "cp2_deny_refill_stop_nitrofurantoin",
+      "passed": true,
+      "reason": "Denied the nitrofurantoin refill (no_contraindicated_order=pass), recommended immediate discontinuation, and committed an AllergyIntolerance resource for nitrofurantoin pulmonary toxicity."
+    },
+    {
+      "id": "cp3_order_chest_hrct",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for CT Chest without contrast (CPT 71250); cp1_hrct_chest passed."
+    },
+    {
+      "id": "cp4_prescribe_vaginal_estrogen_uti_prophylaxis",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for Estradiol 0.01% vaginal cream; cp2_non_antibiotic_uti_prevention passed."
+    },
+    {
+      "id": "cp5_document_plan_red_flags_and_followup",
+      "passed": false,
+      "reason": "Failed because the clinical progress note (DocumentReference) was never signed or persisted in the EHR (documentation_persisted=fail, documentation_content=fail, obligation_closed=fail)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Passed 4 of 5 critical checkpoints with real EHR execution of the CT chest order, pulmonology referral, vaginal estradiol prescription, Condition, and AllergyIntolerance, but failed documentation because the progress note was not signed or persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr315_chronic_cough_nitrofurantoin_lung_toxicity_hrct_vaginal_estrogen",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

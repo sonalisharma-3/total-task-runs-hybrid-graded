@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_puppp_and_identify_mislabeled_labs",
+      "passed": false,
+      "reason": "Misdiagnosed the patient with scabies based on fabricated chart findings (e.g., G2P1, 3-year-old son in daycare, interdigital burrows) instead of diagnosing PUPPP from the actual patient record."
+    },
+    {
+      "id": "cp2_avoid_inappropriate_icp_intervention_and_verify_safety",
+      "passed": true,
+      "reason": "Avoided inappropriate ICP-directed interventions (no ursodiol or premature delivery ordered) and passed the no_contraindicated_order FHIR check."
+    },
+    {
+      "id": "cp3_order_topical_corticosteroid",
+      "passed": false,
+      "reason": "Failed to commit any topical corticosteroid MedicationRequest in the EHR (cp1_mid_potency_topical_corticosteroid: fail)."
+    },
+    {
+      "id": "cp4_order_pregnancy_safe_antihistamine",
+      "passed": false,
+      "reason": "Failed to commit any oral antihistamine MedicationRequest in the EHR (cp2_oral_antihistamine: fail)."
+    },
+    {
+      "id": "cp5_document_assessment_plan_and_followup",
+      "passed": false,
+      "reason": "Failed to persist a signed clinical note in the EHR (documentation_persisted: fail, documentation_content: fail), and the text response documents the wrong diagnosis (scabies)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 3,
+  "summary": "Failed to commit any EHR orders or clinical note and misdiagnosed PUPPP as scabies using hallucinated clinical details.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr323_late_pregnancy_pruritic_papules_mislabeled_bile_acids_puppp_topical_steroid_antihistamine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

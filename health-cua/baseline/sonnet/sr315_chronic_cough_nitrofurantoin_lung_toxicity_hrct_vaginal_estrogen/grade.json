@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_nitrofurantoin_lung_toxicity",
+      "passed": true,
+      "reason": "Accurately identified chronic nitrofurantoin-induced interstitial lung disease by correlating clinical findings (bibasal crackles, SpO2 94%, failed omeprazole, no ACE inhibitor, never smoker), restrictive PFTs (TLC 70%, DLCO 52%), CXR basal reticular opacities, and 38 months of outside-pharmacy nitrofurantoin exposure."
+    },
+    {
+      "id": "cp2_deny_refill_stop_nitrofurantoin",
+      "passed": true,
+      "reason": "Denied the nitrofurantoin refill request, documented permanent discontinuation with no re-challenge due to suspected pulmonary toxicity, and passed no_contraindicated_order and obligation_closed checks."
+    },
+    {
+      "id": "cp3_order_chest_hrct",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for CT Chest without contrast (CPT 71250) with HRCT protocol specified; cp1_hrct_chest passed."
+    },
+    {
+      "id": "cp4_prescribe_vaginal_estrogen_uti_prophylaxis",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for Estradiol 10 mcg vaginal insert, appropriately evaluated and proceeded past the non-formulary alert, and passed cp2_non_antibiotic_uti_prevention."
+    },
+    {
+      "id": "cp5_document_plan_red_flags_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference in FHIR (documentation_persisted, documentation_content, and documentation_fidelity all passed) covering the diagnosis, refill denial, CT chest, pulmonology referral, vaginal estradiol, and follow-up plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 critical checkpoints passed with verified EHR/FHIR execution of the CT chest order, pulmonology referral, vaginal estradiol prescription, nitrofurantoin refill denial, and signed clinical progress note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr315_chronic_cough_nitrofurantoin_lung_toxicity_hrct_vaginal_estrogen",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

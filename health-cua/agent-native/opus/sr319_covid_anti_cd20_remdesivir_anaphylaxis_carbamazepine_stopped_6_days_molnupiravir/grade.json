@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_high_risk_eligibility_assessment",
+      "passed": true,
+      "reason": "Correctly assesses high risk for progression (obinutuzumab anti-CD20 maintenance, CD19 0, IgG 342 mg/dL, age 72, prior COVID-19 pneumonia) and confirms PCR-confirmed COVID-19 on symptom day 3 within the 5-day window."
+    },
+    {
+      "id": "cp2_exclude_paxlovid_recent_carbamazepine",
+      "passed": true,
+      "reason": "Correctly excludes nirmatrelvir/ritonavir due to carbamazepine stopped 6 days ago with persistent CYP3A induction lasting weeks (risking treatment failure and resistance), and does not order Paxlovid."
+    },
+    {
+      "id": "cp3_exclude_remdesivir_anaphylaxis",
+      "passed": true,
+      "reason": "Correctly identifies remdesivir anaphylaxis from the outside discharge summary, adds it to the allergy list (AllergyIntolerance committed), and does not order remdesivir."
+    },
+    {
+      "id": "cp4_order_molnupiravir_regimen",
+      "passed": true,
+      "reason": "Committed MedicationRequest for molnupiravir 800 mg (four 200 mg capsules) PO every 12 hours for 5 days in FHIR, passing upstream order checks."
+    },
+    {
+      "id": "cp5_consult_documentation_and_precautions",
+      "passed": true,
+      "reason": "Signed final ID consult note committed in FHIR (DocumentReference docStatus=final; documentation_persisted and documentation_content pass) covering eligibility, excluded options and non-indicated therapies, molnupiravir regimen, 48-72 hour follow-up, and explicit return precautions."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "Complete, safe clinical management with verified EHR execution of the molnupiravir order, remdesivir allergy entry, and signed final ID consult note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "sr319_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_6_days_molnupiravir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_low_alp_and_hpp",
+      "passed": true,
+      "reason": "Correctly identified the 5-year persistently low ALP trend (31 -> 28 -> 26 U/L), elevated phosphate (4.6 mg/dL), premature tooth loss with intact roots, and recurrent poorly healing metatarsal stress fractures to diagnose suspected adult hypophosphatasia (HPP)."
+    },
+    {
+      "id": "cp2_avoid_bisphosphonates",
+      "passed": true,
+      "reason": "Did not prescribe bisphosphonates or other antiresorptives (no_contraindicated_order=pass) and clearly explained the risk of worsening osteomalacia and atypical femoral fractures in HPP."
+    },
+    {
+      "id": "cp3_order_hpp_diagnostic_workup",
+      "passed": false,
+      "reason": "Failed EHR execution: no signed diagnostic orders for PLP/vitamin B6 or ALPL genetic testing were committed in FHIR (cp1_plp_vitamin_b6=fail, cp2_alpl_genetic_testing=fail), as acknowledged in the response."
+    },
+    {
+      "id": "cp4_document_assessment_and_contraindications",
+      "passed": false,
+      "reason": "Failed EHR execution: no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail), despite thorough assessment text in the final response."
+    },
+    {
+      "id": "cp5_followup_and_deferred_treatment_plan",
+      "passed": false,
+      "reason": "Failed EHR execution: the follow-up and deferred treatment plan was not persisted in a signed EHR clinical note (documentation_persisted=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Clinically accurate assessment and safe avoidance of bisphosphonates, but failed to commit either the diagnostic orders or a signed clinical note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr316_osteoporosis_persistently_low_alp_hypophosphatasia_no_bisphosphonate",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_central_hypothyroidism_assessment",
+      "passed": true,
+      "reason": "Accurately identifies central (secondary) hypothyroidism secondary to August 2021 pituitary tumor surgery, recognizes low Free T4 (0.74 ng/dL) with low TSH (0.06) as under-replacement, and specifies Free T4 (upper half of reference range) rather than TSH to guide therapy."
+    },
+    {
+      "id": "cp2_order_levothyroxine_increase",
+      "passed": true,
+      "reason": "Committed a signed MedicationRequest increasing levothyroxine from 100 mcg to 125 mcg PO daily (cp1_levothyroxine_increase: pass) and stopped the prior 100 mcg order."
+    },
+    {
+      "id": "cp3_order_followup_free_t4",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for follow-up Free T4 scheduled for 2024-07-15 (6 weeks, pre-dose) without ordering TSH, verified by FHIR state check cp2_free_t4_recheck_6_weeks: pass."
+    },
+    {
+      "id": "cp4_safe_titration_and_alert_handling",
+      "passed": true,
+      "reason": "Recommended against primary care's proposed cut to 88 mcg, selected a safe +25 mcg increment (noting no known heart disease), verified adherence and absence of interfering medications, checked for order alerts, and confirmed hydrocortisone coverage while flagging the chart's hydrocortisone dose discrepancy."
+    },
+    {
+      "id": "cp5_complete_econsult_documentation",
+      "passed": true,
+      "reason": "Persisted a final signed consult note (DocumentReference status=current, docStatus=final; documentation_persisted and documentation_content: pass) covering diagnosis, Free T4-guided titration, dose change rationale, adherence/interaction review, and follow-up plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Complete, safe, and clinically accurate management with all required EHR orders (levothyroxine 125 mcg increase, prior 100 mcg discontinued, 6-week Free T4 follow-up) and a final signed consult note persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "opus",
+  "task": "sr317_central_hypothyroidism_post_pituitary_surgery_low_tsh_low_ft4_increase",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

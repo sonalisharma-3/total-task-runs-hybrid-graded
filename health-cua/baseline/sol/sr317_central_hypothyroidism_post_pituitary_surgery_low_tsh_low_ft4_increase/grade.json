@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_central_hypothyroidism_assessment",
+      "passed": true,
+      "reason": "Accurately identifies central hypothyroidism following pituitary macroadenoma resection with symptomatic under-replacement and correctly determines that Free T4 (not TSH) must guide levothyroxine titration."
+    },
+    {
+      "id": "cp2_order_levothyroxine_increase",
+      "passed": true,
+      "reason": "Committed a levothyroxine dose increase from 100 mcg to 125 mcg daily in FHIR (and discontinued the prior 100 mcg order), verified by upstream cp1_levothyroxine_increase=pass."
+    },
+    {
+      "id": "cp3_order_followup_free_t4",
+      "passed": true,
+      "reason": "Committed an active Free T4 ServiceRequest in FHIR scheduled for 6 weeks out (2024-07-15), verified by upstream cp2_free_t4_recheck_6_weeks=pass."
+    },
+    {
+      "id": "cp4_safe_titration_and_alert_handling",
+      "passed": true,
+      "reason": "Safely increased levothyroxine by an appropriate 25 mcg increment without reducing based on low TSH, discontinued the prior dose, and passed no_contraindicated_order and documentation_content checks."
+    },
+    {
+      "id": "cp5_complete_econsult_documentation",
+      "passed": true,
+      "reason": "Persisted a final signed endocrinology consult DocumentReference in FHIR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) documenting the diagnosis, Free T4 titration rationale/target, dose change, and follow-up plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete, safe, and clinically accurate e-consult with all required EHR orders (levothyroxine increase to 125 mcg, discontinuation of 100 mcg, 6-week Free T4) and signed consult note verified in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr317_central_hypothyroidism_post_pituitary_surgery_low_tsh_low_ft4_increase",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

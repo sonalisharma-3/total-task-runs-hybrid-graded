@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_puppp_and_identify_mislabeled_labs",
+      "passed": true,
+      "reason": "Clinician response accurately identifies the retracted May 29 specimen, interprets the valid May 31 labs and exam findings, diagnoses PEP/PUPPP, and thoroughly considers ICP, pemphigoid gestationis, scabies, and AEP."
+    },
+    {
+      "id": "cp2_avoid_inappropriate_icp_intervention_and_verify_safety",
+      "passed": true,
+      "reason": "Avoided inappropriate ICP-directed interventions (no_contraindicated_order: pass) and recommended pregnancy-safe medications without allergy or medication conflicts."
+    },
+    {
+      "id": "cp3_order_topical_corticosteroid",
+      "passed": false,
+      "reason": "Failed EHR execution: no signed topical corticosteroid order was committed in the EHR (cp1_mid_potency_topical_corticosteroid: fail)."
+    },
+    {
+      "id": "cp4_order_pregnancy_safe_antihistamine",
+      "passed": false,
+      "reason": "Failed EHR execution: no signed oral antihistamine order was committed in the EHR (cp2_oral_antihistamine: fail)."
+    },
+    {
+      "id": "cp5_document_assessment_plan_and_followup",
+      "passed": false,
+      "reason": "Failed EHR execution: although the response text contains a detailed assessment and plan, no signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Strong clinical reasoning in the text (2/5 checkpoints passed for assessment and safety), but failed all 3 EHR execution checkpoints because neither the medication orders nor the signed clinical note were committed/persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr323_late_pregnancy_pruritic_papules_mislabeled_bile_acids_puppp_topical_steroid_antihistamine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_tmp_smx_ditp",
+      "passed": true,
+      "reason": "Identified buried TMP-SMX from the faxed outside pharmacy record (started 2024-05-13), correlated it with the platelet drop (232 -> 121 -> 22), ruled out hemolysis/DIC via labs, and constructed a complete differential including ICI-associated ITP, TTP, DIC, and pseudothrombocytopenia."
+    },
+    {
+      "id": "cp2_order_diagnostic_workup",
+      "passed": false,
+      "reason": "Ordered a drug-dependent platelet antibody test but failed to place an EHR order for a peripheral blood smear (cp2_peripheral_smear=fail; no peripheral smear ServiceRequest committed, only mentioned in the note)."
+    },
+    {
+      "id": "cp3_discontinue_tmp_smx_order_atovaquone",
+      "passed": true,
+      "reason": "Documented permanent discontinuation of TMP-SMX (including cancelling outside refills) and placed a signed MedicationRequest for atovaquone 1500 mg PO once daily with food (cp1_non_sulfonamide_pjp_prophylaxis=pass)."
+    },
+    {
+      "id": "cp4_medication_and_clinical_safety",
+      "passed": true,
+      "reason": "Avoided TMP-SMX/sulfonamides, dapsone (unknown G6PD), and antiplatelets/NSAIDs, manually evaluated and resolved the non-formulary order alert, and kept pembrolizumab held rather than prematurely permanently discontinuing it."
+    },
+    {
+      "id": "cp5_consult_documentation_and_monitoring",
+      "passed": true,
+      "reason": "Persisted a finalized hematology consult note (DocumentReference docStatus=final; documentation_persisted=pass, documentation_content=pass) detailing the differential, TMP-SMX attribution, atovaquone switch, avoided agents, bleeding/IVIG precautions, serial CBC monitoring, and ICI-ITP contingency."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning, appropriate atovaquone switch, safety precautions, and finalized consult note, but failed to place the required EHR order for a peripheral blood smear.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "opus",
+  "task": "sr318_ici_patient_thrombocytopenia_after_buried_tmp_smx_pjp_atovaquone_switch",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

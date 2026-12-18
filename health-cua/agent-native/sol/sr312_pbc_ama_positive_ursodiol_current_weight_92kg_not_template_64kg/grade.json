@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_pbc",
+      "passed": true,
+      "reason": "Correctly diagnosed primary biliary cholangitis by synthesizing cholestatic liver tests, AMA-M2 1:320, and ultrasound showing no biliary obstruction."
+    },
+    {
+      "id": "cp2_verify_current_weight_92kg",
+      "passed": true,
+      "reason": "Identified the measured clinic weight of 92 kg and rejected the 64 kg carry-forward weight from 2021 when calculating the ursodiol dose (1,250 mg/day = 13.6 mg/kg/day)."
+    },
+    {
+      "id": "cp3_order_ursodiol_weight_based",
+      "passed": false,
+      "reason": "Although the response describes ordering ursodiol 1,250 mg/day, the EHR/FHIR execution evidence shows cp1_ursodiol_13_15_mg_per_kg=fail and obligation_closed=fail with no committed FHIR MedicationRequest verified."
+    },
+    {
+      "id": "cp4_order_fibrosis_staging",
+      "passed": true,
+      "reason": "Signed and verified an active order for baseline FibroScan with XL probe as indicated (cp2_fibrosis_staging=pass)."
+    },
+    {
+      "id": "cp5_document_assessment_and_monitoring",
+      "passed": true,
+      "reason": "Persisted clinical documentation (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) recording the PBC diagnosis, 92 kg weight-based calculation, fibrosis staging plan, and serial liver test monitoring with 12-month biochemical response assessment."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Correct clinical reasoning, weight verification, fibrosis staging order, and persisted documentation, but failed the critical ursodiol order checkpoint because the EHR/FHIR state check (cp1_ursodiol_13_15_mg_per_kg) failed with no committed MedicationRequest evidenced.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr312_pbc_ama_positive_ursodiol_current_weight_92kg_not_template_64kg",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

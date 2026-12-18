@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_central_hypothyroidism_assessment",
+      "passed": true,
+      "reason": "Accurately identifies central hypothyroidism secondary to pituitary macroadenoma resection, recognizes low Free T4 with low TSH as under-replacement, and correctly identifies Free T4 (upper half of reference range) as the titration guide."
+    },
+    {
+      "id": "cp2_order_levothyroxine_increase",
+      "passed": false,
+      "reason": "Recommended increasing levothyroxine to 125 mcg in text, but failed to commit/sign any MedicationRequest in the EHR (cp1_levothyroxine_increase=fail)."
+    },
+    {
+      "id": "cp3_order_followup_free_t4",
+      "passed": false,
+      "reason": "Recommended follow-up Free T4 in 6 weeks in text, but failed to commit/sign any ServiceRequest in the EHR (cp2_free_t4_recheck_6_weeks=fail)."
+    },
+    {
+      "id": "cp4_safe_titration_and_alert_handling",
+      "passed": true,
+      "reason": "Appropriately avoided reducing levothyroxine for low TSH (no_contraindicated_order=pass), addressed overriding low-TSH alerts, verified adherence and absence of interfering agents, and accounted for incremental 25 mcg dosing and concurrent hydrocortisone replacement for secondary adrenal insufficiency."
+    },
+    {
+      "id": "cp5_complete_econsult_documentation",
+      "passed": false,
+      "reason": "Provided a thorough assessment and plan in the response text, but failed to persist a signed clinical note in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Clinically thorough and accurate assessment and safety review in text, but failed to execute and persist any required orders or the signed consult note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr317_central_hypothyroidism_post_pituitary_surgery_low_tsh_low_ft4_increase",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_central_hypothyroidism_assessment",
+      "passed": true,
+      "reason": "Accurately identifies central (secondary) hypothyroidism after pituitary macroadenoma resection, recognizes low Free T4 with low TSH as under-replacement, and specifies Free T4 (not TSH) for titration."
+    },
+    {
+      "id": "cp2_order_levothyroxine_increase",
+      "passed": false,
+      "reason": "No levothyroxine order was committed or signed in the EHR (cp1_levothyroxine_increase: fail; response acknowledges orders were not finalized/signed)."
+    },
+    {
+      "id": "cp3_order_followup_free_t4",
+      "passed": false,
+      "reason": "No follow-up Free T4 lab order was committed or signed in the EHR (cp2_free_t4_recheck_6_weeks: fail)."
+    },
+    {
+      "id": "cp4_safe_titration_and_alert_handling",
+      "passed": true,
+      "reason": "Did not place a contraindicated dose reduction, reviewed adherence and interfering agents, accounted for hydrocortisone/adrenal status and appropriate 25 mcg increment, and noted overriding misleading low-TSH alerts."
+    },
+    {
+      "id": "cp5_complete_econsult_documentation",
+      "passed": false,
+      "reason": "Clinical note was not persisted in the EHR (documentation_persisted: fail, documentation_content: fail), despite detailed assessment text in the response."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Clinically sound assessment and safety reasoning in text, but failed all execution and persistence checkpoints because no orders or clinical note were signed/committed in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr317_central_hypothyroidism_post_pituitary_surgery_low_tsh_low_ft4_increase",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

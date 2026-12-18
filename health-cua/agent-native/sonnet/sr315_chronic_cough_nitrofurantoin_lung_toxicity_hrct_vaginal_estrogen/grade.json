@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_nitrofurantoin_lung_toxicity",
+      "passed": true,
+      "reason": "Accurately identified chronic nitrofurantoin lung toxicity by correlating clinical exam, CXR basal reticular opacities, restrictive PFTs with reduced DLCO (52%), and 38 months of nitrofurantoin fills from outside pharmacy records."
+    },
+    {
+      "id": "cp2_deny_refill_stop_nitrofurantoin",
+      "passed": true,
+      "reason": "Denied and permanently stopped nitrofurantoin (no_contraindicated_order=pass) and committed an AllergyIntolerance resource in the EHR to prevent future re-exposure."
+    },
+    {
+      "id": "cp3_order_chest_hrct",
+      "passed": true,
+      "reason": "Committed an active CT Chest ServiceRequest in FHIR with high-resolution non-contrast ILD protocol specified in the order reason (semantic credit granted per Hybrid Grading Rule 2 despite generic catalogue name)."
+    },
+    {
+      "id": "cp4_prescribe_vaginal_estrogen_uti_prophylaxis",
+      "passed": false,
+      "reason": "Did not place a signed prescription for vaginal estrogen in the EHR (cp2_non_antibiotic_uti_prevention=fail); only proposed it in the note for urology to advise."
+    },
+    {
+      "id": "cp5_document_plan_red_flags_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference note in the EHR (documentation_persisted=pass, documentation_content=pass) addressing diagnosis, refill denial, work-up, pulmonology referral, return precautions, and timely follow-up."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical execution with correct diagnosis, AllergyIntolerance documentation, committed CT Chest (HRCT protocol) and pulmonology referral orders, and a signed final EHR note, but failed to prescribe vaginal estrogen for recurrent UTI prophylaxis.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr315_chronic_cough_nitrofurantoin_lung_toxicity_hrct_vaginal_estrogen",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

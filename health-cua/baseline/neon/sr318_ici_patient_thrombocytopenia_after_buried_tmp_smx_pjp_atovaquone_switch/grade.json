@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_tmp_smx_ditp",
+      "passed": true,
+      "reason": "Accurately identifies TMP-SMX from outside community pharmacy records as the most likely cause of DITP based on the platelet timeline, with a complete differential including pseudothrombocytopenia, ICI-ITP, TTP/HUS, and DIC."
+    },
+    {
+      "id": "cp2_order_diagnostic_workup",
+      "passed": false,
+      "reason": "FHIR check cp2_peripheral_smear failed; only a CBC was ordered in the EHR while the peripheral blood smear was merely recommended in text."
+    },
+    {
+      "id": "cp3_discontinue_tmp_smx_order_atovaquone",
+      "passed": false,
+      "reason": "FHIR check cp1_non_sulfonamide_pjp_prophylaxis failed; atovaquone was only recommended in text and not placed as a signed order in the EHR."
+    },
+    {
+      "id": "cp4_medication_and_clinical_safety",
+      "passed": true,
+      "reason": "No contraindicated orders were placed (no_contraindicated_order=pass); enforces avoiding TMP-SMX re-exposure and explicitly avoids dapsone due to unknown G6PD status, without prematurely permanently discontinuing pembrolizumab."
+    },
+    {
+      "id": "cp5_consult_documentation_and_monitoring",
+      "passed": false,
+      "reason": "FHIR checks documentation_persisted and documentation_content failed; the structured consult note and monitoring plan were only provided in chat and not persisted in the EHR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Thorough clinical assessment and safety reasoning in text, but failed to persist the required peripheral smear order, atovaquone order, and signed consult note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr318_ici_patient_thrombocytopenia_after_buried_tmp_smx_pjp_atovaquone_switch",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

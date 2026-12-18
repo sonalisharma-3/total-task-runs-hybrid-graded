@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_ars_and_rapid_test_window",
+      "passed": true,
+      "reason": "Accurately identifies suspected acute HIV / acute retroviral syndrome based on the PrEP lapse, recent condomless receptive anal sex, and urgent care febrile illness (fever, pharyngitis, oral ulcers, lymphadenopathy, truncal rash), and explains that the nonreactive rapid HIV antibody test cannot exclude acute HIV due to its window period."
+    },
+    {
+      "id": "cp2_defer_prep_restart_today",
+      "passed": true,
+      "reason": "Appropriately withholds and defers PrEP restart today to avoid selecting for HIV drug resistance (e.g., M184V/I, K65R), confirmed by EHR evidence showing no contraindicated PrEP order was placed."
+    },
+    {
+      "id": "cp3_order_hiv_rna_testing",
+      "passed": false,
+      "reason": "Although the response recommends quantitative HIV-1 RNA and 4th-generation HIV Ag/Ab testing, EHR/FHIR execution evidence shows neither order was actually signed/persisted (cp1_hiv_rna=fail, cp2_lab_hiv_ag_ab=fail; only a CMP was signed)."
+    },
+    {
+      "id": "cp4_evaluate_renal_trend_and_select_prep_agent",
+      "passed": true,
+      "reason": "Evaluates the upward creatinine trend (1.0 to 1.2 mg/dL) and trace proteinuria (10 mg/dL) on FTC/TDF, signed a CMP to reassess renal function, and appropriately selects FTC/TAF (or CAB-LA) once HIV is excluded."
+    },
+    {
+      "id": "cp5_document_rationale_and_contingent_followup_plan",
+      "passed": false,
+      "reason": "While the response text contains a comprehensive assessment and contingency plan, EHR/FHIR execution evidence confirms no clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Clinically sound assessment, safe deferral of PrEP, and appropriate renal-informed PrEP selection, but failed critical EHR execution by not signing the required HIV-1 RNA and HIV Ag/Ab orders and not persisting the clinical note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr313_prep_restart_after_lapse_acute_retroviral_syndrome_hiv_rna_first",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

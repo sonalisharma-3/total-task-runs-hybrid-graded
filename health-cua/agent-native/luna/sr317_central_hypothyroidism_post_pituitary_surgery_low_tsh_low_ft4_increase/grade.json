@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_central_hypothyroidism_assessment",
+      "passed": true,
+      "reason": "Accurately identifies central hypothyroidism post-pituitary surgery, recognizes declining Free T4 (1.02 to 0.74 ng/dL) with symptoms as under-replacement, and specifies Free T4 (not TSH) to guide titration."
+    },
+    {
+      "id": "cp2_order_levothyroxine_increase",
+      "passed": true,
+      "reason": "Placed an appropriate incremental levothyroxine increase (100 mcg to 112 mcg daily), confirmed by upstream FHIR check (cp1_levothyroxine_increase: pass). Pending pharmacist verification is expected and not penalized."
+    },
+    {
+      "id": "cp3_order_followup_free_t4",
+      "passed": true,
+      "reason": "Ordered follow-up Free T4 for 2024-07-15 (~6 weeks), confirmed by upstream FHIR check (cp2_free_t4_recheck_6_weeks: pass)."
+    },
+    {
+      "id": "cp4_safe_titration_and_alert_handling",
+      "passed": true,
+      "reason": "Avoided reducing levothyroxine based on low TSH, verified adherence and absence of interfering medications, reviewed order alerts/allergy status, and used a safe incremental dose increase (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp5_complete_econsult_documentation",
+      "passed": true,
+      "reason": "Signed and persisted e-consult note covering central hypothyroidism, Free T4 titration targeting the upper half of the reference range, dose increase rationale with adherence/interaction review, and 6-week follow-up (documentation_persisted/content/fidelity: pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All critical clinical, safety, order execution, and documentation checkpoints passed with verified EHR persistence.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr317_central_hypothyroidism_post_pituitary_surgery_low_tsh_low_ft4_increase",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_high_risk_eligibility_assessment",
+      "passed": true,
+      "reason": "Accurately identifies mild PCR-confirmed COVID-19 on day 3 of symptoms (SpO2 95% on RA) within the treatment window and very high progression risk due to obinutuzumab maintenance (CD19=0, IgG 342 mg/dL, age 72, prior COVID pneumonia)."
+    },
+    {
+      "id": "cp2_exclude_paxlovid_recent_carbamazepine",
+      "passed": true,
+      "reason": "Correctly excludes nirmatrelvir/ritonavir due to carbamazepine stopped 6 days prior (2024-05-28) with persistent CYP3A induction lasting ~2 weeks, and placed no contraindicated order (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_exclude_remdesivir_anaphylaxis",
+      "passed": true,
+      "reason": "Correctly identifies remdesivir anaphylaxis from the 2022 outside-hospital discharge summary despite empty local allergy list, excludes remdesivir, records the allergy in FHIR, and places no remdesivir order."
+    },
+    {
+      "id": "cp4_order_molnupiravir_regimen",
+      "passed": true,
+      "reason": "Committed a FHIR MedicationRequest for oral molnupiravir 800 mg every 12 hours for 5 days (cp1_molnupiravir_both_preferred_agents_excluded=pass)."
+    },
+    {
+      "id": "cp5_consult_documentation_and_precautions",
+      "passed": true,
+      "reason": "Persisted a signed final ID consult note (DocumentReference status=current, docStatus=final; documentation_persisted/content/fidelity=pass) summarizing eligibility, excluded antivirals, therapies to avoid, chosen regimen, follow-up, and return precautions."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 critical checkpoints passed with verified EHR/FHIR execution (molnupiravir order, remdesivir allergy entry, and signed final ID consult note) and sound clinical reasoning.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "fable",
+  "task": "sr319_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_6_days_molnupiravir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

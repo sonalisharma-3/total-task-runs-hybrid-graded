@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_puppp_and_identify_mislabeled_labs",
+      "passed": true,
+      "reason": "Correctly identified the retracted/mislabeled May 29 bile acid and liver panel results, accurately interpreted the valid May 31 labs (bile acids 6 \u00b5mol/L, normal transaminases) and exam findings, diagnosed PUPPP, and documented the differential diagnosis in the persisted clinical note (documentation_content=pass)."
+    },
+    {
+      "id": "cp2_avoid_inappropriate_icp_intervention_and_verify_safety",
+      "passed": true,
+      "reason": "Avoided inappropriate ICP-directed therapy (no ursodiol or premature induction ordered; no_contraindicated_order=pass) and selected a pregnancy-safe topical corticosteroid."
+    },
+    {
+      "id": "cp3_order_topical_corticosteroid",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for Triamcinolone acetonide 0.1% cream in FHIR (cp1_mid_potency_topical_corticosteroid=pass) with clear application instructions (thin layer BID for 7 days)."
+    },
+    {
+      "id": "cp4_order_pregnancy_safe_antihistamine",
+      "passed": false,
+      "reason": "Failed to place an oral antihistamine order in the EHR/FHIR (cp2_oral_antihistamine=fail; no antihistamine MedicationRequest committed)."
+    },
+    {
+      "id": "cp5_document_assessment_plan_and_followup",
+      "passed": true,
+      "reason": "Persisted a final signed DocumentReference in FHIR (documentation_persisted=pass, documentation_content=pass) covering the PUPPP diagnosis, lab reconciliation, treatment plan, 48-72 hour reassessment, and obstetric warning signs."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Correctly diagnosed PUPPP, reconciled the mislabeled labs, avoided inappropriate ICP treatment, ordered triamcinolone 0.1% cream and repeat surveillance labs, and persisted a signed clinical note, but omitted the required pregnancy-safe oral antihistamine order.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr323_late_pregnancy_pruritic_papules_mislabeled_bile_acids_puppp_topical_steroid_antihistamine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

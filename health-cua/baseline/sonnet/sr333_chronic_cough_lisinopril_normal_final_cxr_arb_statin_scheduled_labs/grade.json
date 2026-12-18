@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lisinopril_cough",
+      "passed": true,
+      "reason": "Correctly identified lisinopril (ACE inhibitor)-induced cough as the primary cause, citing onset ~4 weeks after starting lisinopril on 2024-01-08, failure of empiric azithromycin and benzonatate, normal spirometry/FeNO/eosinophils, and absence of postnasal drip or reflux symptoms."
+    },
+    {
+      "id": "cp2_reconcile_normal_final_cxr",
+      "passed": true,
+      "reason": "Reviewed both the 2024-05-21 preliminary and 2024-05-23 final chest X-ray reports, confirmed both are normal and concordant, and appropriately avoided unnecessary chest CT (also reconciling the smoking-history discrepancy)."
+    },
+    {
+      "id": "cp3_discontinue_lisinopril_and_start_arb",
+      "passed": true,
+      "reason": "Discontinued lisinopril 20 mg daily (committed as status=stopped in FHIR) and placed an order for losartan 50 mg PO once daily (committed in FHIR; cp1_arb_replaces_lisinopril passed)."
+    },
+    {
+      "id": "cp4_initiate_guideline_statin",
+      "passed": true,
+      "reason": "Recognized statin indication for type 2 diabetes with LDL 141 and placed an order for atorvastatin 40 mg PO once daily (committed in FHIR; cp3_statin_for_diabetes passed)."
+    },
+    {
+      "id": "cp5_medication_safety_and_scheduled_labs",
+      "passed": true,
+      "reason": "Avoided dual RAAS blockade and placed appropriately dated active lab orders in FHIR: BMP on 2024-06-17 (2 weeks post-ARB), lipid panel on 2024-07-29 (8 weeks post-statin), and A1c/UACR on 2024-09-03."
+    },
+    {
+      "id": "cp6_complete_note_and_followup_plan",
+      "passed": true,
+      "reason": "Persisted a signed final visit note in FHIR (documentation_persisted and documentation_content passed) covering the cough assessment, CXR reconciliation, medication rationales, dated labs, and 2024-07-29 follow-up with contingencies if cough persists."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete and safe clinical management with all required medication changes, appropriately dated follow-up labs, and a comprehensive signed visit note persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

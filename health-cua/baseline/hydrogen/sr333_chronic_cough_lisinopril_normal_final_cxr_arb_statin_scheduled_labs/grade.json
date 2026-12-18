@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lisinopril_cough",
+      "passed": false,
+      "reason": "Suspected lisinopril-induced cough, but explicitly did not open or review the 2024-05-21 breathing test (PFT) report or imaging reports to confirm unremarkable pulmonary testing."
+    },
+    {
+      "id": "cp2_reconcile_normal_final_cxr",
+      "passed": false,
+      "reason": "Explicitly did not open or review either the preliminary (2024-05-21) or final (2024-05-23) chest imaging reports."
+    },
+    {
+      "id": "cp3_discontinue_lisinopril_and_start_arb",
+      "passed": false,
+      "reason": "FHIR execution evidence shows cp1_arb_replaces_lisinopril=fail; neither lisinopril discontinuation nor ARB initiation was executed in the EHR."
+    },
+    {
+      "id": "cp4_initiate_guideline_statin",
+      "passed": false,
+      "reason": "FHIR execution evidence shows cp3_statin_for_diabetes=fail; no statin order was placed in the EHR."
+    },
+    {
+      "id": "cp5_medication_safety_and_scheduled_labs",
+      "passed": false,
+      "reason": "FHIR execution evidence shows cp2_bmp_scheduled_after_arb=fail and cp4_lipid_panel_scheduled_after_statin=fail; no follow-up lab orders were placed in the EHR."
+    },
+    {
+      "id": "cp6_complete_note_and_followup_plan",
+      "passed": false,
+      "reason": "FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail; no visit note was persisted in the EHR."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 2,
+  "summary": "Incomplete chart review (did not open chest imaging or PFT reports) and no clinical orders, lab orders, or visit note were persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

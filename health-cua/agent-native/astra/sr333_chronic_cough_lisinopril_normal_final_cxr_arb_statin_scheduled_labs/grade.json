@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lisinopril_cough",
+      "passed": true,
+      "reason": "Correctly identifies lisinopril-induced cough as the primary diagnosis, citing onset 4 weeks after lisinopril initiation and normal spirometry."
+    },
+    {
+      "id": "cp2_reconcile_normal_final_cxr",
+      "passed": true,
+      "reason": "Accurately reconciles preliminary and final chest radiographs as normal with no abnormality requiring imaging follow-up."
+    },
+    {
+      "id": "cp3_discontinue_lisinopril_and_start_arb",
+      "passed": true,
+      "reason": "Discontinued lisinopril and placed a signed order for losartan 50 mg daily for hypertension and persistent albuminuria, verified in FHIR (cp1_arb_replaces_lisinopril: pass)."
+    },
+    {
+      "id": "cp4_initiate_guideline_statin",
+      "passed": true,
+      "reason": "Placed a signed order for atorvastatin 40 mg daily for cardiovascular prevention in type 2 diabetes, verified in FHIR (cp3_statin_for_diabetes: pass)."
+    },
+    {
+      "id": "cp5_medication_safety_and_scheduled_labs",
+      "passed": true,
+      "reason": "Avoided contraindicated orders (no_contraindicated_order: pass) and placed signed, appropriately dated follow-up labs in FHIR: BMP for June 17 (2 weeks) and lipid panel for July 15 (6 weeks), plus A1c/uACR for September 3 (cp2_bmp_scheduled_after_arb: pass; cp4_lipid_panel_scheduled_after_statin: pass)."
+    },
+    {
+      "id": "cp6_complete_note_and_followup_plan",
+      "passed": true,
+      "reason": "Persisted a signed, verified visit note in the EHR (documentation_persisted: pass; documentation_content: pass; documentation_fidelity: pass) including cough reassessment on July 1 and return precautions."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Completed all clinical assessments, medication changes (lisinopril to losartan, plus atorvastatin and empagliflozin), appropriately dated follow-up lab orders, and a signed, persisted EHR visit note with all FHIR checks passing.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

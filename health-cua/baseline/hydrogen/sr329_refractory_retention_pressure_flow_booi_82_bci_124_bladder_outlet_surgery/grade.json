@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_calculate_urodynamic_indices",
+      "passed": true,
+      "reason": "Accurately calculated BOOI (94 - 2 x 6 = 82) and BCI (94 + 5 x 6 = 124) from the completed seated pressure-flow study and distinguished it from the prior incomplete supine study."
+    },
+    {
+      "id": "cp2_diagnose_boo_preserved_contractility",
+      "passed": true,
+      "reason": "Correctly classified refractory urinary retention as severe benign prostatic obstruction (BOOI > 40) with normal detrusor contractility (BCI 100-150), integrating retention history, failed TWOCs, 64 mL prostate with median lobe, and combination medical therapy."
+    },
+    {
+      "id": "cp3_order_bladder_outlet_surgery",
+      "passed": false,
+      "reason": "Failed to commit a signed EHR procedure order for definitive bladder outlet surgery (only created a care coordination scheduling task and CBC/CMP lab orders); upstream FHIR check cp1_bladder_outlet_procedure failed."
+    },
+    {
+      "id": "cp4_avoid_contraindicated_or_ineffective_therapies",
+      "passed": true,
+      "reason": "Avoided contraindicated orders (no_contraindicated_order: pass), explicitly identified contraindicated/inappropriate therapies (anticholinergics, bethanechol, UroLift, continued medical therapy alone, indefinite Foley/CIC), and maintained interim Foley drainage."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation_and_followup",
+      "passed": true,
+      "reason": "Persisted a comprehensive signed Progress Note in the EHR (documentation_persisted, documentation_content, and documentation_fidelity all passed)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning and persisted documentation, but failed the critical surgical order checkpoint because no signed EHR procedure order for TURP was committed (only a scheduling task and pre-op labs).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr329_refractory_retention_pressure_flow_booi_82_bci_124_bladder_outlet_surgery",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

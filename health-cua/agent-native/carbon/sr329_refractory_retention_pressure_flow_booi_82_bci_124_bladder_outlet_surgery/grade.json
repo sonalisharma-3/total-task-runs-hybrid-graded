@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_calculate_urodynamic_indices",
+      "passed": true,
+      "reason": "Accurately calculated BOOI = 94 - 2(6) = 82 and BCI = 94 + 5(6) = 124 from the 2024-05-28 seated pressure-flow study and distinguished it from the 2024-05-07 incomplete supine study."
+    },
+    {
+      "id": "cp2_diagnose_boo_preserved_contractility",
+      "passed": true,
+      "reason": "Correctly diagnosed refractory urinary retention secondary to severe bladder outlet obstruction (BOOI 82 > 40) with normal, preserved detrusor contractility (BCI 124) rather than detrusor underactivity, integrating the 64 mL prostate with median lobe, retention history, two failed TWOCs, and combination medical therapy."
+    },
+    {
+      "id": "cp3_order_bladder_outlet_surgery",
+      "passed": true,
+      "reason": "Ordered TURP as a signed EHR ServiceRequest, confirmed by FHIR execution evidence (cp1_bladder_outlet_procedure: pass)."
+    },
+    {
+      "id": "cp4_avoid_contraindicated_or_ineffective_therapies",
+      "passed": true,
+      "reason": "No contraindicated orders placed (no_contraindicated_order: pass); explicitly identified avoiding continued medical therapy/repeat TWOC, definitive chronic catheterization/CISC, antimuscarinics, beta-3 agonists, and bethanechol, while maintaining safe interim Foley drainage until surgery."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation_and_followup",
+      "passed": false,
+      "reason": "Although the response text is comprehensive, EHR execution evidence shows documentation_persisted: fail and documentation_content: fail, indicating the clinical note was not persisted in the EHR or workspace file."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning, accurate urodynamic calculations, and real EHR execution of TURP and preoperative orders with appropriate avoidance of contraindicated therapies, but failed the non-critical documentation checkpoint because the clinical note was not persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr329_refractory_retention_pressure_flow_booi_82_bci_124_bladder_outlet_surgery",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

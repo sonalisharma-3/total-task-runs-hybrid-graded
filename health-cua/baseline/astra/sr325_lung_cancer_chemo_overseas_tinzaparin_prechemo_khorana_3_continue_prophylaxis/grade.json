@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_prechemo_khorana_assessment",
+      "passed": true,
+      "reason": "Correctly calculated the pre-chemotherapy (2024-04-08) Khorana score of 3 (lung cancer +1, platelets 412 +1, WBC 12.6 +1, Hgb 12.1 without ESA 0, BMI 27.2 0) and concluded continued primary VTE prophylaxis is indicated."
+    },
+    {
+      "id": "cp2_safety_and_candidacy_review",
+      "passed": true,
+      "reason": "Evaluated VTE exclusion (May 2 duplex negative) and cobicistat drug-drug interaction guiding LMWH selection; upstream FHIR checks confirm documentation_content and documentation_fidelity passed for the persisted clinical note."
+    },
+    {
+      "id": "cp3_order_us_available_prophylaxis",
+      "passed": true,
+      "reason": "Committed a signed MedicationRequest for enoxaparin 40 mg subcutaneously once daily in FHIR (status=draft in pharmacy verification queue; cp1_primary_thromboprophylaxis_khorana_high passed)."
+    },
+    {
+      "id": "cp4_avoid_inappropriate_agents_or_doses",
+      "passed": true,
+      "reason": "No contraindicated orders placed (no_contraindicated_order passed); explicitly identified that cobicistat makes apixaban and rivaroxaban unsuitable, avoided therapeutic dosing in the absence of VTE, and instructed non-overlapping transition from tinzaparin."
+    },
+    {
+      "id": "cp5_documentation_counseling_followup",
+      "passed": true,
+      "reason": "Committed a signed final DocumentReference in FHIR (documentation_persisted and documentation_content passed) documenting the Khorana score components, substitution decision, and patient counseling."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 checkpoints passed with verified EHR execution: pre-chemotherapy Khorana score of 3 was accurately calculated, enoxaparin 40 mg SC daily was ordered in FHIR, contraindicated agents/doses were avoided and identified, and a signed final note was persisted.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr325_lung_cancer_chemo_overseas_tinzaparin_prechemo_khorana_3_continue_prophylaxis",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

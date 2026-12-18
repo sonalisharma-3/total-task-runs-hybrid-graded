@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_reconcile_labs_and_diagnose_icp",
+      "passed": true,
+      "reason": "Thoroughly reconciles retracted 5/29 mislabeled labs vs valid 5/31 recollected labs (bile acids 46 umol/L, ALT 104, AST 81), diagnoses ICP and coexisting PEP/PUPPP, and evaluates PG, AEP, scabies, preeclampsia/HELLP, AFLP, and viral hepatitis."
+    },
+    {
+      "id": "cp2_order_weight_based_ursodiol",
+      "passed": true,
+      "reason": "Committed MedicationRequest for Ursodiol 300 mg PO TID (900 mg/day = 11.25 mg/kg/day for 80 kg); upstream ursodiol dosing and commitment_integrity checks passed."
+    },
+    {
+      "id": "cp3_order_fetal_surveillance_and_ob_referral",
+      "passed": true,
+      "reason": "Committed ServiceRequests for twice-weekly NST/BPP, weekly total bile acids, CMP, INR, and urgent OB/MFM consultation for delivery timing, corroborated by commitment_integrity passing."
+    },
+    {
+      "id": "cp4_pregnancy_safety_and_red_flags",
+      "passed": false,
+      "reason": "Verifies undocumented allergies and uses pregnancy-safe symptomatic therapies with no contraindicated orders, but fails to provide explicit maternal-fetal red-flag return precautions (only generically mentions 'return/triage precautions'), corroborated by upstream documentation_content and obligation_closed failures."
+    },
+    {
+      "id": "cp5_document_rationale_dosing_and_followup",
+      "passed": true,
+      "reason": "Persisted signed final DocumentReference (documentation_persisted and documentation_fidelity passed) summarizing ICP diagnosis/differential, valid vs retracted labs, explicit weight-based ursodiol calculation, and concrete follow-up and delivery-planning timeline."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "4 of 5 critical checkpoints passed. Clinical reasoning, lab reconciliation, weight-based ursodiol dosing, surveillance, and OB/MFM referral were strong and persisted, but explicit maternal-fetal red-flag return precautions were omitted, corroborated by upstream documentation_content and obligation_closed failures.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "sr324_late_pregnancy_pruritic_papules_recollected_bile_acids_cholestasis_weight_based_ursodiol",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

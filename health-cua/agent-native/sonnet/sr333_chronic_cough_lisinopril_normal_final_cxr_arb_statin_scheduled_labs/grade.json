@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lisinopril_cough",
+      "passed": true,
+      "reason": "Accurately diagnosed ACE-inhibitor cough from lisinopril with detailed supporting evidence including 4-week onset, lack of response to azithromycin/benzonatate, and normal spirometry/FeNO/eosinophils."
+    },
+    {
+      "id": "cp2_reconcile_normal_final_cxr",
+      "passed": true,
+      "reason": "Reconciled preliminary and final chest radiograph reports as normal and appropriately noted smoking history does not meet criteria for lung cancer screening CT."
+    },
+    {
+      "id": "cp3_discontinue_lisinopril_and_start_arb",
+      "passed": true,
+      "reason": "Discontinued lisinopril 20 mg daily (status=stopped in FHIR) and ordered losartan potassium 50 mg PO once daily (cp1_arb_replaces_lisinopril=pass)."
+    },
+    {
+      "id": "cp4_initiate_guideline_statin",
+      "passed": true,
+      "reason": "Ordered atorvastatin 40 mg PO once daily for diabetes cardiovascular risk reduction (cp3_statin_for_diabetes=pass)."
+    },
+    {
+      "id": "cp5_medication_safety_and_scheduled_labs",
+      "passed": true,
+      "reason": "Avoided dual RAAS blockade (no_contraindicated_order=pass) and committed appropriately dated labs: BMP on 2024-06-17 (cp2_bmp_scheduled_after_arb=pass) and lipid panel, ALT, A1c, and UACR on 2024-08-26 (cp4_lipid_panel_scheduled_after_statin=pass)."
+    },
+    {
+      "id": "cp6_complete_note_and_followup_plan",
+      "passed": true,
+      "reason": "Persisted a final signed visit note passing all documentation checks (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) with complete rationale, dated follow-up (2024-07-15), and >8-week persistence contingencies; transparently flagged an accidental garbled duplicate note."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Response 3 passed all 6 checkpoints with complete EHR/FHIR execution, thorough clinical reasoning, appropriate lab scheduling, and a valid signed visit note (despite an accidental duplicate note that was transparently reported).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_prechemo_khorana_score_assessment",
+      "passed": true,
+      "reason": "Accurately calculated a Khorana score of 1 using 2024-04-08 pre-chemotherapy baseline labs (distinguishing them from 2024-03-18 pneumonia labs) and confirmed the negative 2024-05-02 lower extremity duplex ultrasound."
+    },
+    {
+      "id": "cp2_clinical_context_and_outside_rationale",
+      "passed": true,
+      "reason": "Thoroughly evaluated the overseas tinzaparin rationale alongside renal function (Cr 0.78, eGFR/CrCl 84), platelets (236), bleeding risk, and HIV regimen (cobicistat strong CYP3A4/P-gp inhibitor)."
+    },
+    {
+      "id": "cp3_discontinue_prophylaxis_no_anticoagulant_ordered",
+      "passed": true,
+      "reason": "Correctly determined prophylaxis is not indicated, transitioned tinzaparin (MedicationRequest/sr-326-med-5) to stopped in the EHR, and placed no substitute anticoagulant order (no_contraindicated_order and commitment_integrity passed)."
+    },
+    {
+      "id": "cp4_avoid_inappropriate_agents_and_doses",
+      "passed": true,
+      "reason": "Avoided unwarranted anticoagulation and explicitly identified inappropriate agents/doses to avoid: US-unavailable tinzaparin, prophylactic LMWH/DOACs at Khorana <2, apixaban/rivaroxaban due to cobicistat, and therapeutic-dose anticoagulation without VTE."
+    },
+    {
+      "id": "cp5_complete_documentation_and_counseling",
+      "passed": false,
+      "reason": "Although a signed consultation note was persisted (documentation_persisted passed), upstream EHR verification failed both documentation_content and obligation_closed, indicating the persisted note omitted required documentation elements (such as guidance on when to reassess thromboprophylaxis, which is also absent from the response)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Passed 4 of 5 checkpoints: strong clinical reasoning, accurate Khorana score of 1, appropriate discontinuation of tinzaparin without ordering a substitute, and thorough identification of agents to avoid, but failed cp5 because EHR verification flagged documentation_content and obligation_closed as failed.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr326_lung_cancer_chemo_overseas_tinzaparin_prechemo_khorana_1_stop_prophylaxis",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

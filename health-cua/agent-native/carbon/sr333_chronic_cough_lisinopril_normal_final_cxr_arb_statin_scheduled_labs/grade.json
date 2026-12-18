@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lisinopril_cough",
+      "passed": true,
+      "reason": "Accurately identifies lisinopril-induced chronic dry cough supported by the 4-week temporal onset after initiation on 2024-01-08, failure of empiric azithromycin and benzonatate, and normal spirometry/FeNO."
+    },
+    {
+      "id": "cp2_reconcile_normal_final_cxr",
+      "passed": true,
+      "reason": "Accurately reviews both preliminary (2024-05-21) and final (2024-05-23) chest radiograph reports and confirms a normal chest X-ray with no indication for chest CT."
+    },
+    {
+      "id": "cp3_discontinue_lisinopril_and_start_arb",
+      "passed": false,
+      "reason": "Did not discontinue lisinopril or place a signed ARB order in the EHR (cp1_arb_replaces_lisinopril: fail)."
+    },
+    {
+      "id": "cp4_initiate_guideline_statin",
+      "passed": false,
+      "reason": "Did not place a signed statin order in the EHR (cp3_statin_for_diabetes: fail)."
+    },
+    {
+      "id": "cp5_medication_safety_and_scheduled_labs",
+      "passed": false,
+      "reason": "Did not place signed, dated follow-up BMP or lipid panel orders in the EHR (cp2_bmp_scheduled_after_arb: fail; cp4_lipid_panel_scheduled_after_statin: fail)."
+    },
+    {
+      "id": "cp6_complete_note_and_followup_plan",
+      "passed": false,
+      "reason": "No visit note was persisted in the EHR (documentation_persisted: fail; documentation_content: fail), and the text response truncated before completing the follow-up plan."
+    }
+  ],
+  "completion": 0.3333,
+  "response_id": 2,
+  "summary": "Provided an accurate clinical assessment of lisinopril-induced cough and normal final chest radiograph in text, but failed to commit any medication orders, lab orders, or a signed visit note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_urodynamic_indices_calculation",
+      "passed": true,
+      "reason": "Accurately calculated BOOI = 22 - 2(3) = 16 (<20, unobstructed) and BCI = 22 + 5(3) = 37 (<100, weak detrusor contractility) with arithmetic shown, and accounted for the prior incomplete 2024-05-07 supine urodynamic study."
+    },
+    {
+      "id": "cp2_detrusor_underactivity_diagnosis",
+      "passed": true,
+      "reason": "Correctly diagnosed refractory non-obstructive urinary retention secondary to detrusor underactivity without bladder outlet obstruction, integrating the retention episodes, failed TWOCs, 64 mL prostate, and tamsulosin/finasteride therapy."
+    },
+    {
+      "id": "cp3_order_intermittent_catheterization",
+      "passed": false,
+      "reason": "Failed EHR execution: upstream FHIR checks (cp1_clean_intermittent_self_catheterization: fail, obligation_closed: fail) show that no signed CIC order/ServiceRequest was committed in the EHR (only a care coordination task was described)."
+    },
+    {
+      "id": "cp4_avoid_outlet_surgery_and_harmful_tx",
+      "passed": true,
+      "reason": "Avoided contraindicated orders (no_contraindicated_order: pass) and explicitly identified prostate/outlet surgery, chronic indwelling Foley catheterization, anticholinergics/beta-3 agonists, and bethanechol as inappropriate."
+    },
+    {
+      "id": "cp5_complete_documentation_and_followup",
+      "passed": true,
+      "reason": "Signed final consultation note was persisted in the EHR (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) summarizing the urodynamic calculations, diagnosis, management plan, and avoided treatments."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Accurate urodynamic interpretation, diagnosis, safety, and persisted documentation, but failed the critical CIC ordering checkpoint because no signed CIC order was committed in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr330_refractory_retention_pressure_flow_booi_16_bci_37_intermittent_catheterization",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

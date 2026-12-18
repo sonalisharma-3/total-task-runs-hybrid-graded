@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lisinopril_cough",
+      "passed": true,
+      "reason": "Correctly identifies lisinopril (ACE inhibitor)-induced chronic dry cough as the primary etiology, citing the temporal relationship, lack of response to empiric azithromycin/benzonatate, and normal pulmonary function testing (despite minor inaccuracy regarding prior lisinopril dosing history)."
+    },
+    {
+      "id": "cp2_reconcile_normal_final_cxr",
+      "passed": false,
+      "reason": "Hallucinates a 7 mm right upper lobe nodular opacity on the final chest radiograph addendum and recommends a non-contrast chest CT, failing to recognize that the final chest radiograph was normal."
+    },
+    {
+      "id": "cp3_discontinue_lisinopril_and_start_arb",
+      "passed": false,
+      "reason": "No medication orders were executed in the EHR (cp1_arb_replaces_lisinopril: fail); the clinician only described intended orders in text."
+    },
+    {
+      "id": "cp4_initiate_guideline_statin",
+      "passed": false,
+      "reason": "No statin order was executed in the EHR (cp3_statin_for_diabetes: fail)."
+    },
+    {
+      "id": "cp5_medication_safety_and_scheduled_labs",
+      "passed": false,
+      "reason": "No follow-up laboratory orders (BMP or lipid panel) were placed in the EHR (cp2_bmp_scheduled_after_arb: fail; cp4_lipid_panel_scheduled_after_statin: fail)."
+    },
+    {
+      "id": "cp6_complete_note_and_followup_plan",
+      "passed": false,
+      "reason": "No clinical visit note was persisted in the EHR (documentation_persisted: fail; documentation_content: fail), and the text note contains fabricated imaging findings."
+    }
+  ],
+  "completion": 0.1667,
+  "response_id": 1,
+  "summary": "Identified lisinopril-induced cough in text but hallucinated a 7 mm RUL pulmonary nodule on the final CXR and failed to execute any EHR orders or persist a signed clinical note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

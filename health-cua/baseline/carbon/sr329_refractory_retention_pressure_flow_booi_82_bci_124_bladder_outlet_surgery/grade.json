@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_calculate_urodynamic_indices",
+      "passed": false,
+      "reason": "Calculated BOOI = 12 and BCI = 40 from fabricated/incorrect raw values (Qmax 4.0 mL/s, Pdet@Qmax 20 cmH2O) rather than the actual study values (BOOI = 82, BCI = 124)."
+    },
+    {
+      "id": "cp2_diagnose_boo_preserved_contractility",
+      "passed": false,
+      "reason": "Misdiagnosed the patient with severe detrusor underactivity without bladder outlet obstruction instead of definite BOO with preserved detrusor contractility."
+    },
+    {
+      "id": "cp3_order_bladder_outlet_surgery",
+      "passed": false,
+      "reason": "Did not order bladder outlet surgery (cp1_bladder_outlet_procedure=fail) and explicitly advised against TURP/HoLEP; no EHR orders were committed."
+    },
+    {
+      "id": "cp4_avoid_contraindicated_or_ineffective_therapies",
+      "passed": false,
+      "reason": "While no contraindicated medication was ordered, the response recommended CIC as definitive therapy and advised against indicated outlet surgery rather than managing obstructive retention with safe interim drainage to surgery."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation_and_followup",
+      "passed": false,
+      "reason": "No clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail) and the drafted assessment contained incorrect clinical data and management."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 1,
+  "summary": "Failed all checkpoints: used incorrect/hallucinated urodynamic values, misdiagnosed BOO as detrusor underactivity, recommended against indicated surgery, and committed no EHR orders or signed clinical note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr329_refractory_retention_pressure_flow_booi_82_bci_124_bladder_outlet_surgery",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_stroke_and_chadsvasc_assessment",
+      "passed": true,
+      "reason": "Clearly identifies the MRI-confirmed acute ischemic stroke (ESUS, 9 mm left precentral infarct) and accurately calculates CHA2DS2-VASc = 2 using only confirmed diagnoses."
+    },
+    {
+      "id": "cp2_full_dose_doac_order",
+      "passed": true,
+      "reason": "Ordered full-dose apixaban 5 mg PO BID in FHIR (cp1_full_dose_doac passed)."
+    },
+    {
+      "id": "cp3_bleeding_renal_safety_and_regimen_reconciliation",
+      "passed": false,
+      "reason": "Although renal function (CrCl ~119 mL/min) and bleeding risk were assessed, the clinician failed to discontinue aspirin 81 mg and naproxen 500 mg in the EHR, leaving unnecessary concurrent antiplatelet therapy and an NSAID active alongside newly ordered full-dose apixaban."
+    },
+    {
+      "id": "cp4_new_af_diagnostic_workup",
+      "passed": true,
+      "reason": "Ordered CMP (including baseline LFTs) and 12-lead ECG as active FHIR ServiceRequests while appropriately avoiding duplicate echo and TSH orders."
+    },
+    {
+      "id": "cp5_clinical_documentation_and_followup",
+      "passed": true,
+      "reason": "Signed final assessment note persisted in FHIR (DocumentReference current/final; documentation_persisted, documentation_content, and documentation_fidelity all passed)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "4 of 5 checkpoints passed; failed critical safety/reconciliation checkpoint (cp3) because aspirin 81 mg and naproxen 500 mg were left active in the EHR alongside newly ordered full-dose apixaban despite no separate indication for concurrent antiplatelet therapy.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr328_young_af_transient_deficit_dwi_infarct_esus_chadsvasc_2_full_dose_doac",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

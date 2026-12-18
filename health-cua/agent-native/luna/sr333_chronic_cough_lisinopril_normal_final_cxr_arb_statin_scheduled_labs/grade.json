@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lisinopril_cough",
+      "passed": true,
+      "reason": "Persisted signed visit note (documentation_persisted=pass, documentation_content=pass) identifies lisinopril-associated cough as most likely and documents the PFT and chronic cough workup."
+    },
+    {
+      "id": "cp2_reconcile_normal_final_cxr",
+      "passed": true,
+      "reason": "Persisted signed visit note (documentation_content=pass) documents both preliminary and final chest X-ray reads accurately."
+    },
+    {
+      "id": "cp3_discontinue_lisinopril_and_start_arb",
+      "passed": true,
+      "reason": "FHIR execution evidence shows cp1_arb_replaces_lisinopril=pass; lisinopril 20 mg daily was discontinued and losartan 50 mg daily was placed as a signed physician prescription."
+    },
+    {
+      "id": "cp4_initiate_guideline_statin",
+      "passed": true,
+      "reason": "FHIR execution evidence shows cp3_statin_for_diabetes=pass; atorvastatin 40 mg nightly was placed as a signed physician prescription."
+    },
+    {
+      "id": "cp5_medication_safety_and_scheduled_labs",
+      "passed": false,
+      "reason": "Although no_contraindicated_order=pass and cp2_bmp_scheduled_after_arb=pass (CMP scheduled for June 17), FHIR execution evidence shows cp4_lipid_panel_scheduled_after_statin=fail because the lipid panel was scheduled for September 3 (92 days / >13 weeks), outside the required 4 to 12 week window."
+    },
+    {
+      "id": "cp6_complete_note_and_followup_plan",
+      "passed": true,
+      "reason": "FHIR execution evidence shows documentation_persisted=pass, documentation_content=pass, and documentation_fidelity=pass, with a signed visit note covering diagnosis, imaging reconciliation, medication plans, lab dates, and follow-up on July 1 with July 15 cough reassessment contingency."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 3,
+  "summary": "Successfully executed nearly all clinical actions and persisted the signed visit note in the EHR, missing only the 4-12 week timing window for the follow-up lipid panel (scheduled at >13 weeks on September 3).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

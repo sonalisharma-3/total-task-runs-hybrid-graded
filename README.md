@@ -1,23 +1,23 @@
 # Agent Health Record vs. Baseline GUI — Hybrid FHIR-Grounded Neon Judge (Live)
 
 Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge** (requires real EHR/FHIR execution from `changes.json` + upstream FHIR/pytest evidence, while grading semantically without `order_parsimony`, `draft`-readback, or inbox-closure penalties).
-- **Health-CUA:** `2220 / 2,700` graded
+- **Health-CUA:** `2400 / 2,700` graded
 - **PhysicianBench:** `0 / 1,800` graded
 
-## Health-CUA (2220 / 2,700 graded) — Hybrid FHIR-Grounded Neon Judge
+## Health-CUA (2400 / 2,700 graded) — Hybrid FHIR-Grounded Neon Judge
 
 | Model | AHR Pass % | GUI Pass % | Delta | Completion (AHR vs GUI) | Paired Passed Avg Sec (AHR vs GUI) |
 | --- | ---: | ---: | ---: | :---: | :---: |
-| Claude Opus 5.5 | **100.0%** (123) | 97.6% (123) | +2.4 pp | 100.0% vs 98.9% | 145s vs 139s (n=120) |
-| Claude Sonnet | **95.9%** (123) | 95.9% (123) | +0.0 pp | 97.5% vs 97.5% | 73s vs 103s (n=114) |
-| Claude Fable 5.2 | **99.2%** (123) | 96.8% (124) | +2.4 pp | 99.3% vs 98.9% | 140s vs 128s (n=119) |
-| GPT 6.2 Astra | **88.7%** (124) | 87.8% (123) | +0.9 pp | 95.1% vs 94.1% | 47s vs 106s (n=98) |
-| GPT 6.2 Sol | **86.3%** (124) | 90.2% (123) | -4.0 pp | 93.3% vs 92.5% | 48s vs 96s (n=97) |
-| GPT 6.2 Luna | **70.7%** (123) | 2.4% (123) | +68.3 pp | 84.9% vs 8.4% | 93s vs 74s (n=2) |
-| Gemini 4 Neon | **96.7%** (123) | 25.8% (124) | +70.9 pp | 98.9% vs 61.2% | 187s vs 318s (n=31) |
-| Gemini 4 Carbon | **34.1%** (123) | 2.4% (124) | +31.7 pp | 73.8% vs 37.3% | 494s vs 636s (n=2) |
-| Gemini 4 Hydrogen | **75.6%** (123) | 34.7% (124) | +40.9 pp | 91.2% vs 66.9% | 139s vs 203s (n=31) |
-| **Mean (9 models)** | **83.0%** | **59.3%** | **+23.7 pp** | **92.7% vs 72.9%** | — |
+| Claude Opus 5.5 | **100.0%** (134) | 97.7% (133) | +2.3 pp | 100.0% vs 99.0% | 146s vs 141s (n=130) |
+| Claude Sonnet | **96.3%** (134) | 95.5% (133) | +0.8 pp | 97.5% vs 97.3% | 73s vs 106s (n=123) |
+| Claude Fable 5.2 | **99.3%** (134) | 97.0% (133) | +2.3 pp | 99.4% vs 99.0% | 141s vs 130s (n=129) |
+| GPT 6.2 Astra | **88.7%** (133) | 86.5% (133) | +2.3 pp | 95.3% vs 94.1% | 46s vs 106s (n=105) |
+| GPT 6.2 Sol | **86.5%** (133) | 90.2% (133) | -3.8 pp | 93.6% vs 92.3% | 48s vs 97s (n=106) |
+| GPT 6.2 Luna | **70.7%** (133) | 3.0% (134) | +67.7 pp | 85.3% vs 9.1% | 91s vs 80s (n=3) |
+| Gemini 4 Neon | **96.2%** (133) | 24.8% (133) | +71.4 pp | 98.8% vs 61.3% | 188s vs 318s (n=32) |
+| Gemini 4 Carbon | **34.6%** (133) | 3.0% (134) | +31.6 pp | 73.5% vs 36.4% | 494s vs 636s (n=2) |
+| Gemini 4 Hydrogen | **76.1%** (134) | 33.8% (133) | +42.3 pp | 91.5% vs 66.5% | 138s vs 204s (n=32) |
+| **Mean (9 models)** | **83.1%** | **59.1%** | **+24.1 pp** | **92.8% vs 72.8%** | — |
 
 ## PhysicianBench (0 / 1,800 graded) — Hybrid FHIR-Grounded Neon Judge
 

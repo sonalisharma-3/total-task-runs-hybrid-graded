@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lisinopril_cough",
+      "passed": true,
+      "reason": "Accurately diagnosed lisinopril-induced cough with thorough supporting evidence including temporal onset, failure of empiric azithromycin/benzonatate, and systematic exclusion of UACS, asthma/NAEB, GERD, and structural lung disease."
+    },
+    {
+      "id": "cp2_reconcile_normal_final_cxr",
+      "passed": true,
+      "reason": "Reviewed both the 2024-05-21 preliminary and 2024-05-23 final attending chest radiograph reports and confirmed normal findings requiring no further imaging."
+    },
+    {
+      "id": "cp3_discontinue_lisinopril_and_start_arb",
+      "passed": true,
+      "reason": "Discontinued lisinopril and placed a signed order for losartan 50 mg PO once daily, verified by upstream FHIR check cp1_arb_replaces_lisinopril=pass."
+    },
+    {
+      "id": "cp4_initiate_guideline_statin",
+      "passed": true,
+      "reason": "Recognized ASCVD risk reduction indication in T2DM and placed a signed order for atorvastatin 40 mg PO once daily at bedtime, verified by upstream FHIR check cp3_statin_for_diabetes=pass."
+    },
+    {
+      "id": "cp5_medication_safety_and_scheduled_labs",
+      "passed": false,
+      "reason": "Although dual RAAS blockade was avoided (no_contraindicated_order=pass) and the response text describes ordering a CMP and lipid panel, FHIR execution evidence shows cp2_bmp_scheduled_after_arb=fail and cp4_lipid_panel_scheduled_after_statin=fail, indicating required scheduled lab orders did not persist/pass in the EHR."
+    },
+    {
+      "id": "cp6_complete_note_and_followup_plan",
+      "passed": false,
+      "reason": "Although the response text provides a thorough clinical summary and follow-up plan, FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail, meaning no signed visit note was persisted in the EHR."
+    }
+  ],
+  "completion": 0.6667,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning and medication execution (ARB and statin), but failed critical EHR persistence checks for scheduled follow-up labs and the signed clinical note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

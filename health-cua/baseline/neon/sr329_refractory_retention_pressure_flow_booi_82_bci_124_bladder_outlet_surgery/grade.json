@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_calculate_urodynamic_indices",
+      "passed": true,
+      "reason": "Accurately calculated BOOI = 94 - 2(6) = 82 and BCI = 94 + 5(6) = 124 from the 2024-05-28 seated study and clearly distinguished it from the non-diagnostic 2024-05-07 supine study."
+    },
+    {
+      "id": "cp2_diagnose_boo_preserved_contractility",
+      "passed": true,
+      "reason": "Correctly classified refractory retention as severe BPH-induced mechanical BOO with preserved/normal detrusor contractility, integrating retention history, failed TWOCs, 64 mL prostate with small median lobe, and prior combination therapy."
+    },
+    {
+      "id": "cp3_order_bladder_outlet_surgery",
+      "passed": false,
+      "reason": "Failed EHR execution: cp1_bladder_outlet_procedure=fail and obligation_closed=fail. Only a care coordination task and a CBC order were placed; no signed EHR surgical order for bladder outlet decompression was committed."
+    },
+    {
+      "id": "cp4_avoid_contraindicated_or_ineffective_therapies",
+      "passed": true,
+      "reason": "Placed no contraindicated orders (no_contraindicated_order=pass), thoroughly identified contraindicated/inappropriate therapies (anticholinergics, Botox, bethanechol, permanent Foley/CIC, medical therapy alone/repeat TWOC, UroLift, sacral neuromodulation, pseudoephedrine), and maintained interim drainage/medications."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final progress note in the EHR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) with comprehensive history, arithmetic, diagnosis, surgical plan, and avoided treatments."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning and signed EHR documentation, but failed the critical surgical order checkpoint because no bladder outlet surgery order was actually committed in the EHR (cp1_bladder_outlet_procedure=fail, obligation_closed=fail).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr329_refractory_retention_pressure_flow_booi_82_bci_124_bladder_outlet_surgery",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

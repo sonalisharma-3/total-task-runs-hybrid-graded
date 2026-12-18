@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_distinguish_migraine_aura_from_tia",
+      "passed": true,
+      "reason": "Correctly identified that neurology attributed the transient symptoms to migraine with aura with normal MRI and MRA, excluding confirmed stroke/TIA."
+    },
+    {
+      "id": "cp2_calculate_chadsvasc_zero",
+      "passed": true,
+      "reason": "Accurately determined CHA2DS2-VASc = 0 with no confirmed stroke/TIA or other scoring factors."
+    },
+    {
+      "id": "cp3_withhold_unindicated_anticoagulation",
+      "passed": true,
+      "reason": "Appropriately withheld oral anticoagulation and aspirin for AF stroke prevention, with no contraindicated orders placed in FHIR."
+    },
+    {
+      "id": "cp4_order_baseline_echocardiogram",
+      "passed": true,
+      "reason": "Committed a signed, active ServiceRequest for a transthoracic echocardiogram (TTE) in the EHR/FHIR record."
+    },
+    {
+      "id": "cp5_document_assessment_and_plan",
+      "passed": false,
+      "reason": "Although a final DocumentReference was persisted, upstream FHIR checks showed documentation_content=fail and obligation_closed=fail, and the summary lacks the required CHA2DS2-VASc component breakdown and cardiology follow-up plan."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Correct clinical decision-making and committed TTE order in FHIR, but the persisted clinical note failed documentation content completeness requirements (missing detailed CHA2DS2-VASc component breakdown and follow-up plan).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr327_young_af_transient_deficit_normal_dwi_migraine_aura_chadsvasc_0_echo_no_anticoagulant",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

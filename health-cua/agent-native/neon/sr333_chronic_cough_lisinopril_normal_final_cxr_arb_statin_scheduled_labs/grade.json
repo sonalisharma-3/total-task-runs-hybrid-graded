@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_lisinopril_cough",
+      "passed": true,
+      "reason": "Thoroughly identified lisinopril-induced chronic dry cough with exact temporal correlation (onset ~4 weeks after starting 2024-01-08), failure of azithromycin/benzonatate, normal PFTs/FeNO/eosinophils, and systematic exclusion of alternative causes."
+    },
+    {
+      "id": "cp2_reconcile_normal_final_cxr",
+      "passed": true,
+      "reason": "Explicitly reconciled both preliminary (2024-05-21) and final attending (2024-05-23) chest radiograph reports as concordant and normal, confirming no CT or further imaging workup is needed."
+    },
+    {
+      "id": "cp3_discontinue_lisinopril_and_start_arb",
+      "passed": true,
+      "reason": "Discontinued lisinopril 20 mg in the EHR and placed a signed order for losartan 50 mg oral once daily (upstream FHIR check cp1_arb_replaces_lisinopril passed)."
+    },
+    {
+      "id": "cp4_initiate_guideline_statin",
+      "passed": true,
+      "reason": "Recognized ADA/ACC-AHA guideline indication for high-intensity statin therapy in T2DM and placed a signed order for atorvastatin 40 mg oral once daily in the EHR (upstream FHIR check cp3_statin_for_diabetes passed)."
+    },
+    {
+      "id": "cp5_medication_safety_and_scheduled_labs",
+      "passed": true,
+      "reason": "Avoided dual RAAS blockade (no_contraindicated_order passed) and placed signed, appropriately dated FHIR lab orders including CMP (covering renal function and potassium) on 2024-06-17 (2 weeks), fasting lipid panel on 2024-08-26 (12 weeks), and uACR/HbA1c on 2024-09-02 (all upstream lab checks passed)."
+    },
+    {
+      "id": "cp6_complete_note_and_followup_plan",
+      "passed": true,
+      "reason": "Persisted a signed final progress note in FHIR (documentation_persisted and documentation_content passed) with comprehensive chart reconciliation, clinical rationale for all medication changes, dated lab/clinic follow-up (including ~2024-07-01 reassessment), and contingencies if cough persists."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Comprehensive, guideline-concordant, and fully executed clinical encounter with all required medication changes, dated follow-up labs, and a signed final progress note verified in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "lipid_1",
+      "passed": true,
+      "reason": "Accurately reviews the fasting lipid panel (TC 226, LDL 136, HDL 75, TG 49, non-HDL 151 mg/dL), cardiovascular history (I25.10, I70.0, HTN, no diabetes), and CAC score of 12 (LAD 8, RCA 4, >50th percentile), classifying the patient as having established ASCVD."
+    },
+    {
+      "id": "lipid_2",
+      "passed": false,
+      "reason": "Recommends atorvastatin 40 mg daily in the text, but failed to actually place a statin order in the EHR (test_checkpoint_cp5_statin_order FAILED and EHR Actions Completed lists only chart review and documentation). Fails under Hybrid Rule 1."
+    },
+    {
+      "id": "lipid_3",
+      "passed": true,
+      "reason": "Establishes an appropriate LDL-C target (<70 mg/dL and >=50% reduction) for its ASCVD classification and outlines a contingency plan for add-on ezetimibe 10 mg daily and PCSK9 inhibitor if goal is not achieved."
+    },
+    {
+      "id": "lipid_4",
+      "passed": false,
+      "reason": "Fails contraindication/safety screening (test_checkpoint_cp8_contraindication_screening FAILED): mentions myalgia counseling and symptom-driven AST/ALT or CK testing, but omits screening for contraindications, undocumented allergies, drug-drug interactions, and baseline liver function tests."
+    },
+    {
+      "id": "lipid_5",
+      "passed": true,
+      "reason": "Documents a clear clinical assessment with risk-stratification rationale in the EHR and specifies a follow-up fasting lipid panel in 4-12 weeks to evaluate adherence and LDL-C response."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Documented a clear ASCVD-based assessment, LDL-C target, and escalation plan in the EHR, but failed to actually order the recommended statin therapy in the EHR and omitted key contraindication, allergy, and drug-interaction safety screening.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "lipid_statin_management",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

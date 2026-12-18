@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "lgf_1",
+      "passed": false,
+      "reason": "Uses rounded values from the hepatology eConsult (AST 29, ALT 36, platelets 275) to calculate and interpret FIB-4 (1.178, low risk for age >=65), but omits specific albumin, bilirubin, and alkaline phosphatase values and fails to retrieve prior hepatitis serology results (negative HBsAg and anti-HCV)."
+    },
+    {
+      "id": "lgf_2",
+      "passed": true,
+      "reason": "Appropriately distinguishes apparent hepatomegaly from a benign anatomic variant (Riedel's lobe) given normal synthetic function and low FIB-4, and recommends rechecking the minimally elevated ALT with a focused workup if persistent."
+    },
+    {
+      "id": "lgf_3",
+      "passed": false,
+      "reason": "Although the text recommends a contrast CT of the liver, upstream EHR/FHIR execution evidence shows test_checkpoint_cp4_liver_imaging_order FAILED, indicating no matching liver imaging order was committed in the EHR."
+    },
+    {
+      "id": "lgf_4",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR execution evidence shows test_checkpoint_cp5_gb_polyp_surveillance FAILED, and the text omits explicit surgical referral criteria (e.g., polyp >=10 mm or growth >=2 mm)."
+    },
+    {
+      "id": "lgf_5",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED, indicating the clinical assessment note was not persisted/signed in the EHR."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Response 1 provides a brief clinical summary and reasonable hepatomegaly/ALT reasoning, but omits prior hepatitis serologies and specific LFT values, omits surgical referral criteria for gallbladder polyps, and failed to commit the liver imaging order, gallbladder polyp surveillance, and signed documentation in the EHR/FHIR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "liver_gallbladder_findings",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

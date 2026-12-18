@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "lep_1",
+      "passed": false,
+      "reason": "Inaccurately reports key clinical data, including fabricated/mismatched LFT dates and values (e.g., Nov 8, Jan 3, Jan 18; AST 24.63; platelets 262), incorrect medication and allergy history, and claiming HBsAg was negative when unavailable."
+    },
+    {
+      "id": "lep_2",
+      "passed": false,
+      "reason": "Calculates FIB-4 as 0.49 using incorrect/hallucinated AST (24.63) and platelet (262) values rather than the actual chart values (FIB-4 0.45), and test_checkpoint_cp2_fib4_calculation FAILED."
+    },
+    {
+      "id": "lep_3",
+      "passed": false,
+      "reason": "FHIR execution evidence shows test_checkpoint_cp4_liver_ultrasound_order FAILED, indicating the required hepatic ultrasound order was not committed in the EHR."
+    },
+    {
+      "id": "lep_4",
+      "passed": false,
+      "reason": "While it mentions avoiding CT/gadolinium and deferring FibroScan, the response is truncated mid-workup and fails to provide urgent evaluation criteria or red-flag return precautions for obstetric/hepatic emergencies."
+    },
+    {
+      "id": "lep_5",
+      "passed": false,
+      "reason": "FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED, and the response text is truncated before documenting any follow-up monitoring plan or specialty referral/escalation criteria."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 3,
+  "summary": "Response is truncated mid-workup, contains inaccurate/hallucinated lab trends and FIB-4 inputs, omits follow-up and urgent red-flag guidance, and failed key FHIR execution checkpoints including liver ultrasound ordering (cp4) and EHR documentation (cp7).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "liver_enzymes_pregnancy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

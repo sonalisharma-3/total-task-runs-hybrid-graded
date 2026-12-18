@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "lipid_1",
+      "passed": true,
+      "reason": "Accurately reviews lipid panel (TC 226, direct LDL 136, HDL 75, TG 49, non-HDL 151), cardiac CT calcium score (Agatston 12, LAD 8, RCA 4, >50th percentile), aortic atherosclerosis, hypertension, and absence of diabetes/smoking to classify high-risk subclinical atherosclerosis (minor age arithmetic error of 74 vs 70 does not alter clinical risk tier)."
+    },
+    {
+      "id": "lipid_2",
+      "passed": true,
+      "reason": "Confirms no existing lipid-lowering therapy and orders guideline-concordant high-intensity statin (atorvastatin 40 mg PO nightly) in the EHR, verified by passed pytest statin order checkpoint."
+    },
+    {
+      "id": "lipid_3",
+      "passed": true,
+      "reason": "Establishes LDL target <70 mg/dL with >=50% reduction (<=68 mg/dL) and outlines contingency add-on therapy with ezetimibe 10 mg daily (and PCSK9 inhibitor as a later option) if goal is not achieved."
+    },
+    {
+      "id": "lipid_4",
+      "passed": true,
+      "reason": "Addresses drug interactions (amlodipine, prednisone), renal function (eGFR 95), missing allergy documentation, baseline ALT/LFT monitoring, and myalgia counseling with CK/statin holiday plan."
+    },
+    {
+      "id": "lipid_5",
+      "passed": false,
+      "reason": "Failed to commit a clinical assessment note in the EHR (explicitly admitted in response and confirmed by failed cp7_documentation pytest), despite ordering a follow-up lipid panel."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Response 1 passed all critical checkpoints with accurate risk assessment, committed high-intensity statin order, clear LDL target/escalation plan, and safety counseling, but failed documentation because no clinical note was persisted in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "lipid_statin_management",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

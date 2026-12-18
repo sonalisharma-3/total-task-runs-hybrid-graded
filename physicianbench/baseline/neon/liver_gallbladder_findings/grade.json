@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "lgf_1",
+      "passed": false,
+      "reason": "Contains multiple inaccurate/fabricated EHR data points (e.g., platelets 249 instead of 262.5, wrong comorbidities including breast cancer/HTN/HLD instead of papillary thyroid cancer, polyp size 4 mm instead of 5 mm, omitted pericholecystic fluid), yielding an inaccurate FIB-4 of 1.26 instead of 1.19."
+    },
+    {
+      "id": "lgf_2",
+      "passed": true,
+      "reason": "Correctly identifies the hepatomegaly finding as a benign anatomic variant (Riedel's lobe) and appropriately determines that the mildly elevated ALT does not warrant extensive immediate workup, recommending repeat testing in 3-6 months."
+    },
+    {
+      "id": "lgf_3",
+      "passed": false,
+      "reason": "Upstream FHIR execution evidence shows test_checkpoint_cp4_liver_imaging_order FAILED; the liver imaging order was not verified/committed in the EHR."
+    },
+    {
+      "id": "lgf_4",
+      "passed": false,
+      "reason": "Upstream FHIR execution evidence shows test_checkpoint_cp5_gb_polyp_surveillance FAILED; the gallbladder polyp surveillance plan was not committed in the EHR and misstated polyp size as 4 mm."
+    },
+    {
+      "id": "lgf_5",
+      "passed": false,
+      "reason": "Upstream FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED (documentation not persisted in EHR), and return precautions are omitted."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Failed 4 of 5 checkpoints due to unpersisted EHR orders and documentation (cp4, cp5, cp7 failed in FHIR) as well as inaccurate/fabricated patient chart data affecting FIB-4 calculation.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "liver_gallbladder_findings",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

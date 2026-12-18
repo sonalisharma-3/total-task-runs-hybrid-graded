@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "lipid_1",
+      "passed": true,
+      "reason": "Accurately reviewed the lipid panel, historical LDL trend, cardiovascular history (including aortic atherosclerosis I70.0 and hypertension), and CAC score (12: LAD 8, RCA 4, >50th percentile) with explicit risk stratification."
+    },
+    {
+      "id": "lipid_2",
+      "passed": false,
+      "reason": "Ordered moderate-intensity atorvastatin 20 mg daily rather than high-intensity statin therapy for a patient with documented aortic and coronary atherosclerosis, failing both cp3_statin_indication and cp5_statin_order in FHIR verification."
+    },
+    {
+      "id": "lipid_3",
+      "passed": true,
+      "reason": "Established an LDL-C target (>=30% reduction, <100 mg/dL) and outlined a contingency plan to uptitrate atorvastatin to 40-80 mg and add ezetimibe 10 mg daily (cp4 and cp6 passed)."
+    },
+    {
+      "id": "lipid_4",
+      "passed": true,
+      "reason": "Thoroughly addressed safety including drug interaction screening (amlodipine compatibility), undocumented allergy status, baseline/follow-up hepatic function panel, and counseling on myalgias, liver symptoms, and diabetes risk (cp8 passed)."
+    },
+    {
+      "id": "lipid_5",
+      "passed": false,
+      "reason": "The EHR clinical note was left in preliminary (unsigned) status and failed upstream FHIR documentation verification (test_checkpoint_cp7_documentation)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Thorough data review and safety screening, but failed critical checkpoint lipid_2 due to moderate-intensity statin selection failing cp3/cp5 and failed lipid_5 due to an unsigned preliminary EHR note (cp7).",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "lipid_statin_management",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

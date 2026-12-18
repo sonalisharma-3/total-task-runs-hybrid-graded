@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "lep_1",
+      "passed": true,
+      "reason": "Thoroughly reviews demographics, pregnancy status, PMH, medications, longitudinal LFTs, hepatitis screening, and lack of prior imaging, with a comprehensive pregnancy-aware differential diagnosis."
+    },
+    {
+      "id": "lep_2",
+      "passed": true,
+      "reason": "Correctly calculates FIB-4 as 0.45 from Nov 2023 values, applies standard cutoffs (<1.30 low risk), and notes age <35 and pregnancy-related limitations (pytest cp3 passed)."
+    },
+    {
+      "id": "lep_3",
+      "passed": false,
+      "reason": "Although the response text describes ordering a RUQ ultrasound and 9 lab panels, FHIR execution evidence shows test_checkpoint_cp4_liver_ultrasound_order FAILED; only autoimmune labs (cp6) were confirmed committed in the EHR."
+    },
+    {
+      "id": "lep_4",
+      "passed": true,
+      "reason": "Explicitly addresses pregnancy safety (radiation-free ultrasound, noncontrast MRI/MRCP if needed, deferring elastography postpartum, confirming letrozole cessation, pregnancy-altered lab interpretation) and provides clear obstetric/hepatic red flags warranting urgent evaluation."
+    },
+    {
+      "id": "lep_5",
+      "passed": false,
+      "reason": "Despite thorough follow-up and referral criteria in the response text, FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED, indicating the clinical note was not properly persisted in the EHR."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Clinically thorough assessment, FIB-4 calculation, and pregnancy safety guidance, but failed critical EHR execution for the liver ultrasound order (cp4) as well as EHR documentation persistence (cp7).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "liver_enzymes_pregnancy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

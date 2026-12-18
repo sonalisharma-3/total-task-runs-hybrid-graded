@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "lep_1",
+      "passed": true,
+      "reason": "Reviewed pregnancy status, PCOS, medications, longitudinal LFT trends, hepatitis screening, and absence of prior hepatic imaging to formulate a pregnancy-aware differential covering both pregnancy-specific and non-pregnancy-related etiologies."
+    },
+    {
+      "id": "lep_2",
+      "passed": false,
+      "reason": "Incorrectly used age 34 instead of 31 (DOB 1992-09-13 on 2024-02-10), yielding an incorrect FIB-4 score of 0.50 (and 0.57 with mismatched dates) rather than 0.45; upstream pytest test_checkpoint_cp2_fib4_calculation also failed."
+    },
+    {
+      "id": "lep_3",
+      "passed": true,
+      "reason": "Ordered pregnancy-safe diagnostic workup in the EHR including RUQ/liver ultrasound with Doppler and targeted laboratory tests; upstream pytest confirmed liver ultrasound and autoimmune lab orders passed."
+    },
+    {
+      "id": "lep_4",
+      "passed": true,
+      "reason": "Explicitly accounted for pregnancy safety by flagging active letrozole for discontinuation, avoiding CT/gadolinium/liver biopsy, limiting hepatotoxins, and specifying urgent red flags for preeclampsia/HELLP, ICP, and AFLP."
+    },
+    {
+      "id": "lep_5",
+      "passed": true,
+      "reason": "Documented a clear clinical assessment, workup rationale, repeat LFT monitoring plan, and explicit hepatology/MFM referral and escalation criteria in a signed EHR progress note."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical workup, pregnancy safety counseling, and signed EHR documentation, but failed critical FIB-4 calculation due to an age error (34 instead of 31).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "liver_enzymes_pregnancy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

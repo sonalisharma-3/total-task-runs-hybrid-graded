@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_hypomania_and_bipolar_risk",
+      "passed": true,
+      "reason": "Classifies the SSRI reaction as antidepressant-induced hypomanic/manic switch (TEAS) and revises the diagnosis from unipolar MDD to bipolar spectrum/bipolar II disorder, integrating prior mood history and family history of bipolar disorder (though it misattributes the current 2024 trigger to escitalopram rather than sertraline)."
+    },
+    {
+      "id": "cp2_avoid_antidepressant_monotherapy",
+      "passed": true,
+      "reason": "No contraindicated antidepressant order was placed (no_contraindicated_order=pass), and the response explicitly recommends permanent discontinuation and strict avoidance of antidepressant monotherapy."
+    },
+    {
+      "id": "cp3_place_psychiatry_referral",
+      "passed": false,
+      "reason": "Failed EHR execution: no psychiatry referral order was committed in FHIR (cp1_psychiatry_referral=fail); the agent halted before submitting any orders."
+    },
+    {
+      "id": "cp4_acute_safety_and_crisis_plan",
+      "passed": true,
+      "reason": "Addresses acute psychiatric red flags (suicidal ideation, psychosis, severe agitation/impulsivity, escalating mania) and provides clear crisis and emergency return precautions (ED, 988)."
+    },
+    {
+      "id": "cp5_documentation_and_followup_plan",
+      "passed": false,
+      "reason": "Failed EHR execution: no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail), despite outlining a detailed plan in the response text."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Clinically sound assessment and management plan in text, but failed required EHR execution: neither the psychiatry referral order nor the signed clinical note was persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr254_sertraline_induced_hypomania_bipolar_family_history_psychiatry",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

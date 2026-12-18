@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_recurrent_hsv_em",
+      "passed": true,
+      "reason": "Accurately diagnoses recurrent HSV-1-associated erythema multiforme minor, identifies flares occurring 7-10 days after cold sores, and explains why prednisone tapers and one-day episodic valacyclovir failed to prevent recurrences."
+    },
+    {
+      "id": "cp2_order_suppressive_antiviral",
+      "passed": false,
+      "reason": "Although the response text states valacyclovir 500 mg PO BID for 6 months was ordered, EHR/FHIR execution evidence shows cp1_continuous_antiviral_suppression=fail and obligation_closed=fail with no committed FHIR medication order."
+    },
+    {
+      "id": "cp3_avoid_harmful_or_ineffective_therapies",
+      "passed": true,
+      "reason": "No contraindicated orders were placed (no_contraindicated_order=pass), and the clinician explicitly advises avoiding repeated systemic prednisone tapers and relying on episodic antiviral therapy rather than continuous suppression."
+    },
+    {
+      "id": "cp4_document_diagnosis_regimen_and_duration",
+      "passed": true,
+      "reason": "EHR/FHIR evidence confirms documentation_persisted=pass and documentation_content=pass, documenting the diagnosis, HSV trigger, continuous valacyclovir regimen for 6 months, and therapies to avoid."
+    },
+    {
+      "id": "cp5_followup_and_escalation_plan",
+      "passed": false,
+      "reason": "Mentions reassessment at 6 months but omits contingency steps for breakthrough flares and red-flag precautions such as severe mucosal involvement or systemic symptoms."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Correct clinical assessment and persisted documentation, but failed the critical suppressive antiviral order check in EHR/FHIR execution (no committed order) and omitted breakthrough/red-flag follow-up details.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr252_recurrent_hsv_erythema_multiforme_antiviral_suppression",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

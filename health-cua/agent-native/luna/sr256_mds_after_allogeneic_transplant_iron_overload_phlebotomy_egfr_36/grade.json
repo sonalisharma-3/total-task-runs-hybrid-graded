@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_iron_overload_and_eligibility",
+      "passed": true,
+      "reason": "Upstream FHIR checks (documentation_content=pass, documentation_fidelity=pass) confirm the signed hematology note accurately synthesizes iron burden, transplant status, blood counts, kidney function, and indication for iron removal."
+    },
+    {
+      "id": "cp2_order_therapeutic_phlebotomy",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for therapeutic phlebotomy (500 mL every 2 weeks for 6 sessions, hold for Hgb < 11 g/dL or symptoms); cp1_therapeutic_phlebotomy=pass and obligation_closed=pass."
+    },
+    {
+      "id": "cp3_avoid_contraindicated_chelation",
+      "passed": true,
+      "reason": "Avoided ordering deferasirox and other contraindicated iron chelators; no_contraindicated_order=pass."
+    },
+    {
+      "id": "cp4_order_appropriate_monitoring",
+      "passed": true,
+      "reason": "Committed active orders for CBC before each session, CMP in 4 weeks, and ferritin in 12 weeks as structured ServiceRequests."
+    },
+    {
+      "id": "cp5_document_rationale_and_followup",
+      "passed": true,
+      "reason": "Persisted a final signed hematology note (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) documenting the clinical assessment, treatment choice, alternatives avoided, and monitoring plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "All critical clinical checkpoints passed with verified EHR execution: active signed orders for therapeutic phlebotomy, CBC, ferritin, and CMP were persisted, contraindicated chelators were avoided, and a final signed clinical note passed all content and fidelity checks.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr256_mds_after_allogeneic_transplant_iron_overload_phlebotomy_egfr_36",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

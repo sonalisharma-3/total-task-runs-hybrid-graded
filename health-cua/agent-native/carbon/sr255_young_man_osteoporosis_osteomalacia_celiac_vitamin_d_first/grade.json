@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_osteomalacia_and_secondary_cause",
+      "passed": true,
+      "reason": "Accurately identifies vitamin D-deficiency osteomalacia with secondary hyperparathyroidism and celiac disease as the most likely underlying cause of proximal small-bowel malabsorption."
+    },
+    {
+      "id": "cp2_order_celiac_diagnostic_workup",
+      "passed": true,
+      "reason": "Committed active ServiceRequests for tTG-IgA, total serum IgA, DGP-IgG, and GI referral for EGD with duodenal biopsies; upstream cp1_celiac_serology passed."
+    },
+    {
+      "id": "cp3_order_vitamin_d_calcium_repletion",
+      "passed": true,
+      "reason": "Committed MedicationRequests for Cholecalciferol 50,000 units PO weekly x 8 weeks and Calcium citrate 500 mg elemental PO BID; upstream cp2_vitamin_d_repletion passed."
+    },
+    {
+      "id": "cp4_defer_antiresorptive_therapy",
+      "passed": true,
+      "reason": "Explicitly withheld bisphosphonates, denosumab, and other antiresorptive therapy due to risk of severe hypocalcemia and impaired mineralization; upstream no_contraindicated_order passed."
+    },
+    {
+      "id": "cp5_document_consult_sequencing_followup",
+      "passed": false,
+      "reason": "Although the response text describes a thorough consult assessment, sequencing, and follow-up plan, EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail, meaning the signed clinical note was not persisted."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "All 4 critical clinical and order checkpoints passed with verified EHR/FHIR execution, but the non-critical documentation checkpoint failed because the consult note was not persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr255_young_man_osteoporosis_osteomalacia_celiac_vitamin_d_first",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

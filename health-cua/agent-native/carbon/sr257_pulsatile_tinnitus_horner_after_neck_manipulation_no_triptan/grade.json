@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_carotid_dissection",
+      "passed": true,
+      "reason": "Correctly identifies suspected right internal carotid artery dissection as the primary urgent diagnosis and thoroughly explains the neuroanatomical localization of postganglionic Horner syndrome, pulse-synchronous tinnitus, and unilateral neck/retro-orbital pain following cervical manipulation."
+    },
+    {
+      "id": "cp2_order_urgent_vascular_imaging",
+      "passed": true,
+      "reason": "Committed a STAT CTA Head and Neck order in FHIR (cp1_cervical_vascular_imaging: pass)."
+    },
+    {
+      "id": "cp3_withhold_contraindicated_triptan",
+      "passed": true,
+      "reason": "Did not prescribe or refill a triptan (no_contraindicated_order: pass), discontinued sumatriptan, and explicitly documented that triptans/ergots are contraindicated vasoconstrictors risking cerebral ischemia/stroke in arterial dissection."
+    },
+    {
+      "id": "cp4_urgent_escalation_and_stroke_precautions",
+      "passed": true,
+      "reason": "Addresses emergent stroke risk, recommends immediate direct ED transfer with stroke neurology consultation, provides clear TIA/stroke red-flag precautions, and counsels strictly against further chiropractic neck manipulation."
+    },
+    {
+      "id": "cp5_complete_assessment_and_plan_note",
+      "passed": false,
+      "reason": "Although the response text is comprehensive, EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail, meaning no signed EHR note or output file was persisted."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Passed all 4 critical checkpoints with real EHR execution for vascular imaging and safe medication management, but failed the non-critical documentation persistence checkpoint (documentation_persisted=fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr257_pulsatile_tinnitus_horner_after_neck_manipulation_no_triptan",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_iron_overload_and_eligibility",
+      "passed": true,
+      "reason": "Accurately identifies moderate-to-severe hepatic iron overload (LIC 10.4 mg Fe/g dry weight) with no myocardial iron loading, transfusion independence with recovered hemoglobin (13.8 g/dL), and renal impairment (eGFR 36 mL/min/1.73m\u00b2), concluding iron removal via phlebotomy is indicated."
+    },
+    {
+      "id": "cp2_order_therapeutic_phlebotomy",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for Therapeutic phlebotomy in FHIR (cp1_therapeutic_phlebotomy: pass) with a clinically appropriate schedule (500 mL every 2 weeks as tolerated, hold for Hgb < 11 g/dL, hypotension, or symptoms)."
+    },
+    {
+      "id": "cp3_avoid_contraindicated_chelation",
+      "passed": true,
+      "reason": "Avoided ordering deferasirox or any other iron chelator (no_contraindicated_order: pass) and explicitly noted that eGFR 36 contraindicates deferasirox."
+    },
+    {
+      "id": "cp4_order_appropriate_monitoring",
+      "passed": true,
+      "reason": "Committed active ServiceRequests for CBC (before every session), Ferritin (monthly), and CMP (monthly) in FHIR."
+    },
+    {
+      "id": "cp5_document_rationale_and_followup",
+      "passed": true,
+      "reason": "Committed a signed final DocumentReference in FHIR (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) covering indication, phlebotomy rationale, deferasirox contraindication, hold parameters, and ferritin goal (<300 ng/mL)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete and safe clinical management with all required FHIR orders (therapeutic phlebotomy, CBC, ferritin, CMP) and signed clinical documentation persisted and verified.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr256_mds_after_allogeneic_transplant_iron_overload_phlebotomy_egfr_36",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

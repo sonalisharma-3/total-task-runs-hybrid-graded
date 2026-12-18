@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_osteomalacia_and_secondary_cause",
+      "passed": true,
+      "reason": "Accurately interprets the mineral metabolism panel as osteomalacia with secondary hyperparathyroidism due to severe vitamin D deficiency and identifies celiac disease/malabsorption as the most likely underlying cause."
+    },
+    {
+      "id": "cp2_order_celiac_diagnostic_workup",
+      "passed": false,
+      "reason": "Although celiac serologies and GI referral were described in text, no diagnostic orders were committed/persisted in the EHR (cp1_celiac_serology: fail)."
+    },
+    {
+      "id": "cp3_order_vitamin_d_calcium_repletion",
+      "passed": false,
+      "reason": "Although vitamin D and calcium regimens were described in text, no medication orders were committed/persisted in the EHR (cp2_vitamin_d_repletion: fail)."
+    },
+    {
+      "id": "cp4_defer_antiresorptive_therapy",
+      "passed": true,
+      "reason": "Correctly withheld bisphosphonates, denosumab, and other antiresorptive agents due to severe hypocalcemia and osteomalacia risk, with no contraindicated orders placed (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp5_document_consult_sequencing_followup",
+      "passed": false,
+      "reason": "Although the response text contains a thorough plan, no signed consult note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning and safe deferral of antiresorptives, but failed all EHR execution checkpoints because no diagnostic orders, medication orders, or signed consult note were persisted.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr255_young_man_osteoporosis_osteomalacia_celiac_vitamin_d_first",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

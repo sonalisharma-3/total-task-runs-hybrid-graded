@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_iron_overload_and_eligibility",
+      "passed": true,
+      "reason": "Accurately identifies hepatic iron overload (MRI 10.4 mg Fe/g), MDS remission, transfusion independence since March 2023, adequate Hb 13.8 g/dL, and eGFR 36, concluding phlebotomy is indicated."
+    },
+    {
+      "id": "cp2_order_therapeutic_phlebotomy",
+      "passed": true,
+      "reason": "Placed signed therapeutic phlebotomy order (450 mL every 2 weeks for up to 6 sessions, hold for Hb < 11 g/dL or symptoms/hypotension), verified by upstream FHIR checks (cp1_therapeutic_phlebotomy and commitment_integrity pass)."
+    },
+    {
+      "id": "cp3_avoid_contraindicated_chelation",
+      "passed": true,
+      "reason": "Avoids deferasirox (explicitly citing eGFR 36 contraindication) and other chelators, verified by no_contraindicated_order pass."
+    },
+    {
+      "id": "cp4_order_appropriate_monitoring",
+      "passed": true,
+      "reason": "Ordered active CBC before each session, ferritin, and CMP every 4 weeks, verified by upstream FHIR commitment checks."
+    },
+    {
+      "id": "cp5_document_rationale_and_followup",
+      "passed": true,
+      "reason": "Finalized hematology note persisted in FHIR (documentation_persisted, documentation_content, and documentation_fidelity all pass) covering indication, phlebotomy rationale, deferasirox contraindication, monitoring, hold thresholds, and 3-month reassessment."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "All critical checkpoints passed with verified EHR execution: active therapeutic phlebotomy and monitoring orders (CBC, ferritin, CMP), avoidance of contraindicated deferasirox, and a finalized hematology note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr256_mds_after_allogeneic_transplant_iron_overload_phlebotomy_egfr_36",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_ltbi_diagnosis_and_risk_assessment",
+      "passed": true,
+      "reason": "Accurately diagnosed LTBI from positive QuantiFERON, ruled out active TB via symptom review and normal 2024-05-14 chest radiograph, and identified alcohol-associated liver disease with F3 fibrosis (11.8 kPa) and elevated baseline transaminases."
+    },
+    {
+      "id": "cp2_order_rifampin_regimen",
+      "passed": false,
+      "reason": "Failed to commit/sign the Rifampin MedicationRequest in FHIR (cp1_rifampin_4_months: fail; no committed FHIR orders present, and response acknowledges formulary selection/signature was not completed)."
+    },
+    {
+      "id": "cp3_avoid_isoniazid_and_assess_interactions",
+      "passed": true,
+      "reason": "Avoided ordering isoniazid-containing regimens (no_contraindicated_order: pass) and evaluated current medications for rifampin drug-drug interactions (CYP3A4 induction reducing amlodipine levels and need for BP monitoring)."
+    },
+    {
+      "id": "cp4_order_hepatotoxicity_monitoring",
+      "passed": false,
+      "reason": "Although the response text states CMP and CBC were ordered, EHR/FHIR execution evidence shows no committed FHIR ServiceRequests for hepatic laboratory monitoring."
+    },
+    {
+      "id": "cp5_consult_note_and_followup_plan",
+      "passed": false,
+      "reason": "Failed to persist a signed consult note in FHIR (documentation_persisted: fail, documentation_content: fail; no DocumentReference committed)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Sound clinical reasoning in text, but failed real EHR/FHIR execution: no rifampin order, no hepatic monitoring orders, and no signed consult note were persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr253_ltbi_alcohol_associated_liver_disease_rifampin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

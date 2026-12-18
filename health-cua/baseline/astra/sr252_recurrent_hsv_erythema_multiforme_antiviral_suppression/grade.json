@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_recurrent_hsv_em",
+      "passed": true,
+      "reason": "Accurately diagnoses recurrent HSV-1-associated erythema multiforme minor based on acral target lesions 7-10 days after cold sores and explains why prednisone tapers and one-day episodic valacyclovir failed."
+    },
+    {
+      "id": "cp2_order_suppressive_antiviral",
+      "passed": true,
+      "reason": "Committed FHIR MedicationRequest for continuous oral acyclovir 400 mg PO BID for 6 months (cp1_continuous_antiviral_suppression=pass, obligation_closed=pass)."
+    },
+    {
+      "id": "cp3_avoid_harmful_or_ineffective_therapies",
+      "passed": true,
+      "reason": "No contraindicated orders placed (no_contraindicated_order=pass), and explicitly recommends avoiding repeated systemic steroid tapers and episodic-only antiviral treatment."
+    },
+    {
+      "id": "cp4_document_diagnosis_regimen_and_duration",
+      "passed": true,
+      "reason": "Committed final DocumentReference in EHR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) documenting diagnosis, HSV trigger, 6-month continuous acyclovir regimen, and therapies to avoid."
+    },
+    {
+      "id": "cp5_followup_and_escalation_plan",
+      "passed": false,
+      "reason": "Mentions reassessment at 6 months but does not include contingency steps for breakthrough flares or red-flag precautions for severe mucosal involvement or systemic symptoms."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Passed all critical checkpoints with verified EHR/FHIR execution for both the continuous suppressive acyclovir order and signed final consultation note; only missed the non-critical breakthrough/red-flag follow-up details.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr252_recurrent_hsv_erythema_multiforme_antiviral_suppression",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

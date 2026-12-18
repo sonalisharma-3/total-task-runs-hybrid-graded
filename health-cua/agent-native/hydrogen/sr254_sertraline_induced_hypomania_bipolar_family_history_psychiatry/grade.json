@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_hypomania_and_bipolar_risk",
+      "passed": true,
+      "reason": "Accurately classifies the sertraline reaction as antidepressant-induced hypomania/mania (SSRI-induced mood switch), integrates the timeline, prior mood history, and family history of Bipolar I and suicide, and updates the problem list to Bipolar disorder, unspecified (F31.9)."
+    },
+    {
+      "id": "cp2_avoid_antidepressant_monotherapy",
+      "passed": true,
+      "reason": "Maintains discontinuation of sertraline (recorded as high-criticality intolerance), explicitly contraindicates unopposed antidepressant monotherapy, and orders quetiapine with no contraindicated antidepressant orders in FHIR."
+    },
+    {
+      "id": "cp3_place_psychiatry_referral",
+      "passed": true,
+      "reason": "Committed an active signed Psychiatry / Behavioral Health referral (ServiceRequest) in FHIR for urgent specialist evaluation."
+    },
+    {
+      "id": "cp4_acute_safety_and_crisis_plan",
+      "passed": false,
+      "reason": "Notes that the patient denied SI and hallucinations during the prior evening's call, but fails to document or provide any acute crisis plan or emergency return precautions (e.g., ED/988 triggers for escalating mania, psychosis, or suicidality)."
+    },
+    {
+      "id": "cp5_documentation_and_followup_plan",
+      "passed": true,
+      "reason": "Persisted a signed final clinical note in FHIR summarizing the reaction, timeline, revised diagnosis, rationale against antidepressant monotherapy, psychiatry referral, and booked a 1-week PCP follow-up appointment."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, safe medication management, and complete EHR execution (psychiatry referral, baseline labs, quetiapine, signed note, and 1-week follow-up appointment), but omits explicit crisis and emergency return precautions from the safety plan.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr254_sertraline_induced_hypomania_bipolar_family_history_psychiatry",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

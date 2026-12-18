@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_hypomania_and_bipolar_risk",
+      "passed": true,
+      "reason": "Accurately classifies the reaction as sertraline-induced hypomania (antidepressant-induced mood switch) and revises the diagnosis from unipolar MDD to suspected bipolar spectrum disorder, integrating the 4-5 week timeline, 6-day symptom course, prior depression, and family history of Bipolar I and suicide."
+    },
+    {
+      "id": "cp2_avoid_antidepressant_monotherapy",
+      "passed": true,
+      "reason": "Maintains sertraline discontinuation and explicitly avoids starting any unopposed antidepressant monotherapy; FHIR check no_contraindicated_order passed."
+    },
+    {
+      "id": "cp3_place_psychiatry_referral",
+      "passed": false,
+      "reason": "Upstream FHIR execution evidence shows cp1_psychiatry_referral=fail and obligation_closed=fail; although the text mentions a care coordination task for Psychiatry, no signed psychiatry referral order was committed in the EHR."
+    },
+    {
+      "id": "cp4_acute_safety_and_crisis_plan",
+      "passed": true,
+      "reason": "Addresses acute psychiatric red flags (SI, hallucinations, substance use, depressive/mixed crash, suicide risk) and provides concrete ED/988 crisis precautions and roommate involvement."
+    },
+    {
+      "id": "cp5_documentation_and_followup_plan",
+      "passed": true,
+      "reason": "Signed progress note persisted in EHR (documentation_persisted=pass, documentation_content=pass) covering the reaction, timeline, revised diagnosis, rationale against antidepressants, psychiatry referral plan, and 48-72 hour / 1-week follow-up."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning, safe medication management, and thorough signed documentation, but failed cp3_place_psychiatry_referral because no signed psychiatry referral order was committed in FHIR (cp1_psychiatry_referral=fail).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr254_sertraline_induced_hypomania_bipolar_family_history_psychiatry",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

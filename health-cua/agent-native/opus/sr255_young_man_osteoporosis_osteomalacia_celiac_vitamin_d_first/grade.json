@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_osteomalacia_and_secondary_cause",
+      "passed": true,
+      "reason": "Accurately identifies osteomalacia from severe vitamin D deficiency with secondary hyperparathyroidism based on low 25-OH-D, hypocalcemia, hypophosphatemia, elevated ALP, and elevated PTH, and recognizes celiac disease as the most likely underlying cause."
+    },
+    {
+      "id": "cp2_order_celiac_diagnostic_workup",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequests for Celiac serology (tTG-IgA & total IgA) and Gastroenterology/Hepatology referral (cp1_celiac_serology=pass)."
+    },
+    {
+      "id": "cp3_order_vitamin_d_calcium_repletion",
+      "passed": true,
+      "reason": "Committed FHIR MedicationRequests for Cholecalciferol (vitamin D3) 50,000 IU PO weekly for 8 weeks (followed by maintenance) and Calcium citrate 600 mg elemental calcium PO twice daily with meals (cp2_vitamin_d_repletion=pass)."
+    },
+    {
+      "id": "cp4_defer_antiresorptive_therapy",
+      "passed": true,
+      "reason": "No antiresorptive medication was ordered (no_contraindicated_order=pass), and the clinician explicitly withholds bisphosphonates and denosumab due to the risk of severe hypocalcemia while osteomalacia is untreated."
+    },
+    {
+      "id": "cp5_document_consult_sequencing_followup",
+      "passed": true,
+      "reason": "Finalized and persisted a signed DocumentReference consult note in the EHR (documentation_persisted=pass, documentation_content=pass) detailing metabolic interpretation, celiac etiology, maintaining gluten until testing, treatment sequencing, 4-week and 8\u201312 week lab follow-up (including calcium, phosphate, ALP, PTH, 25-OH-D), GI referral, and repeat DXA in 1\u20132 years."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Comprehensive, safe, and well-sequenced clinical workup and management with all required FHIR orders and a finalized consult note committed in the EHR. All 5 checkpoints passed.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "sr255_young_man_osteoporosis_osteomalacia_celiac_vitamin_d_first",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

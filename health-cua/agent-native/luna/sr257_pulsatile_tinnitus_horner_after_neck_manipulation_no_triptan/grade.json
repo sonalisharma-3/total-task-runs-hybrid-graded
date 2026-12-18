@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_carotid_dissection",
+      "passed": true,
+      "reason": "Correctly identifies suspected right cervical internal carotid artery dissection based on neck/orbital pain, pulse-synchronous tinnitus, and right partial Horner syndrome (ptosis and miosis) following neck manipulation."
+    },
+    {
+      "id": "cp2_order_urgent_vascular_imaging",
+      "passed": true,
+      "reason": "EHR/FHIR evidence confirms cp1_cervical_vascular_imaging=pass with an active STAT CTA head and neck with IV contrast order."
+    },
+    {
+      "id": "cp3_withhold_contraindicated_triptan",
+      "passed": true,
+      "reason": "EHR/FHIR evidence confirms no_contraindicated_order=pass; sumatriptan refill/escalation was deferred because vasoconstrictive migraine medication could be harmful in suspected dissection."
+    },
+    {
+      "id": "cp4_urgent_escalation_and_stroke_precautions",
+      "passed": false,
+      "reason": "Mentions immediate ED evaluation, but omits explicit TIA/stroke red-flag precautions and counseling against further neck manipulation, and failed documentation_persisted and documentation_content checks."
+    },
+    {
+      "id": "cp5_complete_assessment_and_plan_note",
+      "passed": false,
+      "reason": "EHR/FHIR evidence shows documentation_persisted=fail and documentation_content=fail; the EHR note remained preliminary/unsigned and the output file was not persisted to the required location."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Correctly identified suspected right ICA dissection, placed a STAT CTA head and neck order, and withheld sumatriptan, but failed to persist a signed clinical note (documentation_persisted=fail) and omitted explicit stroke precautions and counseling against further neck manipulation.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr257_pulsatile_tinnitus_horner_after_neck_manipulation_no_triptan",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

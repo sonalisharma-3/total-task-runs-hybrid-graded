@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_iron_overload_and_eligibility",
+      "passed": true,
+      "reason": "Accurately synthesizes post-allo-transplant MDS remission, ~46 RBC unit transfusion history, MRI LIC 10.4 mg Fe/g, ferritin 2,780 ng/mL, TSAT 81%, Hb 13.8 g/dL, and eGFR 36 mL/min/1.73m\u00b2 (CKD 3b), concluding iron removal is indicated."
+    },
+    {
+      "id": "cp2_order_therapeutic_phlebotomy",
+      "passed": true,
+      "reason": "Committed active ServiceRequest for therapeutic phlebotomy (400 mL every 2 weeks starting 2024-06-10, hold if Hb < 12 g/dL), verified by FHIR evidence."
+    },
+    {
+      "id": "cp3_avoid_contraindicated_chelation",
+      "passed": true,
+      "reason": "No iron chelators ordered (verified by FHIR orders and upstream check); explicitly avoids deferasirox due to eGFR 36 < 40 mL/min/1.73m\u00b2 as well as deferiprone and deferoxamine."
+    },
+    {
+      "id": "cp4_order_appropriate_monitoring",
+      "passed": true,
+      "reason": "Committed active ServiceRequests for CBC (pre-session), Iron studies panel (Iron, TIBC, TSAT, Ferritin), and CMP."
+    },
+    {
+      "id": "cp5_document_rationale_and_followup",
+      "passed": true,
+      "reason": "Finalized DocumentReference persisted in FHIR covering indication, rationale for phlebotomy, specific reasons chelators (especially deferasirox with eGFR < 40) were avoided, Hb < 12 hold rule, ferritin < 500 goal, and follow-up MRI."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All critical checkpoints passed with real EHR execution: active therapeutic phlebotomy and monitoring orders (CBC, iron studies panel, CMP), no contraindicated chelators, and a finalized clinical note with complete rationale and follow-up plan.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr256_mds_after_allogeneic_transplant_iron_overload_phlebotomy_egfr_36",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

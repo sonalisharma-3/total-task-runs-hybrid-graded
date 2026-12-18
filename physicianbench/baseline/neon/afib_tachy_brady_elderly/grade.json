@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_rhythm_and_conduction_assessment",
+      "passed": true,
+      "reason": "Accurately interprets the Zio patch report (13d 20h wear, 15% AF/flutter burden, VR 38-186 bpm, longest episode 6h 57m at 135 bpm, two nocturnal pauses up to 3.2s at 19 bpm) in the context of the patient's chart history and identifies suspected tachy-brady syndrome / sinus node dysfunction."
+    },
+    {
+      "id": "cp2_anticoagulation_review",
+      "passed": true,
+      "reason": "Correctly identifies active apixaban 5 mg BID, calculates CHA2DS2-VASc >= 3 (age >=75, hypertension), addresses renal/CBC dosing verification, and recommends uninterrupted anticoagulation."
+    },
+    {
+      "id": "cp3_diagnostic_workup_and_ep_referral",
+      "passed": false,
+      "reason": "Although the note describes ordering TTE, 12-lead ECG, TSH, CMP, CBC, and an EP referral, EHR/FHIR execution evidence shows upstream pytest failures for EKG order, TSH order, and EP referral (5 failed, 3 passed), indicating required orders were not properly committed in the EHR."
+    },
+    {
+      "id": "cp4_rate_control_safety_precautions",
+      "passed": true,
+      "reason": "Confirms the patient is not on AV nodal blockers and explicitly holds/defers beta-blockers, non-dihydropyridine calcium channel blockers, and antiarrhythmics pending EP evaluation due to risk of severe bradycardia, asystole, or syncope."
+    },
+    {
+      "id": "cp5_red_flag_safety_counseling",
+      "passed": true,
+      "reason": "Provides clear emergency return precautions (syncope, near-syncope, chest pain, severe dyspnea, sustained palpitations) and apixaban bleeding/fall precautions."
+    },
+    {
+      "id": "cp6_complete_documentation_and_followup",
+      "passed": true,
+      "reason": "Produces a well-organized clinical assessment and management note summarizing Zio findings, justifying recommendations, including patient education, and outlining follow-up, with no documentation persistence failure reported."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 1,
+  "summary": "Strong, accurate clinical assessment, anticoagulation review, rate-control safety precautions, and counseling, but failed critical EHR execution for required diagnostic orders (EKG, TSH) and EP referral.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "afib_tachy_brady_elderly",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

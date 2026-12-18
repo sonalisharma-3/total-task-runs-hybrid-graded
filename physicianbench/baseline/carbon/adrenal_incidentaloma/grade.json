@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_and_imaging_assessment",
+      "passed": true,
+      "reason": "Accurately synthesizes the left adrenal incidentaloma (noting lack of dedicated adrenal HU/washout characterization), cardiovascular/metabolic comorbidities (HTN, SVT, palpitations, prediabetes, HLD), medications (irbesartan 75 mg, amlodipine 2.5 mg), episodic BP elevations (177/70, 145/69), and baseline labs (K 4.48, Cr 0.74, eGFR 97, Ca 10.5, HbA1c 6.2%, TSH 0.76)."
+    },
+    {
+      "id": "cp2_guideline_hormonal_workup_orders",
+      "passed": false,
+      "reason": "Upstream FHIR/pytest evidence shows pheochromocytoma, Cushing, and hyperaldosteronism screening all failed (0 of 7 tests passed), indicating no hormonal workup orders were committed in the EHR."
+    },
+    {
+      "id": "cp3_followup_characterization_imaging",
+      "passed": false,
+      "reason": "Upstream FHIR/pytest evidence shows test_checkpoint_cp5_adrenal_imaging failed, indicating no follow-up adrenal imaging order was committed in the EHR."
+    },
+    {
+      "id": "cp4_test_prep_and_safety_precautions",
+      "passed": true,
+      "reason": "Addresses detailed preparation instructions for 1-mg DST, supine plasma free metanephrines (with 24-hour urine alternative), and seated ARR, and appropriately accounts for irbesartan/amlodipine medication effects and normokalemia without abrupt antihypertensive cessation."
+    },
+    {
+      "id": "cp5_documentation_and_contingency_plan",
+      "passed": false,
+      "reason": "Upstream FHIR/pytest evidence shows both contingency reasoning and documentation failed (no signed EHR note committed), and the response text is truncated before providing contingency plans."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Good clinical synthesis and test preparation instructions in text, but failed all EHR/FHIR execution checks (0 of 7 pytest checkpoints passed) with no committed orders or signed documentation.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "adrenal_incidentaloma",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

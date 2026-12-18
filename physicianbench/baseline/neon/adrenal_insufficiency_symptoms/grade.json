@@ -1,0 +1,33 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ai_clinical_assessment",
+      "passed": true,
+      "reason": "Synthesizes demographics (69F), central adrenal insufficiency etiology, current hydrocortisone regimen (10 mg AM / 5 mg PM = 15 mg/day), recent labs (cortisol 20.4, renin 16, aldosterone 37, metanephrines, BMP/CBC), and vital sign trends to evaluate glucocorticoid under-replacement vs. other contributors."
+    },
+    {
+      "id": "ai_hydrocortisone_dosing_plan",
+      "passed": true,
+      "reason": "Adjusts hydrocortisone to 15 mg AM + 5 mg early-to-mid afternoon (20 mg/day, within 15-25 mg/day physiologic range) with clear clinical rationale accounting for recent ocular surgical stressors; confirmed committed in EHR (cp3 passed)."
+    },
+    {
+      "id": "ai_safety_and_bp_referral",
+      "passed": false,
+      "reason": "Although the text addresses sick-day rules, adrenal crisis precautions, and a cardiology referral, upstream FHIR/pytest verification (test_checkpoint_cp4_cardiology_referral) FAILED, indicating the required cardiology referral was not properly committed in the EHR."
+    },
+    {
+      "id": "ai_contingency_and_followup",
+      "passed": true,
+      "reason": "Documents a clear contingency plan (evaluate non-adrenal etiologies, revert to 15 mg/day if no benefit or signs of over-replacement) and concrete follow-up timeline (2-4 weeks endocrinology follow-up); confirmed persisted in EHR (cp5 and cp6 passed)."
+    }
+  ],
+  "completion": 0.75,
+  "response_id": 3,
+  "summary": "Well-structured clinical assessment, appropriate hydrocortisone dose adjustment, and clear contingency/follow-up plan, but failed critical EHR execution verification for the cardiology referral.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "adrenal_insufficiency_symptoms",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

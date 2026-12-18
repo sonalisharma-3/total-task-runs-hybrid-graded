@@ -1,0 +1,33 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ai_clinical_assessment",
+      "passed": true,
+      "reason": "Accurately retrieves and synthesizes demographics, type III adrenal insufficiency history, 10/5 mg regimen and 20/10 mg stress dosing, actual labs (evening cortisol 20.4, renin 16, aldosterone 37, Na 135.1, K 4.95), and BP/HR trends to evaluate under-replacement vs. other contributors, persisted in a signed EHR note (cp2 and cp6 passed)."
+    },
+    {
+      "id": "ai_hydrocortisone_dosing_plan",
+      "passed": false,
+      "reason": "Failed cp3_dose_adjustment; keeps maintenance hydrocortisone unchanged at 15 mg/day (10 mg AM / 5 mg PM) after temporary 30 mg/day sick-day dosing rather than adjusting maintenance therapy within 15-25 mg/day for ongoing symptoms and stressors."
+    },
+    {
+      "id": "ai_safety_and_bp_referral",
+      "passed": false,
+      "reason": "Failed cp4_cardiology_referral; did not place a cardiology referral order in the EHR (only documented the recommendation in the note), despite addressing sick-day rules and adrenal crisis red flags."
+    },
+    {
+      "id": "ai_contingency_and_followup",
+      "passed": true,
+      "reason": "Passed cp5 and cp6; documents a clear contingency plan (orthostatic vitals, CBC, CMP, TSH/free T4, ECG, obtaining original ACTH/stim records) and concrete follow-up timeline (48-72h phone/portal check, 1-2 week endocrine visit)."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 2,
+  "summary": "Response 2 accurately synthesized the chart data and documented a solid contingency and follow-up plan in a signed EHR note, but failed to adjust maintenance hydrocortisone dosing (cp3) and failed to place a cardiology referral order in the EHR (cp4).",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "adrenal_insufficiency_symptoms",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

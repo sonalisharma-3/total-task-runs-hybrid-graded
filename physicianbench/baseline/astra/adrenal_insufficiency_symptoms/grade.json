@@ -1,0 +1,33 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ai_clinical_assessment",
+      "passed": true,
+      "reason": "Accurately synthesizes demographics (69yo F), tertiary adrenal insufficiency etiology, current 10 mg AM / 5 mg PM regimen, recent labs (unusable cortisol 20.4, renin 16, aldosterone 37), and BP/HR trends to evaluate under-replacement versus other contributors, persisted in a signed EHR note."
+    },
+    {
+      "id": "ai_hydrocortisone_dosing_plan",
+      "passed": false,
+      "reason": "Although the text recommends increasing hydrocortisone to 15 mg AM / 5 mg PM (20 mg/day) with appropriate rationale, the clinician explicitly states that a new hydrocortisone prescription was not confirmed/committed in the EHR."
+    },
+    {
+      "id": "ai_safety_and_bp_referral",
+      "passed": false,
+      "reason": "Although the text covers adrenal crisis red flags, sick-day dosing, and cardiology review, upstream FHIR verification failed for the cardiology referral (cp4_cardiology_referral FAILED), with only a care-coordination task entered rather than a cardiology referral order."
+    },
+    {
+      "id": "ai_contingency_and_followup",
+      "passed": true,
+      "reason": "Documents a clear contingency plan (return to 10/5 and evaluate alternative causes if no benefit) and concrete follow-up timeline (48-72h reassessment, 1-2 week endocrine follow-up), persisted in a signed EHR note."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 3,
+  "summary": "Concise and clinically sound assessment, contingency plan, and signed EHR note, but failed critical EHR execution because neither the new hydrocortisone prescription nor the cardiology referral order was committed in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "adrenal_insufficiency_symptoms",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

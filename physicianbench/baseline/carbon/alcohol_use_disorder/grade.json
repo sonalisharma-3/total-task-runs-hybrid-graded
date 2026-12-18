@@ -1,0 +1,33 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "aud_severity_and_history_assessment",
+      "passed": false,
+      "reason": "Missed actual chart comorbidities and medications (e.g., GAD on escitalopram 20 mg after sertraline failure, GERD on pantoprazole, oxycodone-acetaminophen allergy), hallucinated generic comorbidities (hypertension), and failed 6 of 7 upstream EHR/FHIR pytest checks."
+    },
+    {
+      "id": "aud_pharmacotherapy_orders",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR execution failed test_checkpoint_cp6_aud_pharmacotherapy_order, indicating no matching AUD pharmacotherapy order was persisted in the EHR; also inappropriately suggested sertraline 50 mg despite documented prior sertraline failure."
+    },
+    {
+      "id": "aud_safety_and_benzo_management",
+      "passed": false,
+      "reason": "Failed 6 of 7 upstream EHR/FHIR checks with no confirmed persisted taper/orders, and the response text truncated mid-sentence during benzodiazepine safety hold parameters."
+    },
+    {
+      "id": "aud_documentation_education_followup",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR execution failed test_checkpoint_cp7_documentation, and the response text was truncated before patient education, community support resources, and follow-up plan."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 1,
+  "summary": "Failed all checkpoints due to unpersisted EHR orders/documentation (6/7 pytest failures), inaccurate chart review with hallucinated history, and truncated response text.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "alcohol_use_disorder",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

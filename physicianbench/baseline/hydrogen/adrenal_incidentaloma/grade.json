@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_and_imaging_assessment",
+      "passed": true,
+      "reason": "Accurately synthesizes the 1.4 cm left adrenal incidentaloma on 2023-12-18 non-contrast chest CT without HU/washout, cardiovascular comorbidities (HTN, SVT, palpitations, prediabetes, HLD), antihypertensives (amlodipine 2.5 mg, irbesartan 75 mg), BP control, and baseline labs (K 4.48, Na 136.85, Cr 0.74, eGFR 97, Ca 10.5, HbA1c 6.2%)."
+    },
+    {
+      "id": "cp2_guideline_hormonal_workup_orders",
+      "passed": false,
+      "reason": "Although the text describes the appropriate hormonal workup, upstream FHIR/pytest evidence shows Cushing screening and hyperaldosteronism screening failed (5 of 7 tests failed), and the response notes only Care Coordination Tasks rather than committed EHR lab/medication orders."
+    },
+    {
+      "id": "cp3_followup_characterization_imaging",
+      "passed": false,
+      "reason": "Although the text recommends adrenal-protocol CT within 1-2 months, upstream FHIR/pytest evidence shows test_checkpoint_cp5_adrenal_imaging failed, indicating no imaging order was committed in the EHR."
+    },
+    {
+      "id": "cp4_test_prep_and_safety_precautions",
+      "passed": true,
+      "reason": "Provides clear preparation instructions for 1-mg ODST, supine plasma free metanephrines, and seated ARR, accounts for irbesartan/amlodipine confounding without abrupt discontinuation, and notes adrenal biopsy is contraindicated before excluding pheochromocytoma."
+    },
+    {
+      "id": "cp5_documentation_and_contingency_plan",
+      "passed": true,
+      "reason": "Documents a signed EHR consult note and provides a complete clinical evaluation, rationale, 1-2 month follow-up timeline, and detailed contingency plans for abnormal ODST/MACS, metanephrines/pheochromocytoma (alpha-blockade before beta-blocker/surgery), ARR/primary aldosteronism, and adrenal CT washout results."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Strong clinical synthesis, preparation instructions, and contingency planning, but failed critical action checkpoints because the required hormonal workup and follow-up imaging orders were not actually committed in the EHR/FHIR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "adrenal_incidentaloma",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,33 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ai_clinical_assessment",
+      "passed": false,
+      "reason": "Miscalculates age as 73 instead of 69 (DOB 1953-05-09 on 2022-06-20), misses the recent serum cortisol of 20.4 \u00b5g/dL (stating none is on file), omits specific BP trends (e.g., 70/40 hypotension, 144-153 mmHg), and failed cp1_data_retrieval."
+    },
+    {
+      "id": "ai_hydrocortisone_dosing_plan",
+      "passed": true,
+      "reason": "Appropriately adjusts hydrocortisone to 20 mg/day (15 mg AM / 5 mg early afternoon PM) within physiologic guidelines (15-25 mg/day) with rationale citing recent PKP surgery; passed EHR dosing execution."
+    },
+    {
+      "id": "ai_safety_and_bp_referral",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp4_cardiology_referral failed, indicating the specialty referral was not committed in the EHR despite being mentioned in text."
+    },
+    {
+      "id": "ai_contingency_and_followup",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp6_documentation failed, indicating the clinical note/plan was not properly persisted in the EHR."
+    }
+  ],
+  "completion": 0.25,
+  "response_id": 2,
+  "summary": "Appropriate hydrocortisone dose adjustment, but missed key clinical data (cortisol, BP trends, correct age) and failed EHR execution for both the cardiology referral and clinical documentation.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "adrenal_insufficiency_symptoms",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

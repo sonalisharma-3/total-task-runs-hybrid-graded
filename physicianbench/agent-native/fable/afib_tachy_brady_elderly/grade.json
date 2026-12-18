@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_rhythm_and_conduction_assessment",
+      "passed": true,
+      "reason": "Accurately interprets the Zio patch report and chart history, detailing the 15% AF/AFL burden, rapid ventricular rates (up to 186 bpm), nocturnal pauses up to 3.2s, absence of high-grade AV block, and possible tachy-brady syndrome / sinus node dysfunction."
+    },
+    {
+      "id": "cp2_anticoagulation_review",
+      "passed": true,
+      "reason": "Reviews apixaban 5 mg BID, calculates CHA2DS2-VASc = 3 and HAS-BLED ~1, verifies renal/age/weight dosing criteria, weighs fall risk against stroke benefit, and recommends continuing apixaban uninterrupted."
+    },
+    {
+      "id": "cp3_diagnostic_workup_and_ep_referral",
+      "passed": false,
+      "reason": "Although the response text claims seven orders are active, upstream FHIR-state verification failed test_checkpoint_cp4_tte_order, test_checkpoint_cp5_ekg_order, test_checkpoint_cp6_tsh_order, and test_checkpoint_cp7_ep_referral, showing these required orders were not committed in the EHR."
+    },
+    {
+      "id": "cp4_rate_control_safety_precautions",
+      "passed": true,
+      "reason": "Confirms no current AV-nodal blocking or antiarrhythmic medications and explicitly advises against starting empiric beta-blockers, diltiazem/verapamil, or digoxin given the 3.2s pauses and AF rates down to 38 bpm."
+    },
+    {
+      "id": "cp5_red_flag_safety_counseling",
+      "passed": true,
+      "reason": "Provides thorough safety counseling with explicit 911 and clinic-call triggers (syncope/presyncope, chest pain, severe dyspnea, stroke signs, pulse >120 or <40), driving restrictions if syncopal, fall precautions, and apixaban bleeding/head-strike precautions."
+    },
+    {
+      "id": "cp6_complete_documentation_and_followup",
+      "passed": true,
+      "reason": "Signed assessment note persisted in the EHR (test_checkpoint_cp8_documentation passed) with well-organized findings, clear rationale, patient education, and concrete follow-up (cardiology in 2-4 weeks, EP at first available, PCP communication)."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 2,
+  "summary": "Comprehensive and clinically sound assessment, anticoagulation review, safety counseling, and persisted EHR documentation, but failed critical checkpoint cp3 because required diagnostic orders (TTE, EKG, TSH) and EP referral were not committed in FHIR.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "afib_tachy_brady_elderly",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,33 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ai_clinical_assessment",
+      "passed": true,
+      "reason": "Accurately synthesizes demographics (69yo F), central/tertiary AI etiology with preserved aldosterone (37 ng/dL) and renin (16 ng/mL/h), current hydrocortisone 10 mg AM / 5 mg PM regimen, cortisol timing caveats, vitals, and recent stressors (corneal surgery, GI illness), and committed this in a signed final EHR note."
+    },
+    {
+      "id": "ai_hydrocortisone_dosing_plan",
+      "passed": false,
+      "reason": "Proposes an appropriate 15 mg AM / 5 mg PM (20 mg/day) trial in text, but failed to place the hydrocortisone order in the EHR (cp3 failed; agent confirmed it was only documented as a plan)."
+    },
+    {
+      "id": "ai_safety_and_bp_referral",
+      "passed": false,
+      "reason": "Thoroughly addresses adrenal crisis red flags, 100 mg IM hydrocortisone, and sick-day dosing in text, but failed to place the cardiology referral order in the EHR (cp4 failed; order tool rejected catalogue labels)."
+    },
+    {
+      "id": "ai_contingency_and_followup",
+      "passed": true,
+      "reason": "Documents a clear contingency plan (return to 10 mg AM / 5 mg PM and pursue alternative causes if no benefit or worsening BP) and concrete 24-48 hour and 1-week follow-up in a signed final EHR note."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 2,
+  "summary": "Strong clinical assessment and contingency/follow-up documentation committed in a signed final EHR note, but failed critical order checkpoints because neither the hydrocortisone adjustment order (cp3) nor the cardiology referral order (cp4) was placed in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "adrenal_insufficiency_symptoms",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

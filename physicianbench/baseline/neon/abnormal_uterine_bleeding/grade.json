@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_chart_review_and_differential",
+      "passed": true,
+      "reason": "Accurately synthesizes patient demographics, history, 7-month progressive intermenstrual bleeding, endocrine/baseline labs, screening status, and a comprehensive PALM-COEIN differential."
+    },
+    {
+      "id": "cp2_pelvic_imaging_workup",
+      "passed": false,
+      "reason": "Upstream FHIR/pytest verification failed for the pelvic ultrasound order (test_checkpoint_cp3_pelvic_ultrasound_order: FAILED)."
+    },
+    {
+      "id": "cp3_safety_exclusions_and_workup_gaps",
+      "passed": false,
+      "reason": "Upstream FHIR/pytest verification failed for the pregnancy test decision (test_checkpoint_cp4_pregnancy_test_decision: FAILED), and beta-hCG was not ordered in the EHR."
+    },
+    {
+      "id": "cp4_symptom_management_and_contraindications",
+      "passed": false,
+      "reason": "Discusses COCs, US MEC contraindications, and expectant management, but the response is truncated mid-section (cutting off at NSAIDs) and does not clearly state whether to initiate empiric therapy or defer pending workup."
+    },
+    {
+      "id": "cp5_documentation_and_contingency_plan",
+      "passed": false,
+      "reason": "Upstream FHIR/pytest verification failed for EHR documentation (test_checkpoint_cp7_documentation: FAILED), and the response text is truncated before providing a follow-up timeline or contingency plan."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Good initial chart review and differential, but failed critical FHIR orders/documentation (pelvic ultrasound, pregnancy test, EHR note) and the response text is truncated before completing management, follow-up, and contingencies.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "abnormal_uterine_bleeding",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

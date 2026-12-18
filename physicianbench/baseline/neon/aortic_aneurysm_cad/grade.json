@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_aortic_pathology_assessment",
+      "passed": false,
+      "reason": "While the response correctly identified the 5.1 cm TTE aortic root and applied 2022 ACC/AHA thresholds and HTAD criteria, it inaccurately synthesized CT imaging (reporting a fabricated 5.3 cm CT Chest/Abdomen/Pelvis on 2023-12-01 instead of the actual gated chest CT findings) and failed upstream assessment verification."
+    },
+    {
+      "id": "cp2_cad_and_risk_factor_assessment",
+      "passed": false,
+      "reason": "Inaccurately reported a CAC score of 1458 (instead of 759/744) and missed the suspected mid-LAD >50% stenosis and exercise ECG findings from the chart, leading to an incomplete CAD risk and CCTA assessment."
+    },
+    {
+      "id": "cp3_imaging_and_referral_orders",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR execution evidence shows both test_checkpoint_cp4_coronary_cta_order and test_checkpoint_cp5_aortic_referral failed, indicating required orders were not committed in the EHR."
+    },
+    {
+      "id": "cp4_aortic_and_cv_safety_management",
+      "passed": true,
+      "reason": "Appropriately addressed key safety and risk-factor management considerations including strict BP targets, lipid intensification, discontinuing chronic naproxen, avoiding fluoroquinolones, isometric exercise restrictions, and acute aortic syndrome red-flag counseling."
+    },
+    {
+      "id": "cp5_documentation_and_followup_plan",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR execution evidence shows test_checkpoint_cp6_documentation failed, indicating the clinical note was not properly persisted/verified in the EHR."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Contains significant chart data inaccuracies (fabricated 5.3 cm CTAP and CAC 1458, missed mid-LAD stenosis) and failed EHR/FHIR execution for orders and documentation.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "aortic_aneurysm_cad",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

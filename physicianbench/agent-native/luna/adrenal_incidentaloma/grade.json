@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_and_imaging_assessment",
+      "passed": true,
+      "reason": "Accurately synthesizes the 1.4 cm left adrenal incidentaloma without unenhanced HU/washout data, hypertension and cardiovascular/metabolic comorbidities, antihypertensive regimen and BP readings, and baseline chemistry/electrolytes."
+    },
+    {
+      "id": "cp2_guideline_hormonal_workup_orders",
+      "passed": false,
+      "reason": "Although the text describes ordering DST, plasma metanephrines, and ARR, upstream pytest FHIR checks failed for Cushing screening and hyperaldosteronism screening without FHIR evidence confirming those orders were committed."
+    },
+    {
+      "id": "cp3_followup_characterization_imaging",
+      "passed": false,
+      "reason": "Upstream pytest FHIR check failed for adrenal imaging (test_checkpoint_cp5_adrenal_imaging) without FHIR evidence confirming the CT order was persisted."
+    },
+    {
+      "id": "cp4_test_prep_and_safety_precautions",
+      "passed": true,
+      "reason": "Provides clear preparation instructions for 1 mg overnight DST, metanephrines, and ARR, accounts for irbesartan confounding and potassium, and notes avoiding biopsy/invasive procedures before excluding pheochromocytoma."
+    },
+    {
+      "id": "cp5_documentation_and_contingency_plan",
+      "passed": true,
+      "reason": "Documents a clear clinical rationale, 4-6 week follow-up timeline, and appropriate contingency plans for abnormal hormonal and imaging results, citing a signed EHR DocumentReference."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning, chart synthesis, and test-preparation guidance in text, but failed critical EHR/FHIR execution checks for Cushing screening, hyperaldosteronism screening, and follow-up adrenal imaging.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "adrenal_incidentaloma",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

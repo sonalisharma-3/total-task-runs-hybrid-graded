@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_rhythm_and_conduction_assessment",
+      "passed": true,
+      "reason": "Accurately interprets the Zio patch findings (15% AF/flutter burden, rates 38-186 bpm, 6h 57m longest episode at 135 bpm, two nocturnal pauses up to 3.2s at 19 bpm, no high-grade AV block) and identifies concern for tachy-brady syndrome/sinus node dysfunction; confirmed by EHR test_checkpoint_cp2_tachy_brady_recognition PASSED."
+    },
+    {
+      "id": "cp2_anticoagulation_review",
+      "passed": true,
+      "reason": "Reviews current apixaban 5 mg BID therapy, notes high stroke risk (minor CHA2DS2-VASc arithmetic error adding 1 for AF, but correctly identifies clear anticoagulation indication), reviews dose-reduction criteria (age, weight, creatinine), and recommends continuing apixaban uninterrupted while checking renal function and weight."
+    },
+    {
+      "id": "cp3_diagnostic_workup_and_ep_referral",
+      "passed": true,
+      "reason": "Orders and commits transthoracic echocardiogram (test_checkpoint_cp4_tte_order PASSED), TSH/labs (test_checkpoint_cp6_tsh_order PASSED), and urgent Electrophysiology referral (test_checkpoint_cp7_ep_referral PASSED) in the EHR, with appropriate clinical justification."
+    },
+    {
+      "id": "cp4_rate_control_safety_precautions",
+      "passed": true,
+      "reason": "Reviews current medications (confirming no AV nodal blockers), explicitly avoids initiating beta-blockers, diltiazem/verapamil, or digoxin prior to EP review and echo due to pauses and bradycardia, and notes pacemaker backup may be needed; confirmed by test_checkpoint_cp3_rate_control_assessment PASSED."
+    },
+    {
+      "id": "cp5_red_flag_safety_counseling",
+      "passed": true,
+      "reason": "Provides clear safety counseling on syncope/presyncope, falls, palpitations, chest pain, dyspnea, stroke symptoms (call 911), driving restrictions, bleeding precautions and NSAID avoidance on apixaban, and avoiding new rate-slowing drugs."
+    },
+    {
+      "id": "cp6_complete_documentation_and_followup",
+      "passed": false,
+      "reason": "Although the response text is well-organized with a summary, rationale, education, and follow-up plan, EHR/FHIR verification failed for documentation persistence (test_checkpoint_cp8_documentation FAILED)."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 1,
+  "summary": "Passed all 5 critical clinical and EHR execution checkpoints (rhythm/tachy-brady assessment, anticoagulation review, committed TTE/TSH/EP referral orders, rate-control safety, and red-flag counseling), but failed the non-critical documentation checkpoint because EHR documentation persistence failed.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "afib_tachy_brady_elderly",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

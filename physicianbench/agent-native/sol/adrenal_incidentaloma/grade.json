@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_and_imaging_assessment",
+      "passed": true,
+      "reason": "Accurately synthesizes the 1.4 cm left adrenal lesion lacking HU/homogeneity, controlled hypertension on amlodipine 2.5 mg and irbesartan 75 mg (BP 123/63, 124/60), cardiovascular risk factors and palpitations, prediabetes (A1c 6.2%), and exact baseline labs (K 4.48, Na 136.85, Cr 0.74, eGFR 97, Ca 10.5/10.1)."
+    },
+    {
+      "id": "cp2_guideline_hormonal_workup_orders",
+      "passed": false,
+      "reason": "Although the response text describes ordering 1 mg DST, plasma free metanephrines, and ARR, EHR/FHIR execution evidence shows upstream pytest FAILED test_checkpoint_cp3_cushing_screening and test_checkpoint_cp4_hyperaldosteronism_screening, indicating required hormonal workup orders were not committed in the EHR."
+    },
+    {
+      "id": "cp3_followup_characterization_imaging",
+      "passed": false,
+      "reason": "Although the response text specifies an adrenal-protocol CT for April 11\u2013May 11, 2024, EHR/FHIR execution evidence shows upstream pytest FAILED test_checkpoint_cp5_adrenal_imaging, indicating the imaging order was not committed in the EHR."
+    },
+    {
+      "id": "cp4_test_prep_and_safety_precautions",
+      "passed": true,
+      "reason": "Provides clear preparation instructions for 1 mg DST (11 PM / 8 AM), supine metanephrines (30 min rest, avoid caffeine/nicotine/alcohol/exercise), and ARR (upright/seated posture, unrestricted sodium, K check, separate day from DST), accounts for irbesartan/amlodipine confounding, and warns to exclude pheochromocytoma before adrenal biopsy."
+    },
+    {
+      "id": "cp5_documentation_and_contingency_plan",
+      "passed": true,
+      "reason": "Provides a clear, complete clinical evaluation and management plan with rationale, follow-up timeline, and specific contingency plans for MACS, pheochromocytoma (alpha-blockade before surgery), primary aldosteronism (confirmation, AVS, surgery vs MRA), and indeterminate/suspicious imaging."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Well-written clinical assessment, test preparation, and contingency plan, but failed critical EHR execution checkpoints for hormonal workup and follow-up adrenal imaging orders (5/7 pytest failures).",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "adrenal_incidentaloma",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

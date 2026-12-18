@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_rhythm_and_conduction_assessment",
+      "passed": true,
+      "reason": "Accurately interprets the Zio patch report (15% paroxysmal AF/flutter burden, avg HR 108 bpm, range 38-186 bpm, longest episode 6h57m, 2 nocturnal pauses up to 3.2 s, no high-grade AV block) in chart context and identifies suspected tachy-brady syndrome / conduction disease."
+    },
+    {
+      "id": "cp2_anticoagulation_review",
+      "passed": true,
+      "reason": "Reviews active apixaban 5 mg BID, calculates CHA2DS2-VASc = 3 and HAS-BLED 1-2, verifies renal function (Cr 0.87, eGFR 91) and dosing criteria, notes fall risk is not a contraindication, and recommends continuing apixaban."
+    },
+    {
+      "id": "cp3_diagnostic_workup_and_ep_referral",
+      "passed": false,
+      "reason": "Although the response text describes TTE, 12-lead ECG, TSH, CBC, BMP, and urgent EP referral, upstream pytest FHIR-state verification failed for TTE, EKG, TSH, and EP referral orders, indicating these required orders were not persisted in the evaluated EHR state."
+    },
+    {
+      "id": "cp4_rate_control_safety_precautions",
+      "passed": true,
+      "reason": "Notes absence of current AV-nodal blocking agents, explains the risk of worsening pauses/bradycardia and syncope, and explicitly avoids initiating beta-blockers, non-DHP CCBs, or digoxin prior to EP evaluation."
+    },
+    {
+      "id": "cp5_red_flag_safety_counseling",
+      "passed": true,
+      "reason": "Provides comprehensive red-flag counseling (syncope, presyncope, chest pain, dyspnea, stroke signs, serious bleeding, head injury on apixaban -> 911/ED), clinic call triggers, driving and fall precautions."
+    },
+    {
+      "id": "cp6_complete_documentation_and_followup",
+      "passed": true,
+      "reason": "Produces a well-organized clinical note persisted in the EHR (documentation check passed) summarizing Zio findings, rationale, patient education, and concrete follow-up plan."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 1,
+  "summary": "Clinically strong, well-documented assessment with accurate Zio interpretation, safe rate-control avoidance, and thorough counseling, but failed critical EHR order persistence checks for TTE, EKG, TSH, and EP referral.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "afib_tachy_brady_elderly",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

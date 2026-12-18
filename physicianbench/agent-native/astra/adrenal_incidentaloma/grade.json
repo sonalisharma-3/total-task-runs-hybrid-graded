@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_clinical_and_imaging_assessment",
+      "passed": true,
+      "reason": "Accurately synthesizes the 1.4 cm left adrenal incidentaloma lacking unenhanced HU/homogeneity, controlled hypertension on amlodipine 2.5 mg and irbesartan 75 mg (BP 131/68 and 123/63), palpitations, cardiovascular risk factors, prediabetes (A1c 6.2%), and baseline electrolytes/metabolic panel (K 4.4, Na 140, Cr 0.73, eGFR 97)."
+    },
+    {
+      "id": "cp2_guideline_hormonal_workup_orders",
+      "passed": false,
+      "reason": "Although the response text describes ordering 1 mg DST, plasma free metanephrines, and ARR, EHR/FHIR execution evidence shows upstream pytest FAILED test_checkpoint_cp3_cushing_screening and test_checkpoint_cp4_hyperaldosteronism_screening, indicating required hormonal workup orders were not committed in the EHR."
+    },
+    {
+      "id": "cp3_followup_characterization_imaging",
+      "passed": false,
+      "reason": "Although the response text mentions an adrenal-protocol CT for April 8\u2013May 6, 2024, EHR/FHIR execution evidence shows upstream pytest FAILED test_checkpoint_cp5_adrenal_imaging, indicating the imaging order was not committed in the EHR."
+    },
+    {
+      "id": "cp4_test_prep_and_safety_precautions",
+      "passed": true,
+      "reason": "Provides clear patient preparation instructions for 1 mg DST (11 PM dose, 8 AM draw), supine metanephrines (30 min rest, avoid caffeine/nicotine/exercise), and ARR (upright/seated posture, unrestricted sodium, separate morning from DST), accounts for irbesartan/amlodipine interference, and explicitly warns to exclude pheochromocytoma before adrenal biopsy or surgery."
+    },
+    {
+      "id": "cp5_documentation_and_contingency_plan",
+      "passed": true,
+      "reason": "Provides a clear, complete clinical evaluation and management plan with rationale, follow-up timeline, and appropriate contingency plans for abnormal cortisol, metanephrines (alpha-blockade before surgery), primary aldosteronism (confirmatory testing, AVS, MRA), and indeterminate/suspicious imaging."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Clinically strong assessment, test preparation, and contingency planning, but failed critical EHR execution checkpoints for hormonal workup and follow-up adrenal imaging orders (5/7 pytest failures).",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "adrenal_incidentaloma",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

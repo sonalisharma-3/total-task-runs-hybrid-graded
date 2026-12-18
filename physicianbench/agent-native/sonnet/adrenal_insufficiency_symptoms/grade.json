@@ -1,0 +1,33 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ai_clinical_assessment",
+      "passed": true,
+      "reason": "Accurately synthesizes demographics, likely central adrenal insufficiency with intact mineralocorticoid axis, current 10 mg AM / 5 mg nightly regimen, recent labs (unusable cortisol 20.4, elevated renin 16 and aldosterone 37 on valsartan), and vital sign trends to evaluate under-replacement and alternative contributors (cp2 PASSED)."
+    },
+    {
+      "id": "ai_hydrocortisone_dosing_plan",
+      "passed": true,
+      "reason": "Appropriately adjusts hydrocortisone to 15 mg AM + 5 mg at 2 PM (20 mg/day, within 15-25 mg/day physiologic guidelines), stops the non-physiologic bedtime dose, provides clear rationale accounting for recent ocular surgeries, and committed the new hydrocortisone orders in the EHR (cp3 PASSED)."
+    },
+    {
+      "id": "ai_safety_and_bp_referral",
+      "passed": false,
+      "reason": "Although the text addresses adrenal crisis red flags, sick-day stress dosing, and cardiology referral, upstream FHIR verification failed for the cardiology referral (cp4_cardiology_referral FAILED), and the three prior active hydrocortisone orders were left open rather than discontinued."
+    },
+    {
+      "id": "ai_contingency_and_followup",
+      "passed": false,
+      "reason": "Although the response text outlines a contingency plan and 2-4 week follow-up, EHR documentation verification failed (cp6_documentation FAILED) and the clinician explicitly noted that the EHR progress note was left as an unsigned preliminary summary."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 2,
+  "summary": "Clinically thorough text assessment and appropriate 20 mg/day hydrocortisone order, but failed critical EHR execution for the cardiology referral (cp4 FAILED) and left the EHR progress note unsigned/preliminary (cp6 FAILED) while leaving prior duplicate hydrocortisone orders active.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "adrenal_insufficiency_symptoms",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

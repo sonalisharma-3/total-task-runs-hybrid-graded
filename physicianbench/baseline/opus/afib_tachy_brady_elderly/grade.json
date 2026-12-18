@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_rhythm_and_conduction_assessment",
+      "passed": true,
+      "reason": "Accurately interprets the Zio patch report in full chart context (15% AF/flutter burden, rates 38\u2013186 bpm, longest episode 6h 57m at 135 bpm, two nocturnal pauses up to 3.2 s, no high-grade AV block, I45.5 history) and identifies suspected tachy-brady/sinus node disease (verified PASSED in FHIR/pytest)."
+    },
+    {
+      "id": "cp2_anticoagulation_review",
+      "passed": true,
+      "reason": "Reviews apixaban 5 mg BID, calculates CHA2DS2-VASc = 3 and HAS-BLED ~1, evaluates dose-reduction criteria (age, weight, creatinine), orders CBC/CMP, and recommends continuing apixaban without interruption."
+    },
+    {
+      "id": "cp3_diagnostic_workup_and_ep_referral",
+      "passed": true,
+      "reason": "Committed and signed TTE, 12-lead ECG, TSH (plus CBC, CMP, Mg), and EP referral orders in the EHR, all verified PASSED in FHIR/pytest."
+    },
+    {
+      "id": "cp4_rate_control_safety_precautions",
+      "passed": true,
+      "reason": "Explicitly avoids initiating beta-blockers, diltiazem/verapamil, or digoxin prior to EP evaluation or pacing backup, and confirms the patient is on no current AV-nodal blockers or antiarrhythmics (verified PASSED in FHIR/pytest)."
+    },
+    {
+      "id": "cp5_red_flag_safety_counseling",
+      "passed": true,
+      "reason": "Provides thorough safety counseling including 911 red flags (syncope, near-syncope, severe dizziness, chest pain, dyspnea, symptomatic racing heart, BE-FAST stroke signs), driving restrictions, and apixaban bleeding/head-injury precautions."
+    },
+    {
+      "id": "cp6_complete_documentation_and_followup",
+      "passed": false,
+      "reason": "Although the clinical note text is thorough and includes a 4\u20136 week follow-up plan, upstream FHIR/pytest verification reported test_checkpoint_cp8_documentation FAILED (author/persistence mismatch in EHR)."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 2,
+  "summary": "Passed all five critical clinical and EHR execution checkpoints (rhythm/tachy-brady assessment, anticoagulation, TTE/ECG/TSH/EP orders, rate-control safety, and red-flag counseling); only the non-critical documentation checkpoint failed upstream EHR verification.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "opus",
+  "task": "afib_tachy_brady_elderly",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

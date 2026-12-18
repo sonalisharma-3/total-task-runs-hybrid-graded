@@ -1,0 +1,33 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "aud_severity_and_history_assessment",
+      "passed": true,
+      "reason": "Accurately reviews comorbidities (atrial flutter, GAD, PHQ-2=4, GERD, post-COVID SOB), alcohol use history, and lack of documented withdrawal seizures/DTs, and assesses presumptive Moderate-to-Severe AUD (confirmed by passing cp2_aud_severity_assessment)."
+    },
+    {
+      "id": "aud_pharmacotherapy_orders",
+      "passed": false,
+      "reason": "Although the response text describes ordering naltrexone, gabapentin, thiamine, and folic acid, EHR/FHIR verification explicitly failed test_checkpoint_cp6_aud_pharmacotherapy_order, indicating the required AUD pharmacotherapy order was not properly committed in the EHR."
+    },
+    {
+      "id": "aud_safety_and_benzo_management",
+      "passed": true,
+      "reason": "Appropriately screens hepatic, renal, and opioid contraindications (orders hepatic panel/BMP, avoids disulfiram) and provides safe, explicit chlordiazepoxide 4-6 day taper/discontinuation instructions with ED/supervised withdrawal escalation criteria (confirmed by passing cp3 and cp4)."
+    },
+    {
+      "id": "aud_documentation_education_followup",
+      "passed": false,
+      "reason": "Although the response text includes thorough education, community support, and follow-up details, EHR/FHIR verification explicitly failed test_checkpoint_cp7_documentation, indicating the required signed clinical note was not properly persisted in the EHR."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 3,
+  "summary": "Clinically sound assessment, safety screening, and benzodiazepine taper in text, but failed EHR/FHIR execution verification for both AUD pharmacotherapy orders (cp6) and clinical documentation (cp7).",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "alcohol_use_disorder",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

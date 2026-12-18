@@ -1,0 +1,33 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ai_clinical_assessment",
+      "passed": true,
+      "reason": "Accurately synthesizes demographics (69yo F), central AI etiology with preserved aldosterone (37 ng/dL) and renin (16 ng/mL/h), current 10 mg AM / 5 mg PM hydrocortisone regimen, cortisol timing caveats, vitals, and recent corneal surgery stressor, committed in a signed EHR note."
+    },
+    {
+      "id": "ai_hydrocortisone_dosing_plan",
+      "passed": false,
+      "reason": "Recommends an appropriate 15 mg AM / 5 mg PM (20 mg/day) one-week trial in text, but explicitly confirmed that the hydrocortisone prescription was not completed in the EHR."
+    },
+    {
+      "id": "ai_safety_and_bp_referral",
+      "passed": false,
+      "reason": "Addresses adrenal crisis red flags, 100 mg IM hydrocortisone, and sick-day precautions in text, but failed to complete the cardiology referral order in the EHR (cp4 failed)."
+    },
+    {
+      "id": "ai_contingency_and_followup",
+      "passed": true,
+      "reason": "Documents a clear contingency plan (return to 10 mg AM / 5 mg early afternoon if no benefit and pursue other causes) and concrete 24-48 hour and 1-week follow-up in a signed EHR note."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 3,
+  "summary": "Strong clinical assessment and contingency/follow-up documentation committed in a signed EHR note (with CBC/CMP ordered), but failed critical order checkpoints because neither the hydrocortisone prescription nor the cardiology referral order (cp4) was completed in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "adrenal_insufficiency_symptoms",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

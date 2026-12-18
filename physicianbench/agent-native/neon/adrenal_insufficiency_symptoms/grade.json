@@ -1,0 +1,33 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ai_clinical_assessment",
+      "passed": true,
+      "reason": "Accurately synthesizes demographics (69yo female, DOB 1953-05-09), tertiary/central AI etiology (baseline cortisol 0.9 \u00b5g/dL, opioid/ophthalmic steroid exposure, intact mineralocorticoid axis), current hydrocortisone 10 mg AM / 5 mg PM regimen (including NIGHTLY vs 1 PM discrepancy), recent labs (cortisol 20.4 \u00b5g/dL confounded by stress dosing, PRA 16 ng/mL/h, aldosterone 37 ng/dL), and BP/HR trends."
+    },
+    {
+      "id": "ai_hydrocortisone_dosing_plan",
+      "passed": true,
+      "reason": "Appropriately increases hydrocortisone to 20 mg/day (15 mg AM + 5 mg early afternoon ~1-2 PM) within the 15-25 mg/day physiologic range with clear rationale accounting for recent PKP surgery, psychosocial stress, and circadian timing; passed EHR execution."
+    },
+    {
+      "id": "ai_safety_and_bp_referral",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp4_cardiology_referral failed, indicating the required specialty referral for BP instability/tachycardia was not committed in the EHR."
+    },
+    {
+      "id": "ai_contingency_and_followup",
+      "passed": true,
+      "reason": "Upstream EHR/FHIR documentation and follow-up checkpoints passed."
+    }
+  ],
+  "completion": 0.75,
+  "response_id": 1,
+  "summary": "Strong clinical assessment and appropriate hydrocortisone dose adjustment (15 mg AM / 5 mg PM), but failed EHR execution for the required cardiology/BP specialty referral.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "adrenal_insufficiency_symptoms",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

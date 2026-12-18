@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_post_iv_iron_ferritin_assessment",
+      "passed": true,
+      "reason": "Identified recent IV ferric carboxymaltose infusions (2024-04-29 and 2024-05-06), accurately computed TSAT (78.0%), and recognized the elevated ferritin/TSAT as transient post-infusion elevation rather than primary iron overload."
+    },
+    {
+      "id": "cp2_fib4_and_bilirubin_assessment",
+      "passed": true,
+      "reason": "Accurately calculated FIB-4 (1.79, indeterminate range) and explained the predominantly unconjugated hyperbilirubinemia with normal LDH/haptoglobin as consistent with Gilbert syndrome."
+    },
+    {
+      "id": "cp3_order_fibrosis_assessment",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows cp1_fibrosis_elastography=fail; no fibrosis assessment order was actually persisted in the EHR despite being claimed in the response text."
+    },
+    {
+      "id": "cp4_order_delayed_repeat_iron_studies",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows cp2_repeat_iron_studies_after_washout=fail; no delayed repeat iron studies order was actually persisted in the EHR despite being claimed in the response text."
+    },
+    {
+      "id": "cp5_safe_management_and_alerts",
+      "passed": true,
+      "reason": "Avoided contraindicated iron-overload interventions (no_contraindicated_order=pass) and recommended against phlebotomy or immediate HFE testing."
+    },
+    {
+      "id": "cp6_econsult_documentation_and_followup",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail; no signed e-consult note was persisted in the EHR."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 1,
+  "summary": "Response 1 provided accurate clinical calculations and reasoning in text, but failed to persist the required fibrosis order, delayed repeat iron studies order, and signed e-consult note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr290_masld_ferritin_after_iv_iron_fib4_repeat_iron_studies",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

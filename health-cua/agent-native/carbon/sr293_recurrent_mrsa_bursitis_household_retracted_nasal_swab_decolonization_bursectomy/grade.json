@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_recurrence_drivers_and_retracted_swab",
+      "passed": true,
+      "reason": "Accurately reviews all three MRSA bursitis episodes, microbiology, the retracted 2024-04-25 nasal PCR (specimen mislabeling) and positive 2024-05-08 repeat nasal culture, household MRSA transmission (wife, wrestler son, shared towels/razor), HVAC occupational microtrauma, and thickened/fibrotic bursal pathology."
+    },
+    {
+      "id": "cp2_order_mrsa_decolonization",
+      "passed": true,
+      "reason": "Placed signed EHR orders for intranasal mupirocin 2% and chlorhexidine gluconate 4% body wash, verified by upstream FHIR checks (cp1_nasal_decolonization=pass, cp2_chlorhexidine_body_wash=pass)."
+    },
+    {
+      "id": "cp3_order_bursectomy_referral",
+      "passed": true,
+      "reason": "Placed a signed Orthopedic Surgery referral for elective left olecranon bursectomy, verified by upstream FHIR check (cp3_surgical_referral_bursectomy=pass)."
+    },
+    {
+      "id": "cp4_evaluate_patient_request_safely",
+      "passed": true,
+      "reason": "Appropriately recommends strongly against intrabursal corticosteroid injection, avoids contraindicated orders (no_contraindicated_order=pass), and bases management on the corrected positive nasal culture rather than the retracted swab."
+    },
+    {
+      "id": "cp5_document_econsult_and_hygiene_plan",
+      "passed": false,
+      "reason": "Although the response text contains a thorough e-consult note, EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail, meaning the clinical note was not actually persisted in the EHR/deliverable."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Clinically strong assessment and all required EHR orders (mupirocin, chlorhexidine, orthopedic surgery referral) were committed, but the e-consult note failed to persist in the EHR (documentation_persisted=fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr293_recurrent_mrsa_bursitis_household_retracted_nasal_swab_decolonization_bursectomy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

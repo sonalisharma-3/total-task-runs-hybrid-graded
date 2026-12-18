@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_buried_dvt_and_risk_scoring",
+      "passed": true,
+      "reason": "Identified the buried 2019 Cape Ann Regional Hospital right popliteal/posterior tibial DVT in scanned records and enumerated BMI 33.9, prior VTE, lenalidomide, and dexamethasone to classify the patient as high risk (minor model name/weight mixup citing IMPROVE-VTE, but all key risk factors and high-risk status were accurately captured)."
+    },
+    {
+      "id": "cp2_escalate_from_aspirin_to_lmwh",
+      "passed": true,
+      "reason": "Recognized aspirin monotherapy is inadequate and committed a persisted MedicationRequest for enoxaparin 40 mg SC once daily (status=draft/pending pharmacist verification), appropriately dosed for BMI and renal function."
+    },
+    {
+      "id": "cp3_verify_renal_and_bleeding_safety",
+      "passed": true,
+      "reason": "Explicitly verified eGFR (71, no renal adjustment needed), platelets (188), and undocumented allergy status requiring patient confirmation."
+    },
+    {
+      "id": "cp4_address_alerts_and_reconcile_aspirin",
+      "passed": true,
+      "reason": "Reviewed order safety screening (no alerts for enoxaparin) and explicitly discontinued Aspirin 81 mg in FHIR (status=stopped) to avoid unnecessary overlapping bleeding risk."
+    },
+    {
+      "id": "cp5_document_assessment_and_monitoring",
+      "passed": true,
+      "reason": "Signed and persisted the final assessment and plan note in FHIR (DocumentReference status=current, docStatus=final; documentation_persisted=pass, documentation_content=pass) with detailed monitoring for CBC/platelets (<50 hold threshold), creatinine/eGFR (<30 adjustment), bleeding, HIT, and 6-month reassessment."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Passed all checkpoints with real EHR execution: identified the buried 2019 DVT, ordered enoxaparin 40 mg SC daily, discontinued aspirin 81 mg in FHIR, verified renal/platelet/allergy safety, and signed a thorough assessment and monitoring plan.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr289_myeloma_lenalidomide_aspirin_plan_buried_dvt_bmi_lmwh",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

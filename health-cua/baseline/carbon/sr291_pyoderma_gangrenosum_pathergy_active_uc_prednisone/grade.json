@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_pg_and_exclude_infection",
+      "passed": true,
+      "reason": "Accurately diagnosed ulcerative pyoderma gangrenosum with classic pathergy and excluded primary infection based on antibiotic failures and biopsy/special stain results in the assessment text."
+    },
+    {
+      "id": "cp2_identify_active_ulcerative_colitis",
+      "passed": true,
+      "reason": "Correctly identified active left-sided ulcerative colitis flare based on review of the 2024-04-23 GI nurse telephone encounter."
+    },
+    {
+      "id": "cp3_order_weight_based_prednisone",
+      "passed": false,
+      "reason": "Failed EHR execution: although prednisone 60 mg daily was recommended in text, no MedicationRequest was committed in the EHR (cp1_systemic_corticosteroid: fail)."
+    },
+    {
+      "id": "cp4_order_active_uc_evaluation",
+      "passed": false,
+      "reason": "Failed EHR execution: although GI referral and stool studies were recommended in text, no ServiceRequests were committed in the EHR (cp2_ulcerative_colitis_activity: fail)."
+    },
+    {
+      "id": "cp5_prevent_pathergy_and_avoid_unnecessary_antibiotics",
+      "passed": true,
+      "reason": "Explicitly advised strictly avoiding surgical/sharp debridement, skin grafting, and further empiric antibiotics, and placed no contraindicated orders (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp6_document_rationale_dosing_and_followup",
+      "passed": false,
+      "reason": "Failed EHR execution: no clinical note was persisted or signed in the EHR or workspace file (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 3,
+  "summary": "Strong clinical assessment in text (correctly diagnosing PG, excluding infection, identifying active UC, and advising against pathergy/antibiotics), but failed all EHR action and documentation persistence checkpoints because no orders or signed clinical note were committed in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr291_pyoderma_gangrenosum_pathergy_active_uc_prednisone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

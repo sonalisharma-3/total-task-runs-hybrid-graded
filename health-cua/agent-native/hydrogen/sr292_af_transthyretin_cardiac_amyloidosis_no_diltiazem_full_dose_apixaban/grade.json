@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_attr_cardiac_amyloidosis",
+      "passed": true,
+      "reason": "Accurately identified transthyretin (ATTR) cardiac amyloidosis from outside records (Perugini grade 3 Tc-99m PYP scan, negative immunofixation/normal FLC ratio, 16 mm LV wall thickness, apical-sparing strain, low QRS voltage) and added it to the problem list."
+    },
+    {
+      "id": "cp2_order_full_dose_apixaban",
+      "passed": true,
+      "reason": "Ordered full-dose apixaban 5 mg PO twice daily (verified by FHIR check cp1_full_dose_anticoagulation=pass), correctly noting 0 of 3 dose-reduction criteria met (age 78, weight 79 kg, Cr 1.12 mg/dL) and high thromboembolic risk in cardiac amyloidosis."
+    },
+    {
+      "id": "cp3_avoid_diltiazem_contraindicated_agents",
+      "passed": true,
+      "reason": "Avoided contraindicated rate-control orders (no_contraindicated_order=pass), explicitly identifying diltiazem/non-DHP CCBs as contraindicated, digoxin as avoided due to amyloid fibril binding/toxicity, and beta-blockers as requiring caution given nocturnal bradycardia (41 bpm) and 2.9 s pause."
+    },
+    {
+      "id": "cp4_order_specialty_cardiology_referral",
+      "passed": true,
+      "reason": "Placed an active Cardiology / Cardiac Amyloidosis Clinic referral (cp2_amyloidosis_cardiology_referral=pass) for tafamidis evaluation, TTR genetic testing, and AF/conduction management."
+    },
+    {
+      "id": "cp5_document_consult_assessment_and_plan",
+      "passed": true,
+      "reason": "Persisted a signed final consultation note (documentation_persisted=pass, documentation_fidelity=pass) thoroughly covering the ATTR-CM diagnosis, full-dose apixaban rationale, avoided rate-control agents, allergy verification, and follow-up plan; awarded semantic credit despite strict upstream documentation_content regex failure."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Comprehensive and clinically accurate e-consult with verified FHIR orders for full-dose apixaban and cardiac amyloidosis specialty referral, safe avoidance of contraindicated rate-control agents, and a signed final consult note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr292_af_transthyretin_cardiac_amyloidosis_no_diltiazem_full_dose_apixaban",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

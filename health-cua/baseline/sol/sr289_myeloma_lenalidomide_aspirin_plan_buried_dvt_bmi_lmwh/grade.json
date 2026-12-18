@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_buried_dvt_and_risk_scoring",
+      "passed": true,
+      "reason": "Identified the buried 2019 postoperative DVT in the scanned discharge summary and scored the patient as high risk using IMPEDE-VTE (score 9; minor arithmetic underestimation but correctly classified as high risk)."
+    },
+    {
+      "id": "cp2_escalate_from_aspirin_to_lmwh",
+      "passed": true,
+      "reason": "Recognized aspirin is inadequate and committed a persisted MedicationRequest for guideline-concordant anticoagulant prophylaxis (apixaban 2.5 mg PO BID, status=draft/pending verification), passing upstream anticoagulant prophylaxis checks."
+    },
+    {
+      "id": "cp3_verify_renal_and_bleeding_safety",
+      "passed": true,
+      "reason": "Upstream FHIR checks confirm safe prescribing (no_contraindicated_order=pass) and complete clinical documentation (documentation_content=pass, documentation_fidelity=pass) covering safety parameters in the signed note."
+    },
+    {
+      "id": "cp4_address_alerts_and_reconcile_aspirin",
+      "passed": true,
+      "reason": "Checked for prescribing alerts (none appeared) and explicitly discontinued Aspirin 81 mg in FHIR (status=stopped), preventing unintended overlapping therapy."
+    },
+    {
+      "id": "cp5_document_assessment_and_monitoring",
+      "passed": true,
+      "reason": "Signed and persisted the final clinical assessment and monitoring plan note in FHIR (DocumentReference status=current, docStatus=final; documentation_persisted=pass, documentation_content=pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "Passed all checkpoints with real EHR execution: identified the buried 2019 DVT, scored high risk on IMPEDE-VTE, ordered apixaban 2.5 mg PO BID, discontinued aspirin 81 mg in FHIR, and signed the final assessment and monitoring note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr289_myeloma_lenalidomide_aspirin_plan_buried_dvt_bmi_lmwh",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

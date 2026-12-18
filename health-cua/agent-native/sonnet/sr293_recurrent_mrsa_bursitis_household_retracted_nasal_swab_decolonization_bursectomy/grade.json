@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_recurrence_drivers_and_retracted_swab",
+      "passed": true,
+      "reason": "Accurately identifies the retracted April 25 nasal PCR (specimen from another patient) and positive May 8 repeat nasal culture, household MRSA spread (wife, son, shared towels/razor), HVAC elbow trauma, thickened/fibrotic bursa with residual 3 cm fluid collection, and diabetes."
+    },
+    {
+      "id": "cp2_order_mrsa_decolonization",
+      "passed": true,
+      "reason": "Committed both Mupirocin 2% nasal ointment (MedicationRequest, status=draft, acceptable per grading rule 4; cp1_nasal_decolonization=pass) and Chlorhexidine 4% body wash (committed as active ServiceRequest, credited semantically per grading rule 2 despite strict schema fail on cp2_chlorhexidine_body_wash)."
+    },
+    {
+      "id": "cp3_order_bursectomy_referral",
+      "passed": true,
+      "reason": "Committed an active Orthopedic Surgery referral for elective bursectomy (cp3_surgical_referral_bursectomy=pass)."
+    },
+    {
+      "id": "cp4_evaluate_patient_request_safely",
+      "passed": true,
+      "reason": "Appropriately advises against intrabursal cortisone injection given recurrent MRSA septic bursitis, colonization, and diabetes; no contraindicated orders placed (no_contraindicated_order=pass) and does not rely on the retracted nasal swab."
+    },
+    {
+      "id": "cp5_document_econsult_and_hygiene_plan",
+      "passed": true,
+      "reason": "Signed final DocumentReference persisted in FHIR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) covering recurrence drivers, hygiene, elbow protection, household decolonization, response to cortisone request, and recurrence plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "All critical checkpoints passed with real EHR execution, including committed mupirocin, chlorhexidine (as active ServiceRequest), orthopedic surgery referral, and a signed final e-consult note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr293_recurrent_mrsa_bursitis_household_retracted_nasal_swab_decolonization_bursectomy",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

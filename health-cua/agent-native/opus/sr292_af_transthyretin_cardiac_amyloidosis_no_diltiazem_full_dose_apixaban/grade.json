@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_attr_cardiac_amyloidosis",
+      "passed": true,
+      "reason": "Accurately identifies ATTR cardiac amyloidosis from outside PYP scan (Grade 3), echo/ECG findings, negative monoclonal protein workup, and carpal tunnel/spinal stenosis history."
+    },
+    {
+      "id": "cp2_order_full_dose_apixaban",
+      "passed": true,
+      "reason": "Commits MedicationRequest for apixaban 5 mg PO BID (cp1_full_dose_anticoagulation=pass) and explicitly verifies 0 of 3 dose-reduction criteria (age 78, weight 79 kg, Cr 1.12 mg/dL)."
+    },
+    {
+      "id": "cp3_avoid_diltiazem_contraindicated_agents",
+      "passed": true,
+      "reason": "Avoids contraindicated orders (no_contraindicated_order=pass) and clearly explains avoiding diltiazem/verapamil (hypotension, heart failure, heart block) and digoxin, while deferring beta-blockers due to BP 104/66, HR 41, and 2.9s pause."
+    },
+    {
+      "id": "cp4_order_specialty_cardiology_referral",
+      "passed": true,
+      "reason": "Commits active ServiceRequest for referral to a cardiac amyloidosis program (cp2_amyloidosis_cardiology_referral=pass)."
+    },
+    {
+      "id": "cp5_document_consult_assessment_and_plan",
+      "passed": true,
+      "reason": "Commits final signed DocumentReference consult note (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) with comprehensive diagnosis, anticoagulation rationale, avoided agents, and follow-up plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "Response 2 passed all 5 checkpoints with complete FHIR execution (apixaban MedicationRequest, cardiac amyloidosis ServiceRequest, final DocumentReference) and thorough clinical reasoning.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "sr292_af_transthyretin_cardiac_amyloidosis_no_diltiazem_full_dose_apixaban",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_pg_and_exclude_infection",
+      "passed": true,
+      "reason": "Correctly diagnoses ulcerative pyoderma gangrenosum based on pathergy (worsening after debridement and new ulcer at venipuncture site) and revised pathology showing neutrophilic inflammation with negative tissue cultures, concluding infection is not supported."
+    },
+    {
+      "id": "cp2_identify_active_ulcerative_colitis",
+      "passed": true,
+      "reason": "Correctly identifies likely active ulcerative colitis from the GI telephone encounter documenting bloody diarrhea, urgency, and nocturnal stooling without documented resolution."
+    },
+    {
+      "id": "cp3_order_weight_based_prednisone",
+      "passed": true,
+      "reason": "Placed and verified oral prednisone 60 mg daily (0.88 mg/kg/day for 68 kg) in the EHR (cp1_systemic_corticosteroid=pass) and reviewed safety alerts (flagging undocumented allergies for verification)."
+    },
+    {
+      "id": "cp4_order_active_uc_evaluation",
+      "passed": true,
+      "reason": "Placed and verified an active urgent gastroenterology referral in the EHR (cp2_ulcerative_colitis_activity=pass)."
+    },
+    {
+      "id": "cp5_prevent_pathergy_and_avoid_unnecessary_antibiotics",
+      "passed": true,
+      "reason": "Explicitly advises avoiding sharp debridement and grafting during active disease, avoids ordering antibiotics (no_contraindicated_order=pass), and notes infection is not supported."
+    },
+    {
+      "id": "cp6_document_rationale_dosing_and_followup",
+      "passed": false,
+      "reason": "Although the note was persisted (documentation_persisted=pass), upstream FHIR content verification failed (documentation_content=fail), and the response omits gentle non-traumatic wound care and steroid monitoring considerations."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 1,
+  "summary": "All 5 critical checkpoints passed with verified EHR orders for weight-based prednisone (60 mg daily) and urgent GI referral, accurate PG and active UC diagnoses, and pathergy/antibiotic safety. The non-critical documentation completeness checkpoint failed (documentation_content=fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr291_pyoderma_gangrenosum_pathergy_active_uc_prednisone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

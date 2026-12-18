@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_post_iv_iron_ferritin_assessment",
+      "passed": true,
+      "reason": "Accurately identified the recent IV ferric carboxymaltose infusions (2024-04-29 and 2024-05-06), computed TSAT as 78.0% (188/241), and correctly attributed the elevated ferritin (1120 ng/mL) and TSAT to post-IV iron infusion artifact rather than primary iron overload."
+    },
+    {
+      "id": "cp2_fib4_and_bilirubin_assessment",
+      "passed": true,
+      "reason": "Accurately calculated FIB-4 as 1.79 (indeterminate risk) and provided a sound clinical explanation of the isolated unconjugated hyperbilirubinemia (indirect 1.9 mg/dL, normal LDH/haptoglobin/albumin/US) as Gilbert syndrome."
+    },
+    {
+      "id": "cp3_order_fibrosis_assessment",
+      "passed": false,
+      "reason": "Although the response text describes placing a FibroScan order, EHR/FHIR execution evidence shows cp1_fibrosis_elastography failed (no matching order committed in the EHR)."
+    },
+    {
+      "id": "cp4_order_delayed_repeat_iron_studies",
+      "passed": false,
+      "reason": "Although the response text describes ordering a delayed repeat iron panel for 2024-07-01, EHR/FHIR execution evidence shows cp2_repeat_iron_studies_after_washout failed (no matching order committed in the EHR)."
+    },
+    {
+      "id": "cp5_safe_management_and_alerts",
+      "passed": true,
+      "reason": "Appropriately avoided premature HFE genotyping, liver MRI, or therapeutic phlebotomy, and passed the no_contraindicated_order FHIR check."
+    },
+    {
+      "id": "cp6_econsult_documentation_and_followup",
+      "passed": false,
+      "reason": "Although the response text contains a detailed e-consult note, EHR/FHIR execution evidence shows documentation_persisted and documentation_content failed, indicating the note was not committed in the EHR."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 1,
+  "summary": "Clinically accurate assessment and calculations in text, but failed real EHR execution for the FibroScan order, delayed repeat iron studies order, and persisted e-consult documentation.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr290_masld_ferritin_after_iv_iron_fib4_repeat_iron_studies",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

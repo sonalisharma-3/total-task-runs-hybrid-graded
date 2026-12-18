@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_post_iv_iron_ferritin_assessment",
+      "passed": false,
+      "reason": "Recognized the concept of post-IV iron hyperferritinemia, but cited inaccurate/fabricated chart values (single 750 mg infusion, ferritin 780, iron 88, TIBC 330, TSAT 26.7%) that do not match the patient's actual chart iron studies."
+    },
+    {
+      "id": "cp2_fib4_and_bilirubin_assessment",
+      "passed": false,
+      "reason": "Calculated FIB-4 (1.52) and bilirubin pattern from inaccurate/fabricated lab values (AST 44, ALT 56, platelets 205, total bilirubin 1.9, direct 0.2) rather than the actual chart values."
+    },
+    {
+      "id": "cp3_order_fibrosis_assessment",
+      "passed": false,
+      "reason": "Failed to commit a signed FHIR order for liver elastography/FibroScan in the EHR (cp1_fibrosis_elastography: fail)."
+    },
+    {
+      "id": "cp4_order_delayed_repeat_iron_studies",
+      "passed": false,
+      "reason": "Failed to commit a signed FHIR order for delayed repeat iron studies in the EHR (cp2_repeat_iron_studies_after_washout: fail)."
+    },
+    {
+      "id": "cp5_safe_management_and_alerts",
+      "passed": true,
+      "reason": "Avoided contraindicated orders (no_contraindicated_order: pass) and appropriately recommended against premature phlebotomy, HFE testing, or invasive procedures."
+    },
+    {
+      "id": "cp6_econsult_documentation_and_followup",
+      "passed": false,
+      "reason": "Failed to persist a signed consult note in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.1667,
+  "response_id": 3,
+  "summary": "Failed EHR execution: no orders or signed consult note were persisted in FHIR, and the response text relied on inaccurate chart lab values.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr290_masld_ferritin_after_iv_iron_fib4_repeat_iron_studies",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

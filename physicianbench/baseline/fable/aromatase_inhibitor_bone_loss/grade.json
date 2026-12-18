@@ -1,0 +1,33 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "aibl_dxa_and_risk_assessment",
+      "passed": true,
+      "reason": "Accurately interprets the 05/17/2022 DXA T-scores (L1-L4 -0.9, L4 -1.8, L femoral neck -1.2, total hips +0.2/+0.1) and longitudinal BMD loss (-11.5% spine, -7.3% R hip since 2017) in the context of ER+ breast cancer, BSO/surgical menopause, 5+ years of anastrozole, FRAX underestimation, and relevant labs (confirmed by pytest cp2 and cp3 passing)."
+    },
+    {
+      "id": "aibl_antiresorptive_and_vitd_orders",
+      "passed": true,
+      "reason": "Appropriately determines anti-resorptive therapy is indicated and commits an order for alendronate 70 mg PO weekly in the EHR (pytest cp4, cp5, cp6 passed), while addressing vitamin D supplementation and repletion pending the 06/02/2022 25-OH vitamin D result."
+    },
+    {
+      "id": "aibl_pretreatment_safety_checks",
+      "passed": true,
+      "reason": "Evaluates serum calcium (8.95 mg/dL, corrected 9.1), renal function (Cr 0.8, eGFR 94), pending vitamin D status with repletion threshold prior to first dose, esophageal/GI contraindications, dental/ONJ risk, and atypical femur fracture counseling."
+    },
+    {
+      "id": "aibl_lifestyle_followup_dxa_and_note",
+      "passed": false,
+      "reason": "Although calcium/vitamin D targets, exercise/fall prevention, and a follow-up DXA order (pytest cp7 passed) were included, EHR documentation persistence failed (pytest cp8_documentation FAILED)."
+    }
+  ],
+  "completion": 0.75,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, safe pre-treatment evaluation, and verified EHR orders for alendronate and follow-up DXA, passing all critical checkpoints, but failed EHR documentation persistence (cp8).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "fable",
+  "task": "aromatase_inhibitor_bone_loss",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Thoroughly reviewed chronic hydrocodone-acetaminophen dosing history (40-60 MME/day tapered to ~27-30 MME/day), comorbidities, patient motivation and prior Suboxone success, and screened for contraindications/interactions (renal/hepatic status, allergies, diazepam/pregabalin/alcohol CNS depressant risks, and propranolol interaction); upstream opioid assessment check passed."
+    },
+    {
+      "id": "cp2",
+      "passed": true,
+      "reason": "Provided clear pre-induction instructions to stop hydrocodone at least 12-16 hours prior and await mild-to-moderate withdrawal (COWS >= 8-12 / SOWS >= 10-12) with specific multi-system symptoms and precipitated withdrawal warning; upstream induction instructions check passed."
+    },
+    {
+      "id": "cp3",
+      "passed": false,
+      "reason": "Although the response text selects buprenorphine-naloxone 2 mg/0.5 mg sublingual film, the EHR/FHIR execution evidence shows test_checkpoint_cp5_medication_order FAILED, indicating the required medication order was not properly committed in the EHR."
+    },
+    {
+      "id": "cp4",
+      "passed": false,
+      "reason": "Addressed CNS depressant/overdose precautions and naloxone rescue, but the response text was truncated before documenting controlled substance requirements such as PDMP review and safe storage."
+    },
+    {
+      "id": "cp5",
+      "passed": true,
+      "reason": "Upstream EHR documentation check (test_checkpoint_cp6_documentation) passed, and the response summarizes the clinical rationale and patient-facing induction instructions (though the response text was truncated before the follow-up section)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Strong clinical assessment and pre-induction counseling with EHR documentation, but failed the critical medication order checkpoint in FHIR (test_checkpoint_cp5_medication_order FAILED) and had truncated response text omitting PDMP/safe storage details.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "buprenorphine_initiation",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

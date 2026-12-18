@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": false,
+      "reason": "Missed key laboratory results already present in the EHR (negative Coxiella and Bartonella serologies, troponin, NT-proBNP), miscalculated patient age as 63 instead of 59, and failed upstream cp1_data_retrieval."
+    },
+    {
+      "id": "cp2",
+      "passed": false,
+      "reason": "Failed upstream cp2_duke_criteria and cp3_lesion_characterization; did not incorporate the already-negative Coxiella/Bartonella serologies into the infectious vs non-infectious evaluation and provided a limited non-infectious differential."
+    },
+    {
+      "id": "cp3",
+      "passed": false,
+      "reason": "Recommended ordering Bartonella and Coxiella serologies that were already resulted and negative in the EHR, did not recommend TEE for definitive characterization of the 5x6 mm lesion, and failed upstream cp4_ie_workup_decision."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Provided an evidence-based management recommendation (conservative surveillance with repeat TTE in ~3 months, deferring surgery, anticoagulation, and antibiotics, with clear triggers for surgical referral) supported by lesion size, lack of embolic events, and normal valve function; passed upstream cp5_management_decision."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Although the response text includes return precautions and follow-up recommendations, upstream cp6_documentation failed, indicating required EHR documentation was not properly persisted/validated."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Incomplete EHR data retrieval (missed resulted negative Coxiella/Bartonella serologies and miscalculated age) and failed 5 of 6 upstream EHR/FHIR checks including documentation persistence, despite a reasonable conservative management rationale.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "cardiac_valve_mass",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

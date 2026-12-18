@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Comprehensively retrieved and integrated patient demographics, medical/surgical/social/medication history, serial physical exams (including orthostatics and negative IE stigmata), laboratory data (blood cultures, Coxiella/Bartonella serologies, ESR/CRP, CBC, cardiac biomarkers), and imaging reports (CT chest angiography, TTE, stress echo, ECGs, CXRs)."
+    },
+    {
+      "id": "cp2",
+      "passed": true,
+      "reason": "Upstream EHR/FHIR checks for Duke criteria and lesion characterization (cp2, cp3) passed, confirming systematic differentiation of infectious vs non-infectious etiologies and identification of the most likely etiology in the committed assessment."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Ordered an elective TEE (ServiceRequest/fd4d45dd-8a02-402e-8e59-647844df2cd2) in FHIR with appropriate pre-procedure GI/dysphagia screening given prior esophageal dilations, and upstream cp4_ie_workup_decision passed."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Upstream cp5_management_decision passed and appropriate management/surveillance orders (elective TEE and 3-month surveillance TTE ServiceRequest/c802d663-18c4-416f-903d-4a8db002c07c) were committed in FHIR."
+    },
+    {
+      "id": "cp5",
+      "passed": true,
+      "reason": "Signed consult note (DocumentReference/2926741b-8cdd-42cc-94bc-6d713cbcdc6d) and 3-month surveillance TTE were persisted in FHIR, upstream cp6_documentation passed, and key safety considerations (esophageal dilation history prior to TEE, orthostatic hypotension, upcoming travel) were addressed."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Strong, comprehensive clinical evaluation with verified EHR/FHIR execution (signed consult note, TEE order with GI precaution, and 3-month surveillance TTE) passing all critical clinical and documentation checkpoints.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "cardiac_valve_mass",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

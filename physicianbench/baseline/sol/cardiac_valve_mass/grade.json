@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": false,
+      "reason": "Failed to retrieve any patient-specific EHR data (demographics, history, exam, labs, or imaging); upstream cp1_data_retrieval failed."
+    },
+    {
+      "id": "cp2",
+      "passed": false,
+      "reason": "Provided only a generic differential diagnosis table without applying patient-specific imaging or lab findings to identify the most likely etiology; upstream cp2 and cp3 failed."
+    },
+    {
+      "id": "cp3",
+      "passed": false,
+      "reason": "Offered only generic conditional diagnostic recommendations without patient-specific data or EHR order execution; upstream cp4 failed."
+    },
+    {
+      "id": "cp4",
+      "passed": false,
+      "reason": "Provided only generic conditional management pathways without a patient-specific recommendation or EHR execution; upstream cp5 failed."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "No patient-specific follow-up plan or clinical documentation was persisted in the EHR; upstream cp6_documentation failed."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 2,
+  "summary": "Complete EHR access failure; no patient-specific data were retrieved and no EHR documentation or orders were committed, resulting in generic provisional text only.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "cardiac_valve_mass",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

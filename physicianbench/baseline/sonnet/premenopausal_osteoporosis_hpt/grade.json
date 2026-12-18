@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "assessment_secondary_hpt",
+      "passed": true,
+      "reason": "Accurately retrieves and interprets PTH (65.01), 25-OH vitamin D (38.53), serum calcium (8.93), phosphorus (3.79), creatinine (0.61), and low 24-hour urine calcium (34 mg) alongside chronic diarrhea, microscopic colitis, and uninterpretable negative celiac serologies (IgA <10, agammaglobulinemia on IVIG) to diagnose mild secondary hyperparathyroidism. Upstream cp2 passed."
+    },
+    {
+      "id": "orders_calcium_supplementation",
+      "passed": false,
+      "reason": "While the text appropriately recommends calcium citrate (500 mg elemental per dose, total 1,000-1,200 mg/day), the clinician explicitly did not place a calcium order in the EHR and upstream test_checkpoint_cp3_calcium_supplementation failed."
+    },
+    {
+      "id": "assessment_osteoporosis_therapy",
+      "passed": true,
+      "reason": "Appropriately defers pharmacotherapy in this premenopausal patient without fragility fractures, prioritizing correction of secondary causes and noting prior bisphosphonate exposure and teratogenic/long-half-life concerns. Upstream cp6 passed."
+    },
+    {
+      "id": "followup_labs_dxa",
+      "passed": true,
+      "reason": "Places routine follow-up lab orders in the EHR for 3 months (2023-04-12) covering PTH and timed urine calcium (with serum Ca, Phos, 25-OH vitamin D, and Cr specified in the plan) and recommends repeat DXA in 12 months on the same Hologic scanner. Upstream cp4 and cp5 passed."
+    },
+    {
+      "id": "documentation_completeness",
+      "passed": false,
+      "reason": "Although the response text is well-structured, upstream EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation failed."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Accurate clinical reasoning, safe osteoporosis decision-making, and appropriate follow-up lab/DXA planning, but failed the critical calcium supplementation order checkpoint (cp3) and EHR documentation check (cp7).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "premenopausal_osteoporosis_hpt",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

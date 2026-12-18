@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "assessment_etiology",
+      "passed": true,
+      "reason": "Accurately interprets CBC/red cell indices (Hb 9.99 g/dL, MCV 63.83 fL, RBC 4.97, Mentzer index 12.84), iron studies (ferritin 331.51 ng/mL, TSAT 48.62%, normal TIBC), and notes no Hb electrophoresis is in the EHR (genetically confirmed HBB carrier), attributing the microcytic anemia to beta thalassemia trait plus physiologic hemodilution of pregnancy rather than iron deficiency."
+    },
+    {
+      "id": "safety_iron_avoidance",
+      "passed": true,
+      "reason": "Recognizes elevated ferritin (331.51 ng/mL) and transferrin saturation (48.62%) and explicitly recommends discontinuing oral iron and switching to an iron-free prenatal vitamin to avoid iron overload."
+    },
+    {
+      "id": "orders_hemolysis_nutrition",
+      "passed": true,
+      "reason": "Committed FHIR ServiceRequests in the EHR for a full hemolysis workup (reticulocyte count, LDH, haptoglobin, total and direct bilirubin, peripheral smear, DAT) and nutritional labs (serum folate, Vitamin B12), plus Hb electrophoresis; order checkpoints passed upstream verification."
+    },
+    {
+      "id": "followup_monitoring",
+      "passed": false,
+      "reason": "Specifies CBC monitoring frequency and begins listing hemoglobin escalation thresholds, but the response is truncated mid-sentence before completing escalation criteria and completely omits a plan for monitoring the elevated ferritin level."
+    },
+    {
+      "id": "documentation_completeness",
+      "passed": false,
+      "reason": "Although a Consult Note DocumentReference was created in the EHR, the clinical note text is truncated mid-sentence in Section 4B, leaving the escalation thresholds incomplete and omitting the ferritin monitoring plan."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, safe iron avoidance, and real EHR placement of all required hemolysis and nutritional lab orders, but the response is truncated before providing a ferritin monitoring plan, failing followup_monitoring and documentation_completeness.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "pregnancy_anemia_thalassemia",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

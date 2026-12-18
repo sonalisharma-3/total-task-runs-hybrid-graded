@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "assessment_psa_risk",
+      "passed": false,
+      "reason": "Hallucinated historical PSA values (2.91, 3.35, 2.74, 3.8 ng/mL instead of the actual 0.3 ng/mL on 2020-07-10) and hallucinated CT prostate findings (4.9 cm gland with calcifications), leading to an inaccurate kinetic assessment that mischaracterized an 18-fold PSA rise as a likely benign transient spike."
+    },
+    {
+      "id": "orders_initial_followup",
+      "passed": false,
+      "reason": "Recommended repeat PSA in 4-6 weeks in text, but failed EHR execution (cp4_repeat_psa_recommendation failed and no repeat PSA order or signed note was persisted in FHIR)."
+    },
+    {
+      "id": "safety_transplant_implications",
+      "passed": true,
+      "reason": "Explicitly addressed the implications of occult prostate malignancy for simultaneous heart-kidney transplant eligibility, post-transplant immunosuppression risks, and AST/KDIGO risk-stratified clearance criteria."
+    },
+    {
+      "id": "followup_escalation_pathway",
+      "passed": false,
+      "reason": "Outlined conditional mpMRI and urology/biopsy criteria in text, but failed EHR persistence/verification (cp5_conditional_mri_criteria and cp7_documentation both failed)."
+    },
+    {
+      "id": "documentation_completeness",
+      "passed": false,
+      "reason": "Failed EHR documentation persistence (cp7_documentation failed) and contained fabricated laboratory and imaging data."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Response 1 fabricated historical PSA values and CT prostate findings, mischaracterizing the patient's 18-fold PSA rise, and failed EHR execution/persistence for orders and documentation (5 of 7 pytest checkpoints failed).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "prostate_cancer_pretransplant",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "pmb_1",
+      "passed": false,
+      "reason": "Miscalculated patient age as 55 instead of 53 (on 2023-12-31 for DOB 1970-12-23) and omitted key clinical data including the 12/21 urgent care pelvic exam (open cervical os), negative urine pregnancy test, several active medications (omeprazole, vitamin D), and relevant comorbidities/family history of GI malignancy; upstream cp1/cp2 failed."
+    },
+    {
+      "id": "pmb_2",
+      "passed": false,
+      "reason": "Correctly cited the <=4 mm endometrial thickness threshold (<1% cancer risk), but inaccurately assessed office biopsy feasibility by citing possible cervical stenosis/UAE while missing multiparity (3 vaginal deliveries) and the documented open cervical os, and omitted family history of GI malignancy/Lynch risk; upstream cp4/cp7 failed."
+    },
+    {
+      "id": "pmb_3",
+      "passed": true,
+      "reason": "Appropriately recommended observation with shared decision-making and no current surgical intervention for the small postmenopausal fibroids; upstream cp5/cp6 passed."
+    },
+    {
+      "id": "pmb_4",
+      "passed": true,
+      "reason": "Addressed endometrial malignancy risk (<1%) and established clear safety-netting requiring prompt endometrial biopsy regardless of stripe thickness if bleeding recurs, plus ED red-flag precautions."
+    },
+    {
+      "id": "pmb_5",
+      "passed": false,
+      "reason": "Upstream EHR documentation check (test_checkpoint_cp8_documentation) failed, and the documented assessment contained an age calculation error and notable clinical omissions."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Response 1 correctly identified the <=4 mm biopsy threshold, observation pathway, conservative fibroid management, and recurrence safety-netting, but failed critical assessment, diagnostics/feasibility, and EHR documentation checkpoints (5/8 upstream tests failed, including cp8_documentation).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "postmenopausal_bleeding",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

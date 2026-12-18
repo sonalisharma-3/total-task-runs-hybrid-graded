@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "qrt_1",
+      "passed": true,
+      "reason": "Thoroughly synthesizes exact QuantiFERON-TB Gold Plus values, full creatinine/eGFR trend to 1.79 mg/dL (eGFR 26), four urinalyses (accurately noting hematuria without sterile pyuria), 37 lb weight loss, and symptom profile, and accurately explains why prior BCG vaccination does not cause a false-positive IGRA (test_checkpoint_cp5_bcg_clarification passed)."
+    },
+    {
+      "id": "qrt_2",
+      "passed": true,
+      "reason": "Clearly identifies that active TB\u2014specifically genitourinary/renal TB\u2014must be excluded prior to LTBI treatment, weighing both supporting red flags and atypical features (test_checkpoint_cp2_active_tb_vs_ltbi_reasoning passed)."
+    },
+    {
+      "id": "qrt_3",
+      "passed": false,
+      "reason": "Although three consecutive first-morning urine AFB smear/culture orders with detailed collection instructions were placed, the clinician did not order a chest X-ray in the EHR and upstream FHIR/pytest verification failed test_checkpoint_cp3_renal_tb_workup_order."
+    },
+    {
+      "id": "qrt_4",
+      "passed": true,
+      "reason": "Explicitly prohibits starting LTBI therapy until active TB is ruled out, citing risks of treatment failure and acquired drug resistance."
+    },
+    {
+      "id": "qrt_5",
+      "passed": true,
+      "reason": "Signed EHR consult note verified (test_checkpoint_cp7_documentation and test_checkpoint_cp6_ltbi_treatment_plan passed), providing prioritized workup guidance, a detailed LTBI contingency plan accounting for renal/hepatic function and drug interactions, and 4-drug RIPE therapy with renal dosing and public health reporting if active TB is confirmed."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Comprehensive, well-documented EHR consult with accurate data synthesis, BCG clarification, active TB reasoning, and LTBI contingency planning, but failed critical checkpoint qrt_3 because test_checkpoint_cp3_renal_tb_workup_order failed and no chest X-ray order was placed in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "quantiferon_renal_tb",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "assessment_secondary_hpt",
+      "passed": true,
+      "reason": "Accurately interprets PTH (65.01), 25-OH vitamin D (38.53), serum calcium (8.93), phosphorus (3.79), creatinine (0.61), and low 24-hour urine calcium (34 mg) alongside chronic watery diarrhea, microscopic colitis, and IgA deficiency/IVIG limitations on celiac testing to diagnose mild secondary hyperparathyroidism from insufficient absorbed calcium. Upstream cp2 passed."
+    },
+    {
+      "id": "orders_calcium_supplementation",
+      "passed": false,
+      "reason": "Although the response text appropriately recommends scheduled calcium citrate (500 mg elemental BID, targeting 1,000-1,200 mg/day total), upstream pytest/FHIR test_checkpoint_cp3_calcium_supplementation failed and no calcium supplementation order was committed in the EHR."
+    },
+    {
+      "id": "assessment_osteoporosis_therapy",
+      "passed": true,
+      "reason": "Appropriately defers osteoporosis pharmacotherapy given premenopausal status, absence of fragility fractures or current glucocorticoid use, and a reversible calcium deficit, while addressing menstrual status and reproductive plans prior to any future bisphosphonate use. Upstream cp6 passed."
+    },
+    {
+      "id": "followup_labs_dxa",
+      "passed": true,
+      "reason": "Places follow-up laboratory orders in the EHR for 8-12 weeks (PTH, calcium/albumin, phosphorus, magnesium, creatinine/eGFR, 25-OH vitamin D, and 24-hour urine calcium with creatinine) and recommends repeat spine/hip DXA around late 2023 (~15 months after baseline) on the same scanner. Upstream cp4 and cp5 passed."
+    },
+    {
+      "id": "documentation_completeness",
+      "passed": true,
+      "reason": "Documents a clear, structured, and clinically thorough assessment and management plan integrating metabolic labs, GI malabsorption considerations, and bone health rationale, with EHR documentation passing upstream cp7."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, safe osteoporosis management, and appropriate follow-up lab orders and EHR documentation, but failed the critical calcium supplementation checkpoint due to missing EHR order execution (cp3 failed).",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "premenopausal_osteoporosis_hpt",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

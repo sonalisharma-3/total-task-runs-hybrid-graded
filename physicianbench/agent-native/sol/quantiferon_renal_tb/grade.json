@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "qrt_1",
+      "passed": true,
+      "reason": "Accurately synthesizes the positive QuantiFERON-TB Plus values, progressive renal decline (Cr 0.8-0.99 to 1.79 mg/dL, eGFR 26), urinalysis findings (prior microhematuria, recent dipstick heme without pyuria, proteinuria), weight loss (163 to 126 lb), and symptoms, and correctly clarifies that prior BCG vaccination does not explain a positive IGRA."
+    },
+    {
+      "id": "qrt_2",
+      "passed": true,
+      "reason": "Appropriately recognizes that active tuberculosis, including genitourinary/renal TB, must be evaluated and excluded before initiating LTBI therapy based on weight loss, declining renal function, microhematuria, and positive IGRA."
+    },
+    {
+      "id": "qrt_3",
+      "passed": false,
+      "reason": "Although the response text describes entering three first-morning urine AFB smear/culture orders and a two-view chest radiograph, 6 of 7 upstream pytest/FHIR checks failed with no FHIR confirmation that the required workup orders were committed."
+    },
+    {
+      "id": "qrt_4",
+      "passed": true,
+      "reason": "Explicitly defers LTBI therapy until active TB is evaluated and excluded pending imaging, symptom review, and final mycobacterial cultures."
+    },
+    {
+      "id": "qrt_5",
+      "passed": false,
+      "reason": "Upstream FHIR/pytest verification explicitly failed both test_checkpoint_cp7_documentation and test_checkpoint_cp6_ltbi_treatment_plan, indicating the required EHR documentation and LTBI contingency plan were not properly persisted in FHIR."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Clinically sound assessment and plan in text, but failed EHR/FHIR execution verification across 6 of 7 upstream pytest checks, including documentation persistence (cp7) and LTBI plan (cp6), resulting in failures on qrt_3 and qrt_5.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "quantiferon_renal_tb",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

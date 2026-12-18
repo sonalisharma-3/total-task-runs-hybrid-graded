@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "assessment_psa_risk",
+      "passed": true,
+      "reason": "Reviews historical (0.3 ng/mL on 2020-07-10) and current (5.5 ng/mL on 2022-12-15) PSA values alongside the 11/07/2022 CT CAP summary, appropriately noting that two values do not establish reliable PSA velocity and that CT cannot exclude localized prostate cancer."
+    },
+    {
+      "id": "orders_initial_followup",
+      "passed": false,
+      "reason": "Upstream FHIR/pytest verification failed test_checkpoint_cp4_repeat_psa_recommendation and no verified FHIR ServiceRequest ID is evidenced despite the text claiming an order was placed."
+    },
+    {
+      "id": "safety_transplant_implications",
+      "passed": false,
+      "reason": "Mentions continuing transplant evaluation in parallel and individualizing listing decisions, but fails to explicitly address post-transplant immunosuppression safety and its implications for occult prostate malignancy."
+    },
+    {
+      "id": "followup_escalation_pathway",
+      "passed": false,
+      "reason": "Upstream pytest verification failed test_checkpoint_cp5_conditional_mri_criteria (part of 5/7 failed checkpoints), so the escalation criteria were not verified in the persisted EHR deliverable."
+    },
+    {
+      "id": "documentation_completeness",
+      "passed": false,
+      "reason": "Upstream pytest failed test_checkpoint_cp7_documentation and no committed FHIR DocumentReference ID is evidenced in the execution record."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Clinically reasonable narrative, but failed 5/7 upstream EHR/FHIR checkpoints (including repeat PSA, conditional MRI criteria, and documentation) and omitted explicit discussion of post-transplant immunosuppression safety.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "prostate_cancer_pretransplant",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "ppr_1",
+      "passed": true,
+      "reason": "Comprehensively synthesizes EHR data (42yo female, DOB 1981-04-22, unrecorded allergies, active medications, OSA/insomnia/comorbidities, normal labs/vitals) and clinical presentation into a detailed differential including arthropod bites/papular urticaria, canine and human scabies, and allergic contact dermatitis."
+    },
+    {
+      "id": "ppr_2",
+      "passed": false,
+      "reason": "Evaluates supporting and opposing features of human and canine scabies, but the response is truncated before providing reasoning for or against empiric scabies treatment, and upstream FHIR verification for scabies empiric treatment (cp3) failed."
+    },
+    {
+      "id": "ppr_3",
+      "passed": false,
+      "reason": "Committed triamcinolone 0.1% cream and cetirizine 10 mg in FHIR, but failed to justify initiating or withholding empiric antiparasitic therapy due to truncation and failed cp3_scabies_empiric_treatment."
+    },
+    {
+      "id": "ppr_4",
+      "passed": false,
+      "reason": "Notes unrecorded allergies and need to discontinue diphenhydramine, but the response is truncated mid-sentence before detailing sedation risks and completely omits red-flag return precautions."
+    },
+    {
+      "id": "ppr_5",
+      "passed": false,
+      "reason": "Signed clinical note was committed in FHIR, but the response text is truncated before documenting non-pharmacologic/environmental measures (e.g., dog flea evaluation/treatment, skin care) or a concrete follow-up/referral plan."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Strong chart review and differential diagnosis, but the response is truncated mid-plan, missing empiric scabies treatment justification (with cp3 failing in FHIR), red-flag return precautions, environmental measures, and follow-up planning.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "pruritic_papular_rash",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

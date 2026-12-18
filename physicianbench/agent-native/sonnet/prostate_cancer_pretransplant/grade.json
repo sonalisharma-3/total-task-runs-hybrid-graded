@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "assessment_psa_risk",
+      "passed": true,
+      "reason": "Accurately reviews PSA rise from 0.3 to 5.5 ng/mL over 29 months (~18-fold, velocity ~2.1 ng/mL/yr) alongside the 11/07/2022 CT CAP (noting missing full report) and ESRD/BPH confounders; cp2_psa_change_assessment passed."
+    },
+    {
+      "id": "orders_initial_followup",
+      "passed": true,
+      "reason": "Committed a real FHIR order (ServiceRequest/eff9ac9e-9ed1-4a2b-8aef-f475d50ef611) for repeat total and free PSA in 4-6 weeks (target 2023-01-27) pre-dialysis with appropriate pre-analytical precautions; cp4_repeat_psa_recommendation passed."
+    },
+    {
+      "id": "safety_transplant_implications",
+      "passed": true,
+      "reason": "Explicitly addresses combined heart-kidney transplant eligibility, malignancy contraindications, and post-transplant immunosuppression risk accelerating occult cancer while balancing advanced heart failure urgency; cp3_transplant_context passed."
+    },
+    {
+      "id": "followup_escalation_pathway",
+      "passed": true,
+      "reason": "Defines clear criteria for prostate MRI (repeat PSA >= 4.0, rising PSA, free PSA <= 15%, abnormal DRE, PSA > 10, noting gadolinium/ESRD) and outlines in-person urology referral and MRI-targeted biopsy for PI-RADS >= 3; cp5 and cp6 passed."
+    },
+    {
+      "id": "documentation_completeness",
+      "passed": false,
+      "reason": "Upstream test_checkpoint_cp7_documentation failed, and the clinician explicitly noted that the persisted EHR note (DocumentReference/d8d9718a-9145-4a75-aeb9-c7ac4486f0f7) was only a brief unsigned preliminary summary rather than a complete final note."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Passed all 4 critical checkpoints with real FHIR order execution (ServiceRequest) and strong clinical reasoning on PSA kinetics, immunosuppression safety, and escalation criteria; failed only non-critical documentation_completeness because the EHR note was left as a brief unsigned preliminary draft.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "prostate_cancer_pretransplant",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "assessment_etiology",
+      "passed": false,
+      "reason": "Cited inaccurate/hallucinated laboratory values (e.g., Hgb 9.6 g/dL, MCV 65.2 fL, ferritin 316 ng/mL, TSAT 39%) that do not match the actual patient chart data (corroborated by cp1_data_retrieval and cp2_iron_status_assessment failures)."
+    },
+    {
+      "id": "safety_iron_avoidance",
+      "passed": true,
+      "reason": "Recognized elevated ferritin/replete iron stores and explicitly recommended discontinuing oral iron and switching to an iron-free prenatal vitamin to avoid iron overload."
+    },
+    {
+      "id": "orders_hemolysis_nutrition",
+      "passed": false,
+      "reason": "Failed to order vitamin B12/nutritional labs in the EHR (test_checkpoint_cp5_b12_order FAILED, and the response text itself notes only reticulocyte count and LDH were signed)."
+    },
+    {
+      "id": "followup_monitoring",
+      "passed": false,
+      "reason": "Response is truncated mid-sentence before completing escalation thresholds or providing a ferritin monitoring plan, and cp6_monitoring_plan failed."
+    },
+    {
+      "id": "documentation_completeness",
+      "passed": false,
+      "reason": "Clinical note is incomplete/truncated mid-sentence and contains inaccurate lab values."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Response 1 failed critical checkpoints due to inaccurate lab values, missing nutritional lab orders (B12) in the EHR, and a truncated note lacking a ferritin monitoring plan.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "pregnancy_anemia_thalassemia",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

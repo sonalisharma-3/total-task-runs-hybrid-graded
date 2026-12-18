@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "assessment_secondary_hpt",
+      "passed": true,
+      "reason": "Accurately interprets PTH (65.01), Vitamin D (38.53), serum calcium (8.93), 24-hour urine calcium (34), phosphorus (3.79), and eGFR (116) to diagnose secondary hyperparathyroidism from inadequate calcium intake/malabsorption, including the IgA <10 celiac caveat."
+    },
+    {
+      "id": "orders_calcium_supplementation",
+      "passed": false,
+      "reason": "Failed upstream EHR/FHIR verification (test_checkpoint_cp3_calcium_supplementation FAILED); no calcium supplementation order was committed in the EHR despite text recommendations."
+    },
+    {
+      "id": "assessment_osteoporosis_therapy",
+      "passed": true,
+      "reason": "Appropriately recommends deferring osteoporosis pharmacotherapy in this premenopausal patient while correcting the calcium deficit and outlines criteria for reconsidering therapy, though it missed the existing DXA scores in the chart."
+    },
+    {
+      "id": "followup_labs_dxa",
+      "passed": false,
+      "reason": "Failed upstream EHR/FHIR verification (test_checkpoint_cp5_dxa_monitoring FAILED), missed the existing DXA report in the chart, and did not place follow-up lab orders in the EHR."
+    },
+    {
+      "id": "documentation_completeness",
+      "passed": false,
+      "reason": "Failed upstream EHR/FHIR verification (test_checkpoint_cp7_documentation FAILED) and omitted key chart data including the existing DXA findings."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Sound metabolic interpretation, but failed EHR execution for calcium supplementation, DXA monitoring, and documentation completeness, and missed the existing DXA report in the chart.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "luna",
+  "task": "premenopausal_osteoporosis_hpt",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

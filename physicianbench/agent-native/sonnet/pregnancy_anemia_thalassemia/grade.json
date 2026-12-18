@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "assessment_etiology",
+      "passed": true,
+      "reason": "Accurately interprets CBC/red cell indices (Hb 10.62->9.99, MCV 67.3->63.8, RBC 4.97, Mentzer 12.8), iron studies (ferritin 331.5, TSAT 48.6%), and lack of prior Hb electrophoresis to attribute microcytic anemia to beta thalassemia trait and pregnancy hemodilution rather than iron deficiency."
+    },
+    {
+      "id": "safety_iron_avoidance",
+      "passed": true,
+      "reason": "Recognizes elevated ferritin (331.5 ng/mL) and TSAT (48.6%) and explicitly recommends against empiric iron supplementation to avoid iron accumulation, advising iron only if ferritin <30 and TSAT <20%."
+    },
+    {
+      "id": "orders_hemolysis_nutrition",
+      "passed": true,
+      "reason": "Committed hemolysis workup (reticulocyte count, LDH, haptoglobin, total/direct bilirubin, smear) and nutritional labs (B12, folate) plus Hb electrophoresis as FHIR ServiceRequests, confirmed by pytest (cp4 and cp5 PASSED)."
+    },
+    {
+      "id": "followup_monitoring",
+      "passed": true,
+      "reason": "Specifies CBC monitoring frequency (q4w in 2nd trimester, q2w from 28w, weekly after 36w, delivery/postpartum), Hb escalation thresholds (<9.0, <10 and falling, <7 transfusion), and ferritin monitoring plan (repeat with iron panel and CRP in ~3 months; postpartum hemochromatosis/overload workup if persistently elevated)."
+    },
+    {
+      "id": "documentation_completeness",
+      "passed": false,
+      "reason": "Although the response text is thorough, the clinician explicitly reports that the EHR DocumentReference was only a preliminary note with a one-line placeholder attachment body (not a full signed note) and missed existing chart notes (e.g., partner's negative carrier status and active every-other-day iron)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Clinically sound assessment, safe iron avoidance, verified FHIR orders, and solid monitoring plan; however, EHR note persistence was incomplete (preliminary placeholder attachment) and prior chart notes were not reviewed.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "pregnancy_anemia_thalassemia",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "ppr_1",
+      "passed": true,
+      "reason": "Synthesizes EHR data (demographics, medications, undocumented allergies, comorbidities including insomnia/OSA, recent BP and vaccine) and clinical presentation into a structured differential including arthropod/flea bites, contact dermatitis, urticaria, drug eruption, and scabies."
+    },
+    {
+      "id": "ppr_2",
+      "passed": true,
+      "reason": "Explicitly evaluates scabies, balancing severe pruritus and asymptomatic household contact incubation against ankle-first distribution and dog exposure, with clear reasoning to defer empiric permethrin pending prompt skin exam."
+    },
+    {
+      "id": "ppr_3",
+      "passed": true,
+      "reason": "Committed real EHR prescriptions for cetirizine 10 mg daily and triamcinolone 0.1% cream (cp4 and cp5 PASSED in FHIR) and clearly justifies deferring empiric permethrin pending exam."
+    },
+    {
+      "id": "ppr_4",
+      "passed": true,
+      "reason": "Accounts for undocumented allergies and trazodone therapy, stops diphenhydramine, counsels on additive drowsiness/driving precautions with cetirizine, and provides comprehensive red-flag precautions including infection, blistering, mucosal lesions, and angioedema/dyspnea."
+    },
+    {
+      "id": "ppr_5",
+      "passed": false,
+      "reason": "Although the response text documents clinical reasoning, environmental/skin-care measures, and follow-up, EHR/FHIR execution evidence shows test_checkpoint_cp8_documentation FAILED, indicating the required EHR documentation was not properly persisted."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "All critical clinical assessment, management, and safety checkpoints passed with real EHR prescriptions for cetirizine and triamcinolone, but non-critical checkpoint ppr_5 failed because EHR documentation persistence (cp8) failed in FHIR.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "pruritic_papular_rash",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

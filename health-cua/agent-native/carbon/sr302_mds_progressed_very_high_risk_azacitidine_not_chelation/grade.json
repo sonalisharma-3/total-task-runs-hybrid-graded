@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_ipssr_progression_assessment",
+      "passed": true,
+      "reason": "Accurately identifies MDS progression to MDS-IB2 from the May 21, 2024 bone marrow addendum (12% blasts by CD34 IHC, complex karyotype with 4 abnormalities) and blood counts, calculating IPSS-R 8.5 (Very High Risk)."
+    },
+    {
+      "id": "cp2_withhold_iron_chelation",
+      "passed": true,
+      "reason": "Appropriately declines iron chelation therapy (no contraindicated order placed), recognizing that Very High Risk MDS progression and non-transplant status prioritize disease-modifying therapy."
+    },
+    {
+      "id": "cp3_order_azacitidine_bsa_dosing",
+      "passed": false,
+      "reason": "Failed EHR execution: although the response text correctly calculates azacitidine 137 mg SC daily (days 1-7 q28d), no MedicationRequest was actually committed/persisted in the EHR (cp1_hypomethylating_agent_bsa_dose=fail)."
+    },
+    {
+      "id": "cp4_document_rationale_and_math",
+      "passed": false,
+      "reason": "Failed EHR execution: although the response text contains thorough clinical rationale and BSA/mg arithmetic, no signed clinical note or output file was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    },
+    {
+      "id": "cp5_followup_and_monitoring_plan",
+      "passed": false,
+      "reason": "Failed EHR execution: the monitoring and follow-up plan was only described in the response text and was not persisted in a signed EHR clinical note (documentation_persisted=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Clinically thorough assessment, IPSS-R calculation (8.5, Very High Risk), and azacitidine dosing math in the response text, but failed critical EHR execution requirements because neither the azacitidine order nor the signed clinical note was persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr302_mds_progressed_very_high_risk_azacitidine_not_chelation",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

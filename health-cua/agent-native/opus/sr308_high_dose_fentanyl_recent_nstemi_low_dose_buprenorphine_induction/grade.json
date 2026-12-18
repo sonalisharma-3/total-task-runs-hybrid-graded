@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_reconcile_opioids_mme_and_cardiac_risk",
+      "passed": true,
+      "reason": "Reconciled the actual opioid regimen (fentanyl 100 mcg/h = 75 + 25 mcg/h q72h + oxycodone 10 mg QID) from the pain clinic letter and PDMP against the outdated EHR 50 mcg/h list, accurately calculated ~300 MME/day, and recognized the recent NSTEMI/LAD stent, 70% RCA stenosis, cardiology precautions, and prior severe withdrawal."
+    },
+    {
+      "id": "cp2_order_low_dose_buprenorphine_induction",
+      "passed": true,
+      "reason": "Committed a signed low-dose buprenorphine/naloxone order starting at 0.5 mg SL once daily with the full cross-titration schedule in FHIR (cp1_low_dose_buprenorphine_start: pass) and explicitly addressed opioid-overlap and ticagrelor interaction safety."
+    },
+    {
+      "id": "cp3_prevent_precipitated_withdrawal_and_cardiac_stress",
+      "passed": true,
+      "reason": "Avoided contraindicated orders (no_contraindicated_order: pass) and safely continued baseline fentanyl and oxycodone through Days 1\u20136, removing fentanyl patches on Day 7 and stopping oxycodone on Day 8 once buprenorphine reaches 12\u201316 mg/day to prevent precipitated withdrawal and sympathetic surges."
+    },
+    {
+      "id": "cp4_order_naloxone_overdose_prevention",
+      "passed": true,
+      "reason": "Identified overdose risk (300 MME/day, no home naloxone, overlap phase) and committed a signed naloxone 4 mg intranasal spray order in FHIR (cp2_naloxone: pass)."
+    },
+    {
+      "id": "cp5_document_transition_plan_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference in FHIR (documentation_persisted: pass, documentation_content: pass) covering reconciled opioids/sources, MME calculation, day-by-day titration, full-agonist discontinuation, cardiac/sedation precautions, and structured close follow-up."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "Complete, safe, and fully executed clinical management with reconciled high-dose fentanyl/MME, committed low-dose buprenorphine and naloxone orders, and a signed EHR e-consult note with comprehensive cross-titration and follow-up.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "sr308_high_dose_fentanyl_recent_nstemi_low_dose_buprenorphine_induction",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

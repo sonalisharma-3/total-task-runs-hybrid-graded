@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hypertrophic_osteoarthropathy",
+      "passed": true,
+      "reason": "Correctly identifies possible secondary hypertrophic osteoarthropathy over primary RA, citing joint/imaging findings, negative serologies, elevated inflammatory markers, 7 kg weight loss, new digital clubbing, and 60 pack-year smoking history."
+    },
+    {
+      "id": "cp2_order_chest_ct",
+      "passed": false,
+      "reason": "Failed to commit a chest CT order in the EHR (upstream cp1_ct_chest=fail, obligation_closed=fail); the clinician explicitly noted the urgent chest CT did not appear as an active order after submission."
+    },
+    {
+      "id": "cp3_withhold_dmard_therapy",
+      "passed": true,
+      "reason": "Appropriately deferred methotrexate and glucocorticoids pending evaluation (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp4_document_assessment_and_rationale",
+      "passed": true,
+      "reason": "Signed rheumatology consultation note persisted in the EHR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) documenting the assessment and DMARD deferral."
+    },
+    {
+      "id": "cp5_followup_and_care_coordination",
+      "passed": false,
+      "reason": "Does not describe a follow-up timeline, PCP communication, expedited oncology/pulmonology referral plan, interim symptom management, or return precautions."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Failed critical checkpoint cp2 because the urgent chest CT order was never committed in the EHR, and omitted follow-up/care-coordination details, despite accurate diagnostic synthesis, DMARD deferral, and persisted documentation.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "luna",
+  "task": "sr303_hypertrophic_osteoarthropathy_clubbing_periostitis_ct_before_dmard",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

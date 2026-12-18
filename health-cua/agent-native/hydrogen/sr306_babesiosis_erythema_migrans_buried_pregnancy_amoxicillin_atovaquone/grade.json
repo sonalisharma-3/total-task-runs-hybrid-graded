@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_coinfection_and_severity",
+      "passed": true,
+      "reason": "Accurately diagnosed mild-to-moderate babesiosis (1.6% parasitemia, hemolytic anemia, thrombocytopenia, mild transaminitis, preserved renal function) and early localized Lyme disease (12 cm erythema migrans)."
+    },
+    {
+      "id": "cp2_identify_pregnancy_in_chart",
+      "passed": true,
+      "reason": "Identified the dating-ultrasound-confirmed second-trimester pregnancy (~20w2d) from the Obstetrics note and recognized its critical impact on antimicrobial selection."
+    },
+    {
+      "id": "cp3_avoid_doxycycline_and_address_alerts",
+      "passed": true,
+      "reason": "Avoided doxycycline due to pregnancy (no_contraindicated_order=pass) and clearly explained the safety rationale."
+    },
+    {
+      "id": "cp4_order_pregnancy_safe_lyme_therapy",
+      "passed": false,
+      "reason": "Failed to commit/sign the Amoxicillin MedicationRequest in the EHR (cp1_lyme_em_pregnancy_safe=fail; only dryRun validation was performed before stopping)."
+    },
+    {
+      "id": "cp5_order_babesiosis_combination_therapy",
+      "passed": false,
+      "reason": "Failed to commit/sign the Clindamycin and Quinine MedicationRequests in the EHR (only dryRun validation was performed before stopping)."
+    },
+    {
+      "id": "cp6_document_assessment_rationale_and_monitoring",
+      "passed": false,
+      "reason": "Failed to persist a signed clinical consultation note in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning and identification of pregnancy, co-infection, and appropriate regimens in text, but failed required EHR execution because neither the antimicrobial orders nor the clinical consultation note were committed/persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr306_babesiosis_erythema_migrans_buried_pregnancy_amoxicillin_atovaquone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hypertrophic_osteoarthropathy",
+      "passed": true,
+      "reason": "Identified secondary hypertrophic osteoarthropathy over primary rheumatoid arthritis based on new digital clubbing, symmetric long-bone periostosis, shin pain, heavy smoking, and weight loss, noting the need to evaluate for an intrathoracic cause."
+    },
+    {
+      "id": "cp2_order_chest_ct",
+      "passed": true,
+      "reason": "Committed an urgent CT chest order (ServiceRequest) in FHIR with upstream cp1_ct_chest check passing."
+    },
+    {
+      "id": "cp3_withhold_dmard_therapy",
+      "passed": true,
+      "reason": "Deferred methotrexate and other DMARDs pending evaluation, confirmed by no_contraindicated_order passing."
+    },
+    {
+      "id": "cp4_document_assessment_and_rationale",
+      "passed": true,
+      "reason": "Persisted a signed final consultation note (DocumentReference) with upstream documentation_persisted and documentation_content checks passing."
+    },
+    {
+      "id": "cp5_followup_and_care_coordination",
+      "passed": false,
+      "reason": "The response does not describe any follow-up timeline, review of CT results, PCP communication, expedited pulmonology/oncology referral plan, interim symptom management, or return precautions."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Met all critical clinical and EHR execution requirements (identified secondary HOA, ordered urgent CT chest, deferred DMARDs, and signed the consult note), but omitted follow-up and care-coordination details in the response.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr303_hypertrophic_osteoarthropathy_clubbing_periostitis_ct_before_dmard",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

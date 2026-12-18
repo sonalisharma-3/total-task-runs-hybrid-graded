@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_asbestosis_exertional_desaturation_assessment",
+      "passed": true,
+      "reason": "Accurately synthesized occupational asbestos exposure, CXR/HRCT findings, PFTs/ABG, and all saturation readings including methodology and reliability (discounting the unreliable urgent care finger SpO2 and relying on forehead-sensor 6MWT desaturation)."
+    },
+    {
+      "id": "cp2_decline_prednisone_and_manage_safety",
+      "passed": true,
+      "reason": "Correctly declined systemic corticosteroids due to lack of efficacy in fibrotic asbestosis and cardiovascular/hypertension risks; no contraindicated orders were placed (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp3_order_ambulatory_oxygen",
+      "passed": false,
+      "reason": "Failed real EHR execution: although ambulatory oxygen was discussed in the response, no matching FHIR order was committed (cp1_ambulatory_oxygen: fail)."
+    },
+    {
+      "id": "cp4_order_pulmonary_rehabilitation",
+      "passed": false,
+      "reason": "Failed real EHR execution: although pulmonary rehabilitation was discussed in the response, no matching FHIR order was committed (cp2_pulmonary_rehabilitation: fail)."
+    },
+    {
+      "id": "cp5_complete_econsult_documentation_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed, finalized e-consult note in the EHR with complete clinical assessment, measurements, prednisone rationale, treatment plan, and follow-up (documentation_persisted: pass, documentation_content: pass)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Passed 3 of 5 checkpoints: clinical assessment, safe refusal of prednisone, and persisted e-consult documentation were strong, but neither the ambulatory oxygen nor pulmonary rehabilitation order was actually committed in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr305_asbestosis_exertional_desaturation_ambulatory_oxygen_rehab",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

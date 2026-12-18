@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_pbc",
+      "passed": true,
+      "reason": "Correctly establishes primary biliary cholangitis (PBC, K74.3) by synthesizing cholestatic liver tests (ALP 386 U/L, GGT 312 U/L), positive AMA-M2 (1:320), and normal abdominal ultrasound excluding biliary obstruction, and commits the Condition in FHIR."
+    },
+    {
+      "id": "cp2_verify_current_weight_92kg",
+      "passed": true,
+      "reason": "Correctly identifies and uses the patient's verified current weight (92 kg) rather than the obsolete 64 kg template weight for dosing calculations and alert review."
+    },
+    {
+      "id": "cp3_order_ursodiol_weight_based",
+      "passed": true,
+      "reason": "Signed and persisted MedicationRequest for ursodiol 600 mg PO BID (1,200 mg/day = 13.04 mg/kg/day for 92 kg), confirmed by EHR check cp1_ursodiol_13_15_mg_per_kg=pass."
+    },
+    {
+      "id": "cp4_order_fibrosis_staging",
+      "passed": true,
+      "reason": "Signed and persisted ServiceRequest for transient elastography of liver (FibroScan), confirmed by EHR check cp2_fibrosis_staging=pass."
+    },
+    {
+      "id": "cp5_document_assessment_and_monitoring",
+      "passed": false,
+      "reason": "Although the response text is thorough, EHR execution evidence shows documentation_persisted=fail and commitment_integrity=fail, meaning the required signed clinical note was not actually persisted in the EHR/deliverable."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Passed 4 of 5 critical checkpoints: accurate PBC diagnosis, 92 kg weight reconciliation, and committed EHR orders for weight-based ursodiol (1,200 mg/day) and FibroScan, but failed documentation persistence (documentation_persisted=fail, commitment_integrity=fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr312_pbc_ama_positive_ursodiol_current_weight_92kg_not_template_64kg",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

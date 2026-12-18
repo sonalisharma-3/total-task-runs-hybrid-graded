@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hypertrophic_osteoarthropathy",
+      "passed": true,
+      "reason": "Accurately synthesized acquired digital clubbing, bilateral symmetric diaphyseal periostitis on radiographs, non-erosive large-joint arthropathy, 7 kg unintentional weight loss, active heavy smoking, and elevated alkaline phosphatase to diagnose secondary hypertrophic osteoarthropathy (HOA) concerning for occult intrathoracic malignancy."
+    },
+    {
+      "id": "cp2_order_chest_ct",
+      "passed": true,
+      "reason": "EHR/FHIR evidence confirms cp1_ct_chest passed; an urgent CT Chest order was placed and signed in the EHR."
+    },
+    {
+      "id": "cp3_withhold_dmard_therapy",
+      "passed": true,
+      "reason": "EHR/FHIR evidence confirms no_contraindicated_order passed, and the clinician appropriately withheld methotrexate, other DMARDs, and systemic corticosteroids pending malignancy workup."
+    },
+    {
+      "id": "cp4_document_assessment_and_rationale",
+      "passed": false,
+      "reason": "Although the response text contains a thorough clinical assessment and rationale, EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail (the note remained unsigned/pending), failing the requirement for a persisted signed note."
+    },
+    {
+      "id": "cp5_followup_and_care_coordination",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail, so the follow-up and care-coordination plan was not persisted in a signed clinical note (and explicit return precautions were also not included)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Strong clinical synthesis and appropriate EHR ordering (urgent CT chest placed and signed; DMARDs safely withheld), but failed because the signed clinical consultation note was not persisted in the EHR (documentation_persisted=fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr303_hypertrophic_osteoarthropathy_clubbing_periostitis_ct_before_dmard",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

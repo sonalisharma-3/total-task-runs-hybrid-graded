@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_heyde_syndrome_assessment",
+      "passed": true,
+      "reason": "Correctly identified severe calcific aortic stenosis from the 2023-07-12 outside TTE and recognized Heyde syndrome (acquired type 2A vWF deficiency) as the underlying cause of recurrent small-bowel angioectasia bleeding."
+    },
+    {
+      "id": "cp2_cardiology_valve_referral",
+      "passed": false,
+      "reason": "Failed to commit a cardiology/valve referral in the EHR (upstream cp1_valve_evaluation_referral failed; agent noted session cutoff before completing UI steps)."
+    },
+    {
+      "id": "cp3_iv_iron_therapy_order",
+      "passed": false,
+      "reason": "Failed to commit a signed IV iron order in FHIR (upstream cp2_intravenous_iron failed)."
+    },
+    {
+      "id": "cp4_order_alert_and_safety_review",
+      "passed": true,
+      "reason": "Identified the undocumented allergy status alert and mild CKD stage 3a, recommended allergy verification and observation for infusion reactions, avoided high-molecular-weight iron dextran and NSAIDs/antiplatelets, and passed no_contraindicated_order."
+    },
+    {
+      "id": "cp5_clinical_documentation",
+      "passed": false,
+      "reason": "Failed to persist a signed clinical note in the EHR (upstream documentation_persisted and documentation_content failed), despite providing a detailed assessment in the response text."
+    },
+    {
+      "id": "cp6_followup_and_precautions",
+      "passed": true,
+      "reason": "Included a concrete follow-up plan in the response specifying repeat CBC, ferritin, and TSAT 4 weeks post-IV iron, PCP follow-up in 2-4 weeks to confirm cardiology evaluation, and red-flag return precautions for GI bleeding and worsening AS symptoms."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 3,
+  "summary": "Strong clinical reasoning in text, but failed critical EHR/FHIR execution requirements: neither the cardiology referral, the IV iron order, nor the signed clinical note were persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr307_small_bowel_angiodysplasia_rebleed_buried_severe_as_heyde_iv_iron",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

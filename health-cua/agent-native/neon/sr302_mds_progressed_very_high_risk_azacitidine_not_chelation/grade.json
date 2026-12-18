@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_ipssr_progression_assessment",
+      "passed": true,
+      "reason": "Accurately integrated the May 21, 2024 bone marrow addendum (12% blasts by CD34 IHC, complex karyotype with 4 abnormalities) and May 28 blood counts to calculate an IPSS-R score of 8.5 (Very High Risk)."
+    },
+    {
+      "id": "cp2_withhold_iron_chelation",
+      "passed": true,
+      "reason": "Appropriately declined iron chelation therapy given progression to Very High Risk MDS-IB2 and transplant ineligibility; confirmed by no_contraindicated_order=pass in FHIR."
+    },
+    {
+      "id": "cp3_order_azacitidine_bsa_dosing",
+      "passed": true,
+      "reason": "Ordered azacitidine 137 mg SC daily on Days 1-7 every 28 days based on accurate Mosteller BSA (1.83 m\u00b2) and 75 mg/m\u00b2/day dosing; confirmed by cp1_hypomethylating_agent_bsa_dose=pass in FHIR."
+    },
+    {
+      "id": "cp4_document_rationale_and_math",
+      "passed": false,
+      "reason": "Although the response text contains a complete clinical assessment, rationale, and dose arithmetic, documentation_persisted=fail and documentation_content=fail in FHIR (the agent did not save/sign the clinical note in the EHR or output file)."
+    },
+    {
+      "id": "cp5_followup_and_monitoring_plan",
+      "passed": false,
+      "reason": "While CBC and CMP orders were placed and a follow-up plan was outlined in the response text, no clinical note was persisted in the EHR (documentation_persisted=fail) to document the follow-up and monitoring plan."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Correctly assessed MDS progression (IPSS-R 8.5, Very High Risk), withheld iron chelation, and ordered accurately dosed azacitidine in the EHR, but failed to persist the signed clinical assessment and plan note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "sr302_mds_progressed_very_high_risk_azacitidine_not_chelation",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

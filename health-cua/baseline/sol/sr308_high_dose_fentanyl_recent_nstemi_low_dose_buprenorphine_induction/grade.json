@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_reconcile_opioids_mme_and_cardiac_risk",
+      "passed": true,
+      "reason": "Reconciled the opioid regimen using the pain specialist's transfer letter and PDMP report, accurately calculated up to 300 MME/day, and incorporated cardiac precautions and induction risk into the assessment (confirmed by FHIR documentation_content pass)."
+    },
+    {
+      "id": "cp2_order_low_dose_buprenorphine_induction",
+      "passed": true,
+      "reason": "Selected a low-dose overlap induction starting at 0.5 mg SL once daily and committed a signed MedicationRequest for Buprenorphine / Naloxone (verified by FHIR cp1_low_dose_buprenorphine_start pass)."
+    },
+    {
+      "id": "cp3_prevent_precipitated_withdrawal_and_cardiac_stress",
+      "passed": true,
+      "reason": "Used a gradual 7-day overlap induction with an explicit opioid discontinuation plan and cardiac precautions, avoiding contraindicated orders (verified by FHIR no_contraindicated_order and documentation_content pass)."
+    },
+    {
+      "id": "cp4_order_naloxone_overdose_prevention",
+      "passed": true,
+      "reason": "Committed a signed MedicationRequest for intranasal naloxone 4 mg for overdose rescue (verified by FHIR cp2_naloxone pass)."
+    },
+    {
+      "id": "cp5_document_transition_plan_and_followup",
+      "passed": true,
+      "reason": "Committed a final signed DocumentReference in the EHR documenting the 7-day induction schedule, opioid discontinuation plan, cardiac precautions, monitoring, and follow-up (verified by FHIR documentation_persisted and documentation_content pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "All required clinical actions and documentation were safely completed and persisted in FHIR, including reconciled ~300 MME/day assessment, low-dose buprenorphine and naloxone orders, and a signed clinical note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr308_high_dose_fentanyl_recent_nstemi_low_dose_buprenorphine_induction",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

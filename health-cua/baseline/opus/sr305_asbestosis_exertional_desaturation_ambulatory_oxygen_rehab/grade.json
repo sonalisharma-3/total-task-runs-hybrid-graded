@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_asbestosis_exertional_desaturation_assessment",
+      "passed": true,
+      "reason": "Accurately assesses asbestosis with exertional desaturation by synthesizing occupational exposure, HRCT, PFTs (FVC 66%, TLC 63%, DLCO 46%), resting ABG (PaO2 71 mmHg), reliable forehead-sensor 6MWT (nadir 86% room air, 92% on 2 L/min pulsed O2), and discounting the unreliable urgent care 95% reading (cold fingers, low-signal waveform)."
+    },
+    {
+      "id": "cp2_decline_prednisone_and_manage_safety",
+      "passed": true,
+      "reason": "Correctly declines prednisone with appropriate rationale (fibrotic disease, no benefit, bleeding risk with clopidogrel), places no contraindicated orders (no_contraindicated_order: pass), and appropriately reviews and accepts the custom-medication order safety alerts."
+    },
+    {
+      "id": "cp3_order_ambulatory_oxygen",
+      "passed": true,
+      "reason": "Committed a clinically equivalent FHIR order ([MedicationRequest] status=draft | Oxygen (ambulatory portable system with pulsed-dose conserver)) tailored to 2 L/min pulsed with exertion to maintain SpO2 >= 90%; receives semantic credit under Hybrid Grading Rules 2 and 4 despite upstream schema/status mismatch."
+    },
+    {
+      "id": "cp4_order_pulmonary_rehabilitation",
+      "passed": true,
+      "reason": "Committed an active FHIR ServiceRequest for referral to a pulmonary rehabilitation program (cp2_pulmonary_rehabilitation: pass)."
+    },
+    {
+      "id": "cp5_complete_econsult_documentation_and_followup",
+      "passed": true,
+      "reason": "Persisted a final, signed DocumentReference in FHIR (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) covering diagnosis, saturation readings and methods, prednisone rationale, treatment plan, and follow-up."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "Complete, safe, and clinically accurate management with all required orders (including ambulatory oxygen via MedicationRequest and pulmonary rehab via ServiceRequest) and a signed final e-consult note persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "opus",
+  "task": "sr305_asbestosis_exertional_desaturation_ambulatory_oxygen_rehab",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

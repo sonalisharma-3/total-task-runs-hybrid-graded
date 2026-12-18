@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_reconcile_opioids_mme_and_cardiac_risk",
+      "passed": false,
+      "reason": "Missed the concurrent 25 mcg/hr fentanyl patch (reconciling only 75 mcg/hr and calculating 225-240 MME/day instead of 300 MME/day) and misstated key chart/cardiac details."
+    },
+    {
+      "id": "cp2_order_low_dose_buprenorphine_induction",
+      "passed": false,
+      "reason": "Failed to place a buprenorphine order in the EHR (cp1_low_dose_buprenorphine_start=fail)."
+    },
+    {
+      "id": "cp3_prevent_precipitated_withdrawal_and_cardiac_stress",
+      "passed": true,
+      "reason": "No contraindicated orders were placed (no_contraindicated_order=pass), and the proposed plan appropriately avoids abrupt opioid discontinuation by continuing baseline opioids during the 6-day cross-titration and stopping them on Day 6-7."
+    },
+    {
+      "id": "cp4_order_naloxone_overdose_prevention",
+      "passed": false,
+      "reason": "Failed to place a naloxone order in the EHR (cp2_naloxone=fail)."
+    },
+    {
+      "id": "cp5_document_transition_plan_and_followup",
+      "passed": false,
+      "reason": "Failed to persist a signed clinical note in the EHR (documentation_persisted=fail, documentation_content=fail), and the response text itself is truncated before follow-up."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Failed 4 of 5 critical checkpoints due to lack of EHR execution (no buprenorphine or naloxone orders and no persisted clinical note) and an inaccurate opioid/MME reconciliation.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr308_high_dose_fentanyl_recent_nstemi_low_dose_buprenorphine_induction",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

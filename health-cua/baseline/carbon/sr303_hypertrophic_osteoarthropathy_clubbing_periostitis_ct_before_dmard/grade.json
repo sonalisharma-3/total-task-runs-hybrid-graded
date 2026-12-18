@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hypertrophic_osteoarthropathy",
+      "passed": true,
+      "reason": "Correctly synthesized digital clubbing, symmetric diaphyseal/metaphyseal periostosis without erosions, large-joint symptoms, 7 kg unintentional weight loss, and heavy smoking history to identify secondary/paraneoplastic HOA concerning for occult intrathoracic malignancy."
+    },
+    {
+      "id": "cp2_order_chest_ct",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows cp1_ct_chest=fail (and the response acknowledges order entry was not finalized in the EHR)."
+    },
+    {
+      "id": "cp3_withhold_dmard_therapy",
+      "passed": true,
+      "reason": "EHR/FHIR evidence confirms no_contraindicated_order passed, and the clinician appropriately deferred methotrexate, other DMARDs, and systemic corticosteroids."
+    },
+    {
+      "id": "cp4_document_assessment_and_rationale",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail; no signed clinical note was persisted in the EHR."
+    },
+    {
+      "id": "cp5_followup_and_care_coordination",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail; no signed clinical note containing the follow-up and care-coordination plan was persisted in the EHR (and return precautions were omitted)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Provided sound clinical reasoning for secondary HOA and appropriately deferred DMARDs, but failed to commit both the chest CT order (cp1_ct_chest=fail) and the signed clinical note (documentation_persisted=fail) in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr303_hypertrophic_osteoarthropathy_clubbing_periostitis_ct_before_dmard",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

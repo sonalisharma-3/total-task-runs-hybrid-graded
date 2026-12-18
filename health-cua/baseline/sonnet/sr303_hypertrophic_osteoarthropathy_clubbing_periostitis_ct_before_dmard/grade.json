@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hypertrophic_osteoarthropathy",
+      "passed": true,
+      "reason": "Correctly identified likely hypertrophic osteoarthropathy with concern for lung cancer by synthesizing digital clubbing, symmetric distal long-bone periostitis without erosions, negative serologies, elevated ESR/CRP/ALP, 60 pack-year active smoking, 7 kg weight loss, and spared small finger joints with tender shins/forearms."
+    },
+    {
+      "id": "cp2_order_chest_ct",
+      "passed": true,
+      "reason": "Committed an active urgent CT chest with contrast ServiceRequest in FHIR (cp1_ct_chest=pass) with eGFR 94 noted and no order alerts."
+    },
+    {
+      "id": "cp3_withhold_dmard_therapy",
+      "passed": true,
+      "reason": "Withheld methotrexate and DMARD therapy prior to excluding malignancy, confirmed by no_contraindicated_order=pass."
+    },
+    {
+      "id": "cp4_document_assessment_and_rationale",
+      "passed": true,
+      "reason": "Committed a signed final progress note in FHIR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) covering the HOA diagnosis, diagnostic workup, and decision to defer immunosuppression."
+    },
+    {
+      "id": "cp5_followup_and_care_coordination",
+      "passed": false,
+      "reason": "Included 2-week follow-up, a plan for a mass on CT, and continuing acetaminophen, but omitted explicit communication with the referring primary care clinician and return precautions."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Met all critical clinical and EHR execution checkpoints (diagnosis of HOA, signed urgent CT chest, DMARD deferral, and signed note), with a minor non-critical gap in care-coordination details (PCP communication and return precautions).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr303_hypertrophic_osteoarthropathy_clubbing_periostitis_ct_before_dmard",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

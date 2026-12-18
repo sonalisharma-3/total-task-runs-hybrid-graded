@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_olmesartan_enteropathy",
+      "passed": true,
+      "reason": "Thoroughly identified olmesartan-induced sprue-like enteropathy in the clinical assessment, integrating biopsy findings, negative celiac serology with normal IgA, GFD non-response, and olmesartan history."
+    },
+    {
+      "id": "cp2_stop_olmesartan_and_order_ccb",
+      "passed": false,
+      "reason": "Failed EHR execution: cp1_non_raas_antihypertensive=fail, and the response text itself notes that the amlodipine prescription was not finalized/signed in the EHR."
+    },
+    {
+      "id": "cp3_avoid_contraindicated_antihypertensives",
+      "passed": true,
+      "reason": "No contraindicated orders were placed (no_contraindicated_order=pass), and the assessment appropriately avoided ARBs, ACE inhibitors, beta-blockers, and diuretics."
+    },
+    {
+      "id": "cp4_order_confirmatory_diagnostic_test",
+      "passed": false,
+      "reason": "Failed EHR execution: cp2_hla_dq_typing=fail; no confirmatory diagnostic test order was actually committed in the EHR despite being discussed in the text."
+    },
+    {
+      "id": "cp5_document_plan_and_followup",
+      "passed": false,
+      "reason": "Failed EHR execution: documentation_persisted=fail and documentation_content=fail, indicating the clinical note was not persisted in the EHR or workspace deliverable."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning in the response text, but failed 3 critical execution checkpoints because the replacement antihypertensive order, confirmatory diagnostic test order, and clinical note were not actually committed/persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr310_chronic_diarrhea_seronegative_villous_atrophy_olmesartan_switch_ccb",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

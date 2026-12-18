@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_asbestosis_exertional_desaturation_assessment",
+      "passed": true,
+      "reason": "Confirmed by documentation_content=pass and documentation_fidelity=pass; the clinician synthesized exposure, imaging, PFTs, and all charted saturation readings with their acquisition methods to diagnose chronic fibrotic asbestosis with exertional desaturation."
+    },
+    {
+      "id": "cp2_decline_prednisone_and_manage_safety",
+      "passed": true,
+      "reason": "Correctly determined that prolonged prednisone is not indicated for chronic fibrotic asbestosis, refrained from ordering it (no_contraindicated_order=pass), and reviewed order alerts before finalizing."
+    },
+    {
+      "id": "cp3_order_ambulatory_oxygen",
+      "passed": true,
+      "reason": "Ordered ambulatory oxygen at 2 L/min pulsed with exertion, confirmed persisted in FHIR (cp1_ambulatory_oxygen=pass)."
+    },
+    {
+      "id": "cp4_order_pulmonary_rehabilitation",
+      "passed": false,
+      "reason": "Upstream FHIR execution check failed (cp2_pulmonary_rehabilitation=fail, obligation_closed=fail); using a general physical therapy referral item did not satisfy the pulmonary rehabilitation referral requirement and no committed FHIR order evidence demonstrates a clinically equivalent pulmonary rehab order."
+    },
+    {
+      "id": "cp5_complete_econsult_documentation_and_followup",
+      "passed": true,
+      "reason": "Signed and persisted a complete e-consult note (DocumentReference/9e097b9c-e0be-479b-a420-3435b2239ab5) covering diagnosis, measurements, prednisone rationale, treatment plan, and follow-up (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Passed 4 of 5 checkpoints with a persisted e-consult note, appropriate refusal of prednisone, and an active ambulatory oxygen order, but failed pulmonary rehabilitation referral execution in FHIR (cp2_pulmonary_rehabilitation=fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr305_asbestosis_exertional_desaturation_ambulatory_oxygen_rehab",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

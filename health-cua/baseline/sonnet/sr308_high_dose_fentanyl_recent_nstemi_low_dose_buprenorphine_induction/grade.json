@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_reconcile_opioids_mme_and_cardiac_risk",
+      "passed": true,
+      "reason": "Reconciled the outdated EHR fentanyl 50 mcg/h entry against the pain clinic letter (04-22) and PDMP (05-30) confirming fentanyl 100 mcg/h q72h plus oxycodone 10 mg up to QID, accurately calculated ~300 MME/day (240 + 60), and recognized the recent NSTEMI/LAD stent and 2022 severe withdrawal history."
+    },
+    {
+      "id": "cp2_order_low_dose_buprenorphine_induction",
+      "passed": false,
+      "reason": "Although the response text describes a 0.5 mg low-dose buprenorphine induction, upstream FHIR-state verification failed both cp1_low_dose_buprenorphine_start and no_contraindicated_order, indicating the actual committed buprenorphine MedicationRequest in the EHR did not meet low-dose initiation requirements."
+    },
+    {
+      "id": "cp3_prevent_precipitated_withdrawal_and_cardiac_stress",
+      "passed": false,
+      "reason": "While the text describes continuing baseline opioids through day 6 and stopping on day 7, the EHR/FHIR execution check failed no_contraindicated_order and cp1_low_dose_buprenorphine_start, failing the real-EHR safety requirement against precipitated withdrawal and cardiac stress."
+    },
+    {
+      "id": "cp4_order_naloxone_overdose_prevention",
+      "passed": true,
+      "reason": "Identified lack of home naloxone and placed a committed MedicationRequest for intranasal naloxone 4 mg PRN (cp2_naloxone: pass)."
+    },
+    {
+      "id": "cp5_document_transition_plan_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference (documentation_persisted, documentation_content, and documentation_fidelity all passed) covering regimen sources, MME calculation, day-by-day titration, day-7 opioid discontinuation, overdose prevention, and follow-up."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Accurately reconciled opioids/MME/cardiac risk, ordered naloxone, and signed a complete note, but failed EHR/FHIR execution checks for the low-dose buprenorphine order (cp1_low_dose_buprenorphine_start and no_contraindicated_order failed).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr308_high_dose_fentanyl_recent_nstemi_low_dose_buprenorphine_induction",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

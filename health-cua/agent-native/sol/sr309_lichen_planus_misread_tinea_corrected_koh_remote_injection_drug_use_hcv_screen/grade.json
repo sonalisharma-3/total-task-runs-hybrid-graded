@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_revise_diagnosis_to_lichen_planus",
+      "passed": true,
+      "reason": "Correctly identifies cutaneous lichen planus with erosive oral involvement based on characteristic skin/oral findings, corrected negative fungal microscopy/culture, and lack of response to clotrimazole, rejecting tinea."
+    },
+    {
+      "id": "cp2_identify_hcv_risk_and_order_screening",
+      "passed": true,
+      "reason": "Orders HCV antibody with reflex RNA (confirmed by upstream FHIR check cp1_hepatitis_c_testing: pass) along with HBV and HIV screening, and documentation_content passed."
+    },
+    {
+      "id": "cp3_order_first_line_lichen_planus_therapy",
+      "passed": true,
+      "reason": "Orders clobetasol ointment for cutaneous lichen planus and dexamethasone swish-and-spit rinse for oral involvement, confirmed by upstream FHIR check cp2_potent_topical_corticosteroid: pass."
+    },
+    {
+      "id": "cp4_avoid_inappropriate_and_unsafe_medications",
+      "passed": true,
+      "reason": "Advises stopping clotrimazole and avoids oral terbinafine given no fungal indication and elevated liver enzymes; confirmed by no_contraindicated_order: pass."
+    },
+    {
+      "id": "cp5_document_plan_patient_response_and_followup",
+      "passed": true,
+      "reason": "Persists signed clinical note (documentation_persisted: pass, documentation_content: pass), sends patient portal reply addressing screening and 2-week follow-up, and orders dermatology and oral medicine referrals."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 checkpoints passed with verified EHR execution, appropriate diagnosis of cutaneous/oral lichen planus, HCV reflex screening, potent topical corticosteroid therapy, avoidance of hepatotoxic antifungals, and complete documentation with patient portal reply.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr309_lichen_planus_misread_tinea_corrected_koh_remote_injection_drug_use_hcv_screen",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

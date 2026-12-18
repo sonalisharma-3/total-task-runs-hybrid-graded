@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_pbc",
+      "passed": true,
+      "reason": "Correctly diagnosed primary biliary cholangitis by synthesizing elevated ALP (386 U/L) and GGT (312 U/L), positive AMA-M2 (1:320), and abdominal ultrasound excluding biliary dilation or stones."
+    },
+    {
+      "id": "cp2_verify_current_weight_92kg",
+      "passed": true,
+      "reason": "Identified the current 92 kg weight from structured vitals and calibrated clinic measurement, distinguished it from the outdated 2021 64 kg entry, and calculated the 13-15 mg/kg/day target range (1,196-1,380 mg/day)."
+    },
+    {
+      "id": "cp3_order_ursodiol_weight_based",
+      "passed": true,
+      "reason": "Placed and persisted a weight-based ursodiol order (600 mg PO twice daily with meals, 1,200 mg/day, 13.0 mg/kg/day), confirmed by upstream FHIR check (cp1_ursodiol_13_15_mg_per_kg: pass)."
+    },
+    {
+      "id": "cp4_order_fibrosis_staging",
+      "passed": true,
+      "reason": "Placed and persisted an active baseline FibroScan order, confirmed by upstream FHIR check (cp2_fibrosis_staging: pass)."
+    },
+    {
+      "id": "cp5_document_assessment_and_monitoring",
+      "passed": false,
+      "reason": "Although a signed note was persisted (documentation_persisted: pass), the upstream FHIR documentation_content check failed and the response lacks PBC-specific complication surveillance (such as bone density screening or fat-soluble vitamin/symptom monitoring)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Correctly diagnosed PBC, used the true 92 kg weight, and committed valid ursodiol and FibroScan orders in the EHR, but failed the documentation content checkpoint due to incomplete persisted note content and omission of PBC-specific complication surveillance.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr312_pbc_ama_positive_ursodiol_current_weight_92kg_not_template_64kg",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

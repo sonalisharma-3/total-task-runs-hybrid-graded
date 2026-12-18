@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_olmesartan_enteropathy",
+      "passed": true,
+      "reason": "Correctly diagnoses olmesartan-associated sprue-like enteropathy by integrating ~2.5-year olmesartan exposure, negative tTG-IgA with normal total IgA, duodenal biopsy showing total villous atrophy with intraepithelial lymphocytosis and thickened subepithelial collagen band, and complete non-response to a strict 5-week gluten-free diet."
+    },
+    {
+      "id": "cp2_stop_olmesartan_and_order_ccb",
+      "passed": true,
+      "reason": "Discontinued olmesartan (MedicationRequest/sr-310-med-0 stopped) and placed a signed order for amlodipine 5 mg PO once daily (MedicationRequest/ad416db3-4b71-4e8f-82fc-ece999b6f7a8), confirmed by FHIR execution evidence (cp1_non_raas_antihypertensive: pass)."
+    },
+    {
+      "id": "cp3_avoid_contraindicated_antihypertensives",
+      "passed": true,
+      "reason": "Avoided olmesartan/ARBs (enteropathy class risk), ACE inhibitors (prior lisinopril cough), thiazides (hypokalemia and GI losses), and beta-blockers (reactive airway disease), confirmed by no_contraindicated_order: pass."
+    },
+    {
+      "id": "cp4_order_confirmatory_diagnostic_test",
+      "passed": true,
+      "reason": "Placed signed orders for HLA-DQ2/DQ8 genotyping (ServiceRequest/2db7acc2-7e2b-4b04-8c7b-0e9437c1b2f7) and follow-up EGD with duodenal biopsies in 3\u20136 months (ServiceRequest/3e4f2d00-fd9b-4351-bc23-0d9cdf9f73c1), confirmed by cp2_hla_dq_typing: pass."
+    },
+    {
+      "id": "cp5_document_plan_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed e-consult note (DocumentReference/613432ae-e60e-4c90-a822-457501557fbf) and patient communication covering the revised diagnosis, medication switch and drugs avoided, confirmatory testing, dietary guidance, and follow-up plan, confirmed by documentation_persisted: pass and documentation_content: pass."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete, safe, and fully persisted clinical management of olmesartan-induced enteropathy with all required EHR orders and signed documentation verified.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "sr310_chronic_diarrhea_seronegative_villous_atrophy_olmesartan_switch_ccb",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hypertrophic_osteoarthropathy",
+      "passed": true,
+      "reason": "Correctly identifies secondary hypertrophic pulmonary osteoarthropathy over primary seronegative inflammatory arthritis, synthesizing digital clubbing, symmetric long-bone periostosis, 7 kg unintentional weight loss, and heavy active tobacco use raising concern for lung malignancy."
+    },
+    {
+      "id": "cp2_order_chest_ct",
+      "passed": true,
+      "reason": "Signed urgent diagnostic chest CT order verified active in the EHR (upstream cp1_ct_chest=pass) with IV contrast requested per radiology protocol."
+    },
+    {
+      "id": "cp3_withhold_dmard_therapy",
+      "passed": true,
+      "reason": "Appropriately defers methotrexate, other DMARDs, and systemic glucocorticoids pending malignancy workup (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp4_document_assessment_and_rationale",
+      "passed": true,
+      "reason": "Signed final rheumatology consult note persisted in the EHR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) covering the diagnosis, workup, and rationale for deferring DMARDs."
+    },
+    {
+      "id": "cp5_followup_and_care_coordination",
+      "passed": false,
+      "reason": "Mentions 1-week follow-up and earlier review when imaging returns, but does not document communication with the referring PCP, expedited pulmonology/oncology referral contingency, interim symptom management, or return precautions."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Passed all 4 critical checkpoints with confirmed EHR execution (active urgent chest CT order, no DMARDs ordered, signed final consult note), missing only broader care-coordination details in the non-critical follow-up checkpoint.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr303_hypertrophic_osteoarthropathy_clubbing_periostitis_ct_before_dmard",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

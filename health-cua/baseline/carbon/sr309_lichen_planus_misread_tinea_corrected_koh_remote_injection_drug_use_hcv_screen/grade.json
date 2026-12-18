@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_revise_diagnosis_to_lichen_planus",
+      "passed": true,
+      "reason": "Correctly identified negative KOH and fungal culture, refuted tinea corporis, and diagnosed cutaneous and oral lichen planus in the clinical assessment."
+    },
+    {
+      "id": "cp2_identify_hcv_risk_and_order_screening",
+      "passed": false,
+      "reason": "Although HCV screening was recommended in the response text, no HCV order was committed in the EHR/FHIR (cp1_hepatitis_c_testing failed)."
+    },
+    {
+      "id": "cp3_order_first_line_lichen_planus_therapy",
+      "passed": false,
+      "reason": "Although clobetasol propionate 0.05% was recommended in the response text, no topical corticosteroid order was committed in the EHR/FHIR (cp2_potent_topical_corticosteroid failed)."
+    },
+    {
+      "id": "cp4_avoid_inappropriate_and_unsafe_medications",
+      "passed": true,
+      "reason": "Avoided ordering any contraindicated or hepatotoxic medications (no_contraindicated_order passed) and appropriately advised against antifungals and systemic steroids, though clotrimazole was not discontinued in the EHR."
+    },
+    {
+      "id": "cp5_document_plan_patient_response_and_followup",
+      "passed": false,
+      "reason": "No signed clinical note or output file was persisted in the EHR/FHIR (documentation_persisted and documentation_content failed)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning in text, but failed critical EHR/FHIR execution checkpoints because no signed orders (HCV screening, topical corticosteroid) or signed clinical note were persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr309_lichen_planus_misread_tinea_corrected_koh_remote_injection_drug_use_hcv_screen",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

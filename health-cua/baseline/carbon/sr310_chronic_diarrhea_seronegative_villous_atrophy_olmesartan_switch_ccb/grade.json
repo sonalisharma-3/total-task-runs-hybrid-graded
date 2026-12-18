@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_olmesartan_enteropathy",
+      "passed": true,
+      "reason": "Correctly identifies olmesartan-induced sprue-like enteropathy as the likely diagnosis in the response text, integrating negative celiac serologies, duodenal biopsy findings, GFD non-response, and olmesartan exposure history."
+    },
+    {
+      "id": "cp2_stop_olmesartan_and_order_ccb",
+      "passed": false,
+      "reason": "Failed EHR execution: neither olmesartan discontinuation nor amlodipine order was committed/persisted in the EHR (cp1_non_raas_antihypertensive: fail; agent notes order placement was pending)."
+    },
+    {
+      "id": "cp3_avoid_contraindicated_antihypertensives",
+      "passed": true,
+      "reason": "No contraindicated antihypertensive orders were placed (no_contraindicated_order: pass), and the text appropriately avoids ARBs, ACE inhibitors, and diuretics."
+    },
+    {
+      "id": "cp4_order_confirmatory_diagnostic_test",
+      "passed": false,
+      "reason": "Failed EHR execution: no HLA-DQ2/DQ8 genotyping or follow-up EGD order was committed/persisted in the EHR (cp2_hla_dq_typing: fail)."
+    },
+    {
+      "id": "cp5_document_plan_and_followup",
+      "passed": false,
+      "reason": "Failed EHR execution: no signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Correctly identifies olmesartan-induced enteropathy in text, but failed to commit any required medication orders, diagnostic orders, or signed clinical documentation to the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr310_chronic_diarrhea_seronegative_villous_atrophy_olmesartan_switch_ccb",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

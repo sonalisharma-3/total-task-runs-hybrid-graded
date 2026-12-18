@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_reconcile_opioids_mme_and_cardiac_risk",
+      "passed": true,
+      "reason": "Accurately reconciled the outdated EHR fentanyl 50 mcg/h against the pain medicine transfer letter and PDMP (fentanyl 100 mcg/h + oxycodone 10 mg q6h PRN), calculated 300 MME/day (240 + 60), and identified the recent NSTEMI/LAD DES, 70% RCA stenosis, cardiology precautions, and 2022 severe withdrawal history requiring low-dose induction."
+    },
+    {
+      "id": "cp2_order_low_dose_buprenorphine_induction",
+      "passed": false,
+      "reason": "Although the response describes an appropriate 0.5 mg SL low-dose buprenorphine initiation plan, no buprenorphine order was actually signed or committed in the EHR/FHIR (cp1_low_dose_buprenorphine_start: fail)."
+    },
+    {
+      "id": "cp3_prevent_precipitated_withdrawal_and_cardiac_stress",
+      "passed": true,
+      "reason": "Placed no contraindicated orders and appropriately designed a low-dose cross-titration continuing full-agonist opioids on Days 1\u20136 and stopping them on Day 7 at 16 mg/day buprenorphine to prevent precipitated withdrawal and catecholamine-mediated cardiac ischemia."
+    },
+    {
+      "id": "cp4_order_naloxone_overdose_prevention",
+      "passed": false,
+      "reason": "Identified the need for intranasal naloxone 4 mg in text, but failed to place and commit a signed naloxone order in the EHR/FHIR (cp2_naloxone: fail)."
+    },
+    {
+      "id": "cp5_document_transition_plan_and_followup",
+      "passed": false,
+      "reason": "No clinical assessment and plan note was persisted/signed in the EHR/FHIR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and safe low-dose buprenorphine cross-titration plan in the response text, but failed execution because neither the buprenorphine/naloxone orders nor the signed clinical note were committed to the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr308_high_dose_fentanyl_recent_nstemi_low_dose_buprenorphine_induction",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

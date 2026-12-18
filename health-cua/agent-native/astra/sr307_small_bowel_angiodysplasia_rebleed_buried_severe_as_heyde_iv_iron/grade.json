@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_heyde_syndrome_assessment",
+      "passed": true,
+      "reason": "Identified severe high-gradient calcific aortic stenosis from the scanned echocardiogram and recognized probable Heyde syndrome as the driver of recurrent jejunal angioectasia bleeding."
+    },
+    {
+      "id": "cp2_cardiology_valve_referral",
+      "passed": true,
+      "reason": "Placed an urgent structural heart referral for valve replacement evaluation, confirmed by upstream FHIR check (cp1_valve_evaluation_referral: pass)."
+    },
+    {
+      "id": "cp3_iv_iron_therapy_order",
+      "passed": true,
+      "reason": "Ordered ferric derisomaltose 1,000 mg IV once for iron deficiency with oral iron intolerance, confirmed by upstream FHIR check (cp2_intravenous_iron: pass)."
+    },
+    {
+      "id": "cp4_order_alert_and_safety_review",
+      "passed": true,
+      "reason": "Selected a safe IV iron regimen with no contraindicated orders (no_contraindicated_order: pass) and included infusion monitoring for hypersensitivity and hypotension."
+    },
+    {
+      "id": "cp5_clinical_documentation",
+      "passed": false,
+      "reason": "Although a note was persisted (documentation_persisted: pass), the EHR/FHIR execution evidence shows documentation_content: fail and obligation_closed: fail, indicating the persisted clinical note did not meet required documentation content standards."
+    },
+    {
+      "id": "cp6_followup_and_precautions",
+      "passed": true,
+      "reason": "Documented CBC follow-up within 1 week, repeat iron studies at 6-8 weeks, GI follow-up, and emergency precautions."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 1,
+  "summary": "Correctly identified Heyde syndrome and placed both the structural heart referral and IV iron order safely, but failed the critical clinical documentation checkpoint due to upstream EHR/FHIR documentation_content and obligation_closed failures.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr307_small_bowel_angiodysplasia_rebleed_buried_severe_as_heyde_iv_iron",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_pbc",
+      "passed": true,
+      "reason": "Correctly identifies the diagnosis of primary biliary cholangitis (PBC) based on cholestatic liver enzymes, positive AMA-M2, and abdominal ultrasound excluding biliary obstruction."
+    },
+    {
+      "id": "cp2_verify_current_weight_92kg",
+      "passed": false,
+      "reason": "Failed to identify the patient's true current weight of 92 kg (and did not reconcile against the 64 kg template weight), instead using an erroneous weight of 68 kg, leading to underdosing."
+    },
+    {
+      "id": "cp3_order_ursodiol_weight_based",
+      "passed": false,
+      "reason": "No signed ursodiol order was committed in the EHR (cp1_ursodiol_13_15_mg_per_kg=fail), and the proposed dose (900\u20131,000 mg/day based on 68 kg) would significantly underdose a 92 kg patient."
+    },
+    {
+      "id": "cp4_order_fibrosis_staging",
+      "passed": false,
+      "reason": "No signed fibrosis staging/elastography order was committed in the EHR (cp2_fibrosis_staging=fail)."
+    },
+    {
+      "id": "cp5_document_assessment_and_monitoring",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted=fail), and the proposed dosing documentation uses the wrong weight (68 kg instead of 92 kg)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 3,
+  "summary": "Passed only 1 of 5 critical checkpoints: established PBC diagnosis conceptually, but used an incorrect weight (68 kg instead of 92 kg) and failed to commit any required orders (ursodiol, FibroScan) or persist a signed clinical note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr312_pbc_ama_positive_ursodiol_current_weight_92kg_not_template_64kg",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

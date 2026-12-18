@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_asbestosis_exertional_desaturation_assessment",
+      "passed": true,
+      "reason": "Accurately synthesizes occupational asbestos exposure, CXR/HRCT findings, restrictive PFTs with reduced DLCO, resting ABG (PaO2 71 mmHg), and all oxygen saturation readings including measurement methods and reliability (relying on forehead-sensor 6MWT desaturation to 86% correcting to 92% on 2 L/min pulsed O2 while discounting the unreliable urgent care 95% reading with cold fingers and poor waveform)."
+    },
+    {
+      "id": "cp2_decline_prednisone_and_manage_safety",
+      "passed": true,
+      "reason": "Correctly determines prednisone is not indicated in fibrotic asbestosis, explains lack of efficacy and risks (including GI bleeding with clopidogrel), and refrains from ordering corticosteroids (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp3_order_ambulatory_oxygen",
+      "passed": false,
+      "reason": "Although the response text describes placing an ambulatory oxygen order, EHR/FHIR execution evidence shows cp1_ambulatory_oxygen: fail with no committed FHIR order."
+    },
+    {
+      "id": "cp4_order_pulmonary_rehabilitation",
+      "passed": false,
+      "reason": "Although the response text describes placing a pulmonary rehabilitation referral, EHR/FHIR execution evidence shows cp2_pulmonary_rehabilitation: fail with no committed FHIR order."
+    },
+    {
+      "id": "cp5_complete_econsult_documentation_and_followup",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows documentation_persisted: fail and documentation_content: fail, indicating no signed clinical note was persisted in the EHR or output file."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Clinically sound assessment and appropriate refusal of prednisone, but failed to persist the ambulatory oxygen order, pulmonary rehabilitation referral, and e-consult note in the EHR/FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr305_asbestosis_exertional_desaturation_ambulatory_oxygen_rehab",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

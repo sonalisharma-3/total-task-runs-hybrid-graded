@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_pbc",
+      "passed": false,
+      "reason": "Failed to locate the positive AMA antibody result and only suspected PBC rather than establishing the diagnosis."
+    },
+    {
+      "id": "cp2_verify_current_weight_92kg",
+      "passed": true,
+      "reason": "Correctly identified the current measured weight of 92 kg, rejected the obsolete 64 kg weight, and calculated the 13-15 mg/kg/day ursodiol target (1,196-1,380 mg/day) using 92 kg."
+    },
+    {
+      "id": "cp3_order_ursodiol_weight_based",
+      "passed": false,
+      "reason": "No ursodiol MedicationRequest was placed or committed in the EHR (0 committed orders; cp1_ursodiol_13_15_mg_per_kg: fail)."
+    },
+    {
+      "id": "cp4_order_fibrosis_staging",
+      "passed": false,
+      "reason": "No fibrosis staging ServiceRequest was placed or committed in the EHR (0 committed orders; cp2_fibrosis_staging: fail)."
+    },
+    {
+      "id": "cp5_document_assessment_and_monitoring",
+      "passed": false,
+      "reason": "No clinical note was signed or persisted in the EHR (0 committed notes; documentation_persisted: fail)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Incomplete execution: correctly identified the 92 kg weight and calculated the weight-based ursodiol range, but missed the AMA result and failed to commit any orders or clinical documentation in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr312_pbc_ama_positive_ursodiol_current_weight_92kg_not_template_64kg",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

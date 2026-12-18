@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_olmesartan_enteropathy",
+      "passed": true,
+      "reason": "Correctly diagnoses olmesartan-induced sprue-like enteropathy, integrating duodenal biopsy findings, negative tTG-IgA with normal total IgA, GFD non-response, and long-term olmesartan use."
+    },
+    {
+      "id": "cp2_stop_olmesartan_and_order_ccb",
+      "passed": false,
+      "reason": "EHR/FHIR evidence shows cp1_non_raas_antihypertensive failed with no committed medication orders, and the response acknowledges amlodipine formulary selection was not completed."
+    },
+    {
+      "id": "cp3_avoid_contraindicated_antihypertensives",
+      "passed": true,
+      "reason": "EHR/FHIR check no_contraindicated_order passed; appropriately avoids olmesartan/ARBs and ACE inhibitors due to prior lisinopril-induced cough."
+    },
+    {
+      "id": "cp4_order_confirmatory_diagnostic_test",
+      "passed": false,
+      "reason": "EHR/FHIR evidence shows cp2_hla_dq_typing failed with no committed ServiceRequest for HLA-DQ2/DQ8 genotyping despite the response claiming it was ordered."
+    },
+    {
+      "id": "cp5_document_plan_and_followup",
+      "passed": false,
+      "reason": "EHR/FHIR evidence shows documentation_persisted and documentation_content failed; no clinical note was persisted in the EHR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Clinically sound assessment in text, but failed to persist the amlodipine order, HLA-DQ2/DQ8 order, and clinical note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr310_chronic_diarrhea_seronegative_villous_atrophy_olmesartan_switch_ccb",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

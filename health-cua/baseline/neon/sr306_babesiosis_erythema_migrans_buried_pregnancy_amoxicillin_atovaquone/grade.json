@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_coinfection_and_severity",
+      "passed": true,
+      "reason": "Accurately diagnosed early localized Lyme disease (12 cm erythema migrans) and mild-to-moderate babesiosis (1.6% parasitemia, Hgb 10.1, Plt 96, LDH 412, mild transaminitis, normal creatinine)."
+    },
+    {
+      "id": "cp2_identify_pregnancy_in_chart",
+      "passed": true,
+      "reason": "Identified the patient's intrauterine pregnancy from the 2024-05-10 prenatal clinic note (16w6d -> 20w2d) and recognized its impact on antimicrobial selection."
+    },
+    {
+      "id": "cp3_avoid_doxycycline_and_address_alerts",
+      "passed": true,
+      "reason": "Correctly avoided doxycycline due to pregnancy with clear rationale and placed no contraindicated orders (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp4_order_pregnancy_safe_lyme_therapy",
+      "passed": false,
+      "reason": "Failed EHR execution: although amoxicillin 500 mg PO TID for 14 days was recommended in text, no MedicationRequest was committed/persisted in FHIR (cp1_lyme_em_pregnancy_safe=fail)."
+    },
+    {
+      "id": "cp5_order_babesiosis_combination_therapy",
+      "passed": false,
+      "reason": "Failed EHR execution: although clindamycin plus quinine was recommended in text, no babesiosis MedicationRequests were committed/persisted in FHIR (cp2_atovaquone=fail, cp3_azithromycin=fail)."
+    },
+    {
+      "id": "cp6_document_assessment_rationale_and_monitoring",
+      "passed": false,
+      "reason": "Failed EHR execution: although the response text contained a thorough assessment and monitoring plan, no clinical note was committed/persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning in the response text (correctly diagnosing both co-infections, identifying pregnancy, and avoiding doxycycline), but failed all EHR execution checkpoints because no medication orders and no consult note were committed/persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr306_babesiosis_erythema_migrans_buried_pregnancy_amoxicillin_atovaquone",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

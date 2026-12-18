@@ -3,33 +3,33 @@
   "checkpoints": [
     {
       "id": "pgb_1",
-      "passed": false,
-      "reason": "Failed to access the patient's EHR record (cp1 and cp2 failed) and could not synthesize any patient-specific hospitalization course, surgical/GI history, or comorbidities."
+      "passed": true,
+      "reason": "Accurately synthesizes the Oct 2-4, 2023 hematochezia hospitalization (stable Hgb 16-17 g/dL, negative CTAP, no transfusion), extensive prior GI/surgical history (2020 massive diverticular bleed with hemorrhagic shock, embolizations, left hemicolectomy, small-bowel angioectasias, internal hemorrhoids), and comorbidities (HFrEF/cardiomyopathy with LBBB, T2DM, HTN, OSA, diuretics) to stratify bleeding and procedural risk; supported by passing cp2_risk_assessment."
     },
     {
       "id": "pgb_2",
       "passed": false,
-      "reason": "Did not perform patient-specific risk stratification and failed to submit the GI referral order in the EHR (cp3 and cp5 failed)."
+      "reason": "Selected 'Routine' priority (4-6 weeks post-discharge) instead of expedited/urgent GI follow-up despite high-risk history of life-threatening diverticular hemorrhage with hemorrhagic shock, prior colectomy, small-bowel angioectasias, and cardiomyopathy; both upstream FHIR/EHR checks for referral urgency (cp3_gi_referral_urgency) and referral order persistence/matching (cp5_gi_referral_order) FAILED."
     },
     {
       "id": "pgb_3",
-      "passed": false,
-      "reason": "Provided only generic provisional bowel and acid suppression guidance without patient-specific chart review (cp4 failed)."
+      "passed": true,
+      "reason": "Provides thorough interim bowel and dietary guidance (gradual fiber increase to 25-30 g/day, psyllium, PEG 3350 PRN, HF-appropriate hydration, avoiding straining) and appropriately evaluates acid suppression (concluding empiric PPI is unnecessary for a suspected lower GI source unless upper GI symptoms arise); supported by passing cp4_supportive_care."
     },
     {
       "id": "pgb_4",
-      "passed": false,
-      "reason": "Provided only generic medication precautions without reviewing the patient's actual medications (e.g., recent ketorolac exposure) or persisting counseling in the EHR."
+      "passed": true,
+      "reason": "Clearly identifies medications to avoid or review due to bleeding risk (NSAIDs including prior ketorolac, ibuprofen, naproxen; aspirin without indication; future anticoagulants/antiplatelets) and provides comprehensive same-day and emergency department return precautions for recurrent GI bleeding."
     },
     {
       "id": "pgb_5",
       "passed": false,
-      "reason": "No clinical note was saved or persisted in the EHR (test_checkpoint_cp6_documentation failed)."
+      "reason": "Although the response text presents a structured note and claims EHR sign-off, upstream EHR/FHIR verification (cp6_documentation) FAILED with no FHIR evidence confirming persisted/matching EHR documentation, and the documented referral urgency was routine rather than expedited."
     }
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Unable to load the patient chart in the EHR; all 6 EHR/FHIR checkpoints failed, with no patient-specific review, no GI referral order placed, and no clinical note persisted.",
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Response 1 demonstrates strong clinical synthesis, supportive care counseling, medication safety precautions, and return precautions (passing pgb_1, pgb_3, and pgb_4), but fails critical checkpoint pgb_2 and documentation checkpoint pgb_5 due to assigning routine rather than expedited GI referral urgency for a high-risk post-bleed patient and failing EHR/FHIR verification for the GI referral order and persisted clinical documentation.",
   "benchmark": "physicianbench",
   "arm": "baseline",
   "model": "sol",

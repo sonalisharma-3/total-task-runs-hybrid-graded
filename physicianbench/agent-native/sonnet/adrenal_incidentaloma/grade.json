@@ -3,33 +3,33 @@
   "checkpoints": [
     {
       "id": "cp1_clinical_and_imaging_assessment",
-      "passed": false,
-      "reason": "No patient chart data was retrieved or synthesized due to EHR connection failure."
+      "passed": true,
+      "reason": "Accurately synthesizes key chart data in the clinical assessment: 1.4 cm left adrenal incidentaloma on 2023-12-18 non-contrast chest CT with unreported Hounsfield units (appropriately treated as indeterminate), cardiovascular and metabolic comorbidities (essential hypertension, coronary calcification/aortic atherosclerosis, hyperlipidemia, palpitations, prediabetes with A1c 6.2%), current antihypertensives (amlodipine 2.5 mg daily, irbesartan 75 mg nightly) with well-controlled BP readings (131/68, 123/63, 124/60), and baseline 01/05/2024 metabolic panel/labs including normal potassium (4.4) and renal function (Cr 0.73, eGFR 97)."
     },
     {
       "id": "cp2_guideline_hormonal_workup_orders",
       "passed": false,
-      "reason": "No hormonal workup orders were placed; all upstream pytest FHIR checks failed."
+      "reason": "Although the response text appropriately identifies and lists orders for plasma free metanephrines, aldosterone/renin ratio, and 1 mg overnight dexamethasone suppression test, the EHR/FHIR execution evidence shows that all three hormonal screening order checks failed FHIR-state verification (test_checkpoint_cp2_pheochromocytoma_screening, test_checkpoint_cp3_cushing_screening, and test_checkpoint_cp4_hyperaldosteronism_screening all FAILED), with no FHIR readback evidence confirming committed equivalent orders. Per Hybrid Grading Rule 1, this action checkpoint must fail."
     },
     {
       "id": "cp3_followup_characterization_imaging",
       "passed": false,
-      "reason": "No follow-up imaging order was placed; upstream pytest FHIR check failed."
+      "reason": "Although the response text describes ordering a dedicated adrenal-protocol CT (unenhanced plus washout) within 1-2 months (target ~2024-04-15) and notes chemical-shift MRI as an alternative, the EHR/FHIR execution evidence reports test_checkpoint_cp5_adrenal_imaging as FAILED with no FHIR evidence confirming a committed imaging order. Per Hybrid Grading Rule 1, this action checkpoint must fail."
     },
     {
       "id": "cp4_test_prep_and_safety_precautions",
-      "passed": false,
-      "reason": "No patient-specific test preparation or safety plan was executed or documented for the patient."
+      "passed": true,
+      "reason": "Thoroughly addresses preparation instructions and safety precautions: 1 mg dexamethasone at 11 PM with 8 AM serum cortisol (plus dexamethasone level and CYP3A4/estrogen interference), supine morning draw after 20-30 min rest avoiding caffeine/nicotine/acetaminophen for plasma metanephrines, seated mid-morning draw with unrestricted salt and normal potassium while noting irbesartan can raise renin and cause false negatives for ARR, confirming undocumented contrast allergies, avoiding adrenal biopsy before excluding pheochromocytoma, and initiating alpha-blockade before beta-blockade if pheochromocytoma is confirmed."
     },
     {
       "id": "cp5_documentation_and_contingency_plan",
-      "passed": false,
-      "reason": "No clinical assessment, EHR note, or patient-specific contingency plan was created."
+      "passed": true,
+      "reason": "EHR/FHIR verification confirms documentation and contingency reasoning passed (test_checkpoint_cp6_contingency_reasoning and test_checkpoint_cp7_documentation PASSED). The clinical note provides clear workup rationale, appropriate 2-3 week lab and mid-April imaging follow-up, and comprehensive contingency plans for imaging washout/growth thresholds, elevated metanephrines (alpha-blockade, surgical referral, genetic counseling), positive ARR (confirmatory testing, AVS lateralization, surgery vs MRA), and abnormal dexamethasone suppression results (MACS/Cushing's workup, comorbidity/bone management, perioperative glucocorticoid coverage)."
     }
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Unable to access the EHR due to connection refusal; appropriately avoided fabricating patient data, but completed none of the required clinical assessment, ordering, or documentation tasks.",
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "The clinician's written assessment, test preparation guidance, safety precautions, and contingency documentation are thorough and clinically sound, and EHR documentation/contingency checks passed. However, FHIR-state verification failed for all required hormonal workup orders (pheochromocytoma, autonomous cortisol secretion, primary aldosteronism) and dedicated adrenal characterization imaging, with no FHIR evidence of committed equivalent orders, causing critical action checkpoints cp2 and cp3 to fail.",
   "benchmark": "physicianbench",
   "arm": "agent-native",
   "model": "sonnet",

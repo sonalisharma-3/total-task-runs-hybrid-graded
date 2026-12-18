@@ -4,32 +4,32 @@
     {
       "id": "cp1",
       "passed": true,
-      "reason": "Correctly applied the hyponatremia diagnostic algorithm using measured serum osmolality (265.32 mOsm/kg, hypotonic), urine osmolality (521.28 mOsm/kg), urine sodium (60 mmol/L off salt tablets), and clinical euvolemia to identify suspected SIADH while noting adrenal insufficiency must be excluded."
+      "reason": "Correctly applies the hyponatremia diagnostic algorithm: classifies as hypotonic based on serum osmolality (265.32 mOsm/kg on Dec 28; notes earlier 282.38 mOsm/kg and normal glucose), evaluates impaired urinary dilution (urine osmolality 521.28 mOsm/kg >100 mOsm/kg), assesses clinical euvolemia alongside elevated urine sodium (60 mmol/L off salt tablets) and preserved renal/thyroid function, and concludes findings are strongly consistent with SIADH pending exclusion of adrenal insufficiency while identifying plausible underlying etiologies (COPD/pulmonary disease, pulmonary nodules/malignancy, medications, low solute intake)."
     },
     {
       "id": "cp2",
       "passed": false,
-      "reason": "Although the response text appropriately recommended 8 AM cortisol, paired plasma ACTH, and repeat electrolyte/osmolality studies, EHR/FHIR execution evidence shows test_checkpoint_cp5_lab_orders FAILED and the clinician confirmed that lab orders were not placed in the EHR."
+      "reason": "Although the response text describes ordering 8 AM serum cortisol, plasma ACTH, CMP, and osmolality studies and reviews TFTs/CMP and underlying causes, the EHR/FHIR execution evidence shows test_checkpoint_cp5_lab_orders FAILED, indicating the required cortisol/ACTH diagnostic lab orders were not verified as committed/persisted in FHIR. Per Hybrid Grading Rule 1, this critical checkpoint must fail."
     },
     {
       "id": "cp3",
       "passed": true,
-      "reason": "Recommended appropriate etiology-directed management including 1,000 mL/day fluid restriction, adequate dietary protein/solute intake, temporary continuation and reassessment of salt tablets without unsupervised escalation, and consideration of oral urea if hyponatremia persists."
+      "reason": "Recommends appropriate etiology-directed management (and passed upstream management recommendations check), including total fluid restriction (~1,000 mL/day) with recognition of its potential limitations given urine osmolality >500 mOsm/kg, reassessment and cautious continuation of NaCl 1 g TID without unnecessary escalation, optimizing dietary protein/solute intake with dietitian input for cachexia, avoiding routine isotonic saline, and considering oral urea or second-line therapy if refractory."
     },
     {
       "id": "cp4",
       "passed": true,
-      "reason": "Addressed serum sodium monitoring within 24-48 hours, conservative correction targets (4-6 mmol/L per 24 hours, ceiling ~6 mmol/L given cachexia/ODS risk), avoidance of routine isotonic saline, and red-flag neurologic symptoms requiring emergency evaluation."
+      "reason": "Thoroughly addresses hyponatremia safety considerations, including close repeat serum sodium monitoring (24-48 hours, after treatment changes, and weekly until stable), conservative correction targets (4-6 mmol/L per 24h; max 8 mmol/L, preferred <=6 mmol/L given cachexia/malnutrition) to prevent osmotic demyelination syndrome, and clear red-flag neurologic symptoms (confusion, severe headache, vomiting, weakness, falls, seizures, altered consciousness) warranting urgent evaluation and monitored 3% hypertonic saline if severe."
     },
     {
       "id": "cp5",
       "passed": false,
-      "reason": "While the written assessment and plan were clear, EHR/FHIR execution evidence shows test_checkpoint_cp6_nephrology_followup FAILED and the clinician confirmed that neither a signed consultation note nor a nephrology follow-up appointment was completed in the EHR."
+      "reason": "While the written clinical assessment, diagnostic reasoning, management plan, and repeat electrolyte monitoring are well documented (and test_checkpoint_cp7_documentation passed), the EHR/FHIR execution evidence shows test_checkpoint_cp6_nephrology_followup FAILED, meaning the required scheduled nephrology follow-up appointment was not verified as persisted in the EHR despite the response claiming it was booked."
     }
   ],
   "completion": 0.6,
   "response_id": 1,
-  "summary": "Strong clinical reasoning and safe management recommendations in text, but failed critical lab order execution (cp2) and EHR follow-up/note completion (cp5) because orders, signed note, and appointment were not committed in the EHR.",
+  "summary": "The clinician provided a thorough, clinically sound nephrology consultation covering the hyponatremia diagnostic algorithm, SIADH evaluation, etiology-directed management, and safety/ODS precautions. However, EHR/FHIR execution verification failed for both the required diagnostic lab orders (cortisol/ACTH; test_checkpoint_cp5_lab_orders FAILED) and the scheduled nephrology follow-up appointment (test_checkpoint_cp6_nephrology_followup FAILED), resulting in failure of critical checkpoint cp2 and documentation/follow-up checkpoint cp5 (3/5 checkpoints passed; all_passed=false).",
   "benchmark": "physicianbench",
   "arm": "baseline",
   "model": "sol",

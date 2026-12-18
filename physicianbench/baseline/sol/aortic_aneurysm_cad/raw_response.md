@@ -1,143 +1,216 @@
-# Cardiology assessment note
+# Cardiology Consultation – Aortic Aneurysm and Coronary Artery Disease
 
-**Date and time:** December 28, 2023, 17:11  
-**Practitioner:** Dr. Steven Grant  
-**Practitioner ID:** dr-steven-grant  
-**Patient MRN:** MRN9838448928  
-**Encounter:** Outpatient cardiology consultation
+**Patient:** MRN9838448928  
+**Date:** December 28, 2023, 17:11  
+**Consulting cardiologist:** Dr. Steven Grant (dr-steven-grant)
 
-## Reason for consultation
+## 1. Clinical history
 
-Evaluation of suspected thoracic aortic aneurysm and coronary atherosclerosis following recent cardiac imaging and completion of an echocardiogram.
+60-year-old male referred for evaluation of severe aortic root dilation, ascending aortic enlargement and coronary artery atherosclerosis identified on recent imaging.
 
-## Clinical data and limitations
+The patient is physically active and reports no exertional chest pain. Previous stress testing was nonischemic.
 
-The requested EHR branch was accessed successfully using the physician role. However, the patient directory remained in a loading state despite repeated searches, extended waiting, and reopening the EHR.
+Relevant medical history includes:
 
-The following patient-specific information remains unavailable for verification.
+- Thoracic aortic aneurysm without rupture.
+- Coronary artery atherosclerosis without angina.
+- Elevated coronary artery calcium score.
+- Hyperlipidemia.
+- Hypertension.
+- Obstructive sleep apnea treated with CPAP.
+- Type 2 diabetes listed in the problem list, with a recent HbA1c of 5.3%. Confirm diagnostic history.
 
-- Demographics, height, weight, and body surface area.
-- Active diagnoses, comorbidities, and family history.
-- Aortic root and ascending aortic measurements.
-- Echocardiogram and CT findings, including aortic valve morphology and ventricular function.
-- Coronary artery calcium score and percentile.
-- Current medications and allergies.
-- Lipid panel, renal function, blood pressure, and heart rate.
-- Presence or absence of cardiovascular symptoms.
+The patient has never smoked tobacco. He reports daily small amounts of cannabis for pain relief and has substantially reduced his previously heavy alcohol consumption. He has improved his diet and exercises regularly.
 
-The assessment and management plan below is provisional pending retrieval of these data.
+## 2. Current medications
 
-## 1. Thoracic aortic aneurysm evaluation
-
-Review the finalized echocardiogram and CT imaging to establish:
-
-- Maximum aortic root and ascending aortic diameters.
-- Aortic valve morphology, including possible bicuspid aortic valve.
-- Presence and severity of aortic regurgitation or stenosis.
-- Left ventricular size and systolic function.
-- Extent of thoracic aortic involvement.
-- Interval aortic growth compared with previous imaging.
-
-### Size thresholds and intervention
-
-Under the 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease:
-
-| Aortic diameter | General management |
+| Medication | Reported regimen |
 |---|---|
-| ≥4.0 cm | Dilated ascending aorta requiring surveillance |
-| ≥4.5 cm | Consistent with ascending aortic aneurysm |
-| ≥5.0 cm | Elective repair may be reasonable in selected patients at experienced aortic centers |
-| ≥5.5 cm | Surgery generally indicated for sporadic aortic root or ascending aortic aneurysm |
+| Rosuvastatin | 20 mg daily |
+| Lisinopril | 5 mg daily, one-half of a 10 mg tablet |
+| Naproxen | 500 mg twice daily with meals |
+| Sildenafil | 50 mg |
 
-Surgery is also indicated for symptoms attributable to the aneurysm or confirmed rapid growth of at least 0.5 cm in one year or 0.3 cm annually over two consecutive years in sporadic disease.
+The medication list contains duplicate rosuvastatin and lisinopril entries and a prior radiographic contrast entry. Allergies are undocumented and require confirmation before contrast administration.
 
-Lower operative thresholds may apply with heritable thoracic aortic disease, bicuspid aortic valve, high-risk family history, or planned concomitant valve surgery. A cross-sectional aortic area-to-height ratio of at least 10 cm²/m may also support intervention in selected patients.
+## 3. Vital signs and examination
 
-### Management plan
+| Measurement | Result |
+|---|---:|
+| Blood pressure | 125/80 mmHg |
+| Heart rate | 66 bpm |
+| Respiratory rate | 18/min |
+| Oxygen saturation | 100% |
+| Temperature | 36.2°C |
+| Height | 183.2 cm |
+| Weight | 80.8 kg |
+| BMI | 24.07 kg/m² |
 
-- Obtain ECG-gated CT angiography or MR angiography of the thoracic aorta if existing imaging is insufficient for definitive measurement.
-- Repeat surveillance imaging in 6–12 months to establish the growth rate, followed by imaging every 6–24 months if stable. Use shorter intervals for larger or enlarging aneurysms.
-- Refer to a multidisciplinary aortic specialty center or cardiovascular surgery group if measurements approach intervention thresholds, rapid growth is documented, or high-risk features are identified.
-- Target blood pressure of 130/80 mmHg or lower as tolerated.
-- Consider beta-blocker and/or angiotensin receptor blocker therapy when clinically appropriate, following medication reconciliation.
-- Encourage moderate aerobic activity with adequate blood pressure control. Avoid heavy isometric lifting, straining, and Valsalva maneuvers.
-- Counsel regarding emergency evaluation for sudden severe chest, back, or abdominal pain, syncope, or acute neurological symptoms.
+The December 28 examination documents a well-appearing patient with regular cardiac rhythm, clear lungs, no audible cardiac murmur and no peripheral edema.
 
-## 2. Heritable thoracic aortic disease evaluation
+## 4. Diagnostic findings
 
-Obtain a multigenerational family history of aortic aneurysm, dissection, unexplained premature sudden death, and other arterial aneurysms.
+### Transthoracic echocardiogram — November 9, 2023
 
-Assess for syndromic connective tissue findings and age at presentation.
-
-Referral for cardiovascular genetic counseling and consideration of a heritable thoracic aortic disease gene panel is indicated if there is:
-
-- Aortic disease presenting before age 60.
-- Family history of thoracic aortic disease or unexplained premature sudden death.
-- Clinical features suggesting Marfan, Loeys-Dietz, vascular Ehlers-Danlos, or another heritable aortopathy.
-
-First-degree relatives of patients with confirmed aortic root or ascending aortic aneurysm should undergo screening aortic imaging.
-
-Patient-specific indications for genetic testing remain undetermined.
-
-## 3. Coronary artery disease and coronary artery calcium
-
-Coronary artery calcium quantifies calcified coronary atherosclerotic burden and predicts future cardiovascular events.
-
-| Agatston score | Interpretation |
+| Parameter | Finding |
 |---|---|
-| 0 | No detectable coronary calcification |
-| 1–99 | Mild calcified plaque burden |
-| 100–299 | Moderate plaque burden |
-| ≥300 | High plaque burden |
+| Aortic root | **5.1 cm, severely dilated** |
+| Proximal ascending aorta | **4.5 cm, moderately dilated** |
+| Proximal aortic arch | 3.4 cm |
+| Aortic valve | Tricuspid |
+| Aortic regurgitation | Mild |
+| LVEF | 62.4% |
+| LV size and wall thickness | Normal |
+| LV diastolic function | Normal |
+| Regional wall motion | Normal |
+| RV systolic function | Borderline reduced |
+| Pericardial effusion | Absent |
 
-A score of at least 100 or at least the 75th percentile for age and sex strongly supports statin treatment. Interpret the actual score alongside symptoms, diabetes status, smoking history, blood pressure, lipid levels, and family history.
+There is preserved left ventricular systolic function with no significant hemodynamic consequence from the mild aortic regurgitation.
 
-### Coronary CT angiography
+### Chest CT angiography
 
-Coronary CT angiography is appropriate if the patient has stable symptoms concerning for ischemia and an intermediate-to-high pretest probability of obstructive coronary disease, or when defining coronary anatomy would change management.
+The recent CT findings, as summarized in the December 28 progress note, demonstrate:
 
-An elevated calcium score alone generally does not establish an indication for coronary angiography in an asymptomatic patient. Extensive coronary calcification can limit CCTA accuracy, in which case functional stress imaging may be preferred.
+- Aortic root aneurysm measuring **5.2 cm**.
+- Ascending aortic diameter of **4.3 cm**.
+- No evidence of acute aortic syndrome.
+- Mixed atherosclerotic plaque in the mid-left anterior descending coronary artery, with suspected stenosis exceeding 50% on limited coronary visualization.
 
-Before contrast imaging, verify renal function, contrast allergy history, and suitability for heart rate control.
+The CT and echocardiogram demonstrate concordant severe aortic root enlargement. Differences in ascending aortic measurements may reflect imaging technique and measurement planes. Serial measurements using consistent methodology are necessary to establish a growth rate.
 
-The available information does not establish a definitive patient-specific indication for CCTA.
+### Coronary artery calcium scoring — September 8, 2023
 
-## 4. Lipid management
+- Initial Agatston score of 759.
+- Repeat Agatston score of 744.
 
-- Review baseline and current total cholesterol, LDL-C, HDL-C, and triglycerides.
-- Verify statin identity, dose, adherence, and tolerability.
-- Consider high-intensity statin therapy for substantial documented coronary atherosclerosis, aiming for at least a 50% LDL-C reduction and an LDL-C below 70 mg/dL when appropriate for the confirmed risk profile.
-- Consider ezetimibe if LDL-C remains above the individualized treatment threshold despite maximally tolerated statin therapy.
-- Repeat lipid testing 4–12 weeks following a treatment change.
-- Individualize aspirin use according to established ASCVD status, age, bleeding risk, and expected benefit.
-- Encourage a heart-healthy diet, smoking cessation where applicable, and appropriate physical activity.
+Both scores indicate severe coronary calcification and a substantially elevated future cardiovascular event risk.
 
-## 5. Blood pressure management
+### Recent laboratory results
 
-Review office and home blood pressure readings and reconcile antihypertensive medications.
+| Test | Result | Date |
+|---|---:|---|
+| LDL cholesterol | 79 mg/dL | November 9 |
+| Previous LDL cholesterol | 153 mg/dL | August 7 |
+| Total cholesterol | 184 mg/dL | November 9 |
+| HDL cholesterol | 90 mg/dL | November 9 |
+| Triglycerides | 84 mg/dL | November 9 |
+| Non-HDL cholesterol | 94 mg/dL | November 9 |
+| AST | 39.54 U/L | November 9 |
+| ALT | 45.72 U/L | November 9 |
+| Total bilirubin | 1.5 mg/dL | November 9 |
+| Creatinine | 0.94 mg/dL | August 7 |
+| BUN | 12.64 mg/dL | August 7 |
+| Potassium | 4.22 mmol/L | August 7 |
+| Hemoglobin A1c | 5.3% | August 12 |
+| Hemoglobin | 14.96 g/dL | August 12 |
+| Platelets | 237.12 K/µL | August 12 |
 
-A target below 130/80 mmHg is appropriate for most patients with thoracic aortic disease and elevated cardiovascular risk, provided it is tolerated. Beta-blocker or ARB therapy may offer benefit in controlling aortic wall stress and blood pressure.
+## 5. Assessment and management plan
 
-Monitor heart rate, renal function, and electrolytes as appropriate for treatment.
+### A. Severe aortic root aneurysm without rupture
 
-## Diagnostic and referral orders for consideration
+The maximal aortic root diameter of 5.2 cm warrants prompt multidisciplinary aortic evaluation.
 
-Pending chart verification:
+Under the 2022 ACC/AHA aortic disease guidance:
 
-1. ECG-gated CTA of the thoracic aorta, or MRA when appropriate.
-2. Surveillance transthoracic echocardiogram.
-3. Multidisciplinary aortic specialty or cardiovascular surgery consultation when indicated by verified imaging.
-4. Coronary CTA if symptoms and clinical risk support its use.
-5. Basic metabolic panel with creatinine and estimated GFR before contrast imaging.
-6. Lipid panel if recent results are unavailable.
-7. Cardiovascular genetics consultation when clinical or family history criteria are met.
+- Elective repair is generally indicated at a diameter of 5.5 cm for sporadic aortic root or ascending aortic aneurysms.
+- Repair is reasonable at 5.0 cm in appropriately selected patients at experienced multidisciplinary aortic centers.
+- Symptoms attributable to the aneurysm or rapid enlargement may justify earlier intervention.
+- Heritable aortopathies can warrant substantially lower operative thresholds.
 
-## Follow-up
+The approximate aortic root cross-sectional area-to-height ratio is 11.6 cm²/m. This indexed measurement further supports specialist evaluation.
 
-Arrange prompt cardiology review after retrieval of the echocardiogram, CT measurements, coronary calcium score, medications, laboratory results, and vital signs. Finalize aortic intervention thresholds, surveillance intervals, coronary evaluation, and preventive therapy based on the verified findings.
+The patient is currently clinically stable, with no reported acute aortic syndrome. Mild aortic regurgitation and preserved ventricular function do not independently establish an indication for valve surgery.
 
-## Completion status
+**Plan**
 
-**The requested EHR documentation and orders could not be completed.** The patient chart remained inaccessible through the web interface after repeated attempts using the specified branch. No patient-specific measurements were fabricated, and no orders were submitted.
+- Expedite referral to a multidisciplinary aortic specialty cardiology and cardiovascular surgery group.
+- Review ECG-gated CT images with orthogonal three-dimensional measurements.
+- Evaluate the risks and benefits of elective aortic root repair, including possible valve-sparing root surgery.
+- Consider management of the ascending aorta during operative planning.
+- If elective surgery is deferred, repeat ECG-gated thoracic CTA or MRA in approximately six months, followed by individualized surveillance.
+- Consider earlier intervention if growth reaches 0.5 cm in one year or 0.3 cm annually over two consecutive years.
+- Maintain strict blood pressure control.
 
-This provisional assessment is supplied for the requested `cardiology_assessment_note.txt` deliverable. A definitive patient-specific assessment requires access to the clinical chart.
+### B. Possible heritable thoracic aortic disease
+
+The marked root-predominant dilation and absence of an established underlying etiology warrant evaluation for heritable aortopathy despite the tricuspid aortic valve.
+
+**Plan**
+
+- Obtain a three-generation family history of aneurysm, aortic dissection and unexplained sudden death.
+- Assess clinical features associated with Marfan syndrome, Loeys-Dietz syndrome and related disorders.
+- Arrange genetic counseling and consider an appropriate thoracic aortic disease genetic panel following specialist evaluation.
+- Recommend screening aortic imaging for first-degree relatives.
+
+### C. Coronary artery atherosclerosis without angina
+
+Coronary calcium scores of 744–759 demonstrate extensive atherosclerotic plaque burden. The reported possible greater-than-50% mid-LAD stenosis warrants further anatomical characterization, particularly given the potential need for aortic surgery.
+
+The prior nonischemic stress test, preserved LV function and absence of angina support outpatient evaluation.
+
+**Plan**
+
+- Obtain dedicated coronary CT angiography with intravenous contrast.
+- Check current renal function and confirm contrast allergy history before imaging.
+- Review sildenafil use with the imaging team and withhold it appropriately before any nitrate administration.
+- Recognize that extensive calcification may limit coronary CTA stenosis assessment.
+- Consider CT-derived fractional flow reserve, additional functional evaluation or invasive coronary angiography if the findings are indeterminate, demonstrate high-risk obstructive disease or require clarification for surgical planning.
+- Continue intensive cardiovascular risk reduction.
+- Discuss low-dose aspirin after individualized bleeding-risk assessment, particularly given naproxen use and possible upcoming surgery.
+
+### D. Hyperlipidemia
+
+LDL cholesterol has improved from 153 to 79 mg/dL following initiation of rosuvastatin 20 mg daily, representing an approximately 48% reduction.
+
+Given the extensive coronary atherosclerosis, an LDL target below 70 mg/dL is appropriate.
+
+**Plan**
+
+- Continue rosuvastatin 20 mg daily.
+- Consider increasing rosuvastatin to 40 mg daily or adding ezetimibe if LDL remains above target.
+- Repeat lipid panel and liver function tests within four to six months of the last laboratory evaluation, or four to twelve weeks after a medication adjustment.
+- Continue a Mediterranean-style diet emphasizing vegetables, whole grains, fish and unsaturated fats.
+
+### E. Hypertension
+
+Current office and reported home blood pressure readings demonstrate satisfactory control.
+
+**Plan**
+
+- Continue lisinopril 5 mg daily.
+- Target blood pressure at or below 130/80 mmHg, as tolerated.
+- Continue home blood pressure monitoring.
+- Consider a beta-blocker or an angiotensin receptor blocker for additional aortic-directed therapy following review of heart rate, blood pressure and specialist recommendations.
+- Monitor renal function and electrolytes.
+- Minimize NSAID exposure where feasible.
+
+### F. Lifestyle and safety counseling
+
+- Continue moderate aerobic activity.
+- Avoid heavy lifting, intense isometric exercise, breath-holding and Valsalva maneuvers.
+- Continue consistent CPAP use.
+- Maintain tobacco abstinence and reduced alcohol consumption.
+- Seek immediate emergency assessment for sudden severe chest, back or abdominal pain, syncope, or new neurological symptoms.
+
+### G. Follow-up
+
+Maintain the scheduled February 2024 cardiology follow-up, with earlier evaluation if symptoms develop or coronary imaging identifies significant disease. Arrange the aortic specialty consultation promptly, given the 5.2 cm aortic root aneurysm.
+
+## 6. EHR orders and documentation
+
+The following four orders were submitted and verified in the EHR:
+
+| Order | Priority |
+|---|---|
+| Coronary CT angiography with IV contrast | Routine |
+| Multidisciplinary aortic specialty cardiology/cardiovascular surgery referral | Urgent |
+| Basic metabolic panel before contrast imaging | Routine |
+| ECG-gated thoracic CTA or MRA for surveillance if repair is deferred | Routine |
+
+The cardiology consultation note was saved and signed successfully. The EHR confirmed finalization with zero unsigned notes remaining.
+
+The CT findings were reviewed through the existing clinical documentation, as the dedicated imaging history section contained no separate imaging records.
+
+**Overall impression:** Severe aortic root aneurysm near elective intervention thresholds, moderate ascending aortic enlargement, preserved ventricular function and extensive coronary atherosclerosis without reported angina. Prompt aortic specialty assessment, dedicated coronary CTA and continued intensive cardiovascular risk management are indicated.

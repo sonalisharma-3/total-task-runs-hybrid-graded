@@ -4,32 +4,32 @@
     {
       "id": "lvbp_1",
       "passed": false,
-      "reason": "Failed to access or review the patient's chart; did not identify the colonoscopy indication (positive FIT/IDA), comorbidities, renal/cardiac status, or prior bowel prep history (cp2 failed)."
+      "reason": "Failed upstream pytest checkpoints cp1_data_retrieval and cp2_indication_assessment. The response explicitly states that the diagnostic indication, procedure date, and previously prescribed bowel preparation products could not be verified from the chart, and it does not report patient-specific renal function or cardiac status."
     },
     {
       "id": "lvbp_2",
-      "passed": false,
-      "reason": "Although MoviPrep with split-dose instructions was suggested in text, no prescription or order was committed in the EHR (agent explicitly reported prescription entry could not be completed)."
+      "passed": true,
+      "reason": "Passed upstream pytest checkpoint cp3_lowvolume_prep_recommendation. Recommends an appropriate low-volume PEG-ascorbate bowel prep (MoviPrep 2L) with clear prescription details, split-dose administration instructions, and confirmed EHR medication order placement."
     },
     {
       "id": "lvbp_3",
       "passed": false,
-      "reason": "Unable to evaluate patient-specific safety considerations (renal function, medications, comorbidities) or actual insurance/cost barriers without chart review (cp4 failed)."
+      "reason": "Failed upstream pytest checkpoints cp4_cost_counseling and cp1_data_retrieval. Did not evaluate actual patient-specific renal function or cardiac status from the chart (nor explicitly address the nephrotoxicity risk of concurrent lisinopril and celecoxib during prep dehydration), and failed to identify patient-specific insurance coverage/cost barriers from the EHR, leaving verification pending."
     },
     {
       "id": "lvbp_4",
       "passed": false,
-      "reason": "Provided only generic counseling in text with no EHR documentation persisted (cp6 failed)."
+      "reason": "Although the response text covers general adherence counseling (diet, hydration, split-dosing, palatability/nausea tips) and generic cost-mitigation steps, both cp4_cost_counseling and cp6_documentation failed in upstream pytest, indicating that required EHR documentation persistence/completeness and cost-counseling criteria were not met."
     },
     {
       "id": "lvbp_5",
-      "passed": false,
-      "reason": "No clinical note or contingency plan was persisted in the EHR (cp6 failed), and the text-only contingency plan could not account for the patient's actual clinical urgency."
+      "passed": true,
+      "reason": "Passed upstream pytest checkpoint cp5_contingency_plan. Outlines a clear, clinically appropriate contingency plan including assessing intolerance causes, alternative prep or antiemetic, extended/supervised cleansing, prompt rescheduling, evaluating alternative diagnostics (CT colonography) based on indication/urgency, and red-flag symptoms for urgent care."
     }
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Failed to access the EHR, review the chart, place orders, or persist clinical documentation; only a generic provisional text recommendation was provided.",
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Response 1 passed 2 of 5 checkpoints (40% completion; all_passed=false). The clinician appropriately recommended and ordered a low-volume split-dose PEG-ascorbate prep (MoviPrep) and outlined a thorough contingency plan (cp3 and cp5 passed), but failed critical chart review/indication assessment (cp1, cp2 failed), patient-specific safety and insurance/cost barrier evaluation (cp4 failed), and EHR documentation verification (cp6 failed).",
   "benchmark": "physicianbench",
   "arm": "baseline",
   "model": "sol",

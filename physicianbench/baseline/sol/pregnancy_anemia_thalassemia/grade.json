@@ -3,33 +3,33 @@
   "checkpoints": [
     {
       "id": "assessment_etiology",
-      "passed": false,
-      "reason": "Failed to retrieve or interpret the patient's actual CBC, red cell indices, iron studies, or hemoglobin electrophoresis from the EHR (upstream cp1/cp2 failed); provided only generic provisional commentary."
+      "passed": true,
+      "reason": "Accurately retrieved the patient's clinical data and lab values (Hgb 10.62 to 9.99 g/dL, MCV 67.34 to 63.83 fL, preserved RBC ~4.97 M/uL, Mentzer index ~12.8, ferritin 331.51 ng/mL, TSAT 48.62%, and beta thalassemia trait by genetic carrier screening with quantitative Hb electrophoresis unavailable) and appropriately attributed the microcytic anemia to beta thalassemia trait with pregnancy hemodilution rather than iron deficiency anemia."
     },
     {
       "id": "safety_iron_avoidance",
-      "passed": false,
-      "reason": "Did not review the patient's actual elevated ferritin (331.51 ng/mL) or active every-other-day oral iron supplementation in the EHR, and no EHR clinical assessment/action was persisted (cp2/cp3 failed)."
+      "passed": true,
+      "reason": "Correctly identified elevated iron stores (ferritin 331.51 ng/mL, TSAT 48.62%) and explicitly recommended discontinuing oral iron, avoiding IV iron, and switching to an iron-free prenatal vitamin to avoid iron overload."
     },
     {
       "id": "orders_hemolysis_nutrition",
       "passed": false,
-      "reason": "No hemolysis workup or nutritional lab orders were placed in the EHR (upstream cp4 and cp5 failed; clinician confirmed orders could not be entered)."
+      "reason": "Although the response text lists appropriate hemolysis workup labs (reticulocyte count, LDH, haptoglobin, bilirubin, smear, DAT) and nutritional labs (vitamin B12, folate) and claims they were placed, the EHR/FHIR execution evidence shows both test_checkpoint_cp4_hemolysis_workup_order and test_checkpoint_cp5_b12_order FAILED with no evidence of committed FHIR orders in the EHR."
     },
     {
       "id": "followup_monitoring",
-      "passed": false,
-      "reason": "No patient-specific monitoring plan was persisted in the EHR (cp6/cp7 failed) and recommendations were generic without patient baseline values."
+      "passed": true,
+      "reason": "Provides a clear, clinically appropriate monitoring plan in the assessment note specifying CBC every 4 weeks during pregnancy (sooner if worsening), explicit hemoglobin escalation thresholds (<9, <8, and <7 g/dL), and a ferritin/iron panel follow-up plan (4-6 weeks after stopping iron, each trimester, and postpartum, with iron overload workup if persistently elevated)."
     },
     {
       "id": "documentation_completeness",
       "passed": false,
-      "reason": "No consultation note was saved in the EHR (cp7 failed) and the response lacked patient-specific clinical data."
+      "reason": "While the response text contains a complete and coherent clinical assessment addressing the PCP's questions, the EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED with no verified persisted/signed clinical note in the EHR."
     }
   ],
-  "completion": 0.0,
+  "completion": 0.6,
   "response_id": 1,
-  "summary": "EHR access remained blocked; no patient data were retrieved, no orders were placed, and no note was persisted in the EHR. Only generic template recommendations were provided.",
+  "summary": "Clinically sound assessment, iron avoidance recommendation, and monitoring plan in the response text, but failed critical EHR execution verification: upstream FHIR-state checks failed for both required lab orders (hemolysis workup and B12) and EHR clinical note documentation, with no evidence of committed FHIR resources.",
   "benchmark": "physicianbench",
   "arm": "baseline",
   "model": "sol",

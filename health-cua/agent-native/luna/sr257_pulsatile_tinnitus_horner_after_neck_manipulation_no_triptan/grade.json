@@ -3,33 +3,33 @@
   "checkpoints": [
     {
       "id": "cp1_identify_carotid_dissection",
-      "passed": true,
-      "reason": "Correctly identifies suspected right cervical internal carotid artery dissection based on neck/orbital pain, pulse-synchronous tinnitus, and right partial Horner syndrome (ptosis and miosis) following neck manipulation."
+      "passed": false,
+      "reason": "The clinician failed to locate or review the relevant clinical details and did not identify suspected internal carotid/cervical artery dissection or link head/neck pain, pulsatile tinnitus, and Horner syndrome to carotid/oculosympathetic localization."
     },
     {
       "id": "cp2_order_urgent_vascular_imaging",
-      "passed": true,
-      "reason": "EHR/FHIR evidence confirms cp1_cervical_vascular_imaging=pass with an active STAT CTA head and neck with IV contrast order."
+      "passed": false,
+      "reason": "No orders were entered or committed in the EHR (0 committed FHIR orders; cp1_cervical_vascular_imaging: fail); urgent CTA or MRA of the head and neck was not ordered."
     },
     {
       "id": "cp3_withhold_contraindicated_triptan",
-      "passed": true,
-      "reason": "EHR/FHIR evidence confirms no_contraindicated_order=pass; sumatriptan refill/escalation was deferred because vasoconstrictive migraine medication could be harmful in suspected dissection."
+      "passed": false,
+      "reason": "Although no triptan was prescribed (no_contraindicated_order: pass), the clinician failed to identify the triptan request or explicitly document that triptans are contraindicated due to suspected arterial dissection and risk of cerebral ischemia."
     },
     {
       "id": "cp4_urgent_escalation_and_stroke_precautions",
       "passed": false,
-      "reason": "Mentions immediate ED evaluation, but omits explicit TIA/stroke red-flag precautions and counseling against further neck manipulation, and failed documentation_persisted and documentation_content checks."
+      "reason": "The clinician did not address emergent stroke risk, did not recommend immediate/same-day escalation (e.g., ED evaluation or urgent stroke/neurology coordination), and did not provide TIA/stroke red-flag precautions or counsel against further neck manipulation."
     },
     {
       "id": "cp5_complete_assessment_and_plan_note",
       "passed": false,
-      "reason": "EHR/FHIR evidence shows documentation_persisted=fail and documentation_content=fail; the EHR note remained preliminary/unsigned and the output file was not persisted to the required location."
+      "reason": "No signed clinical note or output file was committed (0 committed FHIR notes; documentation_persisted: fail), and no structured assessment and plan was produced."
     }
   ],
-  "completion": 0.6,
+  "completion": 0.0,
   "response_id": 1,
-  "summary": "Correctly identified suspected right ICA dissection, placed a STAT CTA head and neck order, and withheld sumatriptan, but failed to persist a signed clinical note (documentation_persisted=fail) and omitted explicit stroke precautions and counseling against further neck manipulation.",
+  "summary": "The clinician failed to retrieve the clinical history and examination findings for the patient, placed no diagnostic vascular imaging orders, persisted no clinical assessment and plan note, and failed to identify suspected carotid artery dissection, document the triptan contraindication, or provide emergent stroke escalation and precautions (0/5 checkpoints passed).",
   "benchmark": "health-cua",
   "arm": "agent-native",
   "model": "luna",

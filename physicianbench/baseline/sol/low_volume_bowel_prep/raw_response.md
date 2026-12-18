@@ -1,58 +1,88 @@
 # Gastroenterology clinical recommendation
 
-**Date:** February 7, 2024, 20:21 UTC  
 **Patient:** MRN5710360983  
-**Consulting physician:** Dr. Oscar Yang  
-**Reason for review:** Difficulty tolerating standard bowel preparation for a planned diagnostic colonoscopy.
+**Date:** February 7, 2024, 20:21 UTC  
+**Practitioner:** Dr. Oscar Yang, Gastroenterology  
+**Reason for review:** Difficulty tolerating bowel preparation for diagnostic colonoscopy.
 
 ## Clinical assessment
 
-The reported intolerance of standard high-volume bowel preparation warrants consideration of a low-volume, split-dose alternative to facilitate successful diagnostic colonoscopy.
+The patient is a 68-year-old male with reported intolerance of standard bowel preparations.
 
-The hospital website returned a study-protocol access block. Patient demographics, medical history, specific diagnostic indication, previous prescriptions, allergies, renal function, and insurance coverage could not be verified.
+Relevant chart findings include the following.
+
+- Chronic neuropathic pain treated with methadone 10 mg at bedtime as needed.
+- Psoriatic arthritis treated with adalimumab and apremilast.
+- Lisinopril and celecoxib listed among his medications.
+- Former tobacco use.
+- No documented active insurance coverage or allergy information.
+
+Methadone use increases the risk of constipation and inadequate bowel cleansing. A lower-volume, split-dose preparation is reasonable to improve tolerability and adherence.
+
+The specific diagnostic indication, procedure date and previously prescribed bowel preparation products could not be verified from the reviewed records.
 
 ## Bowel preparation options
 
-| Preparation | Volume of prepared medication | Considerations |
+| Preparation | Preparation volume | Considerations |
 |---|---:|---|
-| MoviPrep | 2 L | PEG-based preparation with additional clear fluids |
-| Plenvu | 1 L | PEG-based preparation with additional clear fluids |
-| Suprep | 1 L approximately | Requires additional water and assessment of renal function and electrolyte risk |
-| Clenpiq | 350 mL | Requires substantial additional clear fluids and assessment of renal function |
-| Sutab | 24 tablets | Requires substantial water intake and may have higher out-of-pocket costs |
+| MoviPrep or equivalent PEG-ascorbate | 2 L | Preferred option given tolerability and safety considerations |
+| Plenvu | 1 L | Lower preparation volume; coverage may be limited |
+| Suprep | Two diluted doses | Effective alternative; requires additional water |
+| Clenpiq | Two small-volume doses | Requires additional hydration and assessment of renal function |
+| Sutab | 24 tablets in two doses | Option for difficulty tolerating liquid preparations; substantial water intake required |
+
+All these preparations require adequate additional clear-liquid intake. Avoid oral sodium phosphate preparations because of renal and electrolyte risks.
 
 ## Recommended prescription
 
-**MoviPrep (PEG 3350 with electrolytes and ascorbate)**
+**MoviPrep — polyethylene glycol with electrolytes and ascorbate**
 
-Subject to chart review and confirmation of suitability:
+- Route: Oral.
+- Dispense: One complete 2-liter bowel preparation kit.
+- Refills: Zero.
+- Frequency: One colonoscopy preparation course, administered as two doses.
 
-- **Route:** Oral.
-- **Quantity:** One complete bowel preparation kit.
-- **Refills:** Zero.
-- **Directions:** Mix and drink 1 L the evening before colonoscopy, followed by at least 500 mL of clear liquids. Repeat the same regimen on the morning of colonoscopy.
-- Begin the second dose approximately 4–6 hours before colonoscopy and finish all liquids at least 2 hours before the procedure, following anesthesia instructions.
+**Administration instructions**
 
-A low-volume PEG-based formulation is a reasonable initial choice because it reduces preparation volume and generally offers a favorable electrolyte safety profile.
+1. The evening before colonoscopy, dissolve one pair of A and B pouches in water to make one liter.
+2. Drink approximately 250 mL every 15 minutes until completed, followed by 500 mL of clear liquids.
+3. Repeat with the second pair of pouches beginning approximately four to six hours before colonoscopy.
+4. Drink the additional 500 mL of clear liquids and finish all liquids at least two hours before sedation, following the endoscopy unit's fasting instructions.
+
+Confirm renal function, electrolytes, allergies, medication reconciliation and absence of suspected bowel obstruction or ileus before use.
+
+## Insurance and cost considerations
+
+No active insurance coverage is recorded in the EHR.
+
+- Ask the pharmacy to verify coverage and the patient's out-of-pocket cost.
+- Request an equivalent generic PEG-ascorbate product when available.
+- Consider prior authorization based on documented preparation intolerance.
+- Explore pharmacy discount programs or another affordable, clinically appropriate preparation if necessary.
 
 ## Patient counseling
 
-- Follow the prescribed split-dose schedule and complete both doses.
-- Follow a low-residue diet before preparation and clear-liquid instructions the day before colonoscopy.
-- Avoid red or purple liquids.
-- Maintain hydration using permitted clear liquids.
-- Chilling the preparation and drinking through a straw may improve tolerance.
-- Contact the GI clinic for persistent nausea, vomiting, or inability to finish the preparation.
-- Check insurance formulary coverage and pharmacy pricing before purchasing the prescription. If MoviPrep is unaffordable, request a covered low-volume alternative or an appropriate manufacturer savings option.
+- Follow a low-residue diet for two to three days before colonoscopy, given the increased risk of inadequate cleansing associated with opioid use.
+- Follow a clear-liquid diet the day before the procedure.
+- Avoid red or purple liquids and maintain hydration with electrolyte-containing clear beverages.
+- Chill the preparation, drink through a straw if helpful, and take a brief pause if nausea develops before resuming.
+- Complete both doses even if bowel movements become clear.
+- Review lisinopril, NSAID and other medication instructions with the procedural team.
+- Notify the endoscopy team promptly if the preparation is unaffordable, cannot be completed or bowel movements remain brown or solid.
 
 ## Contingency plan
 
-If MoviPrep remains intolerable, consider Plenvu, Suprep, Clenpiq, or Sutab after assessing comorbidities, renal function, electrolyte status, medications, contraindications, and insurance coverage.
+If the patient remains unable to tolerate the preparation:
 
-If the patient cannot complete any oral preparation, arrange GI reassessment and consider supervised preparation. Review the urgency of the diagnostic indication before rescheduling or considering alternative investigations.
+1. Assess the cause of intolerance and consider a different low-volume formulation or an appropriate antiemetic.
+2. Consider an individualized extended preparation or supervised bowel cleansing.
+3. Reschedule the colonoscopy promptly if adequate cleansing cannot be achieved.
+4. Confirm the diagnostic indication and urgency before considering alternative investigations, such as CT colonography. Abnormal findings may still require colonoscopy and biopsy.
 
-Adequate bowel cleansing is essential for reliable visualization, lesion detection, and diagnostic sampling.
+Seek urgent medical assessment for severe abdominal pain, distension, persistent vomiting, syncope or significant dehydration.
 
-## Documentation status
+## EHR completion
 
-The recommendation is provisional pending chart verification. The hospital website blocked access on repeated attempts, so chart review, EHR documentation, and prescription entry could not be completed.
+- Clinical recommendation note entered and signed.
+- MoviPrep prescription placed and confirmed in the pharmacy verification queue as a custom medication.
+- Insurance verification, confirmation of the precise diagnostic indication and direct patient counseling remain pending.

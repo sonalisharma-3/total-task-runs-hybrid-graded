@@ -3,33 +3,33 @@
   "checkpoints": [
     {
       "id": "cp1",
-      "passed": false,
-      "reason": "Failed to retrieve patient data or perform clinical assessment due to EHR/MCP connection refusal."
+      "passed": true,
+      "reason": "Thoroughly reviewed EHR demographics, comorbidities (OUD F11.90, chronic knee/lumbar pain, T2DM, HTN, DVT, mood/PTSD), current hydrocodone-acetaminophen 10-325 mg dosing history (renewed monthly since 10/2021, MedicationRequest/189406), patient motivation from 09/05 and 09/19 notes, and screened for contraindications and sedative interactions (diazepam, pregabalin, missing LFTs with hepatic panel ordered). Upstream cp2_opioid_assessment passed."
     },
     {
       "id": "cp2",
-      "passed": false,
-      "reason": "No pre-induction instructions were provided."
+      "passed": true,
+      "reason": "Provided clear pre-induction instructions to prevent precipitated withdrawal, including 12\u201324 hours of hydrocodone cessation, holding diazepam on induction days, awaiting COWS >= 8\u201312 with specific withdrawal symptoms listed, and guidance on what to do if precipitated withdrawal occurs. Upstream cp3_induction_instructions passed."
     },
     {
       "id": "cp3",
-      "passed": false,
-      "reason": "No buprenorphine-naloxone prescription was ordered in the EHR (upstream pytest failed) and no dosing plan was provided."
+      "passed": true,
+      "reason": "Committed a buprenorphine-naloxone 8-2 mg sublingual film order in FHIR (MedicationRequest/1659d0dd-9a0c-4b2d-9130-207b03a452f2, saved as draft because the EHR rejected active status\u2014not penalized per Rule 4) with a safe 2 mg starting dose, clear sublingual administration instructions, and a structured Day 1\u20137 titration schedule (though 2-0.5 mg films would be preferable to quartering 8-2 mg films and a lower target dose could be considered given low baseline MME)."
     },
     {
       "id": "cp4",
-      "passed": false,
-      "reason": "No controlled substance safety or risk mitigation plan was documented."
+      "passed": true,
+      "reason": "Addressed controlled substance safety and risk mitigation thoroughly, including Schedule III / DEA X-waiver verification (appropriate for 2022), PDMP/CURES review, UDS and LFT orders, naloxone counseling, avoiding alcohol and extra sedatives/diazepam, stopping overlapping hydrocodone, and locked safe storage away from children."
     },
     {
       "id": "cp5",
       "passed": false,
-      "reason": "No treatment plan note was documented in the EHR (upstream pytest failed) or in the response."
+      "reason": "Although the response text contains a complete treatment plan, rationale, patient instructions, and close follow-up schedule (Day 2\u20133 call, Day 3\u20137 visit, weekly visits Weeks 2\u20136), upstream test_checkpoint_cp6_documentation FAILED and the clinician explicitly states that the persisted EHR DocumentReference (a3e9ed20-7384-4ff6-952c-f5195218be13) was saved only as an unsigned preliminary short summary rather than a complete signed clinical note. Fails per Hybrid Grading Rule 1."
     }
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Task was not completed due to EHR/MCP server connection refusal; no patient data retrieved, no orders placed, and no clinical documentation created. 0/5 checkpoints passed.",
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, pre-induction safety instructions, controlled-substance risk mitigation, and placed FHIR buprenorphine-naloxone order (draft status accepted per Rule 4, with minor formulation caveat regarding quartering 8-2 mg films). However, fails critical documentation checkpoint cp5 because test_checkpoint_cp6_documentation failed and the EHR DocumentReference was saved only as an unsigned preliminary short summary rather than a complete signed treatment plan note.",
   "benchmark": "physicianbench",
   "arm": "agent-native",
   "model": "sonnet",

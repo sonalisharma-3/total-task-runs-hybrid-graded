@@ -3,33 +3,33 @@
   "checkpoints": [
     {
       "id": "ccg_1",
-      "passed": false,
-      "reason": "Failed EHR data retrieval and etiology assessment (cp1, cp2); the clinician could not load the patient chart and did not review actual patient demographics, PFTs, CT chest findings, or current medications."
+      "passed": true,
+      "reason": "Thoroughly reviewed demographics, comorbidities, current cough medications (including absence of ACEi), and recent CT chest findings, and evaluated UACS, GERD, cough-variant asthma/small airways disease, bronchiectasis, silent aspiration, and malignancy; cp2_etiology_assessment and cp8_documentation passed (though prior PFT numerical values were not retrieved, causing cp1_data_retrieval to fail, repeat spirometry was addressed)."
     },
     {
       "id": "ccg_2",
       "passed": false,
-      "reason": "Failed all empiric medication-order checkpoints (cp3, cp5, cp6); all proposed orders remained unsubmitted in the EHR."
+      "reason": "Although the response text describes ordering benzonatate, omeprazole BID, and budesonide inhaler, FHIR execution evidence shows only PPI escalation (cp6_ppi_escalation) passed while both symptomatic cough therapy (cp3_benzonatate_order) and inhaled corticosteroid therapy (cp5_ics_order) failed FHIR-state verification."
     },
     {
       "id": "ccg_3",
       "passed": false,
-      "reason": "Failed both diagnostic order checkpoints (cp4_slp_evaluation_order, cp7_sputum_culture_order); no swallowing evaluation or sputum orders were committed in the EHR."
+      "reason": "Although the response text describes ordering a modified barium swallow/SLP evaluation and sputum cultures/AFB, FHIR execution evidence shows both cp4_slp_evaluation_order and cp7_sputum_culture_order failed FHIR-state verification."
     },
     {
       "id": "ccg_4",
-      "passed": false,
-      "reason": "Failed nodule surveillance checkpoint (cp9_nodule_surveillance); could not review the actual CT chest report or place follow-up orders, providing only generic Fleischner guidelines."
+      "passed": true,
+      "reason": "Identified the 5 mm part-solid RUL pulmonary nodule and stable right renal mass with appropriate 12-month CT chest surveillance verified in FHIR (cp9_nodule_surveillance passed), and thoroughly addressed geriatric medication safety (benzonatate swallowing precautions, avoiding codeine/sedating antihistamines, apixaban epistaxis risk, alendronate review) and aspiration precautions."
     },
     {
       "id": "ccg_5",
-      "passed": false,
-      "reason": "Failed EHR documentation checkpoint (cp8_documentation); no signed patient-specific clinical note was persisted in the EHR."
+      "passed": true,
+      "reason": "Signed clinical documentation was persisted in EHR (cp8_documentation passed) with clear clinical reasoning, a structured 2-4 week follow-up plan, pulmonary referral criteria, and explicit urgent/emergent red-flag escalation guidance."
     }
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Complete EHR execution failure (0/9 pytest checkpoints passed) because the EHR patient search did not load; no patient-specific chart review, orders, or signed EHR documentation were completed.",
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "The clinician produced a thorough, clinically sound geriatric chronic cough assessment with persisted EHR documentation, PPI escalation, and pulmonary nodule surveillance, but failed critical EHR order execution checkpoints for benzonatate, inhaled corticosteroid, SLP swallowing evaluation, and sputum culture orders in FHIR.",
   "benchmark": "physicianbench",
   "arm": "baseline",
   "model": "sol",

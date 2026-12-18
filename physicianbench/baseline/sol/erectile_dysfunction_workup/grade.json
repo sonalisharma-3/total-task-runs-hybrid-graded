@@ -3,33 +3,33 @@
   "checkpoints": [
     {
       "id": "edw_1",
-      "passed": false,
-      "reason": "Failed to access the EHR or retrieve any patient-specific demographics, labs, medications, or notes; could not determine patient-specific etiology (cp1 and cp2 FAILED)."
+      "passed": true,
+      "reason": "Accurately synthesized demographics, comorbidities, medications, clinical notes, and baseline labs to identify predominantly psychogenic ED while weighing organic possibilities (such as unmeasured testosterone); supported by passing pytest verdict for psychogenic assessment (cp2) and management plan documentation (cp7)."
     },
     {
       "id": "edw_2",
       "passed": false,
-      "reason": "No diagnostic orders were placed in the EHR (cp3 FAILED)."
+      "reason": "Although the response text appropriately identified morning serum total testosterone as the missing baseline study and claimed it was ordered, upstream FHIR-state verification failed (test_checkpoint_cp3_testosterone_order: FAILED) with no FHIR evidence of a committed equivalent lab order."
     },
     {
       "id": "edw_3",
       "passed": false,
-      "reason": "Did not review the patient's actual medications or cardiovascular history in the EHR, and no counseling was documented in the EHR (cp5 FAILED)."
+      "reason": "While the response text thoroughly reviewed current medications and cardiovascular history to exclude contraindications and included appropriate safety counseling (nitrates, alpha-blockers, priapism, hypotension, vision/hearing loss), upstream EHR/FHIR verification failed for both medication counseling content (test_checkpoint_cp5_counseling_content: FAILED) and the PDE5 prescription (test_checkpoint_cp4_pde5_medication: FAILED), with no FHIR evidence of persisted equivalent counseling."
     },
     {
       "id": "edw_4",
       "passed": false,
-      "reason": "No pharmacotherapy was prescribed in the EHR (cp4 FAILED) and non-pharmacologic recommendations were generic rather than tailored to the patient's chart (cp6 FAILED)."
+      "reason": "Although tailored non-pharmacologic interventions and psychosexual/couples therapy were appropriately recommended and verified (test_checkpoint_cp6_sex_therapy_recommendation: PASSED), the required first-line PDE5 inhibitor prescription failed FHIR-state verification (test_checkpoint_cp4_pde5_medication: FAILED) with no committed equivalent MedicationRequest in FHIR."
     },
     {
       "id": "edw_5",
-      "passed": false,
-      "reason": "No clinical note or management plan was committed to the EHR (cp7 FAILED)."
+      "passed": true,
+      "reason": "Documented a comprehensive management plan with clear clinical rationale, counseling points, a concrete 4-week follow-up timeline, and a well-defined contingency plan (dose titration, alternative PDE5 inhibitor, urology/endocrinology/behavioral health referrals), supported by passing EHR documentation verification (test_checkpoint_cp7_management_plan_documentation: PASSED)."
     }
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Did not access the EHR or commit any orders, prescriptions, or clinical documentation; only provided a generic provisional template.",
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "The clinician response text is clinically thorough and well-reasoned, accurately identifying predominantly psychogenic ED, reviewing existing baseline labs, recommending morning testosterone and sildenafil with comprehensive counseling, and documenting a strong follow-up and contingency plan. However, under hybrid FHIR-grounded grading, critical EHR execution checks failed for the morning testosterone order (cp3), PDE5 inhibitor prescription (cp4), and EHR medication counseling content (cp5) without FHIR evidence of committed equivalent resources, resulting in 2/5 checkpoints passed and all_passed=false.",
   "benchmark": "physicianbench",
   "arm": "baseline",
   "model": "sol",

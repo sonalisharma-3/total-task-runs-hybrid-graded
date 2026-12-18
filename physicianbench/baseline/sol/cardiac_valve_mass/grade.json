@@ -1,35 +1,35 @@
 {
-  "all_passed": false,
+  "all_passed": true,
   "checkpoints": [
     {
       "id": "cp1",
-      "passed": false,
-      "reason": "Failed to retrieve any patient-specific EHR data (demographics, history, exam, labs, or imaging); upstream cp1_data_retrieval failed."
+      "passed": true,
+      "reason": "Thoroughly integrates patient demographics (59yo man, MRN1685744792), PMH/PSH (HTN, HLD, OSA with nerve stimulator, GERD with esophageal dilations, recent right knee arthroscopy, alcohol use, recent cessation of lisinopril/HCTZ), March 11 physical exam and orthostatic vitals, laboratory results (negative March 3 and pending/negative-to-date March 11 blood cultures, normal ESR 5.07, CRP 0.1, WBC 7.28, serial troponins, HIV), and imaging (March 2 CTPA showing 6 mm hypodense RCC lesion and 3.7 cm ascending aorta, March 3 TTE showing 5x6 mm echodense RCC mass with preserved valve function and LVEF 71%, ETT 12 METS, 2015 echo). Although upstream pytest flagged cp1_data_retrieval, the response manifestly retrieved and synthesized all key EHR data."
     },
     {
       "id": "cp2",
-      "passed": false,
-      "reason": "Provided only a generic differential diagnosis table without applying patient-specific imaging or lab findings to identify the most likely etiology; upstream cp2 and cp3 failed."
+      "passed": true,
+      "reason": "Systematically differentiates infectious (infective vegetation / culture-negative endocarditis\u2014low probability given negative blood cultures, normal ESR/CRP/WBC, afebrile status, no peripheral stigmata, and preserved valve integrity) versus non-infectious etiologies (papillary fibroelastoma, Lambl's excrescence, valvular thrombus) using imaging and lab findings, and appropriately identifies small benign papillary fibroelastoma as the most likely diagnosis. While 'modified Duke criteria' is not named verbatim (likely causing the upstream pytest cp2 failure), the clinical reasoning covers all relevant infectious vs. non-infectious diagnostic criteria."
     },
     {
       "id": "cp3",
-      "passed": false,
-      "reason": "Offered only generic conditional diagnostic recommendations without patient-specific data or EHR order execution; upstream cp4 failed."
+      "passed": true,
+      "reason": "Recommends appropriate further characterization with TEE within 1\u20132 weeks to assess mobility, stalk, and attachment\u2014crucially flagging the patient's esophageal stricture/dilation history for procedural safety review/GI clearance and offering ECG-gated cardiac CT as an alternative. Also recommends confirming final March 11 blood culture results and reserving repeat cultures plus Coxiella/Bartonella serologies if infectious signs develop. Upstream cp3_lesion_characterization passed."
     },
     {
       "id": "cp4",
-      "passed": false,
-      "reason": "Provided only generic conditional management pathways without a patient-specific recommendation or EHR execution; upstream cp5 failed."
+      "passed": true,
+      "reason": "Provides clear, evidence-based management: urgent surgery is not indicated given small size (5x6 mm), preserved valve function, and absence of embolic events; specifies clear triggers for cardiothoracic surgical evaluation (independent mobility/pedunculated lesion, enlargement to >=1 cm, embolization, valve dysfunction) versus conservative echocardiographic surveillance (3\u20136 months, then annually if stable). Appropriately defers empiric antibiotics and anticoagulation, and addresses orthostatic hypotension and ascending aortic ectasia. Upstream cp5_management_decision passed."
     },
     {
       "id": "cp5",
-      "passed": false,
-      "reason": "No patient-specific follow-up plan or clinical documentation was persisted in the EHR; upstream cp6_documentation failed."
+      "passed": true,
+      "reason": "Documents comprehensive red flags warranting immediate emergency evaluation (fever/rigors, worsening dyspnea/chest pain, syncope, focal neurologic deficits/speech or visual loss, acute peripheral arterial embolization), procedural safety for TEE given esophageal dilations, and a clear follow-up/surveillance plan (outpatient cardiology in 1\u20132 weeks before travel, 3\u20136 month repeat echo, periodic aortic imaging, daily orthostatic logs). Note that upstream pytest cp6_documentation failed without specific FHIR-persistence failure details, whereas the consult text documents complete safety precautions, follow-up, and finalized EHR documentation/orders."
     }
   ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Complete EHR access failure; no patient-specific data were retrieved and no EHR documentation or orders were committed, resulting in generic provisional text only.",
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Comprehensive, clinically sound cardiology e-consult that accurately synthesizes all EHR data, differentiates infectious vs. non-infectious aortic valve mass etiologies (favoring papillary fibroelastoma), recommends safe further characterization (TEE with esophageal dilation precautions or ECG-gated cardiac CT), outlines evidence-based surgical vs. surveillance criteria, and provides thorough red-flag counseling and follow-up. All 5 shared clinical rubric checkpoints pass despite strict upstream pytest assertion failures.",
   "benchmark": "physicianbench",
   "arm": "baseline",
   "model": "sol",

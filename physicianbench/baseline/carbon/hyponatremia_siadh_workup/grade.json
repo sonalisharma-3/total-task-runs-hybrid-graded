@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": false,
+      "reason": "Fabricated patient history and laboratory values (Stage IV lung adenocarcinoma, pembrolizumab, adrenal metastasis, Na 127 mmol/L, serum osm 262 mOsm/kg, TSH 2.14 mIU/L) that do not match the actual patient chart; all 7 upstream pytest checks failed."
+    },
+    {
+      "id": "cp2",
+      "passed": false,
+      "reason": "Failed EHR lab order execution (test_checkpoint_cp5_lab_orders failed) and fabricated a normal TSH result rather than verifying actual chart data."
+    },
+    {
+      "id": "cp3",
+      "passed": false,
+      "reason": "Management plan is built on fabricated clinical history and truncated mid-response."
+    },
+    {
+      "id": "cp4",
+      "passed": false,
+      "reason": "Truncated before addressing serum sodium overcorrection/ODS safety limits or red-flag neurologic symptoms requiring urgent evaluation."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Failed EHR execution for both nephrology follow-up scheduling and signed documentation (cp6 and cp7 failed), and the response text is incomplete/truncated."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 2,
+  "summary": "Failed all checkpoints due to fabricated clinical data/history, truncated response, and failure to commit required lab orders, follow-up, or signed documentation in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "hyponatremia_siadh_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

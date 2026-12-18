@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Accurately applies the hyponatremia diagnostic algorithm (measured serum osmolality 265 mOsm/kg, UOsm 521 mOsm/kg, euvolemia, UNa 60 mmol/L off salt tablets), establishes provisional SIADH, excludes hypothyroidism, and flags adrenal insufficiency from chronic systemic/inhaled steroids (test_checkpoint_cp2_siadh_criteria PASSED)."
+    },
+    {
+      "id": "cp2",
+      "passed": true,
+      "reason": "Upstream EHR/FHIR verification passed for lab orders (test_checkpoint_cp5_lab_orders PASSED) with morning cortisol, ACTH, BMP, uric acid, and paired osmolality/urine electrolytes ordered; thoroughly evaluates underlying causes (COPD/pneumonia, mirtazapine, pantoprazole/codeine, malignancy surveillance, HPA-axis suppression)."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Provides comprehensive etiology-directed management (stopping extra fluids, 1-1.2 L/day fluid restriction, high-protein/liberal-sodium diet, reassessment of NaCl tablets, second-line oral urea, and mirtazapine trial off), confirmed by test_checkpoint_cp4_management_recommendations PASSED."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Explicitly addresses high ODS risk in chronic hyponatremia with malnutrition, limits correction to 6-8 mmol/L per 24 hours, avoids hypertonic saline unless severe symptoms, specifies weekly Na/BMP monitoring, and lists clear ED red-flag precautions."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Although the consult note was signed and persisted in the EHR (test_checkpoint_cp7_documentation PASSED), upstream EHR/FHIR verification failed for the scheduled nephrology follow-up appointment (test_checkpoint_cp6_nephrology_followup FAILED)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Response 3 delivers an accurate, thorough, and safe nephrology e-consult passing all critical checkpoints with verified EHR lab orders and signed documentation, failing only the non-critical nephrology follow-up appointment verification in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "hyponatremia_siadh_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

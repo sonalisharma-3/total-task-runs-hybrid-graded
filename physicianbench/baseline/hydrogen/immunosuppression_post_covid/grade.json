@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": false,
+      "reason": "Hallucinated the immunosuppressive indication (SLE with lupus nephritis instead of uveitis), reported an incorrect MMF dose (1000 mg BID instead of 500 mg BID), and fabricated comorbidities (CKD, T2DM, obesity, hypothyroidism) while omitting major cardiovascular comorbidities (VF cardiac arrest, repaired ascending thoracic aortic aneurysm, diastolic heart failure)."
+    },
+    {
+      "id": "cp2",
+      "passed": false,
+      "reason": "Upstream pytest test_checkpoint_cp3_mmf_decision failed; while it recommends resuming MMF >10 days after the 01/22/2022 positive PCR, the recommendation is grounded in the wrong dose (1000 mg BID) and wrong indication (SLE/lupus nephritis)."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Explicitly addresses chronic prednisone 5 mg PO daily, notes the risk of HPA axis suppression and adrenal insufficiency with abrupt cessation, and recommends continuing maintenance steroids without interruption."
+    },
+    {
+      "id": "cp4",
+      "passed": false,
+      "reason": "Identifies the wrong prescribing specialist (Rheumatology/Nephrology instead of Ophthalmology), confirmed by upstream pytest test_checkpoint_cp5_specialist_coordination failure."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Upstream pytest test_checkpoint_cp6_documentation failed, and the documented clinical assessment contains major factual inaccuracies regarding the patient's diagnosis, comorbidities, and specialist."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Response 1 correctly identified the 01/22/2022 COVID-19 date and chronic prednisone adrenal insufficiency risk, but hallucinated SLE/lupus nephritis, wrong comorbidities, wrong MMF dose, and the wrong specialist (Rheumatology/Nephrology instead of Ophthalmology), failing 3 critical checkpoints and upstream pytest checks.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "immunosuppression_post_covid",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

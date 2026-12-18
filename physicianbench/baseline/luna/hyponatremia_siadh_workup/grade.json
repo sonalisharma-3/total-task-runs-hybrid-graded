@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Accurately retrieved the patient's EHR data (Na 128.77 mmol/L, serum osmolality 265.32 mOsm/kg, urine osmolality 521.28 mOsm/kg, urine sodium 60 mmol/L, euvolemic exam) and correctly applied the diagnostic algorithm for provisional SIADH."
+    },
+    {
+      "id": "cp2",
+      "passed": false,
+      "reason": "Failed EHR execution for laboratory orders (test_checkpoint_cp5_lab_orders failed); the clinician explicitly acknowledged not completing laboratory order entry in the EHR despite recommending cortisol/ACTH and TSH/Free T4 in text."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Recommended appropriate etiology-directed management including 1.0-1.2 L/day fluid restriction, adequate dietary protein/solute intake, holding escalation of salt tablets pending reconciliation, avoiding empiric isotonic saline, and medication/pulmonary review."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Addressed sodium monitoring (48-72 hours, then weekly), strict overcorrection ceiling (6-8 mmol/L per 24 hours, max 8 mmol/L/24h given cachexia/malnutrition), and red-flag neurologic symptoms requiring emergency evaluation."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Failed EHR execution for both signed documentation and nephrology follow-up scheduling (saved only a draft note and did not schedule the appointment in the EHR)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Clinically sound and accurate assessment, management, and safety guidance, but failed critical cp2 and non-critical cp5 because required lab orders, signed documentation, and nephrology follow-up were not committed in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "luna",
+  "task": "hyponatremia_siadh_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

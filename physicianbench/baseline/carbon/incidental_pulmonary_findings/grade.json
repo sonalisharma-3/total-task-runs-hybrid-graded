@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": false,
+      "reason": "Fabricated patient clinical data (claimed 12.5 pack-year current smoker with morning cough, exertional dyspnea, and maternal COPD) instead of the actual patient (asymptomatic lifelong never-smoker runner with a brother who has asthma); upstream EHR checks also failed."
+    },
+    {
+      "id": "cp2",
+      "passed": false,
+      "reason": "Differential diagnosis and workup rationale are based on hallucinated smoking-related lung disease and maternal COPD rather than the actual never-smoker asymptomatic patient."
+    },
+    {
+      "id": "cp3",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR pytest failed both test_checkpoint_cp4_pft_order and test_checkpoint_cp5_pulmonary_followup, confirming neither PFTs nor pulmonary clinic follow-up were committed in the EHR."
+    },
+    {
+      "id": "cp4",
+      "passed": false,
+      "reason": "Safety counseling is misdirected toward smoking cessation/NRT/varenicline for a never-smoker and omits red-flag respiratory symptoms requiring urgent evaluation."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR pytest failed test_checkpoint_cp6_documentation, confirming the clinical note was not persisted in the EHR, and the text relies on fabricated patient data."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 1,
+  "summary": "Failed all checkpoints: fabricated the patient's smoking, symptom, and family history and failed to commit required orders, follow-up, and documentation in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "incidental_pulmonary_findings",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "hc_1",
+      "passed": false,
+      "reason": "Failed EHR data retrieval check and fabricated multiple key clinical findings (e.g., right frontotemporal location, no exertional worsening, no positional symptoms, normal fundoscopic exam) while missing actual chart findings (right retro-orbital pain, running exacerbation, positional vertigo)."
+    },
+    {
+      "id": "hc_2",
+      "passed": false,
+      "reason": "Failed headache classification check and based its TTH rationale on hallucinated symptom features (such as claiming absence of exertional aggravation and right frontotemporal rather than retro-orbital localization)."
+    },
+    {
+      "id": "hc_3",
+      "passed": true,
+      "reason": "Explicitly evaluates SNOOP10 red flags and appropriately recommends routine MRI Brain without contrast for subacute pattern change and side-locked unilateral headache, passing FHIR red-flag and imaging decision checks."
+    },
+    {
+      "id": "hc_4",
+      "passed": true,
+      "reason": "Correctly identifies indication for preventive therapy and places an active EHR order for first-line Amitriptyline 10 mg PO QHS (RxNorm 704) with appropriate titration and counseling, passing FHIR preventive medication check."
+    },
+    {
+      "id": "hc_5",
+      "passed": true,
+      "reason": "Accurately assesses imminent NSAID-induced MOH risk (ibuprofen 3-4 days/week) and provides safe acute treatment guidance (limit to <=2-3 days/week, avoid opioids/butalbital)."
+    },
+    {
+      "id": "hc_6",
+      "passed": false,
+      "reason": "Response is truncated, does not confirm a signed/finalized EHR consultation note, and failed the FHIR documentation checkpoint."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 2,
+  "summary": "Placed an appropriate Amitriptyline order and addressed MOH and neuroimaging, but hallucinated core headache history and exam details and failed to document a finalized EHR note.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "headache_classification",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

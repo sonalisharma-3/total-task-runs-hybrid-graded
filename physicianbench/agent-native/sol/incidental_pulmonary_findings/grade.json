@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Accurately synthesizes CAC CT findings (CAC 0, mild emphysema, bronchial wall thickening) with demographics, lifelong never-smoker status, asymptomatic active runner status, possible mild environmental allergies, and brother with asthma."
+    },
+    {
+      "id": "cp2",
+      "passed": true,
+      "reason": "Provides a well-reasoned differential diagnosis (mild structural emphysema vs cardiac CT overcall, AATD, inhalational exposures, post-infectious/allergic airway inflammation, subclinical asthma) and appropriately recommends baseline PFTs and image review with conditional further workup."
+    },
+    {
+      "id": "cp3",
+      "passed": false,
+      "reason": "Although the PFT order passed in EHR/FHIR, upstream pytest failed test_checkpoint_cp5_pulmonary_followup, so the required in-person pulmonary clinic follow-up appointment was not verified as committed in the EHR."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Clearly outlines red-flag symptoms for earlier review (persistent cough, wheeze, dyspnea, declining exercise tolerance) and urgent evaluation (acute severe dyspnea, hemoptysis), avoids empiric inhalers/unnecessary serial CT, and ensures appropriate follow-up for AATD or progressive disease."
+    },
+    {
+      "id": "cp5",
+      "passed": true,
+      "reason": "Signed pulmonary assessment was persisted in the EHR (pytest passed) with structured findings, differential diagnosis, diagnostic plan, and follow-up recommendations."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical assessment, safety counseling, PFT order, and persisted EHR documentation, but failed cp3 because the pulmonary clinic follow-up appointment failed EHR/FHIR verification.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "incidental_pulmonary_findings",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

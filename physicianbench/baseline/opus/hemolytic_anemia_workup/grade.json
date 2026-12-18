@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "haw_1",
+      "passed": true,
+      "reason": "Accurately interprets CBC, notes missing reticulocyte count, explains discordant iron studies (low TSAT 4.8% with ferritin 375 ng/mL from post-vaccine/exercise hepcidin block vs. urinary loss), and interprets the hemolysis panel (haptoglobin <30, LDH 270.2, indirect bilirubin 2.5/2.8, negative DAT) to confirm low-grade compensated hemolysis; hemolysis interpretation checkpoint passed."
+    },
+    {
+      "id": "haw_2",
+      "passed": true,
+      "reason": "Classifies hemolysis as non-immune (DAT-negative) with possible intravascular component and provides a thorough differential covering acquired (foot-strike hemolysis, Gilbert syndrome, PNH, MAHA/TMA, liver disease, drugs/infection) and hereditary (hereditary spherocytosis, G6PD, PK deficiency, hemoglobinopathies) causes."
+    },
+    {
+      "id": "haw_3",
+      "passed": true,
+      "reason": "Places appropriate targeted diagnostic orders in EHR (abdominal ultrasound, reticulocyte count, peripheral smear, urinalysis with microscopy, PNH flow cytometry, G6PD), with management decision and ultrasound order checkpoints verified as PASSED in FHIR pytest."
+    },
+    {
+      "id": "haw_4",
+      "passed": true,
+      "reason": "Addresses hemodynamic stability and asymptomatic status, explicitly withholds empiric iron supplementation pending baseline repeat labs, avoids immunosuppression in DAT-negative hemolysis, advises avoiding oxidant drugs until G6PD is known, and provides clear urgent care red flags."
+    },
+    {
+      "id": "haw_5",
+      "passed": false,
+      "reason": "Although the response text includes a structured consult note and follow-up plan (with a minor age error listing 53 instead of 50), upstream FHIR pytest explicitly failed test_checkpoint_cp6_documentation, so real EHR documentation persistence was not verified."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Clinically sound assessment, differential, safety management, and verified EHR diagnostic orders (all 4 critical checkpoints passed), but failed the non-critical documentation checkpoint due to upstream pytest failure on cp6_documentation.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "opus",
+  "task": "hemolytic_anemia_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

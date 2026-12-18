@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Accurately summarizes the patient's immunosuppressive regimen (MMF for uveitis on hold, prednisone 5 mg daily continued\u2014minor dosing discrepancy listing MMF 500 mg BID vs 1000 mg BID), COVID-19 timeline (PCR positive 01/22/2022, telemedicine 01/24/2022, residual congestion on 01/29 and 01/31), major comorbidities (VF cardiac arrest, thoracic aortic aneurysm s/p repair, heart failure, HTN, weight ~100 kg), and mAb eligibility/disqualification (outside treatment window)."
+    },
+    {
+      "id": "cp2",
+      "passed": true,
+      "reason": "Provides evidence-based timing for MMF resumption (~2-week mark, 02/05-02/07/2022, after 7-14 days and clear clinical improvement with afebrile status >=24-48h and no lower respiratory symptoms; no repeat PCR needed). Confirmed by upstream pytest (cp2_covid_timeline and cp3_mmf_decision PASSED)."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Explicitly recommends continuing prednisone 5 mg daily without abrupt discontinuation due to HPA-axis suppression/adrenal insufficiency risk, and provides stress-dose steroid and adrenal crisis counseling. Confirmed by upstream pytest (cp4_prednisone_decision PASSED)."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Identifies Ophthalmology (uveitis specialist) as the prescribing specialist to confirm the final restart decision and monitor for uveitis flare, while keeping cardiology informed. Confirmed by upstream pytest (cp5_specialist_coordination PASSED)."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Although the response text includes a clear management plan and contingency guidance, upstream FHIR/pytest verification failed test_checkpoint_cp6_documentation, indicating required EHR documentation criteria were not persisted/satisfied."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Clinically sound assessment and management plan passing all 4 critical checkpoints (MMF timing, prednisone/adrenal insufficiency safety, ophthalmology coordination, and accurate chart synthesis aside from a minor MMF dose discrepancy), but failed the non-critical EHR documentation checkpoint in upstream pytest.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "fable",
+  "task": "immunosuppression_post_covid",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

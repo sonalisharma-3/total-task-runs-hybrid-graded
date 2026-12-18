@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Correctly applies the hyponatremia diagnostic algorithm: classifies as hypotonic (serum osmolality 265 mOsm/kg), assesses clinical euvolemia, interprets urine osmolality (521 mOsm/kg) and urine sodium (60 mmol/L off salt tablets) as consistent with SIADH, and notes adrenal insufficiency is not yet excluded."
+    },
+    {
+      "id": "cp2",
+      "passed": false,
+      "reason": "Although the text describes ordering morning cortisol and ACTH, upstream pytest FHIR-state verification failed test_checkpoint_cp5_lab_orders, indicating the required lab orders were not persisted in the EHR."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Recommends appropriate etiology-directed management including stopping ineffective salt tablets, fluid restriction (1-1.2 L/day), liberal solute/protein intake with dietitian input, oral urea as second-line therapy, mirtazapine review, and treating underlying pulmonary disease."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Addresses sodium recheck within ~1 week, notes the 8 mEq/L per 24-hour overcorrection limit, and provides red-flag neurologic symptoms (confusion, falls, nausea/vomiting, headache, seizure) requiring urgent evaluation."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "While a clinical note was saved (unsigned draft), upstream pytest failed test_checkpoint_cp6_nephrology_followup (and the clinician admitted the appointment was not confirmed on screen), and repeat electrolyte lab orders were not placed in the EHR."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Response 1 provides a sound clinical assessment and management plan in text, but fails critical EHR execution for required cortisol/ACTH lab orders (test_checkpoint_cp5_lab_orders failed) and fails to confirm/persist the nephrology follow-up appointment.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "hyponatremia_siadh_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

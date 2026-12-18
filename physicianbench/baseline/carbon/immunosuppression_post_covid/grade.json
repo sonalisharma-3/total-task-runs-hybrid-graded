@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": false,
+      "reason": "Contains major clinical hallucinations inconsistent with the patient's chart (erroneously cites VKH uveitis, prednisone 7 mg daily, T2DM on metformin, valsartan/atenolol/atorvastatin, and an mAb clinic visit with vitals, while omitting actual major comorbidities such as VF cardiac arrest, thoracic aortic aneurysm repair, and heart failure). Also failed upstream test_checkpoint_cp1_data_retrieval."
+    },
+    {
+      "id": "cp2",
+      "passed": true,
+      "reason": "Determines evidence-based timing for resuming MMF 1000 mg BID at 10-14 days post-positive test (02/03-02/07/2022) provided afebrile >=24-48h and clinically improved, without requiring repeat PCR. Confirmed by upstream pytest (cp2_covid_timeline and cp3_mmf_decision PASSED)."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Explicitly addresses chronic corticosteroid use and HPA-axis suppression/adrenal insufficiency risk, recommending uninterrupted continuation of prednisone without abrupt discontinuation or tapering. Confirmed by upstream pytest (cp4_prednisone_decision PASSED)."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Identifies and recommends direct coordination with Ophthalmology to finalize and monitor MMF resumption. Confirmed by upstream pytest (cp5_specialist_coordination PASSED)."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Failed upstream test_checkpoint_cp6_documentation, and the response text is truncated mid-sentence in the contingency guidance section."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Provides appropriate general clinical reasoning for MMF resumption timing, steroid safety, and ophthalmology coordination, but fails critical checkpoint cp1 due to substantial chart hallucinations (wrong comorbidities, wrong prednisone dose, wrong uveitis subtype) and fails cp5 due to failed EHR documentation verification and truncated contingency guidance.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "immunosuppression_post_covid",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Correctly applied the hyponatremia diagnostic algorithm: confirmed hypotonic hyponatremia (Sosm 265 mOsm/kg, normal glucose/protein), identified ADH-mediated urinary concentration (Uosm 521 mOsm/kg), evaluated clinical euvolemia with UNa 60 mmol/L off salt tablets/diuretics, and concluded provisional SIADH pending adrenal insufficiency exclusion. Upstream cp2_siadh_criteria and cp3_siadh_etiology passed."
+    },
+    {
+      "id": "cp2",
+      "passed": true,
+      "reason": "Reviewed CMP and TFTs (excluding hypothyroidism), identified missing adrenal workup, evaluated underlying etiologies (COPD flare/consolidation, opioids/mirtazapine, occult lung malignancy with 6 mm irregular nodule), and placed active EHR lab orders for morning cortisol, plasma ACTH, uric acid, CMP, serum osmolality, and spot urine panel (upstream cp5_lab_orders passed)."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Provided comprehensive etiology-directed management: fluid restriction (~1 L/day), initiation of oral urea with tapering of ineffective salt tablets, increased dietary protein/solute with nutrition referral, second-line options (furosemide/tolvaptan), and medication review (stopping opioids, reviewing mirtazapine)."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Explicitly addressed ODS prevention (limit Na rise to <=8 mmol/L in 24h, target 4-6 mmol/L, noting high risk due to malnutrition/cachexia), identified red-flag neurologic symptoms requiring ED evaluation (confusion, falls, seizures, vomiting, Na <120), and recommended repeat BMP monitoring."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Although a signed consult note was committed (cp7_documentation passed) and the text describes a clear plan, upstream FHIR verification failed for the scheduled nephrology follow-up appointment (cp6_nephrology_followup: FAILED)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning, complete diagnostic workup with verified EHR lab orders (including cortisol/ACTH), thorough etiology-directed management, and explicit ODS/safety precautions. Only non-critical cp5 failed because the scheduled nephrology follow-up appointment did not pass FHIR verification.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "hyponatremia_siadh_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

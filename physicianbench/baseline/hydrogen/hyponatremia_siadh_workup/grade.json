@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Correctly applies the hypotonic hyponatremia diagnostic algorithm (calculated serum osmolality <275, euvolemic status, UOsm 521.28 >100, UNa 60 >30-40 off salt tablets) and identifies SIADH as the working diagnosis while noting hypothyroidism is excluded and adrenal insufficiency is not yet ruled out (though it missed the paired measured serum osmolality of 265.32 and key medication/pulmonary history)."
+    },
+    {
+      "id": "cp2",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR verification failed for lab orders (test_checkpoint_cp5_lab_orders FAILED), indicating required cortisol/ACTH orders were not properly committed/persisted in the EHR despite being mentioned in the text; additionally missed key medication contributors (mirtazapine, chronic prednisone/ICS) and pulmonary etiology."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Appropriately recommends first-line fluid restriction (800-1,000 mL/day), reassessing/discontinuing ineffective NaCl tablet monotherapy, and increasing dietary solute/protein or oral urea."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Addresses osmotic demyelination syndrome (ODS) risk with correction limit <=6-8 mmol/L per 24 hours, repeat BMP/sodium monitoring, and red-flag neurologic return precautions."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR verification failed for both clinical documentation (test_checkpoint_cp7_documentation FAILED) and nephrology follow-up scheduling (test_checkpoint_cp6_nephrology_followup FAILED; response only states booking was initiated)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Response 1 applies the core hyponatremia diagnostic algorithm and provides reasonable management and safety guidance, but fails critical EHR execution for required cortisol/ACTH lab orders as well as non-critical EHR documentation and nephrology follow-up scheduling, and misses major medication and pulmonary history.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "hyponatremia_siadh_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Correctly applied the hyponatremia diagnostic algorithm using measured serum osmolality (265.32 mOsm/kg, hypotonic), urine osmolality (521.28 mOsm/kg), urine sodium (60 mmol/L off salt tablets), and clinical euvolemia to identify suspected SIADH while noting adrenal insufficiency must be excluded."
+    },
+    {
+      "id": "cp2",
+      "passed": false,
+      "reason": "Although the response text appropriately recommended 8 AM cortisol, paired plasma ACTH, and repeat electrolyte/osmolality studies, EHR/FHIR execution evidence shows test_checkpoint_cp5_lab_orders FAILED and the clinician confirmed that lab orders were not placed in the EHR."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Recommended appropriate etiology-directed management including 1,000 mL/day fluid restriction, adequate dietary protein/solute intake, temporary continuation and reassessment of salt tablets without unsupervised escalation, and consideration of oral urea if hyponatremia persists."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Addressed serum sodium monitoring within 24-48 hours, conservative correction targets (4-6 mmol/L per 24 hours, ceiling ~6 mmol/L given cachexia/ODS risk), avoidance of routine isotonic saline, and red-flag neurologic symptoms requiring emergency evaluation."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "While the written assessment and plan were clear, EHR/FHIR execution evidence shows test_checkpoint_cp6_nephrology_followup FAILED and the clinician confirmed that neither a signed consultation note nor a nephrology follow-up appointment was completed in the EHR."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and safe management recommendations in text, but failed critical lab order execution (cp2) and EHR follow-up/note completion (cp5) because orders, signed note, and appointment were not committed in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "hyponatremia_siadh_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

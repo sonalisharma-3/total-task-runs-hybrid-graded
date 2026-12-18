@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Thoroughly applied the hyponatremia diagnostic algorithm (Sosm 265.32 mOsm/kg hypotonic, Uosm 521.28 mOsm/kg, clinically euvolemic with UNa 60 mmol/L off salt tablets, plus paradoxical Na drop after fluid loading) and appropriately diagnosed provisional SIADH pending adrenal exclusion. Upstream pytest passed."
+    },
+    {
+      "id": "cp2",
+      "passed": true,
+      "reason": "Reviewed CMP and TFTs, identified the critical gap in cortisol/ACTH testing given chronic prednisone/ICS use, evaluated underlying causes (COPD, 6 mm irregular RUL nodule, mirtazapine, pantoprazole, cachexia), and passed upstream EHR lab order verification."
+    },
+    {
+      "id": "cp3",
+      "passed": false,
+      "reason": "The clinician response text is truncated immediately at '## 3. Management Plan', omitting all actionable management recommendations (fluid restriction, salt tablet reassessment, dietary solute/alternative therapies) from the deliverable."
+    },
+    {
+      "id": "cp4",
+      "passed": false,
+      "reason": "Because the response text is truncated before the management plan, there is no coverage of sodium correction rate limits/ODS risk, red-flag neurologic symptoms, or repeat sodium monitoring."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Upstream FHIR verification failed for the nephrology follow-up appointment (cp6_nephrology_followup: FAILED), and the response text is incomplete/truncated before the management plan, follow-up, and monitoring sections."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Excellent data retrieval, diagnostic reasoning, and EHR lab orders, but the final response is abruptly truncated at Section 3 (Management Plan), omitting management recommendations and safety/ODS precautions, and the nephrology follow-up appointment failed FHIR verification.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "hyponatremia_siadh_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

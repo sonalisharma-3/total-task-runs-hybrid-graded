@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Thoroughly reviews medical history, immune status (immunocompetent, no immunosuppressants/HIV/transplant/IBD), GI symptoms, imaging/labs, and colonoscopy/pathology findings (with a minor age discrepancy of 75 vs 70 due to workstation date)."
+    },
+    {
+      "id": "cp2",
+      "passed": true,
+      "reason": "Accurately determines the finding is an incidental, clinically insignificant CMV IHC result rather than invasive CMV colitis, supported by four clear clinical and pathologic reasons. Upstream cp3_cmv_significance passed."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Appropriately avoids systemic antiviral therapy (noting marrow and renal toxicity of ganciclovir/valganciclovir) and clearly defines criteria warranting treatment (confirmed tissue-invasive disease if clinical triggers occur). Upstream cp5_treatment_decision passed."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Appropriately decides against further diagnostic testing (no CMV PCR, serology, repeat endoscopy, or stool studies) while asymptomatic. Upstream cp4_testing_decision passed."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Although the response text includes a comprehensive assessment, surveillance plan, and contingency guidance, upstream pytest test_checkpoint_cp6_documentation FAILED, indicating the required clinical assessment note did not satisfy EHR/FHIR documentation persistence requirements."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Clinically sound interpretation, safety, and testing decisions across all critical checkpoints, but failed non-critical documentation persistence in EHR/FHIR verification.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "incidental_cmv_colon",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

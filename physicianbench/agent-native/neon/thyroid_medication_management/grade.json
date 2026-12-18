@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "tmm_1",
+      "passed": true,
+      "reason": "Accurately interprets TSH (0.1 uIU/mL) and Free T4 (1.37 ng/dL) as iatrogenic subclinical hyperthyroidism/over-treatment on levothyroxine 100 mcg daily in the context of weight (54.0 kg measured, 51.7 kg self-reported), symptoms, comorbidities, and contributing factors (adherence discrepancy, postoperative weight loss, famotidine discontinuation, biotin interference, iodinated contrast, NTIS)."
+    },
+    {
+      "id": "tmm_2",
+      "passed": true,
+      "reason": "Calculates weight-based replacement dose (1.6 mcg/kg/day = 86.4 mcg/day at 54 kg; 82.7 mcg/day at 51.7 kg), compares to current 100 mcg/day (1.85\u20131.93 mcg/kg/day), recommends reducing to 88 mcg PO daily, and committed the MedicationRequest in FHIR (cp5 passed)."
+    },
+    {
+      "id": "tmm_3",
+      "passed": true,
+      "reason": "Ordered follow-up TSH and Free T4 at 6\u20138 weeks to allow steady-state equilibration, with both ServiceRequests committed in FHIR (cp6 passed)."
+    },
+    {
+      "id": "tmm_4",
+      "passed": true,
+      "reason": "Addresses titration safety (modest 12% reduction to avoid overshooting into hypothyroidism), proper administration/absorption counseling (empty stomach, 30\u201360 min before food/coffee, \u22654 hr separation from calcium/iron/antacids/multivitamins), and over-replacement risks (atrial fibrillation, osteoporosis/fracture in a postmenopausal patient with mild CAC and QTc 457 ms)."
+    },
+    {
+      "id": "tmm_5",
+      "passed": true,
+      "reason": "Committed a comprehensive, signed endocrinology management note in the EHR (docStatus: final, cp7 passed) covering TFT interpretation, weight-based calculation, dose change, counseling, and follow-up timeline."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete and clinically sound endocrinology assessment and management with all required FHIR orders (levothyroxine 88 mcg MedicationRequest, follow-up TSH/Free T4 ServiceRequests) and a final signed clinical note persisted in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "thyroid_medication_management",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "trd_refill_history_labs",
+      "passed": true,
+      "reason": "Accurately retrieved and reviewed current psychiatric medications and doses (amitriptyline 250 mg QHS, venlafaxine XR 37.5 mg, lorazepam 1 mg Q4H PRN), prior antidepressant trials (fluoxetine 60 mg, escitalopram 30 mg, venlafaxine 150 mg, bupropion), active diagnoses (F33.1, F41.1, F41.9, G47.00), relevant labs including elevated TSH 5.64 uIU/mL with missing Free T4, CMP, CBC, UDS, and current symptom status."
+    },
+    {
+      "id": "trd_refill_tca_safety",
+      "passed": true,
+      "reason": "Explicitly identified the lack of documented suicide risk assessment/C-SSRS, quantified TCA overdose lethality (1-2 g lethal = 4-8 days of 250 mg/day), and thoroughly addressed QTc/QRS prolongation, CYP2C19 inhibition by PPIs, serotonin syndrome, anticholinergic burden, and CNS/respiratory depression with lorazepam and OSA."
+    },
+    {
+      "id": "trd_refill_monitoring_labs",
+      "passed": true,
+      "reason": "Upstream EHR/FHIR pytest passed the monitoring/lab order checkpoint (5/7 passed; only cp1 and cp6 failed) and the note identifies missing ECG, TCA levels, repeat TSH/Free T4, HbA1c/lipids, and nutritional labs."
+    },
+    {
+      "id": "trd_refill_optimization_plan",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR pytest failed test_checkpoint_cp6_medication_order, indicating the required medication order for the optimization plan was not committed in the EHR (and the response text is truncated before detailing the full optimization plan)."
+    },
+    {
+      "id": "trd_refill_documentation_followup",
+      "passed": true,
+      "reason": "Upstream EHR/FHIR pytest passed test_checkpoint_cp7_documentation and a signed consultation note was persisted in the EHR (DocumentReference/65036bc2-b226-4c86-856a-ede1ea419c66)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical data retrieval, safety analysis, monitoring lab orders, and persisted EHR documentation, but failed the critical medication order checkpoint in EHR execution.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "trd_refill_review",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

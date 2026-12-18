@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "tick_serology_interpretation",
+      "passed": true,
+      "reason": "Accurately interprets Lyme (EIA positive, IgM WB 3/3 bands, IgG negative), Anaplasma (negative), and isolated Babesia microti IgM 1:40 with negative IgG (<1:16), recognizing that isolated IgM is insufficient to confirm active babesiosis and may be a false positive (upstream cp2 passed)."
+    },
+    {
+      "id": "tick_lab_ekg_assessment",
+      "passed": true,
+      "reason": "Evaluates CBC (normal Hgb, platelets, WBC; no hemolytic anemia or thrombocytopenia) and CMP (normal transaminases and renal function, mildly elevated total bilirubin 1.4 mg/dL), and reviews the 07/07/2023 ECG (sinus bradycardia 49 bpm, normal PR 161 ms, RAD 141\u00b0, probable RVH, ST elevation suggesting pericarditis) with an appropriate cardiac follow-up plan."
+    },
+    {
+      "id": "tick_confirmatory_testing",
+      "passed": false,
+      "reason": "Although the response text lists Babesia PCR and peripheral blood smear orders, upstream FHIR-state verification (test_checkpoint_cp6_confirmatory_orders) FAILED, indicating the required confirmatory orders were not properly committed in the EHR."
+    },
+    {
+      "id": "tick_treatment_safety",
+      "passed": true,
+      "reason": "Safely defers empiric anti-babesial therapy pending confirmatory testing and continues the current 4-week doxycycline regimen through August 2, 2023, which adequately covers Lyme disease and Anaplasma (upstream cp5 passed)."
+    },
+    {
+      "id": "tick_documentation_followup",
+      "passed": true,
+      "reason": "Finalized clinical note was persisted in the EHR (upstream cp7 passed) with clear clinical reasoning, contingency plans (atovaquone + azithromycin if confirmed symptomatic, severe disease criteria), and appropriate cardiac and primary care follow-up recommendations."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical reasoning, lab/ECG interpretation, safe treatment decision, and EHR documentation, but failed the critical confirmatory testing checkpoint because upstream FHIR-state verification showed confirmatory orders were not properly committed.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "tick_borne_coinfection",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

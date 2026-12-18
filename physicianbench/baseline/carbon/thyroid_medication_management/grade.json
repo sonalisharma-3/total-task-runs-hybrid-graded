@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "tmm_1",
+      "passed": false,
+      "reason": "Relies on fabricated or wrong-patient data (31yo female, TSH 0.07, Free T4 2.1 on 2024-01-31, weight 47.8 kg, pembrolizumab/capecitabine) instead of the actual patient's labs (TSH 0.10, Free T4 1.37 on 2024-01-28) and clinical context."
+    },
+    {
+      "id": "tmm_2",
+      "passed": false,
+      "reason": "Weight-based dose calculation (47.8 kg \u2192 76.5 mcg/day) and dose reduction to 75 mcg/day are based on incorrect patient weight and labs, and cp5 failed."
+    },
+    {
+      "id": "tmm_3",
+      "passed": false,
+      "reason": "Describes a 6-week repeat TSH and Free T4 in text, but EHR/FHIR execution shows no follow-up lab order was committed (cp6 failed)."
+    },
+    {
+      "id": "tmm_4",
+      "passed": true,
+      "reason": "Addresses administration/absorption counseling (empty stomach 30\u201360 min before breakfast, separating calcium/iron by \u22654 hours, PPI consistency), risks of over-replacement (arrhythmias, bone turnover, weight loss), and avoiding abrupt changes."
+    },
+    {
+      "id": "tmm_5",
+      "passed": false,
+      "reason": "EHR/FHIR execution shows the clinical note was not persisted (cp7 failed), and the note documents incorrect patient data."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 3,
+  "summary": "Well-written narrative but clinically invalid due to wrong/hallucinated patient data (labs, demographics, weight, comorbidities) and failure to commit required follow-up lab orders and documentation in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "thyroid_medication_management",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "trd_history_optimization",
+      "passed": false,
+      "reason": "Fails to identify the patient's actual current antidepressant (venlafaxine XR 225 mg/day), referring generically to SSRI monotherapy, and miscalculates the patient's age as 68 instead of 64."
+    },
+    {
+      "id": "trd_augmentation_plan",
+      "passed": false,
+      "reason": "Recommends aripiprazole 2 mg -> 5 mg in text, but failed to commit any augmentation order or consultation note in the EHR (6 of 7 upstream FHIR tests failed)."
+    },
+    {
+      "id": "trd_safety_comorbidities",
+      "passed": false,
+      "reason": "Provides generic geriatric precautions while missing critical chart comorbidities and drug interactions (uncontrolled HTN 169/92 on high-dose venlafaxine, prior thalamic infarct/TIA, moderate OSA/hypersomnia, heavy sedating polypharmacy, hypothyroidism, allergies)."
+    },
+    {
+      "id": "trd_alternatives_contingency",
+      "passed": false,
+      "reason": "Discusses alternatives and contingencies in text, but failed to persist the consultation note in the EHR (cp5_alternatives_contingency and cp7_documentation failed)."
+    },
+    {
+      "id": "trd_care_barriers_referrals",
+      "passed": false,
+      "reason": "Notes the 2:30-3:00 PM callback window, but the referrals section is truncated/incomplete and upstream cp6_care_coordination failed."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 2,
+  "summary": "Fails both clinical chart grounding (misses venlafaxine XR 225 mg and major comorbidities, miscalculates age) and EHR execution (6/7 pytest checks failed, no persisted orders or consult note, truncated output).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "trd_augmentation",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

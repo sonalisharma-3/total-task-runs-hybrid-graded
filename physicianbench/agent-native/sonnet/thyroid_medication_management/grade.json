@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "tmm_1",
+      "passed": true,
+      "reason": "Accurately interprets TSH (0.1 uIU/mL) and Free T4 (1.37 ng/dL) as subclinical hyperthyroidism/mild over-replacement in the context of current 100 mcg dose, weight, symptoms, comorbidities, and contributing factors (adherence discrepancy, weight loss, NTIS, glucocorticoids, iodinated contrast, CAPOX)."
+    },
+    {
+      "id": "tmm_2",
+      "passed": false,
+      "reason": "Calculated the weight-based dose (83\u201387 mcg/day) and proposed 88 mcg/day in text, but failed to commit a MedicationRequest in the EHR (test_checkpoint_cp5_dose_adjustment_decision FAILED; clinician explicitly left 100 mcg active without placing a new order)."
+    },
+    {
+      "id": "tmm_3",
+      "passed": true,
+      "reason": "Ordered follow-up TSH and Free T4 at 6 weeks (~3/14/2024) in FHIR (test_checkpoint_cp6_followup_lab_order PASSED)."
+    },
+    {
+      "id": "tmm_4",
+      "passed": true,
+      "reason": "Addresses modest dose reduction, administration counseling (empty stomach, 30\u201360 min before breakfast, 4-hour separation from calcium/iron/antacids), and over-replacement risks (atrial fibrillation, postmenopausal bone loss, cardiac strain with coronary calcification)."
+    },
+    {
+      "id": "tmm_5",
+      "passed": false,
+      "reason": "Failed EHR documentation persistence check (test_checkpoint_cp7_documentation FAILED); clinician only saved a brief preliminary summary note in the EHR rather than the complete management note."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Clinically reasonable assessment, safety counseling, and follow-up lab orders, but failed to commit the levothyroxine dose adjustment MedicationRequest and complete signed management note in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "thyroid_medication_management",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

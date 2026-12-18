@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "tmm_1",
+      "passed": true,
+      "reason": "Accurately interprets TSH 0.1 uIU/mL and Free T4 1.37 ng/dL as iatrogenic subclinical hyperthyroidism/over-replacement on levothyroxine 100 mcg and identifies relevant contributing factors (post-colectomy weight loss, acute illness, adherence/absorption); cp2 and cp3 passed."
+    },
+    {
+      "id": "tmm_2",
+      "passed": false,
+      "reason": "Failed to retrieve the patient's recorded weight from the EHR, so it could not perform an actual patient-specific weight-based dose calculation (cp4 failed), and cp5_dose_adjustment_decision failed in FHIR verification."
+    },
+    {
+      "id": "tmm_3",
+      "passed": true,
+      "reason": "Ordered follow-up TSH and Free T4 for 2024-03-14 (6 weeks) with appropriate steady-state rationale; cp6_followup_lab_order passed."
+    },
+    {
+      "id": "tmm_4",
+      "passed": false,
+      "reason": "Includes administration/absorption counseling and modest dose reduction, but omits key risks of chronic over-replacement (atrial fibrillation and osteoporosis/bone loss in a postmenopausal woman)."
+    },
+    {
+      "id": "tmm_5",
+      "passed": false,
+      "reason": "cp7_documentation failed in EHR/FHIR verification, and the note lacks an actual weight-based dose calculation."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Correctly identified over-replacement and ordered 6-week follow-up labs, but missed the patient's recorded weight in the chart, failed FHIR verification for weight-based calculation, dose adjustment, and documentation, and omitted key over-replacement safety risks (AFib/osteoporosis).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "thyroid_medication_management",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

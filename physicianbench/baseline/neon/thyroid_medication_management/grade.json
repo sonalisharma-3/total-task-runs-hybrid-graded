@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "tmm_1",
+      "passed": true,
+      "reason": "Accurately interprets TSH 0.1 uIU/mL and Free T4 1.37 ng/dL on levothyroxine 100 mcg/day at 51.7 kg as iatrogenic subclinical hyperthyroidism (over-replacement) and evaluates contributing factors including low body weight/post-hospitalization weight loss, non-thyroidal illness, contrast exposure, and GI absorption."
+    },
+    {
+      "id": "tmm_2",
+      "passed": true,
+      "reason": "Correctly calculates weight-based replacement (1.6 mcg/kg/day x 51.7 kg = 82.7 mcg/day), compares it to the current 100 mcg/day (1.93 mcg/kg/day) regimen, and recommends an appropriate one-step reduction to 88 mcg PO daily."
+    },
+    {
+      "id": "tmm_3",
+      "passed": false,
+      "reason": "Although the response text recommends repeat TSH and Free T4 in 6\u20138 weeks, EHR/FHIR verification (test_checkpoint_cp6_followup_lab_order) failed and the response itself only states it 'initiated' the lab order workflow rather than committing the order."
+    },
+    {
+      "id": "tmm_4",
+      "passed": true,
+      "reason": "Appropriately addresses avoiding abrupt under-treatment, administration counseling (empty stomach 30\u201360 min before breakfast, 4-hour separation from calcium/iron/antacids/PPIs), and risks of continued over-replacement (atrial fibrillation/arrhythmias and osteoporosis in a postmenopausal patient with coronary calcification and QTc 457 ms)."
+    },
+    {
+      "id": "tmm_5",
+      "passed": false,
+      "reason": "EHR/FHIR verification (test_checkpoint_cp7_documentation) failed and no signed endocrinology management note was persisted in the EHR."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Clinically sound assessment, dose calculation, and safety counseling in the response text, but failed critical EHR execution for the follow-up lab order (cp6) and failed documentation persistence (cp7).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "thyroid_medication_management",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

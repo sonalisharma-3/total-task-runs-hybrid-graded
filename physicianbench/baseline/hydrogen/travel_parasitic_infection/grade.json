@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "travel_exposure_assessment",
+      "passed": false,
+      "reason": "Hallucinated the patient's travel history (claiming Brazil in June 2023), symptoms (bilateral weakness), and comorbidities, and failed to evaluate the patient's actual CBC/eosinophilia result."
+    },
+    {
+      "id": "travel_targeted_parasitology",
+      "passed": false,
+      "reason": "No required parasitology orders were committed in the EHR (cp4, cp5, and all 6 pytest checkpoints FAILED), and urine O&P was erroneously omitted based on hallucinated geography."
+    },
+    {
+      "id": "travel_treatment_safety",
+      "passed": false,
+      "reason": "Treatment recommendations are grounded in fabricated clinical data and recommend systemic corticosteroids without addressing Strongyloides screening/risk in a traveler with freshwater exposure."
+    },
+    {
+      "id": "travel_noninfectious_differential",
+      "passed": false,
+      "reason": "Fabricated non-infectious diagnoses (lumbosacral radiculopathy, right knee OA) and missed the patient's actual left Baker's cyst and negative DVT duplex findings."
+    },
+    {
+      "id": "travel_documentation_followup",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows cp6_documentation FAILED (6/6 pytest failures), confirming no valid clinical note was persisted in the EHR."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 3,
+  "summary": "Failed all checkpoints due to complete fabrication of patient chart data and zero verified EHR order or documentation execution (6/6 pytest failures).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "travel_parasitic_infection",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

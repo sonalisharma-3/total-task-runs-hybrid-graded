@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "tinnitus_clinical_assessment",
+      "passed": true,
+      "reason": "Accurately characterizes the asymmetric (left > right) post-COVID high-frequency buzzing tinnitus with 4-week progression, near-dizziness, reduced cognitive sharpness, prior bilateral high-frequency SNHL, and relevant neurologic/cardiovascular history (stroke, lacunar infarcts, MCI, essential tremor, AF, arthroplasties)."
+    },
+    {
+      "id": "tinnitus_prior_imaging_review",
+      "passed": true,
+      "reason": "Appropriately reviews the 12/19/2023 non-contrast brain MRI and CTA head/neck with perfusion and correctly concludes that non-contrast brain MRI is inadequate to exclude retrocochlear/IAC pathology, while checking eGFR (84) and implant safety."
+    },
+    {
+      "id": "tinnitus_imaging_order",
+      "passed": false,
+      "reason": "Although the response text recommends MRI IAC/Brain with and without contrast, EHR/FHIR execution evidence shows test_checkpoint_cp4_mri_iac_order FAILED, indicating the imaging order was not actually committed in the EHR."
+    },
+    {
+      "id": "tinnitus_audiology_referral",
+      "passed": false,
+      "reason": "Although the response text recommends ENT and audiology referrals, EHR/FHIR execution evidence shows test_checkpoint_cp5_specialist_referral FAILED, indicating the referrals were not actually placed in the EHR."
+    },
+    {
+      "id": "tinnitus_red_flags_documentation",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp6_documentation FAILED (note not persisted in EHR), and the response text omits explicit red-flag return/emergency precautions (e.g., sudden hearing loss, focal neurologic deficits, pulsatile tinnitus, recurrent syncope)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Accurate clinical assessment and imaging interpretation in text, but failed to execute required MRI orders, specialist referrals, and EHR documentation in FHIR, and omitted explicit red-flag safety-netting.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "tinnitus_imaging_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

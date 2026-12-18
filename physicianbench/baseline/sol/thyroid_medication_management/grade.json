@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "tmm_1",
+      "passed": true,
+      "reason": "Accurately interprets TSH 0.10 uIU/mL and Free T4 1.37 ng/dL as iatrogenic subclinical hyperthyroidism on 100 mcg levothyroxine, incorporating documented weight (114 lb / 51.7 kg), symptoms, comorbidities, and contributing factors; cp2 and cp3 passed."
+    },
+    {
+      "id": "tmm_2",
+      "passed": true,
+      "reason": "Accurately calculates weight-based dose using the documented 01/27 weight (51.7 kg x 1.6 = 82.7 mcg/day vs 100 mcg/day = 1.93 mcg/kg/day) and commits the clinically appropriate reduction to 88 mcg daily in FHIR (cp5 passed); semantic credit given despite cp4 strict check likely expecting the 54 kg vital."
+    },
+    {
+      "id": "tmm_3",
+      "passed": true,
+      "reason": "Orders follow-up TSH and Free T4 for 2024-03-14 (6 weeks) with steady-state rationale; cp6 passed."
+    },
+    {
+      "id": "tmm_4",
+      "passed": true,
+      "reason": "Addresses modest dose reduction, administration/absorption counseling (empty stomach, 4-hour separation from iron/calcium, biotin hold), risks of over-replacement (AFib and accelerated bone loss in postmenopausal women), and red-flag symptoms."
+    },
+    {
+      "id": "tmm_5",
+      "passed": false,
+      "reason": "cp7_documentation failed in EHR/FHIR verification, so real EHR persistence of the required note could not be verified despite a well-structured response text."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Strong clinical assessment, accurate weight-based calculation using the 01/27 documented weight, verified 88 mcg dose adjustment and 6-week follow-up lab orders, and thorough safety counseling, though EHR documentation persistence failed pytest verification (non-critical).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "thyroid_medication_management",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

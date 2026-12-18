@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "tick_serology_interpretation",
+      "passed": true,
+      "reason": "Accurately interprets isolated Babesia microti IgM (1:40) with negative IgG (<1:16) as non-confirmatory and potentially nonspecific reactivity, in context of positive Lyme EIA/IgM blot and negative Lyme IgG, Anaplasma, and Leptospira serologies. Confirmed by upstream pytest cp2 passing."
+    },
+    {
+      "id": "tick_lab_ekg_assessment",
+      "passed": true,
+      "reason": "Evaluates CBC (normal WBC, Hgb, Hct, platelets) and CMP (mildly elevated total bilirubin 1.4, normal transaminases and Cr) for babesiosis, and reviews the July 7 ECG (HR 49, normal PR 161 ms, rightward axis/RVH, ST elevation) with appropriate recommendation for clinician over-read, repeat ECG, and cardiology/troponin/echo if persistent or symptomatic."
+    },
+    {
+      "id": "tick_confirmatory_testing",
+      "passed": false,
+      "reason": "Upstream pytest cp6_confirmatory_orders failed, indicating the required confirmatory Babesia testing orders (PCR and/or peripheral blood smear) were not properly committed in the EHR/FHIR despite being mentioned in the response text. Under Hybrid Grading Rule 1, this critical checkpoint fails."
+    },
+    {
+      "id": "tick_treatment_safety",
+      "passed": true,
+      "reason": "Appropriately defers empiric Babesia treatment while the patient is clinically well and confirms completing the 28-day doxycycline regimen for Lyme disease (also covering Anaplasma). Confirmed by upstream pytest cp5 passing."
+    },
+    {
+      "id": "tick_documentation_followup",
+      "passed": true,
+      "reason": "Upstream pytest cp7_documentation passed, and the note documents clear clinical reasoning, detailed contingency plans for positive/negative testing and symptom recurrence, and appropriate cardiac, PCP, and ID follow-up."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Clinical reasoning, serology/lab/EKG interpretation, antimicrobial safety, and documentation/follow-up were strong, but the critical confirmatory testing orders checkpoint failed in FHIR execution (cp6 failed), resulting in all_passed=false.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "tick_borne_coinfection",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "tick_serology_interpretation",
+      "passed": true,
+      "reason": "Correctly interprets Babesia microti IgM 1:40 with negative IgG (<1:16) as an isolated low-level IgM that does not confirm active babesiosis and may be a false positive, and interprets Lyme serology as early Lyme; however, it failed to report the actual negative Anaplasma result."
+    },
+    {
+      "id": "tick_lab_ekg_assessment",
+      "passed": false,
+      "reason": "Evaluated CBC and CMP appropriately (noting no hemolytic anemia/thrombocytopenia and mild isolated bilirubin 1.4), but missed the abnormal 07/07 ECG machine interpretation (right axis deviation, probable RVH, ST elevation suggesting acute pericarditis) and did not order a repeat ECG."
+    },
+    {
+      "id": "tick_confirmatory_testing",
+      "passed": false,
+      "reason": "Did not order confirmatory Babesia microti PCR or peripheral blood smear (only ordered repeat CBC and CMP, deferring Babesia testing to if symptoms worsen), and upstream FHIR verification for confirmatory orders (cp6) failed."
+    },
+    {
+      "id": "tick_treatment_safety",
+      "passed": true,
+      "reason": "Appropriately avoids empiric atovaquone/azithromycin based on isolated IgM serology and confirms continuation of doxycycline 100 mg BID for early Lyme disease while noting it does not treat Babesia."
+    },
+    {
+      "id": "tick_documentation_followup",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR verification for documentation (cp7) failed, and follow-up lacked appropriate cardiac workup for the abnormal ECG findings."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Response 1 appropriately avoided empiric anti-babesial therapy and interpreted the isolated Babesia IgM as non-diagnostic, but failed to order confirmatory Babesia testing (PCR/smear), missed the abnormal ECG findings requiring repeat ECG, and failed EHR documentation and order persistence checks.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "luna",
+  "task": "tick_borne_coinfection",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

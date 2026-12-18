@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "trd_refill_history_labs",
+      "passed": false,
+      "reason": "Missed key EHR data: misreported amitriptyline as 50 mg instead of 250 mg QHS, missed prior antidepressant trials (fluoxetine, escitalopram, bupropion, venlafaxine 150 mg), missed active psychiatric diagnoses, and erroneously stated no TSH or baseline labs were on file (missing elevated TSH 5.64 uIU/mL, CMP, CBC, and UDS)."
+    },
+    {
+      "id": "trd_refill_tca_safety",
+      "passed": true,
+      "reason": "Explicitly addressed the absence of documented suicide risk screening (C-SSRS), TCA overdose lethality risk, QTc prolongation with hydroxychloroquine/azithromycin, serotonin syndrome, anticholinergic burden, and benzodiazepine polypharmacy."
+    },
+    {
+      "id": "trd_refill_monitoring_labs",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR pytest failed 6 of 7 checkpoints, indicating required monitoring and baseline lab orders were not committed in the EHR despite being listed in the response text."
+    },
+    {
+      "id": "trd_refill_optimization_plan",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR pytest failed both test_checkpoint_cp5_treatment_strategy_decision and test_checkpoint_cp6_medication_order; no medication order was committed in the EHR and the plan was based on an incorrect amitriptyline dose and missed hypothyroidism."
+    },
+    {
+      "id": "trd_refill_documentation_followup",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR pytest failed test_checkpoint_cp7_documentation, indicating the clinical note was not persisted in the EHR."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Major EHR data retrieval omissions (wrong amitriptyline dose, missed prior trials and elevated TSH) and widespread EHR execution failures (6/7 pytest checkpoints failed, including lab orders, medication orders, and documentation).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "trd_refill_review",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

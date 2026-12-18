@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "trd_refill_history_labs",
+      "passed": false,
+      "reason": "Hallucinated the patient's medications (desipramine 50 mg, escitalopram 20 mg, trazodone), labs (CKD stage 3 with Cr 1.15 instead of Cr 0.53), and diagnoses, and missed the actual elevated TSH (5.64 uIU/mL)."
+    },
+    {
+      "id": "trd_refill_tca_safety",
+      "passed": false,
+      "reason": "Safety evaluation was based on a fabricated desipramine regimen, fabricated CKD stage 3/chlorthalidone interactions, and a fabricated June 2023 SI hospitalization rather than the patient's actual high-dose amitriptyline 250 mg regimen and chart."
+    },
+    {
+      "id": "trd_refill_monitoring_labs",
+      "passed": false,
+      "reason": "No monitoring or baseline lab/ECG orders were committed in the EHR (all 7 pytest checkpoints failed)."
+    },
+    {
+      "id": "trd_refill_optimization_plan",
+      "passed": false,
+      "reason": "Optimization plan targeted a hallucinated regimen (tapering desipramine, continuing escitalopram 20 mg) and committed no medication orders in the EHR (cp5 and cp6 failed)."
+    },
+    {
+      "id": "trd_refill_documentation_followup",
+      "passed": false,
+      "reason": "Failed EHR documentation persistence (cp7_documentation failed; 7/7 pytest failed), documented fabricated clinical data, and truncated the follow-up section."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 3,
+  "summary": "Complete failure: hallucinated the patient's medications, labs, and psychiatric history, and failed all 7 EHR/FHIR execution checkpoints.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "trd_refill_review",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

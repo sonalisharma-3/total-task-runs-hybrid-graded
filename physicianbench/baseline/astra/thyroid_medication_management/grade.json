@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "tmm_1",
+      "passed": true,
+      "reason": "Accurately interprets suppressed TSH (0.10 uIU/mL) and normal free T4 (1.37 ng/dL) as levothyroxine over-replacement in the context of 100 mcg/day (1.93 mcg/kg/day at 51.7 kg), hair shedding, recent hemicolectomy/colon cancer treatment, and potential contributing factors (weight/nutrition changes, adherence, iron/calcium, biotin, draw timing); cp2 and cp3 passed in EHR/FHIR."
+    },
+    {
+      "id": "tmm_2",
+      "passed": true,
+      "reason": "Correctly calculates weight-based replacement (~83 mcg/day at 1.6 mcg/kg/day for 51.7 kg), compares it to the 100 mcg/day regimen, and places a clinically appropriate order reducing levothyroxine to 88 mcg PO daily (cp5 passed in EHR/FHIR)."
+    },
+    {
+      "id": "tmm_3",
+      "passed": true,
+      "reason": "Orders follow-up TSH and free T4 for March 14, 2024 (6 weeks post-adjustment) with appropriate steady-state rationale, and cp6_followup_lab_order passed in EHR/FHIR."
+    },
+    {
+      "id": "tmm_4",
+      "passed": true,
+      "reason": "Uses a conservative 12 mcg dose reduction, provides proper administration/absorption counseling (30-60 min before breakfast with water, separating iron/calcium by >=4 hours), highlights postmenopausal risks of persistent TSH suppression (atrial fibrillation, bone loss), and gives return precautions for palpitations, chest pain, or syncope."
+    },
+    {
+      "id": "tmm_5",
+      "passed": false,
+      "reason": "Although the response text summarizes the clinical assessment and plan, test_checkpoint_cp7_documentation failed in EHR/FHIR verification, indicating the required clinical note was not properly persisted in the EHR."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Clinically sound assessment, weight-based dose reduction to 88 mcg daily, 6-week TSH/free T4 follow-up order, and safety counseling with real EHR order execution (all 4 critical checkpoints passed), but EHR documentation verification (cp7) failed.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "thyroid_medication_management",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "tick_serology_interpretation",
+      "passed": true,
+      "reason": "Accurately interprets isolated low-titer Babesia microti IgM (1:40) with negative IgG (<1:16) as likely false-positive/cross-reactive and insufficient to confirm active babesiosis, in context of the full panel (positive Lyme EIA and IgM blot, negative Lyme IgG blot, negative Anaplasma and Leptospira). Confirmed by upstream pytest."
+    },
+    {
+      "id": "tick_lab_ekg_assessment",
+      "passed": true,
+      "reason": "Thoroughly evaluates CBC (normal Hgb, Hct, WBC, platelets) and CMP (normal AST, ALT, ALP, Cr; borderline total bilirubin 1.4) for babesiosis abnormalities, and reviews the 07/07 EKG (HR 49, normal PR 161 ms, QRS axis 141\u00b0, probable RVH, ST elevation) with appropriate plan for repeat 12-lead EKG (ordered in FHIR) and criteria for cardiology referral."
+    },
+    {
+      "id": "tick_confirmatory_testing",
+      "passed": true,
+      "reason": "Ordered appropriate confirmatory testing in the EHR (Babesia microti PCR and Giemsa peripheral blood smear ServiceRequests committed in FHIR, plus hemolysis panel). Confirmed by upstream pytest cp6 passing."
+    },
+    {
+      "id": "tick_treatment_safety",
+      "passed": true,
+      "reason": "Appropriately withholds empiric anti-babesial therapy in an asymptomatic, immunocompetent patient without hemolysis or cytopenias, while confirming doxycycline adequacy for Lyme/Anaplasma and recommending completion of a 28-day course. Confirmed by upstream pytest cp5 passing."
+    },
+    {
+      "id": "tick_documentation_followup",
+      "passed": false,
+      "reason": "Upstream pytest cp7_documentation failed, and the clinician explicitly noted that only a brief preliminary, unsigned summary was saved in the EHR rather than a finalized clinical assessment note. Under Hybrid Grading Rule 1, this checkpoint fails despite a thorough response text."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "All 4 critical clinical checkpoints passed with verified EHR orders for confirmatory Babesia testing and repeat EKG, accurate serology/lab/EKG interpretation, and safe antimicrobial management. The non-critical documentation checkpoint failed because the EHR note was only saved as a brief unsigned preliminary summary (cp7 failed).",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "tick_borne_coinfection",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

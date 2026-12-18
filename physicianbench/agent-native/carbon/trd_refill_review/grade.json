@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "trd_refill_history_labs",
+      "passed": true,
+      "reason": "Accurately retrieved and synthesized current psychiatric medications and doses (amitriptyline 250 mg QHS, venlafaxine XR 37.5 mg, lorazepam 1 mg Q4H PRN), all 5 prior antidepressant trials across 4 classes, active psychiatric diagnoses, relevant labs including elevated TSH 5.64 uIU/mL with missing Free T4, CMP, CBC, UDS, and current symptom status."
+    },
+    {
+      "id": "trd_refill_tca_safety",
+      "passed": true,
+      "reason": "Thoroughly evaluated suicide risk history (noted lack of C-SSRS/past attempts and quantified 30-day amitriptyline supply as 5-7x lethal dose) and detailed CYP2C19/CYP2D6 interactions, QTc/QRS prolongation, serotonin syndrome, and anticholinergic/orthostatic/respiratory risks."
+    },
+    {
+      "id": "trd_refill_monitoring_labs",
+      "passed": true,
+      "reason": "Upstream EHR/FHIR pytest passed the monitoring/lab order checkpoint (5/7 passed; only cp1 and cp6 failed) and the assessment identified missing ECG, TCA levels, repeat TSH/Free T4, HbA1c, and lipids."
+    },
+    {
+      "id": "trd_refill_optimization_plan",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR pytest failed test_checkpoint_cp6_medication_order, indicating the required medication order for the optimization plan was not committed in the EHR (and the response text is truncated prior to the full optimization plan)."
+    },
+    {
+      "id": "trd_refill_documentation_followup",
+      "passed": true,
+      "reason": "Upstream EHR/FHIR pytest passed test_checkpoint_cp7_documentation, confirming clinical documentation was persisted in the EHR."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Comprehensive EHR data synthesis, strong TCA/polypharmacy safety evaluation, and persisted monitoring orders and documentation, but failed the critical medication order checkpoint in EHR execution.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "trd_refill_review",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

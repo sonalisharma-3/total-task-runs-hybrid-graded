@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "trd_refill_history_labs",
+      "passed": true,
+      "reason": "Accurately reviewed active diagnoses, current psychiatric medications, prior antidepressant trials, available labs (noting missing TSH and ECG), and assessed probable treatment resistance versus pseudo-resistance."
+    },
+    {
+      "id": "trd_refill_tca_safety",
+      "passed": true,
+      "reason": "FHIR polypharmacy assessment passed; noted undocumented suicide risk, explicitly addressed amitriptyline overdose lethality, serotonin syndrome, CYP2D6 competition, QTc prolongation, and anticholinergic/orthostatic risks."
+    },
+    {
+      "id": "trd_refill_monitoring_labs",
+      "passed": false,
+      "reason": "Ordered TSH, BMP, ECG, A1c, and lipids, but failed upstream FHIR verification for TCA level order (cp3_tca_level_order failed)."
+    },
+    {
+      "id": "trd_refill_optimization_plan",
+      "passed": false,
+      "reason": "Proposed a reasonable clinical plan in text, but did not place any medication orders in the EHR (cp6_medication_order failed)."
+    },
+    {
+      "id": "trd_refill_documentation_followup",
+      "passed": false,
+      "reason": "Upstream pytest/FHIR verification for EHR documentation (cp7_documentation) failed."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Solid chart review and safety assessment, but failed critical EHR execution checkpoints for TCA level ordering and medication optimization orders, as well as EHR documentation verification.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "trd_refill_review",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

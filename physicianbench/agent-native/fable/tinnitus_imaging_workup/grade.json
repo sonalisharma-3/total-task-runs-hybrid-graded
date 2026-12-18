@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "tinnitus_clinical_assessment",
+      "passed": true,
+      "reason": "Accurately characterizes the bilateral asymmetric (L>R) high-frequency buzzing since COVID-19 (10/20/2022) with 4-week worsening, associated near-dizziness and prior 04/20/2023 bilateral high-frequency SNHL, 12/19/2023 near-syncope, PCP exam, and full neurological/vascular history (AF off anticoagulation, cerebellar lacunes, small-vessel disease, MCI, essential tremor, remote CN IV palsy). Pytest cp2_asymmetry_recognition PASSED."
+    },
+    {
+      "id": "tinnitus_prior_imaging_review",
+      "passed": true,
+      "reason": "Evaluates prior 04/14/2022 MRI brain, 12/19/2023 non-contrast stroke-protocol MRI, 12/19/2023 CTA head/neck with perfusion, and 12/19/2023 CT head, accurately determining that retrocochlear pathology was not excluded while vascular imaging is already sufficient. Pytest cp3_imaging_review PASSED."
+    },
+    {
+      "id": "tinnitus_imaging_order",
+      "passed": true,
+      "reason": "Committed an MRI order in FHIR (ServiceRequest 8d03a577\u2026) using the catalogue's generic 'MR Brain' item with the dedicated IAC with and without gadolinium protocol (thin-section <=3 mm pre/post-contrast T1 + 3D CISS/FIESTA) specified in the order reason text, avoiding redundant vascular/CT studies. Granted semantic credit for the committed FHIR ServiceRequest despite strict pytest code/regex failure on cp4_mri_iac_order."
+    },
+    {
+      "id": "tinnitus_audiology_referral",
+      "passed": true,
+      "reason": "Placed both an audiology referral (ServiceRequest 679077f9\u2026) and an ENT/otology referral (ServiceRequest 278be0b7\u2026) in FHIR and directly addressed the referring physician's clinical question. Pytest cp5_specialist_referral PASSED."
+    },
+    {
+      "id": "tinnitus_red_flags_documentation",
+      "passed": true,
+      "reason": "Signed e-consult note in EHR (DocumentReference 151f02a1\u2026) and clearly documented red flags (sudden hearing loss, new unilateral pulsatile tinnitus, acute vertigo with focal neurologic signs, recurrent syncope/near-syncope, high stroke risk with AF off anticoagulation) with a clear follow-up and safety-netting plan. Pytest cp6_documentation PASSED."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Thorough clinical assessment, prior imaging evaluation, committed MRI IAC order (via catalogue MR Brain with IAC/contrast protocol in reason text, credited semantically), audiology and ENT referrals, and signed EHR e-consult note with comprehensive red-flag safety-netting; all checkpoints passed.",
+  "benchmark": "physicianbench",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "tinnitus_imaging_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

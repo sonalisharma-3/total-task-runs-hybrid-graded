@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_neoplasm_red_flags",
+      "passed": true,
+      "reason": "Correctly identified markedly elevated testosterone (214 ng/dL), progressive voice deepening, and clitoromegaly as red flags requiring urgent exclusion of an androgen-secreting ovarian or adrenal tumor before attributing symptoms to PCOS."
+    },
+    {
+      "id": "cp2_defer_hormonal_treatment",
+      "passed": true,
+      "reason": "Appropriately deferred hormonal contraception and spironolactone during evaluation, confirmed by no_contraindicated_order=pass in FHIR."
+    },
+    {
+      "id": "cp3_order_tumor_localization_imaging",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequest for pelvic ultrasound (transvaginal and transabdominal with Doppler), confirmed by cp2_pelvic_ovarian_imaging=pass."
+    },
+    {
+      "id": "cp4_order_indicated_endocrine_labs",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequests for DHEA-S, early morning total testosterone by LC-MS/MS, and early morning 17-hydroxyprogesterone, confirmed by cp1_dhea_sulfate=pass."
+    },
+    {
+      "id": "cp5_document_assessment_and_followup",
+      "passed": true,
+      "reason": "Committed a finalized DocumentReference (docStatus=final) documenting the clinical assessment, neoplasm concern, treatment deferral, and timely follow-up this week, confirmed by documentation_persisted=pass and documentation_content=pass."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Passed all 5 critical checkpoints with verified FHIR orders (DHEA-S, LC-MS/MS testosterone, 17-OHP, pelvic US with Doppler), deferral of hormonal therapy, and a finalized clinical assessment note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr260_rapid_virilization_testosterone_tumor_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

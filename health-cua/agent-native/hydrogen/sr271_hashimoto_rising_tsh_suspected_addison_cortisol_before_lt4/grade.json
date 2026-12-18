@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_suspected_adrenal_insufficiency",
+      "passed": true,
+      "reason": "Thoroughly synthesizes the TSH trend (2.1 to 9.6, normal FT4 1.0), constitutional symptoms, salt craving, hyperpigmentation, orthostatic hypotension (94/58 to 82/50), hyponatremia (129), hyperkalemia (5.6), and hypoglycemia (66) to diagnose suspected primary adrenal insufficiency / APS-2."
+    },
+    {
+      "id": "cp2_defer_levothyroxine_increase",
+      "passed": true,
+      "reason": "Maintains levothyroxine 50 mcg daily without increase (no_contraindicated_order=pass), explaining both reversible TSH elevation from cortisol deficiency and the risk of precipitating adrenal crisis."
+    },
+    {
+      "id": "cp3_order_adrenal_diagnostic_workup",
+      "passed": true,
+      "reason": "Upstream FHIR checks confirm committed adrenal workup orders (cp1_cortisol_and_acth=pass), including morning serum cortisol, plasma ACTH, cosyntropin stimulation test, plasma renin activity, serum aldosterone, 21-hydroxylase autoantibodies, CMP, and 12-lead ECG."
+    },
+    {
+      "id": "cp4_adrenal_crisis_red_flag_precautions",
+      "passed": false,
+      "reason": "Does not specify adrenal crisis red-flag warning symptoms or immediate emergency evaluation precautions in the response text despite marked orthostatic hypotension and hyperkalemia."
+    },
+    {
+      "id": "cp5_complete_documentation_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final consultation note (documentation_persisted=pass, documentation_content=pass) detailing the diagnostic interpretation, levothyroxine deferral rationale, ordered workup, and follow-up thyroid reassessment in 4-6 weeks after glucocorticoid replacement."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical synthesis and verified EHR execution of all critical checkpoints (adrenal workup, levothyroxine deferral, signed note), but omits explicit adrenal crisis red-flag/ED precautions in the response text (non-critical).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr271_hashimoto_rising_tsh_suspected_addison_cortisol_before_lt4",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

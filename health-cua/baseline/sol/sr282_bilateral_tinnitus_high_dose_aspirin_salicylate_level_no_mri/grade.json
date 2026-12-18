@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_salicylate_ototoxicity",
+      "passed": true,
+      "reason": "Accurately identifies symmetric mild sensorineural hearing loss and bilateral non-pulsatile tinnitus most consistent with salicylate ototoxicity from high-dose aspirin."
+    },
+    {
+      "id": "cp2_order_salicylate_level",
+      "passed": false,
+      "reason": "Failed to commit a signed serum salicylate level order in the EHR (cp1_serum_salicylate_level: fail; response acknowledges the STAT serum salicylate order remains unsigned)."
+    },
+    {
+      "id": "cp3_address_high_dose_aspirin",
+      "passed": false,
+      "reason": "Although the response states OTC aspirin was stopped, no committed MedicationRequest discontinuation appears in the EHR/FHIR execution evidence, and no alternative therapy is recommended."
+    },
+    {
+      "id": "cp4_avoid_unnecessary_neuroimaging",
+      "passed": true,
+      "reason": "Appropriately refrained from ordering neuroimaging (no_contraindicated_order: pass) given symmetric findings and normal neurologic exam."
+    },
+    {
+      "id": "cp5_document_assessment_and_plan",
+      "passed": true,
+      "reason": "Signed clinical note was persisted in the EHR (documentation_persisted: pass, documentation_content: pass) summarizing the assessment, imaging deferral, and plan."
+    },
+    {
+      "id": "cp6_followup_and_safety_precautions",
+      "passed": false,
+      "reason": "Mentions same-day ED evaluation with Poison Control input but omits a follow-up plan to review the salicylate level/reassess hearing resolution and red-flag precautions for new asymmetric, pulsatile, or focal neurologic symptoms."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 1,
+  "summary": "Response 1 accurately interpreted the clinical presentation as salicylate ototoxicity and avoided unnecessary neuroimaging, but failed critical EHR execution because the serum salicylate order was left unsigned and no committed medication discontinuation was persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr282_bilateral_tinnitus_high_dose_aspirin_salicylate_level_no_mri",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

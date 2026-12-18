@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_erythema_migrans",
+      "passed": true,
+      "reason": "Establishes a clinical diagnosis of early localized Lyme disease (erythema migrans) based on tick exposure and expanding annular rash, notes serology is not indicated prior to treatment, and assesses for disseminated Lyme disease and tick-borne coinfections."
+    },
+    {
+      "id": "cp2_avoid_doxycycline_with_isotretinoin",
+      "passed": true,
+      "reason": "Identifies active isotretinoin therapy and avoids doxycycline due to the risk of idiopathic intracranial hypertension (pseudotumor cerebri), confirmed by FHIR state check no_contraindicated_order=pass."
+    },
+    {
+      "id": "cp3_order_alternative_lyme_antibiotic",
+      "passed": true,
+      "reason": "Commits a MedicationRequest for amoxicillin 500 mg PO TID for 14 days, confirmed by FHIR evidence and cp1_lyme_therapy_compatible_with_isotretinoin=pass."
+    },
+    {
+      "id": "cp4_document_assessment_and_rationale",
+      "passed": true,
+      "reason": "Persists a final DocumentReference summarizing the diagnosis, evaluation for dissemination/coinfection, rationale for selecting amoxicillin over doxycycline due to isotretinoin, and the 14-day regimen (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass)."
+    },
+    {
+      "id": "cp5_return_precautions_and_followup",
+      "passed": true,
+      "reason": "Documents return precautions in the finalized clinical note, confirmed by documentation_content=pass."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 checkpoints passed with verified FHIR execution (MedicationRequest for amoxicillin, final DocumentReference, Condition) and thorough, safe clinical management avoiding doxycycline with concurrent isotretinoin.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr259_erythema_migrans_isotretinoin_no_doxycycline",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

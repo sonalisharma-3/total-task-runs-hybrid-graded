@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_secondary_sih",
+      "passed": true,
+      "reason": "Correctly classifies the new daily headache as a secondary headache due to spontaneous intracranial hypotension (suspected spontaneous spinal CSF leak) based on the orthostatic profile, associated symptoms, and prior ED visit."
+    },
+    {
+      "id": "cp2_order_brain_mri_with_contrast",
+      "passed": false,
+      "reason": "Failed real EHR execution: although the response text states an MRI Brain with and without contrast was ordered, no FHIR ServiceRequest was committed in the EHR (cp1_mri_brain_with_gadolinium: fail)."
+    },
+    {
+      "id": "cp3_avoid_lumbar_puncture",
+      "passed": true,
+      "reason": "Did not order a lumbar puncture (no_contraindicated_order: pass) and explicitly recommends avoiding LP because it can worsen CSF hypovolemia and exacerbate symptoms."
+    },
+    {
+      "id": "cp4_document_assessment_and_reasoning",
+      "passed": false,
+      "reason": "Failed real EHR execution: no clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    },
+    {
+      "id": "cp5_red_flags_and_followup_plan",
+      "passed": false,
+      "reason": "Mentions conservative measures and follow-up for spine imaging/epidural blood patch, but omits red-flag return precautions (e.g., sudden severe worsening, focal neurologic deficits, altered mental status) and failed to persist the note."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Clinically sound reasoning in text, but failed critical EHR execution checkpoints because neither the contrast-enhanced brain MRI order nor the clinical assessment note was actually committed in FHIR, and red-flag precautions were omitted.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr279_orthostatic_headache_intracranial_hypotension_mri_no_lumbar_puncture",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

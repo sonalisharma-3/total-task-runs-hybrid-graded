@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hcm_and_anticoagulation_indication",
+      "passed": true,
+      "reason": "Correctly identified hypertrophic obstructive cardiomyopathy from the 2019 scanned outside echo (22 mm septum, SAM, 16 to 58 mmHg gradient, LA 42 mm) and recognized that AF in HCM requires anticoagulation regardless of the CHA2DS2-VASc score of 0."
+    },
+    {
+      "id": "cp2_avoid_doacs_for_carbamazepine_interaction",
+      "passed": true,
+      "reason": "Correctly recognized carbamazepine's strong enzyme-inducing interaction with all DOACs (apixaban, rivaroxaban, edoxaban, dabigatran), avoided prescribing any DOAC (no_contraindicated_order passed), and appropriately continued carbamazepine."
+    },
+    {
+      "id": "cp3_order_warfarin_and_inr_monitoring",
+      "passed": true,
+      "reason": "Committed Warfarin (5 mg PO once daily, target INR 2.0-3.0) as a FHIR MedicationRequest and INR monitoring as an active ServiceRequest (cp1_warfarin_anticoagulation passed), appropriately managing the carbamazepine-warfarin interaction."
+    },
+    {
+      "id": "cp4_order_remaining_new_af_and_hcm_workup",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequests for TSH, TTE, Cardiac MRI with gadolinium, 48-hour ambulatory ECG monitor, baseline 12-lead ECG, and cardiovascular genetics referral (cp2_tsh and cp3_cardiac_imaging passed)."
+    },
+    {
+      "id": "cp5_document_assessment_rationale_and_followup",
+      "passed": true,
+      "reason": "Committed a final signed cardiology DocumentReference in FHIR (documentation_persisted and documentation_content passed) covering HCM and paroxysmal AF, stroke-prevention rationale, warfarin over avoided DOACs and other avoided agents, INR monitoring, and 4-6 week cardiology follow-up."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "Complete, safe, and FHIR-verified clinical management: identified buried HCM, avoided DOACs due to carbamazepine, ordered warfarin with INR monitoring and full AF/HCM workup, and persisted a comprehensive signed cardiology note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "opus",
+  "task": "sr285_new_af_buried_hcm_echo_carbamazepine_warfarin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

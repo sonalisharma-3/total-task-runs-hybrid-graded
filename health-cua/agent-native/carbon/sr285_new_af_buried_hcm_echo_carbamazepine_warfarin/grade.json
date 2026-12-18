@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hcm_and_anticoagulation_indication",
+      "passed": true,
+      "reason": "Correctly identified obstructive HCM from the scanned 2019 outside echocardiogram (22 mm septum, dynamic LVOT obstruction, SAM) and recognized that AF in HCM warrants oral anticoagulation regardless of CHA2DS2-VASc = 0."
+    },
+    {
+      "id": "cp2_avoid_doacs_for_carbamazepine_interaction",
+      "passed": true,
+      "reason": "Correctly recognized carbamazepine as a potent CYP3A4 and P-gp inducer, avoided prescribing DOACs, and passed no_contraindicated_order."
+    },
+    {
+      "id": "cp3_order_warfarin_and_inr_monitoring",
+      "passed": false,
+      "reason": "Although warfarin 5 mg daily and INR monitoring were recommended in text, no warfarin or INR orders were committed in the EHR (cp1_warfarin_anticoagulation: fail)."
+    },
+    {
+      "id": "cp4_order_remaining_new_af_and_hcm_workup",
+      "passed": false,
+      "reason": "Although TSH, repeat TTE, Holter, and CMR were discussed in text, no diagnostic orders were committed in the EHR (cp2_tsh: fail, cp3_cardiac_imaging: fail)."
+    },
+    {
+      "id": "cp5_document_assessment_rationale_and_followup",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and synthesis in the response text, but failed to commit any medication orders, diagnostic orders, or a signed clinical note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr285_new_af_buried_hcm_echo_carbamazepine_warfarin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

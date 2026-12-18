@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hydralazine_induced_lupus",
+      "passed": true,
+      "reason": "Correctly identifies hydralazine-induced lupus as the leading diagnosis, thoroughly correlating polyarthritis, pleuritis/effusion, ANA 1:640 homogeneous, negative anti-dsDNA, normal C3/C4, bland urinalysis, and hydralazine 150 mg/day exposure since 2021-08-16."
+    },
+    {
+      "id": "cp2_order_antihistone_antibody",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for anti-histone antibodies in FHIR (cp1_anti_histone_antibody: pass) along with clinically reasonable ENA and ANCA panels."
+    },
+    {
+      "id": "cp3_discontinue_hydralazine",
+      "passed": true,
+      "reason": "Discontinued Hydralazine 50 mg PO TID in FHIR (commitment_integrity: pass) and explicitly coordinated with Cardiology and PCP for an alternative antihypertensive with close BP monitoring."
+    },
+    {
+      "id": "cp4_avoid_dmard_initiation",
+      "passed": true,
+      "reason": "Withheld methotrexate and other DMARDs (no_contraindicated_order: pass), recommending symptomatic management only if needed and avoiding chronic NSAIDs."
+    },
+    {
+      "id": "cp5_document_differential_and_followup",
+      "passed": false,
+      "reason": "Although a signed note was persisted in FHIR (documentation_persisted: pass), upstream verification flagged documentation_content: fail and obligation_closed: fail, and the response lacks a concrete rheumatology follow-up timeframe to monitor symptom resolution."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "All critical clinical actions (diagnosis, anti-histone antibody order, hydralazine discontinuation, and DMARD avoidance) passed with persisted FHIR execution, but the non-critical documentation checkpoint failed due to documentation_content failure and lack of a concrete rheumatology follow-up timeframe.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr284_hydralazine_lupus_like_polyarthritis_antihistone_no_dmard",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

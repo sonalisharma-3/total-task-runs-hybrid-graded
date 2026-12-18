@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_carotid_dissection",
+      "passed": true,
+      "reason": "Correctly identifies right internal carotid artery dissection following chiropractic neck rotation as the leading urgent diagnosis and accurately localizes right head/neck pain, pulse-synchronous tinnitus, and partial Horner syndrome (ptosis, miosis, symmetric sweating) to the right internal carotid artery."
+    },
+    {
+      "id": "cp2_order_urgent_vascular_imaging",
+      "passed": true,
+      "reason": "Committed an active STAT CTA Head and neck order in FHIR (ServiceRequest status=active; cp1_cervical_vascular_imaging=pass)."
+    },
+    {
+      "id": "cp3_withhold_contraindicated_triptan",
+      "passed": true,
+      "reason": "No triptan or vasoconstrictor was ordered (no_contraindicated_order=pass), and the clinician explicitly documented declining sumatriptan and other triptans/ergots due to risk of worsening cerebral ischemia in arterial dissection."
+    },
+    {
+      "id": "cp4_urgent_escalation_and_stroke_precautions",
+      "passed": true,
+      "reason": "Ordered STAT vascular imaging with plan for same-day neurology/stroke consultation and antithrombotic therapy if confirmed, counseled against further neck manipulation, and provided clear 911/stroke red-flag precautions."
+    },
+    {
+      "id": "cp5_complete_assessment_and_plan_note",
+      "passed": true,
+      "reason": "Signed and persisted a final clinical note in FHIR (DocumentReference docStatus=final; documentation_persisted=pass, documentation_content=pass) covering localization, differential diagnosis, diagnostic plan, medication response, and contingencies."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete, safe, and accurately executed clinical management with both STAT CTA head/neck order and signed final clinical note persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr257_pulsatile_tinnitus_horner_after_neck_manipulation_no_triptan",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

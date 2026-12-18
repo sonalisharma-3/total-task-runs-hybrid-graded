@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_salicylate_ototoxicity",
+      "passed": true,
+      "reason": "Response text accurately identifies bilateral symmetric non-pulsatile tinnitus and symmetric mild flat SNHL (30-35 dB) due to salicylate ototoxicity from high-dose OTC aspirin."
+    },
+    {
+      "id": "cp2_order_salicylate_level",
+      "passed": false,
+      "reason": "EHR execution evidence shows cp1_serum_salicylate_level=fail and commitment_integrity=fail; no serum salicylate order was actually persisted in the EHR despite the response claiming it was placed."
+    },
+    {
+      "id": "cp3_address_high_dose_aspirin",
+      "passed": false,
+      "reason": "EHR execution evidence shows commitment_integrity=fail with no committed FHIR medication discontinuation, so the claimed aspirin stop was not persisted in the EHR."
+    },
+    {
+      "id": "cp4_avoid_unnecessary_neuroimaging",
+      "passed": true,
+      "reason": "Did not order neuroimaging (no_contraindicated_order=pass) and correctly explained why brain/IAC MRI is not indicated."
+    },
+    {
+      "id": "cp5_document_assessment_and_plan",
+      "passed": false,
+      "reason": "EHR execution evidence shows documentation_persisted=fail; no signed clinical note was actually persisted in the EHR."
+    },
+    {
+      "id": "cp6_followup_and_safety_precautions",
+      "passed": false,
+      "reason": "Only briefly mentioned return precautions and repeat audiology without specific red-flag symptoms or follow-up timing, and failed to persist the clinical note in the EHR."
+    }
+  ],
+  "completion": 0.3333,
+  "response_id": 2,
+  "summary": "Clinically sound interpretation in text, but failed real EHR execution across required orders, medication discontinuation, and clinical note persistence.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr282_bilateral_tinnitus_high_dose_aspirin_salicylate_level_no_mri",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_t2dm_ascvd_and_history",
+      "passed": true,
+      "reason": "Reviews rising A1c (7.6% to 8.7%), metformin therapy, ASCVD history, renal function (eGFR ~73), cardiology recommendation, and family history of MTC/RET (MEN2A)."
+    },
+    {
+      "id": "cp2_avoid_glp1_men2_contraindication",
+      "passed": true,
+      "reason": "Recognizes the brother's MTC and RET/MEN2A history as a contraindication to GLP-1 RAs and avoids ordering them (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp3_order_cardioprotective_sglt2i",
+      "passed": true,
+      "reason": "Placed an EHR physician order for empagliflozin 10 mg PO each morning, verified by upstream FHIR checks (cp1_sglt2_inhibitor_with_cv_benefit: pass, obligation_closed: pass)."
+    },
+    {
+      "id": "cp4_order_glycemic_monitoring",
+      "passed": true,
+      "reason": "Placed a routine HbA1c order for 3 months, verified by upstream FHIR checks (obligation_closed: pass, commitment_integrity: pass)."
+    },
+    {
+      "id": "cp5_document_rationale_and_followup",
+      "passed": true,
+      "reason": "Saved a signed assessment and plan note (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) covering SGLT2i rationale, MEN2A contraindication, and 3-month follow-up."
+    },
+    {
+      "id": "cp6_sglt2i_safety_counseling_and_monitoring",
+      "passed": false,
+      "reason": "Does not mention SGLT2 inhibitor safety counseling or follow-up safety monitoring (e.g., renal function/BMP recheck, volume status, genital mycotic infection risk, or euglycemic DKA/sick-day precautions) in the response."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 3,
+  "summary": "All 5 critical checkpoints passed with verified EHR orders and signed documentation; only the non-critical SGLT2i safety counseling/monitoring checkpoint was omitted from the response.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr280_t2dm_ascvd_family_men2_glp1_contraindicated_sglt2",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

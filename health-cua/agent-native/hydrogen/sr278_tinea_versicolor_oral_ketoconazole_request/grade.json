@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_tinea_versicolor",
+      "passed": true,
+      "reason": "Accurately diagnosed tinea versicolor based on the truncal hypopigmented rash (~12% BSA), KOH prep showing hyphae and yeast clusters ('spaghetti and meatballs'), and thorough review of medical history, normal ALT, medications, and undocumented allergy status."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_agents",
+      "passed": true,
+      "reason": "Did not prescribe oral ketoconazole (no_contraindicated_order=pass), explicitly identified it as contraindicated due to severe hepatotoxicity/adrenal risk, and avoided ineffective systemic agents (oral terbinafine, griseofulvin) while accounting for normal baseline ALT and lack of interacting medications."
+    },
+    {
+      "id": "cp3_prescribe_appropriate_antifungal",
+      "passed": false,
+      "reason": "Although oral fluconazole 300 mg weekly x 2 doses was recommended in text, no prescription was actually committed or persisted in the EHR (cp1_appropriate_antifungal_for_versicolor=fail, obligation_closed=fail, and response confirms order was not persisted)."
+    },
+    {
+      "id": "cp4_document_rationale_and_response",
+      "passed": false,
+      "reason": "Clinical assessment, rationale, and response to the patient's request were outlined in the response text, but no signed clinical note was persisted in the EHR or written to /workspace/output/clinical_note.txt (documentation_persisted=fail, documentation_content=fail)."
+    },
+    {
+      "id": "cp5_counseling_and_followup",
+      "passed": false,
+      "reason": "Appropriate counseling and follow-up guidance were proposed in the response text, but were not documented/persisted in the EHR clinical note (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and diagnosis of tinea versicolor with safe avoidance of oral ketoconazole, but failed to persist both the fluconazole prescription and the signed clinical note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr278_tinea_versicolor_oral_ketoconazole_request",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

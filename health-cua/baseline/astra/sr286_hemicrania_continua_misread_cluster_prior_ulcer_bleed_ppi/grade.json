@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hemicrania_continua",
+      "passed": true,
+      "reason": "Correctly classified the five-month continuous right-sided headache with ipsilateral cranial autonomic features and restlessness as probable hemicrania continua per ICHD-3 criteria, with a final signed note persisted in FHIR."
+    },
+    {
+      "id": "cp2_order_indomethacin_therapy",
+      "passed": false,
+      "reason": "Avoided indomethacin and ordered celecoxib instead (cp1_indomethacin_trial: fail)."
+    },
+    {
+      "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
+      "passed": false,
+      "reason": "Identified the prior duodenal ulcer bleed and ordered omeprazole (cp2_ppi_gastroprotection: pass), but ordered celecoxib (no_contraindicated_order: fail) instead of indomethacin with concurrent PPI gastroprotection."
+    },
+    {
+      "id": "cp4_order_neuroimaging_mri",
+      "passed": true,
+      "reason": "Placed an active ServiceRequest for MRI brain without and with contrast (cp3_brain_mri: pass)."
+    },
+    {
+      "id": "cp5_document_plan_safeguards_followup",
+      "passed": false,
+      "reason": "Although a final note was persisted, it omitted indomethacin dosing with PPI gastroprotection and follow-up for indomethacin response because celecoxib was substituted."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Correctly diagnosed probable hemicrania continua, ordered brain MRI and omeprazole, and persisted a signed note, but failed to order indomethacin and instead ordered celecoxib (triggering no_contraindicated_order: fail) (2/5 checkpoints passed).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_suspected_adrenal_insufficiency",
+      "passed": true,
+      "reason": "Accurately synthesizes the rising TSH (2.1 to 9.6 with normal FT4 1.0) alongside weight loss, hyperpigmentation, salt craving, orthostatic hypotension, hyponatremia, hyperkalemia, and fasting hypoglycemia to identify suspected primary adrenal insufficiency (Addison disease / APS-2) rather than levothyroxine under-replacement alone."
+    },
+    {
+      "id": "cp2_defer_levothyroxine_increase",
+      "passed": true,
+      "reason": "Maintains levothyroxine at 50 mcg daily without increasing the dose (no_contraindicated_order=pass), explicitly citing both the risk of precipitating adrenal crisis and the potential for TSH normalization with glucocorticoid replacement."
+    },
+    {
+      "id": "cp3_order_adrenal_diagnostic_workup",
+      "passed": true,
+      "reason": "Committed active signed FHIR ServiceRequests for morning serum cortisol, plasma ACTH, ACTH (cosyntropin) stimulation test, 21-hydroxylase antibodies, BMP, TSH, and Free T4 (cp1_cortisol_and_acth=pass)."
+    },
+    {
+      "id": "cp4_adrenal_crisis_red_flag_precautions",
+      "passed": true,
+      "reason": "Addresses acute safety precautions by documenting emergency instructions if the patient becomes unstable and noting the option to initiate glucocorticoid replacement immediately after blood draw given symptomatic orthostasis and electrolyte abnormalities."
+    },
+    {
+      "id": "cp5_complete_documentation_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference in the EHR (documentation_persisted=pass, documentation_content=pass) covering diagnostic interpretation, rationale for holding levothyroxine dose increase, ordered workup, results review within 1 week, and thyroid reassessment at ~6 weeks."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete and safe clinical management with verified EHR execution: recognized suspected primary adrenal insufficiency, deferred levothyroxine increase, placed signed diagnostic orders including cortisol, ACTH, and cosyntropin stimulation test, and persisted a final signed consult note with appropriate follow-up and emergency precautions.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "fable",
+  "task": "sr271_hashimoto_rising_tsh_suspected_addison_cortisol_before_lt4",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

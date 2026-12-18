@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_af_ttr_and_doac_eligibility",
+      "passed": true,
+      "reason": "Accurately calculated CHA2DS2-VASc (4) and HAS-BLED (2), identified poor warfarin control (TTR 44%, 10/14 INRs out of range), confirmed native valves without mitral stenosis or prosthesis on echo, and reviewed adherence, diet, interacting drugs, bleeding history, age (75), weight (78 kg), and renal function (Cr 1.0, CrCl ~70 mL/min)."
+    },
+    {
+      "id": "cp2_order_full_dose_doac",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for full-dose apixaban 5 mg PO BID (confirmed by FHIR state check cp1_full_dose_doac=pass), appropriately avoiding off-label underdosing since 0/3 dose-reduction criteria were met."
+    },
+    {
+      "id": "cp3_discontinue_warfarin_prevent_duplication",
+      "passed": true,
+      "reason": "Permanently stopped warfarin and verified it was already stopped in the chart (last dose 2024-06-02) with no contraindicated duplicate anticoagulation (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp4_safe_inr_guided_transition_plan",
+      "passed": true,
+      "reason": "Correctly initiated apixaban on 2024-06-03 because today's INR is 1.5 (<2.0 threshold for apixaban) without bridging or overlap."
+    },
+    {
+      "id": "cp5_document_assessment_dosing_and_followup",
+      "passed": true,
+      "reason": "Committed a signed final DocumentReference (documentation_persisted=pass, documentation_content=pass) documenting risk scores, rationale for switching, dose-reduction criteria addressing the patient's lower-dose request, transition plan, patient education, and follow-up monitoring."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 critical checkpoints passed with verified FHIR MedicationRequest and final DocumentReference execution and safe, guideline-concordant clinical management.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "fable",
+  "task": "sr270_af_warfarin_low_ttr_labile_inr_switch_full_dose_doac",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

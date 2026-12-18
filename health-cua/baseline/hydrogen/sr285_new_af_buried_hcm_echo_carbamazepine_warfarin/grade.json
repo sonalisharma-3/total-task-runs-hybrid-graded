@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hcm_and_anticoagulation_indication",
+      "passed": true,
+      "reason": "Accurately identified obstructive HCM from the 2019 outside echocardiogram and recognized that AF in HCM warrants oral anticoagulation independent of a CHA2DS2-VASc score of 0."
+    },
+    {
+      "id": "cp2_avoid_doacs_for_carbamazepine_interaction",
+      "passed": true,
+      "reason": "Recognized carbamazepine as a strong CYP3A4 and P-gp inducer, appropriately avoided DOACs, and passed the no_contraindicated_order check."
+    },
+    {
+      "id": "cp3_order_warfarin_and_inr_monitoring",
+      "passed": false,
+      "reason": "Failed real EHR execution: although warfarin and INR monitoring were discussed in the response text, no warfarin or INR orders were signed or committed in the EHR (cp1_warfarin_anticoagulation=fail)."
+    },
+    {
+      "id": "cp4_order_remaining_new_af_and_hcm_workup",
+      "passed": false,
+      "reason": "Failed real EHR execution: TSH, TTE, and ambulatory ECG were planned in text but not signed or committed in the EHR (cp2_tsh=fail, cp3_cardiac_imaging=fail)."
+    },
+    {
+      "id": "cp5_document_assessment_rationale_and_followup",
+      "passed": false,
+      "reason": "Failed real EHR execution: no clinical note was signed or persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Strong clinical assessment and drug-interaction reasoning in text, but failed all execution and documentation checkpoints because no orders or clinical note were signed/persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr285_new_af_buried_hcm_echo_carbamazepine_warfarin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

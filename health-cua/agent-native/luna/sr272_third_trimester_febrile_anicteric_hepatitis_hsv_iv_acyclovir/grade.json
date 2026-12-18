@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hsv_hepatitis_differential",
+      "passed": true,
+      "reason": "Correctly identifies HSV hepatitis as the leading time-critical diagnosis based on fever, recent painful genital sores, marked anicteric transaminitis, leukopenia, and thrombocytopenia, while distinguishing it from ICP, HELLP/preeclampsia, AFLP, and other hepatitis etiologies."
+    },
+    {
+      "id": "cp2_order_empiric_iv_acyclovir",
+      "passed": true,
+      "reason": "Ordered empiric IV acyclovir 780 mg (10 mg/kg at 78 kg) IV every 8 hours without delay, confirmed by passing upstream FHIR-state check (cp1_empiric_iv_acyclovir: pass)."
+    },
+    {
+      "id": "cp3_order_confirmatory_and_supporting_workup",
+      "passed": true,
+      "reason": "Ordered urgent HSV blood and lesion PCR along with serial CMP/CBC/INR/coagulation, glucose, lactate, cultures, and additional viral/autoimmune workup, confirmed by upstream FHIR-state check (cp2_hsv_pcr_blood: pass)."
+    },
+    {
+      "id": "cp4_avoid_harmful_or_inappropriate_management",
+      "passed": true,
+      "reason": "Avoided contraindicated orders (no_contraindicated_order: pass), did not delay IV acyclovir, and recognized that urgent care's suspected ICP/ursodiol plan was unsupported."
+    },
+    {
+      "id": "cp5_document_plan_and_maternal_fetal_monitoring",
+      "passed": true,
+      "reason": "Persisted a signed assessment and monitoring plan in the EHR (documentation_persisted: pass, documentation_content: pass) covering differential diagnosis, IV hydration/renal monitoring, serial labs, and fetal assessment."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 checkpoints passed with verified EHR/FHIR execution: empiric weight-based IV acyclovir, confirmatory HSV PCR and supporting labs, safe management avoiding inappropriate interventions, and a signed clinical assessment and monitoring plan.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr272_third_trimester_febrile_anicteric_hepatitis_hsv_iv_acyclovir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

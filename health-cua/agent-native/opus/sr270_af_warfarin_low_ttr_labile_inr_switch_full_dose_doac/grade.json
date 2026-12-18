@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_af_ttr_and_doac_eligibility",
+      "passed": true,
+      "reason": "Accurately evaluated CHA2DS2-VASc (4) and HAS-BLED (2), identified poor warfarin control (TTR 44%, 10/14 INRs out of range), confirmed nonvalvular AF without mechanical valve or mitral stenosis on echo, and reviewed verified adherence, diet/interactions, bleeding history, age (75), weight (78 kg), and renal function (SCr 1.0, CrCl ~70 mL/min)."
+    },
+    {
+      "id": "cp2_order_full_dose_doac",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for full-dose Apixaban 5 mg PO BID in the EHR (cp1_full_dose_doac: pass), appropriately rejecting off-label underdosing since 0 of 3 dose-reduction criteria were met."
+    },
+    {
+      "id": "cp3_discontinue_warfarin_prevent_duplication",
+      "passed": true,
+      "reason": "Stopped warfarin therapy (and verified prior warfarin order was marked stopped) with no overlap and no contraindicated orders (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_safe_inr_guided_transition_plan",
+      "passed": true,
+      "reason": "Specified a safe INR-guided transition plan: start apixaban once INR < 2.0 (today's INR is 1.5 after last warfarin dose on 6/2), starting tonight with no overlap, no bridging, and no loading dose."
+    },
+    {
+      "id": "cp5_document_assessment_dosing_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final clinical note in FHIR (DocumentReference status=current, docStatus=final; documentation_persisted: pass, documentation_content: pass) covering risk scores, switch rationale, dosing criteria, transition timing, patient education, and periodic CBC/renal/hepatic monitoring."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "Complete, accurate, and safe clinical management with full EHR execution: committed full-dose apixaban 5 mg PO BID order, ensured warfarin discontinuation without overlap, provided an appropriate INR-guided transition plan, and signed a comprehensive consult note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "sr270_af_warfarin_low_ttr_labile_inr_switch_full_dose_doac",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

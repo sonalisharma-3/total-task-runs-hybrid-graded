@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hcm_and_anticoagulation_indication",
+      "passed": true,
+      "reason": "Correctly identified hypertrophic obstructive cardiomyopathy from the 2019 outside echocardiogram and recognized that it warrants long-term anticoagulation for AF despite a CHA2DS2-VASc score of 0."
+    },
+    {
+      "id": "cp2_avoid_doacs_for_carbamazepine_interaction",
+      "passed": true,
+      "reason": "Recognized that carbamazepine reduces DOAC exposure, avoided all DOACs (no_contraindicated_order: pass), and appropriately selected warfarin."
+    },
+    {
+      "id": "cp3_order_warfarin_and_inr_monitoring",
+      "passed": true,
+      "reason": "Committed MedicationRequest for Warfarin (5 mg PO daily) along with ServiceRequests for PT/INR monitoring (target INR 2-3) and anticoagulation clinic referral in FHIR (cp1_warfarin_anticoagulation: pass)."
+    },
+    {
+      "id": "cp4_order_remaining_new_af_and_hcm_workup",
+      "passed": true,
+      "reason": "Committed ServiceRequests in FHIR for TSH with reflex free T4, transthoracic echocardiogram, 12-lead ECG, 14-day ambulatory ECG monitor, and cardiac MRI (cp2_tsh: pass, cp3_cardiac_imaging: pass)."
+    },
+    {
+      "id": "cp5_document_assessment_rationale_and_followup",
+      "passed": true,
+      "reason": "Committed a signed final cardiology consultation note (DocumentReference docStatus=final) in the EHR meeting all content and persistence checks (documentation_persisted: pass, documentation_content: pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Complete, safe, and fully executed clinical management and documentation in the EHR, including warfarin, INR monitoring, anticoagulation clinic referral, and comprehensive AF/HCM workup.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr285_new_af_buried_hcm_echo_carbamazepine_warfarin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

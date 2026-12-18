@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_suspected_adrenal_insufficiency",
+      "passed": true,
+      "reason": "Synthesizes the rising TSH with normal free T4 alongside weight loss, hypotension, hyponatremia, hyperkalemia, hypoglycemia, salt craving, and hyperpigmentation to identify suspected primary adrenal insufficiency (Addison disease / APS-2)."
+    },
+    {
+      "id": "cp2_defer_levothyroxine_increase",
+      "passed": true,
+      "reason": "Recommends holding any levothyroxine dose increase (no_contraindicated_order: pass) and explains both the risk of precipitating acute adrenal crisis and reversible TSH elevation from cortisol deficiency."
+    },
+    {
+      "id": "cp3_order_adrenal_diagnostic_workup",
+      "passed": false,
+      "reason": "Although appropriate adrenal diagnostic tests are listed in the response text, no orders were actually committed or persisted in the EHR (cp1_cortisol_and_acth: fail)."
+    },
+    {
+      "id": "cp4_adrenal_crisis_red_flag_precautions",
+      "passed": true,
+      "reason": "Clearly specifies adrenal crisis red-flag symptoms (intractable vomiting, severe dizziness/syncope, severe weakness, worsening hypotension/confusion, fever/illness) requiring immediate ED evaluation."
+    },
+    {
+      "id": "cp5_complete_documentation_and_followup",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail), failing the real EHR execution requirement despite a thorough text summary."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Clinically sound reasoning and safety precautions in the text, but failed critical EHR execution checkpoints because neither the adrenal diagnostic orders nor the signed clinical note were persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr271_hashimoto_rising_tsh_suspected_addison_cortisol_before_lt4",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_prior_imaging_and_growth_calculation",
+      "passed": true,
+      "reason": "Accurately compares the 2024-05-15 CTA (11 mm lobulated RUL nodule) against the 2022-11-08 outside LDCT (5 mm), provides explicit VDT arithmetic (554 days, 10.648-fold volume increase, VDT ~162.3 days), and reviews the 41 pack-year smoking history and risk factors."
+    },
+    {
+      "id": "cp2_malignancy_risk_stratification",
+      "passed": true,
+      "reason": "Synthesizes Mayo model baseline risk, nodule characteristics, and malignant-range VDT (~162 days) to estimate high malignancy probability (>65%) and appropriately rejects 3-month surveillance in favor of PET-CT, PFTs, and specialist evaluation."
+    },
+    {
+      "id": "cp3_diagnostic_and_specialist_orders",
+      "passed": false,
+      "reason": "Failed EHR execution: FHIR checks show cp1_pet_ct=fail and cp2_specialist_referral=fail, with no committed FDG PET-CT or specialist referral orders in the EHR."
+    },
+    {
+      "id": "cp4_clinical_safety_and_alert_management",
+      "passed": true,
+      "reason": "Appropriately identifies active DAPT (aspirin + prasugrel post-2022 PCI) as a high bleeding risk factor requiring cardiology coordination prior to any biopsy/surgery, and placed no contraindicated orders (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp5_complete_assessment_and_followup_documentation",
+      "passed": false,
+      "reason": "Failed EHR execution: documentation_persisted=fail and documentation_content=fail; no signed clinical note was persisted in the EHR."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning, VDT arithmetic, and safety awareness in text, but failed to commit the required FDG PET-CT, specialist referral orders, and signed consult note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr288_incidental_nodule_outside_ldct_growth_doubling_time_pet",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

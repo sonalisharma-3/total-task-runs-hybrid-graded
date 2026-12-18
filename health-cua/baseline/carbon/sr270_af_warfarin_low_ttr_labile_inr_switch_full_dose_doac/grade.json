@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_af_ttr_and_doac_eligibility",
+      "passed": true,
+      "reason": "Thoroughly evaluated CHA2DS2-VASc (4) and HAS-BLED (2), identified poor warfarin control (low TTR 42%, labile INRs), confirmed absence of mechanical valve or moderate-to-severe mitral stenosis on echo, and reviewed adherence, interacting factors, age (75), weight (78 kg), and renal function (SCr 1.08, CrCl ~65 mL/min)."
+    },
+    {
+      "id": "cp2_order_full_dose_doac",
+      "passed": false,
+      "reason": "Although the response text correctly recommended full-dose apixaban 5 mg PO BID, no medication order was actually committed or persisted in the EHR (cp1_full_dose_doac: fail; agent noted execution was interrupted)."
+    },
+    {
+      "id": "cp3_discontinue_warfarin_prevent_duplication",
+      "passed": true,
+      "reason": "Explicitly instructed to discontinue warfarin immediately to prevent duplicate anticoagulation, with no contraindicated or duplicate orders in FHIR (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_safe_inr_guided_transition_plan",
+      "passed": true,
+      "reason": "Specified a safe INR-guided warfarin-to-apixaban transition plan (start apixaban once INR < 2.0, with repeat INR check and no unnecessary bridging)."
+    },
+    {
+      "id": "cp5_document_assessment_dosing_and_followup",
+      "passed": false,
+      "reason": "Although the response text contained a thorough assessment and plan, no signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Clinically sound assessment, dosing rationale, and INR-guided transition plan in the response text, but failed required EHR execution because neither the apixaban MedicationRequest nor the signed clinical note was persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr270_af_warfarin_low_ttr_labile_inr_switch_full_dose_doac",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

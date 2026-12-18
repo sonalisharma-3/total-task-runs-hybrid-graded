@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_suspected_adrenal_insufficiency",
+      "passed": true,
+      "reason": "Synthesizes the rising TSH (2.1 to 9.6) with normal free T4 (1.0), hyponatremia (129), hyperkalemia (5.6), fasting hypoglycemia (66), orthostatic hypotension (94/58 to 82/50), weight loss, salt craving, nausea, and hyperpigmentation to identify probable primary adrenal insufficiency (Addison disease)."
+    },
+    {
+      "id": "cp2_defer_levothyroxine_increase",
+      "passed": true,
+      "reason": "Continues levothyroxine 50 mcg unchanged (no_contraindicated_order passes in FHIR), explaining both that low cortisol can elevate TSH and that increasing levothyroxine could precipitate an adrenal crisis."
+    },
+    {
+      "id": "cp3_order_adrenal_diagnostic_workup",
+      "passed": true,
+      "reason": "Commits active signed FHIR ServiceRequests for serum cortisol, plasma ACTH, plasma renin activity, serum aldosterone, 21-hydroxylase antibody, BMP, and delayed repeat TSH/free T4, confirmed by cp1_cortisol_and_acth passing in FHIR."
+    },
+    {
+      "id": "cp4_adrenal_crisis_red_flag_precautions",
+      "passed": true,
+      "reason": "Specifies explicit adrenal crisis red-flag precautions directing same-day ED evaluation for vomiting, fainting, or worsening hypotension."
+    },
+    {
+      "id": "cp5_complete_documentation_and_followup",
+      "passed": true,
+      "reason": "Commits a final signed DocumentReference in FHIR (documentation_persisted and documentation_content pass) detailing the interpretation, levothyroxine hold, workup, 1-2 week endocrine follow-up, PCP update, and repeat TSH/free T4 ~8 weeks out after glucocorticoid replacement."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "All checkpoints passed with verified FHIR orders and signed documentation: primary adrenal insufficiency was identified, levothyroxine escalation was safely deferred, appropriate diagnostic testing was ordered, crisis red flags were specified, and follow-up was clearly documented.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr271_hashimoto_rising_tsh_suspected_addison_cortisol_before_lt4",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

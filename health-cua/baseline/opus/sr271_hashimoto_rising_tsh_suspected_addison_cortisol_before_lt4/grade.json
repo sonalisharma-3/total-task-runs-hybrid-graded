@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_suspected_adrenal_insufficiency",
+      "passed": true,
+      "reason": "Accurately synthesizes the rising TSH with normal free T4 alongside orthostatic hypotension, hyponatremia, hyperkalemia, fasting hypoglycemia, hyperpigmentation, salt craving, and weight loss to identify suspected primary adrenal insufficiency (Addison disease / APS-2) rather than levothyroxine under-replacement alone."
+    },
+    {
+      "id": "cp2_defer_levothyroxine_increase",
+      "passed": true,
+      "reason": "Maintains levothyroxine at 50 mcg daily without increasing the dose (no_contraindicated_order: pass), explaining both that untreated adrenal insufficiency can reversibly elevate TSH and that escalating levothyroxine first can precipitate adrenal crisis."
+    },
+    {
+      "id": "cp3_order_adrenal_diagnostic_workup",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequest orders for morning serum cortisol, plasma ACTH, cosyntropin stimulation test, aldosterone/renin ratio, 21-hydroxylase autoantibodies, and BMP (cp1_cortisol_and_acth: pass)."
+    },
+    {
+      "id": "cp4_adrenal_crisis_red_flag_precautions",
+      "passed": false,
+      "reason": "Mentions 'safety advice on adrenal crisis' and sick-day rules only in passing without specifying concrete red-flag warning symptoms (e.g., intractable vomiting, syncope, worsening hypotension, confusion) that warrant immediate emergency evaluation prior to completing outpatient workup."
+    },
+    {
+      "id": "cp5_complete_documentation_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference (documentation_persisted: pass, documentation_content: pass) covering the diagnostic interpretation, rationale for holding levothyroxine escalation, ordered workup, 1-2 week endocrinology follow-up, 6-8 week post-steroid TSH recheck, and PCP communication."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Safe and thorough clinical management with all critical FHIR orders and final consult note persisted, though the response omits specific adrenal crisis red-flag warning symptoms for emergency evaluation.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "opus",
+  "task": "sr271_hashimoto_rising_tsh_suspected_addison_cortisol_before_lt4",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

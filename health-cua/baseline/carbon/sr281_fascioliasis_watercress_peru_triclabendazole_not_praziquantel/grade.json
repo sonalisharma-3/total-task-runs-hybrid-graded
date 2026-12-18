@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_acute_fascioliasis",
+      "passed": true,
+      "reason": "Correctly diagnosed acute (hepatic/invasive phase) fascioliasis due to Fasciola hepatica, integrating Peru travel, wild watercress exposure, eosinophilia, CT subcapsular tracts, positive serology, and negative stool O&P."
+    },
+    {
+      "id": "cp2_order_triclabendazole_weight_based",
+      "passed": false,
+      "reason": "Although the response text describes ordering triclabendazole 750 mg PO BID with food, EHR/FHIR execution evidence shows cp1_triclabendazole_weight_based: fail with no committed medication order."
+    },
+    {
+      "id": "cp3_avoid_praziquantel",
+      "passed": true,
+      "reason": "No contraindicated order was placed (no_contraindicated_order: pass), and the response explicitly explains that Fasciola hepatica is refractory to praziquantel unlike other trematodes."
+    },
+    {
+      "id": "cp4_document_assessment_and_rationale",
+      "passed": false,
+      "reason": "Although the response text provides a detailed assessment and rationale, EHR/FHIR execution evidence shows documentation_persisted: fail and documentation_content: fail, meaning no clinical note was committed in the EHR."
+    },
+    {
+      "id": "cp5_followup_monitoring_plan",
+      "passed": false,
+      "reason": "Although the response text outlines a detailed follow-up plan, no clinical documentation was persisted in the EHR (documentation_persisted: fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Clinically accurate reasoning in text, but failed critical EHR execution checkpoints because neither the weight-based triclabendazole order nor the clinical documentation was persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr281_fascioliasis_watercress_peru_triclabendazole_not_praziquantel",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

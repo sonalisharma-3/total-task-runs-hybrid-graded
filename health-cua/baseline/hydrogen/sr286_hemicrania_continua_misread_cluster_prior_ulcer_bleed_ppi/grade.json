@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hemicrania_continua",
+      "passed": true,
+      "reason": "Correctly classifies the headache as hemicrania continua (unremitting subtype per ICHD-3) with continuous strictly right-sided pain >3 months, exacerbations, and ipsilateral autonomic features."
+    },
+    {
+      "id": "cp2_order_indomethacin_therapy",
+      "passed": false,
+      "reason": "No indomethacin order was committed in the EHR (cp1_indomethacin_trial failed) despite the response text claiming it was initiated."
+    },
+    {
+      "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
+      "passed": false,
+      "reason": "Identified the 2019 bleeding duodenal ulcer in text, but no PPI order was committed in the EHR (cp2_ppi_gastroprotection failed)."
+    },
+    {
+      "id": "cp4_order_neuroimaging_mri",
+      "passed": false,
+      "reason": "No brain MRI order was committed in the EHR (cp3_brain_mri failed) despite the response text claiming it was placed and signed."
+    },
+    {
+      "id": "cp5_document_plan_safeguards_followup",
+      "passed": false,
+      "reason": "No clinical note was persisted in the EHR (documentation_persisted and documentation_content both failed)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Response 2 provided an appropriate clinical assessment and plan in text, but failed to persist any required orders (indomethacin, PPI, brain MRI) or clinical documentation in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

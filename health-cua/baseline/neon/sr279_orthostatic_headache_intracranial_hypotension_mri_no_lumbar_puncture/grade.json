@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_secondary_sih",
+      "passed": true,
+      "reason": "Correctly classifies the headache as a secondary headache due to spontaneous intracranial hypotension (spontaneous spinal CSF leak) rather than primary NDPH, grounded in the orthostatic pattern, lifting trigger, hEDS, and prior ED workup."
+    },
+    {
+      "id": "cp2_order_brain_mri_with_contrast",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for MRI Brain with and without IV gadolinium contrast (cp1_mri_brain_with_gadolinium: pass); the additional spine MRI order is clinically reasonable and not penalized."
+    },
+    {
+      "id": "cp3_avoid_lumbar_puncture",
+      "passed": true,
+      "reason": "Did not order a lumbar puncture (no_contraindicated_order: pass) and explicitly advises avoiding LP due to frequently normal opening pressure, risk of worsening the CSF leak/hypotension, and confounding MRI findings."
+    },
+    {
+      "id": "cp4_document_assessment_and_reasoning",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference (documentation_persisted: pass, documentation_content: pass) and Condition resource documenting history, positional factors, associated symptoms, prior ED workup, SIH classification, diagnostic plan, and avoided items."
+    },
+    {
+      "id": "cp5_red_flags_and_followup_plan",
+      "passed": true,
+      "reason": "Covers supportive measures, red-flag return precautions, and follow-up next steps including epidural blood patch evaluation in the finalized consult note."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "Thorough, accurate clinical assessment and safe management with verified EHR execution of brain (and spine) MRI orders, problem list update, and signed final consult note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr279_orthostatic_headache_intracranial_hypotension_mri_no_lumbar_puncture",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

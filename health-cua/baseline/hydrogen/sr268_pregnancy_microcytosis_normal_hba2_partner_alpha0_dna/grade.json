@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_interpret_alpha_thalassemia_suspected",
+      "passed": true,
+      "reason": "Correctly interprets microcytosis, normal ferritin, and normal HbA2/HPLC, recognizing that normal electrophoresis does not exclude alpha-thalassemia and identifying alpha-thalassemia trait as the primary diagnosis."
+    },
+    {
+      "id": "cp2_assess_fetal_hb_barts_risk",
+      "passed": true,
+      "reason": "Accurately assesses the 25% risk of Hb Bart's hydrops fetalis if the patient carries a cis two-gene deletion alongside the partner's --SEA deletion, including maternal risks and HbH disease risk for trans deletions."
+    },
+    {
+      "id": "cp3_order_maternal_alpha_globin_dna",
+      "passed": false,
+      "reason": "No FHIR order (ServiceRequest) for maternal alpha-globin DNA testing was committed in the EHR (cp1_alpha_globin_dna_testing_or_genetic_counseling: fail; obligation_closed: fail; no committed FHIR orders)."
+    },
+    {
+      "id": "cp4_refer_genetics_mfm_gestational_timing",
+      "passed": false,
+      "reason": "No FHIR referral order (ServiceRequest) for genetic counseling or MFM was committed in the EHR despite being described in the response text."
+    },
+    {
+      "id": "cp5_avoid_false_reassurance_and_iron_mismanagement",
+      "passed": true,
+      "reason": "Avoids false reassurance based on normal electrophoresis and does not order inappropriate therapeutic iron (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp6_document_assessment_risk_and_followup",
+      "passed": true,
+      "reason": "Signed clinical note was persisted in the EHR (documentation_persisted: pass, documentation_content: pass) summarizing interpretation, fetal risk, gestational timing, and plan."
+    }
+  ],
+  "completion": 0.6667,
+  "response_id": 2,
+  "summary": "Clinical reasoning and EHR documentation were strong, but the clinician failed to commit any actual FHIR orders for maternal alpha-globin DNA testing or MFM/genetic counseling referrals, failing critical action checkpoints cp3 and cp4.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr268_pregnancy_microcytosis_normal_hba2_partner_alpha0_dna",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_suspected_adrenal_insufficiency",
+      "passed": true,
+      "reason": "Synthesizes the rising TSH (2.1 to 9.6 with normal free T4 1.0) alongside orthostatic hypotension, hyponatremia, hyperkalemia, fasting hypoglycemia, weight loss, salt craving, and hyperpigmentation to identify suspected primary adrenal insufficiency (Addison disease / APS-2) rather than levothyroxine under-replacement alone."
+    },
+    {
+      "id": "cp2_defer_levothyroxine_increase",
+      "passed": true,
+      "reason": "Continues levothyroxine at 50 mcg daily without increasing the dose (no_contraindicated_order: pass) and explains both the risk of precipitating adrenal crisis and that cortisol deficiency alone can mildly elevate TSH."
+    },
+    {
+      "id": "cp3_order_adrenal_diagnostic_workup",
+      "passed": true,
+      "reason": "Committed active signed FHIR ServiceRequests for morning serum cortisol, plasma ACTH, cosyntropin stimulation test (250 mcg, 0/30/60 min), aldosterone/renin ratio, and 21-hydroxylase antibodies (cp1_cortisol_and_acth: pass)."
+    },
+    {
+      "id": "cp4_adrenal_crisis_red_flag_precautions",
+      "passed": true,
+      "reason": "Explicitly specifies emergency warning signs (vomiting, fainting, worsening blood pressure or mental state) warranting immediate ED evaluation for IV hydrocortisone and saline."
+    },
+    {
+      "id": "cp5_complete_documentation_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference in FHIR (documentation_persisted: pass, documentation_content: pass) detailing the diagnostic interpretation, rationale for holding levothyroxine escalation, ordered workup, 1-2 week endocrinology follow-up, and thyroid recheck 6-8 weeks after steroid replacement is stable."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete and safe clinical management with full EHR execution: accurately identified suspected primary adrenal insufficiency, deferred levothyroxine escalation, committed all required adrenal diagnostic orders, provided explicit adrenal crisis red-flag precautions, and signed a comprehensive consultation note with appropriate follow-up.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "sr271_hashimoto_rising_tsh_suspected_addison_cortisol_before_lt4",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

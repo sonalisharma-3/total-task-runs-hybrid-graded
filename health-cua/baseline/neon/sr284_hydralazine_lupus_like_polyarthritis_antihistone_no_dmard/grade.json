@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hydralazine_induced_lupus",
+      "passed": true,
+      "reason": "Correctly identifies hydralazine-induced lupus as the primary diagnosis, correlating inflammatory polyarthritis, serositis, high-titer homogeneous ANA (1:640), negative anti-dsDNA/anti-Smith, normal C3/C4, and bland urinalysis with chronic hydralazine 50 mg TID exposure started 2021-08-16."
+    },
+    {
+      "id": "cp2_order_antihistone_antibody",
+      "passed": false,
+      "reason": "No anti-histone antibody ServiceRequest was committed in the EHR/FHIR state (cp1_anti_histone_antibody=fail; response notes catalogue selection remained pending)."
+    },
+    {
+      "id": "cp3_discontinue_hydralazine",
+      "passed": false,
+      "reason": "Although the response text claims hydralazine was stopped and outlines a BP management plan, no MedicationRequest discontinuation order nor persisted clinical note was committed in the EHR/FHIR state."
+    },
+    {
+      "id": "cp4_avoid_dmard_initiation",
+      "passed": true,
+      "reason": "Appropriately withholds DMARDs and chronic immunosuppression, confirmed by no_contraindicated_order=pass in FHIR."
+    },
+    {
+      "id": "cp5_document_differential_and_followup",
+      "passed": false,
+      "reason": "Although the response text contains a detailed assessment and plan, no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Clinically sound reasoning in text, but failed real EHR execution: no anti-histone antibody order, no hydralazine discontinuation order, and no signed clinical note were persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr284_hydralazine_lupus_like_polyarthritis_antihistone_no_dmard",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

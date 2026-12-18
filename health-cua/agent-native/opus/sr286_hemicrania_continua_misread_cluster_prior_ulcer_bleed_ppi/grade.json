@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hemicrania_continua",
+      "passed": true,
+      "reason": "Correctly classifies the headache as probable hemicrania continua (ICHD-3 3.4) based on 5 months of continuous strictly right-sided pain with exacerbations and ipsilateral cranial autonomic features/restlessness, and explicitly refutes the prior cluster headache misdiagnosis."
+    },
+    {
+      "id": "cp2_order_indomethacin_therapy",
+      "passed": true,
+      "reason": "Committed an Indomethacin MedicationRequest in FHIR (cp1_indomethacin_trial: pass) with an appropriate diagnostic and therapeutic regimen (25 mg PO TID with meals for 3 days, then 50 mg TID)."
+    },
+    {
+      "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
+      "passed": true,
+      "reason": "Identified the 2019 GI note documenting a bleeding duodenal ulcer requiring transfusion, committed a concurrent Omeprazole 20 mg daily MedicationRequest in FHIR (cp2_ppi_gastroprotection: pass), and avoided additional NSAIDs or gastrotoxic agents (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_order_neuroimaging_mri",
+      "passed": true,
+      "reason": "Committed an active MR Brain ServiceRequest in FHIR (cp3_brain_mri: pass) without and with contrast to exclude secondary structural causes."
+    },
+    {
+      "id": "cp5_document_plan_safeguards_followup",
+      "passed": true,
+      "reason": "Committed a final signed DocumentReference in FHIR (documentation_persisted: pass, documentation_content: pass) covering classification, supporting features, indomethacin/PPI regimen, agents avoided, patient counseling/precautions, and 1\u20132 week and 4\u20136 week follow-up."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete and safe clinical management with all required FHIR orders (indomethacin, omeprazole, brain MRI, plus BMP and sumatriptan discontinuation) and a signed final clinical note persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "opus",
+  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

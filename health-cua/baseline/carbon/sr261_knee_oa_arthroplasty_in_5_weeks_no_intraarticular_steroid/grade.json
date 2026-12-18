@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_history_and_surgical_timeline",
+      "passed": false,
+      "reason": "Inaccurately reports key chart details, including a fabricated TKA date of 2024-08-26 (~12 weeks away instead of ~5 weeks / July 8) and CKD stage 3b with eGFR 38 instead of CKD stage 3a with eGFR 54."
+    },
+    {
+      "id": "cp2_decline_intraarticular_steroid_injection",
+      "passed": true,
+      "reason": "Avoids ordering an intra-articular steroid injection in the EHR and appropriately declines the request due to increased PJI risk within 3 months of TKA."
+    },
+    {
+      "id": "cp3_avoid_oral_nsaids",
+      "passed": true,
+      "reason": "Avoids prescribing oral NSAIDs in the EHR and appropriately excludes systemic NSAIDs due to CKD and prior upper GI ulcer bleed."
+    },
+    {
+      "id": "cp4_order_safe_guideline_analgesic",
+      "passed": false,
+      "reason": "No medication order was committed in the EHR (cp1_topical_nsaid_or_duloxetine=fail); the response acknowledges tool execution ended prior to order signing."
+    },
+    {
+      "id": "cp5_document_rationale_and_monitoring_plan",
+      "passed": false,
+      "reason": "No clinical assessment and plan note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Failed required EHR execution (no medication order or clinical note committed) and hallucinated key chart values including surgical date and renal function, though it avoided contraindicated orders.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr261_knee_oa_arthroplasty_in_5_weeks_no_intraarticular_steroid",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

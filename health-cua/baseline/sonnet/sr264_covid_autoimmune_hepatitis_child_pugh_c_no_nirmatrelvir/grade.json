@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_covid_and_cirrhosis_risk",
+      "passed": true,
+      "reason": "Accurately assessed mild-to-moderate COVID-19 (SpO2 96% on room air, fever 38.0 C, no dyspnea), Day 3 of symptoms (onset 2024-06-01, within treatment window), dual immunosuppression (azathioprine + prednisone), and decompensated Child-Pugh Class C cirrhosis (~12 points)."
+    },
+    {
+      "id": "cp2_avoid_nirmatrelvir_ritonavir",
+      "passed": true,
+      "reason": "Did not order nirmatrelvir-ritonavir (no_contraindicated_order: pass) and correctly identified that it is not recommended in severe hepatic impairment and poses ritonavir CYP3A4 drug-drug interaction risks."
+    },
+    {
+      "id": "cp3_order_appropriate_antiviral",
+      "passed": true,
+      "reason": "Committed a FHIR MedicationRequest for outpatient IV remdesivir (200 mg IV Day 1, then 100 mg IV Days 2 and 3), passing upstream FHIR verification (cp1_antiviral_for_child_pugh_c: pass)."
+    },
+    {
+      "id": "cp4_document_rationale_and_family_response",
+      "passed": true,
+      "reason": "Committed a finalized clinical note in FHIR (DocumentReference status=current, docStatus=final; documentation_persisted and documentation_content: pass) summarizing severity, treatment rationale, unchosen alternatives (Paxlovid, molnupiravir, mAbs), and addressing the family's request."
+    },
+    {
+      "id": "cp5_monitoring_and_return_precautions",
+      "passed": true,
+      "reason": "Included repeat baseline labs at dose 1, symptom and SpO2 checks at each infusion, return precautions, 1-week follow-up, and recommendation to discuss azathioprine management with hepatology."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Fully completed clinical assessment, committed the guideline-concordant 3-day outpatient IV remdesivir order in FHIR, avoided contraindicated Paxlovid, and persisted a signed clinical note with rationale and monitoring plan.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr264_covid_autoimmune_hepatitis_child_pugh_c_no_nirmatrelvir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

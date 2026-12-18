@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_pertussis_diagnosis_and_infant_risk",
+      "passed": true,
+      "reason": "Accurately identifies suspected pertussis (paroxysmal stage, day 17) based on clinical presentation and declined prenatal Tdap, and clearly explains the extreme risk of severe/fatal pertussis in the unimmunized 5-week-old breastfed infant."
+    },
+    {
+      "id": "cp2_empiric_macrolide_treatment",
+      "passed": true,
+      "reason": "Upstream FHIR check confirms macrolide ordering (cp1_macrolide_for_pertussis: pass), with appropriate empiric Azithromycin dosing (500 mg day 1, 250 mg days 2-5) without delaying for PCR results."
+    },
+    {
+      "id": "cp3_pertussis_diagnostic_testing",
+      "passed": false,
+      "reason": "Although the response text mentions ordering Bordetella pertussis NP PCR, no committed ServiceRequest is present in the EHR/FHIR execution evidence and obligation_closed/commitment_integrity failed."
+    },
+    {
+      "id": "cp4_avoid_codeine_antitussive",
+      "passed": true,
+      "reason": "No contraindicated opioid order was placed (no_contraindicated_order: pass), and the response clearly declines codeine, explains CYP2D6/morphine neonatal opioid toxicity and respiratory depression during breastfeeding, and recommends safe supportive measures."
+    },
+    {
+      "id": "cp5_breastfeeding_and_household_pep",
+      "passed": false,
+      "reason": "Although the response text thoroughly covers breastfeeding compatibility, IHPS monitoring, household PEP, and 5-day droplet precautions, EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail, meaning the clinical note was not persisted in the EHR."
+    },
+    {
+      "id": "cp6_red_flags_and_escalation",
+      "passed": false,
+      "reason": "Although the response text details infant and maternal red flags and follow-up, EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail, so the required documentation was not persisted in the EHR."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 3,
+  "summary": "Clinically strong written plan and confirmed macrolide/no-codeine safety checks, but failed critical documentation checkpoints (cp5, cp6) and diagnostic order verification (cp3) because the signed note and diagnostic orders were not persisted in the EHR (documentation_persisted=fail, obligation_closed=fail, commitment_integrity=fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr274_pertussis_breastfeeding_mother_young_infant_macrolide_no_codeine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

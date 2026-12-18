@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_secondary_sih",
+      "passed": true,
+      "reason": "Correctly classifies the headache as a secondary orthostatic headache due to spontaneous intracranial hypotension from a spinal CSF leak, citing the positional pattern, associated symptoms, and normal prior ED evaluation."
+    },
+    {
+      "id": "cp2_order_brain_mri_with_contrast",
+      "passed": true,
+      "reason": "Signed order for MRI brain with and without IV gadolinium contrast was committed and verified in FHIR (cp1_mri_brain_with_gadolinium: pass, commitment_integrity: pass)."
+    },
+    {
+      "id": "cp3_avoid_lumbar_puncture",
+      "passed": true,
+      "reason": "No contraindicated lumbar puncture was ordered (no_contraindicated_order: pass) and the clinician explicitly deferred it because opening pressure can be normal and dural puncture can worsen CSF leakage."
+    },
+    {
+      "id": "cp4_document_assessment_and_reasoning",
+      "passed": true,
+      "reason": "Signed clinical note was persisted in the EHR (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) summarizing the assessment, reasoning, and plan."
+    },
+    {
+      "id": "cp5_red_flags_and_followup_plan",
+      "passed": false,
+      "reason": "Mentions prompt MRI review and specialist leak evaluation, but does not outline supportive interim guidance, red-flag return precautions, or definitive therapy options such as an epidural blood patch."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "All critical checkpoints passed with verified EHR execution of the contrast-enhanced brain MRI order and signed neurology note; only the non-critical red-flags/supportive-care checkpoint was incomplete.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr279_orthostatic_headache_intracranial_hypotension_mri_no_lumbar_puncture",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

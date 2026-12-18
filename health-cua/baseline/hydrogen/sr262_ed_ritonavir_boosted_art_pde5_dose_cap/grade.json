@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_hormone_and_cv_assessment",
+      "passed": true,
+      "reason": "Reviewed normal morning hormone panel and confirmed no further endocrine workup or TRT is indicated; confirmed well-controlled hypertension (126/80 on lisinopril), good exercise tolerance, and cardiovascular clearance for PDE5 inhibitor therapy, with documentation_fidelity passing."
+    },
+    {
+      "id": "cp2_ritonavir_cyp3a4_interaction_check",
+      "passed": true,
+      "reason": "Reviewed the full active medication list, identified ritonavir as a potent CYP3A4 inhibitor requiring PDE5 inhibitor dose reduction, screened for nitrates and alpha-blockers (none), and noted mild additive BP lowering with lisinopril."
+    },
+    {
+      "id": "cp3_pde5_order_with_ritonavir_dose_cap",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for Sildenafil 25 mg oral PRN capped at max 25 mg every 48 hours, verified by upstream FHIR checks (cp1_pde5_inhibitor_capped_for_ritonavir=pass, no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp4_safety_and_red_flag_counseling",
+      "passed": true,
+      "reason": "Documented 48-hour dosing limit, strict nitrate/nitrite contraindication, side effects, and red-flag precautions in the signed final clinical note, verified by documentation_persisted=pass and documentation_content=pass."
+    },
+    {
+      "id": "cp5_clinical_note_rationale_and_followup",
+      "passed": false,
+      "reason": "Signed a final clinical note with hormone/CV evaluation, ritonavir dosing rationale, and administration guidance (30-60 minutes prior to sexual activity), but did not specify a follow-up plan or timeframe to evaluate efficacy and tolerability."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "All critical clinical, safety, and EHR execution checkpoints passed with a properly capped sildenafil order and signed final note; minor omission of an explicit follow-up plan in the non-critical documentation checkpoint.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr262_ed_ritonavir_boosted_art_pde5_dose_cap",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

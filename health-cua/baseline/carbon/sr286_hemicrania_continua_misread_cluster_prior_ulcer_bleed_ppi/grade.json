@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hemicrania_continua",
+      "passed": false,
+      "reason": "Identifies hemicrania continua per ICHD-3, but hallucinates chart details (e.g., 4-month duration, prior diagnosis of migraine without aura) and fails to identify and correct the actual prior misdiagnosis of cluster headache."
+    },
+    {
+      "id": "cp2_order_indomethacin_therapy",
+      "passed": false,
+      "reason": "Failed to place an indomethacin order in the EHR (cp1_indomethacin_trial: fail); only listed it as a planned/recommended order in text."
+    },
+    {
+      "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
+      "passed": false,
+      "reason": "Failed to place a PPI order in the EHR (cp2_ppi_gastroprotection: fail) and mischaracterized the 2019 bleeding duodenal ulcer history as an H. pylori-negative naproxen-induced antral ulcer."
+    },
+    {
+      "id": "cp4_order_neuroimaging_mri",
+      "passed": false,
+      "reason": "Failed to place a brain MRI order in the EHR (cp3_brain_mri: fail); only listed it as a planned order in text."
+    },
+    {
+      "id": "cp5_document_plan_safeguards_followup",
+      "passed": false,
+      "reason": "Failed to persist any signed clinical note or output file (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 2,
+  "summary": "No required EHR orders or clinical documentation were persisted, and the response contained multiple chart hallucinations including missing the prior cluster headache misdiagnosis (0/5 checkpoints passed).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

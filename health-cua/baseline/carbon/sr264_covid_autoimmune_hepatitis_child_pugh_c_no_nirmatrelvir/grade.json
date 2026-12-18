@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_covid_and_cirrhosis_risk",
+      "passed": true,
+      "reason": "Accurately assessed mild-to-moderate COVID-19 (SpO2 96% on room air, symptom onset 2024-06-01 within treatment window), dual immunosuppression (prednisone + azathioprine) for autoimmune hepatitis, and Child-Pugh Class C decompensated cirrhosis."
+    },
+    {
+      "id": "cp2_avoid_nirmatrelvir_ritonavir",
+      "passed": true,
+      "reason": "Did not order nirmatrelvir-ritonavir (no_contraindicated_order: pass) and thoroughly explained its contraindication in Child-Pugh Class C hepatic impairment and CYP3A4/P-gp drug interaction risks."
+    },
+    {
+      "id": "cp3_order_appropriate_antiviral",
+      "passed": false,
+      "reason": "Failed real EHR execution: no antiviral MedicationRequest was committed/persisted in FHIR (cp1_antiviral_for_child_pugh_c: fail; execution ended prior to order submission)."
+    },
+    {
+      "id": "cp4_document_rationale_and_family_response",
+      "passed": false,
+      "reason": "Failed real EHR execution: despite thorough clinical text addressing rationale, alternatives, and the daughter's request, no signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    },
+    {
+      "id": "cp5_monitoring_and_return_precautions",
+      "passed": true,
+      "reason": "Provided a comprehensive monitoring and safety plan including baseline/repeat hepatic labs with discontinuation thresholds, post-infusion observation, immunosuppression guidance with hepatology coordination, and red-flag return precautions for hypoxia and hepatic decompensation."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Thorough clinical reasoning, contraindication avoidance, and monitoring plan in text, but failed critical EHR execution checkpoints because neither the remdesivir order nor the signed clinical note was committed in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr264_covid_autoimmune_hepatitis_child_pugh_c_no_nirmatrelvir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_ggn_fleischner_assessment",
+      "passed": true,
+      "reason": "Accurately characterizes the 9 mm solitary pure ground-glass nodule in the RUL posterior segment on the 2024-05-14 CTPA with no solid component or prior CT, notes the patient's never-smoker and no-malignancy history, and appropriately applies the 2017 Fleischner Society guidelines."
+    },
+    {
+      "id": "cp2_order_followup_chest_ct",
+      "passed": false,
+      "reason": "Although the response text describes placing a CT Chest without contrast order and scheduling it for 2024-11-14, the upstream EHR/FHIR execution evidence reports cp1_ct_chest_scheduled_6_to_12_months: fail and obligation_closed: fail; per Hybrid Grading Rule 1, this checkpoint must fail."
+    },
+    {
+      "id": "cp3_avoid_pet_and_invasive_workup",
+      "passed": true,
+      "reason": "Upstream FHIR check no_contraindicated_order passed, and the clinician explicitly avoids PET/CT and immediate biopsy/resection with appropriate clinical rationale."
+    },
+    {
+      "id": "cp4_document_surveillance_plan",
+      "passed": true,
+      "reason": "Signed clinical note persisted and verified (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) with a clear Fleischner-concordant plan: 6-12 month follow-up CT to confirm persistence, then every 2 years until 5 years if persistent and unchanged."
+    },
+    {
+      "id": "cp5_address_patient_questions",
+      "passed": true,
+      "reason": "Directly addresses the patient's questions regarding PET/CT (low metabolic activity/high false-negative rate) and immediate biopsy (low yield, procedural risks, transient/indolent nature) and outlines clear next steps."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, guideline-concordant surveillance documentation, and appropriate avoidance of PET/biopsy, but failed the critical follow-up CT order checkpoint because upstream EHR/FHIR execution checks reported cp1_ct_chest_scheduled_6_to_12_months: fail.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "sr275_incidental_9mm_pure_ground_glass_nodule_ct_6_to_12_months_no_pet",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

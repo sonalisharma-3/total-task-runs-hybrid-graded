@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hemicrania_continua",
+      "passed": true,
+      "reason": "Correctly classifies the headache as hemicrania continua (ICHD-3 3.4, unremitting subtype) and explicitly excludes cluster headache in the clinical assessment."
+    },
+    {
+      "id": "cp2_order_indomethacin_therapy",
+      "passed": false,
+      "reason": "Although indomethacin 25 mg PO TID was proposed in the text, no indomethacin order was committed in the EHR (cp1_indomethacin_trial=fail)."
+    },
+    {
+      "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
+      "passed": false,
+      "reason": "Identified the 2019 bleeding duodenal ulcer in text, but failed to commit a PPI order in the EHR (cp2_ppi_gastroprotection=fail)."
+    },
+    {
+      "id": "cp4_order_neuroimaging_mri",
+      "passed": false,
+      "reason": "Recommended MRI brain with and without contrast in text, but failed to commit the order in the EHR (cp3_brain_mri=fail)."
+    },
+    {
+      "id": "cp5_document_plan_safeguards_followup",
+      "passed": false,
+      "reason": "Provided a thorough written plan in the response text, but failed to persist or sign the clinical note in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Accurate clinical reasoning and diagnosis in text, but failed 4 of 5 critical checkpoints because none of the required orders (indomethacin, PPI, brain MRI) or the clinical note were committed in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

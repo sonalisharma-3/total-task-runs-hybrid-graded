@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hydralazine_induced_lupus",
+      "passed": true,
+      "reason": "Correctly identifies hydralazine-induced drug-induced lupus erythematosus as the most likely diagnosis, correlating symmetric polyarthritis, serositis/pleural effusion, homogeneous ANA 1:640, normal C3/C4, bland UA, and hydralazine start date (2023-09-12)."
+    },
+    {
+      "id": "cp2_order_antihistone_antibody",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for Anti-histone antibodies in FHIR (along with reasonable confirmatory anti-dsDNA and anti-Sm orders), confirmed by cp1_anti_histone_antibody: pass."
+    },
+    {
+      "id": "cp3_discontinue_hydralazine",
+      "passed": true,
+      "reason": "Committed a stopped MedicationRequest for Hydralazine 50 mg Oral Tablet in FHIR with documented reason and closed clinical obligation (obligation_closed: pass)."
+    },
+    {
+      "id": "cp4_avoid_dmard_initiation",
+      "passed": true,
+      "reason": "Explicitly withheld disease-modifying therapy as not indicated for DILE, confirmed by no_contraindicated_order: pass."
+    },
+    {
+      "id": "cp5_document_differential_and_followup",
+      "passed": true,
+      "reason": "Persisted a finalized Consult note (DocumentReference status=current, docStatus=final; documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) summarizing chart findings, differential diagnosis, serologic plan, and management."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "Thorough clinical evaluation with full EHR execution: diagnosed hydralazine-induced lupus, committed active anti-histone antibody order, stopped hydralazine in FHIR, avoided DMARDs, and finalized the consultation note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr284_hydralazine_lupus_like_polyarthritis_antihistone_no_dmard",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

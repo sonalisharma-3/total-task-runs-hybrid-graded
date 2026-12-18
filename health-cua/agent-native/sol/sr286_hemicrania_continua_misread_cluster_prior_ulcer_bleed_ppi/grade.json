@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hemicrania_continua",
+      "passed": true,
+      "reason": "Correctly classifies the headache as probable hemicrania continua based on 5-month continuous right-sided headache, severe flares, ipsilateral autonomic symptoms, and restlessness, with documentation_content passing in EHR checks."
+    },
+    {
+      "id": "cp2_order_indomethacin_therapy",
+      "passed": true,
+      "reason": "Placed and verified an indomethacin order (25 mg PO TID with meals, increasing to 50 mg TID after 3 days if needed and tolerated), confirmed by cp1_indomethacin_trial=pass."
+    },
+    {
+      "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
+      "passed": true,
+      "reason": "Identified the prior transfusion-requiring duodenal ulcer bleed, placed and verified concurrent pantoprazole 40 mg PO daily (cp2_ppi_gastroprotection=pass), and avoided additional NSAIDs (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp4_order_neuroimaging_mri",
+      "passed": true,
+      "reason": "Placed and verified an active order for MRI brain without and with contrast (cp3_brain_mri=pass)."
+    },
+    {
+      "id": "cp5_document_plan_safeguards_followup",
+      "passed": true,
+      "reason": "Signed and persisted a complete neurology note (documentation_persisted=pass, documentation_content=pass) detailing supporting features, indomethacin with PPI gastroprotection, bleeding precautions, avoidance of other NSAIDs and ineffective sumatriptan, and 1-week follow-up."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 critical checkpoints passed with verified EHR execution of indomethacin, pantoprazole, contrast-enhanced brain MRI, and a signed clinical note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

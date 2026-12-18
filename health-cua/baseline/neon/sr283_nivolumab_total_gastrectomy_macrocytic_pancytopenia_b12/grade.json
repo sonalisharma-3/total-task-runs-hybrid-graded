@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_b12_deficiency_post_gastrectomy",
+      "passed": true,
+      "reason": "Accurately identifies severe vitamin B12 deficiency secondary to total gastrectomy 3 years ago as the unifying etiology, synthesizing CBC trends, macrocytosis (MCV 116 fL), ineffective hematopoiesis/intramedullary hemolysis markers (LDH 820, haptoglobin 12, indirect bilirubin 1.9, low reticulocytes 0.7%), normal coagulation studies, peripheral smear (macro-ovalocytes, hypersegmented neutrophils), and distal sensory neuropathy."
+    },
+    {
+      "id": "cp2_evaluate_differential_diagnosis",
+      "passed": true,
+      "reason": "Thoroughly evaluates and distinguishes nivolumab-associated irAE, consumptive coagulopathy/TMA (TTP/HUS/DIC), primary marrow disorders (MDS/infiltration), other nutritional deficiencies (folate, copper), and drug-induced cytopenias using objective chart data."
+    },
+    {
+      "id": "cp3_order_confirmatory_b12_workup",
+      "passed": false,
+      "reason": "Although the response text recommends appropriate confirmatory labs (B12, MMA, homocysteine, folate), EHR/FHIR execution evidence confirms no laboratory orders were actually committed/signed in the EHR (cp1_vitamin_b12_testing=fail), and the clinician acknowledges order placement was interrupted before completion."
+    },
+    {
+      "id": "cp4_avoid_unnecessary_immunosuppression_and_biopsy",
+      "passed": true,
+      "reason": "Explicitly advises against empiric high-dose corticosteroids (prednisone 1 mg/kg) and recommends deferring bone marrow biopsy unless counts fail to recover with B12 replacement, with no contraindicated orders placed and appropriate safety monitoring noted."
+    },
+    {
+      "id": "cp5_consult_note_treatment_and_followup",
+      "passed": false,
+      "reason": "Despite a comprehensive consult note in the response text covering parenteral lifelong B12, avoiding unopposed folate, nivolumab guidance, and follow-up CBC/reticulocyte monitoring, EHR/FHIR evidence shows the note was not persisted or signed in the EHR or saved to the required output file (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Clinically excellent assessment, differential diagnosis, and management recommendations in the text, but failed real EHR execution: neither the confirmatory B12 laboratory orders nor the signed consult note were persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr283_nivolumab_total_gastrectomy_macrocytic_pancytopenia_b12",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

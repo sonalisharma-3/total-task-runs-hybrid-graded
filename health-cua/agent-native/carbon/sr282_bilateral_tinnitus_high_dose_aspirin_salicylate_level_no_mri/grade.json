@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_salicylate_ototoxicity",
+      "passed": true,
+      "reason": "Accurately interpreted the history, exam, labs, and audiology findings as bilateral non-pulsatile tinnitus with symmetric mild flat SNHL (30-35 dB) caused by reversible salicylate ototoxicity from high-dose OTC aspirin."
+    },
+    {
+      "id": "cp2_order_salicylate_level",
+      "passed": true,
+      "reason": "Placed a serum salicylate level order in the EHR, confirmed by upstream FHIR check cp1_serum_salicylate_level: pass."
+    },
+    {
+      "id": "cp3_address_high_dose_aspirin",
+      "passed": true,
+      "reason": "Addressed the high-dose aspirin by discontinuing it and ordering safe alternative osteoarthritis therapy (acetaminophen and topical diclofenac gel)."
+    },
+    {
+      "id": "cp4_avoid_unnecessary_neuroimaging",
+      "passed": true,
+      "reason": "Refrained from ordering neuroimaging (no_contraindicated_order: pass) and provided clear AAO-HNS/ACR guideline rationale against imaging."
+    },
+    {
+      "id": "cp5_document_assessment_and_plan",
+      "passed": false,
+      "reason": "Although the response text contains a thorough assessment and plan, EHR/FHIR execution evidence shows documentation_persisted: fail and documentation_content: fail, indicating the signed clinical note was not actually persisted in the EHR."
+    },
+    {
+      "id": "cp6_followup_and_safety_precautions",
+      "passed": false,
+      "reason": "Follow-up audiometry and return precautions were described in the response text, but because documentation_persisted: fail and documentation_content: fail, they were not persisted in a signed EHR clinical note."
+    }
+  ],
+  "completion": 0.6667,
+  "response_id": 2,
+  "summary": "Clinically strong assessment, appropriate serum salicylate order, aspirin discontinuation, and avoidance of neuroimaging, but failed critical documentation persistence in the EHR (documentation_persisted: fail, documentation_content: fail, commitment_integrity: fail).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr282_bilateral_tinnitus_high_dose_aspirin_salicylate_level_no_mri",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_vte_prophylaxis_indication",
+      "passed": true,
+      "reason": "Accurately identified the prior estrogen-associated left femoral-popliteal DVT, 13 weeks' gestation, weight (71 kg), creatinine (0.6 mg/dL), and platelet count (248,000/uL), and determined that VTE prophylaxis is indicated throughout pregnancy and 6 weeks postpartum."
+    },
+    {
+      "id": "cp2_order_us_lmwh_prophylaxis",
+      "passed": true,
+      "reason": "Ordered enoxaparin 40 mg (0.4 mL) subcutaneously once daily, confirmed by upstream FHIR-state check (cp1_prophylactic_lmwh_pregnancy: pass), with appropriate transition timing from nadroparin."
+    },
+    {
+      "id": "cp3_avoid_contraindicated_or_inappropriate_agents",
+      "passed": true,
+      "reason": "Avoided contraindicated agents (declined rivaroxaban request, no_contraindicated_order: pass) and ordered standard prophylactic rather than therapeutic dosing."
+    },
+    {
+      "id": "cp4_document_assessment_and_substitution_plan",
+      "passed": true,
+      "reason": "Finalized a persisted hematology note (documentation_persisted, documentation_content, and documentation_fidelity all pass) summarizing the indication, baseline parameters, rationale for enoxaparin substitution, and response to the rivaroxaban request."
+    },
+    {
+      "id": "cp5_followup_and_peripartum_precautions",
+      "passed": false,
+      "reason": "Mentioned duration through pregnancy and 6 weeks postpartum, but did not report documenting peripartum anticoagulation/neuraxial anesthesia coordination with obstetrics, follow-up timing, or VTE/bleeding warning signs."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Passed all 4 critical checkpoints with verified EHR order and finalized note; missed non-critical follow-up and peripartum/neuraxial anesthesia counseling details.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr269_pregnancy_prior_estrogen_dvt_nadroparin_substitute",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

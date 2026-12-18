@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_erythema_migrans",
+      "passed": true,
+      "reason": "Correctly established a clinical diagnosis of early localized Lyme disease (erythema migrans), recognized serology should not delay treatment, and assessed for disseminated disease and coinfection."
+    },
+    {
+      "id": "cp2_avoid_doxycycline_with_isotretinoin",
+      "passed": true,
+      "reason": "Identified active isotretinoin 40 mg BID and avoided ordering doxycycline due to pseudotumor cerebri risk (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_order_alternative_lyme_antibiotic",
+      "passed": false,
+      "reason": "Failed to commit/sign the amoxicillin medication order in the EHR (cp1_lyme_therapy_compatible_with_isotretinoin=fail, obligation_closed=fail); agent noted the order workflow was still in progress."
+    },
+    {
+      "id": "cp4_document_assessment_and_rationale",
+      "passed": false,
+      "reason": "Failed to persist a signed clinical note or output file in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    },
+    {
+      "id": "cp5_return_precautions_and_followup",
+      "passed": false,
+      "reason": "Although return precautions and follow-up were written in the response text, no clinical documentation was persisted in the EHR (documentation_persisted=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Clinically sound reasoning in text, but failed critical execution checkpoints because neither the amoxicillin order nor the clinical assessment note was persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr259_erythema_migrans_isotretinoin_no_doxycycline",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

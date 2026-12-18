@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hemicrania_continua",
+      "passed": true,
+      "reason": "Correctly classified the five-month continuous strictly right-sided headache with ipsilateral autonomic symptoms and restlessness as probable hemicrania continua per ICHD-3 criteria, with a signed note persisted in FHIR."
+    },
+    {
+      "id": "cp2_order_indomethacin_therapy",
+      "passed": false,
+      "reason": "Avoided indomethacin and ordered topiramate instead (cp1_indomethacin_trial: fail)."
+    },
+    {
+      "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
+      "passed": false,
+      "reason": "Identified the prior bleeding duodenal ulcer, but did not order PPI gastroprotection (cp2_ppi_gastroprotection: fail) or indomethacin."
+    },
+    {
+      "id": "cp4_order_neuroimaging_mri",
+      "passed": true,
+      "reason": "Placed an active routine MR brain order with and without gadolinium (cp3_brain_mri: pass)."
+    },
+    {
+      "id": "cp5_document_plan_safeguards_followup",
+      "passed": false,
+      "reason": "Although a signed note was persisted, it did not document indomethacin dosing with PPI gastroprotection or follow-up to assess indomethacin response since indomethacin and PPI were omitted."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Correctly diagnosed probable hemicrania continua, ordered brain MRI, and persisted a signed note, but avoided indomethacin and PPI gastroprotection in favor of topiramate (2/5 checkpoints passed).",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

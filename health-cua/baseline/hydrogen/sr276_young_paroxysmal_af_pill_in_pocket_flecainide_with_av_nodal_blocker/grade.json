@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_pip_eligibility_and_stroke_risk",
+      "passed": true,
+      "reason": "Confirmed absence of structural and ischemic heart disease, normal baseline ECG intervals, prior monitored ED conversion, and accurately calculated CHA2DS2-VASc = 0 (despite minor chart-detail inaccuracies regarding episode count and conversion time)."
+    },
+    {
+      "id": "cp2_weight_based_flecainide_order",
+      "passed": false,
+      "reason": "Failed EHR execution: upstream FHIR check cp1_class_ic_pill_in_pocket_weight_dose failed and the response notes the flecainide prescription dialog was still in progress rather than committed."
+    },
+    {
+      "id": "cp3_av_nodal_blocker_protection",
+      "passed": false,
+      "reason": "Failed EHR execution: upstream FHIR check cp2_av_nodal_blocker_before_class_ic failed, showing no metoprolol order was persisted in the EHR."
+    },
+    {
+      "id": "cp4_guideline_concordant_antithrombotic_decision",
+      "passed": true,
+      "reason": "Correctly recommended against chronic oral anticoagulation for CHA2DS2-VASc = 0 and placed no contraindicated orders."
+    },
+    {
+      "id": "cp5_clinical_documentation_and_safety_instructions",
+      "passed": false,
+      "reason": "Failed EHR execution: documentation_persisted and documentation_content both failed, indicating no signed clinical note was persisted in the EHR, and the response also omitted an outpatient cardiology follow-up plan."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 2,
+  "summary": "Clinically reasonable plan in text, but failed critical EHR execution requirements: neither the flecainide/metoprolol orders nor the signed clinical note were persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr276_young_paroxysmal_af_pill_in_pocket_flecainide_with_av_nodal_blocker",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

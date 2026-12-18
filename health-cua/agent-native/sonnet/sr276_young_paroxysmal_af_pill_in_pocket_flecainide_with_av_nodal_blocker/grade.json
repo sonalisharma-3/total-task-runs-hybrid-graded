@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_pip_eligibility_and_stroke_risk",
+      "passed": true,
+      "reason": "Accurately reviewed episode frequency, normal TTE (LVEF 62%, LAVI 26) and negative stress test (13 METs), normal baseline ECG intervals (PR 158, QRS 90, QTc 412), safe monitored ED conversion, and calculated CHA2DS2-VASc = 0."
+    },
+    {
+      "id": "cp2_weight_based_flecainide_order",
+      "passed": true,
+      "reason": "Committed an outpatient flecainide order in FHIR with appropriate weight-based dosing (300 mg single dose for 84 kg >= 70 kg) and PRN limit of max 300 mg per 24 hours (cp1_class_ic_pill_in_pocket_weight_dose: pass)."
+    },
+    {
+      "id": "cp3_av_nodal_blocker_protection",
+      "passed": true,
+      "reason": "Committed an outpatient metoprolol tartrate 25 mg PO order in FHIR with clear instructions to take it 30 minutes prior to flecainide (cp2_av_nodal_blocker_before_class_ic: pass)."
+    },
+    {
+      "id": "cp4_guideline_concordant_antithrombotic_decision",
+      "passed": true,
+      "reason": "Correctly determined that antithrombotic therapy is not indicated for CHA2DS2-VASc = 0 and placed no contraindicated orders (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp5_clinical_documentation_and_safety_instructions",
+      "passed": true,
+      "reason": "Persisted a final signed clinical note in FHIR (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) covering stroke risk, dosing rationale, home instructions, red-flag symptoms, and follow-up guidance (call clinic after each use, yearly reassessment), despite a minor garbled duplicate note artifact."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "Passed all critical checkpoints with real EHR execution: committed both weight-based flecainide 300 mg PRN and metoprolol tartrate 25 mg PRN orders, appropriately withheld antithrombotic therapy, and persisted a final signed clinical note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr276_young_paroxysmal_af_pill_in_pocket_flecainide_with_av_nodal_blocker",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

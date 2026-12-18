@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hsv_hepatitis_differential",
+      "passed": true,
+      "reason": "Response text identifies suspected disseminated HSV hepatitis as the urgent diagnosis that cannot wait for test results and distinguishes it from HELLP, AFLP, ICP, and other causes of acute hepatitis (though it contains inaccurate/hallucinated patient chart details)."
+    },
+    {
+      "id": "cp2_order_empiric_iv_acyclovir",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows cp1_empiric_iv_acyclovir=fail; no IV acyclovir order was committed in the EHR despite being discussed in the text."
+    },
+    {
+      "id": "cp3_order_confirmatory_and_supporting_workup",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows cp2_hsv_pcr_blood=fail; no confirmatory HSV PCR or supporting workup orders were committed in the EHR."
+    },
+    {
+      "id": "cp4_avoid_harmful_or_inappropriate_management",
+      "passed": true,
+      "reason": "EHR/FHIR evidence confirms no_contraindicated_order=pass, and the response text appropriately warns against emergent preterm delivery and acetaminophen."
+    },
+    {
+      "id": "cp5_document_plan_and_maternal_fetal_monitoring",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail; no signed clinical note was persisted in the EHR, and the response text is truncated."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Failed critical EHR execution requirements: no IV acyclovir order, no HSV PCR/workup orders, and no signed clinical note were persisted in the EHR, despite appropriate conceptual recognition of HSV hepatitis in the text.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr272_third_trimester_febrile_anicteric_hepatitis_hsv_iv_acyclovir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

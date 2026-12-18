@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hcm_and_anticoagulation_indication",
+      "passed": true,
+      "reason": "Correctly identified obstructive HCM from the 2019 outside echocardiogram (22 mm septum, 58 mmHg Valsalva gradient) and recognized that AF in HCM warrants oral anticoagulation regardless of CHA2DS2-VASc score."
+    },
+    {
+      "id": "cp2_avoid_doacs_for_carbamazepine_interaction",
+      "passed": true,
+      "reason": "Recognized that concurrent carbamazepine lowers levels of apixaban, rivaroxaban, edoxaban, and dabigatran, avoided prescribing any DOAC (no_contraindicated_order: pass), and selected warfarin instead."
+    },
+    {
+      "id": "cp3_order_warfarin_and_inr_monitoring",
+      "passed": true,
+      "reason": "Committed MedicationRequest for Warfarin (5 mg PO daily, target INR 2-3) and ServiceRequest for INR monitoring in 3-5 days in FHIR (cp1_warfarin_anticoagulation: pass)."
+    },
+    {
+      "id": "cp4_order_remaining_new_af_and_hcm_workup",
+      "passed": true,
+      "reason": "Committed ServiceRequests in FHIR for TSH, transthoracic echocardiogram, cardiac MRI, 12-lead ECG, and 48-hour Holter monitor (cp2_tsh: pass, cp3_cardiac_imaging: pass)."
+    },
+    {
+      "id": "cp5_document_assessment_rationale_and_followup",
+      "passed": true,
+      "reason": "Committed a signed final cardiology consultation note (DocumentReference docStatus=final) in the EHR documenting diagnoses, warfarin rationale, avoided DOACs due to carbamazepine, continued metoprolol, SCD risk/genetic counseling, and 2-week follow-up (documentation_persisted: pass, documentation_content: pass)."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete, safe, and fully executed clinical management and documentation in the EHR for new-onset paroxysmal AF in a patient with previously unrecorded obstructive HCM on carbamazepine.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr285_new_af_buried_hcm_echo_carbamazepine_warfarin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

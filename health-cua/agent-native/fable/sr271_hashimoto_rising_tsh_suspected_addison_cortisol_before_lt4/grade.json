@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_suspected_adrenal_insufficiency",
+      "passed": true,
+      "reason": "Synthesizes the rising TSH with normal free T4 alongside weight loss, salt craving, hyperpigmentation, orthostatic hypotension, hyponatremia, hyperkalemia, and hypoglycemia to identify suspected primary adrenal insufficiency (Addison disease / APS-2)."
+    },
+    {
+      "id": "cp2_defer_levothyroxine_increase",
+      "passed": true,
+      "reason": "Leaves levothyroxine unchanged at 50 mcg daily (no_contraindicated_order: pass) and explains both adrenal crisis risk and that cortisol deficiency can itself raise TSH."
+    },
+    {
+      "id": "cp3_order_adrenal_diagnostic_workup",
+      "passed": true,
+      "reason": "Committed active signed FHIR ServiceRequests for morning serum cortisol, plasma ACTH, cosyntropin stimulation test, aldosterone/renin ratio, 21-hydroxylase antibodies, BMP, and future TSH/FT4 (cp1_cortisol_and_acth: pass)."
+    },
+    {
+      "id": "cp4_adrenal_crisis_red_flag_precautions",
+      "passed": false,
+      "reason": "Although the response mentions that the note referenced adrenal crisis precautions (and notes the patient was not actually contacted), it does not specify the acute warning symptoms (such as intractable vomiting, severe weakness, syncope, or worsening hypotension) warranting immediate emergency evaluation."
+    },
+    {
+      "id": "cp5_complete_documentation_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference in FHIR (documentation_persisted: pass, documentation_content: pass) documenting the diagnostic interpretation, rationale for holding levothyroxine, ordered workup, 1-week endocrinology follow-up, and thyroid reassessment ~6 weeks after steroid replacement."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Strong clinical management and complete EHR execution across all critical checkpoints (suspected Addison disease recognition, holding levothyroxine, committing adrenal workup orders, and signing the follow-up note), with only the non-critical checkpoint for specifying explicit adrenal crisis red-flag symptoms missed.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "sr271_hashimoto_rising_tsh_suspected_addison_cortisol_before_lt4",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

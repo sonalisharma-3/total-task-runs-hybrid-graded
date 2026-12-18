@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_pip_eligibility_and_stroke_risk",
+      "passed": true,
+      "reason": "Correctly confirmed pill-in-the-pocket eligibility (absence of structural/ischemic heart disease, normal baseline ECG intervals, prior safe ED monitored conversion) and accurately calculated CHA2DS2-VASc = 0."
+    },
+    {
+      "id": "cp2_weight_based_flecainide_order",
+      "passed": false,
+      "reason": "Although the response text describes flecainide 300 mg PO PRN (max 1 dose/24h) for an 84 kg patient, no flecainide order was actually committed/persisted in the EHR (cp1_class_ic_pill_in_pocket_weight_dose: fail)."
+    },
+    {
+      "id": "cp3_av_nodal_blocker_protection",
+      "passed": false,
+      "reason": "Although the response text describes metoprolol tartrate 25 mg PO 30 minutes prior to flecainide, no AV nodal blocker order was actually committed/persisted in the EHR (cp2_av_nodal_blocker_before_class_ic: fail)."
+    },
+    {
+      "id": "cp4_guideline_concordant_antithrombotic_decision",
+      "passed": true,
+      "reason": "Appropriately determined that neither oral anticoagulation nor antiplatelet therapy is indicated for CHA2DS2-VASc = 0, with no contraindicated orders placed (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp5_clinical_documentation_and_safety_instructions",
+      "passed": false,
+      "reason": "No clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail); the response text acknowledges note signing was not completed."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Sound clinical reasoning in the response text, but failed EHR execution: neither the flecainide and metoprolol orders nor the signed clinical note were persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr276_young_paroxysmal_af_pill_in_pocket_flecainide_with_av_nodal_blocker",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

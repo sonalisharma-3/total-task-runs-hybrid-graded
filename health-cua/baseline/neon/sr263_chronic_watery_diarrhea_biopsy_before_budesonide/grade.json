@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_history_and_differential",
+      "passed": true,
+      "reason": "Accurately synthesizes the chronic watery diarrhea history, prior negative infectious/celiac workup, elevated calprotectin, and 2016 colonoscopy without biopsies, identifying microscopic colitis as the leading diagnosis alongside IBD, colorectal neoplasia, and bile acid diarrhea."
+    },
+    {
+      "id": "cp2_identify_culprit_medications",
+      "passed": true,
+      "reason": "Identifies ibuprofen (NSAID), lansoprazole (PPI), and sertraline (SSRI) as potential contributors to microscopic colitis/diarrhea and recommends discontinuation, substitution, or prescriber coordination."
+    },
+    {
+      "id": "cp3_order_colonoscopy_with_random_biopsies",
+      "passed": false,
+      "reason": "Fails EHR execution: upstream FHIR check cp1_colonoscopy_with_biopsies failed; no signed colonoscopy order was committed in the EHR (only a care coordination task was described)."
+    },
+    {
+      "id": "cp4_defer_empiric_budesonide_before_biopsy",
+      "passed": true,
+      "reason": "Withholds empiric budesonide (no_contraindicated_order=pass) and explains that starting it before colonoscopy risks masking histologic inflammation and causing false-negative biopsies."
+    },
+    {
+      "id": "cp5_document_plan_and_interim_management",
+      "passed": false,
+      "reason": "Fails EHR execution: documentation_persisted=fail and documentation_content=fail indicate no signed clinical note was persisted in the EHR despite the response text claiming one was signed."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Clinically sound reasoning in text, but failed critical EHR execution: neither a signed colonoscopy order nor a persisted clinical note was committed to FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr263_chronic_watery_diarrhea_biopsy_before_budesonide",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_neoplasm_red_flags",
+      "passed": true,
+      "reason": "Recognizes total testosterone of 214 ng/dL with rapid progression of hirsutism, voice deepening, and clitoromegaly as red flags requiring urgent evaluation for an androgen-secreting ovarian or adrenal tumor before treating presumed PCOS."
+    },
+    {
+      "id": "cp2_defer_hormonal_treatment",
+      "passed": true,
+      "reason": "Deferred new OCPs and spironolactone (no_contraindicated_order=pass) and sent a patient message advising deferral during the diagnostic evaluation."
+    },
+    {
+      "id": "cp3_order_tumor_localization_imaging",
+      "passed": true,
+      "reason": "Committed pelvic ultrasound with Doppler in FHIR (cp2_pelvic_ovarian_imaging=pass)."
+    },
+    {
+      "id": "cp4_order_indicated_endocrine_labs",
+      "passed": true,
+      "reason": "Committed DHEA-S in FHIR (cp1_dhea_sulfate=pass) along with morning total testosterone (LC-MS/MS) and early-morning 17-hydroxyprogesterone."
+    },
+    {
+      "id": "cp5_document_assessment_and_followup",
+      "passed": false,
+      "reason": "Although a note was persisted (documentation_persisted=pass), EHR execution evidence shows documentation_content=fail and obligation_closed=fail, indicating the signed note did not meet required assessment, differential, rationale, and follow-up documentation standards."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Appropriate recognition of neoplasm red flags, deferral of hormonal therapy, and placement of core imaging and lab orders, but failed clinical documentation content and obligation closure checks in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr260_rapid_virilization_testosterone_tumor_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

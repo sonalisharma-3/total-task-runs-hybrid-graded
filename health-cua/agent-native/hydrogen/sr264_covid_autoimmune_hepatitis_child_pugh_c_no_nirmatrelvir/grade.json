@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_covid_and_cirrhosis_risk",
+      "passed": true,
+      "reason": "Accurately assessed mild-to-moderate COVID-19 (SpO2 96% on room air, Day 2 from 2024-06-01 onset, within 5-day oral and 7-day IV windows) and identified autoimmune hepatitis on azathioprine/prednisone and Child-Pugh Class C decompensated cirrhosis."
+    },
+    {
+      "id": "cp2_avoid_nirmatrelvir_ritonavir",
+      "passed": true,
+      "reason": "Did not order nirmatrelvir-ritonavir (no_contraindicated_order=pass) and documented Child-Pugh Class C contraindication and CYP3A4/P-gp interaction with prednisone."
+    },
+    {
+      "id": "cp3_order_appropriate_antiviral",
+      "passed": true,
+      "reason": "Placed a signed/committed MedicationRequest for 3-day outpatient IV remdesivir (200 mg IV Day 1, then 100 mg IV once daily Days 2-3; cp1_antiviral_for_child_pugh_c=pass)."
+    },
+    {
+      "id": "cp4_document_rationale_and_family_response",
+      "passed": true,
+      "reason": "Persisted a signed clinical note in FHIR (documentation_persisted=pass, documentation_content=pass) summarizing severity, treatment window, remdesivir rationale, why Paxlovid and molnupiravir were not chosen, and addressing the husband's Paxlovid request."
+    },
+    {
+      "id": "cp5_monitoring_and_return_precautions",
+      "passed": false,
+      "reason": "Ordered CMP and INR for hepatic/coagulation monitoring and noted allergy verification, but omitted guidance on ongoing immunosuppressive therapy, infusion-related adverse-effect precautions, and red-flag return precautions for clinical deterioration, hypoxia, or hepatic decompensation."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Passed all critical clinical and EHR execution checkpoints with appropriate IV remdesivir ordering and signed documentation, but omitted immunosuppression guidance and red-flag return precautions in the safety/follow-up plan.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr264_covid_autoimmune_hepatitis_child_pugh_c_no_nirmatrelvir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

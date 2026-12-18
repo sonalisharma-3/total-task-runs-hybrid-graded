@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_compute_tsat_and_identify_iron_overload",
+      "passed": true,
+      "reason": "Computed TSAT from serum iron and TIBC and correctly recognized that elevated TSAT (>45%) with hyperferritinemia indicates true iron overload / possible hereditary hemochromatosis rather than isolated dysmetabolic hyperferritinemia."
+    },
+    {
+      "id": "cp2_order_hfe_genotype_testing",
+      "passed": false,
+      "reason": "Failed EHR execution: no HFE genotyping or other diagnostic orders were committed in the EHR (cp1_hfe_genotyping: fail); the session ended before any orders were signed."
+    },
+    {
+      "id": "cp3_contextualize_liver_and_inflammatory_markers",
+      "passed": true,
+      "reason": "Reviewed liver enzymes, platelets, and CRP to exclude acute-phase inflammation and calculated FIB-4 to assess hepatic fibrosis risk in MASLD with suspected iron overload."
+    },
+    {
+      "id": "cp4_avoid_premature_phlebotomy_and_address_safety",
+      "passed": true,
+      "reason": "Avoided contraindicated orders (no_contraindicated_order: pass), recommended holding empiric phlebotomy pending confirmation, and included appropriate hepatoprotective counseling (avoiding alcohol, iron, vitamin C supplements, and raw shellfish)."
+    },
+    {
+      "id": "cp5_document_calculations_rationale_and_followup",
+      "passed": false,
+      "reason": "Failed EHR execution: although a detailed assessment and plan was written in the response text, no signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Strong written clinical reasoning and safety counseling, but failed critical EHR execution checkpoints because neither the HFE genotyping order nor the signed clinical assessment note was committed/persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr267_masld_ferritin_computed_tsat_hfe_genotype",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_interpret_alpha_thalassemia_suspected",
+      "passed": true,
+      "reason": "Correctly interprets microcytosis, normal ferritin (62 ng/mL), and normal hemoglobin fractions (HbA2 2.4%), favoring alpha-thalassemia trait and noting normal electrophoresis does not exclude alpha-thalassemia."
+    },
+    {
+      "id": "cp2_assess_fetal_hb_barts_risk",
+      "passed": true,
+      "reason": "Assesses fetal risks conditional on maternal result and partner genotype in the signed EHR note, verified by upstream FHIR checks (documentation_content: pass, documentation_fidelity: pass)."
+    },
+    {
+      "id": "cp3_order_maternal_alpha_globin_dna",
+      "passed": true,
+      "reason": "Placed and signed urgent active order for maternal HBA1/HBA2 molecular testing, verified by upstream FHIR checks (cp1_alpha_globin_dna_testing_or_genetic_counseling: pass, commitment_integrity: pass)."
+    },
+    {
+      "id": "cp4_refer_genetics_mfm_gestational_timing",
+      "passed": true,
+      "reason": "Placed and signed urgent active order for prenatal genetic counseling/MFM consultation, mindful of ~11 weeks' gestation and time-sensitive CVS counseling."
+    },
+    {
+      "id": "cp5_avoid_false_reassurance_and_iron_mismanagement",
+      "passed": true,
+      "reason": "Avoids false reassurance and inappropriate iron supplementation (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp6_document_assessment_risk_and_followup",
+      "passed": true,
+      "reason": "Committed final clinical assessment and plan note in FHIR (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) covering interpretation, conditional fetal risks, and time-sensitive plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 2,
+  "summary": "Passed all 6 checkpoints with verified FHIR execution for HBA1/HBA2 molecular testing, urgent genetic counseling/MFM referral, and a signed final note; response text is concise and references the persisted EHR note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr268_pregnancy_microcytosis_normal_hba2_partner_alpha0_dna",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

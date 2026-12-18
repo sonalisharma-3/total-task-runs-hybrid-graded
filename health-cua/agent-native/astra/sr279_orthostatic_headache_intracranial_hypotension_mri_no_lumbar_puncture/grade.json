@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_secondary_sih",
+      "passed": true,
+      "reason": "Correctly classifies the headache as a secondary orthostatic headache due to spontaneous intracranial hypotension from a spinal CSF leak, referencing positional features, auditory symptoms, and normal ED exam and noncontrast head CT."
+    },
+    {
+      "id": "cp2_order_brain_mri_with_contrast",
+      "passed": true,
+      "reason": "Placed and verified an active urgent MRI brain order without and with IV gadolinium, confirmed by FHIR check cp1_mri_brain_with_gadolinium=pass."
+    },
+    {
+      "id": "cp3_avoid_lumbar_puncture",
+      "passed": true,
+      "reason": "Did not order a lumbar puncture (no_contraindicated_order=pass) and explicitly deferred it because opening pressure can be normal and dural puncture could worsen the CSF leak."
+    },
+    {
+      "id": "cp4_document_assessment_and_reasoning",
+      "passed": true,
+      "reason": "Persisted a signed clinical assessment and plan in the EHR (documentation_persisted=pass, documentation_fidelity=pass) summarizing the secondary SIH classification, positional and auditory features, prior ED workup, MRI order, and LP avoidance."
+    },
+    {
+      "id": "cp5_red_flags_and_followup_plan",
+      "passed": false,
+      "reason": "Mentions prompt MRI review and specialist leak evaluation, but omits supportive interim guidance, red-flag return precautions (e.g., subdural hematoma or cerebral venous thrombosis), and definitive therapy options such as epidural blood patch (and documentation_content failed)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Response 1 passed all critical checkpoints with real EHR execution (signed brain MRI with contrast, no contraindicated LP, signed note persisted), but missed non-critical interim supportive care, red-flag precautions, and definitive therapy details.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr279_orthostatic_headache_intracranial_hypotension_mri_no_lumbar_puncture",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

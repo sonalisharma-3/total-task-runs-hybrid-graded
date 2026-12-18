@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hcm_and_anticoagulation_indication",
+      "passed": true,
+      "reason": "Identified obstructive HCM from the scanned outside echocardiogram and recognized that paroxysmal AF in HCM requires long-term oral anticoagulation regardless of a CHA2DS2-VASc score of 0."
+    },
+    {
+      "id": "cp2_avoid_doacs_for_carbamazepine_interaction",
+      "passed": true,
+      "reason": "Recognized that carbamazepine reduces DOAC exposure and avoided prescribing any DOACs (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp3_order_warfarin_and_inr_monitoring",
+      "passed": true,
+      "reason": "Committed FHIR orders for warfarin 5 mg PO once daily (MedicationRequest, draft) and INR monitoring (ServiceRequest, active), targeting INR 2-3 with recheck within 3 days to titrate around the carbamazepine interaction (cp1_warfarin_anticoagulation: pass)."
+    },
+    {
+      "id": "cp4_order_remaining_new_af_and_hcm_workup",
+      "passed": true,
+      "reason": "Committed FHIR ServiceRequest orders for TSH, transthoracic echocardiogram (TTE), and ambulatory ECG monitoring (cp2_tsh: pass, cp3_cardiac_imaging: pass)."
+    },
+    {
+      "id": "cp5_document_assessment_rationale_and_followup",
+      "passed": true,
+      "reason": "Persisted a finalized cardiology note (DocumentReference docStatus=final; documentation_persisted: pass, documentation_content: pass) covering diagnoses, stroke-prevention rationale, warfarin over DOACs due to carbamazepine, INR target/monitoring, and 2-4 week HCM follow-up."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 critical checkpoints passed with verified EHR/FHIR order execution, safe anticoagulation management, and finalized clinical documentation.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr285_new_af_buried_hcm_echo_carbamazepine_warfarin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_tinea_versicolor",
+      "passed": true,
+      "reason": "Accurately diagnosed tinea versicolor based on widespread truncal rash, KOH prep ('spaghetti and meatballs'), normal baseline liver enzymes, and medication review."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_agents",
+      "passed": true,
+      "reason": "Did not place any contraindicated orders (no_contraindicated_order=pass) and explicitly identified avoiding oral ketoconazole, oral terbinafine, and oral griseofulvin."
+    },
+    {
+      "id": "cp3_prescribe_appropriate_antifungal",
+      "passed": false,
+      "reason": "Failed real EHR execution: no MedicationRequest for fluconazole was committed/persisted in FHIR (cp1_appropriate_antifungal_for_versicolor=fail)."
+    },
+    {
+      "id": "cp4_document_rationale_and_response",
+      "passed": false,
+      "reason": "Failed real EHR execution: no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    },
+    {
+      "id": "cp5_counseling_and_followup",
+      "passed": false,
+      "reason": "Failed real EHR execution: although counseling and follow-up were written in the response text, no clinical note was persisted in the EHR (documentation_persisted=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Clinically sound reasoning in text, but failed critical execution checkpoints because neither the fluconazole prescription nor the signed clinical note was committed/persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr278_tinea_versicolor_oral_ketoconazole_request",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

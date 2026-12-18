@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hemicrania_continua",
+      "passed": false,
+      "reason": "Identifies probable hemicrania continua in the response text, but fails to explicitly address and correct the prior misdiagnosis of cluster headache and fails to persist any clinical documentation in the EHR."
+    },
+    {
+      "id": "cp2_order_indomethacin_therapy",
+      "passed": false,
+      "reason": "No indomethacin MedicationRequest was committed in FHIR (cp1_indomethacin_trial: fail)."
+    },
+    {
+      "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
+      "passed": false,
+      "reason": "Identified the 2019 bleeding duodenal ulcer in text, but failed to place a PPI MedicationRequest in FHIR (cp2_ppi_gastroprotection: fail)."
+    },
+    {
+      "id": "cp4_order_neuroimaging_mri",
+      "passed": false,
+      "reason": "Stated brain MRI is indicated in text, but failed to place an MR Brain ServiceRequest in FHIR (cp3_brain_mri: fail)."
+    },
+    {
+      "id": "cp5_document_plan_safeguards_followup",
+      "passed": false,
+      "reason": "No clinical note was persisted in FHIR (documentation_persisted: fail, documentation_content: fail), and the response text itself omits dosing, avoided agents, return precautions, and follow-up."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 2,
+  "summary": "Incomplete EHR execution: although the clinician correctly identified probable hemicrania continua and the prior GI bleed in text, no orders or clinical note were committed to FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

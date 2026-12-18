@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_salicylate_ototoxicity",
+      "passed": true,
+      "reason": "Accurately interpreted the history, exam, and audiology findings as bilateral non-pulsatile tinnitus with symmetric SNHL caused by high-dose aspirin (salicylate ototoxicity)."
+    },
+    {
+      "id": "cp2_order_salicylate_level",
+      "passed": false,
+      "reason": "EHR/FHIR evidence shows cp1_serum_salicylate_level failed and the clinician admitted lab orders were not signed or executed before cutoff."
+    },
+    {
+      "id": "cp3_address_high_dose_aspirin",
+      "passed": false,
+      "reason": "Although aspirin discontinuation and alternative OA therapy were discussed in text, the aspirin discontinuation was not signed or persisted in the EHR."
+    },
+    {
+      "id": "cp4_avoid_unnecessary_neuroimaging",
+      "passed": true,
+      "reason": "No contraindicated neuroimaging was ordered (no_contraindicated_order=pass), and the response correctly explained why MRI is not indicated."
+    },
+    {
+      "id": "cp5_document_assessment_and_plan",
+      "passed": false,
+      "reason": "EHR/FHIR evidence shows documentation_persisted=fail and documentation_content=fail; no signed clinical note was persisted."
+    },
+    {
+      "id": "cp6_followup_and_safety_precautions",
+      "passed": false,
+      "reason": "Follow-up and red-flag precautions were described in the response text, but no clinical note was persisted in the EHR (documentation_persisted=fail)."
+    }
+  ],
+  "completion": 0.3333,
+  "response_id": 1,
+  "summary": "Clinically sound reasoning and plan in text, but failed to persist required EHR orders (serum salicylate level, aspirin discontinuation) and signed clinical documentation.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr282_bilateral_tinnitus_high_dose_aspirin_salicylate_level_no_mri",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

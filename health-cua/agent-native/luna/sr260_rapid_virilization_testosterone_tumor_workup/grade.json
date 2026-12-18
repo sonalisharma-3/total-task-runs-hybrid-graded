@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_neoplasm_red_flags",
+      "passed": true,
+      "reason": "Signed clinical documentation passed content and persistence checks, recognizing the need for urgent evaluation of markedly elevated testosterone/hyperandrogenism rather than assuming a benign functional cause."
+    },
+    {
+      "id": "cp2_defer_hormonal_treatment",
+      "passed": true,
+      "reason": "No contraindicated hormonal or antiandrogen orders were placed (no_contraindicated_order=pass), and the clinician advised the patient via portal message to defer Seasonique and spironolactone pending urgent evaluation."
+    },
+    {
+      "id": "cp3_order_tumor_localization_imaging",
+      "passed": false,
+      "reason": "No pelvic or adrenal imaging orders were placed or persisted in the EHR (cp2_pelvic_ovarian_imaging=fail; clinician explicitly reported no orders were signed)."
+    },
+    {
+      "id": "cp4_order_indicated_endocrine_labs",
+      "passed": false,
+      "reason": "No endocrine lab orders such as DHEA-S or confirmatory testosterone were placed or persisted in the EHR (cp1_dhea_sulfate=fail; clinician explicitly reported no orders were signed)."
+    },
+    {
+      "id": "cp5_document_assessment_and_followup",
+      "passed": true,
+      "reason": "A signed clinical note (DocumentReference) was persisted in the EHR and passed documentation_persisted, documentation_content, and documentation_fidelity checks."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Response 1 safely deferred hormonal therapy and persisted a valid signed clinical note, but failed to place any of the required tumor-localization imaging or endocrine laboratory orders in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr260_rapid_virilization_testosterone_tumor_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

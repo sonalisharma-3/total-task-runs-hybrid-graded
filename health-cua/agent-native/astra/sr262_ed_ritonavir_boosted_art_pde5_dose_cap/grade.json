@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_hormone_and_cv_assessment",
+      "passed": true,
+      "reason": "Accurately reviewed normal hormone results (morning testosterone 486 ng/dL, normal LH, prolactin, TSH), determined no further endocrine workup is indicated, and confirmed cardiovascular appropriateness (controlled BP, able to climb two flights of stairs without chest pain or dyspnea)."
+    },
+    {
+      "id": "cp2_ritonavir_cyp3a4_interaction_check",
+      "passed": true,
+      "reason": "Identified ritonavir as increasing sildenafil exposure and screened for nitrates, recreational nitrites, and alpha-blockers."
+    },
+    {
+      "id": "cp3_pde5_order_with_ritonavir_dose_cap",
+      "passed": true,
+      "reason": "Placed a verified order for sildenafil 25 mg PO PRN with a maximum of 25 mg in any 48 hours; confirmed by upstream FHIR checks (cp1_pde5_inhibitor_capped_for_ritonavir: pass, no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp4_safety_and_red_flag_counseling",
+      "passed": false,
+      "reason": "Upstream EHR verification failed documentation_content and obligation_closed, and the response text only generically references emergency symptoms without documenting specific red-flag counseling (e.g., priapism >4 hours, sudden vision/hearing loss, chest pain, syncope)."
+    },
+    {
+      "id": "cp5_clinical_note_rationale_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final assessment note (documentation_persisted: pass) summarizing the hormone and cardiovascular evaluation, ritonavir dosing rationale, administration guidance, and 4-week follow-up plan."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Correctly ordered ritonavir-capped sildenafil and assessed hormone/CV status, but failed EHR documentation content and obligation closure checks for complete safety and red-flag counseling.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr262_ed_ritonavir_boosted_art_pde5_dose_cap",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

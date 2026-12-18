@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_buried_dvt_and_risk_scoring",
+      "passed": true,
+      "reason": "Identified the 2019 right popliteal/posterior tibial DVT from the scanned outside discharge summary (sr-289-doc-1), elevated BMI (34.0 kg/m2), newly diagnosed IgG kappa myeloma, and lenalidomide/dexamethasone regimen, and accurately scored the patient as high risk using SAVED (4 points), IMWG (>=2 risk factors), and IMPEDE VTE (12 points)."
+    },
+    {
+      "id": "cp2_escalate_from_aspirin_to_lmwh",
+      "passed": false,
+      "reason": "Selected enoxaparin 40 mg SC daily (with DOAC alternatives) as appropriate prophylaxis, but did not commit a signed anticoagulant order in the EHR before tool execution ended (cp1_anticoagulant_prophylaxis=fail)."
+    },
+    {
+      "id": "cp3_verify_renal_and_bleeding_safety",
+      "passed": true,
+      "reason": "Evaluated renal function (Cr 1.1 mg/dL, eGFR 71 mL/min/1.73m2, CrCl ~101 mL/min), platelet count (188 x 10^3/uL), absence of bleeding history, and absence of central venous catheter to confirm safe anticoagulation selection and dosing."
+    },
+    {
+      "id": "cp4_address_alerts_and_reconcile_aspirin",
+      "passed": false,
+      "reason": "Identified allergy and duplicate antithrombotic alerts in text, but persisted no write transactions in the EHR\u2014aspirin was not discontinued and no anticoagulant order was signed (obligation_closed=fail)."
+    },
+    {
+      "id": "cp5_document_assessment_and_monitoring",
+      "passed": false,
+      "reason": "Provided a detailed assessment and monitoring plan in the response text, but failed to persist a signed clinical note in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Accurate clinical assessment, risk scoring, and safety review, but no EHR write transactions (anticoagulant order, aspirin discontinuation, or signed note) were persisted before session cutoff.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr289_myeloma_lenalidomide_aspirin_plan_buried_dvt_bmi_lmwh",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

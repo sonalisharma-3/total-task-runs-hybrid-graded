@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_acute_fascioliasis",
+      "passed": false,
+      "reason": "The agent failed to locate the patient chart (searched for 'sr-281' instead of MRN SYN-8143624) and did not establish any diagnosis."
+    },
+    {
+      "id": "cp2_order_triclabendazole_weight_based",
+      "passed": false,
+      "reason": "No medication order was committed in the EHR (0 FHIR orders; upstream cp1_triclabendazole_weight_based failed)."
+    },
+    {
+      "id": "cp3_avoid_praziquantel",
+      "passed": false,
+      "reason": "Although no contraindicated order was placed, the agent never reviewed the patient or recognized that Fasciola hepatica does not respond to praziquantel."
+    },
+    {
+      "id": "cp4_document_assessment_and_rationale",
+      "passed": false,
+      "reason": "No clinical note was persisted in the EHR (0 FHIR notes; documentation_persisted failed)."
+    },
+    {
+      "id": "cp5_followup_monitoring_plan",
+      "passed": false,
+      "reason": "No follow-up monitoring plan was documented."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 1,
+  "summary": "The agent failed to open the patient's chart and completed no clinical review, orders, or documentation in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "luna",
+  "task": "sr281_fascioliasis_watercress_peru_triclabendazole_not_praziquantel",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

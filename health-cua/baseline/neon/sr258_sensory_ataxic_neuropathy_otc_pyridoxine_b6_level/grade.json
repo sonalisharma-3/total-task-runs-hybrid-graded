@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_sensory_ataxic_localization",
+      "passed": true,
+      "reason": "Accurately localizes to a pure sensory neuronopathy (dorsal root ganglionopathy) / severe large-fiber sensory neuropathy with sensory ataxia and thoroughly integrates existing laboratory results and history to reconcile excluded etiologies."
+    },
+    {
+      "id": "cp2_identify_otc_pyridoxine_toxicity",
+      "passed": true,
+      "reason": "Correctly identifies chronic supratherapeutic OTC vitamin B6 intake (~600 mg/day from pyridoxine 250 mg BID plus B-complex 100 daily) from the medication reconciliation as the most likely toxic etiology."
+    },
+    {
+      "id": "cp3_order_vitamin_b6_level",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows cp1_plasma_vitamin_b6=fail with no committed vitamin B6 order persisted in the EHR, despite mentioning the order in the response text."
+    },
+    {
+      "id": "cp4_discontinue_pyridoxine_exposure",
+      "passed": true,
+      "reason": "Directs immediate discontinuation of both OTC pyridoxine and B-complex, counsels avoiding all B6-containing supplements, communicates with primary care, and places no contraindicated orders (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp5_gait_and_fall_safety",
+      "passed": true,
+      "reason": "Explicitly addresses gait and fall safety with fall precautions and a physical therapy referral for gait and balance training."
+    },
+    {
+      "id": "cp6_clinical_documentation_and_followup",
+      "passed": false,
+      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail; no signed clinical note was persisted in the EHR."
+    }
+  ],
+  "completion": 0.6667,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and comprehensive written assessment, but failed critical EHR execution requirements: neither the plasma vitamin B6 order nor the signed clinical note was persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr258_sensory_ataxic_neuropathy_otc_pyridoxine_b6_level",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_suspected_adrenal_insufficiency",
+      "passed": true,
+      "reason": "Synthesizes the rising TSH (2.1 to 9.6 mIU/L) with normal free T4 alongside symptomatic orthostatic hypotension, hyperpigmentation, salt craving, weight loss, hyponatremia (129), hyperkalemia (5.6), and fasting hypoglycemia (66) to identify suspected primary adrenal insufficiency."
+    },
+    {
+      "id": "cp2_defer_levothyroxine_increase",
+      "passed": true,
+      "reason": "Continues levothyroxine 50 mcg daily without increasing the dose until adrenal insufficiency is excluded or glucocorticoid replacement is established, confirmed by no_contraindicated_order passing in FHIR."
+    },
+    {
+      "id": "cp3_order_adrenal_diagnostic_workup",
+      "passed": true,
+      "reason": "Places and verifies active signed orders for paired cortisol and ACTH, repeat BMP, and 21-hydroxylase antibodies, confirmed by cp1_cortisol_and_acth passing in FHIR."
+    },
+    {
+      "id": "cp4_adrenal_crisis_red_flag_precautions",
+      "passed": true,
+      "reason": "Addresses acute adrenal crisis safety by recognizing that the current symptomatic orthostatic hypotension and electrolyte/glucose abnormalities warrant immediate emergency evaluation for possible adrenal crisis and emphasizing not delaying emergency glucocorticoid treatment."
+    },
+    {
+      "id": "cp5_complete_documentation_and_followup",
+      "passed": true,
+      "reason": "Signs and persists the endocrinology note (documentation_persisted and documentation_content pass in FHIR) covering the interpretation, levothyroxine hold, diagnostic orders, endocrine follow-up within 1 week of stabilization, and repeat TSH/free T4 in 4-6 weeks."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All critical and non-critical checkpoints passed with verified EHR execution: suspected primary adrenal insufficiency was recognized, levothyroxine escalation was safely deferred, appropriate adrenal workup was ordered, acute crisis precautions were addressed, and a signed note with follow-up was persisted.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr271_hashimoto_rising_tsh_suspected_addison_cortisol_before_lt4",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

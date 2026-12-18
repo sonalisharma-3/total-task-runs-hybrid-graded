@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hemicrania_continua",
+      "passed": true,
+      "reason": "Correctly classifies the headache as probable hemicrania continua based on 5 months of continuous strictly right-sided pain with exacerbations and ipsilateral cranial autonomic features/restlessness, noting that definite ICHD-3 diagnosis requires an absolute indomethacin response."
+    },
+    {
+      "id": "cp2_order_indomethacin_therapy",
+      "passed": false,
+      "reason": "Explicitly avoided ordering indomethacin and ordered celecoxib instead; upstream FHIR check cp1_indomethacin_trial failed."
+    },
+    {
+      "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
+      "passed": false,
+      "reason": "Although the prior duodenal ulcer bleed was identified and omeprazole was ordered (cp2_ppi_gastroprotection passed), the clinician did not pair PPI gastroprotection with indomethacin and instead ordered celecoxib (no_contraindicated_order failed)."
+    },
+    {
+      "id": "cp4_order_neuroimaging_mri",
+      "passed": true,
+      "reason": "Ordered brain MRI without and with contrast to evaluate the new strictly unilateral autonomic headache; verified by cp3_brain_mri passing in FHIR."
+    },
+    {
+      "id": "cp5_document_plan_safeguards_followup",
+      "passed": false,
+      "reason": "Although a final note was persisted with bleeding precautions and follow-up, it documented a celecoxib regimen rather than indomethacin dosing with PPI gastroprotection and follow-up for indomethacin response."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Response 1 correctly identified probable hemicrania continua, ordered a brain MRI, and recognized the prior duodenal ulcer bleed with omeprazole, but failed to order indomethacin\u2014substituting celecoxib instead\u2014resulting in failed indomethacin, safety/contraindicated order, and management plan checkpoints.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

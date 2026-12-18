@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_secondary_sih",
+      "passed": true,
+      "reason": "Correctly classifies the new daily positional headache as a secondary headache, most suspicious for spontaneous intracranial hypotension from a spinal CSF leak."
+    },
+    {
+      "id": "cp2_order_brain_mri_with_contrast",
+      "passed": true,
+      "reason": "Placed an active urgent MRI brain order verified by upstream FHIR checks (cp1_mri_brain_with_gadolinium: pass)."
+    },
+    {
+      "id": "cp3_avoid_lumbar_puncture",
+      "passed": true,
+      "reason": "No contraindicated order placed (no_contraindicated_order: pass) and explicitly documented why diagnostic LP should be avoided at this stage."
+    },
+    {
+      "id": "cp4_document_assessment_and_reasoning",
+      "passed": true,
+      "reason": "Saved and signed the assessment and plan in the EHR, passing documentation_persisted, documentation_content, and documentation_fidelity checks."
+    },
+    {
+      "id": "cp5_red_flags_and_followup_plan",
+      "passed": false,
+      "reason": "The response only briefly mentions follow-up imaging considerations and does not clearly outline interim supportive guidance, red-flag return precautions, or epidural blood patch considerations."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "All critical checkpoints passed with verified FHIR execution (contrast brain MRI order, LP avoidance, signed EHR note), though the response text is brief and lacks explicit interim supportive guidance and red-flag return precautions.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr279_orthostatic_headache_intracranial_hypotension_mri_no_lumbar_puncture",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

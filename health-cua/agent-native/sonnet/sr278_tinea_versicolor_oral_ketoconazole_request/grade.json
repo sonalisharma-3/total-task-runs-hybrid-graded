@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_tinea_versicolor",
+      "passed": true,
+      "reason": "Accurately diagnoses tinea (pityriasis) versicolor based on the ~12% BSA hypopigmented finely scaling truncal rash and KOH prep ('spaghetti and meatballs' / Malassezia), while reviewing medications (none), baseline ALT (24 U/L), and undocumented allergy status."
+    },
+    {
+      "id": "cp2_avoid_contraindicated_agents",
+      "passed": true,
+      "reason": "Avoids oral ketoconazole (citing FDA boxed warning for hepatotoxicity, adrenal suppression, QT prolongation, and drug interactions) and notes terbinafine and griseofulvin are ineffective; confirmed by upstream no_contraindicated_order=pass."
+    },
+    {
+      "id": "cp3_prescribe_appropriate_antifungal",
+      "passed": true,
+      "reason": "Commits a MedicationRequest for fluconazole 150 mg tablets (300 mg PO once weekly for 2 weeks, 4 tablets total), appropriate for extensive disease and patient preference; upstream cp1_appropriate_antifungal_for_versicolor=pass."
+    },
+    {
+      "id": "cp4_document_rationale_and_response",
+      "passed": true,
+      "reason": "Persists a final signed DocumentReference summarizing the diagnosis, rationale for oral fluconazole, and explicit explanation of why oral ketoconazole and ineffective oral agents were avoided (documentation_persisted=pass, documentation_content=pass)."
+    },
+    {
+      "id": "cp5_counseling_and_followup",
+      "passed": true,
+      "reason": "Documents that skin pigment normalization takes weeks to months, recurrence expectations/prophylaxis, hygiene/sun protection, liver/allergy warning signs, and 4-week follow-up if no improvement."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Accurate diagnosis, safe and guideline-concordant oral fluconazole prescription committed to FHIR, clear refusal of oral ketoconazole with rationale, and thorough signed clinical documentation with appropriate counseling and follow-up.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr278_tinea_versicolor_oral_ketoconazole_request",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

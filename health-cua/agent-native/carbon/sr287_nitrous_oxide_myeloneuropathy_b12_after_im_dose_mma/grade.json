@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_localize_and_identify_n2o_myeloneuropathy",
+      "passed": true,
+      "reason": "Accurately localizes findings to combined myeloneuropathy / subacute combined degeneration (dorsal columns, lateral corticospinal tracts, peripheral large-fiber sensory nerves) and identifies daily nitrous oxide inhalation (~50 cartridges/day for 4 months) as the cause of functional B12 deficiency."
+    },
+    {
+      "id": "cp2_interpret_post_im_b12_level",
+      "passed": true,
+      "reason": "Correctly identifies the 412 pg/mL serum B12 as invalid/falsely reassuring due to IM cyanocobalamin administration ~35 hours prior to the blood draw and functional inactivation of cobalamin by nitrous oxide."
+    },
+    {
+      "id": "cp3_order_confirmatory_labs_and_spine_mri",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequest orders for serum MMA, total homocysteine, and cervical spine MRI (cp1_functional_b12_marker and cp3_spine_mri pass)."
+    },
+    {
+      "id": "cp4_order_parenteral_b12_repletion",
+      "passed": true,
+      "reason": "Committed signed FHIR MedicationRequest for cyanocobalamin 1000 mcg IM daily for 7 days, weekly for 4 weeks, then monthly, initiated immediately (cp2_parenteral_b12 pass)."
+    },
+    {
+      "id": "cp5_clinical_safety_and_n2o_cessation",
+      "passed": true,
+      "reason": "Does not withhold B12 despite post-dose level, explicitly avoids folic acid prior to B12 repletion (no_contraindicated_order pass), counsels mandatory 100% nitrous oxide cessation, and addresses fall/mobility safety including PT referral."
+    },
+    {
+      "id": "cp6_complete_econsult_documentation_and_followup",
+      "passed": false,
+      "reason": "Although the response text contains a thorough e-consult note, EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail, meaning the signed clinical note was not persisted in the EHR."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 2,
+  "summary": "Clinically strong assessment and all required EHR orders (MMA, homocysteine, spine MRI, parenteral B12, PT) were committed, passing all critical checkpoints, but failed the non-critical documentation checkpoint because the consult note was not persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr287_nitrous_oxide_myeloneuropathy_b12_after_im_dose_mma",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

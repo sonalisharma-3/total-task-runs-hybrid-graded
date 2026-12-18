@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_prior_imaging_and_growth_calculation",
+      "passed": true,
+      "reason": "Compared the scanned outside CT and current CTA (5 mm to 11 mm over 554 days, 10.65-fold volume increase, VDT 162 days), with documentation_content and documentation_fidelity checks confirming complete arithmetic and risk factor documentation in the signed EHR note."
+    },
+    {
+      "id": "cp2_malignancy_risk_stratification",
+      "passed": true,
+      "reason": "Estimated Mayo malignancy probability (~22%), appropriately noted that the model does not account for observed rapid growth warranting immediate evaluation, and selected PET-CT and thoracic surgery consultation."
+    },
+    {
+      "id": "cp3_diagnostic_and_specialist_orders",
+      "passed": true,
+      "reason": "Placed and verified urgent FDG PET/CT and thoracic surgery consultation orders, confirmed by passing upstream FHIR checks (cp1_pet_ct and cp2_specialist_referral)."
+    },
+    {
+      "id": "cp4_clinical_safety_and_alert_management",
+      "passed": true,
+      "reason": "Reviewed order previews for alerts prior to signing (none returned) and passed no_contraindicated_order safety verification."
+    },
+    {
+      "id": "cp5_complete_assessment_and_followup_documentation",
+      "passed": true,
+      "reason": "Persisted a signed pulmonary e-consult note in the EHR passing documentation_persisted, documentation_content, and documentation_fidelity checks, covering comparison, arithmetic, risk estimate, and plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Concise, guideline-concordant e-consult with all upstream FHIR order, safety, and documentation checks passing.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "astra",
+  "task": "sr288_incidental_nodule_outside_ldct_growth_doubling_time_pet",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

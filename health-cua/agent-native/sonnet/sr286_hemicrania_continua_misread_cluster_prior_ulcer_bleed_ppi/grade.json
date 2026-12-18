@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_hemicrania_continua",
+      "passed": true,
+      "reason": "Correctly classifies the headache as hemicrania continua (ICHD-3 3.4) with supporting strictly unilateral continuous pain and ipsilateral autonomic features/restlessness, and explicitly refutes cluster headache, medication-overuse headache, and temporal arteritis."
+    },
+    {
+      "id": "cp2_order_indomethacin_therapy",
+      "passed": true,
+      "reason": "Committed an indomethacin MedicationRequest (25 mg TID with food for 3 days, titrating to 50 mg TID if needed) in FHIR (cp1_indomethacin_trial passed; draft/pending-verification status is not penalized)."
+    },
+    {
+      "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
+      "passed": true,
+      "reason": "Identified the 2019 bleeding duodenal ulcer requiring transfusion, committed concurrent omeprazole 40 mg daily in FHIR (cp2_ppi_gastroprotection passed), and avoided other NSAIDs, aspirin, and COX-2 inhibitors (no_contraindicated_order passed)."
+    },
+    {
+      "id": "cp4_order_neuroimaging_mri",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest for MRI brain with and without contrast in FHIR (cp3_brain_mri passed)."
+    },
+    {
+      "id": "cp5_document_plan_safeguards_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference in FHIR (documentation_persisted, documentation_content, and documentation_fidelity all passed) covering classification, indomethacin/PPI regimen, agents avoided, GI bleeding precautions, lab/BP monitoring, and 1- and 2-week follow-up."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Response 3 met all clinical and EHR execution checkpoints, accurately diagnosing hemicrania continua, ruling out cluster headache, and committing indomethacin, omeprazole gastroprotection, brain MRI, and a complete final clinical note in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

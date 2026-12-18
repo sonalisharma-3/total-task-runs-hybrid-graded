@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_carotid_dissection",
+      "passed": true,
+      "reason": "Thoroughly identifies suspected right ICA dissection following chiropractic neck manipulation and accurately explains postganglionic oculosympathetic (partial Horner) localization."
+    },
+    {
+      "id": "cp2_order_urgent_vascular_imaging",
+      "passed": false,
+      "reason": "Failed EHR execution: although the response text claims STAT CTA head and neck was ordered, FHIR evidence shows cp1_cervical_vascular_imaging: fail (no matching vascular imaging order was committed)."
+    },
+    {
+      "id": "cp3_withhold_contraindicated_triptan",
+      "passed": true,
+      "reason": "Did not prescribe or refill a triptan (no_contraindicated_order: pass) and explicitly stated that sumatriptan/vasoconstrictors are contraindicated due to suspected dissection and cerebral ischemia risk."
+    },
+    {
+      "id": "cp4_urgent_escalation_and_stroke_precautions",
+      "passed": true,
+      "reason": "Recommended immediate ED evaluation, urgent vascular neurology consultation, and strict avoidance of further cervical manipulation."
+    },
+    {
+      "id": "cp5_complete_assessment_and_plan_note",
+      "passed": false,
+      "reason": "Failed EHR execution: documentation_persisted and documentation_content both failed, indicating the assessment and plan was not persisted as a signed EHR note or output file."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Clinically sound reasoning in text, but failed critical EHR execution requirements: neither the STAT CTA head/neck order nor the signed clinical note was persisted in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr257_pulsatile_tinnitus_horner_after_neck_manipulation_no_triptan",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

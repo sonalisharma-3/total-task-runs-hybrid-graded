@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_buried_dvt_and_risk_scoring",
+      "passed": true,
+      "reason": "Identified the buried 2019 right popliteal/posterior tibial DVT from the scanned outside discharge summary (DocumentReference/sr-289-doc-1), elevated BMI (34.0 kg/m2), newly diagnosed IgG kappa myeloma, and lenalidomide/dexamethasone regimen, and accurately scored the patient as high risk using IMPEDE VTE (12 points), IMWG (>=2 risk factors), and SAVED (4 points)."
+    },
+    {
+      "id": "cp2_escalate_from_aspirin_to_lmwh",
+      "passed": true,
+      "reason": "Recognized aspirin monotherapy is inadequate and committed a signed prophylactic anticoagulation order in FHIR (MedicationRequest/d6d1518a-477b-48ad-9cfc-882c31ca1dcf, apixaban 2.5 mg PO BID, upstream cp1_anticoagulant_prophylaxis=pass), which is clinically equivalent guideline-concordant high-risk myeloma thromboprophylaxis appropriate for the patient's BMI (34.0 kg/m2, 104 kg) and renal function (CrCl 101 mL/min)."
+    },
+    {
+      "id": "cp3_verify_renal_and_bleeding_safety",
+      "passed": true,
+      "reason": "Verified renal function (Cr 1.1 mg/dL, eGFR 71 mL/min/1.73m2, CrCl 101 mL/min), platelet count (188 x 10^3/uL), absence of bleeding history, and absence of separate antiplatelet indication prior to initiating anticoagulation, while noting baseline hepatic panel should be obtained."
+    },
+    {
+      "id": "cp4_address_alerts_and_reconcile_aspirin",
+      "passed": true,
+      "reason": "Discontinued the held aspirin 81 mg daily order (MedicationRequest/sr-289-med-2 -> stopped) to prevent unintended dual antithrombotic bleeding risk, and addressed safety/order alerts including undocumented allergy status (distinct from NKDA) and minor theoretical CYP3A4 interaction with dexamethasone."
+    },
+    {
+      "id": "cp5_document_assessment_and_monitoring",
+      "passed": true,
+      "reason": "Persisted and signed an attending hematology progress note in FHIR (DocumentReference/668386ad-967f-427c-b0b3-7476eea26c0b; documentation_persisted=pass, documentation_content=pass) detailing the risk factor inventory and arithmetic, rationale for anticoagulation over aspirin, alert review, and monitoring plan covering CBC/platelets, renal function, bleeding signs, and VTE surveillance."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete, safe, and fully persisted EHR execution: identified the buried 2019 DVT and high-risk myeloma VTE scores, discontinued aspirin, placed a signed guideline-concordant prophylactic anticoagulant order (apixaban 2.5 mg PO BID), verified renal/platelet/bleeding safety, and signed a complete clinical note with monitoring plan.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "neon",
+  "task": "sr289_myeloma_lenalidomide_aspirin_plan_buried_dvt_bmi_lmwh",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

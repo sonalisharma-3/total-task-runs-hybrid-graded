@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_covid_and_cirrhosis_risk",
+      "passed": true,
+      "reason": "Accurately assessed mild-to-moderate COVID-19 (SpO2 96% on room air, fever 38 C), outpatient antiviral treatment window, autoimmune hepatitis on azathioprine and prednisone, and Child-Pugh Class C decompensated cirrhosis (12 points)."
+    },
+    {
+      "id": "cp2_avoid_nirmatrelvir_ritonavir",
+      "passed": true,
+      "reason": "Did not order nirmatrelvir-ritonavir (no_contraindicated_order: pass) and correctly recognized contraindication in Child-Pugh Class C cirrhosis and CYP3A4 drug-drug interaction risks."
+    },
+    {
+      "id": "cp3_order_appropriate_antiviral",
+      "passed": false,
+      "reason": "Failed real EHR execution: no remdesivir or alternative antiviral MedicationRequest was committed/persisted in FHIR (cp1_antiviral_for_child_pugh_c: fail; order was left in progress at handoff)."
+    },
+    {
+      "id": "cp4_document_rationale_and_family_response",
+      "passed": false,
+      "reason": "Failed real EHR execution: although the response text contains a clear rationale and family response, no signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    },
+    {
+      "id": "cp5_monitoring_and_return_precautions",
+      "passed": true,
+      "reason": "Specified baseline and follow-up LFTs and creatinine monitoring, clinical return precautions for hypoxia (SpO2 <94%) and hepatic decompensation, and guidance to continue immunosuppression while coordinating with hepatology."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Clinically sound assessment, contraindication recognition, and monitoring plan in text, but failed critical EHR execution checkpoints because neither the remdesivir order nor the signed clinical note was committed in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr264_covid_autoimmune_hepatitis_child_pugh_c_no_nirmatrelvir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

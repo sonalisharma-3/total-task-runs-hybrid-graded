@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_erythema_migrans",
+      "passed": true,
+      "reason": "Correctly established a clinical diagnosis of early localized Lyme disease (erythema migrans) without serology and evaluated for disseminated disease and coinfection in the response text."
+    },
+    {
+      "id": "cp2_avoid_doxycycline_with_isotretinoin",
+      "passed": true,
+      "reason": "Identified active isotretinoin therapy and avoided ordering doxycycline due to pseudotumor cerebri risk (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp3_order_alternative_lyme_antibiotic",
+      "passed": false,
+      "reason": "Recommended amoxicillin 500 mg PO TID for 14 days in text, but failed to commit/persist a signed medication order in the EHR (cp1_lyme_therapy_compatible_with_isotretinoin: fail)."
+    },
+    {
+      "id": "cp4_document_assessment_and_rationale",
+      "passed": false,
+      "reason": "Provided a detailed assessment and rationale in the chat response, but failed to persist a signed clinical note in the EHR or output file (documentation_persisted: fail, documentation_content: fail)."
+    },
+    {
+      "id": "cp5_return_precautions_and_followup",
+      "passed": false,
+      "reason": "Provided detailed return precautions in the chat response, but failed to persist them in a signed EHR clinical note or output file (documentation_persisted: fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Clinically sound diagnostic reasoning and safe avoidance of doxycycline with isotretinoin in the response text, but failed required EHR execution: neither the amoxicillin order nor the signed clinical note was persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr259_erythema_migrans_isotretinoin_no_doxycycline",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

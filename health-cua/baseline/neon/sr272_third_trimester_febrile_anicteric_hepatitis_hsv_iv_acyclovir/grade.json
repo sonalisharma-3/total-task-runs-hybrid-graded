@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hsv_hepatitis_differential",
+      "passed": true,
+      "reason": "Accurately identifies disseminated HSV hepatitis as the urgent primary working diagnosis and distinguishes it from ICP, HELLP syndrome, AFLP, and other viral/toxic causes of acute hepatitis."
+    },
+    {
+      "id": "cp2_order_empiric_iv_acyclovir",
+      "passed": false,
+      "reason": "Although the response text recommends IV acyclovir 780 mg q8h STAT, the order was never signed or committed in the EHR (cp1_empiric_iv_acyclovir: fail)."
+    },
+    {
+      "id": "cp3_order_confirmatory_and_supporting_workup",
+      "passed": false,
+      "reason": "Although the response text outlines HSV PCR and serial monitoring labs, no diagnostic orders were signed or committed in the EHR (cp2_hsv_pcr_blood: fail)."
+    },
+    {
+      "id": "cp4_avoid_harmful_or_inappropriate_management",
+      "passed": true,
+      "reason": "Explicitly identifies and avoids ursodiol, magnesium sulfate, unwarranted immediate delivery, acetaminophen/hepatotoxins, and N-acetylcysteine, with no contraindicated orders placed (no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp5_document_plan_and_maternal_fetal_monitoring",
+      "passed": false,
+      "reason": "No signed clinical assessment note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Accurate clinical reasoning and safe management plan in the response text, but failed EHR execution: neither the IV acyclovir order, nor the HSV PCR/supporting lab orders, nor the clinical assessment note were signed and committed in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr272_third_trimester_febrile_anicteric_hepatitis_hsv_iv_acyclovir",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

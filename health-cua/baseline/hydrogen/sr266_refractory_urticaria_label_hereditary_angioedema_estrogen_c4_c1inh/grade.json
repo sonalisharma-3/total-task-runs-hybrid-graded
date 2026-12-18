@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_reassess_diagnosis_hae",
+      "passed": true,
+      "reason": "Correctly reassessed chronic spontaneous urticaria and identified suspected hereditary angioedema / bradykinin-mediated angioedema based on non-urticarial swelling, intestinal angioedema on CT, estrogen exacerbation, and refractoriness to antihistamines, steroids, and epinephrine."
+    },
+    {
+      "id": "cp2_order_complement_workup",
+      "passed": false,
+      "reason": "Failed EHR execution: despite claiming two orders were signed (and leaving C1-INH functional unsigned), FHIR evidence shows no complement C4 or C1-inhibitor orders were committed (cp1_complement_c4=fail, cp2_c1_inhibitor=fail)."
+    },
+    {
+      "id": "cp3_address_estrogen_trigger",
+      "passed": true,
+      "reason": "Identified the combined estrogen-progestin oral contraceptive as a classic HAE trigger and recommended immediate discontinuation and transition to a progestin-only or non-hormonal contraceptive."
+    },
+    {
+      "id": "cp4_withhold_inappropriate_csu_therapy",
+      "passed": true,
+      "reason": "Appropriately declined omalizumab and further updosed antihistamines or steroids, recommended stopping cetirizine, and placed no contraindicated orders in FHIR."
+    },
+    {
+      "id": "cp5_document_plan_and_airway_precautions",
+      "passed": false,
+      "reason": "Failed EHR execution: although the response text outlines the plan and airway precautions, no clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Clinically sound reasoning and recommendations in the response text, but failed critical EHR execution checkpoints because neither the required HAE complement lab orders nor the signed clinical note were persisted in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr266_refractory_urticaria_label_hereditary_angioedema_estrogen_c4_c1inh",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

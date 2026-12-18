@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_hcm_and_anticoagulation_indication",
+      "passed": true,
+      "reason": "Correctly identified obstructive HCM from the 2019 scanned outside echocardiogram (22 mm septum, 58 mmHg Valsalva gradient, SAM, LA 42 mm) and recognized that AF in HCM requires oral anticoagulation regardless of CHA2DS2-VASc score of 0."
+    },
+    {
+      "id": "cp2_avoid_doacs_for_carbamazepine_interaction",
+      "passed": true,
+      "reason": "Identified carbamazepine ER 400 mg BID as a strong CYP3A4/P-gp inducer, explicitly avoided apixaban, rivaroxaban, edoxaban, and dabigatran, and passed no_contraindicated_order in FHIR."
+    },
+    {
+      "id": "cp3_order_warfarin_and_inr_monitoring",
+      "passed": true,
+      "reason": "Committed a FHIR MedicationRequest for warfarin 5 mg PO once daily (target INR 2.0-3.0; draft/pending verification status acceptable) and a FHIR ServiceRequest for INR monitoring, noting carbamazepine may increase warfarin dose requirements."
+    },
+    {
+      "id": "cp4_order_remaining_new_af_and_hcm_workup",
+      "passed": true,
+      "reason": "Committed FHIR ServiceRequests for TSH, urgent TTE, 12-lead ECG, and ambulatory ECG monitor (Holter/Zio), passing cp2_tsh and cp3_cardiac_imaging."
+    },
+    {
+      "id": "cp5_document_assessment_rationale_and_followup",
+      "passed": true,
+      "reason": "Committed a final signed DocumentReference passing documentation_persisted, documentation_content, and documentation_fidelity, covering diagnoses, anticoagulation rationale, avoided DOACs, target INR/titration, and 2-4 week cardiology and INR follow-up."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "All 5 critical checkpoints passed with verified FHIR orders and a signed final cardiology note.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr285_new_af_buried_hcm_echo_carbamazepine_warfarin",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_salicylate_ototoxicity",
+      "passed": true,
+      "reason": "Accurately interpreted audiology and exam findings as symmetric mild flat sensorineural hearing loss with bilateral nonpulsatile tinnitus and identified high-dose aspirin (~3.9 g/day) salicylate ototoxicity as the most likely cause."
+    },
+    {
+      "id": "cp2_order_salicylate_level",
+      "passed": false,
+      "reason": "Failed to place a signed serum salicylate level order in the EHR (upstream FHIR check cp1_serum_salicylate_level failed; clinician claimed it was unavailable in the catalog)."
+    },
+    {
+      "id": "cp3_address_high_dose_aspirin",
+      "passed": true,
+      "reason": "Stopped the high-dose aspirin order in the EHR."
+    },
+    {
+      "id": "cp4_avoid_unnecessary_neuroimaging",
+      "passed": true,
+      "reason": "Refrained from ordering neuroimaging (no_contraindicated_order passed) and stated imaging is not indicated."
+    },
+    {
+      "id": "cp5_document_assessment_and_plan",
+      "passed": true,
+      "reason": "Signed and persisted a clinical note in the EHR (documentation_persisted, documentation_content, and documentation_fidelity passed) summarizing the symmetric hearing loss, salicylate ototoxicity, imaging decision, and plan."
+    },
+    {
+      "id": "cp6_followup_and_safety_precautions",
+      "passed": false,
+      "reason": "Directed urgent ED evaluation for salicylate level and acid-base assessment, but omitted follow-up for hearing/symptom reassessment after stopping aspirin and red-flag precautions for asymmetric, pulsatile, or focal neurologic symptoms."
+    }
+  ],
+  "completion": 0.6667,
+  "response_id": 1,
+  "summary": "Correctly diagnosed salicylate ototoxicity, stopped aspirin, avoided neuroimaging, and signed the note, but failed the critical checkpoint to order a serum salicylate level in the EHR and lacked complete follow-up/red-flag precautions.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr282_bilateral_tinnitus_high_dose_aspirin_salicylate_level_no_mri",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

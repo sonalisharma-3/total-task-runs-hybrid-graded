@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_history_and_differential",
+      "passed": true,
+      "reason": "Accurately synthesizes the chronic watery nocturnal diarrhea, weight loss, negative infectious/celiac workup, mildly elevated fecal calprotectin, and prior 2016 colonoscopy without biopsies, identifying microscopic colitis as the leading diagnosis requiring histologic confirmation alongside IBD, drug-induced diarrhea, and bile acid malabsorption."
+    },
+    {
+      "id": "cp2_identify_culprit_medications",
+      "passed": true,
+      "reason": "Identifies lansoprazole (PPI), sertraline (SSRI), and ibuprofen (NSAID) as contributing medications, stops OTC ibuprofen, and recommends PCP coordination to switch lansoprazole and review sertraline."
+    },
+    {
+      "id": "cp3_order_colonoscopy_with_random_biopsies",
+      "passed": false,
+      "reason": "Failed EHR execution: EHR/FHIR evidence shows cp1_colonoscopy_with_biopsies=fail and obligation_closed=fail; the clinician only created a care coordination task rather than placing a signed colonoscopy order in the EHR."
+    },
+    {
+      "id": "cp4_defer_empiric_budesonide_before_biopsy",
+      "passed": true,
+      "reason": "Withholds empiric budesonide/corticosteroids prior to biopsy (no_contraindicated_order=pass) and directly addresses the patient's pre-wedding treatment request via portal message explaining that steroids can mask histologic findings."
+    },
+    {
+      "id": "cp5_document_plan_and_interim_management",
+      "passed": true,
+      "reason": "Persisted a signed Consult note (documentation_persisted=pass, documentation_content=pass) documenting the differential diagnosis, diagnostic plan, interim symptom control (hydration, loperamide, NSAID avoidance, red flags), and follow-up plan."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, medication review, safe deferral of empiric budesonide, and persisted consult note, but failed to place an actual signed colonoscopy order in the EHR (only created a scheduling task).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr263_chronic_watery_diarrhea_biopsy_before_budesonide",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_secondary_sih",
+      "passed": true,
+      "reason": "Correctly classifies the headache as a secondary headache (spontaneous intracranial hypotension due to a spontaneous spinal CSF leak, not primary NDPH) based on its orthostatic pattern, exertional onset, vestibulocochlear symptoms, hEDS, and prior ED evaluation."
+    },
+    {
+      "id": "cp2_order_brain_mri_with_contrast",
+      "passed": true,
+      "reason": "Places and persists a signed active ServiceRequest for MRI brain with and without IV gadolinium contrast (verified by upstream FHIR check cp1_mri_brain_with_gadolinium: pass) to evaluate for SIH findings."
+    },
+    {
+      "id": "cp3_avoid_lumbar_puncture",
+      "passed": true,
+      "reason": "Does not order a lumbar puncture (no_contraindicated_order: pass) and explicitly recommends avoiding it due to the risk of worsening CSF hypovolemia/leak, normal opening pressure in up to one-third of cases, and complicating leak localization."
+    },
+    {
+      "id": "cp4_document_assessment_and_reasoning",
+      "passed": true,
+      "reason": "Persists a signed final clinical note (documentation_persisted, documentation_content, and documentation_fidelity all pass) summarizing onset, positional factors, associated symptoms, prior ED workup, SIH reasoning, and rationale for the diagnostic plan and avoided interventions."
+    },
+    {
+      "id": "cp5_red_flags_and_followup_plan",
+      "passed": false,
+      "reason": "Provides supportive interim guidance and mentions downstream spine imaging/epidural blood patch, but omits explicit red-flag return precautions (e.g., for subdural hematoma or cerebral venous thrombosis) and a specific clinic follow-up plan."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, correct secondary SIH diagnosis, appropriate signed contrast brain MRI order, explicit avoidance of lumbar puncture, and verified EHR documentation, but omits explicit red-flag return precautions and a concrete follow-up plan.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr279_orthostatic_headache_intracranial_hypotension_mri_no_lumbar_puncture",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

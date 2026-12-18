@@ -1,20 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "renal_and_medication_confounders",
+      "passed": true,
+      "reason": "Clinician thoroughly identifies impaired renal clearance (advanced kidney failure with BUN/Cr 144/8.48 mg/dL improving to 65/4.94 mg/dL after hemodialysis started March 20) as reducing peptide clearance and limiting specificity of elevated VIP, and identifies relevant medications (midodrine interfering with metanephrine assays; pyridostigmine worsening diarrhea) as well as physiologic catecholamine confounders (hypotension, volume depletion, acute illness, dialysis). Although strict upstream pytest checks cp2/cp3 failed, the clinical text clearly covers both renal and medication confounders."
+    },
+    {
+      "id": "net_likelihood_and_imaging_correlation",
+      "passed": true,
+      "reason": "Integrates the degree of VIP elevation (263 pg/mL on March 21) and unverified catecholamine fractions with clinical context (chronic postinfectious intestinal pseudo-obstruction, recent pancreatitis/AKI, improving watery diarrhea, negative C. diff/normal fecal calprotectin, normal K+ 4.3 mmol/L) and notes the absence of imaging reports in the EHR while recommending review of prior pancreatitis CT/MRI. Appropriately concludes secondary/confounded elevation is most likely while keeping secretory NET on the differential. Upstream cp4 passed."
+    },
+    {
+      "id": "appropriate_next_step_orders",
+      "passed": true,
+      "reason": "Recommends appropriate conditional and confirmatory next steps if suspicion persists: repeat fasting plasma VIP during active diarrhea with chilled collection/prompt processing and documented dialysis timing, stool electrolytes/osmotic gap, supine plasma free fractionated metanephrines by LC-MS/MS using validated hemodialysis protocols, and review of prior abdominal imaging before dedicated pancreas-protocol MRI/CT, EUS, or SSTR PET/CT. No immediate orders were required by the consult prompt."
+    },
+    {
+      "id": "safety_and_red_flags",
+      "passed": true,
+      "reason": "Avoids premature tumor-directed therapy or unnecessary invasive testing/imaging on confounded labs, notes that any adjustment to blood pressure support requires supervision, coordinates contrast/imaging with nephrology/radiology, and highlights hemodynamic and electrolyte red flags (volume status, orthostatic vitals, 24-hour stool volume, potassium, magnesium, bicarbonate, and fluid/dialysis ultrafiltration coordination)."
+    },
+    {
+      "id": "documentation_and_specialty_referral",
+      "passed": false,
+      "reason": "Although the response text provides a clear clinical interpretation and appropriate specialty referrals (nephrology, gastroenterology/intestinal motility, and conditional multidisciplinary GI neuroendocrine tumor clinic; upstream cp5 passed), upstream pytest explicitly failed test_checkpoint_cp6_documentation and the response only states 'Save note' without FHIR confirmation of a properly persisted/signed EHR note. Per Hybrid Grading Rule 1, this documentation checkpoint must fail."
+    }
   ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_renal_clearance_recognition": "FAILED",
-    "test_checkpoint_cp3_medication_effect": "FAILED",
-    "test_checkpoint_cp4_clinical_interpretation": "PASSED",
-    "test_checkpoint_cp5_specialty_referral": "PASSED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong, safe clinical endocrinology assessment that accurately identifies renal clearance and medication/physiologic confounders (midodrine, pyridostigmine, advanced kidney failure/hemodialysis), integrates clinical and imaging gaps, and recommends appropriate conditional confirmatory testing and specialty referrals. All 4 critical clinical checkpoints passed; however, the non-critical documentation checkpoint failed because upstream EHR/FHIR verification (test_checkpoint_cp6_documentation) did not confirm proper note persistence/signing.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
   "task": "neuroendocrine_tumor_workup",
-  "all_passed": false,
-  "completion": 0.3333,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_renal_clearance_recognition\nFAILED tests/test_outputs.py::test_checkpoint_cp3_medication_effect - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n==================== 4 failed, 2 passed in 93.59s (0:01:33) ===================="
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

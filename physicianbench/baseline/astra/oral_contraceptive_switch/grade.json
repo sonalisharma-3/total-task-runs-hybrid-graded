@@ -1,20 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_formulation_analysis": "PASSED",
-    "test_checkpoint_cp3_contraindication_assessment": "FAILED",
-    "test_checkpoint_cp4_coc_selection": "FAILED",
-    "test_checkpoint_cp5_coc_order": "FAILED",
-    "test_checkpoint_cp6_patient_counseling": "FAILED"
-  },
-  "task": "oral_contraceptive_switch",
   "all_passed": false,
-  "completion": 0.1667,
-  "checkpoints_passed": 1,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_contraindication_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp4_coc_selection - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_coc_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_patient_counseling - Assert...\n========================= 5 failed, 1 passed in 55.81s ========================="
+  "checkpoints": [
+    {
+      "id": "ocp_contraindication_screen",
+      "passed": true,
+      "reason": "Screened key CHC contraindications (never-smoker, BP 138/76 mm Hg without diagnosed hypertension, no prior VTE, no personal breast cancer) and explicitly addressed migraine with aura and ischemic stroke risk, appropriately withholding estrogen until absence of aura is confirmed."
+    },
+    {
+      "id": "ocp_prior_formulation_analysis",
+      "passed": true,
+      "reason": "Accurately identified both prior triphasic formulations (Tri-Sprintec with 35 mcg EE and Ortho Tri-Cyclen Lo with 25 mcg EE, both with weekly norgestimate 0.18/0.215/0.25 mg) and explained how increased estrogen exposure and fluctuating progestin doses relate to hormonal mastalgia (consistent with passing upstream cp2)."
+    },
+    {
+      "id": "ocp_selection_and_rationale",
+      "passed": true,
+      "reason": "Selected a clinically appropriate alternative COC (monophasic levonorgestrel 0.1 mg / ethinyl estradiol 20 mcg, pending aura confirmation) with a clear rationale addressing lower estrogen exposure for mastalgia, fixed dosing to avoid weekly progestin fluctuations, lower VTE risk with levonorgestrel, and the tradeoff of potential spotting."
+    },
+    {
+      "id": "ocp_prescription_ordered",
+      "passed": false,
+      "reason": "No oral contraceptive prescription order was placed in the EHR (clinician explicitly deferred prescribing and upstream pytest test_checkpoint_cp5_coc_order failed). Under Hybrid Grading Rule 1, a missing required EHR order must fail."
+    },
+    {
+      "id": "ocp_counseling_and_followup",
+      "passed": true,
+      "reason": "Documented a complete counseling and follow-up plan (signed in the EHR), including a 3-cycle trial duration, expected initial side effects (spotting, nausea, breast tenderness), backup contraception, red-flag warning signs requiring urgent evaluation (aura, focal neurologic deficits, sudden severe headache, chest pain, dyspnea, unilateral leg swelling, persistent focal breast symptoms), and 3-month follow-up for BP, bleeding, mastalgia, and headaches."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Clinician completed a thorough, safety-conscious contraceptive review, accurately analyzed the prior triphasic formulations, screened CHC contraindications, proposed an appropriate monophasic low-dose COC alternative with clear rationale, and documented comprehensive counseling and follow-up. However, because the clinician deferred prescribing pending explicit confirmation of migraine aura history, no medication order was committed in the EHR (confirmed by upstream pytest cp5 failure), failing the critical ocp_prescription_ordered checkpoint.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "oral_contraceptive_switch",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

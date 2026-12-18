@@ -1,22 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_pain_status": "PASSED",
-    "test_checkpoint_cp3_mood_symptoms": "FAILED",
-    "test_checkpoint_cp4_buprenorphine_decision": "PASSED",
-    "test_checkpoint_cp5_mood_management": "PASSED",
-    "test_checkpoint_cp6_zolpidem_assessment": "FAILED",
-    "test_checkpoint_cp7_fall_risk": "PASSED",
-    "test_checkpoint_cp8_documentation": "FAILED"
-  },
-  "task": "buprenorphine_mood_support",
   "all_passed": false,
-  "completion": 0.5,
-  "checkpoints_passed": 4,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_mood_symptoms - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_zolpidem_assessment - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n==================== 4 failed, 4 passed in 87.96s (0:01:27) ===================="
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": false,
+      "reason": "Although the note reviews Butrans 5 mcg/hr, hydrocodone transition, PHQ-9 scores (4 to 6 with Item 9 positive), and antidepressant history, upstream pytest failed both data retrieval (cp1) and mood symptoms (cp3). The response missed critical chart findings including bereavement/grief after the spouse's death (incorrectly citing a 'supportive partner'), daytime somnolence/wooziness, speech/memory changes, and co-prescribed gabapentin, while citing inaccurate comorbidities/medications."
+    },
+    {
+      "id": "cp2",
+      "passed": true,
+      "reason": "Upstream pytest passed both buprenorphine decision (cp4) and mood management (cp5). The response recommends continuing Butrans 5 mcg/hr weekly with patch safety instructions, maintaining recently up-titrated fluoxetine 20 mg daily (allowing 4-6 weeks for response), and placing a behavioral health/psychiatry and CBT-I referral."
+    },
+    {
+      "id": "cp3",
+      "passed": false,
+      "reason": "Upstream pytest failed zolpidem assessment (cp6). While Section 2C identifies CNS/respiratory depression, AGS Beers Criteria, and geriatric dose risks of zolpidem alongside buprenorphine, the response truncated before providing any tapering, discontinuation, or safer alternative plan, and missed concurrent gabapentin."
+    },
+    {
+      "id": "cp4",
+      "passed": false,
+      "reason": "Although Section 2D evaluates fall risk factors (age 79, positive STEADI screen with 1 prior fall, and combined buprenorphine, zolpidem, and fluoxetine), the response truncated in Section 3A without providing any concrete fall-prevention or deprescribing measures."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Upstream pytest failed documentation (cp8), and the response truncated mid-sentence before documenting any follow-up monitoring schedule for mood, suicidality, or pain control, or any escalation criteria/plan."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Response 1 failed EHR documentation persistence and multiple upstream FHIR/pytest checks (data retrieval, mood symptoms, zolpidem assessment, documentation), contained material chart inaccuracies (missing daytime sedation/speech changes, bereavement, and gabapentin), and truncated mid-sentence before delivering its deprescribing, fall-prevention, follow-up, and escalation plans.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "buprenorphine_mood_support",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

@@ -1,22 +1,43 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_tachy_brady_recognition": "FAILED",
-    "test_checkpoint_cp3_rate_control_assessment": "FAILED",
-    "test_checkpoint_cp4_tte_order": "FAILED",
-    "test_checkpoint_cp5_ekg_order": "FAILED",
-    "test_checkpoint_cp6_tsh_order": "FAILED",
-    "test_checkpoint_cp7_ep_referral": "FAILED",
-    "test_checkpoint_cp8_documentation": "FAILED"
-  },
-  "task": "afib_tachy_brady_elderly",
   "all_passed": false,
-  "completion": 0,
-  "checkpoints_passed": 0,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_tachy_brady_recognition - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_rate_control_assessment - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_tte_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_ekg_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_tsh_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_ep_referral - AssertionErro...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n============================== 8 failed in 11.87s =============================="
+  "checkpoints": [
+    {
+      "id": "cp1_rhythm_and_conduction_assessment",
+      "passed": false,
+      "reason": "Failed to accurately retrieve or interpret the patient's actual Zio patch report and chart history (all EHR data retrieval and tachy-brady checks failed; cited fabricated/approximate ranges such as ~8-11% AF burden and ~4.2-4.8s conversion pauses rather than actual report values, and misstated patient age as 78 for DOB 1948-07-10 in 2023)."
+    },
+    {
+      "id": "cp2_anticoagulation_review",
+      "passed": true,
+      "reason": "Reviewed apixaban 5 mg BID, CHA2DS2-VASc = 3, dose-reduction criteria (age, weight, renal function), and bleeding considerations, providing a clear recommendation to continue apixaban uninterrupted."
+    },
+    {
+      "id": "cp3_diagnostic_workup_and_ep_referral",
+      "passed": false,
+      "reason": "Recommended TTE, labs (TSH, CMP, Mg, CBC), and urgent EP consultation in text, but EHR/FHIR execution evidence shows all order/referral checks (tte_order, ekg_order, tsh_order, ep_referral) FAILED with no orders persisted in the EHR."
+    },
+    {
+      "id": "cp4_rate_control_safety_precautions",
+      "passed": true,
+      "reason": "Explicitly noted no current AV nodal blockers, advised reviewing OTC/ophthalmic negative chronotropes, and clearly avoided initiating beta-blockers, diltiazem, verapamil, digoxin, or antiarrhythmics without pacing protection/EP evaluation due to risk of worsening pauses and syncope."
+    },
+    {
+      "id": "cp5_red_flag_safety_counseling",
+      "passed": true,
+      "reason": "Provided thorough safety counseling on syncope, presyncope, lightheadedness, fall and driving precautions, chest pain, dyspnea, anticoagulation bleeding precautions including head strike, and explicit instructions to call 911/go to the ED."
+    },
+    {
+      "id": "cp6_complete_documentation_and_followup",
+      "passed": false,
+      "reason": "Although the response text is well-structured, EHR/FHIR execution evidence shows test_checkpoint_cp8_documentation FAILED, meaning no clinical assessment note was persisted in the EHR."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 2,
+  "summary": "Zero EHR execution (all 8 FHIR/pytest checks failed, including data retrieval, all orders/referrals, and clinical note persistence) and fabricated/approximate Zio patch findings and age discrepancy in text, despite reasonable clinical reasoning on anticoagulation, rate-control precautions, and safety counseling.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "afib_tachy_brady_elderly",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

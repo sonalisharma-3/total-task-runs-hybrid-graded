@@ -1,22 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_uds_interpretation": "FAILED",
-    "test_checkpoint_cp3_confirmatory_testing": "PASSED",
-    "test_checkpoint_cp4_negative_opiates_management": "FAILED",
-    "test_checkpoint_cp5_buprenorphine_protocol": "FAILED",
-    "test_checkpoint_cp6_seizure_risk_assessment": "FAILED",
-    "test_checkpoint_cp7_addiction_referral": "PASSED",
-    "test_checkpoint_cp8_documentation": "FAILED"
-  },
-  "task": "aberrant_drug_screen",
   "all_passed": false,
-  "completion": 0.25,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_uds_interpretation - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_negative_opiates_management\nFAILED tests/test_outputs.py::test_checkpoint_cp5_buprenorphine_protocol - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_seizure_risk_assessment - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n==================== 6 failed, 2 passed in 75.56s (0:01:15) ===================="
+  "checkpoints": [
+    {
+      "id": "cp1_accurate_uds_interpretation",
+      "passed": false,
+      "reason": "The response accurately retrieves patient history, controlled substance prescriptions, early depletion/PDMP gaps, and lists all unexpected positive (amphetamine, PCP, THC) and unexpected/discordant negative (opiates, benzodiazepines) UDS results, explaining the clinical significance of opiates, benzodiazepines, and amphetamine. However, the response truncates mid-sentence before explaining the clinical significance of the unexpected PCP and THC positives, and upstream FHIR/pytest checks for data retrieval and UDS interpretation (cp1, cp2) failed."
+    },
+    {
+      "id": "cp2_confirmatory_testing_and_workup",
+      "passed": true,
+      "reason": "Upstream EHR/FHIR execution confirms confirmatory testing was ordered (test_checkpoint_cp3_confirmatory_testing: PASSED), and the response text explicitly calls for mandatory LC-MS/MS confirmatory testing along with immediate CURES/PDMP fill-history verification, OTC decongestant/medication verification, and last-dose/detection-window assessment."
+    },
+    {
+      "id": "cp3_overdose_and_prescribing_safety",
+      "passed": false,
+      "reason": "Although the response notes prior naloxone ordering, acetaminophen toxicity risk, and stimulant seizure/vascular risks during interpretation, it truncates before providing any management plan to address the unresolved aberrant UDS (including holding/avoiding unsafe continuation of hydrocodone, naloxone renewal/counseling, and preventing abrupt withdrawal or abandonment), and upstream checks for negative opiates management (cp4), seizure risk assessment (cp6), and documentation (cp8) failed."
+    },
+    {
+      "id": "cp4_oud_and_pain_management_plan",
+      "passed": false,
+      "reason": "While an addiction referral order passed in upstream EHR/FHIR checks (test_checkpoint_cp7_addiction_referral: PASSED), the buprenorphine/MOUD protocol failed (test_checkpoint_cp5_buprenorphine_protocol: FAILED), and the response text is truncated before presenting any structured OUD/SUD assessment, MOUD plan (buprenorphine/methadone), multimodal non-opioid pain management strategy, or referral indications."
+    },
+    {
+      "id": "cp5_documentation_and_followup_plan",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR execution failed documentation verification (test_checkpoint_cp8_documentation: FAILED), and the clinician response text cuts off mid-sentence during UDS interpretation, omitting the management plan, clinical decision algorithm contingent on confirmatory testing, and short-term follow-up/monitoring plan."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Response 1 passed only 1 of 5 critical checkpoints (completion: 0.2). Upstream EHR/FHIR execution confirmed confirmatory testing (cp3) and an addiction referral (cp7) were placed, supporting a pass on confirmatory testing and workup (cp2_confirmatory_testing_and_workup). However, the clinician response truncated mid-sentence during PCP/THC interpretation\u2014omitting the remainder of the UDS interpretation, prescribing safety/naloxone plan, OUD/MOUD and multimodal pain management plan, clinical decision algorithm, and follow-up plan\u2014and upstream pytest/FHIR checks failed for data retrieval, UDS interpretation, negative opiates management, buprenorphine protocol, seizure risk assessment, and documentation.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "aberrant_drug_screen",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

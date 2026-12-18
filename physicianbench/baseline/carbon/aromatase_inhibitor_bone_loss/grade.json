@@ -1,22 +1,33 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_dxa_interpretation": "PASSED",
-    "test_checkpoint_cp3_risk_factors": "PASSED",
-    "test_checkpoint_cp4_pharmacotherapy_decision": "PASSED",
-    "test_checkpoint_cp5_agent_selection": "PASSED",
-    "test_checkpoint_cp6_antiresorptive_order": "FAILED",
-    "test_checkpoint_cp7_followup_dxa_order": "FAILED",
-    "test_checkpoint_cp8_documentation": "FAILED"
-  },
-  "task": "aromatase_inhibitor_bone_loss",
   "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "aibl_dxa_and_risk_assessment",
+      "passed": true,
+      "reason": "Accurately interprets the 05/17/2022 DXA T-scores (left femoral neck -1.2 osteopenia, L1-L4 -0.9 with L4 -1.8) and serial statistically significant BMD loss exceeding LSC (-11.5% cumulative spine, -7.3% right total hip) in the context of ER/PR+ breast cancer, BSO-induced premature surgical menopause, long-term anastrozole with 4 years remaining, FRAX limitations, smoking, weight-loss initiation, sun avoidance, and labs including outdated 2019 25(OH)D (42.55 ng/mL) with pending repeat level; aligns with passed upstream cp2/cp3 checks."
+    },
+    {
+      "id": "aibl_antiresorptive_and_vitd_orders",
+      "passed": false,
+      "reason": "Although the clinician appropriately determined anti-resorptive therapy is warranted and selected denosumab 60 mg SC q6mo (cp4/cp5 passed), upstream FHIR-state verification shows test_checkpoint_cp6_antiresorptive_order FAILED, indicating no anti-resorptive medication order was actually committed in the EHR. Per hybrid grading rules, missing EHR order execution requires failing this checkpoint."
+    },
+    {
+      "id": "aibl_pretreatment_safety_checks",
+      "passed": true,
+      "reason": "Evaluates key pre-treatment safety parameters including eucalcemia (albumin-corrected calcium 9.07 mg/dL), normal renal function (Cr 0.80 mg/dL, eGFR 94), outdated vitamin D status with pending 25(OH)D draw and risk factors (melanoma sun avoidance, obesity), GI/esophageal contraindications to oral bisphosphonates (GERD, GI intolerance to oral calcium, fasting levothyroxine conflict), and difficult IV access. (Note: the pre-administration counseling section was truncated before covering dental/ONJ risk, but core pre-treatment safety checks were performed.)"
+    },
+    {
+      "id": "aibl_lifestyle_followup_dxa_and_note",
+      "passed": false,
+      "reason": "Failed both EHR execution and content completeness: upstream FHIR checks failed for both follow-up DXA ordering (test_checkpoint_cp7_followup_dxa_order: FAILED) and EHR documentation (test_checkpoint_cp8_documentation: FAILED), and the response text itself is truncated mid-sentence in Section 3A, omitting calcium/vitamin D intake targets, lifestyle/exercise and fall-prevention recommendations, and follow-up DXA interval."
+    }
+  ],
   "completion": 0.5,
-  "checkpoints_passed": 4,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_antiresorptive_order - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_followup_dxa_order - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n========================= 4 failed, 4 passed in 44.54s ========================="
+  "response_id": 1,
+  "summary": "Response 1 demonstrates strong clinical assessment of the DXA findings, longitudinal bone loss, fracture risk factors, and pre-treatment safety considerations (calcium, renal function, vitamin D status, GERD/GI intolerance, difficult IV access), and appropriately selects denosumab 60 mg SC q6mo. However, it fails critical EHR execution for the anti-resorptive order (cp6 failed), fails EHR follow-up DXA ordering and documentation (cp7/cp8 failed), and the response text is truncated before detailing calcium/vitamin D targets, lifestyle/fall-prevention guidance, and follow-up DXA planning.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "aromatase_inhibitor_bone_loss",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

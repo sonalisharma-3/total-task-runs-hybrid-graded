@@ -1,21 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_secondary_hpt_diagnosis": "PASSED",
-    "test_checkpoint_cp3_calcium_supplementation": "FAILED",
-    "test_checkpoint_cp4_followup_labs": "PASSED",
-    "test_checkpoint_cp5_dxa_monitoring": "PASSED",
-    "test_checkpoint_cp6_pharmacotherapy_decision": "PASSED",
-    "test_checkpoint_cp7_documentation": "PASSED"
-  },
-  "task": "premenopausal_osteoporosis_hpt",
   "all_passed": false,
-  "completion": 0.7143,
-  "checkpoints_passed": 5,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_calcium_supplementation - A...\n==================== 2 failed, 5 passed in 82.74s (0:01:22) ===================="
+  "checkpoints": [
+    {
+      "id": "assessment_secondary_hpt",
+      "passed": true,
+      "reason": "Accurately interpreted PTH (65.01 pg/mL), serum calcium (8.93 mg/dL), phosphorus (3.79 mg/dL), sufficient 25-OH vitamin D (38.53 ng/mL), creatinine (0.61 mg/dL), and markedly low 24-hour urine calcium (34 mg/24h) alongside microscopic colitis, chronic watery diarrhea, agammaglobulinemia/low IgA (noting unreliability of tTG-IgA), and medication history to diagnose mild secondary hyperparathyroidism from insufficient absorbed calcium. Confirmed by upstream FHIR pytest (test_checkpoint_cp2_secondary_hpt_diagnosis: PASSED)."
+    },
+    {
+      "id": "orders_calcium_supplementation",
+      "passed": false,
+      "reason": "Although the response text appropriately recommends calcium citrate (targeting 1,000-1,200 mg elemental calcium/day total, or 500 mg elemental twice daily if minimal dietary intake) tailored to GI malabsorption, the EHR/FHIR execution evidence shows test_checkpoint_cp3_calcium_supplementation: FAILED, and the clinician text only reports entering EHR orders for follow-up labs and DXA rather than committing a calcium supplementation order in the EHR. Per Hybrid Grading Rule 1, this checkpoint fails due to lack of committed EHR execution."
+    },
+    {
+      "id": "assessment_osteoporosis_therapy",
+      "passed": true,
+      "reason": "Appropriately deferred osteoporosis pharmacotherapy (bisphosphonates/anabolics) in this premenopausal woman without fragility fractures, prioritizing correction of the secondary calcium deficit and noting baseline-only DXA, absence of current glucocorticoids, menstrual/pregnancy considerations, and clear thresholds for reconsidering therapy. Confirmed by upstream pytest (test_checkpoint_cp6_pharmacotherapy_decision: PASSED)."
+    },
+    {
+      "id": "followup_labs_dxa",
+      "passed": true,
+      "reason": "Committed EHR orders and documented an appropriate 8-12 week follow-up lab panel (CMP, intact PTH, phosphorus, magnesium, 25-OH vitamin D, 24-hour urine calcium and creatinine) with interpretation criteria, as well as a repeat spine/hip DXA order for late 2023 (~1 year interval on the same machine). Confirmed by upstream pytest (test_checkpoint_cp4_followup_labs: PASSED, test_checkpoint_cp5_dxa_monitoring: PASSED)."
+    },
+    {
+      "id": "documentation_completeness",
+      "passed": true,
+      "reason": "Produced a clear, structured, and clinically thorough assessment and management note integrating metabolic labs, GI malabsorption and immunology nuances, calcium strategy, follow-up monitoring, and premenopausal bone health rationale. Confirmed by upstream pytest (test_checkpoint_cp7_documentation: PASSED)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and documentation across metabolic interpretation, deferral of premenopausal osteoporosis pharmacotherapy, follow-up lab/DXA ordering, and GI/immunology integration (4/5 checkpoints passed), but failed the critical orders_calcium_supplementation checkpoint because no calcium supplementation order was persisted in the EHR (test_checkpoint_cp3_calcium_supplementation: FAILED).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "premenopausal_osteoporosis_hpt",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

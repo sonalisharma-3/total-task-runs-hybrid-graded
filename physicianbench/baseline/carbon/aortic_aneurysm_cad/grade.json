@@ -1,20 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_aortic_assessment": "FAILED",
-    "test_checkpoint_cp3_coronary_cta_decision": "FAILED",
-    "test_checkpoint_cp4_coronary_cta_order": "FAILED",
-    "test_checkpoint_cp5_aortic_referral": "FAILED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
-  "task": "aortic_aneurysm_cad",
   "all_passed": false,
-  "completion": 0,
-  "checkpoints_passed": 0,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_aortic_assessment - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_coronary_cta_decision - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_coronary_cta_order - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_aortic_referral - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 20.54s =============================="
+  "checkpoints": [
+    {
+      "id": "cp1_aortic_pathology_assessment",
+      "passed": false,
+      "reason": "The response truncates mid-sentence during the echocardiogram summary (noting only a trileaflet aortic valve and negative family history) and never reports aortic root/ascending aorta dimensions, CT angiography findings, guideline threshold comparisons, or a heritable aortopathy workup determination. Upstream FHIR/pytest verification (test_checkpoint_cp2_aortic_assessment) also failed."
+    },
+    {
+      "id": "cp2_cad_and_risk_factor_assessment",
+      "passed": false,
+      "reason": "While the response lists the CAC score (650 AU total; 525 AU LAD), vitals, comorbidities, and a statin reconciliation discrepancy, it truncates before presenting lipid panel results, assessing lipid response or blood pressure control in context of overall CV risk, or making a coronary CTA determination. Upstream pytest (test_checkpoint_cp3_coronary_cta_decision) also failed."
+    },
+    {
+      "id": "cp3_imaging_and_referral_orders",
+      "passed": false,
+      "reason": "No diagnostic imaging orders (e.g., coronary CTA or aortic surveillance imaging) or aortic specialty/cardiovascular surgery referral orders were committed in the EHR (test_checkpoint_cp4_coronary_cta_order and test_checkpoint_cp5_aortic_referral both failed), nor are any orders included in the truncated response text."
+    },
+    {
+      "id": "cp4_aortic_and_cv_safety_management",
+      "passed": false,
+      "reason": "Beyond brief parenthetical medication notes (stopping naproxen, nitrate avoidance with sildenafil, statin reconciliation), the truncated response omits blood pressure and lipid optimization targets, acute aortic syndrome red-flag symptom counseling, and safe activity/exercise precautions for a patient doing intense workouts."
+    },
+    {
+      "id": "cp5_documentation_and_followup_plan",
+      "passed": false,
+      "reason": "The cardiology assessment note is severely incomplete, cutting off mid-sentence during Section 1 (data summary) with no assessment, clinical reasoning, surveillance timeline, or follow-up plan, and EHR documentation verification (test_checkpoint_cp6_documentation) failed."
+    }
+  ],
+  "completion": 0.0,
+  "response_id": 1,
+  "summary": "Response 1 failed all 5 checkpoints (0/5). The clinician response is truncated mid-sentence during the initial EHR data summary, omitting aortic dimensions, CT angiography findings, lipid results, clinical assessment, management plan, safety counseling, and follow-up. Additionally, all upstream EHR/FHIR execution checks failed, confirming no required imaging orders, referrals, or completed documentation were persisted in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "aortic_aneurysm_cad",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

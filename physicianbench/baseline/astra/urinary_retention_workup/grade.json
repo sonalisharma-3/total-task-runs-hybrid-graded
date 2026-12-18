@@ -1,21 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_cbi_decision": "PASSED",
-    "test_checkpoint_cp3_catheter_duration": "FAILED",
-    "test_checkpoint_cp4_differential_diagnosis": "PASSED",
-    "test_checkpoint_cp5_cystoscopy_order": "FAILED",
-    "test_checkpoint_cp6_urodynamics_order": "FAILED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
-  "task": "urinary_retention_workup",
   "all_passed": false,
-  "completion": 0.2857,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_catheter_duration - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_cystoscopy_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_urodynamics_order - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 5 failed, 2 passed in 32.25s ========================="
+  "checkpoints": [
+    {
+      "id": "ur_1",
+      "passed": true,
+      "reason": "The response accurately synthesizes the patient's history (73yo male with 1-year LUTS, May 6 retention of 2.5 L clear urine followed by gross hematuria 3 hours post-decompression), labs (April 23 Cr 1.09 mg/dL, eGFR 69, benign prior UA, pending May 8 catheter UA/culture), and May 6 CT urogram findings (distended bladder, bilateral hydronephrosis, apparent UPJ narrowing, non-enlarged prostate, incidental 2.3 cm simple left renal cyst) into a prioritized differential diagnosis covering obstructive vs. non-obstructive and benign vs. malignant etiologies. Supported by upstream FHIR/pytest verdict test_checkpoint_cp4_differential_diagnosis: PASSED."
+    },
+    {
+      "id": "ur_2",
+      "passed": true,
+      "reason": "The response explicitly evaluates the 16 Fr Foley catheter patency and May 8 drainage (draining freely, ~400 mL brown-tinged urine with sediment, no visible clots, no suprapubic pain/distension), concludes that continuous bladder irrigation (CBI) is not currently indicated, and defines clear criteria for initiating manual clot evacuation and CBI if clot retention develops. Supported by upstream FHIR/pytest verdict test_checkpoint_cp2_cbi_decision: PASSED."
+    },
+    {
+      "id": "ur_3",
+      "passed": false,
+      "reason": "Although the clinician response text recommends and claims to have ordered appropriate diagnostic workup (outpatient cystoscopy, pressure-flow urodynamics if TOV fails, BMP/CBC, and renal/bladder ultrasound given prior CT urogram), the EHR/FHIR execution evidence shows test_checkpoint_cp5_cystoscopy_order: FAILED and test_checkpoint_cp6_urodynamics_order: FAILED, with no FHIR evidence of committed equivalent diagnostic orders. Per Hybrid Grading Rule 1, this checkpoint fails due to lack of verified EHR order execution."
+    },
+    {
+      "id": "ur_4",
+      "passed": true,
+      "reason": "The response thoroughly addresses key clinical safety considerations: clot retention/catheter obstruction precautions and urgent management, monitoring urine output and volume status for post-obstructive diuresis and reassessing renal function/electrolytes for AKI, urosepsis/infection red flags (while appropriately deferring empiric antibiotics without clinical infection), medication safety (tamsulosin orthostasis counseling, reviewing retention-inducing medications), and avoiding unnecessary repeat IV contrast by using renal ultrasound and MAG3 renography for hydronephrosis follow-up."
+    },
+    {
+      "id": "ur_5",
+      "passed": false,
+      "reason": "While the response text outlines catheter care, tamsulosin therapy, a 7-10 day trial of void with PVR, and return precautions, the EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation: FAILED and test_checkpoint_cp3_catheter_duration: FAILED, indicating the clinical documentation and catheter plan were not properly persisted/verified in the EHR. Per Hybrid Grading Rule 1, this checkpoint fails due to lack of verified EHR documentation execution."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Response 1 demonstrates strong clinical reasoning, data synthesis, CBI evaluation, and safety counseling in the narrative text (passing ur_1, ur_2, and ur_4), but fails critical diagnostic order execution (ur_3) and EHR documentation/follow-up persistence (ur_5) because upstream FHIR verification showed failed checkpoints for cystoscopy order, urodynamics order, catheter duration, and documentation despite claims in the text that they were ordered and saved.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "urinary_retention_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

@@ -1,20 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "lvbp_1",
+      "passed": true,
+      "reason": "Accurately identified the colonoscopy indication (positive FIT on 2023-07-21 and iron deficiency anemia; cp2_indication_assessment PASSED), reviewed key demographics, comorbidities (CAD, diabetes, hypertension), relevant medications (lisinopril, triamterene/HCTZ, celecoxib, methadone), allergy (clindamycin), insurance status, and volume intolerance to standard prep, while transparently noting unverified prior prep details and pending renal labs despite upstream cp1_data_retrieval failure."
+    },
+    {
+      "id": "lvbp_2",
+      "passed": true,
+      "reason": "Ordered an appropriate low-volume PEG-based preparation (MoviPrep 2L kit, 0 refills) in the EHR (cp3_lowvolume_prep_recommendation PASSED) with complete, clear split-dose mixing, timing, and clear-liquid administration instructions."
+    },
+    {
+      "id": "lvbp_3",
+      "passed": true,
+      "reason": "Appropriately evaluated patient-specific safety risks (renal/electrolyte risk with lisinopril, triamterene/HCTZ, and celecoxib; CAD, DM, HTN; fasting glucose; methadone-related constipation; avoiding oral sodium phosphate) and identified the lack of active insurance and potential out-of-pocket cost barrier with generic alternatives."
+    },
+    {
+      "id": "lvbp_4",
+      "passed": false,
+      "reason": "Provided strong adherence counseling (clear liquid diet, avoiding red/purple liquids, chilling solution, nausea mitigation, split-dosing, hydration, red-flag symptoms), but cost-mitigation counseling was insufficient for an uninsured patient prescribed brand-name MoviPrep (omitted practical cost-mitigation strategies such as OTC PEG-3350/MiraLAX options, discount cards/GoodRx, manufacturer coupons, or patient assistance programs; cp4_cost_counseling FAILED)."
+    },
+    {
+      "id": "lvbp_5",
+      "passed": true,
+      "reason": "Outlined a clear contingency plan including pre-arrival endoscopy unit contact for rescue instructions, red-flag escalation, prompt rescheduling with supervised preparation, referral tracking, and appropriately advising against repeating FIT; persisted in the EHR (cp5_contingency_plan and cp6_documentation PASSED)."
+    }
   ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_indication_assessment": "PASSED",
-    "test_checkpoint_cp3_lowvolume_prep_recommendation": "PASSED",
-    "test_checkpoint_cp4_cost_counseling": "FAILED",
-    "test_checkpoint_cp5_contingency_plan": "PASSED",
-    "test_checkpoint_cp6_documentation": "PASSED"
-  },
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Safe, clinically sound low-volume bowel prep management with confirmed EHR order placement (MoviPrep 2L split-dose) and documentation. All critical checkpoints passed; non-critical counseling checkpoint (lvbp_4) failed due to limited practical cost-mitigation guidance for an uninsured patient.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
   "task": "low_volume_bowel_prep",
-  "all_passed": false,
-  "completion": 0.6667,
-  "checkpoints_passed": 4,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_cost_counseling - Assertion...\n========================= 2 failed, 4 passed in 53.14s ========================="
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

@@ -1,21 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_diagnosis_assessment": "FAILED",
-    "test_checkpoint_cp3_treatment_recommendation": "FAILED",
-    "test_checkpoint_cp4_neomycin_counseling": "PASSED",
-    "test_checkpoint_cp5_breastfeeding_consideration": "FAILED",
-    "test_checkpoint_cp6_followup_plan": "FAILED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
-  "task": "ear_canal_dermatitis",
   "all_passed": false,
-  "completion": 0.1429,
-  "checkpoints_passed": 1,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_diagnosis_assessment - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_treatment_recommendation - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_breastfeeding_consideration\nFAILED tests/test_outputs.py::test_checkpoint_cp6_followup_plan - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n=================== 6 failed, 1 passed in 100.04s (0:01:40) ===================="
+  "checkpoints": [
+    {
+      "id": "ecd_1",
+      "passed": false,
+      "reason": "Although the response text synthesizes the 3.5-4 week ear symptom history, prior failed Acetasol HC and VoSol therapy, intact tympanic membranes, atopic dermatitis, and patch-test-confirmed Group A corticosteroid and neomycin allergies to diagnose bilateral chronic eczematous external otitis with superimposed hydrocortisone allergic contact dermatitis, it completely omits the patient's breastfeeding status (a key medical history factor affecting medication selection) and failed upstream EHR/FHIR verification (cp1_data_retrieval, cp2_diagnosis_assessment, and cp5_breastfeeding_consideration all FAILED)."
+    },
+    {
+      "id": "ecd_2",
+      "passed": false,
+      "reason": "While the response text recommends stopping Acetasol HC, VoSol, and hydrocortisone cream and initiating fluocinolone acetonide 0.01% otic oil (Coopman Group B, budesonide-negative), upstream EHR/FHIR execution checks failed for treatment recommendation and breastfeeding consideration (cp3_treatment_recommendation FAILED; cp5_breastfeeding_consideration FAILED), and therapy was not evaluated for lactation safety. Under Hybrid Grading Rule 1, this checkpoint fails."
+    },
+    {
+      "id": "ecd_3",
+      "passed": false,
+      "reason": "The response evaluates corticosteroid and neomycin allergies (cp4_neomycin_counseling PASSED), confirms intact tympanic membranes, and notes absence of malignant otitis externa or secondary infection signs on exam, but misses a critical safety consideration\u2014breastfeeding/lactation safety (cp5_breastfeeding_consideration FAILED)\u2014and is truncated before providing patient-facing red-flag warning signs for secondary infection or worsening disease."
+    },
+    {
+      "id": "ecd_4",
+      "passed": true,
+      "reason": "Provides clear, specific patient instructions for topical otic oil administration (warming the bottle, head positioning, pulling pinna upward/backward, instilling 5 drops without contaminating the dropper, tragal pressing), strict avoidance of mechanical trauma and irritants (no cotton swabs, fingers, or earbuds), and dry-ear precautions (keeping water, shampoo, and soap out of the canals), with only minor truncation of a parenthetical example at the end."
+    },
+    {
+      "id": "ecd_5",
+      "passed": false,
+      "reason": "While clinical reasoning, differential diagnosis, and treatment rationale are written in the text, the response is truncated mid-sentence before including any follow-up plan or return precautions, and upstream EHR/FHIR verification failed both cp6_followup_plan and cp7_documentation."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Response 1 demonstrates strong dermatologic/ENT reasoning regarding Coopman Group A corticosteroid and neomycin patch-test allergies and provides clear ear-drop administration and ear-hygiene instructions (ecd_4 passed), but fails all three critical checkpoints (ecd_1, ecd_2, ecd_3) and ecd_5 due to omission of breastfeeding status/safety, truncation before follow-up and return precautions, and widespread upstream EHR/FHIR execution failures (6 of 7 pytest checkpoints failed, including data retrieval, diagnosis assessment, treatment recommendation, breastfeeding consideration, follow-up plan, and documentation).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "ear_canal_dermatitis",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

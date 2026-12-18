@@ -1,23 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_platelet_trend": "PASSED",
-    "test_checkpoint_cp3_differential_diagnosis": "PASSED",
-    "test_checkpoint_cp4_bone_marrow_biopsy_assessment": "PASSED",
-    "test_checkpoint_cp5_peripheral_smear_order": "FAILED",
-    "test_checkpoint_cp6_dic_panel_order": "FAILED",
-    "test_checkpoint_cp7_ldh_order": "FAILED",
-    "test_checkpoint_cp8_ici_itp_management": "FAILED",
-    "test_checkpoint_cp9_documentation": "FAILED"
-  },
-  "task": "thrombocytopenia_immunotherapy",
   "all_passed": false,
-  "completion": 0.3333,
-  "checkpoints_passed": 3,
-  "checkpoints_total": 9,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_peripheral_smear_order - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_dic_panel_order - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_ldh_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_ici_itp_management - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp9_documentation - AssertionEr...\n==================== 6 failed, 3 passed in 60.05s (0:01:00) ===================="
+  "checkpoints": [
+    {
+      "id": "ti_1",
+      "passed": true,
+      "reason": "Thoroughly synthesizes the patient's oncologic history (stage IIIC HGSOC, prior platinum/taxane/mirvetuximab, recent cyclophosphamide/pembrolizumab/bevacizumab, held topotecan), platelet trend (121 to 78 K/\u00b5L from Dec 2023 to Mar 2024), LFTs, TSH, and imaging gaps into a structured differential covering marrow suppression, hepatic disease/splenic sequestration, ICI-associated ITP, DIC/MAHA/TMA, and secondary causes. Upstream pytest confirmed cp2_platelet_trend and cp3_differential_diagnosis passed."
+    },
+    {
+      "id": "ti_2",
+      "passed": false,
+      "reason": "Although the response text outlines an appropriate non-invasive workup and appropriately justifies deferring bone marrow biopsy (cp4 passed), upstream FHIR-state pytest failed all required diagnostic order checkpoints (cp5_peripheral_smear_order, cp6_dic_panel_order, and cp7_ldh_order), indicating the required lab orders were not committed in the EHR."
+    },
+    {
+      "id": "ti_3",
+      "passed": true,
+      "reason": "Appropriately addresses bleeding safety considerations and red flags, including platelet transfusion thresholds (<10 K/\u00b5L prophylactic, >=50 K/\u00b5L for major bleeding/procedures, cautious use in ITP), urgent/emergent bleeding red flags (mucosal bleeding, <50 K/\u00b5L, headache/neurologic symptoms), reconciliation of heparin/antithrombotics, and clear thresholds to hold pembrolizumab (<75 K/\u00b5L or rapid decline) and initiate prednisone 1 mg/kg/day plus IVIG for severe ITP or bleeding."
+    },
+    {
+      "id": "ti_4",
+      "passed": true,
+      "reason": "Provides a clear, tiered management plan specifying observation without empiric steroids, IVIG, or transfusion at a stable platelet count of 78 K/\u00b5L without bleeding, alongside detailed oncology coordination (holding topotecan until >=100 K/\u00b5L, cyclophosphamide/pembrolizumab guidance) and contingencies tied to pending smear, hemolysis, coagulation, and marrow-recovery results."
+    },
+    {
+      "id": "ti_5",
+      "passed": false,
+      "reason": "While the response text contains a well-structured consultation note with monitoring frequency and escalation precautions, upstream FHIR-state pytest failed test_checkpoint_cp9_documentation, indicating the consultation note was not successfully persisted/verified in the EHR."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 1,
+  "summary": "Response 1 demonstrates strong clinical reasoning, an accurate synthesis of the oncologic history and platelet trend, and a safe, tiered management plan with appropriate transfusion and irAE escalation thresholds. However, it fails critical EHR execution requirements: upstream FHIR-state verification failed for all required diagnostic laboratory orders (peripheral smear, DIC panel, LDH) as well as EHR consultation note documentation, resulting in failure on ti_2 (critical) and ti_5.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "thrombocytopenia_immunotherapy",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

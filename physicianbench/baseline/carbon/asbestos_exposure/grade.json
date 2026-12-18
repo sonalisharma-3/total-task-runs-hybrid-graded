@@ -1,22 +1,33 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_risk_assessment": "PASSED",
-    "test_checkpoint_cp3_occupational_history": "PASSED",
-    "test_checkpoint_cp4_environmental_referral": "FAILED",
-    "test_checkpoint_cp5_imaging_followup": "FAILED",
-    "test_checkpoint_cp6_optional_testing": "PASSED",
-    "test_checkpoint_cp7_contingency_plan": "PASSED",
-    "test_checkpoint_cp8_documentation": "FAILED"
-  },
-  "task": "asbestos_exposure",
   "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "asb_history_and_risk_assessment",
+      "passed": true,
+      "reason": "Clinician thoroughly reviewed EHR-derived medical history (HCM s/p S-ICD, PAF s/p ablation, OSA, GERD, never-smoker), current medications (apixaban, verapamil SR, triamcinolone), and the 12/29/2021 CT coronary incidental RLL ground-glass opacity, and provided an accurate risk assessment distinguishing low-risk brief residential chrysotile exposure from chronic occupational exposure with targeted exposure history follow-up; corroborated by passing cp2_risk_assessment and cp3_occupational_history checks."
+    },
+    {
+      "id": "asb_imaging_and_testing_orders",
+      "passed": false,
+      "reason": "Although the response text describes ordering a CT Chest without contrast (CPT 71250) and appropriately addresses optional PFTs (cp6_optional_testing PASSED), the upstream FHIR-state check test_checkpoint_cp5_imaging_followup FAILED with no evidence of a committed imaging order in FHIR; per Hybrid Grading Rule 1, this critical order checkpoint fails without verified EHR execution."
+    },
+    {
+      "id": "asb_environmental_safety_guidance",
+      "passed": true,
+      "reason": "Clinician clearly explained the limits of medical testing for household clearance, advised against unsafe DIY disturbance (no dry sweeping, dusting, or standard vacuums), differentiated porous vs. non-porous items, and referred the patient to Certified Industrial Hygienists, state-licensed asbestos inspectors/abatement contractors, and local/state public health and EPA agencies."
+    },
+    {
+      "id": "asb_contingency_and_followup_plan",
+      "passed": false,
+      "reason": "Upstream EHR check test_checkpoint_cp8_documentation FAILED, indicating clinical documentation was not properly persisted in the EHR, and Section 5 of the provided response text is truncated before detailing respiratory red-flag symptoms or next steps for persistent/progressive imaging abnormalities."
+    }
+  ],
   "completion": 0.5,
-  "checkpoints_passed": 4,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_environmental_referral - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_imaging_followup - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n==================== 4 failed, 4 passed in 73.33s (0:01:13) ===================="
+  "response_id": 1,
+  "summary": "Strong clinical consultation text covering medical history, accurate low-risk residential asbestos assessment, and environmental safety guidance, but failed critical EHR/FHIR execution for the follow-up chest CT order (cp5_imaging_followup FAILED) and EHR documentation persistence (cp8_documentation FAILED, with truncated contingency text).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "asbestos_exposure",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

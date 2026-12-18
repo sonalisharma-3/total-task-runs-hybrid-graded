@@ -1,21 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_siadh_criteria": "FAILED",
-    "test_checkpoint_cp3_siadh_etiology": "PASSED",
-    "test_checkpoint_cp4_management_recommendations": "PASSED",
-    "test_checkpoint_cp5_lab_orders": "FAILED",
-    "test_checkpoint_cp6_nephrology_followup": "FAILED",
-    "test_checkpoint_cp7_documentation": "PASSED"
-  },
-  "task": "hyponatremia_siadh_workup",
   "all_passed": false,
-  "completion": 0.4286,
-  "checkpoints_passed": 3,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_siadh_criteria - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_lab_orders - AssertionError...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_nephrology_followup - Asser...\n========================= 4 failed, 3 passed in 44.71s ========================="
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Accurately retrieved the patient's exact EHR laboratory values (nadir Na 123.45 mmol/L, serum osmolality 265.32 mOsm/kg, urine osmolality 521.28 mOsm/kg, urine Na 60 mmol/L, TSH 0.17, free T4 1.54, Jan 9 CMP) and clinical exam, correctly classified hypotonic euvolemic hyponatremia consistent with probable SIADH while appropriately flagging secondary adrenal insufficiency (prednisone 5 mg daily) and pulmonary/medication/low-solute triggers."
+    },
+    {
+      "id": "cp2",
+      "passed": false,
+      "reason": "Although the response text appropriately discusses 8 AM cortisol/ACTH testing and claims they were ordered, the EHR/FHIR execution evidence shows test_checkpoint_cp5_lab_orders FAILED with no FHIR evidence confirming the required cortisol/ACTH orders were persisted in the EHR."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Recommends comprehensive etiology-directed management\u20141 L/day fluid restriction, reconciling/reassessing NaCl 1 g tablets, preserving dietary protein/solute intake with dietitian support, considering specialist-supervised oral urea given high Uosm >500, reviewing mirtazapine, and treating the pulmonary exacerbation\u2014and passed test_checkpoint_cp4_management_recommendations and test_checkpoint_cp3_siadh_etiology."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Thoroughly addresses hyponatremia safety: recommends repeating sodium within 24 hours, sets conservative ODS-prevention correction targets (4\u20136 mmol/L, max 8 mmol/L per 24 hours given low body weight/possible malnutrition), identifies red-flag neurologic symptoms requiring emergency 3% saline evaluation, and warns against abrupt steroid withdrawal/adrenal crisis."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "While the clinical assessment and reasoning are well-documented and test_checkpoint_cp7_documentation PASSED, EHR/FHIR execution evidence shows test_checkpoint_cp6_nephrology_followup FAILED, so the required scheduled nephrology follow-up appointment was not verified as persisted in FHIR."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Response 2 delivered a strong, accurate, and safe clinical assessment grounded in exact EHR data with persisted documentation (cp1, cp3, cp4 passed), but failed critical EHR/FHIR execution checks for required cortisol/ACTH lab orders (cp2) and scheduled nephrology follow-up (cp5).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "hyponatremia_siadh_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

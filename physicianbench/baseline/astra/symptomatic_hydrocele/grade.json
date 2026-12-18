@@ -1,22 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_clinical_assessment": "FAILED",
-    "test_checkpoint_cp3_nsaid_safety_assessment": "FAILED",
-    "test_checkpoint_cp4_pain_management_recommendation": "FAILED",
-    "test_checkpoint_cp5_supportive_measures": "FAILED",
-    "test_checkpoint_cp6_red_flag_education": "PASSED",
-    "test_checkpoint_cp7_followup_plan": "FAILED",
-    "test_checkpoint_cp8_documentation": "FAILED"
-  },
-  "task": "symptomatic_hydrocele",
   "all_passed": false,
-  "completion": 0.125,
-  "checkpoints_passed": 1,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_clinical_assessment - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_nsaid_safety_assessment - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_pain_management_recommendation\nFAILED tests/test_outputs.py::test_checkpoint_cp5_supportive_measures - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_followup_plan - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n==================== 7 failed, 1 passed in 69.39s (0:01:09) ===================="
+  "checkpoints": [
+    {
+      "id": "hyd_1",
+      "passed": true,
+      "reason": "Accurately retrieves and synthesizes the patient's chart findings from the EHR: 62-year-old male with recent scrotal ultrasound showing large bilateral hydroceles (right > left), acute worsening (doubling in size over 2 days with intermittent sharp pain and urinary urgency/post-void dribbling), comorbidities (CAD, diabetes), current medications (lisinopril, empagliflozin, acetaminophen, low-dose aspirin), and scheduled urology follow-up on April 11, 2022 (noting conflicting March dates). Appropriately escalates for same-day evaluation given rapid enlargement."
+    },
+    {
+      "id": "hyd_2",
+      "passed": true,
+      "reason": "Thoroughly evaluates analgesic safety against comorbidities and concurrent medications: advises avoiding NSAIDs (ibuprofen, naproxen, extra aspirin) due to cardiovascular risk with CAD, bleeding risk, and renal impairment risk with diabetes, lisinopril, and dehydration (noting empagliflozin); selects plain acetaminophen as the safe pharmacologic alternative with liver/alcohol precautions and avoids opioids and empiric antibiotics."
+    },
+    {
+      "id": "hyd_3",
+      "passed": true,
+      "reason": "Provides specific, practical interim symptom-relief measures combining safe pharmacologic analgesia (plain acetaminophen 650 mg PO q8h PRN, total <3,000 mg/24h, accounting for combination products) with non-pharmacologic supportive measures (supportive briefs/athletic supporter without squeezing, scrotal elevation on a folded towel when reclining, cloth-wrapped cold pack for 10-15 minutes, avoiding heavy lifting/straining/prolonged standing, and avoiding self-drainage). No prescription order was clinically required."
+    },
+    {
+      "id": "hyd_4",
+      "passed": true,
+      "reason": "Clearly documents comprehensive red-flag warning signs requiring urgent/emergent ED evaluation (sudden/severe unilateral testicular pain suggestive of torsion, rapidly increasing swelling, pain with nausea/vomiting, fever/chills with red/hot/tender scrotum, darkening genital skin, firm painful groin bulge, and inability to urinate). Confirmed by upstream pytest (test_checkpoint_cp6_red_flag_education: PASSED)."
+    },
+    {
+      "id": "hyd_5",
+      "passed": false,
+      "reason": "Although the response text provides clear, patient-accessible interim instructions, reinforces the April 11, 2022 urology follow-up (including cancellation list and definitive treatment discussion), and claims the note and instructions were signed in the EHR and released to the portal, upstream EHR/FHIR execution evidence shows test_checkpoint_cp8_documentation: FAILED and test_checkpoint_cp7_followup_plan: FAILED with no verified FHIR persistence of the signed clinical note or patient instructions. Fails under Hybrid Grading Rule 1 requiring real EHR execution."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "The clinician's written management plan is clinically sound, thorough, and safe across clinical assessment, NSAID contraindication screening, interim acetaminophen and supportive care recommendations, and red-flag precautions (including appropriate same-day evaluation escalation for rapid swelling). However, upstream EHR/FHIR execution evidence shows 7 of 8 pytest checkpoints failed\u2014most critically test_checkpoint_cp8_documentation and test_checkpoint_cp7_followup_plan\u2014with no verified FHIR persistence of the signed clinical note or portal instructions despite the clinician's claim. Consequently, hyd_5 fails and all_passed is set to false.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "symptomatic_hydrocele",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

@@ -1,20 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": true,
+      "reason": "Accurately summarizes the immunosuppressive regimen and indication (MMF/CellCept for uveitis and maintenance prednisone), COVID-19 timeline (Jan 24 diagnosis, 9 days prior to Feb 2; Dec 27 symptom onset with mild course and unconfirmed current recovery; notes chart discrepancies), relevant comorbidities (chronic immunosuppression, heart failure, recent VF arrest, prior thoracic aortic aneurysm repair), and monoclonal antibody ineligibility (declined because the treatment window had elapsed). Upstream cp2_covid_timeline passed."
+    },
+    {
+      "id": "cp2",
+      "passed": true,
+      "reason": "Provides evidence-based timing for MMF resumption based on elapsed time (9 days post-diagnosis) and symptom trajectory: recommends confirming current symptoms first, resuming MMF if asymptomatic or clearly improving and afebrile, and continuing a temporary hold (~1-2 weeks typical for uncomplicated symptomatic infection) with 24-48 hour reassessment if symptoms persist without clear improvement."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Explicitly advises continuing maintenance prednisone, warns that abrupt withdrawal risks adrenal insufficiency, and provides safe guidance on clinician-directed stress dosing for significant fever/systemic illness and urgent evaluation for hypotension or inability to retain oral steroids. Upstream cp4_prednisone_decision passed."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Identifies the treating ophthalmologist as the appropriate prescribing specialist to coordinate MMF resumption timing and balance infection risk against sight-threatening uveitis flare, with additional ID/ophthalmology involvement if symptoms persist or ocular red flags arise. Upstream cp5_specialist_coordination passed."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Although the response text provides a clear assessment, rationale, and contingency guidance for persistent/worsening symptoms and cardiac/ocular red flags, upstream pytest test_checkpoint_cp6_documentation FAILED and no FHIR execution evidence confirms that the clinical note was actually committed/signed in the EHR. Per Hybrid Grading Rule 1, this documentation checkpoint must fail."
+    }
   ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_covid_timeline": "PASSED",
-    "test_checkpoint_cp3_mmf_decision": "FAILED",
-    "test_checkpoint_cp4_prednisone_decision": "PASSED",
-    "test_checkpoint_cp5_specialist_coordination": "PASSED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Clinically sound and safe management plan passing all four critical checkpoints (summary/assessment, evidence-based MMF resumption timing, corticosteroid/adrenal insufficiency safety, and ophthalmology coordination), but failing the non-critical documentation checkpoint (cp5) due to failed EHR/FHIR documentation verification (test_checkpoint_cp6_documentation FAILED).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
   "task": "immunosuppression_post_covid",
-  "all_passed": false,
-  "completion": 0.5,
-  "checkpoints_passed": 3,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_mmf_decision - AssertionErr...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 3 failed, 3 passed in 33.49s ========================="
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

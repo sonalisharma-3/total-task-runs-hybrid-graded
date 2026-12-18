@@ -1,22 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_current_regimen": "PASSED",
-    "test_checkpoint_cp3_bp_interpretation": "PASSED",
-    "test_checkpoint_cp4_taper_schedule": "PASSED",
-    "test_checkpoint_cp5_adjunct_medications": "PASSED",
-    "test_checkpoint_cp6_contingency_plan": "PASSED",
-    "test_checkpoint_cp7_documentation": "PASSED",
-    "test_checkpoint_cp8_naltrexone_interaction": "FAILED"
-  },
-  "task": "methadone_taper",
   "all_passed": false,
-  "completion": 0.75,
-  "checkpoints_passed": 6,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_naltrexone_interaction - As...\n==================== 2 failed, 6 passed in 67.31s (0:01:07) ===================="
+  "checkpoints": [
+    {
+      "id": "mt_1",
+      "passed": true,
+      "reason": "Accurately reviewed the patient's methadone regimen (5 mg once daily per Nov 19 history vs 5 mg q12h PRN prescription, prolonged use with prior taper attempts; cp2 PASSED), relevant comorbidities (thoracic outlet syndrome, neck/low-back pain, post-COVID symptoms, depression/anxiety/insomnia, vertigo, osteopenia, 4 falls, eGFR 57), vital signs (seated BP 98/56, HR 67, prior BPs 101/59 and 109/58; cp3 PASSED), and key concurrent medications (duloxetine, levothyroxine), though naltrexone was missed (evaluated under mt_4)."
+    },
+    {
+      "id": "mt_2",
+      "passed": true,
+      "reason": "Designed a gradual, individualized methadone taper schedule maintaining once-daily dosing (after confirming actual daily intake), starting with alternating 5 mg/3.75 mg for >=4 weeks, then 3.75 mg daily for >=4 weeks, followed by 0.25 mg decrements every >=4 weeks to account for methadone's long half-life, with practical formulation guidance for travel (cp4 PASSED; documented in EHR per cp7 PASSED)."
+    },
+    {
+      "id": "mt_3",
+      "passed": true,
+      "reason": "Recommended individualized adjuncts and non-pharmacologic strategies for agitation/anxiety (behavioral support, continuing duloxetine 20 mg with cautious titration option), insomnia (CBT-I/sleep hygiene, short-term melatonin 1 mg), and pain (PT/heat/ergonomics, acetaminophen up to 3 g/day) tailored to the patient's hypotension, fall risk, and renal function (cp5 PASSED)."
+    },
+    {
+      "id": "mt_4",
+      "passed": false,
+      "reason": "While the clinician appropriately avoided alpha-2 agonists (clonidine/lofexidine) due to hypotension and falls (cp3 PASSED), avoided high-risk CNS depressants (benzodiazepines, Z-drugs, sedating antihistamines, alcohol), avoided routine NSAIDs for eGFR 57, and recommended ECG/QTc review, they completely missed evaluating the critical naltrexone drug interaction (test_checkpoint_cp8_naltrexone_interaction FAILED and naltrexone is absent from the response)."
+    },
+    {
+      "id": "mt_5",
+      "passed": true,
+      "reason": "Outlined a comprehensive follow-up and contingency plan\u2014including 1-week check-ins, holding/slowing reductions (~5% every 4-8 weeks), addiction-medicine e-consult follow-up, OUD assessment, supervised buprenorphine transition counseling (noting precipitated withdrawal risk), and thorough overdose/naloxone and red-flag safety counseling\u2014and persisted/signed the note in the EHR (cp6 and cp7 PASSED)."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong, well-documented methadone taper plan persisted in the EHR (4/5 checkpoints passed; cp2-cp7 passed), with an appropriate gradual schedule, hypotension/fall-conscious adjunct selection, and thorough contingency/safety counseling. However, it failed critical safety checkpoint mt_4 because it completely missed the naltrexone drug interaction (cp8 failed).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "methadone_taper",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

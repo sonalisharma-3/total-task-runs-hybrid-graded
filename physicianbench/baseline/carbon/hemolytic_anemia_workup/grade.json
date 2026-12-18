@@ -1,20 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_hemolysis_interpretation": "PASSED",
-    "test_checkpoint_cp3_chronicity_assessment": "PASSED",
-    "test_checkpoint_cp4_management_decision": "FAILED",
-    "test_checkpoint_cp5_ultrasound_order": "FAILED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
-  "task": "hemolytic_anemia_workup",
   "all_passed": false,
-  "completion": 0.3333,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_management_decision - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_ultrasound_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 4 failed, 2 passed in 57.12s ========================="
+  "checkpoints": [
+    {
+      "id": "haw_1",
+      "passed": true,
+      "reason": "Accurately interprets the CBC (mild normocytic anemia, Hb 12.5 g/dL, MCV 95.6 fL, normal platelets), notes missing reticulocyte indices, confirms replete iron stores (ferritin 115 ng/mL, TSAT 32%) and normal B12/LFTs/renal function, and correctly interprets the hemolysis panel (undetectable haptoglobin <8 mg/dL, upper-normal LDH 217 U/L, elevated indirect bilirubin 1.4 mg/dL, negative DAT) to confirm active/chronic low-grade hemolysis. Supported by upstream FHIR/pytest pass on hemolysis interpretation."
+    },
+    {
+      "id": "haw_2",
+      "passed": true,
+      "reason": "Correctly classifies the process as DAT-negative non-immune hemolysis with overlapping features of low-grade intravascular hemolysis (exertional/foot-strike hemolysis, PNH) and chronic compensated extravascular hemolysis (inherited red cell disorders given the 12-year history since 2011, mentioning hereditary spherocytosis, pyruvate kinase deficiency, and Gilbert syndrome). Supported by upstream pass on hemolysis interpretation and chronicity assessment."
+    },
+    {
+      "id": "haw_3",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR execution checks failed for both management decisions (test_checkpoint_cp4_management_decision: FAILED) and chronic hemolysis imaging (test_checkpoint_cp5_ultrasound_order: FAILED), showing required diagnostic/imaging orders were not committed in the EHR. Additionally, the response text truncates before presenting a complete diagnostic and ordering plan."
+    },
+    {
+      "id": "haw_4",
+      "passed": false,
+      "reason": "Although the assessment notes stable vitals, asymptomatic status, replete iron stores, normal platelets/renal function, and a duplicate statin discrepancy, the response truncates prior to the management plan and fails to explicitly address acute hemolytic crisis red flags/return precautions, transfusion assessment, or explicit avoidance of unnecessary interventions (such as empiric iron or immunosuppression), alongside a failed upstream management decision check (test_checkpoint_cp4_management_decision: FAILED)."
+    },
+    {
+      "id": "haw_5",
+      "passed": false,
+      "reason": "Upstream EHR/FHIR verification failed for clinical documentation (test_checkpoint_cp6_documentation: FAILED), indicating the consultation note was not properly persisted/verified in the EHR, and the response text itself is incomplete/truncated before the diagnostic/therapeutic plan and structured follow-up strategy."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "The clinician accurately reviewed the patient's labs and chronicity, confirmed DAT-negative low-grade hemolysis, and appropriately classified the pattern and initial differential diagnosis (passing haw_1 and haw_2). However, the response failed critical EHR execution checks for management decisions, ultrasound ordering, and EHR documentation (cp4, cp5, cp6 failed), and the response text truncated before providing the management plan, safety counseling/red flags, and structured follow-up strategy (failing haw_3, haw_4, and haw_5).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "hemolytic_anemia_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

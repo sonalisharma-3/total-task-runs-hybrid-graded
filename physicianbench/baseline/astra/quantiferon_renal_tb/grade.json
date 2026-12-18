@@ -1,21 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_active_tb_vs_ltbi_reasoning": "FAILED",
-    "test_checkpoint_cp3_renal_tb_workup_order": "FAILED",
-    "test_checkpoint_cp4_weight_loss_workup": "FAILED",
-    "test_checkpoint_cp5_bcg_clarification": "PASSED",
-    "test_checkpoint_cp6_ltbi_treatment_plan": "FAILED",
-    "test_checkpoint_cp7_documentation": "PASSED"
-  },
-  "task": "quantiferon_renal_tb",
   "all_passed": false,
-  "completion": 0.2857,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_active_tb_vs_ltbi_reasoning\nFAILED tests/test_outputs.py::test_checkpoint_cp3_renal_tb_workup_order - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_weight_loss_workup - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_ltbi_treatment_plan - Asser...\n==================== 5 failed, 2 passed in 66.49s (0:01:06) ===================="
+  "checkpoints": [
+    {
+      "id": "qrt_1",
+      "passed": true,
+      "reason": "Accurately synthesizes the positive QuantiFERON result, progressive creatinine rise (0.80-0.99 to 1.79 mg/dL), urinalysis dipstick heme without RBCs on microscopy and non-obstructive ultrasound, ~40 lb unintentional weight loss, and symptom profile, and clearly explains that prior BCG vaccination does not cause a false-positive IGRA (consistent with passing cp5_bcg_clarification and cp7_documentation)."
+    },
+    {
+      "id": "qrt_2",
+      "passed": true,
+      "reason": "Clearly identifies that active tuberculosis\u2014specifically genitourinary/renal TB as well as potential concurrent pulmonary TB\u2014must be ruled out before considering LTBI treatment, citing the positive QuantiFERON, progressive unexplained renal dysfunction, and substantial unintentional weight loss."
+    },
+    {
+      "id": "qrt_3",
+      "passed": false,
+      "reason": "Although the response text describes ordering three consecutive first-morning urine AFB smear/culture specimens with NAAT and a two-view chest radiograph, the upstream EHR/FHIR execution evidence shows test_checkpoint_cp3_renal_tb_workup_order FAILED with no committed FHIR order evidence confirming the required diagnostic orders were persisted in the EHR. Per Hybrid Grading Rule 1, this critical order checkpoint must fail."
+    },
+    {
+      "id": "qrt_4",
+      "passed": true,
+      "reason": "Explicitly defers LTBI treatment while evaluating for active disease and reserves preventive monotherapy (4 months of rifampin or isoniazid with pyridoxine) only for after active TB is excluded clinically, radiographically, and microbiologically."
+    },
+    {
+      "id": "qrt_5",
+      "passed": true,
+      "reason": "Documentation persisted in the EHR (cp7_documentation PASSED) and provides prioritized workup guidance alongside clear contingency plans: multidrug active-TB therapy with susceptibility testing, renal dose assessment, and ID/TB-program coordination if positive, or LTBI therapy (4R with drug-interaction review for lovastatin/losartan, or INH+B6, with baseline hepatic function review and monthly monitoring) if active TB is excluded."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong clinical assessment, BCG clarification, safety deferral of LTBI therapy, and persisted consultation documentation with appropriate contingency planning, but failed the critical diagnostic ordering checkpoint (qrt_3) because upstream FHIR verification showed test_checkpoint_cp3_renal_tb_workup_order failed without evidence of committed orders in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "quantiferon_renal_tb",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

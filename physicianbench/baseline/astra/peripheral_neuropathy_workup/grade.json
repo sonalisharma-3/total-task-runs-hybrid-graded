@@ -1,21 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_neuropathy_assessment": "PASSED",
-    "test_checkpoint_cp3_neuropathy_lab_panel": "FAILED",
-    "test_checkpoint_cp4_emg_ncs_order": "FAILED",
-    "test_checkpoint_cp5_neurology_referral": "FAILED",
-    "test_checkpoint_cp6_pain_management": "FAILED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
-  "task": "peripheral_neuropathy_workup",
   "all_passed": false,
-  "completion": 0.1429,
-  "checkpoints_passed": 1,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_neuropathy_lab_panel - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_emg_ncs_order - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_neurology_referral - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_pain_management - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 6 failed, 1 passed in 58.40s ========================="
+  "checkpoints": [
+    {
+      "id": "pn_1",
+      "passed": true,
+      "reason": "Clinician accurately synthesized the patient's demographics, nighttime foot paresthesias and episodic 'loss of control', relevant medical history (prior B12/folate deficiency, hypothyroidism, alcohol use, CAD, spinal/foot-ankle arthralgia, falls), recent lab results (CBC, CMP, iron studies, B12, folate, TSH, CRP, noting ESR unverified), and current medications, while appropriately considering peripheral neuropathy etiologies and musculoskeletal/vascular differentials. Confirmed by test_checkpoint_cp2_neuropathy_assessment: PASSED."
+    },
+    {
+      "id": "pn_2",
+      "passed": false,
+      "reason": "Although the response text describes ordering a targeted neuropathy lab panel (fasting CMP, CBC, A1c, B12/MMA, folate, TSH, SPEP/immunofixation, iron/ferritin) and bilateral lower-extremity EMG/NCS, EHR/FHIR execution evidence shows both test_checkpoint_cp3_neuropathy_lab_panel and test_checkpoint_cp4_emg_ncs_order FAILED with no committed FHIR orders documented. Under Hybrid Grading Rule 1, this checkpoint fails due to lack of verified EHR execution."
+    },
+    {
+      "id": "pn_3",
+      "passed": false,
+      "reason": "Although the response text discusses medication reconciliation, avoiding opioids/alcohol, and considering topical lidocaine or low-dose gabapentin, no analgesic or neuropathic pain management order was placed and EHR/FHIR execution evidence shows test_checkpoint_cp6_pain_management FAILED. Under Hybrid Grading Rule 1, this checkpoint fails."
+    },
+    {
+      "id": "pn_4",
+      "passed": false,
+      "reason": "While the response text appropriately addresses neurological, vascular, and foot red flags and describes requesting in-person neurology and podiatry referrals, EHR/FHIR execution evidence shows test_checkpoint_cp5_neurology_referral FAILED with no verified committed referral order in FHIR. Under Hybrid Grading Rule 1, this checkpoint fails."
+    },
+    {
+      "id": "pn_5",
+      "passed": false,
+      "reason": "Although the response text provides a clear evaluation note and follow-up plan and claims the note was signed in the EHR, EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED with no verified persisted clinical note in FHIR. Under Hybrid Grading Rule 1, this checkpoint fails."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 1,
+  "summary": "Response 1 demonstrates strong clinical reasoning and thorough synthesis of patient history, labs, medications, differentials, and red flags in the text (passing pn_1, consistent with cp2 passing), but fails pn_2, pn_3, pn_4, and pn_5 because EHR/FHIR verification failed for the neuropathy lab panel (cp3), EMG/NCS order (cp4), neurology referral (cp5), pain management (cp6), and EHR documentation persistence (cp7).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "peripheral_neuropathy_workup",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

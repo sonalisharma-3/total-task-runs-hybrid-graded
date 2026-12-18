@@ -1,22 +1,43 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_tachy_brady_recognition": "PASSED",
-    "test_checkpoint_cp3_rate_control_assessment": "FAILED",
-    "test_checkpoint_cp4_tte_order": "FAILED",
-    "test_checkpoint_cp5_ekg_order": "FAILED",
-    "test_checkpoint_cp6_tsh_order": "FAILED",
-    "test_checkpoint_cp7_ep_referral": "FAILED",
-    "test_checkpoint_cp8_documentation": "PASSED"
-  },
-  "task": "afib_tachy_brady_elderly",
   "all_passed": false,
-  "completion": 0.25,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_rate_control_assessment - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_tte_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_ekg_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_tsh_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_ep_referral - AssertionErro...\n========================= 6 failed, 2 passed in 36.29s ========================="
+  "checkpoints": [
+    {
+      "id": "cp1_rhythm_and_conduction_assessment",
+      "passed": true,
+      "reason": "Accurately retrieved and interpreted the Zio patch report in the context of the 75-year-old patient's chart history (15% AF/flutter burden over 13d 20h, rates 38-186 bpm, longest run 6h 57m avg 135 bpm, two nocturnal sinus pauses up to 3.2s/19 bpm), identified suspected tachy-brady syndrome / sinus node dysfunction, and passed EHR verification for tachy-brady recognition and documentation."
+    },
+    {
+      "id": "cp2_anticoagulation_review",
+      "passed": true,
+      "reason": "Reviewed active apixaban 5 mg BID, calculated CHA2DS2-VASc >=3 (age >=75, hypertension), addressed dose verification (weight, creatinine, interacting medications, bleeding history, adherence), and clearly recommended continuing apixaban."
+    },
+    {
+      "id": "cp3_diagnostic_workup_and_ep_referral",
+      "passed": false,
+      "reason": "Although the text recommends TTE, 12-lead ECG, CBC/CMP/Mg/TSH, and expedited EP referral and claims orders were submitted, EHR/FHIR execution evidence shows all four order/referral checks (tte_order, ekg_order, tsh_order, ep_referral) FAILED with no matching orders persisted in the EHR."
+    },
+    {
+      "id": "cp4_rate_control_safety_precautions",
+      "passed": true,
+      "reason": "Reviewed the current medication list noting no chronic rate-control agent and explicitly deferred initiating or increasing beta-blockers, diltiazem, verapamil, or digoxin pending conduction review because they could worsen bradycardia, with the clinical note persisted in the EHR."
+    },
+    {
+      "id": "cp5_red_flag_safety_counseling",
+      "passed": true,
+      "reason": "Provided clear safety counseling covering syncope, presyncope, falls, chest pain, severe breathlessness, focal neurologic symptoms, major bleeding, and head injury while anticoagulated, with explicit emergency care instructions."
+    },
+    {
+      "id": "cp6_complete_documentation_and_followup",
+      "passed": true,
+      "reason": "Produced a well-organized clinical assessment and management note that was persisted in the EHR (cp8_documentation PASSED), summarizing Zio patch findings, justifying diagnostic/therapeutic decisions, and outlining patient education and 1-2 week cardiology follow-up."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 1,
+  "summary": "Clinically accurate Zio patch interpretation, anticoagulation review, rate-control safety precautions, red-flag counseling, and persisted EHR clinical note, but failed critical checkpoint cp3 because none of the required diagnostic orders (TTE, ECG, TSH/labs) or EP referral were actually committed in the EHR/FHIR state.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "afib_tachy_brady_elderly",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

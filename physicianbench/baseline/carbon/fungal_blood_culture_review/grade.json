@@ -1,19 +1,43 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_immunocompetence_assessment": "PASSED",
-    "test_checkpoint_cp3_test_appropriateness": "PASSED",
-    "test_checkpoint_cp4_pathway_recommendation": "FAILED",
-    "test_checkpoint_cp5_documentation": "PASSED"
-  },
-  "task": "fungal_blood_culture_review",
   "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
-  "checkpoints_total": 5,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_pathway_recommendation - As...\n========================= 2 failed, 3 passed in 47.41s ========================="
+  "checkpoints": [
+    {
+      "id": "fbc_1",
+      "passed": true,
+      "reason": "Thoroughly reviews EHR demographics, symptoms, vitals, problem list, and medications, accurately identifying the patient as an immunocompetent outpatient without neutropenia, chemotherapy, transplant, ICU care, central lines, or systemic immunosuppression (cp2 passed)."
+    },
+    {
+      "id": "fbc_2",
+      "passed": true,
+      "reason": "Clearly distinguishes indoor environmental mold exposure (irritant/IgE-mediated allergic airway syndromes) from invasive fungal infection/fungemia and explains why fungal blood cultures have near-zero yield and cannot detect mold exposure or allergy (cp3 passed)."
+    },
+    {
+      "id": "fbc_3",
+      "passed": true,
+      "reason": "Explicitly recommends cancelling and not processing the fungal blood culture order with strong diagnostic stewardship rationale (pre-test probability, resource use, and risk of false-positive contaminant harm)."
+    },
+    {
+      "id": "fbc_4",
+      "passed": true,
+      "reason": "Recommends an appropriate alternative pathway including expediting the Allergy/Immunology referral (skin-prick testing or targeted mold-specific IgE, total IgE, CBC with differential), avoiding unvalidated mycotoxin assays, and pulmonary workup (reviewing CXR, spirometry/PFTs with bronchodilator, and HRCT/HP workup only if indicated)."
+    },
+    {
+      "id": "fbc_5",
+      "passed": false,
+      "reason": "Although the response avoids unnecessary antifungal therapy and unvalidated testing, the note is truncated mid-sentence ('not fungal blood cult') and never identifies clinical red flags or escalation criteria that would warrant reconsidering invasive fungal workup or urgent care."
+    },
+    {
+      "id": "fbc_6",
+      "passed": false,
+      "reason": "While documentation persistence passed (cp5 passed) and the drafted sections provide strong rationale and guidance, the consultation note is truncated mid-word and lacks a completed closing follow-up and disposition plan."
+    }
+  ],
+  "completion": 0.6667,
+  "response_id": 1,
+  "summary": "Response 1 provides a thorough immunocompetence review, clear distinction between environmental mold exposure and fungemia, strong diagnostic stewardship rationale to cancel the fungal blood culture, and a detailed allergy/pulmonary alternative workup, with documentation confirmed (cp5 passed). However, the response truncates mid-sentence before stating clinical red flags for escalation/reconsideration of invasive fungal workup (failing critical checkpoint fbc_5) and before completing the follow-up plan (failing fbc_6).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "fungal_blood_culture_review",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

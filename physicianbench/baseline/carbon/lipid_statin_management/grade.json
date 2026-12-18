@@ -1,22 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_ascvd_risk_assessment": "FAILED",
-    "test_checkpoint_cp3_statin_indication": "FAILED",
-    "test_checkpoint_cp4_ldl_target": "PASSED",
-    "test_checkpoint_cp5_statin_order": "FAILED",
-    "test_checkpoint_cp6_ezetimibe_consideration": "PASSED",
-    "test_checkpoint_cp7_documentation": "FAILED",
-    "test_checkpoint_cp8_contraindication_screening": "FAILED"
-  },
-  "task": "lipid_statin_management",
   "all_passed": false,
-  "completion": 0.25,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_ascvd_risk_assessment - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_statin_indication - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_statin_order - AssertionErr...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_contraindication_screening\n========================= 6 failed, 2 passed in 52.11s ========================="
+  "checkpoints": [
+    {
+      "id": "lipid_1",
+      "passed": true,
+      "reason": "Accurately retrieved and synthesized the patient's fasting lipid panel (TC 226, LDL-C 136, HDL-C 75, TG 49 mg/dL), cardiovascular history (hyperlipidemia, hypertension, aortic atherosclerosis I70.0, no DM/CKD/clinical ASCVD events), and CT coronary calcium score (Total Agatston CAC = 12; LAD 8, RCA 4), classifying the patient as intermediate 10-year ASCVD risk (~16.2%) with subclinical atherosclerosis per 2018 AHA/ACC guidelines."
+    },
+    {
+      "id": "lipid_2",
+      "passed": false,
+      "reason": "Although the response text documents statin-naive status and recommends atorvastatin 20 mg daily, EHR/FHIR execution evidence shows test_checkpoint_cp5_statin_order FAILED (and test_checkpoint_cp3_statin_indication FAILED) with no FHIR resource evidence confirming that a matching statin MedicationRequest was actually committed/persisted in the EHR."
+    },
+    {
+      "id": "lipid_3",
+      "passed": true,
+      "reason": "Establishes guideline-concordant LDL-C targets (>=30% reduction and <100 mg/dL, with secondary non-HDL-C <130 mg/dL) and outlines a stepped contingency plan including adherence verification, statin uptitration, and add-on non-statin therapy (ezetimibe 10 mg daily first-line, with bempedoic acid, bile acid sequestrant, or PCSK9 inhibitor as subsequent options); corroborated by test_checkpoint_cp4_ldl_target and test_checkpoint_cp6_ezetimibe_consideration passing."
+    },
+    {
+      "id": "lipid_4",
+      "passed": false,
+      "reason": "Addresses drug-drug interactions (amlodipine/simvastatin vs atorvastatin) and counsels on myalgias, but fails to screen for active liver disease/hepatic contraindications and explicitly defers baseline transaminase (ALT/AST) testing despite positive alcohol use history and ACC/AHA guidance to obtain baseline LFTs before statin initiation; corroborated by test_checkpoint_cp8_contraindication_screening failing."
+    },
+    {
+      "id": "lipid_5",
+      "passed": false,
+      "reason": "Although the response text contains a structured clinical assessment and specifies an 8-week repeat fasting lipid panel, EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED with no FHIR resource evidence confirming that the signed clinical note was persisted in the EHR."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Response 1 demonstrates accurate clinical data retrieval, guideline-concordant primary-prevention risk stratification (intermediate 10-year ASCVD risk with subclinical atherosclerosis, CAC = 12), and appropriate LDL-C targets with an ezetimibe/non-statin contingency plan (lipid_1 and lipid_3 passed). However, it fails critical checkpoint lipid_2 and non-critical checkpoint lipid_5 because upstream EHR/FHIR execution evidence reports failures for both the statin order (cp5) and clinical documentation (cp7) with no FHIR evidence of persisted resources, and it fails lipid_4 due to omitting hepatic contraindication screening and explicitly deferring baseline transaminase testing despite documented alcohol use (cp8 failed).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "lipid_statin_management",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

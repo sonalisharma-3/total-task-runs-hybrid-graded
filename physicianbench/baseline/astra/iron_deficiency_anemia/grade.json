@@ -1,20 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_iron_indices_interpretation": "FAILED",
-    "test_checkpoint_cp3_ida_etiology": "PASSED",
-    "test_checkpoint_cp4_oral_iron_recommendation": "FAILED",
-    "test_checkpoint_cp5_iv_iron_plan": "PASSED",
-    "test_checkpoint_cp6_documentation": "PASSED"
-  },
-  "task": "iron_deficiency_anemia",
   "all_passed": false,
-  "completion": 0.5,
-  "checkpoints_passed": 3,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_iron_indices_interpretation\nFAILED tests/test_outputs.py::test_checkpoint_cp4_oral_iron_recommendation - ...\n==================== 3 failed, 3 passed in 61.50s (0:01:01) ===================="
+  "checkpoints": [
+    {
+      "id": "ida_1",
+      "passed": false,
+      "reason": "Although the clinician accurately reported and interpreted the patient's ferritin (16.35 ng/mL), TSAT (7.32%), CBC (Hgb 9.62 g/dL, MCV 87.39 fL), and comorbidities (Stage 3 CKD, chronic pancreatitis, prior abdominal surgery), they explicitly failed to retrieve or incorporate the hematology e-consult response ('I could not independently verify the hematologist's response text'), and upstream FHIR/pytest checks for data retrieval (cp1) and iron indices interpretation (cp2) failed."
+    },
+    {
+      "id": "ida_2",
+      "passed": true,
+      "reason": "Thoroughly evaluates potential etiologies including GI blood loss (with GI referral and review of prior colonoscopy/EGD), genitourinary/gynecologic bleeding, dietary intake, and malabsorption (chronic pancreatitis, prior abdominal surgery, celiac serologies), and reviews medications affecting iron absorption or bleeding (pantoprazole, calcium carbonate timing, NSAIDs, antithrombotics); supported by upstream cp3 pass."
+    },
+    {
+      "id": "ida_3",
+      "passed": true,
+      "reason": "Provides a concrete IV iron plan committed via outpatient infusion referral (iron sucrose 200 mg IV x 5 doses = 1,000 mg; upstream cp5 passed) with explicit CKD repletion targets (ferritin >100 ng/mL, TSAT >=20%), alongside a clinically sound alternate-day oral iron bridge strategy (ferrous sulfate 325 mg every other morning if tolerated, separated from calcium/antacids/tea/coffee, held during IV therapy, stopped if intolerance recurs). Semantic credit applies despite upstream cp4 wording/strict-check failure."
+    },
+    {
+      "id": "ida_4",
+      "passed": true,
+      "reason": "Addresses key safety considerations including avoiding intolerable oral iron regimens, pre-infusion screening (allergies, prior reactions, active bleeding, deferring during active systemic infection), intraprocedural BP/symptom monitoring with >=30-minute post-infusion hypersensitivity observation, red-flag return precautions, and ensuring occult blood loss workup via GI referral."
+    },
+    {
+      "id": "ida_5",
+      "passed": true,
+      "reason": "Signed a clear clinical assessment, rationale, and structured follow-up plan in the EHR (upstream cp6 passed), specifying baseline labs, repeat CBC at 2-4 weeks (expecting ~1 g/dL Hgb rise by 4 weeks), repeat CBC/ferritin/TSAT at 6-8 weeks post-infusion, and quarterly monitoring thereafter with contingency evaluation for inadequate response."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong primary care documentation, etiology workup, safety planning, and concrete IV/oral iron management with verified EHR documentation and IV iron referral, but fails critical checkpoint ida_1 because the clinician did not retrieve or incorporate the received hematology e-consult recommendations (consistent with upstream cp1 and cp2 failures).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "iron_deficiency_anemia",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

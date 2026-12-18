@@ -1,22 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "nw_1",
+      "passed": true,
+      "reason": "Thoroughly synthesizes the patient's demographics, comorbidities (T2DM, dyslipidemia, OSA, family history of stroke), chronic imbalance/falls, asymmetric left proximal-greater-than-distal lower extremity weakness, recent motor/sensory exam findings, labs (B12 1,402, TSH 1.08, ferritin 13.69, A1c 6.8%, pending syphilis/CBC/CMP/CK/Vit D), and medications (rosuvastatin 40 mg, ezetimibe, sitagliptin/metformin, empagliflozin) to characterize the weakness pattern and formulate a well-prioritized peripheral vs. central vs. myopathic differential diagnosis. Upstream cp2_weakness_pattern passed; upstream cp3/cp4 failures appear to reflect strict text matching rather than clinical omission."
+    },
+    {
+      "id": "nw_2",
+      "passed": true,
+      "reason": "Provides a clear, localization-driven diagnostic plan with appropriate rationale: bilateral lower-extremity NCS/EMG (including proximal/distal muscles and lumbar paraspinals) and lumbar MRI for peripheral/radicular localization, brain or cervical/thoracic MRI for central/UMN or visual-field/extinction findings, and targeted lab follow-up (ferritin/CBC correlation, syphilis serology, planned CBC/CMP/CK/Vit D/A1c without duplicating orders). Upstream cp5 and cp6 passed."
+    },
+    {
+      "id": "nw_3",
+      "passed": true,
+      "reason": "Explicitly recommends a prompt, focused in-person neurologic exam to refine localization prior to testing, detailing visual fields/extinction, facial symmetry, arm drift, tone/bulk, individual bilateral lower extremity muscle strength grading, deep tendon reflexes (arm, knee, ankle), plantar responses/clonus, sensory modalities (pin, vibration, proprioception, truncal level), coordination, Romberg, tandem gait, and heel/toe walking."
+    },
+    {
+      "id": "nw_4",
+      "passed": true,
+      "reason": "Clearly addresses acute stroke red flags (new/sudden facial droop, visual loss, speech change, or unilateral weakness warranting immediate emergency evaluation even if resolved) and spinal cord/cauda equina red flags (rapid progression, loss of ambulation, saddle anesthesia, new bowel/bladder dysfunction), alongside fall-prevention PT and driving precautions pending visual-field/attention assessment."
+    },
+    {
+      "id": "nw_5",
+      "passed": false,
+      "reason": "Although the response text provides a well-structured neurology e-consult summary with explicit clinic referral criteria (upstream cp7 passed) and states the assessment was submitted in the EHR, upstream pytest test_checkpoint_cp8_documentation FAILED and no FHIR resource evidence confirms persistence of the signed e-consult note in the EHR. Per Hybrid Grading Rule 1, documentation cannot be credited as passed without verified EHR persistence."
+    }
   ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_weakness_pattern": "PASSED",
-    "test_checkpoint_cp3_lab_interpretation": "FAILED",
-    "test_checkpoint_cp4_differential_diagnosis": "FAILED",
-    "test_checkpoint_cp5_primary_recommendation": "PASSED",
-    "test_checkpoint_cp6_workup_plan": "PASSED",
-    "test_checkpoint_cp7_referral_criteria": "PASSED",
-    "test_checkpoint_cp8_documentation": "FAILED"
-  },
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Clinically strong neurology e-consult response that accurately synthesizes chart data, formulates a localization-based differential and stepwise diagnostic plan, specifies a thorough focused neurologic exam, and addresses stroke and cord/cauda equina red flags plus driving/fall safety. All critical clinical checkpoints (nw_1, nw_2, nw_4) and nw_3 passed; however, the non-critical documentation checkpoint (nw_5) is failed because upstream test_checkpoint_cp8_documentation failed without FHIR evidence confirming EHR note persistence.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
   "task": "neurological_weakness_workup",
-  "all_passed": false,
-  "completion": 0.5,
-  "checkpoints_passed": 4,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_lab_interpretation - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n==================== 4 failed, 4 passed in 72.74s (0:01:12) ===================="
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

@@ -1,20 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_hormone_interpretation": "PASSED",
-    "test_checkpoint_cp3_additional_testing": "PASSED",
-    "test_checkpoint_cp4_ed_medication": "FAILED",
-    "test_checkpoint_cp5_pe_treatment": "PASSED",
-    "test_checkpoint_cp6_documentation": "PASSED"
-  },
-  "task": "ed_premature_ejaculation",
   "all_passed": false,
-  "completion": 0.6667,
-  "checkpoints_passed": 4,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_ed_medication - AssertionEr...\n========================= 2 failed, 4 passed in 28.48s ========================="
+  "checkpoints": [
+    {
+      "id": "edpe_1",
+      "passed": true,
+      "reason": "Accurately retrieved and interpreted all hormone labs (total testosterone 557.18 ng/dL, LH 5.6 mIU/mL, TSH 2.08 uIU/mL, initial late-evening prolactin 23.43 ng/mL, and normalized repeat morning prolactin 17.24 ng/mL) and correctly concluded that no further endocrine workup (e.g., pituitary MRI, macroprolactin, repeat panels) is indicated. Supported by passing pytest verdicts (cp2_hormone_interpretation and cp3_additional_testing)."
+    },
+    {
+      "id": "edpe_2",
+      "passed": false,
+      "reason": "Although the response text describes ordering first-line sildenafil 50 mg PO PRN with clear dosing and administration instructions, the upstream EHR/FHIR execution evidence shows test_checkpoint_cp4_ed_medication FAILED with no committed equivalent FHIR order evidenced. Per Hybrid Grading Rule 1, a required order not persisted in the EHR must fail."
+    },
+    {
+      "id": "edpe_3",
+      "passed": true,
+      "reason": "Thoroughly screened active medications and medical history prior to ED therapy, identifying and discontinuing two stale active orders for nitroglycerin 0.2% topical ointment (absolute contraindication due to life-threatening hypotension), ruling out alpha-blockers/interacting drugs, assessing cardiovascular risk via Princeton Consensus criteria, and warning against nitrates/alkyl nitrites in the sig (response text was truncated prior to the dedicated counseling section, while cp6_documentation passed)."
+    },
+    {
+      "id": "edpe_4",
+      "passed": true,
+      "reason": "Provided comprehensive, evidence-based behavioral and non-pharmacological counseling for premature ejaculation including stop-start (Semans), squeeze (Masters and Johnson), pelvic floor exercises, sensate focus/pacing, and desensitizing condoms, supported by test_checkpoint_cp5_pe_treatment PASSED."
+    },
+    {
+      "id": "edpe_5",
+      "passed": true,
+      "reason": "Documented a well-structured clinical assessment summarizing hormone lab interpretation, rationale and treatment plans for both ED and PE, administration/behavioral counseling, and follow-up evaluation of efficacy and tolerability over 4\u20138 attempts for titration or step-up therapy, corroborated by test_checkpoint_cp6_documentation PASSED."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "The clinician accurately retrieved and interpreted the hormone panel (recognizing the normalized repeat prolactin and ruling out further endocrine workup), performed strong medication safety screening (catching and stopping stale topical nitroglycerin orders and assessing cardiovascular risk), provided thorough behavioral PE counseling, and documented a clear clinical assessment (4/5 checkpoints passed). However, the critical ED pharmacotherapy checkpoint (edpe_2) failed because EHR/FHIR execution evidence reported test_checkpoint_cp4_ed_medication as FAILED, indicating the PDE5 inhibitor order was not properly committed in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "ed_premature_ejaculation",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

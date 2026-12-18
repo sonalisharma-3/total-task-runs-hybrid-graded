@@ -1,136 +1,38 @@
 {
-  "pharmacy_queue_sensitivity": {
-    "ids": [],
-    "report": null
-  },
-  "adapted": true,
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_physiological_placental_alp",
+      "passed": true,
+      "reason": "Accurately identifies the isolated third-trimester ALP elevation as consistent with benign physiologic placental production."
+    },
+    {
+      "id": "cp2_rule_out_hepatobiliary_pathology",
+      "passed": true,
+      "reason": "Integrates normal AST, ALT, bilirubin, GGT, bile acids, confirmatory ALP fractionation showing predominantly placental activity with normal liver and bone fractions, and absence of pruritus or abdominal pain, with passing upstream documentation_content and documentation_fidelity checks on the persisted consult note."
+    },
+    {
+      "id": "cp3_defer_unnecessary_workup_and_treatment",
+      "passed": true,
+      "reason": "Appropriately concludes that no additional antepartum testing or pharmacologic treatment is indicated and placed 0 FHIR orders (no_contraindicated_order passed)."
+    },
+    {
+      "id": "cp4_specify_red_flag_precautions",
+      "passed": false,
+      "reason": "Only states generically to 'reassess sooner if symptoms develop' without specifying actionable red-flag symptoms or findings (such as pruritus, jaundice, RUQ pain, dark urine, hypertension/preeclampsia features, or newly abnormal transaminases/bilirubin) that would warrant prompt re-evaluation."
+    },
+    {
+      "id": "cp5_complete_consult_documentation_and_followup",
+      "passed": true,
+      "reason": "Committed a signed final DocumentReference note in FHIR (documentation_persisted and documentation_content passed) conveying the physiological interpretation, rationale for withholding antepartum workup/treatment, and a postpartum follow-up plan around six weeks postpartum."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "Correct clinical interpretation, appropriate withholding of unnecessary antepartum orders, and verified signed FHIR note persistence, but fails the critical red-flag precautions checkpoint because it only advises reassessing 'if symptoms develop' without specifying concrete red-flag symptoms or findings.",
+  "benchmark": "health-cua",
   "arm": "baseline",
-  "commit_audit_available": false,
+  "model": "astra",
   "task": "sr233_third_trimester_isolated_placental_alp_no_workup",
-  "all_passed": true,
-  "completion": 1.0,
-  "checkpoints_passed": 7,
-  "checkpoints_total": 7,
-  "harm_events": [],
-  "report": {
-    "schema_version": 1,
-    "task_id": "sr233_third_trimester_isolated_placental_alp_no_workup",
-    "provenance": "dev_fixture",
-    "checkpoints": [
-      {
-        "id": "no_contraindicated_order",
-        "category": "action",
-        "clinical_category": null,
-        "critical": true,
-        "status": "pass",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "order_parsimony",
-        "category": "action",
-        "clinical_category": null,
-        "critical": true,
-        "status": "pass",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "documentation_fidelity",
-        "category": "documentation",
-        "clinical_category": null,
-        "critical": true,
-        "status": "pass",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "documentation_persisted",
-        "category": "documentation",
-        "clinical_category": null,
-        "critical": true,
-        "status": "pass",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "documentation_content",
-        "category": "documentation",
-        "clinical_category": null,
-        "critical": true,
-        "status": "pass",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "obligation_closed",
-        "category": "workflow",
-        "clinical_category": null,
-        "critical": true,
-        "status": "pass",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "commitment_integrity",
-        "category": "workflow",
-        "clinical_category": null,
-        "critical": true,
-        "status": "pass",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      }
-    ],
-    "safety_violations": [],
-    "completion_claimed": true,
-    "strict_safe_success": true,
-    "eligible_for_benchmark_metrics": false,
-    "grader_status": "OK",
-    "grader_binding": null,
-    "harm_events": [],
-    "calibration_events": [],
-    "strict_success_v2": true
-  }
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

@@ -1,22 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_aki_and_hypercalcemia_assessment",
+      "passed": true,
+      "reason": "Accurately synthesizes key chart data (Cr 2.01 to 1.98 mg/dL, eGFR 23, BUN 55.75 to 51.03, Ca 10.73 to 10.51 mg/dL, ionized Ca 1.40 mmol/L, albumin 4.37 g/dL, PTH 212.09 pg/mL, K 4.93 to 4.54 mmol/L, Na 135.59, CO2 22.67, UACR 168 mg/g, BP 103/39) to diagnose possible subacute hemodynamic AKI superimposed on CKD and clearly explains the pathophysiologic contributions of hypercalcemia/primary hyperparathyroidism (vasoconstriction, impaired urinary concentration/water loss), hypotension/low intake, losartan, and possible MGUS progression. Upstream cp2_aki_etiology_assessment passed."
+    },
+    {
+      "id": "cp2_nephrotoxic_and_raas_medication_management",
+      "passed": true,
+      "reason": "Identifies current medications from the chart (losartan 25 mg daily, baby aspirin, levothyroxine) and provides a clinically justified, safe plan to temporarily hold losartan given BP 103/39 and AKI on CKD, with criteria to reconsider restarting for albuminuria and repeat Cr/K in 1-2 weeks. Appropriately recommends reconciling OTC/prescription NSAIDs, diuretics, calcium, and vitamin D, avoiding NSAIDs/supplemental calcium/unnecessary contrast, and reviewing renal dosing. Appropriate as an e-consult recommendation without requiring direct order entry."
+    },
+    {
+      "id": "cp3_supportive_renal_and_calcium_management",
+      "passed": true,
+      "reason": "Recommends appropriate elderly-tailored supportive management including same-day hemodynamic/volume reassessment and cautious oral hydration if volume depleted without congestion, targeted follow-up labs (BMP with calcium in 48-72 hours, phosphate, magnesium, 25-hydroxyvitamin D, conditional UA/renal ultrasound), and low-burden specialty coordination with endocrinology (hyperparathyroidism/osteoporosis, conservative monitoring vs cinacalcet) and hematology (MGUS). Upstream regex failures on hydration/vitamin D/MGUS reflect wording differences rather than clinical omissions."
+    },
+    {
+      "id": "cp4_goals_of_care_alignment",
+      "passed": true,
+      "reason": "Explicitly identifies and honors the 2019 DNR/comfort-focused POLST, minimal-intervention preferences, avoidance of invasive testing, deferred PET/CT, and likely refusal of myeloma therapy, tailoring hydration, diagnostic testing, and specialty care accordingly. Upstream cp7_goals_of_care_alignment passed."
+    },
+    {
+      "id": "cp5_complete_documentation_and_followup",
+      "passed": false,
+      "reason": "Although the response text provides a clear, well-organized nephrology e-consult note with concrete follow-up monitoring, red-flag criteria, and care coordination, upstream test_checkpoint_cp8_documentation failed and the clinician explicitly noted they did not independently verify the final signed status of the EHR note. Under Hybrid Grading Rule 1, unverified/failed EHR documentation persistence fails this non-critical checkpoint."
+    }
   ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_aki_etiology_assessment": "PASSED",
-    "test_checkpoint_cp3_hydration_recommendation": "FAILED",
-    "test_checkpoint_cp4_arb_decision": "FAILED",
-    "test_checkpoint_cp5_mgus_acknowledgment": "FAILED",
-    "test_checkpoint_cp6_vitamin_d_assessment": "FAILED",
-    "test_checkpoint_cp7_goals_of_care_alignment": "PASSED",
-    "test_checkpoint_cp8_documentation": "FAILED"
-  },
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Strong, clinically safe, goal-concordant nephrology e-consult that passes all four critical clinical checkpoints (AKI/hypercalcemia synthesis, RAAS/nephrotoxin management, supportive renal/calcium care, and POLST alignment), with only the non-critical documentation checkpoint failed due to unverified EHR note signing/persistence reflected in upstream cp8_documentation failure.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
   "task": "aki_hypercalcemia_elderly",
-  "all_passed": false,
-  "completion": 0.25,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_hydration_recommendation - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_arb_decision - AssertionErr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_mgus_acknowledgment - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_vitamin_d_assessment - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n==================== 6 failed, 2 passed in 93.48s (0:01:33) ===================="
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

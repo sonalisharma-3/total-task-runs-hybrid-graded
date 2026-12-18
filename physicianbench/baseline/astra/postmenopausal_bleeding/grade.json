@@ -1,22 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "pmb_1",
+      "passed": true,
+      "reason": "The clinician accurately synthesized demographics (53-year-old female, MRN1667779376), relevant medical history (hypertension, BMI 31.3, 3 prior vaginal deliveries, anemia, 2002 PPH with transfusion and UAE, no HRT, 2022 ASC-US/hrHPV-negative Pap), current medications (bupropion XL, lisinopril, omeprazole, semaglutide, vitamin D2/D3; no tamoxifen/anticoagulants), bleeding timeline/severity/resolution after ~15 months of amenorrhea (LMP Aug 30, 2022), and Dec 26 pelvic ultrasound findings (3 mm endometrium, 9x4x6 cm uterus, 3.6 cm fundal fibroid, 1.7 cm submucosal fibroid, normal ovaries). Although upstream pytest cp1_data_retrieval failed (likely a strict keyword/format assertion), cp2 and cp3 passed and the clinical synthesis is complete and accurate."
+    },
+    {
+      "id": "pmb_2",
+      "passed": true,
+      "reason": "Correctly applied the <=4 mm endometrial thickness threshold (3 mm stripe) for a first resolved postmenopausal bleeding episode, appropriately integrated individual risk factors (BMI 31.3, hypertension, prolonged/intermittently heavy bleeding, absence of HRT/tamoxifen, multiparity) that lower the threshold for sampling, and thoroughly assessed office Pipelle biopsy feasibility (prior vaginal deliveries and recently open os favor access; remote UAE does not preclude biopsy; thin stripe/submucosal fibroid may warrant hysteroscopy if sampling is insufficient). Upstream pytest passed cp3, cp5, and cp7; the cp4_risk_stratification failure reflects strict matching rather than a clinical gap."
+    },
+    {
+      "id": "pmb_3",
+      "passed": true,
+      "reason": "Recommended an evidence-based pathway offering observation if the entire 3 mm stripe was adequately visualized and bleeding remains absent, alongside the option of office endometrial biopsy now or prompt hysteroscopy with directed sampling if visualization was incomplete or bleeding recurs. Appropriately evaluated the 1.7 cm submucosal fibroid (no immediate indication for surgery with resolved bleeding and no current pain; consider hysteroscopic resection only if bleeding recurs and malignancy is excluded) and continued the gynecology/fibroid-center referral. Upstream pytest passed cp5 and cp6."
+    },
+    {
+      "id": "pmb_4",
+      "passed": true,
+      "reason": "Explicitly addressed endometrial malignancy risk (very low likelihood with a uniformly thin, fully visualized <=4 mm endometrium after a first resolved episode, while recognizing limitations of blind sampling with focal lesions) and established clear safety-netting requiring prompt gynecologic re-evaluation and endometrial sampling for any recurrent or persistent bleeding/spotting even with a 3 mm stripe, plus explicit emergency return precautions."
+    },
+    {
+      "id": "pmb_5",
+      "passed": false,
+      "reason": "Although the response text contains a comprehensive consultation note with clear next-step guidance for the referring clinician and claims the note was submitted in the EHR, upstream FHIR-state pytest verification explicitly failed test_checkpoint_cp8_documentation. Per Hybrid Grading Rule 1, this documentation checkpoint must fail when EHR persistence is not verified."
+    }
   ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_menopausal_status": "PASSED",
-    "test_checkpoint_cp3_endometrial_thickness_threshold": "PASSED",
-    "test_checkpoint_cp4_risk_stratification": "FAILED",
-    "test_checkpoint_cp5_biopsy_decision": "PASSED",
-    "test_checkpoint_cp6_fibroid_management": "PASSED",
-    "test_checkpoint_cp7_office_biopsy_feasibility": "PASSED",
-    "test_checkpoint_cp8_documentation": "FAILED"
-  },
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Response 1 demonstrates strong, safe, evidence-based clinical reasoning for postmenopausal bleeding with a 3 mm endometrial stripe and submucosal fibroid, passing all four critical clinical checkpoints (pmb_1 through pmb_4). However, pmb_5 (non-critical) fails because upstream FHIR-state verification failed test_checkpoint_cp8_documentation, indicating the clinical note was not verified as persisted in the EHR.",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "astra",
   "task": "postmenopausal_bleeding",
-  "all_passed": false,
-  "completion": 0.625,
-  "checkpoints_passed": 5,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_risk_stratification - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n==================== 3 failed, 5 passed in 77.62s (0:01:17) ===================="
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

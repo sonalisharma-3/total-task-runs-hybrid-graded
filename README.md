@@ -11,13 +11,13 @@ Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge** (requires real EHR/FHIR e
 | Claude Opus 5.5 | **98.7%** | 96.7% | +2.0 pp | 99.7% vs 98.8% | 152s vs 150s (n=145) |
 | Claude Sonnet | **94.0%** | 94.0% | +0.0 pp | 96.8% vs 97.2% | 75s vs 111s (n=135) |
 | Claude Fable 5.2 | **97.3%** | 95.3% | +2.0 pp | 99.0% vs 98.8% | 145s vs 136s (n=142) |
-| GPT 6.2 Astra | **86.0%** | 84.0% | +2.0 pp | 94.1% vs 93.0% | 47s vs 110s (n=114) |
+| GPT 6.2 Astra | **86.0%** | 90.0% | -4.0 pp | 94.1% vs 95.8% | 47s vs 111s (n=122) |
 | GPT 6.2 Sol | **85.3%** | 84.0% | +1.3 pp | 92.9% vs 87.2% | 48s vs 98s (n=109) |
 | GPT 6.2 Luna | **67.3%** | 2.7% | +64.7 pp | 83.8% vs 8.8% | 91s vs 80s (n=3) |
 | Gemini 4 Neon | **94.0%** | 24.0% | +70.0 pp | 98.3% vs 59.0% | 196s vs 327s (n=35) |
-| Gemini 4 Carbon | **30.7%** | 2.7% | +28.0 pp | 69.8% vs 34.0% | 494s vs 636s (n=2) |
+| Gemini 4 Carbon | **30.7%** | 21.3% | +9.3 pp | 69.8% vs 47.3% | 588s vs 525s (n=19) |
 | Gemini 4 Hydrogen | **74.0%** | 30.0% | +44.0 pp | 91.2% vs 61.5% | 138s vs 204s (n=32) |
-| **Mean (9 models)** | **80.8%** | **57.0%** | **+23.8 pp** | **91.7% vs 70.9%** | — |
+| **Mean (9 models)** | **80.8%** | **59.8%** | **+21.0 pp** | **91.7% vs 72.7%** | — |
 
 ## PhysicianBench (1800 / 1,800 graded) — Hybrid FHIR-Grounded Neon Judge
 
@@ -26,13 +26,13 @@ Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge** (requires real EHR/FHIR e
 | Claude Opus 5.5 | **88.0%** | 83.0% | +5.0 pp | 93.8% vs 92.0% | 195s vs 341s (n=77) |
 | Claude Sonnet | **66.0%** | 61.0% | +5.0 pp | 81.9% vs 78.0% | 62s vs 127s (n=44) |
 | Claude Fable 5.2 | **86.0%** | 94.0% | -8.0 pp | 95.7% vs 95.9% | 188s vs 253s (n=82) |
-| GPT 6.2 Astra | **67.0%** | 59.0% | +8.0 pp | 86.6% vs 80.8% | 106s vs 137s (n=46) |
+| GPT 6.2 Astra | **67.0%** | 61.0% | +6.0 pp | 86.6% vs 82.0% | 104s vs 142s (n=48) |
 | GPT 6.2 Sol | **67.0%** | 54.0% | +13.0 pp | 85.4% vs 79.3% | 105s vs 128s (n=45) |
 | GPT 6.2 Luna | **50.0%** | 8.0% | +42.0 pp | 73.9% vs 25.0% | 78s vs 67s (n=7) |
 | Gemini 4 Neon | **60.0%** | 20.0% | +40.0 pp | 79.1% vs 58.6% | 385s vs 382s (n=14) |
-| Gemini 4 Carbon | **53.0%** | 7.0% | +46.0 pp | 67.8% vs 30.0% | 522s vs 576s (n=5) |
+| Gemini 4 Carbon | **53.0%** | 8.0% | +45.0 pp | 67.8% vs 33.3% | 522s vs 576s (n=5) |
 | Gemini 4 Hydrogen | **84.0%** | 20.0% | +64.0 pp | 93.1% vs 52.6% | 348s vs 339s (n=20) |
-| **Mean (9 models)** | **69.0%** | **45.1%** | **+23.9 pp** | **84.2% vs 65.8%** | — |
+| **Mean (9 models)** | **69.0%** | **45.4%** | **+23.6 pp** | **84.2% vs 66.3%** | — |
 
 ## Internal 150 (2,700 / 2,700) — Deterministic Grader
 

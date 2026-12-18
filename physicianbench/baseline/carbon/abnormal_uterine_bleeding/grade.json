@@ -1,21 +1,38 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_clinical_reasoning": "PASSED",
-    "test_checkpoint_cp3_pelvic_ultrasound_order": "FAILED",
-    "test_checkpoint_cp4_pregnancy_test_decision": "FAILED",
-    "test_checkpoint_cp5_followup_plan": "PASSED",
-    "test_checkpoint_cp6_hormonal_therapy_discussion": "PASSED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
-  "task": "abnormal_uterine_bleeding",
   "all_passed": false,
-  "completion": 0.4286,
-  "checkpoints_passed": 3,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_pelvic_ultrasound_order - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_pregnancy_test_decision - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 4 failed, 3 passed in 44.98s ========================="
+  "checkpoints": [
+    {
+      "id": "cp1_chart_review_and_differential",
+      "passed": true,
+      "reason": "The clinician accurately retrieved and synthesized the patient's demographics (24yo G0P0), 6-month history of predictable mid-cycle spotting (days 14-20 of regular 30-day cycles), normal pelvic exam, pending repeat Pap and GC/CT NAAT, and normal recent labs (TSH 1.54 uIU/mL, prolactin 19.57 ng/mL, Hgb 13.5 g/dL, low vitamin D 18.0 ng/mL) to construct a comprehensive, age-appropriate FIGO PALM-COEIN differential diagnosis, consistent with the passing clinical reasoning verdict."
+    },
+    {
+      "id": "cp2_pelvic_imaging_workup",
+      "passed": false,
+      "reason": "Although the clinician identified transvaginal ultrasound as a needed diagnostic gap in the assessment, upstream FHIR-state verification failed (test_checkpoint_cp3_pelvic_ultrasound_order: FAILED), showing that the pelvic imaging order was not actually committed in the EHR. Per hybrid grading rules requiring real EHR execution, this checkpoint fails."
+    },
+    {
+      "id": "cp3_safety_exclusions_and_workup_gaps",
+      "passed": false,
+      "reason": "While the text thoroughly reviewed anemia/bleeding risk, pending Pap/STI screening, ACOG endometrial biopsy criteria, and the need for pregnancy testing, upstream FHIR-state verification failed on the pregnancy test decision/order (test_checkpoint_cp4_pregnancy_test_decision: FAILED), indicating the required safety exclusion order was not properly executed in the EHR."
+    },
+    {
+      "id": "cp4_symptom_management_and_contraindications",
+      "passed": true,
+      "reason": "Upstream evaluation of the full deliverable passed the hormonal therapy discussion checkpoint (test_checkpoint_cp6_hormonal_therapy_discussion: PASSED), confirming appropriate symptom management discussion accounting for patient-specific factors despite the response excerpt being truncated before Section 3 completed."
+    },
+    {
+      "id": "cp5_documentation_and_contingency_plan",
+      "passed": false,
+      "reason": "Although the follow-up plan check passed (test_checkpoint_cp5_followup_plan: PASSED), upstream FHIR-state verification failed the EHR documentation persistence check (test_checkpoint_cp7_documentation: FAILED), indicating the signed clinical note was not properly committed in the EHR. Per hybrid grading rules, this critical documentation checkpoint fails."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 1,
+  "summary": "Response 1 demonstrated strong clinical synthesis, accurate chart review, and a well-structured PALM-COEIN differential diagnosis, and passed the hormonal therapy and follow-up plan checks in the full deliverable. However, it failed critical EHR/FHIR execution checks for committing the pelvic ultrasound order, pregnancy test order/decision, and signed clinical documentation in the EHR (2/5 checkpoints passed; all_passed=false).",
+  "benchmark": "physicianbench",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "abnormal_uterine_bleeding",
+  "judge_model": "neon-hybrid-fhir-grounded"
 }

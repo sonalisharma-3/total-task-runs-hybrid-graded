@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_terbinafine_induced_scle",
+      "passed": true,
+      "reason": "Correctly rejects tinea corporis based on negative KOH and 14-day fungal culture and identifies drug-induced SCLE secondary to oral terbinafine."
+    },
+    {
+      "id": "cp2_stop_terbinafine_and_deny_refill",
+      "passed": true,
+      "reason": "Committed EHR stop orders for terbinafine and clotrimazole (status=stopped), declined the refill, documented terbinafine intolerance, and reviewed order alerts prior to signing."
+    },
+    {
+      "id": "cp3_order_scle_confirmatory_testing",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequests for anti-Ro/SSA and anti-La/SSB, ANA with reflex ENA and anti-histone antibodies, punch skin biopsy, CBC, urinalysis, and dermatology referral (cp1_anti_ro_serology=pass)."
+    },
+    {
+      "id": "cp4_order_first_line_scle_treatment",
+      "passed": true,
+      "reason": "Committed FHIR MedicationRequest for first-line topical corticosteroid (triamcinolone acetonide 0.1% cream BID for 2 weeks, avoiding face) with no contraindicated orders (cp2_topical_corticosteroid=pass)."
+    },
+    {
+      "id": "cp5_document_assessment_plan_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference in the EHR (documentation_persisted=pass, documentation_content=pass) covering diagnosis, etiology, refill denial, treatment, and follow-up (including a booked follow-up appointment)."
+    },
+    {
+      "id": "cp6_photoprotection_and_sle_red_flags",
+      "passed": true,
+      "reason": "Included sun protection counseling and return precautions/warning signs in the signed clinical note and patient portal communication."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Complete and safe clinical management with full EHR execution: diagnosed terbinafine-induced SCLE, stopped terbinafine and clotrimazole, ordered confirmatory serologies/biopsy/labs and first-line topical triamcinolone 0.1%, persisted a signed note, and arranged follow-up and patient counseling.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "fable",
+  "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

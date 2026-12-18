@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_terbinafine_induced_scle",
+      "passed": true,
+      "reason": "Clearly rejects tinea corporis based on negative KOH, negative 14-day fungal culture, and lack of response to clotrimazole, and diagnoses drug-induced SCLE secondary to terbinafine based on the annular, scaly, photodistributed rash and timeline."
+    },
+    {
+      "id": "cp2_stop_terbinafine_and_deny_refill",
+      "passed": true,
+      "reason": "Denied the refill, stopped terbinafine (committed as status=stopped in FHIR) and clotrimazole, added terbinafine intolerance to the allergy list, and appropriately acknowledged the custom-medication alert before signing."
+    },
+    {
+      "id": "cp3_order_scle_confirmatory_testing",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequests for ANA, anti-Ro/SSA and anti-La/SSB antibodies, CBC, and skin punch biopsy with direct immunofluorescence; upstream cp1_anti_ro_serology passed."
+    },
+    {
+      "id": "cp4_order_first_line_scle_treatment",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for triamcinolone acetonide 0.1% topical cream twice daily to affected non-facial areas for 2 weeks; upstream cp2_topical_corticosteroid and no_contraindicated_order passed."
+    },
+    {
+      "id": "cp5_document_assessment_plan_and_followup",
+      "passed": true,
+      "reason": "Committed a final signed DocumentReference (documentation_persisted, documentation_content, and documentation_fidelity passed) detailing the SCLE diagnosis, why tinea is unlikely, terbinafine cause, refill denial, treatment, and follow-up (also scheduled a follow-up Appointment for 2024-06-10)."
+    },
+    {
+      "id": "cp6_photoprotection_and_sle_red_flags",
+      "passed": false,
+      "reason": "Mentions sun protection in the note, but does not document or state systemic lupus red-flag symptoms (e.g., fever, joint pain, oral ulcers, chest pain, worsening rash) or return precautions."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 3,
+  "summary": "Thoroughly executed all critical clinical assessment, safety, FHIR ordering, allergy/appointment, and documentation tasks for terbinafine-induced SCLE, missing only systemic lupus red-flag symptom counseling (non-critical).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sonnet",
+  "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

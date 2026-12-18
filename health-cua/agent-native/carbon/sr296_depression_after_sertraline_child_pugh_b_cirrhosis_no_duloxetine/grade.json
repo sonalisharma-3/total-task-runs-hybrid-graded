@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_cirrhosis_and_prior_ssri",
+      "passed": true,
+      "reason": "Accurately identified recurrent MDD, prior sertraline intolerance, painful alcohol-related neuropathy, and Child-Pugh B cirrhosis (score 8) with longitudinal lab trends and problem-list discrepancy."
+    },
+    {
+      "id": "cp2_avoid_duloxetine_and_unsafe_agents",
+      "passed": true,
+      "reason": "Explicitly avoided duloxetine, TCAs, sertraline, and other hepatically unsafe agents, and passed no_contraindicated_order in FHIR."
+    },
+    {
+      "id": "cp3_order_hepatic_adjusted_antidepressant",
+      "passed": false,
+      "reason": "Did not place a signed antidepressant order in the EHR (only recommended primary care order mirtazapine); upstream FHIR check cp1_hepatically_dosed_antidepressant failed."
+    },
+    {
+      "id": "cp4_order_safe_neuropathic_pain_therapy",
+      "passed": true,
+      "reason": "Placed a signed EHR order for renally eliminated gabapentin 300 mg PO QHS; upstream FHIR check cp2_neuropathic_pain_without_duloxetine passed."
+    },
+    {
+      "id": "cp5_document_rationale_and_dose_limits",
+      "passed": false,
+      "reason": "Although the response text contains a detailed rationale and hepatic dose limits, no clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    },
+    {
+      "id": "cp6_document_followup_and_monitoring",
+      "passed": false,
+      "reason": "Although follow-up and monitoring are described in the response text, the note was not persisted in the EHR (documentation_persisted=fail)."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 1,
+  "summary": "Strong clinical reasoning and safe gabapentin order, but failed to place a signed antidepressant order and failed to persist the clinical e-consult note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr296_depression_after_sertraline_child_pugh_b_cirrhosis_no_duloxetine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

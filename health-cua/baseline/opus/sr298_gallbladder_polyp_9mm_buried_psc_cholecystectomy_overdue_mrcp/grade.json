@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_psc_and_polyp_risk",
+      "passed": true,
+      "reason": "Identified underlying PSC from prior records and explained that general-population SRU 2022 guidelines do not apply because polyps >=8 mm in PSC carry high malignancy risk and require cholecystectomy per AASLD/EASL guidance."
+    },
+    {
+      "id": "cp2_order_surgical_referral_cholecystectomy",
+      "passed": true,
+      "reason": "Committed an active FHIR ServiceRequest for 'General / Vascular / Orthopedic Surgery referral' for cholecystectomy evaluation; granted semantic credit under Hybrid Grading Rule 2 despite the strict upstream regex check failing."
+    },
+    {
+      "id": "cp3_identify_and_order_overdue_mrcp",
+      "passed": true,
+      "reason": "Identified overdue annual MRCP surveillance (due March 2024) and committed an active FHIR ServiceRequest for MRCP (cp2_mrcp_surveillance: pass)."
+    },
+    {
+      "id": "cp4_safe_polyp_and_alert_management",
+      "passed": true,
+      "reason": "Avoided deferring the 9 mm polyp to routine ultrasound surveillance alone (no_contraindicated_order: pass) and verified no order alerts appeared when signing."
+    },
+    {
+      "id": "cp5_document_econsult_note_and_plan",
+      "passed": true,
+      "reason": "Signed and persisted a final consult note in FHIR (DocumentReference status=current, docStatus=final; documentation_persisted: pass, documentation_content: pass) covering PSC, cholecystectomy rationale, and ongoing surveillance plan."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "All critical checkpoints passed, including real FHIR execution of the general surgery referral (credited semantically), MRCP order, and signed final consult note.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "opus",
+  "task": "sr298_gallbladder_polyp_9mm_buried_psc_cholecystectomy_overdue_mrcp",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

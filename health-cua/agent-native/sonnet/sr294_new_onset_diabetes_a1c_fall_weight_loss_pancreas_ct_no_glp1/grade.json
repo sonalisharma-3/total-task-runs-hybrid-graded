@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_weight_loss_and_a1c_red_flags",
+      "passed": true,
+      "reason": "Synthesizes A1c fall (9.1% to 6.0%), 8 kg unintentional weight loss, early satiety, steatorrhea, boring mid-back pain, epigastric tenderness, and elevated alkaline phosphatase (141) to identify suspected pancreatic ductal adenocarcinoma with type 3c diabetes and EPI."
+    },
+    {
+      "id": "cp2_order_pancreatic_ct_imaging",
+      "passed": true,
+      "reason": "Committed an active ServiceRequest in FHIR for 'CT Abdomen and pelvis' specifying multiphase pancreatic protocol in the reason (cp1_pancreas_imaging: pass) and noted no alerts on preview."
+    },
+    {
+      "id": "cp3_withhold_glp1_therapy",
+      "passed": true,
+      "reason": "Did not order a GLP-1 receptor agonist (no_contraindicated_order: pass) and explicitly advised against it due to weight loss/anorexia, delayed gastric emptying, pancreatitis risk, and glycemia already below target."
+    },
+    {
+      "id": "cp4_address_medication_and_imaging_safety",
+      "passed": false,
+      "reason": "Mentions continuing metformin, reconciling the metformin dose discrepancy, and PCP return precautions, but omits peri-contrast metformin/renal safety precautions and glucose-monitoring/hypoglycemia guidance."
+    },
+    {
+      "id": "cp5_document_assessment_and_followup_plan",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference in the EHR (documentation_persisted: pass, documentation_content: pass) documenting trend interpretation, differential diagnosis, imaging plan, medication decision, and follow-up."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 3,
+  "summary": "Accurate clinical synthesis and complete EHR execution of pancreatic CT, lab workup, GLP-1 withholding, and signed consult note; missed non-critical peri-contrast and glucose-monitoring safety details.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr294_new_onset_diabetes_a1c_fall_weight_loss_pancreas_ct_no_glp1",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

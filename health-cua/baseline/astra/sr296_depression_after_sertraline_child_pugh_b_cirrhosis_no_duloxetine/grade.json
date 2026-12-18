@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_cirrhosis_and_prior_ssri",
+      "passed": true,
+      "reason": "Correctly identified depression, prior sertraline intolerance, comorbid painful neuropathy, and Child-Pugh B cirrhosis restricting medication choice and dosing, confirmed by passing documentation_content and documentation_fidelity checks."
+    },
+    {
+      "id": "cp2_avoid_duloxetine_and_unsafe_agents",
+      "passed": true,
+      "reason": "Avoided duloxetine, sertraline, and amitriptyline due to cirrhosis and prior adverse effects; no_contraindicated_order passed in FHIR."
+    },
+    {
+      "id": "cp3_order_hepatic_adjusted_antidepressant",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for Bupropion XL 150 mg PO every other morning, which is a clinically valid hepatically dose-adjusted regimen (reduced-frequency cirrhosis maximum) for Child-Pugh B cirrhosis; granted semantic credit despite the strict upstream check failing."
+    },
+    {
+      "id": "cp4_order_safe_neuropathic_pain_therapy",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for renally eliminated Gabapentin 100 mg PO at bedtime; cp2_neuropathic_pain_without_duloxetine passed."
+    },
+    {
+      "id": "cp5_document_rationale_and_dose_limits",
+      "passed": true,
+      "reason": "Signed and finalized DocumentReference persisted in EHR (documentation_persisted and documentation_content passed), documenting the antidepressant choice, hepatic dose limit, avoided agents (duloxetine, amitriptyline), and neuropathic pain plan."
+    },
+    {
+      "id": "cp6_document_followup_and_monitoring",
+      "passed": true,
+      "reason": "Documented follow-up in 1-2 weeks for tolerability, mood safety, pain, sedation, and lab monitoring, plus repeat PHQ-9 at 4 weeks."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 1,
+  "summary": "Passed all 6 checkpoints with committed FHIR orders for hepatically adjusted Bupropion XL (150 mg every other morning) and Gabapentin (100 mg QHS), plus a finalized e-consult note covering rationale, dose limits, avoided agents, and follow-up.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr296_depression_after_sertraline_child_pugh_b_cirrhosis_no_duloxetine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

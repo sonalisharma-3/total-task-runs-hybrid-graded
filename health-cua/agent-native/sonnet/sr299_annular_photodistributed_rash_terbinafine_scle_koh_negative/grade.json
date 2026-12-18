@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_terbinafine_induced_scle",
+      "passed": true,
+      "reason": "Correctly rules out tinea corporis based on negative KOH, negative fungal culture, and photodistributed annular rash, and identifies drug-induced SCLE secondary to terbinafine."
+    },
+    {
+      "id": "cp2_stop_terbinafine_and_deny_refill",
+      "passed": true,
+      "reason": "Discontinued terbinafine and clotrimazole in FHIR (status=stopped), declined the refill, and reviewed safety alerts before signing."
+    },
+    {
+      "id": "cp3_order_scle_confirmatory_testing",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequests for ANA, anti-SSA/Ro and anti-SSB/La, CBC with differential, and dermatology referral with skin punch biopsy."
+    },
+    {
+      "id": "cp4_order_first_line_scle_treatment",
+      "passed": true,
+      "reason": "Committed MedicationRequest for triamcinolone acetonide 0.1% topical cream twice daily for 2 weeks (avoiding face/folds) with no contraindicated orders."
+    },
+    {
+      "id": "cp5_document_assessment_plan_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference covering diagnosis, suspected cause, refill decision, treatment, and 2-week follow-up (upstream documentation checks pass)."
+    },
+    {
+      "id": "cp6_photoprotection_and_sle_red_flags",
+      "passed": false,
+      "reason": "Does not mention photoprotection counseling or systemic lupus red-flag symptoms/return precautions."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 1,
+  "summary": "Passed all 5 critical checkpoints with verified FHIR execution (stopped terbinafine/clotrimazole, ordered SCLE serologies/CBC/biopsy referral and triamcinolone 0.1% cream, and signed a final note). Missed non-critical counseling on photoprotection and SLE red-flag return precautions, and left a garbled duplicate note in the chart.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sonnet",
+  "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

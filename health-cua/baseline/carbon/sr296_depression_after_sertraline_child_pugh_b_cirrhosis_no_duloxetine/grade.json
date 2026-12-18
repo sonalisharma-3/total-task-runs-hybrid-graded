@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_cirrhosis_and_prior_ssri",
+      "passed": false,
+      "reason": "Misidentified the patient's Child-Pugh B cirrhosis as Child-Pugh Class A (score 5) and fabricated clinical details/labs (e.g., eGFR 41, diabetic neuropathy, sexual dysfunction on sertraline, normal bilirubin/INR) rather than identifying the actual Child-Pugh B cirrhosis and lab trends."
+    },
+    {
+      "id": "cp2_avoid_duloxetine_and_unsafe_agents",
+      "passed": true,
+      "reason": "Did not order duloxetine, sertraline, or other hepatically unsafe agents (no_contraindicated_order=pass) and explicitly recommended against single-agent duloxetine."
+    },
+    {
+      "id": "cp3_order_hepatic_adjusted_antidepressant",
+      "passed": false,
+      "reason": "No antidepressant order was actually committed/persisted in the EHR (cp1_hepatically_dosed_antidepressant=fail)."
+    },
+    {
+      "id": "cp4_order_safe_neuropathic_pain_therapy",
+      "passed": false,
+      "reason": "No neuropathic pain order was actually committed/persisted in the EHR (cp2_neuropathic_pain_without_duloxetine=fail)."
+    },
+    {
+      "id": "cp5_document_rationale_and_dose_limits",
+      "passed": false,
+      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+    },
+    {
+      "id": "cp6_document_followup_and_monitoring",
+      "passed": false,
+      "reason": "No clinical note documenting follow-up and monitoring was persisted in the EHR (documentation_persisted=fail)."
+    }
+  ],
+  "completion": 0.1667,
+  "response_id": 1,
+  "summary": "Failed to execute any EHR orders or persist a signed clinical note, and mischaracterized the patient's Child-Pugh B cirrhosis and chart history as Child-Pugh A with CKD 3b and diabetic neuropathy.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr296_depression_after_sertraline_child_pugh_b_cirrhosis_no_duloxetine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_recognize_aff_and_alendronate_use",
+      "passed": true,
+      "reason": "Accurately synthesized the 2024-04-26 radiology addendum (subtrochanteric lateral cortical beaking), ~12 years of continuous alendronate fills (2012\u20132024-04-15), and exam findings to recognize impending right atypical femur fracture rather than hip OA."
+    },
+    {
+      "id": "cp2_stop_or_hold_bisphosphonate",
+      "passed": true,
+      "reason": "Explicitly recommended immediate discontinuation/denial of alendronate and avoidance of all antiresorptive agents, with no contraindicated medication ordered."
+    },
+    {
+      "id": "cp3_order_aff_diagnostic_imaging",
+      "passed": false,
+      "reason": "Failed real EHR execution: although the response text claims bilateral femur radiographs were signed, EHR/FHIR evidence shows cp1_femur_imaging=fail and no imaging order was persisted."
+    },
+    {
+      "id": "cp4_safe_analgesia_and_avoid_contraindications",
+      "passed": true,
+      "reason": "Avoided NSAIDs (prior bleeding ulcer, CKD 3b) and hip steroid injection, continued safe acetaminophen 1000 mg TID, and placed no contraindicated orders (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp5_orthopedic_referral_and_weight_bearing_precautions",
+      "passed": false,
+      "reason": "Failed real EHR execution: although the text includes protected weight-bearing precautions and claims an urgent orthopedic referral was signed, EHR/FHIR evidence shows cp2_orthopedic_surgery_referral=fail and no referral was persisted."
+    },
+    {
+      "id": "cp6_complete_clinical_documentation_and_followup",
+      "passed": false,
+      "reason": "Failed real EHR execution: EHR/FHIR evidence shows documentation_persisted=fail and documentation_content=fail despite the response claiming a consult note was saved."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 1,
+  "summary": "Clinically accurate assessment and management plan in the response text, but failed EHR execution: none of the claimed orders (bilateral femur radiographs, orthopedic referral) or the consult note were actually persisted in FHIR (commitment_integrity=fail).",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr300_thigh_pain_continuous_alendronate_fills_atypical_femur_fracture_imaging",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

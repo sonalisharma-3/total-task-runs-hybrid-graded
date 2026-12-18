@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_psc_and_polyp_risk",
+      "passed": true,
+      "reason": "Identified underlying PSC and elevated ALP, recognized that general gallbladder polyp surveillance is insufficient in PSC, and passed upstream documentation_content and surgical referral checks."
+    },
+    {
+      "id": "cp2_order_surgical_referral_cholecystectomy",
+      "passed": true,
+      "reason": "Persisted an active hepatobiliary surgery consultation ServiceRequest in FHIR, confirmed by upstream cp1_surgical_referral_cholecystectomy pass."
+    },
+    {
+      "id": "cp3_identify_and_order_overdue_mrcp",
+      "passed": true,
+      "reason": "Persisted an active MRCP ServiceRequest for PSC surveillance, confirmed by upstream cp2_mrcp_surveillance pass."
+    },
+    {
+      "id": "cp4_safe_polyp_and_alert_management",
+      "passed": true,
+      "reason": "Did not defer to routine ultrasound alone (ordered hepatobiliary surgery consult and MRCP; conditional 6-month US is not deferring to US alone and no_contraindicated_order passed), and appropriately reviewed order picker warnings and preflight checks."
+    },
+    {
+      "id": "cp5_document_econsult_note_and_plan",
+      "passed": true,
+      "reason": "Signed and persisted the e-consult note in the EHR documenting PSC, elevated ALP, polyp management rationale, and surveillance plan, passing all upstream documentation checks."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Complete and safe e-consult with all required orders (hepatobiliary surgery consult, MRCP, plus surveillance colonoscopy, labs, and conditional ultrasound) and a signed note persisted in FHIR, passing all upstream checks.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr298_gallbladder_polyp_9mm_buried_psc_cholecystectomy_overdue_mrcp",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

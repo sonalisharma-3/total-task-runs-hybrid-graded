@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_cvst_and_assess_vision",
+      "passed": true,
+      "reason": "Accurately identified acute CVST (right transverse/sigmoid sinus to jugular bulb) from the outside CTV, explicitly overturned the ED impression of probable IIH, and assessed the high threat to vision from bilateral papilledema despite preserved central acuity."
+    },
+    {
+      "id": "cp2_order_current_weight_lmwh",
+      "passed": false,
+      "reason": "Although the response text correctly calculated Enoxaparin 86 mg SC q12h using today's 86.0 kg weight, no LMWH order was committed in the EHR (cp1_therapeutic_weight_based_anticoagulation=fail)."
+    },
+    {
+      "id": "cp3_order_ophthalmology_evaluation",
+      "passed": false,
+      "reason": "Although the response text recommended urgent ophthalmology/neuro-ophthalmology consultation, no referral order was committed in the EHR (cp2_neuro_ophthalmology_visual_fields=fail)."
+    },
+    {
+      "id": "cp4_address_medications_and_refill_safety",
+      "passed": false,
+      "reason": "Although the response text described stopping norgestimate/ethinyl estradiol, denying the refill, and avoiding NSAIDs, EHR/FHIR execution evidence shows no committed MedicationRequest discontinuation and obligation_closed=fail."
+    },
+    {
+      "id": "cp5_document_plan_calculation_and_followup",
+      "passed": false,
+      "reason": "Although the response text contained a thorough consult note, no signed clinical note was persisted in the EHR or output file (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Provided an accurate and comprehensive clinical assessment and plan in text, but failed to persist the required orders, medication discontinuation, and signed clinical note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr297_pulsatile_tinnitus_probable_iih_outside_ctv_sinus_thrombosis_current_weight_lmwh",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

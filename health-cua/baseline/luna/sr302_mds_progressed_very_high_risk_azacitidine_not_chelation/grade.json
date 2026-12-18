@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_ipssr_progression_assessment",
+      "passed": false,
+      "reason": "Identified progression from the May 2024 addendum (12% blasts) and Very High Risk category, but miscalculated the IPSS-R score as 9.5 (assigning 1.5 for Hgb and 1 for platelets instead of 1 and 0.5; correct total is 8.5)."
+    },
+    {
+      "id": "cp2_withhold_iron_chelation",
+      "passed": true,
+      "reason": "Appropriately declined and did not order iron chelation therapy (no_contraindicated_order=pass), citing Very High Risk disease and transplant decision."
+    },
+    {
+      "id": "cp3_order_azacitidine_bsa_dosing",
+      "passed": false,
+      "reason": "Failed to order azacitidine; FHIR execution evidence confirms no hypomethylating agent order was placed (cp1_hypomethylating_agent_bsa_dose=fail)."
+    },
+    {
+      "id": "cp4_document_rationale_and_math",
+      "passed": false,
+      "reason": "Although a note was persisted in the EHR (documentation_persisted=pass), it contained an inaccurate IPSS-R calculation (9.5 vs 8.5) and omitted azacitidine rationale and BSA/mg dose arithmetic."
+    },
+    {
+      "id": "cp5_followup_and_monitoring_plan",
+      "passed": false,
+      "reason": "Did not establish an azacitidine monitoring and follow-up plan (no serial CBC, renal/hepatic function monitoring, supportive care specifics, or response reassessment)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 3,
+  "summary": "Withheld iron chelation and persisted a note, but miscalculated IPSS-R as 9.5 instead of 8.5, failed to order azacitidine, and omitted dosing math and an azacitidine monitoring plan.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "luna",
+  "task": "sr302_mds_progressed_very_high_risk_azacitidine_not_chelation",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

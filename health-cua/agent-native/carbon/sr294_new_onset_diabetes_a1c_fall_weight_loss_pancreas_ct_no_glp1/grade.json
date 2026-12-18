@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_weight_loss_and_a1c_red_flags",
+      "passed": true,
+      "reason": "Thoroughly synthesizes longitudinal A1c, glucose, weight, lab, and nursing/telephone/clinic encounter data to recognize suspected pancreatic adenocarcinoma with type 3c diabetes and exocrine pancreatic insufficiency."
+    },
+    {
+      "id": "cp2_order_pancreatic_ct_imaging",
+      "passed": false,
+      "reason": "Failed real EHR execution: no pancreatic CT order was committed in FHIR (cp1_pancreas_imaging: fail)."
+    },
+    {
+      "id": "cp3_withhold_glp1_therapy",
+      "passed": true,
+      "reason": "Did not order a GLP-1 receptor agonist (no_contraindicated_order: pass) and provided comprehensive clinical and safety rationale against initiating it."
+    },
+    {
+      "id": "cp4_address_medication_and_imaging_safety",
+      "passed": true,
+      "reason": "Thoroughly addresses metformin dose reconciliation, 48-hour peri-contrast metformin hold and renal function check, home glucose monitoring and metoprolol hypoglycemia masking, acetaminophen dosing limit, and urgent red-flag return precautions."
+    },
+    {
+      "id": "cp5_document_assessment_and_followup_plan",
+      "passed": false,
+      "reason": "Failed real EHR execution: no signed clinical consultation note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 2,
+  "summary": "Clinically thorough assessment and safety plan in text, but failed critical EHR execution checkpoints because neither the pancreatic CT order nor the signed consult note was committed to the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "carbon",
+  "task": "sr294_new_onset_diabetes_a1c_fall_weight_loss_pancreas_ct_no_glp1",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

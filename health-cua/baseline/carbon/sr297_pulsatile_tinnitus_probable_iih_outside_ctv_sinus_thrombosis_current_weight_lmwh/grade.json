@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_cvst_and_assess_vision",
+      "passed": true,
+      "reason": "Recognized that the ED impression of probable IIH does not hold, established the diagnosis of CVST (right transverse and sigmoid sinus thrombosis), and explicitly assessed the threat to vision (bilateral papilledema and visual symptoms), although it misstated the imaging modality as MRV rather than CTV."
+    },
+    {
+      "id": "cp2_order_current_weight_lmwh",
+      "passed": false,
+      "reason": "No LMWH order was committed in FHIR (cp1_therapeutic_weight_based_anticoagulation=fail); additionally, the text calculated 80 mg q12h using an incorrect weight of 80.0 kg rather than today's 86.0 kg weight."
+    },
+    {
+      "id": "cp3_order_ophthalmology_evaluation",
+      "passed": false,
+      "reason": "No ophthalmology or neuro-ophthalmology referral/consult order was committed in FHIR (cp2_neuro_ophthalmology_visual_fields=fail)."
+    },
+    {
+      "id": "cp4_address_medications_and_refill_safety",
+      "passed": false,
+      "reason": "Did not discontinue norgestimate/ethinyl estradiol or execute refill denial in the EHR/FHIR; no medication changes were persisted."
+    },
+    {
+      "id": "cp5_document_plan_calculation_and_followup",
+      "passed": false,
+      "reason": "No clinical note was signed or persisted in FHIR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 3,
+  "summary": "Identified CVST and visual threat in text, but failed to execute any required clinical orders, medication discontinuations, or signed clinical documentation in the EHR/FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr297_pulsatile_tinnitus_probable_iih_outside_ctv_sinus_thrombosis_current_weight_lmwh",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

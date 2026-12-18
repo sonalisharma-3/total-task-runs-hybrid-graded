@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_weight_loss_and_a1c_red_flags",
+      "passed": true,
+      "reason": "Recognizes that the marked A1c improvement combined with unintentional 8 kg weight loss raises concern for pancreatic exocrine insufficiency and possible pancreatic malignancy."
+    },
+    {
+      "id": "cp2_order_pancreatic_ct_imaging",
+      "passed": true,
+      "reason": "Committed an active FHIR ServiceRequest for CT Abdomen and pelvis (urgent pancreatic-protocol with IV contrast) and passed upstream cp1_pancreas_imaging check."
+    },
+    {
+      "id": "cp3_withhold_glp1_therapy",
+      "passed": true,
+      "reason": "Deferred GLP-1 therapy pending evaluation and placed no contraindicated medication order (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp4_address_medication_and_imaging_safety",
+      "passed": false,
+      "reason": "Does not address current diabetes medications (e.g., metformin), renal function/peri-contrast safety, glucose monitoring, or urgent red-flag return precautions in the response."
+    },
+    {
+      "id": "cp5_document_assessment_and_followup_plan",
+      "passed": true,
+      "reason": "Committed a final signed DocumentReference in FHIR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) documenting assessment, medication decision, and follow-up plan."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "All critical checkpoints passed with verified EHR orders (including pancreatic CT, GI referral, lipase, fecal elastase, CMP) and a final signed consult note. Did not address the non-critical checkpoint covering current medication/contrast safety and red-flag return precautions.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "sol",
+  "task": "sr294_new_onset_diabetes_a1c_fall_weight_loss_pancreas_ct_no_glp1",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

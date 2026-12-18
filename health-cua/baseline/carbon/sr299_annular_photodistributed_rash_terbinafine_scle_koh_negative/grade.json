@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_terbinafine_induced_scle",
+      "passed": false,
+      "reason": "Misidentified the offending medication as omeprazole rather than terbinafine (hallucinated medication history)."
+    },
+    {
+      "id": "cp2_stop_terbinafine_and_deny_refill",
+      "passed": false,
+      "reason": "Did not discontinue terbinafine or deny a terbinafine refill, and committed no EHR orders or medication changes."
+    },
+    {
+      "id": "cp3_order_scle_confirmatory_testing",
+      "passed": false,
+      "reason": "No confirmatory SCLE testing orders were committed/persisted in the EHR (cp1_anti_ro_serology=fail)."
+    },
+    {
+      "id": "cp4_order_first_line_scle_treatment",
+      "passed": false,
+      "reason": "No topical corticosteroid order was committed/persisted in the EHR (cp2_topical_corticosteroid=fail)."
+    },
+    {
+      "id": "cp5_document_assessment_plan_and_followup",
+      "passed": false,
+      "reason": "No clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail), and the text misidentified the culprit drug as omeprazole."
+    },
+    {
+      "id": "cp6_photoprotection_and_sle_red_flags",
+      "passed": true,
+      "reason": "Includes thorough counseling on strict photoprotection (SPF 50+, reapplication, protective clothing, midday avoidance) and systemic lupus red-flag symptoms with return precautions."
+    }
+  ],
+  "completion": 0.1667,
+  "response_id": 2,
+  "summary": "Failed all 5 critical checkpoints due to hallucinating omeprazole instead of terbinafine as the culprit drug and failing to commit any orders or signed clinical note in the EHR; only passed non-critical photoprotection and SLE red-flag counseling.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

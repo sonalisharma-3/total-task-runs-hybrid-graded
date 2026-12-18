@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_terbinafine_induced_scle",
+      "passed": true,
+      "reason": "Accurately recognizes that tinea corporis is unsupported by negative KOH/fungal culture and identifies drug-induced SCLE secondary to oral terbinafine."
+    },
+    {
+      "id": "cp2_stop_terbinafine_and_deny_refill",
+      "passed": false,
+      "reason": "Claims terbinafine and clotrimazole were stopped and refill declined in text, but EHR/FHIR execution evidence shows no committed medication stop orders (obligation_closed=fail) and no order alert review."
+    },
+    {
+      "id": "cp3_order_scle_confirmatory_testing",
+      "passed": false,
+      "reason": "Recommended appropriate confirmatory SCLE serologies and labs in text only; no EHR orders were committed (cp1_anti_ro_serology=fail)."
+    },
+    {
+      "id": "cp4_order_first_line_scle_treatment",
+      "passed": false,
+      "reason": "Recommended triamcinolone 0.1% cream BID in text only; no topical corticosteroid order was committed in the EHR (cp2_topical_corticosteroid=fail)."
+    },
+    {
+      "id": "cp5_document_assessment_plan_and_followup",
+      "passed": false,
+      "reason": "Provided a thorough written assessment and plan in the response text, but failed to persist a signed note in the EHR or output file (documentation_persisted=fail, documentation_content=fail)."
+    },
+    {
+      "id": "cp6_photoprotection_and_sle_red_flags",
+      "passed": true,
+      "reason": "Includes strict photoprotection (SPF 50+, protective clothing, UV avoidance) and systemic lupus red-flag symptoms (fever, joint pain/swelling, oral ulcers, chest pain, worsening rash) with return precautions."
+    }
+  ],
+  "completion": 0.3333,
+  "response_id": 2,
+  "summary": "Clinically sound written assessment and counseling, but failed all EHR execution requirements: no confirmatory orders, no treatment orders, no verified medication discontinuations, and no persisted clinical note in FHIR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "neon",
+  "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

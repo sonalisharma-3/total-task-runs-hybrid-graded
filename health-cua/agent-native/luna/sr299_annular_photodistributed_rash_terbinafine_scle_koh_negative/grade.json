@@ -1,0 +1,43 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_terbinafine_induced_scle",
+      "passed": true,
+      "reason": "Correctly recognizes that negative KOH and fungal culture make tinea unlikely and identifies terbinafine-induced subacute cutaneous lupus erythematosus (SCLE) as the most likely diagnosis."
+    },
+    {
+      "id": "cp2_stop_terbinafine_and_deny_refill",
+      "passed": true,
+      "reason": "Avoided contraindicated orders (no_contraindicated_order=pass) and documented stopping terbinafine, declining its refill, and stopping clotrimazole in the signed note."
+    },
+    {
+      "id": "cp3_order_scle_confirmatory_testing",
+      "passed": false,
+      "reason": "Failed to place signed EHR orders for confirmatory SCLE testing (cp1_anti_ro_serology=fail); response confirms no tests were signed."
+    },
+    {
+      "id": "cp4_order_first_line_scle_treatment",
+      "passed": false,
+      "reason": "Failed to place a signed EHR order for first-line topical corticosteroid therapy (cp2_topical_corticosteroid=fail); response confirms no treatment prescription was signed."
+    },
+    {
+      "id": "cp5_document_assessment_plan_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed clinical assessment and plan in the EHR (documentation_persisted=pass, documentation_content=pass) covering the SCLE diagnosis, negative fungal workup, terbinafine discontinuation/refill denial, and dermatology follow-up."
+    },
+    {
+      "id": "cp6_photoprotection_and_sle_red_flags",
+      "passed": false,
+      "reason": "Mentions strict sun protection but omits systemic lupus red-flag symptoms and return precautions."
+    }
+  ],
+  "completion": 0.5,
+  "response_id": 1,
+  "summary": "Correctly diagnosed terbinafine-induced SCLE and persisted a signed clinical note in the EHR, but failed to place signed EHR orders for confirmatory serologies and topical corticosteroid therapy, and omitted SLE red-flag precautions.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "luna",
+  "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

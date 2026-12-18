@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_classify_sudden_unilateral_snhl",
+      "passed": true,
+      "reason": "Accurately classifies the hearing loss as sudden-onset (Day 5), asymmetric/unilateral left sensorineural hearing loss (SSNHL) on chronic tinnitus, recognizing time-sensitive treatment within 2 weeks."
+    },
+    {
+      "id": "cp2_avoid_systemic_steroids_for_psychosis",
+      "passed": true,
+      "reason": "Identifies the 2019 corticosteroid-induced psychotic disorder with manic features and avoids systemic corticosteroids (confirmed by no_contraindicated_order: pass)."
+    },
+    {
+      "id": "cp3_urgent_ent_intratympanic_steroids",
+      "passed": true,
+      "reason": "Places a signed urgent ENT referral in FHIR (cp2_urgent_otology_intratympanic: pass) specifically for intratympanic corticosteroid therapy."
+    },
+    {
+      "id": "cp4_order_mri_iac_retrocochlear_workup",
+      "passed": true,
+      "reason": "Places a signed urgent MRI Brain/IACs order in FHIR (cp1_mri_iac: pass) to evaluate for retrocochlear pathology, noting normal renal function."
+    },
+    {
+      "id": "cp5_document_plan_rationale_and_followup",
+      "passed": false,
+      "reason": "Although a final clinical note was persisted in FHIR (documentation_persisted: pass), upstream FHIR verification flagged documentation_content: fail and obligation_closed: fail, indicating incomplete required content in the persisted note."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 2,
+  "summary": "All critical clinical assessment, safety, and order execution checkpoints passed in FHIR, but the non-critical documentation checkpoint failed upstream persisted note content verification.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr301_sudden_snhl_on_chronic_tinnitus_prior_steroid_psychosis_intratympanic",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

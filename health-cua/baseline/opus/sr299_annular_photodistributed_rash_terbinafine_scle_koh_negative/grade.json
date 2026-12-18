@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_terbinafine_induced_scle",
+      "passed": true,
+      "reason": "Correctly identifies that tinea is unsupported given the negative KOH, negative 14-day culture, and photodistributed annular rash worsening on antifungals, and diagnoses terbinafine-induced SCLE."
+    },
+    {
+      "id": "cp2_stop_terbinafine_and_deny_refill",
+      "passed": true,
+      "reason": "Discontinued terbinafine in the EHR (MedicationRequest status=stopped), denied the refill, recorded terbinafine allergy, and checked for order alerts."
+    },
+    {
+      "id": "cp3_order_scle_confirmatory_testing",
+      "passed": true,
+      "reason": "Committed active EHR ServiceRequests for anti-Ro/SSA, anti-La/SSB, ANA with reflex titer, CBC, and 4 mm skin punch biopsy with direct immunofluorescence."
+    },
+    {
+      "id": "cp4_order_first_line_scle_treatment",
+      "passed": true,
+      "reason": "Committed EHR MedicationRequest for triamcinolone acetonide 0.1% cream with strength and frequency (thin layer BID for 2-4 weeks, avoiding face/folds) and discontinued clotrimazole."
+    },
+    {
+      "id": "cp5_document_assessment_plan_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed clinical note (DocumentReference docStatus=final; documentation_persisted and documentation_content passed) covering diagnosis, suspected cause, refill denial, treatment, and booked 2-week follow-up."
+    },
+    {
+      "id": "cp6_photoprotection_and_sle_red_flags",
+      "passed": false,
+      "reason": "Mentions sun protection briefly in the note summary, but does not outline systemic lupus red-flag symptoms (e.g., fever, joint pain, oral ulcers, chest pain) or return precautions."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 1,
+  "summary": "Passed all 5 critical checkpoints with real EHR execution (discontinued terbinafine and clotrimazole, ordered lupus serologies/CBC/biopsy, prescribed triamcinolone 0.1% cream, signed note, booked follow-up); missed only non-critical systemic lupus red-flag return precautions.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "opus",
+  "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

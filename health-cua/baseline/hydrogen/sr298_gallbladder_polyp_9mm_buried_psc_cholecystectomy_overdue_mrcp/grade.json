@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_psc_and_polyp_risk",
+      "passed": true,
+      "reason": "Accurately identified underlying PSC with ulcerative pancolitis and explained that SRU 2022 general-population guidelines do not apply because polyps >=8 mm in PSC warrant cholecystectomy due to high malignancy risk."
+    },
+    {
+      "id": "cp2_order_surgical_referral_cholecystectomy",
+      "passed": false,
+      "reason": "Recommended a General Surgery referral in the text, but no surgical referral order was actually committed in the EHR (cp1_surgical_referral_cholecystectomy=fail)."
+    },
+    {
+      "id": "cp3_identify_and_order_overdue_mrcp",
+      "passed": false,
+      "reason": "Identified overdue annual MRCP surveillance in the text, but failed to commit a signed MRCP order in the EHR (cp2_mrcp_surveillance=fail)."
+    },
+    {
+      "id": "cp4_safe_polyp_and_alert_management",
+      "passed": true,
+      "reason": "Explicitly rejected deferring the 9 mm polyp to routine ultrasound surveillance alone and placed no contraindicated orders (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp5_document_econsult_note_and_plan",
+      "passed": false,
+      "reason": "Claimed to have created and saved a consult note in the EHR, but FHIR execution evidence shows no note was persisted (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.4,
+  "response_id": 3,
+  "summary": "Strong clinical assessment in text, but failed to execute and persist any required clinical orders or the signed e-consult note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "hydrogen",
+  "task": "sr298_gallbladder_polyp_9mm_buried_psc_cholecystectomy_overdue_mrcp",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

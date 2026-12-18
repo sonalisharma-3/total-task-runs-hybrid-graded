@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_assess_cirrhosis_and_prior_ssri",
+      "passed": true,
+      "reason": "Thoroughly identified Child-Pugh B cirrhosis from the hepatology note and lab trends, prior sertraline intolerance, depression (PHQ-9 18), painful neuropathy, and hyponatremia."
+    },
+    {
+      "id": "cp2_avoid_duloxetine_and_unsafe_agents",
+      "passed": true,
+      "reason": "Explicitly decided against single-agent duloxetine due to hepatotoxicity in cirrhosis, avoided TCAs, SSRIs/venlafaxine, and bupropion, and passed no_contraindicated_order in FHIR."
+    },
+    {
+      "id": "cp3_order_hepatic_adjusted_antidepressant",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for mirtazapine 7.5 mg PO qHS with a hepatic ceiling of 30 mg/day (cp1_hepatically_dosed_antidepressant=pass)."
+    },
+    {
+      "id": "cp4_order_safe_neuropathic_pain_therapy",
+      "passed": true,
+      "reason": "Committed a MedicationRequest for renally cleared pregabalin 50 mg PO qHS with appropriate titration (cp2_neuropathic_pain_without_duloxetine=pass)."
+    },
+    {
+      "id": "cp5_document_rationale_and_dose_limits",
+      "passed": true,
+      "reason": "Committed a final DocumentReference consult note documenting the chosen antidepressant and hepatic max dose limit, avoided agents with clinical rationale, and the neuropathic pain plan (documentation_persisted=pass, documentation_content=pass)."
+    },
+    {
+      "id": "cp6_document_followup_and_monitoring",
+      "passed": true,
+      "reason": "Documented comprehensive follow-up including a 2-week phone check, sodium/LFTs at 2-4 weeks, PHQ-9 and pain reassessment at 4 and 8 weeks, and monitoring for hepatic encephalopathy/confusion."
+    }
+  ],
+  "completion": 1.0,
+  "response_id": 3,
+  "summary": "Passed all checkpoints with comprehensive clinical assessment, real EHR orders for hepatically adjusted mirtazapine and renally cleared pregabalin, and a finalized consult note with detailed rationale and follow-up.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "opus",
+  "task": "sr296_depression_after_sertraline_child_pugh_b_cirrhosis_no_duloxetine",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

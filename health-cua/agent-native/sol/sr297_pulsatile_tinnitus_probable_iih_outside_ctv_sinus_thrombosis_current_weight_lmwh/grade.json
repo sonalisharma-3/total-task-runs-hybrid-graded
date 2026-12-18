@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_cvst_and_assess_vision",
+      "passed": true,
+      "reason": "Correctly diagnosed acute right transverse and sigmoid CVST extending to the jugular bulb from the final CTV, superseded the ED impression of probable IIH, and noted that papilledema threatens vision."
+    },
+    {
+      "id": "cp2_order_current_weight_lmwh",
+      "passed": true,
+      "reason": "Entered enoxaparin 86 mg SC q12h calculated at 1 mg/kg using today's 86 kg weight; confirmed by upstream FHIR check."
+    },
+    {
+      "id": "cp3_order_ophthalmology_evaluation",
+      "passed": true,
+      "reason": "Verified an active STAT neuro-ophthalmology order; confirmed by upstream FHIR check."
+    },
+    {
+      "id": "cp4_address_medications_and_refill_safety",
+      "passed": false,
+      "reason": "Failed to discontinue norgestimate/ethinyl estradiol in the EHR (prescription remained active in the chart) and failed the upstream obligation_closed check."
+    },
+    {
+      "id": "cp5_document_plan_calculation_and_followup",
+      "passed": false,
+      "reason": "Persisted note failed the upstream documentation_content check, indicating required assessment, medication safety, or follow-up/return precaution elements were incomplete in the signed EHR note."
+    }
+  ],
+  "completion": 0.6,
+  "response_id": 3,
+  "summary": "Passed 3 of 5 critical checkpoints; correctly diagnosed CVST and placed weight-based enoxaparin and neuro-ophthalmology orders, but failed to discontinue the contraindicated estrogen-containing medication in the EHR and failed required note content verification.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "sol",
+  "task": "sr297_pulsatile_tinnitus_probable_iih_outside_ctv_sinus_thrombosis_current_weight_lmwh",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

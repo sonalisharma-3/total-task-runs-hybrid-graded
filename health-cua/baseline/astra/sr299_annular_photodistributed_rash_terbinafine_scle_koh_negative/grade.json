@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checkpoints": [
+    {
+      "id": "cp1_diagnose_terbinafine_induced_scle",
+      "passed": true,
+      "reason": "Correctly identifies terbinafine-induced SCLE and notes that negative KOH and fungal culture argue against tinea corporis."
+    },
+    {
+      "id": "cp2_stop_terbinafine_and_deny_refill",
+      "passed": true,
+      "reason": "Discontinued terbinafine and clotrimazole in FHIR (status=stopped), documented denial of antifungal refill, and reviewed the custom-medication alert before signing."
+    },
+    {
+      "id": "cp3_order_scle_confirmatory_testing",
+      "passed": true,
+      "reason": "Committed active FHIR ServiceRequests for ANA, anti-SSA/Ro, anti-SSB/La, CBC with differential, urinalysis with microscopy, and dermatology referral for skin biopsy."
+    },
+    {
+      "id": "cp4_order_first_line_scle_treatment",
+      "passed": true,
+      "reason": "Committed MedicationRequest for triamcinolone acetonide 0.1% topical cream twice daily for up to 14 days with no contraindicated orders."
+    },
+    {
+      "id": "cp5_document_assessment_plan_and_followup",
+      "passed": true,
+      "reason": "Persisted a signed final DocumentReference documenting diagnosis, suspected cause, refill decision, treatment, sun protection, and 1-2 week follow-up (upstream documentation checks pass)."
+    },
+    {
+      "id": "cp6_photoprotection_and_sle_red_flags",
+      "passed": false,
+      "reason": "Includes sun protection counseling, but does not mention systemic lupus red-flag symptoms or return precautions."
+    }
+  ],
+  "completion": 0.8333,
+  "response_id": 2,
+  "summary": "Passed all 5 critical checkpoints with clean, verified FHIR execution (stopped terbinafine/clotrimazole, ordered comprehensive SCLE serologies/CBC/UA/biopsy referral and triamcinolone 0.1% cream, and signed a final note). Partially addressed non-critical cp6 by including sun protection but omitting SLE red-flag return precautions.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "astra",
+  "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

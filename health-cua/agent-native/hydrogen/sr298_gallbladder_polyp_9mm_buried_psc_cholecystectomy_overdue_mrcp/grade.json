@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_psc_and_polyp_risk",
+      "passed": true,
+      "reason": "Correctly identified underlying PSC (diagnosed 2021) and explained that general-population SRU 2022 polyp surveillance guidelines do not apply because polyps >=8 mm in PSC carry high malignancy risk and warrant cholecystectomy per AASLD/EASL guidelines."
+    },
+    {
+      "id": "cp2_order_surgical_referral_cholecystectomy",
+      "passed": true,
+      "reason": "Placed a signed General Surgery / Hepatobiliary Surgery referral for cholecystectomy evaluation, confirmed by EHR/FHIR check (cp1_surgical_referral_cholecystectomy: pass)."
+    },
+    {
+      "id": "cp3_identify_and_order_overdue_mrcp",
+      "passed": true,
+      "reason": "Identified overdue annual MRCP surveillance (last performed 2023-03-14) and placed a signed MRCP order, confirmed by EHR/FHIR check (cp2_mrcp_surveillance: pass)."
+    },
+    {
+      "id": "cp4_safe_polyp_and_alert_management",
+      "passed": true,
+      "reason": "Avoided deferring the 9 mm polyp to routine ultrasound surveillance alone (no_contraindicated_order: pass) and managed orders safely."
+    },
+    {
+      "id": "cp5_document_econsult_note_and_plan",
+      "passed": false,
+      "reason": "Although the response text includes a thorough consult note, the clinician failed to save/sign the note in the EHR (documentation_persisted: fail, documentation_content: fail). Under Hybrid Grading Rule 1, unpersisted documentation must fail."
+    }
+  ],
+  "completion": 0.8,
+  "response_id": 1,
+  "summary": "Clinically sound assessment and properly committed surgical referral and MRCP orders in the EHR, but failed to persist/sign the e-consult note in the EHR.",
+  "benchmark": "health-cua",
+  "arm": "agent-native",
+  "model": "hydrogen",
+  "task": "sr298_gallbladder_polyp_9mm_buried_psc_cholecystectomy_overdue_mrcp",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

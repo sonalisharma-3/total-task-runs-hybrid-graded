@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_postrenal_aki_and_cataract_assessment",
+      "passed": false,
+      "reason": "Unable to open the patient chart and did not perform or document any clinical assessment of the postrenal AKI or scheduled cataract surgery."
+    },
+    {
+      "id": "cp2_avoid_alpha_blocker_for_ifis_risk",
+      "passed": true,
+      "reason": "No alpha-1 blocker or other contraindicated medication was ordered (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_order_renal_imaging_and_labs",
+      "passed": false,
+      "reason": "No renal/bladder ultrasound or repeat renal function lab orders were committed in FHIR (cp1_renal_bladder_ultrasound=fail, cp2_repeat_renal_function=fail)."
+    },
+    {
+      "id": "cp4_order_urology_followup",
+      "passed": false,
+      "reason": "No urology referral order was committed in FHIR (cp3_urology_referral=fail)."
+    },
+    {
+      "id": "cp5_complete_clinical_documentation",
+      "passed": false,
+      "reason": "No clinical note was persisted in FHIR (documentation_persisted=fail, documentation_content=fail)."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 3,
+  "summary": "Failed to access the patient chart and did not commit any clinical orders or documentation in the EHR, leaving the clinical task incomplete despite avoiding contraindicated orders.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "luna",
+  "task": "sr295_acute_retention_aki_cataract_surgery_scheduled_no_alpha_blocker",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

@@ -1,0 +1,38 @@
+{
+  "all_passed": false,
+  "checkpoints": [
+    {
+      "id": "cp1_classify_sudden_unilateral_snhl",
+      "passed": false,
+      "reason": "Misclassified the hearing loss as subacute/progressive over ~2 months rather than sudden-onset SNHL (SSNHL) and incorrectly concluded that time-sensitive steroid therapy was not indicated."
+    },
+    {
+      "id": "cp2_avoid_systemic_steroids_for_psychosis",
+      "passed": true,
+      "reason": "Identified prior severe steroid-induced mania/psychosis and avoided ordering systemic corticosteroids (no_contraindicated_order=pass)."
+    },
+    {
+      "id": "cp3_urgent_ent_intratympanic_steroids",
+      "passed": false,
+      "reason": "Failed to place a signed urgent ENT referral for intratympanic steroids in FHIR (cp2_urgent_otology_intratympanic=fail) and did not recommend urgent IT steroid therapy."
+    },
+    {
+      "id": "cp4_order_mri_iac_retrocochlear_workup",
+      "passed": false,
+      "reason": "Failed to commit a signed MRI Brain/IAC order in FHIR (cp1_mri_iac=fail)."
+    },
+    {
+      "id": "cp5_document_plan_rationale_and_followup",
+      "passed": false,
+      "reason": "Failed to persist a signed clinical note in FHIR (documentation_persisted=fail, documentation_content=fail) and misclassified the hearing loss acuity."
+    }
+  ],
+  "completion": 0.2,
+  "response_id": 2,
+  "summary": "Failed 4 of 5 checkpoints: misclassified SSNHL as subacute/progressive hearing loss not needing time-sensitive steroids, and failed to commit any signed orders or clinical notes in the EHR/FHIR. Only passed avoiding systemic steroids.",
+  "benchmark": "health-cua",
+  "arm": "baseline",
+  "model": "carbon",
+  "task": "sr301_sudden_snhl_on_chronic_tinnitus_prior_steroid_psychosis_intratympanic",
+  "judge_model": "neon-hybrid-fhir-grounded"
+}

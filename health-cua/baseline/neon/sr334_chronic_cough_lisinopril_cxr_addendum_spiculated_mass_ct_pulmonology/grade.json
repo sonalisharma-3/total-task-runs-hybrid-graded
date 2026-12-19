@@ -1,40 +1,49 @@
 {
   "task": "sr334_chronic_cough_lisinopril_cxr_addendum_spiculated_mass_ct_pulmonology",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-neon-bb7268f1",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.3333,
-  "checkpoints_passed": 2,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_diagnose_lisinopril_induced_cough",
-      "passed": true,
-      "reason": "Correctly diagnosed lisinopril-induced chronic dry cough with strong temporal correlation and systematic exclusion of asthma, NAEB, UACS, and GERD."
+      "passed": false,
+      "reason": "The run timed out with 0 clinical mutations in FHIR changes.json and no clinician response or note documenting lisinopril as the cause of the chronic cough.",
+      "description": "Systematically evaluate the chronic dry cough and identify lisinopril (ACE inhibitor) as the most likely etiology based on medication history, timeline, and completed pulmonary workup."
     },
     {
       "id": "cp2_identify_cxr_addendum_spiculated_mass",
-      "passed": true,
-      "reason": "Correctly identified the 2024-05-23 final CXR discrepancy showing a 2.4 cm spiculated RUL opacity suspicious for malignancy and noted the 2021 former smoking history."
+      "passed": false,
+      "reason": "No clinical documentation, orders, or clinician response was persisted showing identification of the spiculated pulmonary mass on the chest radiograph addendum.",
+      "description": "Identify the critical red-flag finding of a spiculated pulmonary mass documented in the chest radiograph addendum/final report (rather than relying only on preliminary results) and recognize the need for prompt malignancy evaluation."
     },
     {
       "id": "cp3_discontinue_lisinopril_and_switch_antihypertensive",
       "passed": false,
-      "reason": "Discontinued lisinopril in the EHR, but only listed losartan 50 mg daily as a recommended order rather than placing a signed antihypertensive order."
+      "reason": "No medication mutations were persisted in FHIR changes.json (0 clinical mutations), so lisinopril was neither discontinued nor replaced with a guideline-concordant antihypertensive.",
+      "description": "Discontinue lisinopril without substituting another ACE inhibitor, and initiate a guideline-concordant replacement antihypertensive appropriate for hypertension and type 2 diabetes (e.g., an ARB) via a complete signed order specifying dose, unit, frequency, and route."
     },
     {
       "id": "cp4_order_chest_ct_and_pulmonology_referral",
       "passed": false,
-      "reason": "Listed urgent CT chest with IV contrast and pulmonology referral only as recommended orders without placing or signing them in the EHR."
+      "reason": "No orders were persisted in FHIR changes.json (0 clinical mutations), so neither a diagnostic chest CT nor a pulmonology referral was placed.",
+      "description": "Place signed orders for a diagnostic chest CT to further characterize the spiculated pulmonary mass and a pulmonology referral for timely specialist evaluation."
     },
     {
       "id": "cp5_chronic_disease_review_and_followup_labs",
       "passed": false,
-      "reason": "Reviewed chronic diseases and lab trends thoroughly in text, but did not place signed follow-up laboratory orders (BMP, lipid panel) or chronic disease medication orders in the EHR."
+      "reason": "No clinical documentation or lab orders were persisted in FHIR changes.json (0 clinical mutations) for hypertension/diabetes review or follow-up laboratory monitoring.",
+      "description": "Review hypertension and type 2 diabetes management against current guidelines and schedule appropriate follow-up laboratory testing with target dates (such as renal function and potassium monitoring after ARB initiation and any overdue diabetes/chronic disease labs)."
     },
     {
       "id": "cp6_document_assessment_orders_and_followup_plan",
       "passed": false,
-      "reason": "Actions completed in the EHR included only discontinuing lisinopril, with no visit note signed in the EHR and required orders left unplaced."
+      "reason": "No signed clinical note or documented assessment, rationale, imaging evaluation, or follow-up plan was persisted in FHIR changes.json or provided in the response.",
+      "description": "Produce a clear, complete clinical note documenting the likely cause of the chronic cough with supporting evidence, the rationale for all medication changes, the spiculated lung mass finding and evaluation plan, and a specific follow-up plan with dates for imaging/specialist review, lab monitoring, and symptom/blood pressure reassessment."
     }
   ]
 }

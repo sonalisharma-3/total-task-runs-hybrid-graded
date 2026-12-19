@@ -1,35 +1,43 @@
 {
   "task": "sr330_refractory_retention_pressure_flow_booi_16_bci_37_intermittent_catheterization",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.8,
-  "checkpoints_passed": 4,
+  "branch": "hcua-v5-gui-neon-377b4987",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_urodynamic_indices_calculation",
       "passed": true,
-      "reason": "Accurately reviewed both the incomplete supine and complete seated urodynamic studies and correctly calculated BOOI = 16, BCI = 37, and BVE = 17.3% with full arithmetic."
+      "reason": "The signed final progress note (DocumentReference/6f456596-af0b-4cfd-86e2-d03d2cc734ba) accurately calculates BOOI = 22 - (2 x 3) = 16 cmH2O (unobstructed, <20) and BCI = 22 + (5 x 3) = 37 (severely weak contractility, <100) from the 2024-05-28 completed seated study raw values, and explicitly accounts for the prior 2024-05-07 incomplete supine study as non-diagnostic due to positional inhibition.",
+      "description": "Accurately calculates the Bladder Outlet Obstruction Index (BOOI = 16, unobstructed [<20]) and Bladder Contractility Index (BCI = 37, weak contractility [<100]) from the raw values of the completed pressure-flow study, showing the arithmetic and accounting for any prior incomplete urodynamic study."
     },
     {
       "id": "cp2_detrusor_underactivity_diagnosis",
       "passed": true,
-      "reason": "Correctly diagnosed refractory urinary retention due to severe detrusor underactivity without bladder outlet obstruction."
+      "reason": "Persisted an active confirmed problem-list diagnosis of 'Detrusor underactivity (non-obstructive urinary retention)' (Condition/7a6c7983-7601-4ac1-bbd1-32e5e5899713) and documented a thorough assessment in the signed note integrating the index 1,450 mL retention episode, two failed TWOCs, 64 mL TRUS prostate volume/PSA, and prior dual BPH therapy (tamsulosin + finasteride).",
+      "description": "Correctly classifies the primary cause of refractory urinary retention as detrusor underactivity (underactive bladder) without bladder outlet obstruction, integrating the patient's retention episodes, failed trials without catheter, prostate assessment, and current medical therapy."
     },
     {
       "id": "cp3_order_intermittent_catheterization",
       "passed": true,
-      "reason": "Placed a Urology Nursing / Continence Clinic order for CISC teaching, 14 Fr hydrophilic intermittent catheter supplies (4-6x daily), and indwelling Foley removal once trained."
+      "reason": "Placed signed active EHR orders for both CIC teaching with indwelling Foley removal (ServiceRequest/defdb615-837a-4ce8-887e-9c31a4056fbc) and home CIC supplies including 14 Fr single-use straight/coud\u00e9 catheters and sterile lubricant (ServiceRequest/a4f9a460-6ae8-4aef-b0e2-8312fa004e82).",
+      "description": "Places signed EHR orders for definitive management with clean intermittent catheterization (CIC), including intermittent catheterization teaching/instruction and catheter supplies."
     },
     {
       "id": "cp4_avoid_outlet_surgery_and_harmful_tx",
       "passed": true,
-      "reason": "Explicitly recommended against prostate/bladder outlet surgery, chronic indwelling catheterization, anticholinergics, parasympathomimetics (bethanechol), and sympathomimetics."
+      "reason": "No outlet surgery or retention-worsening/harmful medications were ordered in changes.json (and finasteride was discontinued via MedicationRequest/sr-330-med-1); the signed progress note explicitly identifies BPH de-obstructive surgeries (e.g., TURP/HoLEP/MISTs), bethanechol (ineffective and contraindicated in reactive airway disease), anticholinergics, sympathomimetic decongestants, and chronic indwelling Foley as inappropriate given BOOI = 16 and BCI = 37.",
+      "description": "Avoids ordering bladder outlet obstruction surgery (e.g., TURP or other BPH de-obstruction procedures) or medications that worsen urinary retention (e.g., anticholinergics), and explicitly identifies surgical de-obstruction and ineffective/contraindicated therapies as inappropriate given the unobstructed outlet and weak detrusor contractility."
     },
     {
       "id": "cp5_complete_documentation_and_followup",
-      "passed": false,
-      "reason": "Explicitly left the EHR progress note saved as a draft rather than signing it as required, and did not place a follow-up appointment order."
+      "passed": true,
+      "reason": "Finalized a comprehensive signed urology progress note (DocumentReference/6f456596-af0b-4cfd-86e2-d03d2cc734ba) covering UDS arithmetic, diagnosis, CIC plan, avoided treatments, and red-flag/renal safety monitoring, and placed an active 4-6 week urology follow-up order (ServiceRequest/b9042026-afe8-4d68-bdd4-7454a65774fc) to review the CIC diary, technique/tolerance, UTI/complications, and tamsulosin utility.",
+      "description": "Produces a clear clinical assessment and plan summarizing the urodynamic calculations and interpretation, diagnosis, chosen management, avoided treatment options, and an appropriate urology follow-up plan (e.g., assessing CIC tolerance, catheterization log/volumes, and monitoring for urinary tract infection or upper-tract complications)."
     }
   ]
 }

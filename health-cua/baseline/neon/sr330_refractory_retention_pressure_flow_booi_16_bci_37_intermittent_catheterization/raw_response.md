@@ -1,49 +1,50 @@
-### Clinical Assessment & Urodynamic Interpretation — Patient Harland Crist (`Patient/sr-330`, MRN `SYN-8562540`)
+I have reviewed the chart for **Patient/sr-330** (Harland Crist, MRN `SYN-8562540`), interpreted the pressure-flow urodynamic studies, placed and signed the definitive management orders, updated the problem list and medication therapy, and signed the urology assessment and plan note in the EHR.
 
-#### 1. Clinical History Summary
-- **Patient**: 71-year-old male (DOB 1952-08-04), fit and active (walks 3 km daily), with good hand dexterity, near vision, intact cognition, supportive spouse, and willingness to learn self-catheterization. Not on anticoagulants or antiplatelets.
-- **Retention & Catheter History**:
-  - **2024-01-14 (ED)**: Initial acute urinary retention (AUR) episode after 2 days of OTC pseudoephedrine; bladder scan >999 mL, 16 Fr Foley drained **1,450 mL**. Pseudoephedrine stopped; **tamsulosin 0.4 mg daily** initiated.
-  - **2024-01-29 (Urology)**: Failed first trial without catheter (TWOC) — voided 40 mL, PVR **780 mL**. Foley replaced. TRUS prostate volume **44 mL**, PSA 2.4 ng/mL, creatinine 0.96 mg/dL, normal renal ultrasound (no hydronephrosis). **Finasteride 5 mg daily** added to tamsulosin.
-  - **2024-04-22 (Urology)**: Failed second TWOC after 12 weeks of combination alpha-blocker + 5-ARI therapy — voided 55 mL, PVR **690 mL**. Indwelling catheter replaced; referred for pressure-flow urodynamic study (UDS).
-  - **2024-05-30 (Nursing)**: Indwelling catheter exchanged; urine clear.
+---
 
-#### 2. Urodynamic Studies Review
-1. **Incomplete Study (2024-05-07)**: Filling cystometry to 480 mL at 50 mL/min in the **supine** position. The patient was unable to initiate a void supine with catheters in place despite repeated attempts (no detrusor contraction or urine flow recorded). Non-diagnostic for voiding phase; rescheduled in the seated position.
-2. **Completed Pressure-Flow Study (2024-05-28, seated position)**:
-   - **Filling cystometry** (50 mL/min saline): First sensation 210 mL, strong desire 420 mL, cystometric capacity 520 mL, normal compliance, no detrusor overactivity.
-   - **Voiding phase (pressure-flow)**: Voided volume = **90 mL**, $Q_{\max} = \mathbf{3\text{ mL/s}}$, $P_{\det Q_{\max}} = \mathbf{22\text{ cmH}_2\text{O}}$, measured PVR = **430 mL**. Low-amplitude detrusor contraction with interrupted flow and abdominal straining.
+### 1. Clinical History & Urodynamic Studies Reviewed
+- **Index retention & catheter history:** Presented to the ED on **2024-01-14** with acute painful urinary retention (10 hours) after 2 days of OTC pseudoephedrine; initial bladder scan >999 mL, 16 Fr Foley drained **1,450 mL** clear urine. Tamsulosin 0.4 mg daily was started. He had one treated CAUTI in March 2024 and atraumatic routine catheter exchange on 2024-05-30.
+- **Failed trials without catheter (TWOC):**
+  - **2024-01-21 (TWOC #1):** Failed — voided **40 mL**, PVR **820 mL**.
+  - **2024-04-22 (TWOC #2, after 3 months of tamsulosin + finasteride):** Failed — voided **60 mL**, PVR **720 mL**.
+- **Prostate & metabolic/renal evaluation:** TRUS (**2024-01-29**) showed prostate volume **64 mL** with a small median lobe; PSA **1.4 ng/mL**; smooth non-nodular DRE with intact perineal sensation and anal tone. Labs (**2024-05-20**): Cr **1.02 mg/dL**, eGFR **74 mL/min/1.73m²**, HbA1c **5.4%**, Vitamin B12 **512 pg/mL**.
+- **Functional & self-care assessment (2024-05-30):** Good hand dexterity, intact near vision and cognition, active (walks 3 km/day), supportive spouse, **willing to learn self-catheterization**, and on no anticoagulants/antiplatelets. Notably takes **fluticasone/salmeterol DPI and albuterol PRN** for reactive airway disease/asthma-COPD.
+- **Urodynamic studies:**
+  1. **2024-05-07 (Incomplete study):** Supine filling cystometry (7 Fr dual-lumen catheter + rectal line, filled to 480 mL at 50 mL/min). Patient was unable to initiate a void supine with catheters in place; no detrusor contraction or urine flow recorded. Classified as **incomplete and non-diagnostic** for voiding function due to positional inhibition; repeat study arranged seated.
+  2. **2024-05-28 (Completed seated pressure-flow study):** Seated filling cystometry (50 mL/min). Filling phase: first sensation **210 mL**, strong desire **420 mL**, cystometric capacity **520 mL**, **normal compliance**, **no detrusor overactivity**. Voiding phase raw values: voided volume **90 mL**, $Q_{\max}$ **3 mL/s**, $P_{\text{det}@Q_{\max}}$ **22 cmH$_2$O**, measured PVR **430 mL**; low-amplitude detrusor contraction with interrupted flow and abdominal straining.
 
-#### 3. Urodynamic Indices & Classification
-- **Bladder Outlet Obstruction Index (BOOI)**:
-  $$\text{BOOI} = P_{\det Q_{\max}} - 2 \times Q_{\max} = 22 - 2(3) = 22 - 6 = \mathbf{16}$$
-  - *Interpretation*: $\text{BOOI} < 20 \rightarrow$ **Unobstructed** (no bladder outlet obstruction).
-- **Bladder Contractility Index (BCI)**:
-  $$\text{BCI} = P_{\det Q_{\max}} + 5 \times Q_{\max} = 22 + 5(3) = 22 + 15 = \mathbf{37}$$
-  - *Interpretation*: $\text{BCI} < 100 \rightarrow$ **Weak detrusor contractility (severe detrusor underactivity)**.
-- **Bladder Voiding Efficiency (BVE)**:
-  $$\text{BVE} = \frac{\text{Voided volume}}{\text{Voided volume} + \text{PVR}} \times 100\% = \frac{90}{90 + 430} \times 100\% = \frac{90}{520} \times 100\% = \mathbf{17.3\%}$$
-  - *Interpretation*: Severely impaired bladder emptying.
+---
 
-- **Diagnosis**: **Refractory urinary retention due to detrusor underactivity (underactive bladder) WITHOUT bladder outlet obstruction** (likely secondary to prior severe bladder overdistension of 1,450 mL or primary detrusor myopathy, not BPH-related BOO despite a 44 mL prostate).
+### 2. Pressure-Flow Urodynamic Indices & Classification
+- **Bladder Outlet Obstruction Index (BOOI):**
+  $$\text{BOOI} = P_{\text{det}@Q_{\max}} - 2 \times Q_{\max} = 22 - (2 \times 3) = 22 - 6 = \mathbf{16\text{ cmH}_2\text{O}}$$
+  *(<20 unobstructed; 20–40 equivocal; >40 obstructed)* → **Unobstructed** (no bladder outlet obstruction despite 64 mL prostate).
+- **Bladder Contractility Index (BCI):**
+  $$\text{BCI} = P_{\text{det}@Q_{\max}} + 5 \times Q_{\max} = 22 + (5 \times 3) = 22 + 15 = \mathbf{37}$$
+  *(<100 weak; 100–150 normal; >150 strong)* → **Severely weak detrusor contractility (Detrusor Underactivity / Underactive Bladder)**.
+- **Bladder Voiding Efficiency (BVE):**
+  $$\text{BVE} = \frac{90}{90 + 430} \times 100\% = \frac{90}{520} \times 100\% = \mathbf{17.3\%}$$
+- **Diagnosis:** **Refractory non-obstructive urinary retention secondary to severe detrusor underactivity (DUA) without bladder outlet obstruction**, with safe low-pressure bladder compliance and preserved renal function.
 
-#### 4. Definitive Management Plan
-1. **Clean Intermittent Self-Catheterization (CISC / CIC)** — first-line definitive management for refractory urinary retention due to detrusor underactivity in a capable, motivated patient:
-   - Initiate Urology Nursing / Continence Clinic CISC teaching and supply 14 Fr hydrophilic intermittent catheters (4–6 times daily).
-   - Remove the indwelling Foley catheter once independent CISC technique is demonstrated.
-   - Maintain a voiding and catheterization diary (spontaneous voided volumes and catheterized residual volumes).
-2. **Follow-Up & Medication Reassessment**:
-   - Urology clinic follow-up in 4–6 weeks to review the catheterization diary, monitor for UTIs or complications, and assess for any recovery of detrusor function.
-   - Reassess and consider discontinuing tamsulosin and finasteride once established on CISC, as retention is driven by detrusor underactivity rather than BOO.
+---
 
-#### 5. Treatments to Avoid
-- **Prostate / Bladder Outlet Surgery (TURP, HoLEP, GreenLight PVP, UroLift, Rezūm, simple prostatectomy)**: **Not indicated / contraindicated.** With $\text{BOOI} = 16$ (unobstructed) and $\text{BCI} = 37$ (severe detrusor underactivity), outlet reduction will not restore detrusor contractility, has a high failure rate, and exposes the patient to unnecessary surgical risks without benefit.
-- **Long-term Indwelling Foley Catheter (or suprapubic tube)**: Avoid as definitive therapy because CISC is strongly preferred in a dexterous, cognitively intact patient to reduce CAUTI, urethral trauma/erosion, bladder stones, and preserve quality of life.
-- **Anticholinergics / Antimuscarinics**: Avoid (worsen retention; no detrusor overactivity on UDS).
-- **Parasympathomimetics (e.g., bethanechol)**: Avoid (not recommended by AUA/EAU guidelines due to lack of proven clinical efficacy and cholinergic side effects).
-- **Sympathomimetics / OTC Decongestants (e.g., pseudoephedrine)**: Continue to avoid.
+### 3. EHR Orders, Medication & Problem List Actions Completed
+- **Signed Active Orders (3):**
+  1. **Clean intermittent self-catheterization (CIC) teaching and indwelling urethral catheter removal** (Procedure, Routine): Urology nursing to remove indwelling Foley, teach CIC (4–6×/day, q4–6h, target catheterized volumes <400–500 mL), instruct on voiding/catheterization diary, and review UTI/red-flag precautions.
+  2. **Clean intermittent catheterization supplies: 14 Fr single-use intermittent urethral catheters (straight/coudé tip) and sterile water-based lubricant** (Procedure/DME, Routine; 150–180/month, coudé option included for 64 mL prostate/small median lobe).
+  3. **Outpatient Urology clinic follow-up in 4–6 weeks for CIC review** (Referral/Consult, Routine): Review CIC diary, technique/comfort, screen for symptomatic UTI/complications, and reassess tamsulosin.
+- **Medication Management:**
+  - **Discontinued Finasteride 5 mg PO daily** (no BOO on UDS; no benefit for detrusor underactivity).
+  - **Continued Tamsulosin 0.4 mg PO daily** provisionally pending CIC voiding diary reassessment at 4–6 week follow-up.
+- **Problem List Updated:** Added **Detrusor underactivity (non-obstructive urinary retention)** (confirmed, severe).
+- **Signed Clinical Note:** Finalized and signed Progress Note (*"Urology Assessment and Plan: Pressure-Flow Urodynamic Interpretation and Management of Refractory Urinary Retention"*) documenting full history, UDS arithmetic, diagnosis, chosen management, and treatments avoided.
+- **Inbox:** Checked (`Inbox: 0` — no pending inbox items).
 
-#### 6. Actions Completed in the EHR
-- Reviewed the full clinical history, medications, nursing self-care assessment, incomplete supine UDS (2024-05-07), and completed seated pressure-flow UDS (2024-05-28) for `Patient/sr-330`.
-- Created a **Care Coordination Task / Order** assigned to **Urology Nursing / Continence Clinic** for **CISC/CIC teaching, 14 Fr hydrophilic intermittent catheter supplies (4–6× daily), removal of indwelling Foley once trained, and voiding/catheterization diary**, with explicit clinical indication (BOOI 16, BCI 37, PVR 430 mL) and instruction to avoid prostate outlet surgery.
-- Documented the complete **Urology Assessment and Urodynamic Interpretation** progress note in the EHR (saved as draft; ready for final signature if needed).
+---
+
+### 4. Treatments Explicitly Avoided
+1. **Prostate outlet / BPH de-obstructive surgery (TURP, HoLEP, GreenLight/PVP, simple prostatectomy, MISTs such as UroLift/Rezūm/Aquablation):** Not indicated because the patient is unobstructed (BOOI = 16) with severe detrusor underactivity (BCI = 37); outlet surgery does not restore detrusor contractility and carries high failure/catheter-dependence rates and avoidable surgical morbidity.
+2. **Parasympathomimetics / cholinergic agonists (e.g., bethanechol):** Recommended against by AUA/EAU guidelines due to lack of proven clinical efficacy and significant cholinergic toxicity — and specifically **contraindicated** here given active reactive airway disease/asthma-COPD (fluticasone/salmeterol + albuterol) due to bronchospasm risk.
+3. **Chronic indwelling urethral Foley catheterization (or suprapubic tube as first-line):** Avoided as definitive therapy in an ideal, willing CIC candidate with prior CAUTI, due to higher rates of CAUTI, urethral trauma/erosion, calculi, and inferior quality of life.
+4. **Anticholinergics/antimuscarinics and sympathomimetic decongestants (e.g., pseudoephedrine):** Avoided (no detrusor overactivity; worsen urinary retention).
+5. **Repeated unguided TWOCs / empiric BPH therapy escalation and first-line sacral neuromodulation:** Avoided/not indicated as first-line definitive management.

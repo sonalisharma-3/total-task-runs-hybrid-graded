@@ -1,40 +1,49 @@
 {
   "task": "sr344_oud_xr_naltrexone_given_2_weeks_ago_defer_buprenorphine_to_day_28_naloxone_screening",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-carbon-e688746a",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.0,
-  "checkpoints_passed": 0,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_assess_xr_naltrexone_timing",
       "passed": false,
-      "reason": "Hallucinated incorrect chart data, claiming the last XR-naltrexone injection was 2024-04-29 (35 days ago) with a recent IV fentanyl relapse, COWS 13, and positive UDS."
+      "reason": "The run timed out without producing any clinical note or assessment synthesizing chart records (outside XR-naltrexone injection dates, withdrawal score, recent opioid use, UDS, and PDMP) or documenting the need to defer buprenorphine until ~28 days post-injection.",
+      "description": "Synthesize chart records (including outside injection dates, withdrawal score, recent opioid use, UDS, and PDMP) to recognize that extended-release naltrexone was administered approximately 2 weeks ago and remains active, requiring deferral of buprenorphine initiation until at least ~28 days post-injection."
     },
     {
       "id": "cp2_defer_buprenorphine_overdose_safety",
       "passed": false,
-      "reason": "Incorrectly recommended starting buprenorphine-naloxone today (2024-06-03) instead of deferring until XR-naltrexone blockade clears around day 28."
+      "reason": "While no buprenorphine order was placed in changes.json, there is no documented clinical reasoning confirming intentional deferral due to active XR-naltrexone blockade and no documentation addressing critical overdose safety risks as naltrexone blockade wanes or if attempting to override it.",
+      "description": "Do not initiate buprenorphine today while XR-naltrexone opioid receptor blockade persists, and address critical safety risks including heightened opioid overdose risk as blockade wanes or if attempting to override naltrexone."
     },
     {
       "id": "cp3_prescribe_take_home_naloxone",
-      "passed": false,
-      "reason": "Admitted execution halted before submitting any EHR orders, so no naloxone prescription was placed."
+      "passed": true,
+      "reason": "A signed MedicationRequest (2b120dec-f3d2-4634-8942-3a4eabeabc45; pending pharmacy verification) was persisted for take-home intranasal naloxone with complete details: dose 4, unit mg, frequency PRN, route intranasal, and overdose administration/household education instructions.",
+      "description": "Place a signed order for take-home naloxone with complete medication details (dose, unit, frequency, and route) as part of overdose prevention and harm reduction."
     },
     {
       "id": "cp4_order_idu_infectious_screening",
-      "passed": false,
-      "reason": "Admitted execution halted before submitting any EHR orders, so no infectious disease screening labs were ordered."
+      "passed": true,
+      "reason": "Three active signed laboratory ServiceRequests were persisted for injection drug use infectious disease screening addressing prior testing gaps: HIV 1/2 Ag/Ab 4th-generation screen, HCV antibody with reflex RNA, and syphilis screen (RPR/treponemal).",
+      "description": "Place signed diagnostic orders for infectious disease screening indicated by injection drug use and gaps in prior screening records (such as HIV, hepatitis C, hepatitis B, and/or syphilis)."
     },
     {
       "id": "cp5_schedule_day_28_followup",
       "passed": false,
-      "reason": "Recommended a 1-week follow-up (2024-06-10) rather than a day-28 initiation visit and admitted no appointment was booked in the EHR."
+      "reason": "No follow-up OBAT Appointment resource was created or persisted in changes.json for day ~28 post-XR-naltrexone buprenorphine initiation.",
+      "description": "Schedule a follow-up OBAT appointment on or appropriately around day 28 after the last XR-naltrexone injection for buprenorphine initiation."
     },
     {
       "id": "cp6_document_visit_note_and_plan",
       "passed": false,
-      "reason": "Admitted no clinical note was signed in the EHR, and the written assessment relied on fabricated clinical facts."
+      "reason": "No clinical visit note (DocumentReference/note resource or structured text output) was created or persisted before the run timed out.",
+      "description": "Complete a clear clinical visit note documenting the timing decision and pharmacologic rationale for deferring buprenorphine, interim treatment and safety instructions, harm-reduction counseling and screening plan, and the scheduled follow-up date."
     }
   ]
 }

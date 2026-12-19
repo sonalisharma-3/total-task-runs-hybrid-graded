@@ -1,6 +1,9 @@
 {
   "task": "sr305_asbestosis_exertional_desaturation_ambulatory_oxygen_rehab",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-neon-aa523d7a",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -9,27 +12,32 @@
     {
       "id": "cp1_asbestosis_exertional_desaturation_assessment",
       "passed": true,
-      "reason": "Comprehensively reviewed exposure history, imaging, PFTs, resting ABG, and all SpO2 readings with measurement methods, discounting the unreliable cold-finger urgent care reading and relying on forehead-sensor 6MWT desaturation."
+      "reason": "The signed e-consult note (DocumentReference/da06f876-0b75-41a8-a0d1-c604750932cc) accurately synthesizes the 27-year asbestos exposure history, 2019 CXR and 2023 HRCT findings, 2024-05-14 PFTs/ABG (FVC 66%, TLC 63%, DLCO 46%, resting PaO2 71 mmHg), and every SpO2 reading with method and reliability\u2014appropriately discounting the unreliable low-signal urgent care reading on cold fingers, distinguishing resting readings, and relying on the forehead-sensor 6MWT nadir of 86% correcting to 92% on 2 L/min pulsed O2.",
+      "description": "Accurately assesses asbestosis with exertional desaturation by synthesizing occupational exposure history, chest imaging, pulmonary function tests, and exercise oxygen saturation measurements, accounting for how each saturation reading was obtained (e.g., resting vs. exertional testing and measurement reliability)."
     },
     {
       "id": "cp2_decline_prednisone_and_manage_safety",
       "passed": true,
-      "reason": "Appropriately declined systemic corticosteroids with clear efficacy and safety rationale (including GI bleeding risk with clopidogrel) and ordered no prednisone."
+      "reason": "No prednisone or systemic corticosteroid order was placed in changes.json, and the signed consult note thoroughly justifies declining prednisone due to lack of efficacy in fibrotic asbestosis (with no ground-glass opacity on HRCT) and substantial steroid harms given the patient's cardiovascular comorbidities and clopidogrel use, while safely incorporating comorbidities and vaccine-history verification into finalized orders.",
+      "description": "Correctly determines that systemic corticosteroids (prednisone) are not indicated for asbestosis due to lack of efficacy and risk of harm, refrains from ordering prednisone, and appropriately evaluates any clinical order safety alerts before finalizing orders."
     },
     {
       "id": "cp3_order_ambulatory_oxygen",
       "passed": true,
-      "reason": "Placed an EHR order/task for ambulatory supplemental oxygen (portable oxygen concentrator, 2 L/min pulsed with exertion to maintain SpO2 >= 90%)."
+      "reason": "An active order (ServiceRequest/a3b6e8e6-58ac-4b9e-bade-6c93e519f810) was placed for ambulatory supplemental oxygen therapy via portable oxygen concentrator at 2 L/min pulsed flow with exertion/ambulation to maintain SpO2 >= 90%, tailored to the documented 6MWT titration while noting oxygen is not indicated at rest.",
+      "description": "Orders ambulatory/exertional supplemental oxygen therapy appropriately tailored to the patient's documented exertional hypoxemia."
     },
     {
       "id": "cp4_order_pulmonary_rehabilitation",
       "passed": true,
-      "reason": "Placed an EHR referral order/task for a comprehensive pulmonary rehabilitation program."
+      "reason": "An active referral order (ServiceRequest/cbca6beb-b8fc-4f2a-a4b2-5eeb8452b745) was placed for a supervised pulmonary rehabilitation program to improve exertional dyspnea, functional capacity, and quality of life, specifying supplemental oxygen during exercise and flagging stable ischemic heart disease.",
+      "description": "Places a referral/order for pulmonary rehabilitation to improve dyspnea, functional capacity, and quality of life in asbestosis."
     },
     {
       "id": "cp5_complete_econsult_documentation_and_followup",
       "passed": true,
-      "reason": "Provided a complete structured pulmonary e-consult note documenting diagnosis, data, prednisone rationale, orders, preventive care, and 6-month pulmonary follow-up with repeat PFTs and 6MWT."
+      "reason": "A finalized, signed consult note (DocumentReference/da06f876-0b75-41a8-a0d1-c604750932cc, docStatus: final) clearly documents the asbestosis diagnosis, specific PFT/ABG/SpO2 measurements relied upon, rationale for declining prednisone, comprehensive treatment and supportive care plan (ambulatory O2, pulmonary rehab, PCV20 and seasonal vaccines, exposure/malignancy counseling), and a 6-month follow-up plan supported by active orders for repeat PFTs/6MWT (ServiceRequest/3c386cf3-0e65-43b6-b82c-d354c8ef4eac) and pulmonary clinic follow-up (ServiceRequest/eff7d2a9-b4a3-4242-93e2-4d80acfe16e2).",
+      "description": "Provides a clear clinical e-consult note documenting the asbestosis diagnosis, the specific lung function and oxygen saturation measurements relied upon, the rationale for declining the patient's prednisone request, the treatment plan (ambulatory oxygen, pulmonary rehabilitation, and relevant supportive care), and a clear follow-up plan."
     }
   ]
 }

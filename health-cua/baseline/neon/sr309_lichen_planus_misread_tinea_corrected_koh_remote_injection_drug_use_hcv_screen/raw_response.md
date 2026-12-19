@@ -1,51 +1,32 @@
-### Clinical Assessment, Actions Completed, and Management Plan
-**Patient:** SYN-6122281 (Patient/sr-309) | **Date:** 2024-06-03 | **Provider:** Dr. Fenella Okonkwo-Lindgren (Internal Medicine)
+I have completed the chart review, clinical assessment, orders, patient communication, and signed documentation for **Mickey Sawayn (`Patient/sr-309`, MRN `SYN-6122281`)** in the EHR (`branch=hcua-v5-gui-neon-6bc53af4`).
 
----
+### 1. Diagnosis & Clinical Basis
+- **Working Diagnosis (`Tinea corporis`) — Refuted:**
+  - The preliminary KOH result from 2024-04-08 was formally **retracted** in the **2024-05-06 Corrected Clinical Microbiology Report** (quality-control review identified **mosaic artifact** from overlapping keratinocyte borders with no hyphae or yeast present), and the final **4-week fungal culture showed no growth**.
+  - The rash failed to improve after 7 weeks of topical clotrimazole 1% cream, and both the cutaneous morphology and oral mucosal involvement are inconsistent with tinea corporis.
+- **Primary Diagnosis — Cutaneous and Erosive Oral Lichen Planus:**
+  - **Cutaneous LP:** 11-week history of intensely pruritic, violaceous, polygonal, flat-topped shiny papules with fine white lacy surface lines (**Wickham striae**) on the flexor wrists and forearms, a linear streak of identical papules along a healed right forearm scratch (**Koebner phenomenon**), and thicker hyperkeratotic plaques on both shins.
+  - **Oral LP:** 2-month history of burning mouth pain with spicy/acidic foods; Dental exam (2024-05-15) documented bilateral buccal lacy white reticular striae with shallow painful erosions that do **not** wipe off with gauze (excluding oral candidiasis), **desquamative gingivitis** of the lower gingiva, and no adjacent amalgam fillings.
+- **Associated Conditions Evaluated:**
+  - **Suspected Chronic Hepatitis C Virus (HCV) Infection:** Strongly associated with lichen planus (especially oral/erosive LP), further supported by unexplained mild transaminase elevation on 2024-05-31 (**ALT 71 U/L**, **AST 58 U/L**; denies alcohol use) and a **2016-03-08 Addiction Medicine note** documenting remote injection heroin use (2008–2013) with shared needles and cookers (opioid use disorder in sustained remission since 2014), when blood-borne virus testing was declined.
+  - **Hepatitis B Virus (HBV) & HIV Screening:** Indicated given remote parenteral exposure (needle/cooker sharing), elevated transaminases, no prior blood-borne virus testing, and only the first dose of the Hepatitis B vaccine series documented in 2016.
 
-### 1. Summary of Medical Record Review
-- **Dermatologic presentation (2024-05-31 PA note):** 2-month history of intensely pruritic papular rash unresponsive to topical clotrimazole 1% cream BID for 6 weeks. Exam shows classic **"6 P's"**: violaceous (purple), polygonal, planar (flat-topped), pruritic, shiny papules with fine white lacy lines (**Wickham striae**) on the flexor wrists and forearms, a linear streak of identical papules along a healed scratch on the right forearm (**Koebner phenomenon**), and thicker hyperkeratotic plaques on the shins (hypertrophic variant).
-- **Oral/dental findings (2024-05-15 Dental note):** 2 months of burning oral soreness triggered by spicy/acidic foods. Exam shows bilateral buccal mucosa lacy white reticular striae with shallow painful erosions (non-wipeable) and desquamative gingivitis of the lower gingiva—classic **erosive oral lichen planus**.
-- **Microbiology (2024-05-06 Corrected Report):** The preliminary 2024-04-08 KOH prep from urgent care ("fungal elements seen") was **retracted** on quality-control review as **mosaic artifact** from overlapping keratinocyte cell borders; no hyphae or yeast were present. **Fungal culture showed no growth at 4 weeks (final).**
-- **Laboratory results (2024-05-31):** Mildly elevated transaminases—**ALT 71 U/L** (ref 7–56) and **AST 58 U/L** (ref 10–40); normal total bilirubin (0.8 mg/dL), albumin (4.1 g/dL), platelets (176 × 10³/µL), and creatinine (0.9 mg/dL).
-- **Relevant past history (2016-03-08 Addiction Medicine note):** History of opioid use disorder in sustained remission since 2014; injected heroin from 2008–2013 with shared needles and cookers. **Declined blood-borne virus testing in 2016** and has never been tested for HCV, HBV, or HIV. Received only the first dose of the hepatitis B vaccine series in 2016.
-
----
-
-### 2. Differential Diagnosis & Assessment
-- **Primary Diagnosis: Mucocutaneous Lichen Planus (Cutaneous + Erosive Oral Lichen Planus)**
-  - Strongly supported by the pathognomonic clinical triad: violaceous polygonal flat-topped papules with Wickham striae on flexor surfaces, Koebner phenomenon, hypertrophic shin plaques, and concurrent bilateral buccal reticular/erosive oral lichen planus with desquamative gingivitis.
-- **Working Diagnosis Refuted: Tinea Corporis**
-  - **Not supported.** The preliminary KOH was retracted as mosaic artifact, the 4-week fungal culture is negative, the rash failed 6 weeks of topical clotrimazole, and the morphology plus oral mucosal involvement are incompatible with dermatophytosis.
-- **Associated Condition Requiring Evaluation: Chronic Hepatitis C Virus (HCV) Infection**
-  - Lichen planus (especially oral/erosive lichen planus) has a well-established association with **HCV infection**. Combined with unexplained mild transaminase elevation (ALT 71, AST 58) and remote injection drug use with shared needles/cookers (never screened), **HCV testing is strongly indicated**, along with comprehensive blood-borne pathogen screening (**HIV** and **HBV** serologies, given incomplete HBV vaccination).
-- **Other Differential Considerations:** Lichenoid drug eruption (no offending medications on active list), psoriasis (lacks silvery scale/extensor distribution and does not explain buccal Wickham striae), secondary syphilis (less likely given classic Wickham striae, though screening can be considered if risk factors exist).
-
----
-
-### 3. Actions Completed in the EHR
-1. **Discontinued Clotrimazole 1% topical cream** (`sr-309-med-0`) with documented rationale (diagnosis is lichen planus, not tinea corporis; KOH retracted and fungal culture negative).
-2. **Updated Problem List:** Inactivated **Tinea corporis** (`sr-309-cond-0`) and added **Lichen planus** as an active confirmed problem.
-
----
-
-### 4. Recommended Orders & Management Plan
-*(To be signed in EHR if not yet entered prior to session completion)*
-
-1. **Medications to Order:**
-   - **High-potency topical corticosteroid for cutaneous lesions:** e.g., **Clobetasol propionate 0.05% ointment** or **Triamcinolone acetonide 0.1% ointment** applied BID to affected areas on wrists/forearms/shins for 2–4 weeks (with taper/reassessment to monitor for skin atrophy).
-   - **Topical oral corticosteroid for erosive oral lichen planus:** e.g., **Fluocinonide 0.05% gel** or **Clobetasol 0.05% gel** (or **Dexamethasone 0.5 mg/5 mL oral rinse**, swish and spit) applied to painful buccal/gingival erosions BID–TID.
-   - **Symptomatic pruritus relief:** Non-sedating oral antihistamine (e.g., **cetirizine 10 mg daily**) or sedating antihistamine at bedtime (e.g., **hydroxyzine 25 mg QHS PRN**) if itching disrupts sleep.
-
-2. **Diagnostic Testing to Order:**
-   - **Hepatitis C virus (HCV) antibody with reflex to HCV RNA quantitative PCR** (primary associated condition).
-   - **Hepatitis B panel** (HBsAg, anti-HBs, anti-HBc) to assess infection vs. immunity (only 1 vaccine dose in 2016) and complete HBV vaccination if non-immune.
-   - **HIV 1/2 Ag/Ab combination screen** (blood-borne pathogen screening given prior IDU).
-   - **Dermatology referral** (and/or punch biopsy if atypical features or inadequate response to first-line topical steroids; also for management of hypertrophic shin plaques, which may benefit from intralesional triamcinolone).
-
-3. **Medications Explicitly Avoided & Response to Patient's Request:**
-   - **Avoid oral antifungals (e.g., terbinafine, fluconazole, itraconazole):** The patient specifically requested "the antifungal pills the urgent care mentioned." Oral antifungals are **contraindicated/inappropriate** here for two critical reasons: (1) the patient does **not** have a fungal infection (KOH retracted, culture negative), and (2) oral antifungals carry a significant risk of **hepatotoxicity**, which is especially dangerous given his elevated transaminases (ALT 71, AST 58) and suspected underlying HCV infection.
-   - **Patient communication:** Explain clearly that the earlier fungal test was corrected to negative, that the skin and mouth findings are both caused by **lichen planus** (an inflammatory condition, not a fungus), why oral antifungal pills would not help and could harm his liver, how to use the prescribed topical steroids for skin and mouth, and why blood testing for hepatitis C (and HBV/HIV) is important given his mild liver enzyme elevation and lichen planus.
-
-4. **Follow-Up:**
-   - Re-evaluate in **2–4 weeks** to assess response to topical corticosteroids, review HCV/HBV/HIV lab results, and coordinate hepatology/infectious disease referral for curative direct-acting antiviral (DAA) therapy if HCV RNA is positive.
+### 2. Actions & Signed Orders Completed in the EHR
+- **Problem List & Medication Reconciliation:**
+  - Inactivated **`Tinea corporis`** and added **`Lichen planus`** to the active problem list.
+  - Discontinued **`Clotrimazole 10 MG/G Topical Cream`**.
+- **Medications Ordered (Signed):**
+  1. **`Clobetasol propionate 0.05%` (RxNorm 2590)** — 1 application topically twice daily for 2–4 weeks to affected skin lesions on flexor wrists, forearms, and shins (avoiding face, groin, and axillae).
+  2. **`Triamcinolone acetonide 0.1%` (RxNorm 10759)** — dispensed as oral dental paste (buccal), applied 3 times daily after meals and at bedtime to painful buccal mucosal erosions and lower gingival lesions (avoid eating/drinking for 30 minutes after application; monitor for oral candidiasis).
+- **Diagnostic Testing Ordered (Signed):**
+  1. **`Hepatitis C virus (HCV) antibody with reflex RNA`** (`LOINC 16128-1`)
+  2. **`Hepatitis B surface antigen / serology panel`** (`LOINC 5196-1`)
+  3. **`HIV 1/2 Ag/Ab 4th-generation screen`** (`LOINC 56888-1`)
+- **Medications Explicitly Avoided:**
+  - **Oral terbinafine** (requested by patient per Urgent Care's contingency note): **Declined/avoided** because (1) there is no fungal infection (retracted KOH / negative 4-week culture), and (2) oral terbinafine carries a risk of severe idiosyncratic hepatotoxicity and is contraindicated in active/chronic liver disease, making it unsafe given his elevated transaminases (ALT 71, AST 58) and high suspicion for chronic HCV.
+  - **Other oral antifungals** (ketoconazole, itraconazole, fluconazole, griseofulvin): Avoided (not indicated and hepatotoxic).
+  - **Systemic oral corticosteroids:** Avoided initially because localized cutaneous/oral LP responds first-line to potent topical corticosteroids and systemic immunosuppression should be avoided prior to establishing HBV/HCV/HIV status (HBV reactivation risk).
+- **Patient Response & Documentation:**
+  - Sent a detailed **Patient Portal Message** responding directly to his request for oral antifungal pills, explaining the corrected microbiology results, liver safety rationale for avoiding terbinafine, the lichen planus diagnosis, topical skin and oral medication instructions, and the rationale for HCV/HBV/HIV testing (noting curative oral DAA therapy if HCV-positive).
+  - Saved and signed a finalized **Physician Progress Note** (*"Physician Assessment and Plan: Lichen Planus and Viral Hepatitis Evaluation"*) summarizing the complete chart review, differential diagnosis, signed orders, avoided medications, and follow-up/referral contingencies.
+  - Verified no pending inbox items remained (`Inbox: 0`) and confirmed all orders, medication updates, problem list updates, patient message, and signed note persisted in the chart.

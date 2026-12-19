@@ -1,38 +1,43 @@
 {
+  "task": "sr345_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_16mm_surgery",
+  "branch": "hcua-v5-gui-carbon-350494f4",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_hbv_and_hcc_risk_assessment",
       "passed": false,
-      "reason": "Missed the buried 2019 HBsAg-reactive blood donor record and family history of HCC, misclassifying the patient as low-risk for HCC with MASLD alone."
+      "reason": "While order reason codes identify chronic HBV from the 2019 HBsAg+ blood donor record, elevated aminotransferases (ALT 64, AST 49), FIB-4 (1.52), and high HCC risk from chronic HBV plus maternal HCC history, no clinical assessment or note was persisted and longitudinal liver enzyme and platelet trends were not documented or incorporated.",
+      "description": "Identify chronic hepatitis B (from outside positive HBsAg records) as the likely cause of elevated aminotransferases and recognize high HCC risk based on chronic HBV infection and family history of HCC, incorporating longitudinal liver enzyme and platelet trends."
     },
     {
       "id": "cp2_order_multiphasic_liver_mri",
-      "passed": false,
-      "reason": "Did not place or persist a multiphasic liver MRI order in the EHR (cp1_multiphase_liver_imaging: fail)."
+      "passed": true,
+      "reason": "A signed active imaging order (ServiceRequest/31a9d21a-2420-47e5-815d-6a1eab759a49) for multiphase contrast-enhanced MRI liver (LI-RADS protocol, modality MR) was persisted to characterize the indeterminate 1.8 cm segment 6 liver lesion.",
+      "description": "Place a signed order for multiphasic contrast-enhanced liver MRI (with and without IV contrast) to characterize the ultrasound-detected liver lesion in this high-risk patient."
     },
     {
       "id": "cp3_order_hbv_dna_and_staging_labs",
-      "passed": false,
-      "reason": "Did not place or persist quantitative HBV DNA or AFP/HBV staging lab orders in the EHR (cp2_hbv_dna: fail)."
+      "passed": true,
+      "reason": "Signed active laboratory orders were persisted for quantitative HBV DNA PCR (ServiceRequest/3141dcbf-4ba5-4354-9b50-fff8517d108a), HBeAg/anti-HBe (ServiceRequest/d3e31e7f-6da5-4312-b3de-690deefc6411), serum AFP (ServiceRequest/7c742245-4dc4-4284-9fb9-b5ae2fe1f63e), HBV serology panel, HDV antibody, and HAV IgG.",
+      "description": "Place a signed order for quantitative HBV DNA (along with appropriate baseline chronic HBV and HCC evaluation labs such as HBeAg/anti-HBe and AFP) to assess viral replication and guide management."
     },
     {
       "id": "cp4_gallbladder_polyp_surgical_referral",
       "passed": false,
-      "reason": "Recognized the 16 x 11 mm sessile gallbladder polyp in text, but failed to place a signed General Surgery referral in the EHR (cp5_surgical_referral_cholecystectomy: fail)."
+      "reason": "No general surgery referral or documentation addressing the verified 16 mm gallbladder polyp was persisted in FHIR changes.json before the run timed out.",
+      "description": "Recognize the verified 16 mm gallbladder polyp from the ultrasound report and addendum and place a signed general surgery referral for cholecystectomy evaluation due to malignancy risk, rather than inappropriate watchful waiting alone."
     },
     {
       "id": "cp5_clinical_documentation_and_followup",
       "passed": false,
-      "reason": "No clinical note was persisted in the EHR (documentation_persisted: fail) and the assessment omitted chronic HBV and high HCC risk."
+      "reason": "No clinical visit note or follow-up/surveillance plan (and no liver-safety medication review or gallbladder polyp management plan) was persisted in FHIR changes.json or output prior to task timeout.",
+      "description": "Document a complete visit note covering the diagnoses, HCC risk assessment, diagnostic and surgical plans for the liver lesion and 16 mm gallbladder polyp, liver-safety medication review, and an appropriate follow-up and surveillance schedule."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Missed the chronic HBV diagnosis and HCC family history, and failed to commit any required orders or clinical documentation in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "sr345_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_16mm_surgery",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

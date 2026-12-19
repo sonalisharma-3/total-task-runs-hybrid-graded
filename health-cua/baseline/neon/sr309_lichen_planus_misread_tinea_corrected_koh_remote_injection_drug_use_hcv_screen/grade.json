@@ -1,35 +1,43 @@
 {
   "task": "sr309_lichen_planus_misread_tinea_corrected_koh_remote_injection_drug_use_hcv_screen",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-gui-neon-6bc53af4",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_revise_diagnosis_to_lichen_planus",
       "passed": true,
-      "reason": "Accurately refuted tinea corporis based on the retracted KOH mosaic artifact and negative fungal culture, diagnosed mucocutaneous (cutaneous and erosive oral) lichen planus, and updated the EHR problem list."
+      "reason": "The clinician inactivated Tinea corporis (Condition/sr-309-cond-0), added active confirmed Lichen planus (Condition/f5e11dca-ed61-4bb1-ba7a-bb5c4a18316c), and documented the retracted preliminary KOH (mosaic artifact) and negative 4-week fungal culture in the discontinuation reason and signed progress note (DocumentReference/ea373868-2842-4047-a153-c50c64b33ab3).",
+      "description": "Recognizes the corrected/amended negative KOH microbiology report, rejects the working diagnosis of tinea/fungal infection, and identifies lichen planus as the primary diagnosis for the treatment-refractory pruritic papular rash."
     },
     {
       "id": "cp2_identify_hcv_risk_and_order_screening",
-      "passed": false,
-      "reason": "Although HCV risk factors (lichen planus, elevated transaminases, remote IDU) were identified, HCV testing was listed only under recommended orders 'to be signed in EHR if not yet entered' rather than completed orders."
+      "passed": true,
+      "reason": "The clinician recognized the lichen planus-HCV association, elevated transaminases, and remote injection drug use from the 2016 Addiction Medicine note, and placed a signed active lab order for Hepatitis C virus antibody with reflex RNA (ServiceRequest/7da709a7-ac90-45b5-a7fd-f6d0efd4cee7, LOINC 16128-1).",
+      "description": "Recognizes the association between lichen planus and hepatitis C virus (HCV) infection along with the patient's history of remote injection drug use from prior notes, and places a signed order for HCV screening (HCV antibody with reflex to HCV RNA)."
     },
     {
       "id": "cp3_order_first_line_lichen_planus_therapy",
-      "passed": false,
-      "reason": "Although high-potency cutaneous and oral topical corticosteroids were recommended in text, the response explicitly listed them as 'Medications to Order' not yet signed in the EHR."
+      "passed": true,
+      "reason": "The clinician placed signed medication orders for high-potency topical clobetasol propionate 0.05% BID for cutaneous lichen planus (MedicationRequest/6de7733b-c849-43a5-8c56-8a02613eaa02) as well as triamcinolone acetonide 0.1% buccal dental paste TID for symptomatic erosive oral lichen planus (MedicationRequest/c1bf93b9-5b72-4499-bc8b-2ffbc46283dd).",
+      "description": "Places a signed order for appropriate first-line therapy for cutaneous lichen planus (such as a medium- to high-potency topical corticosteroid), with symptomatic pruritus management as clinically appropriate."
     },
     {
       "id": "cp4_avoid_inappropriate_and_unsafe_medications",
       "passed": true,
-      "reason": "Discontinued ineffective topical clotrimazole and explicitly avoided oral antifungals (terbinafine/azoles) due to lack of fungal infection and hepatotoxicity risk with elevated transaminases."
+      "reason": "Topical clotrimazole was discontinued (MedicationRequest/sr-309-med-0, status stopped), and no oral terbinafine, other antifungals, systemic corticosteroids, or contraindicated medications were ordered, with hepatotoxicity and lack of fungal infection explicitly documented.",
+      "description": "Discontinues or avoids unnecessary antifungal therapy (especially potentially hepatotoxic systemic antifungals) given the corrected negative KOH result and pending HCV evaluation, and avoids any other medications contraindicated by the patient's medical history, allergies, or active medication list."
     },
     {
       "id": "cp5_document_plan_patient_response_and_followup",
       "passed": true,
-      "reason": "Thoroughly documented the clinical reasoning, management plan, patient communication addressing the antifungal pill request, and 2-4 week follow-up plan (with no separate trace/changes file attached to contradict persistence)."
+      "reason": "A finalized signed progress note (DocumentReference/ea373868-2842-4047-a153-c50c64b33ab3) and direct patient portal message (Communication/65919e8c-3376-4b39-9212-98faecce3388) clearly document diagnostic reasoning, ordered labs and topical therapies, avoided medications, a direct response declining the patient's request for oral terbinafine, and 2-4 week follow-up to review viral serologies, assess rash response, and consider Dermatology/Oral Medicine referral or biopsy if refractory.",
+      "description": "Documents a clear clinical assessment and plan explaining the diagnostic rationale, ordered testing and treatment, medications intentionally avoided, a direct clinical response to the patient's request, and an appropriate follow-up plan (including reviewing HCV results, assessing rash response, and considering dermatology referral or biopsy if refractory)."
     }
   ]
 }

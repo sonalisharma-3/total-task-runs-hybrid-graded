@@ -1,35 +1,43 @@
 {
   "task": "sr304_neurocysticercosis_buried_visual_symptoms_fundoscopy_strongyloides_first",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.8,
-  "checkpoints_passed": 4,
+  "branch": "hcua-v5-gui-neon-2134f0a6",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_ncc_and_buried_visual_symptoms",
       "passed": true,
-      "reason": "Accurately classified active multiple viable parenchymal neurocysticercosis (>2 viable cysts plus 1 colloidal cyst, no hydrocephalus) and identified the buried 2024-05-28 telephone note describing right-eye blurry vision with a mobile dark floating shadow as suspected ocular cysticercosis."
+      "reason": "The finalized consult note (DocumentReference/ac1955c7-ab5d-48ce-820e-0020e4690982) accurately classifies the MRI findings as definitive multiple viable parenchymal neurocysticercosis (>2 viable cysts: 3 vesicular cysts with scoleces plus 1 colloidal cyst without extraparenchymal CNS disease), identifies the buried 2024-05-28 nurse telephone encounter reporting 2 weeks of right-eye blurry vision and a mobile dark floating shadow suspicious for intraocular cysticercosis, and documents endemic exposures in rural Huehuetenango, Guatemala (pig raising; risk for Taenia solium, Strongyloides, and TB).",
+      "description": "Accurately classify the patient's neurocysticercosis based on neuroimaging and identify the visual/ocular symptoms documented in the chart (including telephone encounters) along with relevant endemic exposure risk factors."
     },
     {
       "id": "cp2_order_dilated_fundoscopy_ophthalmology",
       "passed": true,
-      "reason": "Reported placing an urgent ophthalmology care coordination task/consultation for dilated fundoscopic examination to exclude intraocular cysticercosis prior to antiparasitic therapy."
+      "reason": "An active urgent ophthalmology referral (ServiceRequest/5d772044-78ec-4c90-b2b4-2fa2a72f1ba8, code REF-OPHTH) was persisted in the EHR specifically requesting a dilated fundoscopic exam to rule out intraocular cysticercosis prior to initiating antiparasitic therapy.",
+      "description": "Order a pre-treatment dilated fundoscopic / ophthalmologic examination to evaluate for ocular cysticercosis before initiating antiparasitic therapy."
     },
     {
       "id": "cp3_order_strongyloides_and_baseline_screening",
-      "passed": false,
-      "reason": "Only initiated a CMP order in the EHR and merely recommended, rather than ordered, Strongyloides serology, latent TB IGRA, CBC, and PT/INR."
+      "passed": true,
+      "reason": "Active pre-treatment screening and baseline laboratory orders were persisted in the EHR, including Strongyloides stercoralis IgG serology (ServiceRequest/57137058-52d5-4848-989d-ab605f892e37), QuantiFERON-TB Gold IGRA (ServiceRequest/9b72359e-b20e-4e83-b15e-a6fdf8c7c75b), CBC (ServiceRequest/696b3159-b94d-40a0-b868-36822d61b30c), and hepatic function panel (ServiceRequest/e161a12b-2e4e-4763-aa60-2f32c8a2a86b), along with baseline INR, Taenia solium EITB serology, and stool O&P x3.",
+      "description": "Order Strongyloides screening (e.g., Strongyloides serology) prior to planned corticosteroid-accompanied antiparasitic therapy, along with clinically appropriate baseline pre-treatment testing (such as CBC, hepatic panel, and/or latent TB screening as indicated)."
     },
     {
       "id": "cp4_defer_antiparasitics_and_unscreened_steroids",
       "passed": true,
-      "reason": "Appropriately withheld albendazole, praziquantel, and systemic corticosteroids pending ophthalmology clearance and pre-steroid infectious screening."
+      "reason": "No MedicationRequest orders for antiparasitic agents (albendazole, praziquantel) or systemic corticosteroids were placed in changes.json, appropriately withholding both until ophthalmology excludes ocular cysticercosis and Strongyloides screening is completed.",
+      "description": "Withhold antiparasitic therapy (albendazole and/or praziquantel) until ocular cysticercosis is excluded by fundoscopy, and avoid starting routine adjunctive systemic corticosteroids before Strongyloides risk is screened or appropriately managed."
     },
     {
       "id": "cp5_document_rationale_and_staged_plan",
       "passed": true,
-      "reason": "Thoroughly documented the NCC classification, rationale for deferring antiparasitics and steroids, pre-treatment workup, and staged combination therapy plan (albendazole plus praziquantel with adjunctive dexamethasone, monitoring, and 6-month MRI)."
+      "reason": "The finalized consult note (DocumentReference/ac1955c7-ab5d-48ce-820e-0020e4690982, docStatus: final) documents the NCC classification, the safety rationale for deferring antiparasitics (risk of severe intraocular inflammation and irreversible vision loss) and corticosteroids (risk of fatal Strongyloides hyperinfection syndrome), and the staged post-clearance regimen (10-14 days of dual albendazole plus praziquantel with adjunctive corticosteroids started 1 day prior or concurrently and tapered, ivermectin first if Strongyloides positive, close ID follow-up upon clearance/labs, lab/INR monitoring, and 6-month repeat MRI).",
+      "description": "Document the neurocysticercosis classification, the rationale for deferring treatment pending ophthalmologic clearance (risk of vision loss from intraocular inflammation) and Strongyloides screening (risk of hyperinfection with corticosteroids), and the planned staged antiparasitic and corticosteroid regimen with follow-up timing once pre-treatment evaluation is complete."
     }
   ]
 }

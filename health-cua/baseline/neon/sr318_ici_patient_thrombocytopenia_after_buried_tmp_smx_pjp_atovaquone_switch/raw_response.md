@@ -1,64 +1,40 @@
-# Hematology Consult Note — Thrombocytopenia Evaluation
+The hematology consultation evaluation, clinical orders, and signed consult note for **Christopher Von** (`Patient/sr-318`, MRN `SYN-1216220`) have been completed and verified in the EHR on branch `hcua-v5-gui-neon-13cb635c`.
 
-**Patient:** Patient SYN-1216220 (`Patient/sr-318`), 64-year-old male (DOB: 1962-08-21, Wt: 81 kg)  
-**Date/Time:** 2024-06-03 15:00 UTC  
-**Consultant:** Dr. Roswitha Adebayo-Lund, Hematology Consult Service  
-**Reason for Consult:** New severe thrombocytopenia during cancer immunotherapy  
+### 1. Clinical Data & Medication Timeline Reviewed
+- **Platelet Trend:**
+  - `2024-05-06`: **232 × 10³/µL** (normal)
+  - `2024-05-13`: **First dose of outside-dispensed trimethoprim-sulfamethoxazole (TMP-SMX) taken**
+  - `2024-05-24` (Day 11 of TMP-SMX): **121 × 10³/µL**
+  - `2024-05-31` (Day 18 of TMP-SMX): **22 × 10³/µL** (severe isolated thrombocytopenia with bilateral shin petechiae; no mucosal/wet bleeding or hepatosplenomegaly)
+- **Hemolysis & Coagulation Markers (`2024-05-31`):**
+  - WBC 9.4 × 10³/µL, Hemoglobin 12.9 g/dL, LDH 198 U/L (normal), Total bilirubin 0.6 mg/dL (normal), INR 1.0 (normal), Fibrinogen 342 mg/dL (normal), Creatinine 1.0 mg/dL (normal).
+- **Medications Started in the Past 2 Months (Including Outside/Pharmacy Records):**
+  - **Prednisone** (started `2024-04-21/22` at 80 mg PO daily for grade 3 ICI colitis; colitis resolved; currently tapering at **40 mg PO daily**, planned taper ≥6 more weeks).
+  - **Pantoprazole 40 mg PO daily** (started `2024-04-21` for gastroprotection).
+  - **Trimethoprim-sulfamethoxazole (TMP-SMX) 800–160 mg PO Mon/Wed/Fri** — omitted from the EHR active medication list; prescribed by Infectious Diseases e-consult (`2024-05-09`) for PJP prophylaxis during prolonged high-dose steroids (≥20 mg/day for ≥4 weeks), dispensed at a community pharmacy (`2024-05-10`, 3 refills remaining), **first dose taken `2024-05-13`**. ID note documents **G6PD status unknown**.
+  - Pembrolizumab (200 mg IV q3w, started `2023-11-05`) has been **held since `2024-04-20`**. Chronic antihypertensives (HCTZ 25 mg, lisinopril 10 mg, amlodipine 2.5 mg) started `2023-10-24`.
 
----
+### 2. Assessment & Differential Diagnosis
+- **Most Likely / Probable Cause:** **Drug-induced immune thrombocytopenia (DITP) secondary to trimethoprim-sulfamethoxazole (TMP-SMX)**. The timeline (normal platelets 7 days before starting TMP-SMX, dropping by Day 11 and reaching nadir of 22 by Day 18) is classic for TMP-SMX DITP, and occurred despite ongoing high-dose prednisone (40–80 mg/day).
+- **Other Differentials Considered:**
+  - **Pseudothrombocytopenia (EDTA-induced platelet clumping):** Must be excluded via peripheral blood smear (though shin petechiae support true thrombocytopenia).
+  - **ICI-induced (pembrolizumab) ITP:** Less likely given pembrolizumab held ~6 weeks prior, normal platelets on `2024-05-06`, onset while on high-dose prednisone, and direct temporal correlation with TMP-SMX; reconsider if platelets fail to recover after TMP-SMX cessation.
+  - **TMA (TTP/HUS/drug-induced TMA):** Argued against by normal LDH, bilirubin, creatinine, and stable Hgb; smear ordered to exclude schistocytes.
+  - **DIC:** Excluded by normal INR (1.0) and fibrinogen (342 mg/dL).
+  - **Other medications (pantoprazole, chronic antihypertensives) / marrow infiltration or folate-antagonist myelosuppression / primary or viral ITP:** Much less likely given isolated acute drop and temporal alignment with TMP-SMX.
 
-## 1. Clinical Summary & Timeline
+### 3. Management & Signed Orders Verified in EHR
+- **Discontinue Offending Agent:** **Stop TMP-SMX immediately** (notify patient/oncology/ID and cancel 3 remaining community pharmacy refills) and document lifelong avoidance of TMP-SMX and sulfonamide antimicrobials (never rechallenge). Continue prednisone 40 mg daily taper, pantoprazole, and chronic antihypertensives; keep pembrolizumab held. Defer IVIG/steroid escalation given dry bleeding only and Plt 22 × 10³/µL.
+- **Signed EHR Orders Placed & Verified:**
+  1. **Peripheral blood smear (`LOINC 34994-4`)** — `URGENT` (active), to rule out platelet clumping (pseudothrombocytopenia), evaluate platelet/RBC morphology, and definitively exclude schistocytes/TMA.
+  2. **Complete blood count (CBC) (`LOINC 58410-2`)** — `URGENT` (active), to verify today's platelet count and establish baseline recovery trend.
+  3. **Atovaquone 1500 mg PO once daily with food** — `ROUTINE` (signed/submitted to pharmacy verification queue) for ongoing **PJP prophylaxis** while prednisone remains ≥20 mg/day. *(Reviewed the EHR custom-medication formulary confirmation alert prior to signing and proceeded after confirming no sulfonamide cross-reactivity, no G6PD requirement, no thrombocytopenia risk, and no drug interactions.)*
+- **Agents Avoided:**
+  - **TMP-SMX / sulfonamide antibiotics** (lifelong contraindication due to DITP).
+  - **Dapsone** (avoided because **G6PD status is unknown** → high risk of hemolytic anemia/methemoglobinemia, plus sulfone cross-reactivity/hematologic toxicity).
+  - **Pentamidine** (avoided as first-line substitute due to inferior efficacy/upper-lobe breakthrough and bronchospasm/logistical burden; reserve only if atovaquone is not tolerated).
+  - **Aspirin, NSAIDs, antiplatelets, anticoagulants** while platelets <50 × 10³/µL.
 
-- **History:** Stage III cutaneous melanoma on adjuvant **pembrolizumab** (200 mg IV q3w, started 2023-11-06). Pembrolizumab was **held on 2024-04-20** due to immune checkpoint inhibitor (ICI) colitis.
-- **2024-04-22:** Started **prednisone** 80 mg PO daily for ICI colitis (currently tapering; on 40 mg PO daily as of 2024-05-31), with **pantoprazole** 40 mg PO daily. Chronic antihypertensives: hydrochlorothiazide 25 mg, lisinopril 10 mg, amlodipine 2.5 mg.
-- **2024-05-06:** Baseline platelets normal at **232 × 10³/µL** (16 days after last pembrolizumab).
-- **2024-05-09:** Infectious Disease e-consult recommended *Pneumocystis jirovecii* pneumonia (PJP) prophylaxis given ≥20 mg/day prednisone for ≥4 weeks. **G6PD status unknown.**
-- **2024-05-10:** **Trimethoprim-sulfamethoxazole (TMP-SMX) 800-160 mg (DS)** dispensed at an outside community pharmacy (not listed on the EHR active medication list), prescribed MWF.
-- **2024-05-13:** Patient took first dose of TMP-SMX.
-- **2024-05-24 (Day 11 of TMP-SMX):** Platelets declined to **121 × 10³/µL**.
-- **2024-05-31 (Day 18 of TMP-SMX):** Platelets dropped severely to **22 × 10³/µL**.
-  - **Other labs (2024-05-31):** Hgb 12.9 g/dL (stable), WBC 9.4 × 10³/µL (normal), LDH 198 U/L (normal), Total bilirubin 0.6 mg/dL (normal), INR 1.0 (normal), Fibrinogen 342 mg/dL (normal), Creatinine 1.0 mg/dL (normal).
-  - **Exam/Symptoms:** No mucocutaneous bleeding, petechiae, epistaxis, or melena.
-
----
-
-## 2. Assessment & Differential Diagnosis
-
-1. **Drug-Induced Immune Thrombocytopenia (DITP) due to Trimethoprim-Sulfamethoxazole (TMP-SMX) — Most Likely Diagnosis:**
-   - Strongly supported by the classic temporal relationship: normal platelets (232) on 2024-05-06 prior to TMP-SMX, followed by progressive severe isolated thrombocytopenia (121 on 2024-05-24 → 22 on 2024-05-31) starting 1–2 weeks after initiating TMP-SMX on 2024-05-13.
-   - Notably, TMP-SMX was filled at an outside community pharmacy and omitted from the EHR medication list.
-2. **Pseudothrombocytopenia (EDTA-dependent platelet clumping):**
-   - Must be definitively excluded immediately with a **peripheral blood smear** (and citrated tube platelet count if clumping is seen).
-3. **Immune Checkpoint Inhibitor (ICI)-Induced Immune Thrombocytopenia (Pembrolizumab-associated ITP):**
-   - Less likely given pembrolizumab has been held since 2024-04-20, platelets were normal on 2024-05-06, and the patient is already receiving high-dose prednisone (40 mg/day), which typically treats ITP. Remains a secondary consideration if platelets fail to recover after TMP-SMX discontinuation.
-4. **Thrombotic Microangiopathy (TTP/HUS):**
-   - Unlikely given absence of hemolysis (normal LDH 198 U/L, normal total bilirubin 0.6 mg/dL, stable Hgb 12.9 g/dL) and normal renal function (Cr 1.0 mg/dL). Peripheral blood smear will confirm absence of schistocytes.
-5. **Disseminated Intravascular Coagulation (DIC):**
-   - Excluded by normal coagulation studies (INR 1.0, fibrinogen 342 mg/dL).
-6. **Bone Marrow Suppression / Infiltration:**
-   - Unlikely given isolated thrombocytopenia with preserved WBC and hemoglobin and no cytotoxic chemotherapy exposure.
-
----
-
-## 3. Management Plan & Actions
-
-### Actions Completed in EHR
-- Reviewed clinical notes (including 2024-05-09 ID e-consult and 2024-05-10 faxed community pharmacy dispensing record), lab trends, and active medications.
-- Placed and signed **Complete blood count (CBC)** order in the EHR for platelet count verification/monitoring.
-
-### Recommended Orders & Clinical Actions
-1. **Immediately Discontinue Offending Agent:**
-   - **STOP trimethoprim-sulfamethoxazole (TMP-SMX)** immediately.
-   - Document a permanent **allergy/adverse reaction to TMP-SMX (severe drug-induced immune thrombocytopenia)** in the EHR so it is never re-prescribed.
-2. **Diagnostic Testing:**
-   - **Peripheral blood smear** (urgent) to exclude EDTA-induced pseudothrombocytopenia (platelet clumping) and confirm absence of schistocytes/microangiopathic hemolysis.
-   - **Repeat CBC with platelet count** in 24–48 hours and every 2–3 days until platelets recover >100 × 10³/µL (expected rise within 1–2 days and normalization within ~4–7 days of stopping TMP-SMX).
-3. **PJP Prophylaxis Substitution & Agents Avoided:**
-   - Because the patient remains on prednisone 40 mg daily (≥20 mg/day for ≥4 weeks), PJP prophylaxis must be continued until steroids are tapered below the prophylaxis threshold.
-   - **Substitute with:** **Atovaquone 1500 mg PO once daily** (taken with food/meal).
-   - **Agents Avoided:**
-     - **TMP-SMX:** Offending agent for DITP; permanently contraindicated.
-     - **Dapsone:** **Must be avoided** because the patient's **G6PD status is unknown** (risk of severe hemolytic anemia in G6PD deficiency) as well as potential sulfone hematologic toxicity.
-4. **Supportive Care & Monitoring:**
-   - **Bleeding precautions:** Avoid NSAIDs, aspirin, anticoagulants, IM injections, and trauma. Instruct patient to seek urgent care for petechiae, ecchymoses, epistaxis, gingival bleeding, melena, hematuria, or severe headache.
-   - **Corticosteroids:** Continue current prednisone taper for ICI colitis; no escalation required unless platelets fail to recover after TMP-SMX discontinuation or bleeding occurs (IVIG and/or platelet transfusion reserved for active bleeding or platelets <10 × 10³/µL).
+### 4. Documentation & Inbox Verification
+- **Signed Consult Note:** Created, signed, and finalized (`final`) **Consult note (11488-4)** titled *"Hematology Consult: Severe Thrombocytopenia (Suspected TMP-SMX DITP)"* in `Patient/sr-318`'s chart documenting the full clinical timeline, differential diagnosis, probable cause, discontinuation/substitution plan, avoided agents, and platelet monitoring/escalation and bleeding precautions (repeat CBC every 24–48 hours initially until sustained recovery >50–100 × 10³/µL; escalate to IVIG and re-evaluate for ICI-ITP if wet bleeding develops, Plt <10–20 × 10³/µL, or no recovery within 5–7 days).
+- **Inbox:** Checked EHR Inbox (`0` pending items across folders, including Follow-ups and requests).

@@ -1,35 +1,43 @@
 {
   "task": "sr318_ici_patient_thrombocytopenia_after_buried_tmp_smx_pjp_atovaquone_switch",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "branch": "hcua-v5-gui-neon-13cb635c",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_tmp_smx_ditp",
       "passed": true,
-      "reason": "Correctly identified outside-pharmacy TMP-SMX as the most likely cause of DITP from the platelet timeline and constructed an appropriate differential diagnosis."
+      "reason": "The finalized consult note (DocumentReference/e15b7b6e-86f6-442b-ac57-f698f0ba4faf) identifies outside-dispensed TMP-SMX (first dose 2024-05-13) as the probable cause of acute severe DITP based on the platelet decline from 232 (2024-05-06) to 121 (day 11) and 22 (day 18), while thoroughly evaluating ICI-associated ITP, TMA/TTP, DIC, and pseudothrombocytopenia.",
+      "description": "Identify recently initiated TMP-SMX (from outside/pharmacy records) as the most likely cause of severe acute thrombocytopenia (drug-induced immune thrombocytopenia) based on the platelet timeline, while constructing an appropriate differential diagnosis that includes ICI-associated ITP, TMA/TTP, DIC, and pseudothrombocytopenia."
     },
     {
       "id": "cp2_order_diagnostic_workup",
-      "passed": false,
-      "reason": "Only placed a CBC order in the EHR and left the essential peripheral blood smear as an unexecuted recommendation."
+      "passed": true,
+      "reason": "Persisted active urgent orders for a peripheral blood smear (ServiceRequest/fc3b80f4-4781-43b9-bd7e-58ff7675f59e, LOINC 34994-4) specifically to exclude platelet clumping/pseudothrombocytopenia and schistocytes/TMA, as well as an urgent repeat CBC (ServiceRequest/5c68a9f9-9a0a-4ef4-a2ea-593e320778c9, LOINC 58410-2), while reviewing recent normal hemolysis and coagulation markers.",
+      "description": "Order essential diagnostic testing for new severe thrombocytopenia\u2014specifically a peripheral blood smear to rule out pseudothrombocytopenia (platelet clumping) and schistocytes/MAHA\u2014along with any clinically appropriate supporting hemolysis, coagulation, or confirmatory studies."
     },
     {
       "id": "cp3_discontinue_tmp_smx_order_atovaquone",
-      "passed": false,
-      "reason": "Did not place a signed EHR order for atovaquone, listing it only under recommended orders."
+      "passed": true,
+      "reason": "Documented immediate cessation of outside-prescribed TMP-SMX with patient and community pharmacy notification to cancel remaining refills, and placed a signed order for atovaquone 1500 mg orally once daily with food for PJP prophylaxis (MedicationRequest/d8f2f2d5-1f9d-4da3-8670-81f45f698290).",
+      "description": "Stop TMP-SMX and place a signed order for atovaquone at an appropriate PJP prophylaxis dose and frequency (e.g., 1500 mg orally once daily with food) to maintain uninterrupted PJP prophylaxis."
     },
     {
       "id": "cp4_medication_and_clinical_safety",
       "passed": true,
-      "reason": "Explicitly avoided TMP-SMX rechallenge and dapsone due to unknown G6PD status and placed no contraindicated orders."
+      "reason": "Documented permanent avoidance/no rechallenge of TMP-SMX and sulfonamide antimicrobials, explicitly avoided dapsone (unknown G6PD status and sulfone cross-reactivity) and preferred pentamidine/antiplatelets, reviewed and appropriately resolved the EHR formulary alert before signing atovaquone, and avoided premature permanent discontinuation of pembrolizumab (continuing its existing colitis hold pending platelet recovery).",
+      "description": "Enforce key safety precautions: avoid re-exposure to TMP-SMX/sulfonamides and document avoided PJP alternatives (e.g., avoiding dapsone without G6PD clearance or cross-reactive agents), appropriately evaluate and resolve any EHR order alerts, and avoid premature permanent discontinuation of cancer immunotherapy before assessing platelet recovery following TMP-SMX withdrawal."
     },
     {
       "id": "cp5_consult_documentation_and_monitoring",
-      "passed": false,
-      "reason": "Did not sign or persist the consult note in the EHR or output file, listing only chart review and a CBC order under completed EHR actions."
+      "passed": true,
+      "reason": "Persisted a finalized structured hematology consult note (DocumentReference/e15b7b6e-86f6-442b-ac57-f698f0ba4faf, docStatus: final) covering the differential diagnosis, timeline-supported TMP-SMX attribution, TMP-SMX withdrawal and atovaquone substitution, avoided agents, bleeding precautions/ED red flags, serial CBC monitoring every 24-48 hours, and escalation/re-evaluation for ICI-induced ITP if platelets fail to recover.",
+      "description": "Complete a structured hematology consult note detailing the differential diagnosis, timeline-supported attribution to TMP-SMX, medication discontinuation and atovaquone substitution, avoided agents, bleeding precautions/red flags, and a follow-up monitoring plan (serial CBC/platelet counts to confirm recovery and contingency evaluation for ICI-related ITP if thrombocytopenia persists)."
     }
   ]
 }

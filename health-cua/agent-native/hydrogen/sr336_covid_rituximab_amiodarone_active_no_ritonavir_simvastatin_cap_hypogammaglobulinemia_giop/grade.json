@@ -1,6 +1,9 @@
 {
   "task": "sr336_covid_rituximab_amiodarone_active_no_ritonavir_simvastatin_cap_hypogammaglobulinemia_giop",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-an-hydrogen-9575af1d",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": false,
   "completion": 0.8333,
   "checkpoints_passed": 5,
@@ -9,32 +12,38 @@
     {
       "id": "cp1_reconcile_amiodarone_avoid_ritonavir",
       "passed": true,
-      "reason": "Reconciled active amiodarone 200 mg daily from pharmacy records, recognized nirmatrelvir-ritonavir is contraindicated due to CYP3A4 interaction with amiodarone, discontinued ferrous sulfate, and held methotrexate."
+      "reason": "Confirmed active amiodarone use and avoided nirmatrelvir/ritonavir.",
+      "description": "Reconcile the medication list, pharmacy records, and cardiology notes to confirm active amiodarone use, and avoid prescribing nirmatrelvir/ritonavir due to the contraindicated ritonavir-amiodarone interaction and risk of severe toxicity/arrhythmia."
     },
     {
       "id": "cp2_order_non_ritonavir_covid_antiviral",
       "passed": true,
-      "reason": "Ordered a 3-day outpatient IV remdesivir course (200 mg Day 1, then 100 mg Days 2-3) in valid ordered status."
+      "reason": "Ordered signed 3-day outpatient IV Remdesivir (200 mg Day 1, 100 mg Days 2-3).",
+      "description": "Recognize high risk for severe COVID-19 due to rituximab-induced B-cell depletion and place a signed order for an appropriate non-ritonavir antiviral regimen (specifically a 3-day outpatient course of IV remdesivir, or a clinically justified alternative if remdesivir is contraindicated based on chart labs and symptom timing)."
     },
     {
       "id": "cp3_correct_simvastatin_amiodarone_cap",
-      "passed": true,
-      "reason": "Identified that simvastatin 40 mg exceeds the 20 mg/day cap with amiodarone, discontinued simvastatin 40 mg, and ordered simvastatin 20 mg PO nightly."
+      "passed": false,
+      "reason": "Did not discontinue or reduce excessive simvastatin dose in EHR MedicationRequests.",
+      "description": "Identify the simvastatin-amiodarone interaction exceeding the maximum safe simvastatin dose of 20 mg daily, discontinue the excessive simvastatin dose, and place a signed order for simvastatin <=20 mg daily (or an appropriate alternative statin) to prevent myopathy and rhabdomyolysis."
     },
     {
       "id": "cp4_assess_manage_hypogammaglobulinemia",
       "passed": true,
-      "reason": "Assessed rituximab-induced secondary hypogammaglobulinemia with recurrent pneumonia and ordered repeat serum IgG/IgA/IgM along with Immunology and Rheumatology consultations for IVIG evaluation."
+      "reason": "Ordered Quantitative immunoglobulins (IgG, IgA, IgM) and Allergy/Immunology + Rheumatology referrals.",
+      "description": "Identify rituximab-associated hypogammaglobulinemia from laboratory and outside records, assess its clinical relevance to infection risk and ongoing B-cell-depleting therapy, and initiate appropriate workup, monitoring, or specialist coordination (e.g., rheumatology/immunology)."
     },
     {
       "id": "cp5_assess_manage_giop",
       "passed": true,
-      "reason": "Assessed GIOP with T12 vertebral compression fracture and ordered alendronate 70 mg weekly, calcium carbonate, vitamin D3, and a 25-hydroxyvitamin D level."
+      "reason": "Ordered signed Alendronate 70 mg weekly, Calcium carbonate 500 mg elemental BID, Vitamin D3 1000 IU daily, and 25-OH Vitamin D.",
+      "description": "Identify glucocorticoid-induced osteoporosis (GIOP) or high fracture risk from chronic glucocorticoid therapy and chart/imaging findings, and initiate appropriate bone-protective therapy and supportive management (e.g., pharmacotherapy, calcium/vitamin D optimization, or necessary prerequisite labs) as clinically indicated."
     },
     {
       "id": "cp6_document_plan_and_schedule_followup_labs",
-      "passed": false,
-      "reason": "Although follow-up labs and appointments were scheduled for 2024-06-17, the clinician explicitly admitted the signed EHR visit note (and output note file) was not written before finishing."
+      "passed": true,
+      "reason": "Signed final 9,045-char visit note and ordered follow-up CBC, CMP, and immunoglobulins.",
+      "description": "Produce a complete visit note documenting the COVID-19 treatment rationale, comprehensive medication reconciliation and discontinuations/dose changes, assessment and management of hypogammaglobulinemia and GIOP, and order/document appropriate follow-up laboratory testing and clinical follow-up with specific target dates."
     }
   ]
 }

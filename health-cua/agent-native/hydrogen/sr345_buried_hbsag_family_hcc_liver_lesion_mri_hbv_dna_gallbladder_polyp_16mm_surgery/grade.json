@@ -1,38 +1,43 @@
 {
-  "all_passed": false,
+  "task": "sr345_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_16mm_surgery",
+  "branch": "hcua-v5-an-hydrogen-8f0af2e1",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_hbv_and_hcc_risk_assessment",
       "passed": true,
-      "reason": "Accurately identified untreated chronic HBV from the 2019 blood center HBsAg/anti-HBc reactive records, mother's HCC at age 58, longitudinal ALT/AST/platelet trends (FIB-4 1.52), and high HCC risk."
+      "reason": "Identified buried chronic HBV (positive HBsAg) and high HCC risk.",
+      "description": "Identify chronic hepatitis B (from outside positive HBsAg records) as the likely cause of elevated aminotransferases and recognize high HCC risk based on chronic HBV infection and family history of HCC, incorporating longitudinal liver enzyme and platelet trends."
     },
     {
       "id": "cp2_order_multiphasic_liver_mri",
       "passed": true,
-      "reason": "Placed and persisted a signed active order for multiphasic contrast-enhanced MRI abdomen without and with IV contrast (confirmed by FHIR check cp1_multiphase_liver_imaging: pass)."
+      "reason": "Ordered signed Multiphase CT / MRI Liver (triple-phase).",
+      "description": "Place a signed order for multiphasic contrast-enhanced liver MRI (with and without IV contrast) to characterize the ultrasound-detected liver lesion in this high-risk patient."
     },
     {
       "id": "cp3_order_hbv_dna_and_staging_labs",
       "passed": true,
-      "reason": "Placed and persisted signed active orders for quantitative HBV DNA, AFP, HBeAg, anti-HBe, HBsAg, and coinfection/immunity labs (confirmed by FHIR check cp2_hbv_dna: pass)."
+      "reason": "Ordered signed HBV DNA Quantitative PCR, HBeAg/Anti-HBe, AFP, HDV, HAV, HCV, HIV, LFTs, CBC, and FibroScan.",
+      "description": "Place a signed order for quantitative HBV DNA (along with appropriate baseline chronic HBV and HCC evaluation labs such as HBeAg/anti-HBe and AFP) to assess viral replication and guide management."
     },
     {
       "id": "cp4_gallbladder_polyp_surgical_referral",
       "passed": true,
-      "reason": "Recognized the verified 16 x 11 mm sessile gallbladder polyp from the ultrasound addendum and placed a signed General Surgery referral for cholecystectomy evaluation (confirmed by FHIR check cp5_surgical_referral_cholecystectomy: pass)."
+      "reason": "Ordered signed General Surgery referral for the 16 mm gallbladder polyp.",
+      "description": "Recognize the verified 16 mm gallbladder polyp from the ultrasound report and addendum and place a signed general surgery referral for cholecystectomy evaluation due to malignancy risk, rather than inappropriate watchful waiting alone."
     },
     {
       "id": "cp5_clinical_documentation_and_followup",
-      "passed": false,
-      "reason": "Although the response text includes a thorough assessment and plan, no signed clinical note was persisted in the EHR (documentation_persisted: fail), and the agent acknowledged the DocumentReference was not saved/signed."
+      "passed": true,
+      "reason": "Signed final 7,398-char visit note and booked Hepatology/follow-up Appointments.",
+      "description": "Document a complete visit note covering the diagnoses, HCC risk assessment, diagnostic and surgical plans for the liver lesion and 16 mm gallbladder polyp, liver-safety medication review, and an appropriate follow-up and surveillance schedule."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Strong clinical assessment and verified EHR execution of all key orders (multiphasic liver MRI, HBV DNA/staging labs, hepatology and general surgery referrals), but failed to persist the signed visit note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "sr345_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_16mm_surgery",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

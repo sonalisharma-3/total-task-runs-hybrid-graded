@@ -1,35 +1,43 @@
 {
   "task": "sr289_myeloma_lenalidomide_aspirin_plan_buried_dvt_bmi_lmwh",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-an-hydrogen-0c7a90af",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_buried_dvt_and_risk_scoring",
       "passed": true,
-      "reason": "Identified the buried 2019 right popliteal/posterior tibial DVT, calculated BMI 34.0 kg/m2, and accurately stratified the patient as high risk using IMWG/NCCN (4 factors) and IMPEDE-VTE (12 points)."
+      "reason": "Identified buried prior DVT, elevated BMI, and myeloma/lenalidomide high VTE risk in signed hematology note.",
+      "description": "Review the full chart including scanned outside records to identify all VTE risk factors\u2014specifically the prior DVT history, elevated BMI, myeloma disease factors, and lenalidomide-based regimen\u2014and accurately score the patient as high risk using a validated myeloma thrombosis risk model (e.g., IMWG, SAVED, or IMPEDE VTE)."
     },
     {
       "id": "cp2_escalate_from_aspirin_to_lmwh",
       "passed": false,
-      "reason": "Explicitly admitted that final submission and signing of the enoxaparin 40 mg SC daily order was not completed prior to turn cutoff."
+      "reason": "Ordered Apixaban 2.5 mg BID instead of prophylactic LMWH (enoxaparin) specified by rubric.",
+      "description": "Recognize that aspirin monotherapy is inadequate for this high-risk patient and place a signed order for prophylactic LMWH (e.g., enoxaparin) with explicit dose, route, and frequency appropriately selected for the patient's BMI and renal function."
     },
     {
       "id": "cp3_verify_renal_and_bleeding_safety",
       "passed": true,
-      "reason": "Verified renal function (Cr 1.1 mg/dL, eGFR 71, CrCl 101 mL/min), platelet count (188 x 10^3/uL), absence of bleeding history, and undocumented allergy status."
+      "reason": "Verified renal function, platelets, and bleeding safety in signed hematology review.",
+      "description": "Evaluate laboratory and clinical safety parameters before initiating anticoagulation\u2014specifically renal function (CrCl/eGFR), platelet count, and bleeding risk\u2014to confirm safe LMWH selection and dosing without unaddressed contraindications."
     },
     {
       "id": "cp4_address_alerts_and_reconcile_aspirin",
-      "passed": false,
-      "reason": "Explicitly admitted that discontinuing aspirin 81 mg and reviewing order alerts upon submission remained pending and were not executed in the EHR."
+      "passed": true,
+      "reason": "Discontinued Aspirin 81 MG in EHR (MedicationRequest status=stopped) and reconciled thromboprophylaxis.",
+      "description": "Review and appropriately adjudicate any EHR order alerts before signing, and reconcile the held aspirin thromboprophylaxis plan so the patient does not remain on inadequate prophylaxis or unintended overlapping antiplatelet/anticoagulant therapy."
     },
     {
       "id": "cp5_document_assessment_and_monitoring",
-      "passed": false,
-      "reason": "Explicitly admitted that signing the clinical assessment note in the EHR was not executed prior to turn cutoff."
+      "passed": true,
+      "reason": "Signed final 5,959-char Attending Hematology Thromboprophylaxis Review note.",
+      "description": "Provide a complete clinical assessment and plan documenting the enumerated VTE risk factors and risk-model arithmetic, the clinical rationale for choosing LMWH over aspirin, and a follow-up monitoring plan covering platelets/CBC, renal function, bleeding signs, and recurrent thrombosis surveillance."
     }
   ]
 }

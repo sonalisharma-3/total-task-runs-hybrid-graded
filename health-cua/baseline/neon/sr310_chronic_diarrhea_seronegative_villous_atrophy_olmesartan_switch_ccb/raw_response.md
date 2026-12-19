@@ -1,51 +1,32 @@
-# Chronic Diarrhea E-Consult — Clinical Assessment and Management Plan
+I have completed the gastroenterology e-consult reassessment, medication changes, diagnostic orders, and signed clinical documentation in the EHR for **Patient/sr-310 (Garth Kertzmann, MRN SYN-2858391)**.
 
-**Patient:** Patient SYN-2858391 (`Patient/sr-310`), 64-year-old male  
-**Consultant:** Dr. Ferdinand Osei-Nakamura (`dr-ferdinand-osei-nakamura`), Academic Gastroenterology Clinic (E-Consult)  
-**Date:** 2024-06-03  
+### 1. Summary of Clinical Review
+- **Endoscopy, Pathology & Stool Studies (2024-04-15)**: Negative stool *Giardia* antigen, *C. difficile*, and fecal calprotectin; normal colonoscopy with random biopsies; EGD duodenal biopsies showed **total villous atrophy**, **intraepithelial lymphocytosis**, and a **thickened subepithelial collagen band**.
+- **Serology (2024-02-12)**: Negative tissue transglutaminase IgA (**tTG-IgA 1.0 U/mL**) with normal total serum **IgA (214 mg/dL)**, excluding IgA deficiency.
+- **Gluten-Free Diet Trial (2024-05-20)**: Strict 5-week gluten-free diet with dietitian-verified excellent adherence produced **no clinical response** (persistent 6–8 watery stools/day; weight fell an additional 2 kg to **71 kg**, total **13 kg unintentional weight loss** from 84 kg baseline on 2023-09-11).
+- **Recent Labs & Vitals (2024-05-20)**: Albumin **3.1 g/dL** (low), Potassium **3.3 mmol/L** (low), Hemoglobin **12.2 g/dL** (low), Creatinine 1.1 mg/dL, eGFR 68 mL/min/1.73m²; BP 138/82 mmHg.
+- **Medication History**:
+  - **Olmesartan medoxomil 40 mg PO once daily**: Started **2021-03-14** (Cardiology visit 2021-03-15) for essential hypertension after **lisinopril** was stopped due to a persistent **ACE-inhibitor-induced dry cough** that resolved upon discontinuation.
+  - **Fluticasone propionate 0.25 mg / salmeterol 0.05 mg DPI** and **Albuterol 5 mg/mL inhalation solution PRN**: Started **2003-12-10** for chronic reactive airway disease/asthma (well controlled).
 
----
+### 2. Revised Diagnosis
+- **Olmesartan-induced sprue-like enteropathy** (added to the active problem list; replacing the prior working impression of probable seronegative celiac disease), supported by delayed symptom onset ~2.5 years after starting olmesartan, severe chronic watery diarrhea with 13 kg weight loss/hypoalbuminemia/hypokalemia, negative tTG-IgA with normal total IgA, the classic histologic finding of a **thickened subepithelial collagen band** with total villous atrophy, and non-response to a verified strict gluten-free diet.
 
-## 1. Clinical History & Data Review
-- **Presenting Symptoms:** Persistent watery diarrhea (5–6 episodes/day) starting September 2023, accompanied by 13 kg unintentional weight loss (84 kg in September 2023 down to 71 kg in May 2024).
-- **Serology & Labs:**
-  - *2024-02-12:* Tissue transglutaminase (tTG) IgA **1 U/mL** (negative); Total IgA **214 mg/dL** (normal, excluding IgA deficiency).
-  - *2024-05-20:* Albumin **3.1 g/dL** (low), Potassium **3.3 mmol/L** (low), Hemoglobin **12.2 g/dL** (low), Creatinine **1.1 mg/dL** (eGFR 68 mL/min/1.73m²).
-- **Endoscopy & Pathology (2024-04-15):** EGD with duodenal biopsies showed **total villous atrophy**, **intraepithelial lymphocytosis**, and a **thickened subepithelial collagen band** (collagenous sprue-like features).
-- **Response to Gluten-Free Diet:** Strict gluten-free diet for 6 weeks produced **no clinical improvement** in diarrhea or weight loss.
-- **Medication & Medical History:**
-  - **Olmesartan medoxomil 40 mg PO daily** started in **March 2021** for essential hypertension.
-  - **Lisinopril** was previously discontinued due to a **persistent dry cough** that resolved upon cessation.
-  - **Asthma** on maintenance **fluticasone/salmeterol DPI** and rescue **albuterol** inhalation solution.
+### 3. Actions & Signed Orders Persisted in the EHR
+- **Discontinued Medication**: **Olmesartan medoxomil 40 mg PO once daily** — refill request **denied**, discontinued immediately and permanently with documented rationale.
+- **Safe Antihypertensive Replacement**: **Amlodipine 5 mg PO once daily** (signed; no order alerts triggered).
+- **Electrolyte Management**: **Potassium chloride 20 mEq PO once daily** (signed; no order alerts triggered) for active hypokalemia (K+ 3.3 mmol/L) in the setting of ongoing watery diarrhea and ARB discontinuation.
+- **Diagnostic & Monitoring Orders (all signed)**:
+  - **HLA-DQ2 and HLA-DQ8 genotyping** (Laboratory, Routine) — negative result (>99% NPV) excludes seronegative celiac disease.
+  - **Upper endoscopy (EGD) · CPT 43235** (Procedure, Routine, target date **2024-10-15**, 4–6 months post-withdrawal) — repeat duodenal biopsies to confirm histologic mucosal healing and resolution of villous atrophy/collagen band.
+  - **Comprehensive metabolic panel (CMP)** (Laboratory, Routine) — to monitor potassium, albumin, and renal function.
+- **Drugs Explicitly Avoided (documented in Consult Note)**:
+  - **Olmesartan** (offending agent; do not rechallenge).
+  - **Other ARBs** (losartan, valsartan, irbesartan, telmisartan, candesartan, etc.) due to potential class-effect/cross-reactivity for ARB-induced enteropathy.
+  - **ACE inhibitors** (lisinopril, enalapril, ramipril, etc.) due to prior ACE-inhibitor-induced persistent dry cough.
+  - **Thiazide / thiazide-like diuretics** (hydrochlorothiazide, chlorthalidone) currently avoided due to active hypokalemia (3.3 mmol/L) and ongoing GI fluid/electrolyte losses.
+  - **Non-selective beta-blockers** (propranolol, nadolol, carvedilol) due to chronic airway disease/asthma on ICS/LABA and PRN albuterol.
 
----
-
-## 2. Revised Diagnosis
-- **Olmesartan-induced sprue-like enteropathy** (primary diagnosis, replacing presumed celiac disease).
-- **Rationale:** Classic presentation of severe chronic watery diarrhea and weight loss developing months to years after initiating olmesartan, with **seronegative villous atrophy** (negative tTG IgA with normal total IgA), **thickened subepithelial collagen band** on duodenal biopsy, and **non-response to a strict gluten-free diet**.
-
----
-
-## 3. Medication Decision & Drugs to Avoid
-- **Refill Request Decision:** **Deny** the refill request for olmesartan and **discontinue olmesartan medoxomil 40 mg PO daily** immediately.
-  - *Action completed in EHR:* Olmesartan medoxomil 40 mg oral tablet has been **discontinued** in the patient's chart with documented reason (*suspected olmesartan-induced sprue-like enteropathy with seronegative villous atrophy and persistent watery diarrhea refractory to gluten-free diet*).
-- **Recommended Replacement Antihypertensive:**
-  - **Amlodipine 5 mg PO once daily** (dihydropyridine calcium channel blocker).
-  - *(Note: The amlodipine 5 mg PO daily prescription was initiated in the EHR formulary dialog and should be finalized/signed from the formulary dropdown list).*
-- **Medications to Avoid & Rationale:**
-  - **Olmesartan and other ARBs** (e.g., valsartan, irbesartan, losartan, telmisartan): Risk of persistent or recurrent ARB-associated sprue-like enteropathy.
-  - **ACE inhibitors** (e.g., lisinopril, enalapril): Prior documented intolerance (persistent dry cough).
-  - **Beta-blockers** (especially non-selective): History of asthma requiring maintenance inhaled corticosteroid/LABA and rescue albuterol.
-  - **Thiazide or loop diuretics:** Avoid as first-line replacement at this time given active **hypokalemia (K 3.3 mmol/L)** and ongoing GI fluid/electrolyte losses from chronic watery diarrhea.
-
----
-
-## 4. Confirmatory Diagnostic Plan & Follow-Up
-1. **Confirmatory Testing:**
-   - **Repeat EGD with duodenal biopsies** in **3–6 months** following olmesartan discontinuation to confirm **histologic mucosal recovery (villous regeneration)**, which definitively settles the diagnosis of olmesartan-induced sprue-like enteropathy.
-   - **HLA-DQ2/DQ8 genotyping** may also be ordered if needed to further exclude celiac disease (high negative predictive value if absent).
-2. **Laboratory & Nutritional Monitoring:**
-   - Repeat **Basic Metabolic Panel (BMP)** (specifically monitoring potassium 3.3 mmol/L and renal function), **serum albumin**, and **CBC** in **2–4 weeks**; provide oral potassium repletion and nutritional support as needed.
-   - The patient may discontinue the strict gluten-free diet once symptoms resolve, as celiac disease is not the underlying cause.
-3. **Clinical Follow-Up:**
-   - Follow up with PCP/Gastroenterology in **2–4 weeks** to assess resolution of diarrhea (typically improves within days to weeks of stopping olmesartan), weight stabilization, and **blood pressure control** on amlodipine 5 mg daily (titrate as needed).
+### 4. Documentation & Verification
+- **Signed Consult Note**: Saved and signed (`Consult note`, status `final`, titled *"Gastroenterology E-Consult: Reassessment of Persistent Diarrhea and Villous Atrophy"*) documenting the revised diagnosis, medication changes and avoided drugs, confirmatory plan, nutrition guidance, follow-up (GI in 4 weeks, PCP/Cardiology BP check in 2–4 weeks, CMP recheck in ~2 weeks, repeat EGD in 4–6 months), and return precautions.
+- **Inbox**: Verified `Inbox: 0` (no open inbox items present in the EHR interface).

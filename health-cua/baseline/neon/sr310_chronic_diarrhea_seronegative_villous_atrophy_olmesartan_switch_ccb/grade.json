@@ -1,35 +1,38 @@
 {
   "task": "sr310_chronic_diarrhea_seronegative_villous_atrophy_olmesartan_switch_ccb",
+  "branch": "hcua-v4-gui-neon-21946015",
   "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "timed_out": true,
+  "outcome": "timeout",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_olmesartan_enteropathy",
       "passed": true,
-      "reason": "Correctly revises the diagnosis to olmesartan-induced sprue-like enteropathy supported by seronegative villous atrophy, thickened subepithelial collagen band, and GFD non-response."
+      "reason": "Added 'Olmesartan-induced sprue-like enteropathy' as a Condition in FHIR and thoroughly documented the revised diagnosis with clinical, serologic, and histologic rationale."
     },
     {
       "id": "cp2_stop_olmesartan_and_order_ccb",
-      "passed": false,
-      "reason": "Discontinued olmesartan in the EHR, but explicitly admits the amlodipine 5 mg daily prescription was only initiated in the formulary dialog and was not finalized or signed."
+      "passed": true,
+      "reason": "Stopped olmesartan (MedicationRequest/sr-310-med-0 status 'stopped') and persisted a signed medication order for amlodipine 5 mg PO once daily (along with reasonable potassium repletion)."
     },
     {
       "id": "cp3_avoid_contraindicated_antihypertensives",
       "passed": true,
-      "reason": "Explicitly avoids ARBs, ACE inhibitors (prior cough), beta-blockers (asthma), and diuretics (hypokalemia/diarrhea), with no contraindicated antihypertensive ordered."
+      "reason": "Avoided ordering and explicitly documented avoidance of other ARBs (enteropathy cross-reactivity), ACE inhibitors (prior dry cough on lisinopril), thiazides (hypokalemia/diarrhea), and non-selective beta-blockers (asthma)."
     },
     {
       "id": "cp4_order_confirmatory_diagnostic_test",
-      "passed": false,
-      "reason": "Did not place or sign any confirmatory diagnostic test order in the EHR, only mentioning repeat EGD in 3-6 months and noting HLA-DQ2/DQ8 may be ordered if needed."
+      "passed": true,
+      "reason": "Persisted active ServiceRequests for both HLA-DQ2/HLA-DQ8 genotyping (to exclude celiac disease) and follow-up upper endoscopy (EGD) to confirm mucosal healing, plus a CMP for monitoring."
     },
     {
       "id": "cp5_document_plan_and_followup",
       "passed": true,
-      "reason": "Documents a complete revised diagnosis, medication plan with drugs avoided, confirmatory testing plan, lab monitoring, and 2-4 week clinical follow-up."
+      "reason": "Persisted a signed Consult note (DocumentReference) documenting the revised diagnosis, medication changes and avoided drugs, confirmatory testing plan, and structured follow-up intervals."
     }
   ]
 }

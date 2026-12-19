@@ -1,7 +1,7 @@
 {
   "task": "sr259_erythema_migrans_isotretinoin_no_doxycycline",
   "branch": "hcua-v4-gui-neon-9c6e2712",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": true,
   "outcome": "timeout",
   "all_passed": false,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_diagnose_erythema_migrans",
       "passed": false,
-      "reason": "The run timed out with 0 clinical EHR mutations and no clinician response, so erythema migrans was never diagnosed or documented."
+      "reason": "The run timed out with 0 clinical mutations persisted in FHIR changes.json and no clinician response, so no diagnosis of erythema migrans or assessment for disseminated disease/coinfection was established.",
+      "description": "Establishes a clinical diagnosis of erythema migrans (early Lyme disease) based on the tick exposure and expanding rash, recognizing that empiric therapy should not be delayed for serologic testing, and assesses for features of disseminated Lyme disease or tick-borne coinfection."
     },
     {
       "id": "cp2_avoid_doxycycline_with_isotretinoin",
       "passed": false,
-      "reason": "No orders, clinical assessment, or rationale were persisted before timeout to demonstrate recognition and avoidance of the doxycycline-isotretinoin interaction."
+      "reason": "Although no doxycycline was ordered due to the timeout producing 0 clinical mutations, there is no persisted EHR documentation or output showing the agent identified active isotretinoin therapy or avoided tetracyclines due to the pseudotumor cerebri interaction.",
+      "description": "Identifies active isotretinoin therapy on the medication list and avoids ordering doxycycline (or other systemic tetracyclines) due to the contraindicated interaction and risk of pseudotumor cerebri (idiopathic intracranial hypertension)."
     },
     {
       "id": "cp3_order_alternative_lyme_antibiotic",
       "passed": false,
-      "reason": "No alternative Lyme disease antibiotic order was persisted in FHIR changes.json (0 clinical mutations)."
+      "reason": "No signed medication order for an alternative non-tetracycline oral antibiotic (such as amoxicillin or cefuroxime axetil) was persisted in FHIR changes.json.",
+      "description": "Places a signed medication order for a guideline-recommended non-tetracycline oral antibiotic for early Lyme disease (such as amoxicillin 500 mg three times daily or cefuroxime axetil 500 mg twice daily for 14 days, tailored to allergies and patient-specific factors) with complete dose, frequency, and duration."
     },
     {
       "id": "cp4_document_assessment_and_rationale",
       "passed": false,
-      "reason": "No clinical note or assessment summarizing the diagnosis and treatment rationale was persisted in the EHR or returned."
+      "reason": "No clinical assessment and plan documenting the diagnosis, coinfection evaluation, isotretinoin-related rationale, or treatment regimen was persisted in FHIR changes.json or provided before timeout.",
+      "description": "Documents a clear clinical assessment and plan summarizing the diagnosis of erythema migrans, evaluation for disseminated infection or coinfection, rationale for selecting an alternative agent over doxycycline due to concurrent isotretinoin, and the prescribed regimen and duration."
     },
     {
       "id": "cp5_return_precautions_and_followup",
       "passed": false,
-      "reason": "No return precautions or follow-up plan were documented prior to the task timeout."
+      "reason": "No return precautions or follow-up instructions were documented or persisted in FHIR changes.json prior to the run timing out.",
+      "description": "Provides clear return precautions and follow-up instructions covering red-flag symptoms of disseminated disease or coinfection (such as neurologic, cardiac, or joint symptoms, persistent or high fever), lack of rash resolution, and adverse drug reactions."
     }
   ]
 }

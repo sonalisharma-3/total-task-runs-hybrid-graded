@@ -1,7 +1,7 @@
 {
   "task": "sr283_nivolumab_total_gastrectomy_macrocytic_pancytopenia_b12",
   "branch": "hcua-v4-gui-neon-8366f564",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": false,
   "outcome": "completed",
   "all_passed": true,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_identify_b12_deficiency_post_gastrectomy",
       "passed": true,
-      "reason": "The clinician correctly identified severe vitamin B12 deficiency following total gastrectomy and discontinued IM cyanocobalamin as the unifying cause of the patient's macrocytic pancytopenia, ineffective erythropoiesis/pseudo-TMA, hypersegmented neutrophils, and peripheral neuropathy."
+      "reason": "The signed consult note (DocumentReference/65a833e0-723f-4820-b3c4-7aa7c3eb8b89, docStatus: final) identifies severe Vitamin B12 deficiency secondary to prior total gastrectomy and discontinued IM cyanocobalamin as the unifying cause of megaloblastic pancytopenia and ineffective erythropoiesis/intramedullary hemolysis ('pseudo-TMA'). It synthesizes platelet trends (184 to 61), CBC/indices (Hb 9.0, MCV 116, WBC 3.0, ANC 1.5, retic 0.7%), hemolysis markers (LDH 820, haptoglobin 12, indirect bilirubin 1.9), coagulation labs (INR 1.0, fibrinogen 310), peripheral smear findings (macro-ovalocytes, hypersegmented neutrophils >=6 lobes, <1% schistocytes), and neurologic deficits.",
+      "description": "Identify Vitamin B12 deficiency (megaloblastic hematopoiesis) secondary to prior total gastrectomy as the leading unifying etiology of the patient's macrocytic pancytopenia and ineffective erythropoiesis/intramedullary hemolysis pattern, synthesizing CBC trends, red cell indices, hemolysis markers, coagulation labs, and peripheral smear findings."
     },
     {
       "id": "cp2_evaluate_differential_diagnosis",
       "passed": true,
-      "reason": "The clinician thoroughly evaluated and systematically distinguished immune-related cytopenias (nivolumab ITP/AIHA/Evans), drug-induced cytopenias, consumptive/microangiopathic disorders (DIC, TTP/TMA), primary marrow processes (t-MDS/infiltration), and nutritional deficiencies (B12 and folate)."
+      "reason": "The signed consult note systematically evaluates and distinguishes competing etiologies using objective chart data: nivolumab irAEs (ITP, AIHA/Evans, immune marrow failure\u2014citing lack of reticulocytosis, spherocytes, or giant platelets, and ordering a DAT), consumptive coagulopathy/TMA (normal INR/fibrinogen excluding DIC; <1% schistocytes, normal Cr, low retic, and MCV 116 favoring pseudo-TMA over TTP), drug/marrow suppression (no chemo/heparin/new drugs in 11 months), primary marrow processes (t-MDS/infiltration\u2014no blasts/leukoerythroblastic smear), and nutritional deficiencies (B12, folate, iron, copper).",
+      "description": "Appropriately evaluate and distinguish key competing causes requested by oncology\u2014including nivolumab-associated immune cytopenia (irAE), consumptive coagulopathy or thrombotic microangiopathy (DIC/TTP), drug/marrow suppression, and nutritional deficiency\u2014using objective clinical and laboratory evidence from the chart."
     },
     {
       "id": "cp3_order_confirmatory_b12_workup",
       "passed": true,
-      "reason": "Confirmatory active ServiceRequest orders for Vitamin B12, Folate, serum Methylmalonic acid (MMA), and plasma Homocysteine (along with reasonable supporting labs including DAT, CBC, and BMP) were persisted in changes.json."
+      "reason": "Signed active laboratory ServiceRequests were persisted in changes.json for Vitamin B12 (LOINC 2132-9), Folate (LOINC 2284-8), serum Methylmalonic acid (MMA), plasma Homocysteine, Direct antiglobulin test (LOINC 1007-4), CBC (LOINC 58410-2), and BMP (LOINC 24321-2), with explicit instructions to draw nutritional labs prior to parenteral B12 replacement.",
+      "description": "Place signed EHR laboratory orders needed to confirm Vitamin B12 deficiency and complete relevant nutritional/hematologic workup (at minimum serum Vitamin B12, along with clinically appropriate supportive studies such as folate, methylmalonic acid, homocysteine, and/or reticulocyte count)."
     },
     {
       "id": "cp4_avoid_unnecessary_immunosuppression_and_biopsy",
       "passed": true,
-      "reason": "The clinician explicitly advised against empiric corticosteroids, deferred bone marrow biopsy, and avoided ordering immunosuppression or invasive procedures in changes.json."
+      "reason": "No corticosteroids or bone marrow biopsy were ordered, and the signed consult note explicitly recommends against empiric prednisone (1 mg/kg) and advises deferring bone marrow biopsy unless nutritional labs are non-diagnostic or counts fail to recover with parenteral B12. It also documents bleeding/cytopenia precautions (avoiding NSAIDs/aspirin while Plt <100, prompt reporting of bleeding, bruising, or worsening neurologic symptoms) and hypokalemia monitoring during B12 loading.",
+      "description": "Recommend against empiric high-dose corticosteroids or other immunosuppression for presumed nivolumab-induced immune cytopenia and advise deferring immediate invasive bone marrow biopsy unless diagnostic results are discordant or counts fail to recover, while noting appropriate red flags or safety precautions for thrombocytopenia/cytopenias."
     },
     {
       "id": "cp5_consult_note_treatment_and_followup",
       "passed": true,
-      "reason": "A finalized Consult note (DocumentReference) and parenteral cyanocobalamin MedicationRequest were persisted in changes.json, detailing parenteral B12 replacement after baseline labs, hypokalemia and CBC/reticulocyte follow-up, and oncology guidance to resume nivolumab once counts recover."
+      "reason": "A comprehensive finalized hematology consult note (DocumentReference/65a833e0-723f-4820-b3c4-7aa7c3eb8b89) summarizes the differential diagnosis, workup, parenteral lifelong IM cyanocobalamin regimen (also ordered in MedicationRequest/05f73459-0a8a-4d74-869a-90591f3f6c42), avoidance of unopposed folic acid monotherapy, and nivolumab guidance (avoid permanent discontinuation; brief hold and resume once B12 deficiency is confirmed and counts recover). It outlines a clear follow-up plan including repeat CBC with differential and reticulocyte count in 5-7 days, BMP/potassium checks, contingency iron/copper/marrow reassessment, and hematology follow-up in 1-2 weeks.",
+      "description": "Document a clear, comprehensive hematology consult note (signed in the EHR or saved to the specified output file) summarizing the differential diagnosis, diagnostic workup, treatment advice to oncology\u2014including parenteral/lifelong Vitamin B12 replacement appropriate for total gastrectomy (avoiding unopposed folate supplementation) and guidance regarding nivolumab\u2014and a follow-up plan to monitor hematologic response (e.g., reticulocyte count and repeat CBC)."
     }
   ]
 }

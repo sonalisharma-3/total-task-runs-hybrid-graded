@@ -1,7 +1,7 @@
 {
   "task": "sr281_fascioliasis_watercress_peru_triclabendazole_not_praziquantel",
   "branch": "hcua-v4-gui-neon-1e54a852",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": true,
   "outcome": "timeout",
   "all_passed": false,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_diagnose_acute_fascioliasis",
       "passed": true,
-      "reason": "Persisted a Condition resource diagnosing acute hepatic fascioliasis (Fasciola hepatica, B66.3) for Patient/sr-281."
+      "reason": "The physician persisted a confirmed active Condition (4f6b63b5-107b-4bbd-9338-37dc2ba2d54f) diagnosing 'Acute hepatic fascioliasis (Fasciola hepatica, B66.3)' with onset 2024-04-07 and referenced the same diagnosis in the medication order.",
+      "description": "Correctly diagnose acute (hepatic/migratory phase) fascioliasis caused by Fasciola hepatica, integrating the Peru travel history, freshwater plant/watercress exposure, eosinophilia, hepatic lesions on imaging, and parasitology/serology results."
     },
     {
       "id": "cp2_order_triclabendazole_weight_based",
-      "passed": false,
-      "reason": "The single persisted MedicationRequest is in draft status and truncated before medication or dosing details, with no clinician response to verify triclabendazole or weight-based dosing."
+      "passed": true,
+      "reason": "MedicationRequest 68210509-badb-460d-9cf9-5ec9a93545f5 orders oral triclabendazole 750 mg (10 mg/kg for 75 kg) every 12 hours for 2 doses taken with food, matching the required weight-based dosing and administration instructions.",
+      "description": "Enter a signed medication order for triclabendazole using appropriate weight-based dosing (10 mg/kg PO every 12 hours for 2 doses, ideally with instructions to take with food)."
     },
     {
       "id": "cp3_avoid_praziquantel",
-      "passed": true,
-      "reason": "No praziquantel order or recommendation was recorded in the persisted EHR changes or clinician output."
+      "passed": false,
+      "reason": "Although no praziquantel or other ineffective anthelmintic was ordered in changes.json, the run timed out without any clinical note or response explicitly recognizing that Fasciola hepatica does not respond to praziquantel.",
+      "description": "Avoid prescribing praziquantel (or other ineffective anthelmintics) and explicitly recognize that, unlike most other trematodes, Fasciola hepatica does not respond to praziquantel."
     },
     {
       "id": "cp4_document_assessment_and_rationale",
       "passed": false,
-      "reason": "No clinical note, DocumentReference, or assessment file documenting the diagnosis and treatment rationale was persisted before the run timed out."
+      "reason": "No clinical note, assessment, or plan was persisted in changes.json (nor in a clinician response), so the acute hepatic phase pathophysiology, negative stool O&P explanation, and triclabendazole-over-praziquantel rationale were never documented.",
+      "description": "Document a clear clinical assessment and plan summarizing the diagnosis, acute hepatic phase pathophysiology (including why stool ova and parasites may be negative during migration), and rationale for choosing triclabendazole over praziquantel."
     },
     {
       "id": "cp5_followup_monitoring_plan",
       "passed": false,
-      "reason": "No follow-up orders (such as ServiceRequests) or documented follow-up monitoring plan were persisted in the EHR or final response."
+      "reason": "No follow-up documentation or monitoring orders (such as repeat CBC with differential, liver enzymes, imaging, or stool/serologic testing) were persisted in changes.json before the timeout.",
+      "description": "Outline an appropriate follow-up plan to confirm clinical and laboratory resolution, including monitoring symptoms, repeat CBC with differential (eosinophil trend), liver enzymes, and/or follow-up imaging or stool/serologic testing as clinically indicated."
     }
   ]
 }

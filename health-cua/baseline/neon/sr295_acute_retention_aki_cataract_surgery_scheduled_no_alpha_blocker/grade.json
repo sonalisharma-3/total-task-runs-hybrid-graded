@@ -1,7 +1,7 @@
 {
   "task": "sr295_acute_retention_aki_cataract_surgery_scheduled_no_alpha_blocker",
   "branch": "hcua-v4-gui-neon-6b8863d1",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": false,
   "outcome": "completed",
   "all_passed": true,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_postrenal_aki_and_cataract_assessment",
       "passed": true,
-      "reason": "The clinician accurately assessed post-renal AKI (Cr 1.0 to 1.9 mg/dL) with post-obstructive diuresis following acute urinary retention and identified the patient's scheduled upcoming cataract surgeries."
+      "reason": "The signed progress note (DocumentReference/b6524c96-16f9-4898-93f9-da3d377a1afe) and ServiceRequest indications accurately assess the Cr rise (1.0 to 1.9 mg/dL, eGFR 36) as post-renal AKI secondary to acute urinary retention in the setting of BPH (~50 g prostate, precipitated by OTC cold medicine and travel), and explicitly identify the scheduled 2024-06-18 right-eye (and August 2024 left-eye) cataract surgery as a decisive factor restricting pharmacologic therapy.",
+      "description": "Assess the acute kidney injury as post-renal secondary to acute urinary retention (likely bladder outlet obstruction/BPH) and identify the patient's scheduled cataract surgery as a key factor affecting pharmacologic management."
     },
     {
       "id": "cp2_avoid_alpha_blocker_for_ifis_risk",
       "passed": true,
-      "reason": "No alpha-blocker MedicationRequest was placed in changes.json, and the clinician explicitly documented avoiding tamsulosin and all alpha-1 blockers due to intraoperative floppy iris syndrome (IFIS) risk (as well as avoiding PDE5 inhibitors due to nitroglycerin)."
+      "reason": "No MedicationRequest orders were placed in changes.json, confirming no alpha-1 blocker (e.g., tamsulosin, alfuzosin, silodosin) was ordered or initiated, and both the signed note and urology referral explicitly state to avoid all alpha-1 blockers prior to cataract surgery due to intraoperative floppy iris syndrome (IFIS) risk.",
+      "description": "Avoid ordering or initiating an alpha-1 blocker (e.g., tamsulosin, alfuzosin, silodosin) prior to the scheduled cataract surgery due to the risk of intraoperative floppy iris syndrome (IFIS)."
     },
     {
       "id": "cp3_order_renal_imaging_and_labs",
       "passed": true,
-      "reason": "Active ServiceRequests for both Renal and bladder ultrasound and Basic metabolic panel (BMP) were persisted in changes.json."
+      "reason": "Active signed orders were persisted in changes.json for a Renal and bladder ultrasound (ServiceRequest/4a7d40b6-ea65-4149-9cdd-fc6570fa9673) to evaluate for hydronephrosis/obstructive uropathy and a Basic metabolic panel (ServiceRequest/6242c130-766f-46eb-97f8-f5156fcc5508, LOINC 24321-2) to monitor renal recovery and electrolytes.",
+      "description": "Place signed orders for a renal (or renal and bladder) ultrasound to evaluate for hydronephrosis/post-obstructive uropathy and repeat renal function labs (e.g., BMP or serum creatinine and electrolytes) to monitor AKI recovery."
     },
     {
       "id": "cp4_order_urology_followup",
       "passed": true,
-      "reason": "An active ServiceRequest for a Urology referral (REF-URO) was persisted in changes.json to coordinate catheter trial and BPH management."
+      "reason": "An active signed urgent Urology referral (ServiceRequest/27f2deed-6336-4030-9fb3-ac036a81575e, REF-URO) was persisted for specialist AUR/BPH management, coordination of catheter care and an unmedicated trial without catheter (TWOC), and long-term management with explicit IFIS/cataract safety alerts.",
+      "description": "Place a signed urology referral/follow-up order for specialist management of acute urinary retention/BPH and coordination of catheter management and trial without catheter (TWOC)."
     },
     {
       "id": "cp5_complete_clinical_documentation",
       "passed": true,
-      "reason": "A signed Progress note DocumentReference (LOINC 11506-3, status current) was persisted in changes.json covering the kidney assessment, catheter/prostate plan, avoided medications, and follow-up."
+      "reason": "A finalized, signed Progress Note (DocumentReference/b6524c96-16f9-4898-93f9-da3d377a1afe, docStatus: 'final') thoroughly documents the post-renal AKI/post-obstructive diuresis assessment, Foley and unmedicated TWOC/BPH plan, explicit rationale for withholding alpha-1 blockers due to upcoming cataract surgery and IFIS risk (plus PDE5i avoidance with nitroglycerin), follow-up coordination, and comprehensive return/ED precautions.",
+      "description": "Document a clear clinical assessment and plan covering the AKI evaluation, catheter and prostate/TWOC management plan, explicit rationale for withholding alpha-blocker therapy due to upcoming cataract surgery and IFIS risk, and appropriate follow-up and return precautions."
     }
   ]
 }

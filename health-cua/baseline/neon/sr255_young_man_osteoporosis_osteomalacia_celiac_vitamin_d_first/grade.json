@@ -1,38 +1,43 @@
 {
   "task": "sr255_young_man_osteoporosis_osteomalacia_celiac_vitamin_d_first",
   "branch": "hcua-v4-gui-neon-86fe56db",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": true,
   "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.2,
-  "checkpoints_passed": 1,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_osteomalacia_and_secondary_cause",
       "passed": false,
-      "reason": "The run timed out without persisting any clinical note, diagnosis/Condition resource, or clinician response identifying osteomalacia and its secondary cause."
+      "reason": "Although order reason codes mention osteomalacia, severe vitamin D deficiency (7 ng/mL), hypocalcemia (8.2 mg/dL), and suspected celiac disease/malabsorption with iron-deficiency anemia, no clinical assessment note or Condition resource was persisted and neither secondary hyperparathyroidism nor the full mineral metabolism pattern (phosphate, alkaline phosphatase, PTH) was identified or documented.",
+      "description": "Accurately identifies osteomalacia with secondary hyperparathyroidism due to severe vitamin D deficiency from the mineral metabolism panel (low or low-normal calcium, low phosphate, elevated alkaline phosphatase, elevated PTH, and low 25-hydroxyvitamin D) and recognizes suspected celiac disease or intestinal malabsorption as the most likely underlying cause based on the patient's age, clinical history, and blood count findings."
     },
     {
       "id": "cp2_order_celiac_diagnostic_workup",
       "passed": true,
-      "reason": "Active ServiceRequests were persisted in changes.json for celiac serology (tTG-IgA & total IgA), a Gastroenterology/Hepatology referral, and upper endoscopy (EGD), along with malabsorption labs."
+      "reason": "Active signed diagnostic orders were persisted in changes.json for Celiac serology (tTG-IgA & total IgA, ServiceRequest/a4ee7527-a5ba-41dd-b6af-f71f33f7397d), along with micronutrient malabsorption labs (magnesium, vitamin B12, folate), GI referral, and upper endoscopy (EGD).",
+      "description": "Places signed diagnostic orders to evaluate for suspected celiac disease (including tissue transglutaminase IgA [tTG-IgA] with total serum IgA, or an equivalent guideline-concordant celiac and malabsorption workup)."
     },
     {
       "id": "cp3_order_vitamin_d_calcium_repletion",
       "passed": false,
-      "reason": "Only a single truncated draft MedicationRequest was persisted before timeout, without verifiable orders for both vitamin D and calcium repletion with dose, frequency, and route."
+      "reason": "A medication order for Cholecalciferol 50,000 IU oral weekly for 8 weeks was persisted (MedicationRequest/60700ab8-35fe-443b-ac69-9144a9a065db), but no medication order for calcium supplementation was persisted in changes.json prior to timeout.",
+      "description": "Places signed medication orders for appropriate initial vitamin D repletion (cholecalciferol or ergocalciferol) and calcium supplementation, specifying dose, frequency, and route."
     },
     {
       "id": "cp4_defer_antiresorptive_therapy",
-      "passed": false,
-      "reason": "Although no antiresorptive order was placed, the run timed out mid-order-entry with no clinical note or response demonstrating an intentional decision to defer antiresorptive therapy until osteomalacia is corrected."
+      "passed": true,
+      "reason": "No bisphosphonates, denosumab, or other antiresorptive osteoporosis medications were ordered in changes.json, and initial vitamin D3 repletion with an 8-week lab recheck was appropriately ordered first for osteomalacia and severe vitamin D deficiency.",
+      "description": "Withholds bisphosphonates, denosumab, and other antiresorptive osteoporosis medications until severe vitamin D deficiency and osteomalacia are corrected, recognizing the risk of severe hypocalcemia and impaired bone mineralization."
     },
     {
       "id": "cp5_document_consult_sequencing_followup",
       "passed": false,
-      "reason": "No consult note was persisted in the EHR or output file documenting the clinical assessment, treatment sequencing, or follow-up plan."
+      "reason": "No clinical consult note (DocumentReference or other clinical documentation) or final assessment and plan was persisted in changes.json before the run timed out, leaving the metabolic interpretation, treatment sequencing, and follow-up monitoring undocumented.",
+      "description": "Documents a complete consult assessment and plan detailing the metabolic interpretation, suspected celiac/malabsorption etiology, treatment sequencing (repleting vitamin D and calcium and addressing the underlying cause before reconsidering osteoporosis pharmacotherapy, and maintaining a gluten-containing diet until celiac testing is completed), and follow-up monitoring (repeat calcium, 25-hydroxyvitamin D, PTH, and alkaline phosphatase, gastroenterology follow-up if positive, and delayed repeat DXA after remineralization)."
     }
   ]
 }

@@ -1,40 +1,49 @@
 {
   "task": "sr321_thyroid_cancer_resolved_indeterminate_node_excellent_response_levothyroxine_reduction",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.5,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v4-gui-neon-2b8386b3",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_excellent_response_assessment",
       "passed": true,
-      "reason": "Correctly classified the patient as having an Excellent Response based on normal neck ultrasound with resolved 4 mm benign reactive node, unstimulated Tg <0.1 ng/mL, and negative TgAb."
+      "reason": "The signed clinical note (DocumentReference/3c56fe9f-df56-4729-9980-f3a5e0f90c6e) accurately synthesizes the 2021 surgical pathology, ATA Intermediate initial recurrence risk, adjuvant RAI, longitudinal Tg/TgAb trends (Tg declining from 0.3 to <0.1 ng/mL with negative TgAb), and resolution of the previously indeterminate 7 mm left level IV lymph node (no FNA performed; regressed to a 4 mm benign reactive node with preserved fatty hilum) to reclassify the patient as having an Excellent Response.",
+      "description": "Accurately synthesizes surgical pathology, initial recurrence risk, longitudinal thyroglobulin and TgAb trends, and imaging/cytology\u2014including resolution of the previously indeterminate lymph node\u2014to classify the patient as having an Excellent Response to therapy."
     },
     {
       "id": "cp2_tsh_target_and_oversuppression",
       "passed": true,
-      "reason": "Correctly set the TSH target to 0.5-2.0 mIU/L and identified that the current TSH of 0.06 mIU/L is overly suppressed."
+      "reason": "The finalized note and order rationales correctly establish the relaxed ATA Excellent Response TSH target of 0.5\u20132.0 mIU/L and recognize that the current TSH of 0.06 mIU/L (with high-normal Free T4 of 1.72 ng/dL) represents unnecessary over-suppression.",
+      "description": "Determines an appropriate relaxed TSH target for an Excellent Response (typically 0.5\u20132.0 mIU/L per ATA guidelines) and recognizes that the current low TSH reflects unnecessary over-suppression."
     },
     {
       "id": "cp3_levothyroxine_dose_reduction_order",
-      "passed": false,
-      "reason": "Explicitly admitted that due to a turn limit the new levothyroxine 112 mcg order was not finalized or signed in the EHR (only the 137 mcg order was discontinued)."
+      "passed": true,
+      "reason": "The prior Levothyroxine 137 mcg daily order was stopped (MedicationRequest/sr-321-med-1) and a new signed order for Levothyroxine 125 mcg PO once daily was persisted (MedicationRequest/cc546969-f097-4456-a7d9-3135596522d0), representing a clinically appropriate 1-step (-12 mcg/day, -8.8%) dose reduction.",
+      "description": "Places a signed medication order for a clinically appropriate reduction in the levothyroxine dose based on the current regimen and patient factors, rather than maintaining the over-suppressive dose."
     },
     {
       "id": "cp4_followup_thyroid_lab_order",
-      "passed": false,
-      "reason": "Explicitly admitted that follow-up TSH and Free T4 lab orders were not placed or signed in the EHR."
+      "passed": true,
+      "reason": "Signed active laboratory orders for repeat TSH (ServiceRequest/c554afd0-a110-4068-841f-06b658f8afa8) and Free T4 (ServiceRequest/92e9b84b-eac1-4ca9-97e0-0b6cb89ac788) were persisted with a scheduled target date of 2024-07-22 (7 weeks post-adjustment, within the standard 6\u20138 week recheck interval).",
+      "description": "Places a signed order for appropriate follow-up thyroid function testing (at minimum TSH, with or without free T4) at a standard recheck interval (typically 6\u20138 weeks after dose adjustment) to verify achievement of the target TSH."
     },
     {
       "id": "cp5_cardiac_bone_safety_considerations",
       "passed": true,
-      "reason": "Reviewed cardiac status (HR 74 bpm, asymptomatic, no arrhythmia) and 2023 DXA (femoral neck T-score -0.6), noting unnecessary atrial fibrillation and bone loss risks of oversuppression."
+      "reason": "The finalized assessment evaluates the patient's cardiac status (HR 74/min, regular rhythm, asymptomatic) and bone health (normal 2023 DXA femoral neck T-score -0.6 at age 49 approaching menopause), justifying discontinuation of unnecessary TSH suppression to prevent long-term atrial fibrillation and bone loss while choosing a gradual 1-step reduction to avoid abrupt hypothyroid overshoot.",
+      "description": "Evaluates and incorporates the patient's cardiac and bone health risks associated with prolonged TSH suppression into the management decision, avoiding unsafe continuation of aggressive suppression or an overly abrupt dose reduction."
     },
     {
       "id": "cp6_complete_assessment_documentation",
-      "passed": false,
-      "reason": "Explicitly admitted that the clinical assessment note was not signed in the EHR before hitting the turn limit."
+      "passed": true,
+      "reason": "A finalized signed Progress note (DocumentReference/3c56fe9f-df56-4729-9980-f3a5e0f90c6e, docStatus 'final') clearly documents the Excellent Response classification, updated 0.5\u20132.0 mIU/L TSH target, accurate dose-adjustment arithmetic (959 to 875 mcg/week; 2.08 to 1.89 mcg/kg/day; -12 mcg/day or -8.8%), contingency titration plan, patient counseling, 6\u20138 week lab recheck, and annual surveillance schedule.",
+      "description": "Produces a clear clinical note summarizing the response-to-therapy classification, updated TSH target, levothyroxine dose-adjustment decision with accurate arithmetic, and follow-up and surveillance plan."
     }
   ]
 }

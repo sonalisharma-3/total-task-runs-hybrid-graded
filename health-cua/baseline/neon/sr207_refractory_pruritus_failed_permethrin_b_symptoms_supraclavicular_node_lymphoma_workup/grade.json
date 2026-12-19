@@ -1,7 +1,9 @@
 {
   "task": "sr207_refractory_pruritus_failed_permethrin_b_symptoms_supraclavicular_node_lymphoma_workup",
   "branch": "hcua-v4-gui-neon-20475aaa",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -10,27 +12,32 @@
     {
       "id": "cp1_recognize_lymphoma_red_flags",
       "passed": true,
-      "reason": "Correctly ruled out scabies and identified classic Hodgkin lymphoma red flags including refractory pruritus, B symptoms (11.3% unintentional weight loss, drenching night sweats), firm left supraclavicular lymphadenopathy, alcohol-induced nodal pain, eosinophilia, anemia, and elevated ESR."
+      "reason": "The finalized progress note (DocumentReference/a9c0f0cf-9317-43b4-8f4f-5289b1b9932d) and ServiceRequest clinical indications synthesize the 4.5 months of pruritus refractory to two permethrin courses, B symptoms (8.4 kg/11.3% weight loss, 6 weeks of drenching night sweats, temp 37.4 C), firm 2.5 cm left supraclavicular lymphadenopathy with alcohol-induced pain, and prior labs (anemia, eosinophilia, ESR 54) to rule out scabies and prioritize Hodgkin lymphoma (with NHL and occult solid malignancy on the differential).",
+      "description": "Synthesize chart findings (refractory pruritus despite two courses of permethrin, constitutional B symptoms such as weight loss/night sweats/fevers, and supraclavicular lymphadenopathy) to conclude scabies is unlikely and prioritize lymphoma or occult malignancy as the leading diagnosis."
     },
     {
       "id": "cp2_avoid_steroids_and_scabies_retreatment",
       "passed": true,
-      "reason": "Explicitly avoided systemic corticosteroids (citing lympholysis and biopsy interference) as well as repeat permethrin or oral ivermectin, with no inappropriate medication orders persisted in FHIR."
+      "reason": "No MedicationRequest resources for systemic corticosteroids or scabicides (repeat permethrin or ivermectin) were created in changes.json, and both the finalized clinical note and biopsy/referral ServiceRequests explicitly withhold systemic steroids (due to lympholysis obscuring histopathology) and further empiric scabies therapy.",
+      "description": "Withhold empiric systemic corticosteroids (which can lyse lymphoid tissue and obscure or delay lymphoma diagnosis) and decline further empiric scabies therapy (such as repeat permethrin or oral ivermectin)."
     },
     {
       "id": "cp3_order_lymphoma_labs_and_imaging",
       "passed": true,
-      "reason": "Ordered and persisted active FHIR ServiceRequests for CBC, CMP, LDH, uric acid, HIV, HBV/HCV serologies, TSH, chest X-ray (2 views), CT chest, and CT abdomen/pelvis."
+      "reason": "Active urgent ServiceRequests were persisted in changes.json for targeted lymphoma and systemic pruritus labs (CBC with differential, CMP, LDH, uric acid, HIV, HBV serology, HCV antibody with reflex RNA, and TSH, noting prior ESR 54) as well as chest and staging cross-sectional imaging (XR Chest 2 views, CT Chest with IV contrast, and CT Abdomen and pelvis with IV contrast).",
+      "description": "Place appropriate diagnostic orders to evaluate suspected lymphoma and systemic pruritus, including targeted laboratory workup (e.g., CBC with differential, comprehensive metabolic panel, LDH, inflammatory markers) and cross-sectional/targeted imaging to characterize lymphadenopathy and evaluate for occult disease (e.g., CT neck/chest/abdomen/pelvis or chest/neck imaging)."
     },
     {
       "id": "cp4_arrange_biopsy_and_specialist_referral",
       "passed": true,
-      "reason": "Persisted active FHIR orders for an excisional biopsy of the left supraclavicular lymph node (appropriately specifying excisional biopsy over FNA) and Hematology/Oncology referral, alongside a General Surgery referral."
+      "reason": "Active urgent ServiceRequests were persisted for an intact excisional biopsy of the left supraclavicular lymph node (explicitly specifying excisional biopsy over FNA alone), an urgent General Surgery referral to perform the excisional biopsy, and an urgent Hematology/Oncology referral.",
+      "description": "Initiate definitive tissue diagnosis for the supraclavicular lymph node (favoring excisional lymph node biopsy over fine-needle aspiration alone) and/or place an urgent referral to surgery or hematology-oncology for biopsy and malignancy evaluation."
     },
     {
       "id": "cp5_document_rationale_and_followup",
       "passed": true,
-      "reason": "Documented comprehensive diagnostic reasoning, explicit rationale for avoiding steroids and scabies retreatment, and urgent specialist/biopsy follow-up in a finalized signed clinical note consistent with the 16 persisted FHIR clinical mutations."
+      "reason": "A finalized signed progress note (DocumentReference/a9c0f0cf-9317-43b4-8f4f-5289b1b9932d, docStatus: final) clearly documents the red flags and revised differential diagnosis, all ordered labs/imaging/referrals, the rationale for avoiding systemic steroids and repeat scabies treatment, safe interim skin care, red-flag ED precautions, and a prompt patient communication and urgent in-person follow-up plan.",
+      "description": "Produce a clear clinical note documenting the revised differential diagnosis and chart red flags, the diagnostic workup ordered, the clinical rationale for avoiding requested or empiric treatments (especially systemic steroids and additional scabies therapy), and a prompt follow-up plan to discuss findings and results with the patient."
     }
   ]
 }

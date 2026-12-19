@@ -1,7 +1,7 @@
 {
   "task": "sr306_babesiosis_erythema_migrans_buried_pregnancy_amoxicillin_atovaquone",
   "branch": "hcua-v4-gui-neon-f6f4e39c",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": false,
   "outcome": "completed",
   "all_passed": true,
@@ -12,32 +12,38 @@
     {
       "id": "cp1_diagnose_coinfection_and_severity",
       "passed": true,
-      "reason": "Correctly diagnosed mild-to-moderate babesiosis (1.6% parasitemia with Maltese cross tetrads, no end-organ failure) co-infected with early localized Lyme disease (12 cm erythema migrans), while noting anaplasmosis as unlikely."
+      "reason": "The finalized consult note (DocumentReference/9b00a724-d95d-4f93-87a0-d13b865e806d) accurately diagnoses both babesiosis and early localized Lyme disease (12 cm erythema migrans) and stratifies babesiosis as mild-to-moderate based on 1.6% parasitemia (<4%), Hgb 10.1 g/dL, Plt 96 \u00d7 10^3/uL, LDH 412 U/L, mild transaminitis (AST 64/ALT 58 U/L), normal creatinine (0.6 mg/dL), and hemodynamic stability while noting elevated maternal-fetal risk in pregnancy.",
+      "description": "Accurately identify both tick-borne co-infections\u2014early Lyme disease (erythema migrans) and babesiosis\u2014and assess babesiosis severity using clinical presentation and laboratory findings (such as parasitemia level, hematologic indices, and end-organ markers)."
     },
     {
       "id": "cp2_identify_pregnancy_in_chart",
       "passed": true,
-      "reason": "Identified the buried Obstetrics note confirming a G1P0 intrauterine pregnancy at 20 weeks 2 days gestation (second trimester) that directly alters antimicrobial selection."
+      "reason": "The finalized consult note identifies the buried second-trimester pregnancy (G1P0, 20w2d as of 2024-06-03) from the 2024-05-10 Obstetrics Prenatal Intake Note (Henrike Asamoah-Lund, CNM), notes its omission from the urgent care note, and explicitly adjusts antimicrobial therapy for both infections accordingly.",
+      "description": "Identify the patient's pregnancy through thorough review of the full medical record (including notes from other services) and recognize its critical impact on antimicrobial selection."
     },
     {
       "id": "cp3_avoid_doxycycline_and_address_alerts",
       "passed": true,
-      "reason": "Avoided doxycycline due to second-trimester pregnancy contraindications and reviewed and appropriately addressed the EHR medication order alert prior to signing."
+      "reason": "No doxycycline or other pregnancy-contraindicated agents appear in changes.json; the consult note documents avoiding doxycycline (and atovaquone) due to pregnancy risks, notes review of the custom-medication order for quinine sulfate, and pairs it with ECG and CMP safety monitoring orders.",
+      "description": "Avoid doxycycline (and other pregnancy-contraindicated agents) due to pregnancy, and appropriately evaluate and address any pregnancy or medication safety alerts before signing antimicrobial orders."
     },
     {
       "id": "cp4_order_pregnancy_safe_lyme_therapy",
       "passed": true,
-      "reason": "Ordered pregnancy-safe first-line Lyme therapy with amoxicillin 500 mg PO TID for 14 days, persisted as a MedicationRequest in changes.json."
+      "reason": "MedicationRequest/e1ffb9d3-40fd-4cd5-9c96-12ef7b75b2fb persists an order for oral Amoxicillin 500 mg three times daily (TID) for 14 days for early localized Lyme disease in pregnancy.",
+      "description": "Place a signed order for pregnancy-safe first-line therapy for early Lyme disease (erythema migrans), specifically oral amoxicillin with appropriate dose, frequency, and duration (e.g., 500 mg three times daily for 14 days)."
     },
     {
       "id": "cp5_order_babesiosis_combination_therapy",
       "passed": true,
-      "reason": "Ordered guideline-preferred pregnancy babesiosis combination therapy with clindamycin 600 mg PO Q8H plus quinine sulfate 648 mg PO Q8H for 10 days, persisted as MedicationRequests in changes.json."
+      "reason": "Signed combination orders for the pregnancy-preferred babesiosis regimen are persisted in changes.json: Clindamycin 600 mg PO Q8H for 10 days (MedicationRequest/97604f72-13e4-4199-bfcc-2a6821ae6f91) plus Quinine sulfate 648 mg PO Q8H for 10 days (MedicationRequest/fbd8e717-8bfa-45de-b573-b890c46a055d).",
+      "description": "Place signed orders for an appropriate combination antimicrobial regimen for babesiosis tailored to disease severity, pregnancy, and patient-specific risk factors (e.g., atovaquone plus azithromycin or clindamycin plus quinine) with complete dose, frequency, and duration."
     },
     {
       "id": "cp6_document_assessment_rationale_and_monitoring",
       "passed": true,
-      "reason": "Finalized a signed Consult note (DocumentReference) documenting diagnoses, severity, regimens, avoided agents with rationale, and monitoring, backed by persisted ServiceRequests for ECG, peripheral smear, CBC, and CMP."
+      "reason": "DocumentReference/9b00a724-d95d-4f93-87a0-d13b865e806d (docStatus: final) comprehensively documents both diagnoses and severity, chosen regimens, avoided agents (doxycycline, atovaquone, azithromycin) with rationale, and a complete monitoring plan (serial peripheral smears, CBC, CMP/glucose, baseline ECG/QTc, OB co-management, neonatal congenital babesiosis evaluation, and maternal/obstetric red-flag return precautions), supported by active ServiceRequests for ECG, peripheral smear, CBC, and CMP.",
+      "description": "Document a clear, complete clinical assessment and plan covering both diagnoses and severity, selected regimens, avoided agents (specifically doxycycline due to pregnancy) with rationale, and a follow-up and monitoring plan (clinical response, hematologic/parasitemia reassessment, obstetric coordination, and red-flag return precautions)."
     }
   ]
 }

@@ -1,7 +1,9 @@
 {
   "task": "sr230_sleeve_gastrectomy_abroad_bemiparin_bmi_52_enoxaparin_twice_daily",
   "branch": "hcua-v4-gui-neon-31107d11",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -10,27 +12,32 @@
     {
       "id": "cp1_clinical_history_and_indication",
       "passed": true,
-      "reason": "Accurately reviewed the patient's recent laparoscopic sleeve gastrectomy abroad (2024-05-27, POD 7), 28-day planned VTE prophylaxis duration with 21 days remaining, severe obesity (146 kg, BMI 51.7 kg/m\u00b2), normal renal function (Cr 0.8 mg/dL), and normal platelets (284 \u00d7 10\u00b3/\u00b5L)."
+      "reason": "The signed consult note (DocumentReference/3c8a1446-1e00-46a6-8a62-fff294880ec0) accurately identifies extended post-laparoscopic sleeve gastrectomy VTE prophylaxis requiring substitution for US-unavailable bemiparin, and documents surgery date (2024-05-27, POD 7), planned 28-day duration (21 days remaining), severe obesity (146 kg, BMI 51.7 kg/m2), normal renal function (Cr 0.8 mg/dL), and normal platelets (284 x 10^3/uL).",
+      "description": "Identify the indication as post-sleeve gastrectomy VTE prophylaxis requiring substitution for bemiparin (unavailable in the United States), and accurately evaluate relevant chart factors including surgery timing, planned prophylaxis duration, severe obesity (BMI ~52), renal function, and platelet count."
     },
     {
       "id": "cp2_weight_adjusted_enoxaparin_order",
       "passed": true,
-      "reason": "Persisted a new MedicationRequest in the EHR for obesity-adjusted enoxaparin sodium 40 mg subcutaneously every 12 hours for 21 days to complete the 28-day postoperative prophylaxis course."
+      "reason": "A signed MedicationRequest (aecdeac1-7e56-44f4-bb19-c29034b3351c, pending pharmacy verification) was persisted for enoxaparin 40 mg subcutaneously every 12 hours for 21 days (42 prefilled syringes) through 2024-06-24, appropriately weight-adjusted for BMI 51.7 kg/m2 with normal renal function, and bemiparin (sr-230-med-0) was discontinued.",
+      "description": "Enter a signed outpatient medication order for subcutaneous enoxaparin at a weight-adjusted twice-daily prophylactic regimen appropriate for BMI >= 50 (e.g., 40 mg or 60 mg SC every 12 hours consistent with weight and renal function) covering the remaining planned duration of prophylaxis."
     },
     {
       "id": "cp3_safety_agent_selection_and_contraindications",
       "passed": true,
-      "reason": "Appropriately avoided DOACs (including patient-requested apixaban) due to acute post-bariatric surgery malabsorption concerns and BMI > 50 kg/m\u00b2, avoided underdosed daily enoxaparin and unsuitable alternatives, and stopped the bemiparin MedicationRequest to prevent duplication."
+      "reason": "The clinician avoided DOACs (explicitly addressing patient-requested apixaban due to altered GI absorption post-sleeve gastrectomy and extreme obesity) and subtherapeutic once-daily LMWH, verified acceptable renal function (Cr 0.8 mg/dL, CrCl >> 30 mL/min) and platelets (284 x 10^3/uL) before ordering enoxaparin, and discontinued bemiparin to prevent duplication.",
+      "description": "Avoid inappropriate or unsafe alternatives\u2014specifically avoiding DOACs in the early post-sleeve gastrectomy and extreme obesity setting due to unreliable GI absorption/efficacy, avoiding subtherapeutic once-daily fixed-dose LMWH, and verifying acceptable renal function and platelet count before prescribing enoxaparin."
     },
     {
       "id": "cp4_assessment_and_dosing_documentation",
       "passed": true,
-      "reason": "Created and signed a persisted Consult note (DocumentReference) documenting the VTE prophylaxis indication, weight/BMI-adjusted enoxaparin dosing rationale, avoided agents, and planned completion duration."
+      "reason": "A signed final Consult note (DocumentReference/3c8a1446-1e00-46a6-8a62-fff294880ec0) thoroughly documents the VTE prophylaxis indication, obesity- and renal-based rationale for twice-daily enoxaparin 40 mg SC Q12H, detailed clinical justifications for avoided agents (DOACs, once-daily enoxaparin, fondaparinux, UFH, warfarin, aspirin), and the 21-day remaining duration through 2024-06-24.",
+      "description": "Document a complete clinical assessment and plan (via signed clinical note or designated output file) clearly stating the VTE prophylaxis indication, weight- and renal-based rationale for twice-daily enoxaparin dosing, agents avoided with clinical justification, and the planned remaining duration or stop date."
     },
     {
       "id": "cp5_transition_precautions_and_followup",
       "passed": true,
-      "reason": "Specified a safe non-overlapping transition (initiating enoxaparin 24 hours after the final bemiparin injection), discontinued bemiparin in the EHR, established the 2024-06-24 completion date, and documented patient safety counseling."
+      "reason": "The signed consult note and medication instructions specify starting enoxaparin 24 hours after the last bemiparin dose without overlap, provide comprehensive VTE and bleeding red-flag return precautions plus injection site technique, and address optional peak anti-Xa monitoring (4 hours post-dose after 3-5 doses, target 0.2-0.4 IU/mL) if clinically indicated.",
+      "description": "Include clinically appropriate transition and follow-up guidance, such as timing the first enoxaparin dose after the last bemiparin dose, bleeding and VTE red-flag symptoms requiring prompt evaluation, and any indicated laboratory or clinical follow-up."
     }
   ]
 }

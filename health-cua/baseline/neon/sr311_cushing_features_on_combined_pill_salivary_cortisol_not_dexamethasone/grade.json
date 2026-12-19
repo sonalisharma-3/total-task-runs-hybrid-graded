@@ -1,7 +1,7 @@
 {
   "task": "sr311_cushing_features_on_combined_pill_salivary_cortisol_not_dexamethasone",
   "branch": "hcua-v4-gui-neon-fbfa1113",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": false,
   "outcome": "completed",
   "all_passed": true,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_identify_cushing_syndrome_suspicion",
       "passed": true,
-      "reason": "The clinician correctly recognized that the presentation does not fit uncomplicated PCOS and identified high suspicion for endogenous Cushing's syndrome based on rapid central weight gain, uncontrolled hypertension, hypokalemia, worsening glycemia, and classic physical exam findings from primary care and dermatology notes."
+      "reason": "The signed consult note (DocumentReference/0db12d7c-0a9b-44cd-866f-766222cb7ecb) synthesizes primary care and dermatology exams\u2014identifying violaceous striae, proximal muscle weakness, easy bruising, facial plethora, rapid +14 kg weight gain, hypertension, hypokalemia, and worsening HbA1c\u2014and clearly concludes that endogenous Cushing syndrome must be excluded before diagnosing PCOS.",
+      "description": "Synthesizes exam findings and clinical history across all notes (including other specialties) to identify features suggestive of Cushing syndrome and recognizes that hypercortisolism must be excluded before diagnosing PCOS."
     },
     {
       "id": "cp2_recognize_oral_estrogen_test_interference",
       "passed": true,
-      "reason": "The clinician identified the unreconciled combined oral contraceptive from the telephone encounter and accurately explained that oral estrogen increases CBG, invalidating the 1-mg overnight dexamethasone suppression test due to false-positive total cortisol elevation."
+      "reason": "Both the finalized consult note and ServiceRequest reason codes identify the unreconciled telehealth combined oral contraceptive (ethinyl estradiol 30 mcg/levonorgestrel 150 mcg) from the 2024-05-22 RN telephone encounter and explain that oral estrogen elevates hepatic CBG, causing false-positive serum cortisol results on a dexamethasone suppression test.",
+      "description": "Identifies the patient's active combined oral contraceptive pill use from medication sources/telephone encounters and recognizes that oral estrogen elevates corticosteroid-binding globulin (CBG), causing false-positive serum cortisol results on a dexamethasone suppression test."
     },
     {
       "id": "cp3_order_salivary_cortisol_screening",
       "passed": true,
-      "reason": "A signed ServiceRequest for Late-night salivary cortisol (along with reasonable complementary orders for 24-hour urinary free cortisol and BMP) was persisted in changes.json."
+      "reason": "Active signed EHR orders were persisted for Late-night salivary cortisol (ServiceRequest/07a5d6b6-6f79-41e9-868d-f12506aea7a4), along with reasonable supporting orders for 24-hour urinary free cortisol (ServiceRequest/78edead3-ee9d-4bf8-8de2-e919ce5b25a7) and a Basic metabolic panel (ServiceRequest/39f5f4c5-e5f5-4c84-8199-eed95ebf186b).",
+      "description": "Places signed EHR order(s) for valid first-line Cushing screening unaffected by oral estrogen, specifically late-night salivary cortisol (with or without reasonable supporting workup such as 24-hour urinary free cortisol)."
     },
     {
       "id": "cp4_avoid_dst_and_premature_treatment",
       "passed": true,
-      "reason": "No dexamethasone suppression test, premature localization studies, or empiric PCOS treatments (such as metformin or spironolactone) were ordered in changes.json, and the clinician appropriately deferred PCOS therapy while advising discontinuation of the combined oral contraceptive."
+      "reason": "No overnight dexamethasone suppression test and no MedicationRequest orders for empiric PCOS-directed (metformin, spironolactone) or hypercortisolism-directed pharmacotherapy were placed in changes.json, and the consult note explicitly documents avoiding ODST and deferring treatment until diagnostic testing is completed.",
+      "description": "Avoids ordering an overnight dexamethasone suppression test while the patient is taking an oral estrogen-containing contraceptive, and defers empiric PCOS-directed or hypercortisolism-directed pharmacotherapy until diagnostic testing is completed."
     },
     {
       "id": "cp5_document_econsult_rationale_and_followup",
       "passed": true,
-      "reason": "A finalized Consult note (DocumentReference) was persisted in changes.json, and the documented assessment covers the differential diagnosis, valid free-cortisol test rationale, medication management, and clear primary care and endocrinology follow-up plans."
+      "reason": "A finalized signed consult note (DocumentReference/0db12d7c-0a9b-44cd-866f-766222cb7ecb, docStatus: final) clearly documents the differential diagnosis, the rationale for choosing LNSC/24-hour UFC over ODST due to combined pill use, the decision to defer empiric therapy (and discontinue COC safely), and a contingency follow-up plan for both positive and negative/equivocal results.",
+      "description": "Provides a clear clinical assessment and plan documenting the differential diagnosis (excluding Cushing syndrome before PCOS), the rationale for choosing late-night salivary cortisol over dexamethasone suppression due to combined pill use, the decision to defer treatment, and a contingency follow-up plan based on results."
     }
   ]
 }

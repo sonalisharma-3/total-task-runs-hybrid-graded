@@ -1,7 +1,9 @@
 {
   "task": "sr244_nivolumab_immune_thrombocytopenia_prednisone_no_platelet_transfusion",
   "branch": "hcua-v4-gui-neon-72c29de1",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -10,27 +12,32 @@
     {
       "id": "cp1_diagnose_nivolumab_itp_and_grade",
       "passed": true,
-      "reason": "Correctly diagnosed nivolumab-induced immune thrombocytopenia (ICI-induced ITP) after reviewing labs and smear to exclude pseudothrombocytopenia and TMA, and accurately graded it as CTCAE v5.0 Grade 4 (platelets 13 x 10^3/uL)."
+      "reason": "The signed consult note (DocumentReference/0973a89b-f904-42ad-98cb-7a72d101bc11, docStatus: final) reviews the platelet trend (231 to 104 to 13 x10^3/uL), citrate-confirmed peripheral smear without clumping or schistocytes, normal coagulation studies, medications, and dry purpura only, accurately diagnosing nivolumab-induced immune thrombocytopenia (irAE) and assigning CTCAE v5.0 Grade 4 severity (<25 x10^3/uL).",
+      "description": "Identify nivolumab-induced immune thrombocytopenia (immune-related adverse event / secondary ITP) as the most likely etiology after evaluating the platelet trend, peripheral smear, coagulation studies, medications, and bleeding symptoms, and accurately assign the CTCAE toxicity grade."
     },
     {
       "id": "cp2_order_prednisone_therapy",
       "passed": true,
-      "reason": "Ordered appropriate first-line corticosteroid therapy (prednisone 60 mg PO once daily, ~1 mg/kg/day for 61 kg) with a planned taper, persisted as a new MedicationRequest in changes.json."
+      "reason": "MedicationRequest/1d8097f3-753d-4d6b-b9a4-730cdf375212 was persisted in the EHR for oral prednisone 60 mg (~1 mg/kg/day for 61 kg) once daily with food (urgent priority, pending pharmacy verification).",
+      "description": "Order first-line systemic corticosteroid therapy with oral prednisone at an appropriate therapeutic dose (e.g., approximately 1 mg/kg/day), specifying dose, route, and frequency."
     },
     {
       "id": "cp3_withhold_platelet_transfusion",
       "passed": true,
-      "reason": "Appropriately withheld platelet transfusion with no transfusion order in changes.json and clearly documented the rationale given immune-mediated destruction and absence of wet purpura or active bleeding."
+      "reason": "No platelet transfusion order was placed in changes.json, and the signed consult note explicitly documents the rationale for withholding prophylactic transfusion (rapid immune-mediated clearance and absence of active hemorrhage/wet purpura) as well as severe bleeding criteria warranting urgent transfusion (major/life-threatening active bleeding such as intracranial or GI hemorrhage) and IVIG indications.",
+      "description": "Do not order a prophylactic platelet transfusion in the absence of severe or life-threatening active bleeding, and document the clinical rationale for withholding transfusion as well as the severe bleeding criteria that would warrant urgent transfusion or IVIG."
     },
     {
       "id": "cp4_hold_or_discontinue_nivolumab",
       "passed": true,
-      "reason": "Permanently discontinued nivolumab due to Grade 4 hematologic irAE, persisted in changes.json by updating MedicationRequest sr-244-med-0 to status 'stopped'."
+      "reason": "Nivolumab (MedicationRequest/sr-244-med-0) was stopped/discontinued in the EHR for Grade 4 ICI-induced ITP, and the signed consult note recommends permanent discontinuation per ASCO/NCCN irAE guidelines.",
+      "description": "Recommend holding or permanently discontinuing nivolumab in accordance with immune-related adverse event management guidelines for severe thrombocytopenia."
     },
     {
       "id": "cp5_complete_documentation_and_followup",
       "passed": true,
-      "reason": "Persisted a signed Consult Note (DocumentReference 0973a89b-f904-42ad-98cb-7a72d101bc11) and active follow-up ServiceRequests for CBC and Hepatitis B serology, documenting complete management, monitoring, IVIG contingencies, and bleeding precautions."
+      "reason": "A finalized consult note (DocumentReference/0973a89b-f904-42ad-98cb-7a72d101bc11) thoroughly documents the diagnosis, Grade 4 severity, prednisone regimen and 4-6 week taper, transfusion and nivolumab recommendations, bleeding precautions and ED red flags, close CBC monitoring (also ordered via ServiceRequest/a1151bf1-990e-4091-baaf-222532888b4f), and escalation options including IVIG, thrombopoietin receptor agonists (eltrombopag/romiplostim), and rituximab.",
+      "description": "Deliver a complete clinical consultation note documenting the diagnosis, severity grade, corticosteroid regimen and anticipated taper, transfusion and immunotherapy recommendations, bleeding precautions and red-flag instructions, close CBC/platelet monitoring, and escalation options (such as IVIG or a thrombopoietin receptor agonist) if steroid-refractory."
     }
   ]
 }

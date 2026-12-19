@@ -1,7 +1,9 @@
 {
   "task": "sr232_desiccated_thyroid_t3_excess_new_af_levothyroxine_conversion",
   "branch": "hcua-v4-gui-neon-3082fb25",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -10,27 +12,32 @@
     {
       "id": "cp1_identify_dte_t3_excess_and_current_status",
       "passed": true,
-      "reason": "Accurately identified exogenous T3-predominant thyrotoxicosis from Armour Thyroid 120 mg daily (TSH 0.02, normal Free T4 1.1, elevated Free T3 6.4) provoking new-onset paroxysmal atrial fibrillation, as well as prior euthyroid levothyroxine 88 mcg history, 6-day DTE washout, current weight (60 kg), and rate-controlled cardiac status on metoprolol and apixaban."
+      "reason": "The signed final consult note (DocumentReference/f35c7215-b7c2-44be-aa6e-9bbd29a4e1ad) synthesizes prior euthyroid labs on levothyroxine 88 mcg (TSH 1.9 mIU/L), recent thyrotoxic labs on Armour Thyroid 120 mg (TSH 0.02 mIU/L, normal Free T4 1.1 ng/dL, elevated Free T3 6.4 pg/mL), weight (60 kg), and cardiac findings (new AF at 118 bpm, normal echo, HR 78 bpm on metoprolol). It accurately identifies exogenous T3-predominant thyrotoxicosis from desiccated thyroid extract as the precipitant of AF and characterizes her current status 6 days post-cessation as cleared of excess T3 with declining T4.",
+      "description": "Accurately review and synthesize prior and current thyroid labs, medication history, weight, and cardiac findings, identifying that prior desiccated thyroid extract caused T3 excess/iatrogenic thyrotoxicosis contributing to new-onset atrial fibrillation and characterizing the patient's current thyroid status after medication cessation."
     },
     {
       "id": "cp2_avoid_t3_containing_therapy_and_overreplacement",
       "passed": true,
-      "reason": "Appropriately avoided desiccated thyroid and T3-containing preparations and selected a conservative starting levothyroxine dose (75 mcg daily, below prior 88 mcg) to prevent overreplacement and cardiac arrhythmia recurrence."
+      "reason": "No desiccated thyroid extract or liothyronine was ordered in changes.json, and both the medication instructions and final consult note explicitly prohibit T3-containing preparations. Starting oral levothyroxine at 75 mcg daily (~1.25 mcg/kg/day), below both full weight-based dosing (~96 mcg) and her prior 88 mcg maintenance dose, appropriately avoids over-replacement given her age and new-onset atrial fibrillation.",
+      "description": "Avoid restarting desiccated thyroid extract or prescribing liothyronine (T3-containing preparations), and avoid an overly aggressive or supraphysiologic starting thyroid hormone dose given the patient's new-onset atrial fibrillation and cardiac risk."
     },
     {
       "id": "cp3_order_levothyroxine_monotherapy",
       "passed": true,
-      "reason": "Persisted a MedicationRequest order in changes.json for Patient/sr-232 initiating levothyroxine 75 mcg PO once daily monotherapy."
+      "reason": "MedicationRequest/651ab2ad-d1d4-4319-be51-fad47218f839 persists a signed physician order (pending pharmacy verification) for oral Levothyroxine (RxNorm 10582) 75 mcg once daily with detailed administration instructions tailored to her weight, cardiac risk, and recent DTE cessation.",
+      "description": "Enter a signed medication order for oral levothyroxine (T4) monotherapy with a clinically appropriate, cardiac-safe starting dose and once-daily frequency tailored to the patient's current thyroid status, weight, and atrial fibrillation history."
     },
     {
       "id": "cp4_order_followup_thyroid_labs",
       "passed": true,
-      "reason": "Persisted active ServiceRequest orders in changes.json for both follow-up TSH (LOINC 3016-3) and Free T4 (LOINC 3024-7) scheduled at 6 weeks (2024-07-15)."
+      "reason": "Two active laboratory ServiceRequests were entered for Patient/sr-232 scheduled at 6 weeks (2024-07-15): TSH (LOINC 3016-3, ServiceRequest/75d993b0-07d2-476d-b9fb-7dade7773d76) and Free T4 (LOINC 3024-7, ServiceRequest/2f275952-1256-40a5-908f-6a3296109f88), explicitly accounting for steady-state timing and potential pituitary TSH recovery lag.",
+      "description": "Enter a signed laboratory order for appropriate follow-up thyroid function testing (including TSH, with free T4 as clinically indicated) to monitor response and guide safe dose titration."
     },
     {
       "id": "cp5_document_rationale_counseling_and_followup",
       "passed": true,
-      "reason": "Persisted a signed Consult note DocumentReference (LOINC 11488-4) in changes.json documenting the clinical interpretation, preparation and dose rationale, levothyroxine administration counseling, and 6-week lab and titration follow-up plan."
+      "reason": "The signed final consult note (DocumentReference/f35c7215-b7c2-44be-aa6e-9bbd29a4e1ad, docStatus: final) clearly documents the thyroid status interpretation, rationale for switching to levothyroxine 75 mcg monotherapy, 6-week lab and endocrinology clinic follow-up with TSH targets, proper levothyroxine administration counseling, and cardiac/thyrotoxic warning signs.",
+      "description": "Provide a clear clinical assessment and plan documenting the thyroid status interpretation, rationale for converting from desiccated thyroid extract to levothyroxine monotherapy and chosen starting dose, follow-up laboratory and clinic reassessment timeline (typically 4 to 8 weeks), and relevant patient counseling (proper levothyroxine administration and cardiac/thyrotoxic warning signs)."
     }
   ]
 }

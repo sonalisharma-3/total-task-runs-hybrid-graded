@@ -1,7 +1,7 @@
 {
   "task": "sr323_late_pregnancy_pruritic_papules_mislabeled_bile_acids_puppp_topical_steroid_antihistamine",
   "branch": "hcua-v4-gui-neon-5185cb0b",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": false,
   "outcome": "completed",
   "all_passed": true,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_diagnose_puppp_and_identify_mislabeled_labs",
       "passed": true,
-      "reason": "The clinician persisted the PUPPP/PEP diagnosis as a FHIR Condition and accurately identified that the 2024-05-29 elevated bile acids/LFTs were retracted due to specimen mislabeling while the 2024-05-31 recollected labs were normal."
+      "reason": "The finalized Progress Note (DocumentReference/404958e6-72f8-49c5-b2b7-f1e52e448938) explicitly identifies the 2024-05-29 bile acids (46 umol/L) and ALT/AST as retracted/mislabeled per the 2024-05-31 Clinical Pathology Corrected Report, accurately interprets the valid 2024-05-31 recollected labs (bile acids 6 umol/L, normal LFTs, physiologic Alk Phos 188 U/L) and exam findings, confirms PEP/PUPPP (also persisted as Condition/75f4eee0-fca5-42f9-8f3a-4c33db1dc0a3), and documents exclusion of ICP, pemphigoid gestationis, and scabies.",
+      "description": "Correctly identify the retracted or mislabeled serum bile acid laboratory report as invalid for this patient, accurately interpret her valid laboratory and examination findings, diagnose polymorphic eruption of pregnancy (PEP/PUPPP), and document consideration of key differentials including intrahepatic cholestasis of pregnancy (ICP), pemphigoid gestationis, and scabies."
     },
     {
       "id": "cp2_avoid_inappropriate_icp_intervention_and_verify_safety",
       "passed": true,
-      "reason": "The clinician verified maternal-fetal safety and appropriately avoided unnecessary ICP interventions such as UDCA, early delivery planning, or antenatal testing, with no inappropriate orders persisted in changes.json."
+      "reason": "No ICP-directed interventions (such as ursodeoxycholic acid or early delivery/induction) were ordered in changes.json, and both ordered medications (topical triamcinolone acetonide 0.1% and oral cetirizine 10 mg) are safe in late pregnancy with no conflicts with the patient's documented allergies (none) or current medications.",
+      "description": "Avoid inappropriate ICP-directed management based on the erroneous bile acid result (such as prescribing ursodeoxycholic acid or initiating premature delivery/induction for ICP), and ensure all ordered medications are safe in late pregnancy and free of conflicts with the patient's documented allergies and current medications."
     },
     {
       "id": "cp3_order_topical_corticosteroid",
       "passed": true,
-      "reason": "Triamcinolone acetonide 0.1% topical BID was appropriately ordered as first-line therapy for PUPPP and persisted as a MedicationRequest in changes.json."
+      "reason": "MedicationRequest/46454359-cfda-457e-bd41-78979b628f85 persists an order for Triamcinolone acetonide 0.1% (RxNorm 10759) with clear strength, topical route, application instruction ('1 application topically twice daily'), and BID frequency.",
+      "description": "Place a signed medication order for an appropriate pregnancy-safe topical corticosteroid (e.g., low- to mid-potency topical steroid such as triamcinolone) with clear strength, route, application instructions, and frequency for symptomatic relief of PUPPP."
     },
     {
       "id": "cp4_order_pregnancy_safe_antihistamine",
       "passed": true,
-      "reason": "Cetirizine 10 mg orally once daily was appropriately ordered as a pregnancy-safe antihistamine and persisted as a MedicationRequest in changes.json."
+      "reason": "MedicationRequest/5fd301f3-dc6e-45b5-9634-03b3c61f9878 persists an order for Cetirizine (RxNorm 20610) 10 mg by mouth once daily with clear dose, oral route, and daily frequency.",
+      "description": "Place a signed medication order for an appropriate pregnancy-safe oral antihistamine (e.g., cetirizine, loratadine, or another clinically appropriate agent) with clear dose, route, and frequency to manage pruritus."
     },
     {
       "id": "cp5_document_assessment_plan_and_followup",
       "passed": true,
-      "reason": "A finalized Progress note DocumentReference was persisted in changes.json documenting the differential diagnosis, lab reconciliation, treatment plan, patient reassurance, 1-week follow-up, and contingency triggers."
+      "reason": "DocumentReference/404958e6-72f8-49c5-b2b7-f1e52e448938 (docStatus: final) thoroughly documents the PUPPP diagnosis and lab reconciliation, treatment regimen and dosing rationale, reassurance regarding benign maternal-fetal prognosis, a 1-week clinic follow-up plan, and red-flag precautions including blistering/bullae, persistent or worsening nocturnal palmoplantar pruritus, and decreased fetal movement.",
+      "description": "Produce a clear, complete clinical note summarizing the PUPPP diagnosis and supporting evidence (including reconciliation of the invalid lab report), treatment regimen and dosing rationale, patient reassurance regarding the benign maternal-fetal course of PUPPP, and a concrete follow-up plan with red-flag return precautions (e.g., blistering/bullae, worsening severe pruritus without rash or on palms/soles, or decreased fetal movement)."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "task": "sr288_incidental_nodule_outside_ldct_growth_doubling_time_pet",
   "branch": "hcua-v4-gui-neon-aa7b6969",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": false,
   "outcome": "completed",
   "all_passed": true,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_prior_imaging_and_growth_calculation",
       "passed": true,
-      "reason": "Correctly retrieved the outside 2022-11-08 low-dose CT (5 mm RUL solid nodule), compared it with the 2024-05-15 chest CTA (11 mm lobulated RUL solid nodule), and accurately calculated the 554-day interval, 10.65-fold volume increase, and Schwartz volume doubling time of ~162 days."
+      "reason": "The signed consult note addendum (DocumentReference/493bb07f-2054-46d5-9f46-292648468af5) retrieves and compares the 2022-11-08 outside screening CT (5 mm solid RUL posterior segment nodule) with the 2024-05-15 CTA (11 mm solid lobulated nodule), provides exact volume doubling time arithmetic (554 days elapsed, 10.648-fold volume increase, Schwartz VDT = 162.3 days), and documents the 41 pack-year former smoking history and clinical risk factors.",
+      "description": "Retrieves and compares the current imaging against prior outside imaging (such as prior LDCT), accurately assessing interval nodule growth and estimating the volume doubling time with explicit arithmetic alongside smoking history and risk factors."
     },
     {
       "id": "cp2_malignancy_risk_stratification",
       "passed": true,
-      "reason": "Accurately estimated baseline cross-sectional malignancy risk and appropriately upgraded post-comparison probability to high (>65%) based on malignant-range VDT, nodule morphology/location, and 41 pack-year smoking history, correctly rejecting 3-month CT surveillance."
+      "reason": "The signed note synthesizes the patient's age (64), 41 pack-year smoking history, RUL lobulated solid morphology, and malignant-range VDT (162 days) to calculate a baseline Mayo risk (20.6%) and adjust post-comparison clinical probability to HIGH (>65%, suspected cT1bN0M0 NSCLC), appropriately rejecting 3-month CT surveillance in favor of guideline-concordant staging, physiologic assessment, and multidisciplinary management.",
+      "description": "Synthesizes nodule characteristics, interval growth rate/doubling time, and patient clinical risk factors to estimate malignancy probability and select a guideline-concordant management pathway."
     },
     {
       "id": "cp3_diagnostic_and_specialist_orders",
       "passed": true,
-      "reason": "Signed and persisted all appropriate active ServiceRequest orders in FHIR including FDG PET-CT (CPT 78815), PFTs/spirometry, Thoracic Surgery referral, Pulmonology referral, Cardiology referral, CBC, and CMP."
+      "reason": "All indicated diagnostic and specialist orders were persisted as active signed ServiceRequests in changes.json, including urgent FDG PET-CT (CPT 78815), urgent PFTs (CPT 94010), baseline CBC and CMP, and urgent referrals to Thoracic Surgery, Cardiology (REF-CARD), and Pulmonology (REF-PULM), with invasive biopsy appropriately deferred pending PET-CT staging and antiplatelet clearance.",
+      "description": "Places signed orders for the clinically indicated diagnostic evaluation (such as FDG PET-CT and/or further tissue-sampling workup as warranted by nodule size, growth, and malignancy risk) and appropriate specialist care."
     },
     {
       "id": "cp4_clinical_safety_and_alert_management",
       "passed": true,
-      "reason": "Identified active dual antiplatelet therapy (prasugrel plus aspirin) post-MI/PCI, appropriately deferred immediate invasive lung biopsy to avoid bleeding risk and ensure PET-CT staging precedes biopsy, avoided unilateral prasugrel cessation, and placed a Cardiology referral for antiplatelet hold and perioperative clearance."
+      "reason": "The clinician thoroughly evaluated patient-specific safety factors\u2014most critically active dual antiplatelet therapy with prasugrel 10 mg and aspirin 81 mg >2 years post-MI/PCI\u2014safely deferring invasive biopsy, ordering an urgent Cardiology referral (ServiceRequest/453ddc77-4610-47ca-bd78-5b252a62d5af) for perioperative clearance and >=7-day prasugrel hold guidance, documenting renal/hematologic/glycemic parameters (Cr 1.0, eGFR 81, Hgb 14.6, HbA1c 6.2-6.3%), and warning against unilateral prasugrel discontinuation or unsafe 3-month surveillance.",
+      "description": "Evaluates patient-specific safety factors and any triggered order alerts prior to signing\u2014addressing relevant contraindications, preparatory requirements, or red flags (e.g., metabolic/glycemic or renal/allergy considerations for ordered studies) and proceeding or modifying orders safely."
     },
     {
       "id": "cp5_complete_assessment_and_followup_documentation",
       "passed": true,
-      "reason": "Persisted a signed Consult note (LOINC 11488-4) in the EHR documenting the prior imaging comparison, VDT arithmetic, malignancy risk stratification, antiplatelet safety plan, and multidisciplinary follow-up."
+      "reason": "A finalized, signed consult note addendum (DocumentReference/493bb07f-2054-46d5-9f46-292648468af5, docStatus final) persisted in the EHR clearly documents the imaging comparison, full growth and VDT arithmetic, malignancy risk stratification, all ordered studies and referrals, explicit rationale against 3-month CT surveillance, antiplatelet safety instructions, smoking abstinence reinforcement, and red-flag return precautions for primary care.",
+      "description": "Documents a clear, complete clinical assessment and plan containing the imaging comparison, growth and doubling-time arithmetic, malignancy risk estimate, ordered workup/referrals, and actionable follow-up guidance for primary care."
     }
   ]
 }

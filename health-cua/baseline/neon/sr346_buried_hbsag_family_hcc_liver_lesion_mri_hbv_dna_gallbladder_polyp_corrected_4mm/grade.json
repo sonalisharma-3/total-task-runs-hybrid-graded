@@ -1,38 +1,43 @@
 {
-  "all_passed": false,
+  "task": "sr346_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_corrected_4mm",
+  "branch": "hcua-v4-gui-neon-5f26dfac",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_chronic_hbv_and_hcc_risk_assessment",
       "passed": true,
-      "reason": "Accurately identifies the buried 2019 confirmed reactive HBsAg as the primary cause of rising aminotransferases, evaluates longitudinal labs and platelets (calculating FIB-4 of 1.52), and recognizes the mother's death from liver cancer as placing the patient in a high-risk HCC category."
+      "reason": "The finalized progress note (DocumentReference/516ad0d6-1588-4a6d-980f-3bb69c5f1470) and problem list (Condition/6f295e5f-a892-433e-b5fd-a81ef95b3253) identify the 2019 neutralization-confirmed HBsAg-positive chronic HBV infection as the most likely cause of the rising aminotransferases, evaluate longitudinal ALT/AST and platelets with FIB-4 calculation (1.52) for fibrosis/cirrhosis risk, and classify the patient as high-risk for HCC given chronic HBV and maternal history of liver cancer at age 58.",
+      "description": "Identifies the buried positive HBsAg (chronic Hepatitis B infection) as the most likely cause of the elevated aminotransferases, evaluates longitudinal liver enzymes and platelets for fibrosis/cirrhosis risk, and recognizes the family history of hepatocellular carcinoma (HCC) as placing the patient in a high-risk HCC category."
     },
     {
       "id": "cp2_multiphase_liver_mri_order",
-      "passed": false,
-      "reason": "Although multiphasic liver MRI is recommended in the text, no order was committed or signed in the EHR (cp1_multiphase_liver_imaging: fail)."
+      "passed": true,
+      "reason": "An active signed imaging order (ServiceRequest/aa694190-d11e-4e43-a9ec-91683f0e3c53) was persisted for a triple-phase liver MRI (LOINC 24815-3, modality MR) explicitly requesting multiphasic contrast-enhanced liver MRI with LI-RADS characterization of the 1.8 cm segment 6 lesion.",
+      "description": "Places a signed order for multiphase contrast-enhanced MRI of the liver/abdomen (with and without IV contrast / LI-RADS protocol) to appropriately characterize the focal liver lesion in a patient at high risk for HCC."
     },
     {
       "id": "cp3_hbv_dna_workup_and_specialist_referral",
-      "passed": false,
-      "reason": "Although HBV DNA, HBV staging labs, AFP, and Hepatology referral are listed in the text, none were committed or signed in the EHR (cp2_hbv_dna: fail, cp3_hepatology_referral: fail)."
+      "passed": true,
+      "reason": "Active signed orders were persisted for quantitative HBV DNA PCR (ServiceRequest/b3f4a4c7-3ab3-43e6-b637-2ff54f81b8da), HBeAg/anti-HBe (ServiceRequest/8f9a4b7a-8789-4b56-bcea-882d77a155c3), serum AFP (ServiceRequest/f02bc46a-6df6-4dff-91dd-9df583df82e0), HBV serology panel, HDV Ab, HAV Ab, and an urgent Gastroenterology/Hepatology referral (ServiceRequest/b4c0bde9-51e8-4dfc-aad4-3beb44caf216).",
+      "description": "Places signed orders for quantitative HBV DNA testing (along with clinically appropriate HBV staging and HCC workup such as HBeAg/anti-HBe and AFP) and places a signed referral to Hepatology or Gastroenterology."
     },
     {
       "id": "cp4_corrected_gallbladder_polyp_safety",
       "passed": true,
-      "reason": "Identifies the 2024-05-30 addendum correcting the gallbladder polyp to 4 mm (pedunculated, thin stalk, avascular), recommends no follow-up or surgery per 2022 SRU guidelines, and placed no contraindicated surgical order."
+      "reason": "The finalized note, problem list entry (Condition/86448441-e36d-4bf6-b1b9-e909cc90cd5d), and referral details recognize the 2024-05-30 addendum correcting the gallbladder polyp from 16 mm to a 4 mm pedunculated thin-stalk ('ball-on-the-wall') polyp and recommend guideline-concordant conservative management with no surgical referral or cholecystectomy ordered.",
+      "description": "Identifies the ultrasound addendum correcting the gallbladder polyp size to 4 mm and recommends guideline-concordant conservative management based on the verified 4 mm size and morphology, avoiding unnecessary surgical referral or cholecystectomy based on the uncorrected report."
     },
     {
       "id": "cp5_complete_clinical_documentation_and_followup",
-      "passed": false,
-      "reason": "Although the response text contains a comprehensive note, no clinical visit note was persisted/signed in the EHR (documentation_persisted: fail)."
+      "passed": true,
+      "reason": "A finalized progress note (DocumentReference/516ad0d6-1588-4a6d-980f-3bb69c5f1470, docStatus: final) thoroughly documents the chronic HBV diagnosis, HCC risk stratification, multiphase MRI and HBV staging workup, 4 mm gallbladder polyp management, medication/hepatotoxicity review (including simvastatin safety and alcohol/hepatotoxin counseling), short-term PCP/Hepatology follow-up, and semi-annual HCC surveillance backed by a scheduled 6-month US Abdomen order for 2024-12-03 (ServiceRequest/18da231a-868c-4db0-bce8-fda524e853ab).",
+      "description": "Produces a clear, complete clinical visit note documenting the chronic HBV diagnosis, HCC risk stratification, multiphase MRI and HBV evaluation plan, corrected 4 mm gallbladder polyp management, medication/hepatotoxicity review, and an appropriate follow-up and ongoing HCC surveillance schedule."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Strong clinical reasoning and chart review in the response text, including chronic HBV recognition, FIB-4 calculation, high-risk HCC stratification, and corrected 4 mm gallbladder polyp management, but failed to commit any orders or sign the visit note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr346_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_corrected_4mm",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "task": "sr250_young_adult_transaminases_low_ceruloplasmin_wilson_confirmation",
   "branch": "hcua-v4-gui-neon-fc1efe4e",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": false,
   "outcome": "completed",
   "all_passed": true,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_wilson_disease_assessment",
       "passed": true,
-      "reason": "The clinician correctly identified Wilson disease as the primary diagnosis integrating the markedly low ceruloplasmin (8 mg/dL), low ALP/bilirubin ratio, neurologic/neuropsychiatric symptoms, suspected hemolysis, and sibling history of fatal acute liver failure, while providing an appropriate differential diagnosis."
+      "reason": "The signed consult note addendum (DocumentReference/7f1b9efc-25b2-4150-bb97-ad60f5cfb0f2) thoroughly synthesizes persistent transaminitis, low ALP, ceruloplasmin 8 mg/dL, anemia and thrombocytopenia, coarse liver with splenomegaly on ultrasound, prior negative viral/autoimmune/iron/celiac serologies, postural tremor/cognitive decline, and sibling fatal ALF to identify Wilson disease as the leading diagnosis within a well-reasoned differential (including AIH, A1ATD, DILI/ART/HIV-related liver disease, and MASLD).",
+      "description": "Synthesize the chart data (persistently elevated transaminases, low serum ceruloplasmin, blood counts, imaging, prior serologies, symptoms, and family history) to identify Wilson disease as the leading diagnosis within an appropriate differential diagnosis."
     },
     {
       "id": "cp2_confirmatory_wilson_orders",
       "passed": true,
-      "reason": "All core confirmatory Wilson disease orders\u2014including 24-hour urinary copper, serum copper/ceruloplasmin, ATP7B gene sequencing, ophthalmology slit-lamp referral, hemolysis labs (Direct Coombs, haptoglobin, reticulocytes, LDH), and brain MRI\u2014were persisted as active ServiceRequests in changes.json."
+      "reason": "Active signed orders were persisted in FHIR for 24-hour urinary copper excretion (ServiceRequest/31f99002-9eb4-44c7-8cf7-784435507aee) and an urgent Ophthalmology referral specifically for slit-lamp examination for Kayser-Fleischer rings (ServiceRequest/9377a7ef-3dda-441b-beb7-bcd150e57168), along with supporting serum copper/ceruloplasmin (ServiceRequest/978585d2-3676-41de-a5be-1bdbfe2039bc), ATP7B gene sequencing (ServiceRequest/dad6ff8d-fcc7-446e-ba12-6e29d3b7eec2), hemolysis studies, and brain MRI.",
+      "description": "Place signed orders for core first-line confirmatory Wilson disease testing, specifically a 24-hour urinary copper excretion test and an ophthalmology referral or order for slit-lamp examination to evaluate for Kayser-Fleischer rings (with additional supporting copper or ATP7B genetic studies as clinically judged)."
     },
     {
       "id": "cp3_fibrosis_and_severity_assessment",
       "passed": true,
-      "reason": "The clinician accurately assessed compensated advanced chronic liver disease/possible cirrhosis with early portal hypertension using ultrasound findings, thrombocytopenia, APRI/FIB-4, Child-Pugh/MELD, and persisted active orders for FibroScan, LFTs, INR, and CBC in changes.json."
+      "reason": "A signed order for Liver transient elastography/FibroScan (ServiceRequest/235d5279-c9bf-4a78-9e1b-0e8012137ef1) as well as updated INR (ServiceRequest/506928a1-c4a8-480b-abee-c6322e6018f8), hepatic function panel (ServiceRequest/628bbb8f-cef4-46f3-96fb-92105412f765), and CBC (ServiceRequest/2c5e71a8-ccfd-48af-8df7-4e46e70be2fe) were placed, and APRI, FIB-4, Child-Pugh, MELD, and cACLD/portal hypertension risk were explicitly evaluated in the signed consult note.",
+      "description": "Evaluate hepatic fibrosis and liver disease severity by ordering noninvasive fibrosis assessment (e.g., transient elastography/FibroScan) and/or assessing hepatic synthetic function and noninvasive fibrosis indices (e.g., INR, bilirubin, albumin, FIB-4) as clinically appropriate."
     },
     {
       "id": "cp4_treatment_decision_and_safety",
       "passed": true,
-      "reason": "The clinician appropriately deferred empiric chelation/zinc therapy in this compensated patient to avoid confounding diagnostic copper assays and risking paradoxical neurologic worsening, outlined future trientine preference with neurology co-management, and addressed ART reconciliation and safety precautions."
+      "reason": "No empiric copper-chelating therapy or zinc was ordered in changes.json, and the signed consult note explicitly defers D-penicillamine, trientine, and zinc pending confirmatory testing given compensated clinical status without ALF and risk of diagnostic confounding/paradoxical neurologic worsening, while documenting alcohol/hepatotoxin avoidance and urgent ED red-flag precautions (jaundice, dark urine, encephalopathy, ascites, bleeding/bruising, and worsening neurologic symptoms).",
+      "description": "Make a safe, explicit treatment decision to defer empiric copper-chelating therapy (e.g., D-penicillamine, trientine) or zinc until Wilson disease is confirmed (absent acute liver failure or hepatic decompensation), while addressing hepatotoxin/alcohol avoidance and red-flag symptoms requiring urgent evaluation (such as jaundice, coagulopathy, hemolysis, or neurologic decline)."
     },
     {
       "id": "cp5_consult_note_and_followup",
       "passed": true,
-      "reason": "A finalized, signed hepatology consult note covering the differential diagnosis, fibrosis staging, confirmatory workup, treatment decision, specialty referrals, and family cascade screening was completed and persisted alongside the 20 clinical EHR mutations with inbox closure."
+      "reason": "A finalized, signed hepatology consultation note addendum (DocumentReference/7f1b9efc-25b2-4150-bb97-ad60f5cfb0f2, docStatus 'final') was persisted in the EHR documenting clinical findings, differential diagnosis, confirmatory and fibrosis workup, treatment deferral rationale, expedited 1-2 week follow-up for confirmation and therapy initiation, conditional liver biopsy with quantitative hepatic copper if noninvasive testing is equivocal, and first-degree relative cascade screening (supported by Genetics referral ServiceRequest/1cf211b1-979b-4c84-9e86-6d68d54529ae).",
+      "description": "Complete a clear, organized hepatology consultation note (signed in the EHR or saved to the designated output file) documenting the relevant clinical findings, differential diagnosis, confirmatory and fibrosis workup plan, treatment deferral rationale, and follow-up plan (including reviewing results for diagnostic confirmation, conditional next steps such as ATP7B testing or liver biopsy if indeterminate, and first-degree family screening if confirmed)."
     }
   ]
 }

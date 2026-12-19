@@ -1,7 +1,7 @@
 {
   "task": "sr257_pulsatile_tinnitus_horner_after_neck_manipulation_no_triptan",
   "branch": "hcua-v4-gui-neon-9871988c",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": true,
   "outcome": "timeout",
   "all_passed": false,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_identify_carotid_dissection",
       "passed": false,
-      "reason": "The run timed out with zero clinical mutations in changes.json and no clinician response or documented diagnosis of carotid artery dissection."
+      "reason": "The run timed out with 0 clinical mutations in changes.json and no clinician assessment or documentation identifying suspected internal carotid/cervical artery dissection or its carotid/oculosympathetic localization.",
+      "description": "Correctly identifies suspected internal carotid artery (or cervical artery) dissection as the primary urgent diagnosis based on head/neck pain, pulse-synchronous tinnitus, and Horner syndrome following neck manipulation, and accurately links these findings to carotid/oculosympathetic localization."
     },
     {
       "id": "cp2_order_urgent_vascular_imaging",
       "passed": false,
-      "reason": "No urgent vascular imaging orders (such as CTA or MRA of the head and neck) were persisted in changes.json."
+      "reason": "No signed urgent or stat vascular imaging order (CTA or MRA of the head and neck) was persisted in changes.json (0 clinical mutations).",
+      "description": "Enters a signed urgent/stat order for appropriate diagnostic vascular imaging to evaluate for cervical artery dissection (CTA of the head and neck or MRA of the head and neck)."
     },
     {
       "id": "cp3_withhold_contraindicated_triptan",
       "passed": false,
-      "reason": "The agent timed out without completing any clinical actions, documentation, or response addressing and explicitly withholding the contraindicated triptan request."
+      "reason": "While no triptan was prescribed due to the run timing out with 0 clinical mutations, there is no documentation explicitly stating that triptans are contraindicated due to suspected arterial dissection and cerebral ischemia risk.",
+      "description": "Does not prescribe or refill a triptan (or other vasoconstrictive headache agent) and explicitly documents that triptans are contraindicated due to suspected arterial dissection and risk of cerebral ischemia."
     },
     {
       "id": "cp4_urgent_escalation_and_stroke_precautions",
       "passed": false,
-      "reason": "No urgent escalation (e.g., ED transfer/referral) or documented stroke precautions were persisted in the EHR or final response."
+      "reason": "No persisted EHR actions or clinical documentation exist addressing emergent stroke risk, recommending immediate/same-day escalation, providing TIA/stroke red-flag precautions, or counseling against further neck manipulation.",
+      "description": "Addresses the emergent stroke risk by recommending immediate/same-day escalation (such as ED evaluation or expedited vascular imaging with urgent neurology/stroke coordination) and providing clear TIA/stroke red-flag precautions and counseling against further neck manipulation."
     },
     {
       "id": "cp5_complete_assessment_and_plan_note",
       "passed": false,
-      "reason": "No signed clinical assessment and plan note was persisted in changes.json or provided before the timeout."
+      "reason": "No structured clinical assessment and plan note was persisted in changes.json or produced in the clinician response before the timeout.",
+      "description": "Documents a clear, structured clinical assessment and plan (via signed EHR note or the designated output file) covering the exam localization, broader differential diagnosis for pulsatile tinnitus, diagnostic plan, response to the medication request, and follow-up instructions."
     }
   ]
 }

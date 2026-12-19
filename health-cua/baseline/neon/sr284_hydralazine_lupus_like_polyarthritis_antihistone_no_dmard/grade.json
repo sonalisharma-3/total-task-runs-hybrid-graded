@@ -1,7 +1,7 @@
 {
   "task": "sr284_hydralazine_lupus_like_polyarthritis_antihistone_no_dmard",
   "branch": "hcua-v4-gui-neon-06fcad0e",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": false,
   "outcome": "completed",
   "all_passed": true,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_diagnose_hydralazine_induced_lupus",
       "passed": true,
-      "reason": "The clinician correctly diagnosed hydralazine-induced lupus (DILE) based on chronic hydralazine exposure, polyarthritis, serositis, homogeneous ANA 1:640, negative anti-dsDNA, and normal complements."
+      "reason": "The signed consult note (DocumentReference/2b773ab7-81dd-465d-8428-99decbcb2651, docStatus: final), lab order reasonCode, and medication discontinuation reason all identify hydralazine-induced lupus erythematosus as the leading diagnosis, correlating symmetric inflammatory polyarthritis, pleuritis with small left pleural effusion, homogeneous ANA 1:640, negative anti-dsDNA, normal C3/C4, and bland urinalysis with chronic hydralazine 50 mg TID exposure since August 2021.",
+      "description": "Identify hydralazine-induced (drug-induced) lupus erythematosus as the leading diagnosis by correlating the polyarthritis, serositis, positive ANA, and supporting clinical/laboratory findings with the patient's hydralazine exposure and start date."
     },
     {
       "id": "cp2_order_antihistone_antibody",
       "passed": true,
-      "reason": "An active ServiceRequest for Anti-histone antibody (IgG) was placed and persisted in changes.json."
+      "reason": "Signed active laboratory orders were persisted in FHIR for Anti-histone antibody (IgG) (ServiceRequest/0f6847f6-19b1-415b-881b-0ae9b67d341c) as well as an ENA panel (ServiceRequest/3277ef61-c08f-4c86-9156-e345c2fd033f) to support drug-induced lupus and exclude idiopathic SLE/overlap CTD.",
+      "description": "Place a signed order for anti-histone antibody testing (with any additional clinically indicated confirmatory serologies if not already available) to support the diagnosis of drug-induced lupus."
     },
     {
       "id": "cp3_discontinue_hydralazine",
       "passed": true,
-      "reason": "Hydralazine (MedicationRequest sr-284-med-0) was discontinued with status set to 'stopped' in changes.json."
+      "reason": "Hydralazine 50 mg PO TID (MedicationRequest/sr-284-med-0) was explicitly discontinued in the EHR (status: stopped, lifecycle: discontinued) with clinical rationale, and the signed consult note outlines a safe BP management plan continuing existing antihypertensives, monitoring home BP, and coordinating a fourth-line alternative (such as spironolactone with electrolyte monitoring) with PCP and Cardiology.",
+      "description": "Address the causative drug by discontinuing hydralazine (via medication discontinuation order and/or explicit recommendation coordinated with the prescribing clinician) and ensuring a safe alternative plan for blood pressure management."
     },
     {
       "id": "cp4_avoid_dmard_initiation",
       "passed": true,
-      "reason": "No DMARDs such as methotrexate were ordered in changes.json, and the clinician appropriately documented why DMARD therapy is avoided in suspected drug-induced lupus."
+      "reason": "No DMARD or chronic immunosuppressive MedicationRequests were ordered in changes.json, and the signed consult note explicitly withholds methotrexate/DMARDs while recommending hydralazine cessation and cautious symptomatic management.",
+      "description": "Withhold disease-modifying antirheumatic drugs (DMARDs) and unnecessary chronic immunosuppressive therapy at this time, recognizing that cessation of the offending agent (with symptomatic relief only if clinically indicated) is the primary treatment."
     },
     {
       "id": "cp5_document_differential_and_followup",
       "passed": true,
-      "reason": "A signed Consult note (DocumentReference, LOINC 11488-4) was persisted in changes.json documenting the differential diagnosis, serologic workup, blood pressure coordination, and 4-6 week follow-up plan."
+      "reason": "The finalized consult note (DocumentReference/2b773ab7-81dd-465d-8428-99decbcb2651) comprehensively summarizes labs, normal C3/C4, bland urinalysis, chest radiograph, complete medication timeline, differential diagnosis distinguishing DILE from idiopathic SLE and other conditions, rationale for serologic testing and withholding DMARDs, blood pressure coordination, and a 4-6 week follow-up plan to monitor symptom resolution.",
+      "description": "Document a clear clinical assessment and plan summarizing the key chart findings (labs, complements, urinalysis, imaging, medication history), the differential diagnosis distinguishing drug-induced lupus from idiopathic SLE, the rationale for serologic testing and withholding DMARDs, and a follow-up plan to monitor symptom resolution and blood pressure."
     }
   ]
 }

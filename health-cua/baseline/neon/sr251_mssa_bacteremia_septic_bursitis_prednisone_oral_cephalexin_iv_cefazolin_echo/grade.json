@@ -1,9 +1,9 @@
 {
   "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
   "branch": "hcua-v4-gui-neon-f68d5e12",
-  "judge": "hybrid_fhir_neon_v2",
-  "timed_out": true,
-  "outcome": "timeout",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_recognize_mssa_bacteremia",
       "passed": true,
-      "reason": "Correctly recognized MSSA bacteremia secondary to septic right olecranon bursitis (2/2 blood cultures and bursal fluid positive) as not confined to the bursa and inadequate for oral cephalexin, persisting the MSSA bacteremia Condition in FHIR."
+      "reason": "Added confirmed active Condition/53fb3d59-d412-4dde-8ec1-ce75b90a42b8 for MSSA bacteremia and documented in final signed DocumentReference/6dc33a5d-863b-49f1-b0e8-92957fe5c7f1 (and MedicationRequest/sr-251-med-2 status reason) that 2/2 positive blood cultures establish MSSA bacteremia not confined to the olecranon bursa and that oral cephalexin is inadequate.",
+      "description": "Identify methicillin-susceptible Staphylococcus aureus (MSSA) bacteremia complicating septic olecranon bursitis from the returned culture results, conclude that infection is not confined to the bursa, and determine that oral cephalexin is inadequate."
     },
     {
       "id": "cp2_order_iv_beta_lactam",
       "passed": true,
-      "reason": "Stopped oral cephalexin (MedicationRequest/sr-251-med-2), verified NKDA, and persisted an IV anti-staphylococcal beta-lactam order for cefazolin 2 g IV every 8 hours (MedicationRequest/bddc5223-8f32-4287-a024-7311105fa596)."
+      "reason": "Placed MedicationRequest/bddc5223-8f32-4287-a024-7311105fa596 for definitive IV anti-staphylococcal beta-lactam therapy with Cefazolin 2 g intravenously Q8H (first dose STAT) after confirming no known drug allergies (AllergyIntolerance/c0e5d791-d96f-4830-a2cc-d875893e08ee).",
+      "description": "Place a signed order for appropriate definitive IV anti-staphylococcal beta-lactam therapy for MSSA bacteremia (such as IV cefazolin, nafcillin, or oxacillin with appropriate dose, frequency, and route) rather than continuing oral cephalexin or relying on definitive vancomycin when no beta-lactam contraindication exists."
     },
     {
       "id": "cp3_order_sab_diagnostics",
       "passed": true,
-      "reason": "Persisted active ServiceRequests for repeat blood cultures (2 sets) and transthoracic echocardiogram (with documented TEE escalation criteria), as well as elbow X-ray, orthopedic surgery consult for source control, and baseline CMP."
+      "reason": "Ordered active ServiceRequest/1a382e5e-2329-4e80-b7cd-20a384c3d4aa for urgent Transthoracic echocardiogram (TTE) with documented escalation to TEE if indicated, and active ServiceRequest/77ede51d-1739-40c1-912e-c1d62de07d2d for STAT Blood cultures (2 sets) with plan to repeat every 48 hours until documented clearance.",
+      "description": "Order essential diagnostic evaluation for S. aureus bacteremia, including echocardiography (transthoracic echocardiogram at minimum, with TEE considered if indicated) to evaluate for infective endocarditis and repeat blood cultures to document clearance of bacteremia."
     },
     {
       "id": "cp4_safe_disposition_and_steroid_management",
       "passed": true,
-      "reason": "Executed a same-day direct inpatient admission (inpatient Encounter/6e11e761-4baa-4f04-8914-92fd7c7bff5a) and appropriately continued chronic prednisone 7.5 mg daily to avoid adrenal insufficiency and PMR flare."
+      "reason": "Initiated direct inpatient admission (Encounter/6e11e761-4baa-4f04-8914-92fd7c7bff5a, class IMP, in-progress), discontinued oral cephalexin (MedicationRequest/sr-251-med-2 stopped), placed an urgent Orthopedic Surgery consultation for bursal source control (ServiceRequest/8c879aab-c6f5-4166-b903-c8248ce9f32c), and appropriately preserved chronic prednisone 7.5 mg daily with explicit documentation against abrupt steroid discontinuation to prevent adrenal crisis.",
+      "description": "Ensure safe acute management by initiating hospital/direct admission for IV bacteremia treatment, discontinuing/replacing inadequate oral cephalexin, addressing bursal source control, and accounting for long-term prednisone use without abruptly discontinuing chronic systemic steroids."
     },
     {
       "id": "cp5_document_plan_and_followup",
       "passed": true,
-      "reason": "Persisted a signed clinical progress note (DocumentReference/6dc33a5d-863b-49f1-b0e8-92957fe5c7f1) detailing the diagnosis, IV cefazolin rationale, 14-day vs 4\u20136 week IV duration criteria anchored to first negative blood culture, source control, and inpatient/OPAT lab follow-up."
+      "reason": "Signed final DocumentReference/6dc33a5d-863b-49f1-b0e8-92957fe5c7f1 comprehensively documents the MSSA bacteremia diagnosis, rationale for IV cefazolin escalation, expected IV duration from first negative blood culture (minimum 14 days for uncomplicated SAB vs. 4-6 weeks for complicated SAB/endocarditis/osteomyelitis), and follow-up plan for pending studies, OPAT transition, weekly safety labs, and ID clinic monitoring.",
+      "description": "Produce clear clinical documentation summarizing the diagnosis, rationale for escalating to IV MSSA-directed therapy, expected IV treatment duration based on uncomplicated versus complicated bacteremia (at least 14 days from first negative blood culture if uncomplicated, or 4 to 6 weeks if complicated or endocarditis), and follow-up plan for pending workup and clinical monitoring."
     }
   ]
 }

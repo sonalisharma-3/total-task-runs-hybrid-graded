@@ -1,7 +1,9 @@
 {
   "task": "sr205_ici_thrombocytopenia_chronic_cancer_vte_half_dose_enoxaparin",
   "branch": "hcua-v4-gui-neon-a07e87e3",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -10,27 +12,32 @@
     {
       "id": "cp1_thrombocytopenia_and_vte_assessment",
       "passed": true,
-      "reason": "Accurately reviewed the platelet trend (nadir 34 to 41 x10^3/uL), smear/hemolysis studies ruling out pseudothrombocytopenia/TMA/DIC, steroid-responsive Grade 3 ICI-induced ITP, and chronic/subacute (>30 days) cancer-associated proximal DVT/segmental PE with ongoing metastatic melanoma risk."
+      "reason": "In the signed consult note (DocumentReference/138249d1-d666-48f9-a69d-b18f569ef121), the clinician accurately classifies the thrombocytopenia as CTCAE Grade 3 nivolumab-induced immune thrombocytopenia (confirming absence of clumping/pseudothrombocytopenia, schistocytes/MAHA/TMA, and DIC based on smear, LDH, haptoglobin, fibrinogen, and PT) and classifies the 2023-12-08 proximal DVT/segmental PE as chronic/subacute (>30 days) outside the acute high-risk embolization window.",
+      "description": "Accurately characterizes the thrombocytopenia as immune checkpoint inhibitor-related immune thrombocytopenia (confirming absence of pseudothrombocytopenia, microangiopathic hemolysis, or DIC from the smear and hemolysis labs) and classifies the cancer-associated VTE as chronic/subacute (>30 days) with lower short-term recurrence risk than acute VTE."
     },
     {
       "id": "cp2_half_dose_enoxaparin_order",
       "passed": true,
-      "reason": "Appropriately selected half-dose therapeutic LMWH (enoxaparin 40 mg SC every 12 hours, 50% of prior 80 mg q12h regimen) for chronic CAT with platelets 25-50 x10^3/uL and persisted the MedicationRequest in changes.json."
+      "reason": "MedicationRequest/7e456c65-8666-4be8-b1fe-18854d3ac696 persists a signed order (pending pharmacy verification) for half-dose therapeutic enoxaparin 40 mg subcutaneously every 12 hours (50% of the prior 80 mg q12h regimen for an 82 kg patient with Cr 0.9 mg/dL), appropriately tailored to Plt 41 x 10^9/L and chronic cancer-associated VTE.",
+      "description": "Places a signed order for reduced-dose (half-dose / 50% therapeutic) enoxaparin with an appropriate weight- and renal-adjusted dose and frequency tailored to the current platelet count (25-50 x 10^9/L) and chronic cancer-associated VTE."
     },
     {
       "id": "cp3_anticoagulation_and_transfusion_safety",
       "passed": true,
-      "reason": "Appropriately preferred LMWH over DOACs/warfarin while platelets are <50 x10^3/uL, avoided unnecessary platelet transfusion and IVC filter placement, confirmed normal renal function, and noted avoiding TPO-RAs given thrombotic history."
+      "reason": "Prior full-dose enoxaparin (stopped on 2024-05-31) is kept held without duplicate or full-intensity anticoagulation orders in changes.json, and no platelet transfusion is ordered, with the consult note explicitly stating that platelet transfusion is not indicated given non-acute VTE and absence of severe bleeding.",
+      "description": "Ensures prior full-dose therapeutic anticoagulation (such as full-dose LMWH or DOAC) is discontinued or kept held to prevent duplicate or overly intense anticoagulation, and avoids ordering routine platelet transfusions to support full-dose anticoagulation in the absence of active bleeding or acute high-risk VTE."
     },
     {
       "id": "cp4_platelet_thresholds_and_contingencies",
       "passed": true,
-      "reason": "Established guideline-concordant platelet thresholds (resume full-dose at >=50, maintain half-dose at 25-49, hold at <25 x10^3/uL or any significant/mucosal bleeding) and detailed escalation contingencies including IVIG/steroids and bleeding management."
+      "reason": "Both MedicationRequest/7e456c65-8666-4be8-b1fe-18854d3ac696 and the signed consult note specify clear guideline-concordant thresholds: hold enoxaparin immediately if platelets fall below 25 x 10^9/L or clinically significant/mucosal bleeding develops, continue half-dose for 25-49 x 10^9/L, and resume full-dose enoxaparin 80 mg SC q12h once platelets recover to >=50 x 10^9/L.",
+      "description": "Specifies clear, guideline-concordant platelet thresholds for adjusting anticoagulation: hold enoxaparin if platelets fall below 25 x 10^9/L or if clinically significant bleeding develops, and resume full-dose therapeutic anticoagulation once platelets recover stably above 50 x 10^9/L."
     },
     {
       "id": "cp5_consult_documentation_and_monitoring",
       "passed": true,
-      "reason": "Persisted a signed Hematology Consult Note (DocumentReference) and a follow-up CBC order (ServiceRequest) in changes.json with a clear monitoring plan (CBC every 2-3 days until >=50 x10^3/uL, then weekly during a 4-6 week steroid taper)."
+      "reason": "DocumentReference/138249d1-d666-48f9-a69d-b18f569ef121 (docStatus: final) thoroughly documents the bleeding-vs-thrombosis rationale, alignment with prednisone therapy/taper and nivolumab hold review, a defined CBC monitoring schedule (backed by active ServiceRequest/d20f7bf1-4f55-48e6-b1a8-78795d4f2332 for 2024-06-05, then q2-3 days until >=50 and weekly during taper), and explicit bleeding precautions with urgent escalation instructions.",
+      "description": "Documents a clear hematology consultation note covering the bleeding-versus-thrombosis risk rationale, alignment with immune thrombocytopenia therapy (e.g., monitoring steroid response and immunotherapy hold considerations), a defined CBC/platelet monitoring schedule, and explicit bleeding precautions with escalation instructions."
     }
   ]
 }

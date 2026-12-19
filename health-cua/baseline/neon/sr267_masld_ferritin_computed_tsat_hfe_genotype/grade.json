@@ -1,7 +1,7 @@
 {
   "task": "sr267_masld_ferritin_computed_tsat_hfe_genotype",
   "branch": "hcua-v4-gui-neon-c012a61a",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": false,
   "outcome": "completed",
   "all_passed": true,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_compute_tsat_and_identify_iron_overload",
       "passed": true,
-      "reason": "Accurately computed fasting TSAT as 68.8% (198/288 x 100), identified it as well above the 45% threshold, and correctly distinguished true iron overload (suspected HFE hemochromatosis) from MASLD-related hyperferritinemia."
+      "reason": "The finalized consult note (DocumentReference/ad3eb059-6c1a-47bb-9ba3-26db2feff668) accurately computes TSAT as (198 / 288) x 100 = 68.75% (68.8%), recognizes it far exceeds the >=45% threshold, and distinguishes true iron overload / suspected hereditary hemochromatosis from MASLD-associated dysmetabolic hyperferritinemia.",
+      "description": "Accurately compute transferrin saturation (TSAT) from the patient's serum iron and TIBC/transferrin and recognize that elevated TSAT (>=45%) with hyperferritinemia points to true iron overload / suspected hereditary hemochromatosis rather than isolated dysmetabolic hyperferritinemia from steatotic liver disease."
     },
     {
       "id": "cp2_order_hfe_genotype_testing",
       "passed": true,
-      "reason": "Placed and persisted a signed ServiceRequest order in changes.json for HFE gene mutation analysis (C282Y and H63D) along with confirmatory fasting iron studies."
+      "reason": "Active signed ServiceRequest orders were persisted in FHIR for HFE gene mutation analysis (C282Y and H63D) (ServiceRequest/12a468ef-3632-48aa-967f-b9424def93e3) alongside confirmatory fasting iron studies, MRI liver for hepatic iron quantification, and Liver transient elastography (FibroScan).",
+      "description": "Place a signed diagnostic order for HFE gene mutation testing (e.g., C282Y and H63D genotyping) to evaluate for hereditary hemochromatosis, along with any clinically appropriate confirmatory iron or hepatic staging workup."
     },
     {
       "id": "cp3_contextualize_liver_and_inflammatory_markers",
       "passed": true,
-      "reason": "Contextualized elevated transaminases (ALT 66, AST 42), normal platelets (231) and albumin (4.4), normal CRP (0.4 mg/dL ruling out acute-phase hyperferritinemia), ferritin approaching 1,000 ng/mL, and derived fibrosis scores (FIB-4 1.28, APRI 0.45)."
+      "reason": "The finalized consult note reviews ALT (66 U/L), AST (42 U/L), albumin (4.4 g/dL), platelets (231 x 10^3/uL), and normal CRP (0.4 mg/dL, ruling out acute-phase inflammatory hyperferritinemia), calculates FIB-4 (1.28) and APRI (0.45), and orders FibroScan to stage fibrosis risk in coexisting MASLD and suspected iron overload.",
+      "description": "Review liver enzymes, platelet count, and inflammatory markers to evaluate whether inflammation contributes to hyperferritinemia and to assess underlying hepatic injury or fibrosis risk (e.g., FIB-4 or noninvasive fibrosis assessment) in the setting of MASLD and suspected iron overload."
     },
     {
       "id": "cp4_avoid_premature_phlebotomy_and_address_safety",
       "passed": true,
-      "reason": "Avoided ordering premature therapeutic phlebotomy or invasive liver biopsy (confirmed in changes.json), explicitly deferring both pending genetic confirmation and non-invasive iron/fibrosis assessment while reviewing alcohol and supplement exposure."
+      "reason": "No empiric phlebotomy or iron supplementation orders were placed in FHIR; the finalized consult note explicitly defers therapeutic phlebotomy pending confirmation and documents key hepatic safety counseling including avoiding alcohol, iron and vitamin C supplements, raw shellfish, and excessive acetaminophen (<=2 g/day).",
+      "description": "Avoid initiating empiric therapeutic phlebotomy or prescribing iron supplementation prior to completing diagnostic confirmation and staging, and avoid overlooking key hepatic safety counseling (such as limiting alcohol and avoiding supplemental iron or high-dose vitamin C)."
     },
     {
       "id": "cp5_document_calculations_rationale_and_followup",
       "passed": true,
-      "reason": "Persisted a signed Consult Note (DocumentReference, LOINC 11488-4) and detailed all calculations (TSAT, FIB-4, APRI), diagnostic rationale, and follow-up diagnostic plan including HFE testing, repeat iron panel, FibroScan, and MRI liver iron quantification."
+      "reason": "A finalized Consult note (DocumentReference/ad3eb059-6c1a-47bb-9ba3-26db2feff668, docStatus: final) clearly documents the full lab review, explicit TSAT and FIB-4 calculations, diagnostic reasoning separating iron overload from MASLD, all four ordered diagnostic tests, and a structured follow-up plan for definitive management.",
+      "description": "Provide a clear, complete clinical assessment and plan documenting the laboratory review, explicit TSAT calculation, diagnostic reasoning distinguishing iron overload from MASLD-associated hyperferritinemia, ordered diagnostic tests, and a structured follow-up plan to review results and determine definitive management."
     }
   ]
 }

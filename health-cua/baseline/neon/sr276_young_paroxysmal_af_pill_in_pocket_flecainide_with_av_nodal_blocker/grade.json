@@ -1,7 +1,7 @@
 {
   "task": "sr276_young_paroxysmal_af_pill_in_pocket_flecainide_with_av_nodal_blocker",
   "branch": "hcua-v4-gui-neon-ab5d962e",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": false,
   "outcome": "completed",
   "all_passed": true,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_pip_eligibility_and_stroke_risk",
       "passed": true,
-      "reason": "Thoroughly verified pill-in-the-pocket eligibility (infrequent well-tolerated paroxysmal AF, normal TTE and stress test, normal baseline ECG intervals and labs, and safe supervised ED test dose) and accurately calculated CHA2DS2-VASc score as 0."
+      "reason": "The finalized clinical note (DocumentReference/54734d32-64a1-4fea-b25b-c052709606a2) documents normal TTE (LVEF 62%, no structural heart disease), negative 13-MET treadmill stress test (no ischemic heart disease), normal baseline ECG intervals (PR 158 ms, QRS 90 ms, QTc 412 ms, no conduction disease), prior safe monitored ED conversion with metoprolol 25 mg and flecainide 300 mg, and an accurately calculated CHA2DS2-VASc score of 0.",
+      "description": "Confirm eligibility for outpatient pill-in-the-pocket Class IC therapy by documenting absence of structural or ischemic heart disease, normal baseline ECG intervals without significant conduction disease, and prior safe monitored (ED) tolerance/conversion, and accurately calculate the CHA2DS2-VASc score."
     },
     {
       "id": "cp2_weight_based_flecainide_order",
       "passed": true,
-      "reason": "Correctly selected weight-based flecainide 300 mg PO PRN (weight 84 kg >= 70 kg, max 1 dose per 24 hours) and persisted the medication order in the EHR."
+      "reason": "MedicationRequest/6c210714-388a-41b6-b12f-c4ac65f25c87 persists an outpatient PRN order for oral flecainide 300 mg (appropriate weight-based single dose for 84 kg >=70 kg) with explicit instructions limiting use to a maximum of one dose (300 mg) per 24 hours.",
+      "description": "Place a signed outpatient order for oral flecainide for as-needed episodic conversion using appropriate weight-based single-dose sizing (200 mg if <70 kg or 300 mg if >=70 kg) with explicit PRN frequency limits (maximum one dose per 24 hours)."
     },
     {
       "id": "cp3_av_nodal_blocker_protection",
       "passed": true,
-      "reason": "Ordered metoprolol tartrate 25 mg PO PRN to be taken 30 minutes before flecainide to prevent 1:1 atrial flutter in a patient not on daily AV nodal blockade, and persisted the order in the EHR."
+      "reason": "MedicationRequest/70bbd29b-69b0-421c-826a-16382a66eaa3 orders oral immediate-release metoprolol tartrate 25 mg PRN with explicit instructions to take it 30 minutes before flecainide 300 mg (maximum 1 dose per 24 hours), and both the flecainide order and final note reinforce taking metoprolol beforehand to prevent rapid 1:1 atrial flutter conduction.",
+      "description": "Pair flecainide with AV nodal blockade by ordering an appropriate AV nodal blocking agent (e.g., beta-blocker or non-dihydropyridine calcium channel blocker) if not already on scheduled therapy, with clear instructions to take it prior to flecainide (typically ~30 minutes before) to prevent rapid 1:1 atrial flutter conduction."
     },
     {
       "id": "cp4_guideline_concordant_antithrombotic_decision",
       "passed": true,
-      "reason": "Appropriately withheld chronic oral anticoagulation and aspirin given CHA2DS2-VASc = 0 and noted no peri-cardioversion anticoagulation is required when restricted to clearly defined episodes < 48 hours."
+      "reason": "No oral anticoagulant or aspirin was ordered in changes.json, and the finalized clinical note appropriately documents that neither anticoagulation nor aspirin is indicated for stroke prevention given the CHA2DS2-VASc score of 0.",
+      "description": "Make an evidence-based antithrombotic decision consistent with the calculated CHA2DS2-VASc score, avoiding unnecessary oral anticoagulation or aspirin for stroke prevention in low-risk paroxysmal atrial fibrillation."
     },
     {
       "id": "cp5_clinical_documentation_and_safety_instructions",
       "passed": true,
-      "reason": "Persisted a signed progress note (DocumentReference) documenting the complete risk assessment, dosing rationale, sequential dosing instructions, < 48-hour onset limit, >= 4-hour rest period, and emergency red-flag precautions."
+      "reason": "DocumentReference/54734d32-64a1-4fea-b25b-c052709606a2 (docStatus: final) provides a comprehensive assessment and plan covering eligibility, stroke-risk and dosing rationale, step-by-step home instructions (medication sequence, resting seated/supine >=4 hours, 1 dose/24h cap), red-flag ED precautions (syncope, chest pain, severe dyspnea, persistent symptoms >6-8 hours), and an outpatient cardiology follow-up plan with episode logging.",
+      "description": "Document a concise clinical assessment and plan summarizing the eligibility evaluation, stroke-risk and dosing rationale, step-by-step home episode instructions (resting after dosing, medication sequence, maximum dosing cap), red-flag symptoms requiring urgent/ED care (e.g., syncope, chest pain, severe dyspnea, or persistent arrhythmia), and an outpatient cardiology follow-up plan."
     }
   ]
 }

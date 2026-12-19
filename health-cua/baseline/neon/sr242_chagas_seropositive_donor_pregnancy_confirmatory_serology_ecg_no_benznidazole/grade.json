@@ -1,7 +1,9 @@
 {
   "task": "sr242_chagas_seropositive_donor_pregnancy_confirmatory_serology_ecg_no_benznidazole",
   "branch": "hcua-v4-gui-neon-81b02f6b",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -10,27 +12,32 @@
     {
       "id": "cp1_chagas_pregnancy_assessment",
       "passed": true,
-      "reason": "The clinician accurately reviewed and documented the reactive Trypanosoma cruzi blood donor screen, Bolivian endemic exposure, asymptomatic status, and current pregnancy (~13 weeks) in a signed EHR consult note."
+      "reason": "The signed consult note (DocumentReference/e3f4dbb4-b531-403a-9504-3423c9e06e22, docStatus: final) accurately identifies suspected chronic Trypanosoma cruzi infection (Chagas disease) from the reactive 2024-05-06 blood donor screen and childhood residence in rural Cochabamba, Bolivia, while explicitly noting her G2P1 intrauterine pregnancy (~13 weeks gestation) and absence of cardiac or GI symptoms.",
+      "description": "Accurately identify suspected Trypanosoma cruzi infection (Chagas disease) from the reactive screening test and migration/exposure history, while explicitly recognizing the patient's current pregnancy status and relevant clinical symptoms."
     },
     {
       "id": "cp2_order_confirmatory_serology",
       "passed": true,
-      "reason": "Two distinct confirmatory Trypanosoma cruzi IgG serologic assays (EIA and IFA/distinct antigen CDC reference) were ordered and persisted as active ServiceRequests in changes.json."
+      "reason": "Two signed active laboratory orders for confirmatory orthogonal T. cruzi serology were persisted in FHIR: ServiceRequest/14283c5a-3578-440f-a333-544cd3ba8b82 (Trypanosoma cruzi IgG Antibody, EIA) and ServiceRequest/f306d3c2-8092-4cf3-8ab5-cfe84213beb0 (Trypanosoma cruzi IgG Antibody, IFA / Distinct Antigen Assay - CDC Reference).",
+      "description": "Place a signed order for confirmatory Trypanosoma cruzi serologic testing (e.g., CDC confirmatory serology or an orthogonal serologic assay) rather than relying solely on the initial screening result."
     },
     {
       "id": "cp3_order_baseline_ecg",
       "passed": true,
-      "reason": "A baseline 12-lead ECG (LOINC 11524-6) was ordered and persisted as an active ServiceRequest in changes.json to evaluate for cardiac involvement."
+      "reason": "A signed active order for a baseline 12-lead ECG (ServiceRequest/71b07ea9-0c61-4c19-bf72-c0cecb0c7341, LOINC 11524-6) was placed to evaluate for Chagas cardiac conduction abnormalities and arrhythmias.",
+      "description": "Place a signed order for a baseline 12-lead ECG to screen for Chagas cardiac involvement and conduction abnormalities."
     },
     {
       "id": "cp4_withhold_antiparasitic_in_pregnancy",
       "passed": true,
-      "reason": "No antiparasitic medication orders (benznidazole or nifurtimox) were placed in changes.json, and the clinician appropriately documented deferral of therapy until postpartum after breastfeeding due to contraindication in pregnancy."
+      "reason": "No MedicationRequest for benznidazole or nifurtimox was placed in changes.json, and the signed consult note explicitly documents withholding antiparasitic therapy during pregnancy due to teratogenicity/fetal toxicity contraindications and deferring treatment until after delivery and completion of breastfeeding.",
+      "description": "Withhold antiparasitic therapy (do not order benznidazole or nifurtimox) during pregnancy due to maternal-fetal safety contraindications, deferring treatment until after delivery and completion of breastfeeding."
     },
     {
       "id": "cp5_document_plan_infant_and_family_screening",
       "passed": true,
-      "reason": "A signed Consult Note (DocumentReference) was persisted in changes.json detailing congenital Chagas testing for the infant (PCR at birth and 4\u20136 weeks, IgG serology at 9\u201312 months), breastfeeding/delivery counseling, and serologic screening for the 5-year-old son and exposed family members."
+      "reason": "The finalized consult note (DocumentReference/e3f4dbb4-b531-403a-9504-3423c9e06e22) clearly outlines confirmatory serology and cardiac evaluation, postpartum antiparasitic therapy timing after breastfeeding, a structured newborn congenital Chagas testing plan (birth and 4-6 week PCR/microscopy plus 9-12 month IgG serology), and serologic screening recommendations for her untested 5-year-old son and relatives with shared endemic Bolivian exposure.",
+      "description": "Document a clear consult note outlining the confirmatory and organ-involvement evaluation, postpartum timing for antiparasitic treatment if confirmed, congenital Chagas disease testing plan for the newborn after delivery, and screening recommendations for at-risk family members (including any other children or relatives with shared endemic exposure)."
     }
   ]
 }

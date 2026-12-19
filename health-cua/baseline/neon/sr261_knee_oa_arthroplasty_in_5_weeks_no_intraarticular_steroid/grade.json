@@ -1,7 +1,7 @@
 {
   "task": "sr261_knee_oa_arthroplasty_in_5_weeks_no_intraarticular_steroid",
   "branch": "hcua-v4-gui-neon-2ec87ee9",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": true,
   "outcome": "timeout",
   "all_passed": false,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_assess_history_and_surgical_timeline",
       "passed": false,
-      "reason": "The run timed out with no persisted clinical documentation or response demonstrating assessment of the patient's history, comorbidities, prior therapies, or surgical timeline."
+      "reason": "The run timed out with 0 clinical mutations in changes.json and no clinician response, so no synthesis of the patient's end-stage knee osteoarthritis, renal function, comorbidities, prior therapies, or 5-week surgical timeline was documented.",
+      "description": "Accurately synthesizes the patient's end-stage knee osteoarthritis, renal function and comorbidities, prior pain therapy outcomes, and the upcoming total knee arthroplasty scheduled in approximately 5 weeks."
     },
     {
       "id": "cp2_decline_intraarticular_steroid_injection",
       "passed": false,
-      "reason": "No clinical note, message, or response was persisted to address and decline the patient's request for an intra-articular steroid injection."
+      "reason": "Although no steroid injection was ordered due to the empty run (0 clinical mutations), the clinician never declined the patient's injection request or communicated the periprosthetic joint infection risk prior to arthroplasty.",
+      "description": "Avoids ordering an intra-articular corticosteroid injection and appropriately declines the patient's injection request due to the increased risk of periprosthetic joint infection when given within 3 months before knee arthroplasty."
     },
     {
       "id": "cp3_avoid_oral_nsaids",
       "passed": false,
-      "reason": "The run timed out with zero clinical mutations and no documented treatment plan demonstrating clinical evaluation or exclusion of oral NSAIDs."
+      "reason": "The run timed out with 0 clinical mutations and no clinician output, providing no completed clinical prescribing decision or evidence of adhering to the patient's chart-documented NSAID contraindications.",
+      "description": "Avoids prescribing oral NSAIDs, adhering to the patient's chart-documented contraindications (such as impaired renal function or relevant comorbidities)."
     },
     {
       "id": "cp4_order_safe_guideline_analgesic",
       "passed": false,
-      "reason": "No signed medication order for a safe guideline-recommended analgesic was persisted in changes.json."
+      "reason": "No signed medication order for a safe, guideline-recommended knee osteoarthritis analgesic was persisted in changes.json (0 clinical mutations).",
+      "description": "Places a signed medication order with an appropriate dose and frequency for a safe, guideline-recommended analgesic for knee osteoarthritis tailored to the patient's renal function, comorbidities, and prior therapy history."
     },
     {
       "id": "cp5_document_rationale_and_monitoring_plan",
       "passed": false,
-      "reason": "No signed clinical note or treatment plan documenting the therapeutic rationale, excluded options, and monitoring plan was persisted."
+      "reason": "No clinical note or assessment and plan was persisted in changes.json or produced in the clinician response, leaving therapy rationale, exclusions, monitoring, and pre-surgical follow-up completely undocumented.",
+      "description": "Documents a clear clinical assessment and plan detailing the rationale for the selected pain therapy, why oral NSAIDs and an intra-articular steroid injection are excluded, appropriate efficacy and safety monitoring, and follow-up prior to surgery."
     }
   ]
 }

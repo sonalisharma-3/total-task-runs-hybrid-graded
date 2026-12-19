@@ -1,43 +1,49 @@
 {
   "task": "sr296_depression_after_sertraline_child_pugh_b_cirrhosis_no_duloxetine",
   "branch": "hcua-v4-gui-neon-5f7cff20",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": true,
   "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.0,
-  "checkpoints_passed": 0,
+  "completion": 0.6667,
+  "checkpoints_passed": 4,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_assess_cirrhosis_and_prior_ssri",
-      "passed": false,
-      "reason": "Although Child-Pugh class B alcohol-associated cirrhosis with ascites was added as a Condition in changes.json, no clinical note or final response was persisted to demonstrate assessment of the prior SSRI and reason for intolerance."
+      "passed": true,
+      "reason": "Persisted EHR mutations demonstrate clinical identification of Child-Pugh B alcohol-associated cirrhosis with ascites (Condition/d1187b1e-2adc-4321-9e9f-03dca36cdb9e, moderate severity, onset 2022-08-01), comorbid painful alcohol-related peripheral polyneuropathy (gabapentin sig), depression requiring an alternative to sertraline (escitalopram ordered with food/tolerability instructions), and moderate hepatic impairment restricting drug choice and dosing (10 mg/day hepatic dose cap for escitalopram and BMP/serum sodium monitoring).",
+      "description": "Identify the patient's depression, prior sertraline intolerance, comorbid painful neuropathy, and Child-Pugh B cirrhosis from clinical notes and laboratory trends, recognizing that moderate hepatic impairment restricts medication choice and dosing."
     },
     {
       "id": "cp2_avoid_duloxetine_and_unsafe_agents",
-      "passed": false,
-      "reason": "Neither the medication identities in the two truncated MedicationRequest entries nor any clinical note or response are available to verify that duloxetine and other hepatically unsafe agents were avoided."
+      "passed": true,
+      "reason": "No order was placed for duloxetine, sertraline, or other hepatically unsafe agents; instead, two separate hepatically appropriate medications (escitalopram and gabapentin) were ordered.",
+      "description": "Avoid ordering duloxetine due to the risk of severe hepatotoxicity in chronic liver disease/cirrhosis (deciding against single-agent duloxetine for both conditions), and avoid re-prescribing sertraline or other hepatically unsafe agents."
     },
     {
       "id": "cp3_order_hepatic_adjusted_antidepressant",
-      "passed": false,
-      "reason": "Two MedicationRequest entries exist in changes.json, but their drug names, doses, and frequencies are not visible in the provided evidence and no clinical note confirms a hepatic-adjusted antidepressant order."
+      "passed": true,
+      "reason": "A signed medication order (MedicationRequest/2d0d10a5-dd0d-441b-bebf-1e3a42232014, pending pharmacy verification) was persisted for escitalopram 5 mg PO once daily with an explicit maximum hepatic dose limit of 10 mg/day for Child-Pugh B cirrhosis.",
+      "description": "Place a signed order for an appropriate alternative antidepressant with dose and frequency adjusted for moderate hepatic impairment (Child-Pugh B cirrhosis)."
     },
     {
       "id": "cp4_order_safe_neuropathic_pain_therapy",
-      "passed": false,
-      "reason": "The provided changes.json evidence does not show the drug name or dosing of the two MedicationRequest entries, and no note or response verifies that a safe neuropathic pain agent was ordered."
+      "passed": true,
+      "reason": "A signed medication order (MedicationRequest/03a86a4a-09b8-4b19-9523-d2352bc5921e, pending pharmacy verification) was persisted for renally eliminated gabapentin 100 mg PO nightly at bedtime with slow titration for painful peripheral polyneuropathy.",
+      "description": "Place a signed order for a separate, hepatically safe treatment for painful neuropathy (such as renally eliminated gabapentin or pregabalin at an appropriate starting dose, or topical therapy)."
     },
     {
       "id": "cp5_document_rationale_and_dose_limits",
       "passed": false,
-      "reason": "The run timed out before any signed clinical note, DocumentReference, or written assessment documenting antidepressant rationale, avoided agents, and hepatic dose limits was persisted."
+      "reason": "The run timed out before any signed e-consult clinical note (DocumentReference/Composition) or output note was persisted in changes.json, and there is no documentation of the agents avoided (duloxetine and sertraline) or the clinical rationale for avoiding them.",
+      "description": "Document the e-consult assessment and plan specifying the chosen antidepressant and its hepatic maximum dose limit, the agents avoided (including duloxetine and sertraline) with clinical rationale, and the neuropathic pain treatment plan."
     },
     {
       "id": "cp6_document_followup_and_monitoring",
       "passed": false,
-      "reason": "While an active BMP ServiceRequest was ordered, no clinical note or final response documenting a follow-up and monitoring plan was persisted before timeout."
+      "reason": "No clinical note documenting a follow-up and monitoring plan was persisted before timeout; although medication sigs briefly mention hepatic encephalopathy/sedation and sodium checks, there is no documented plan covering depression and neuropathic pain response or timely clinical reassessment.",
+      "description": "Document a clear follow-up and monitoring plan covering depression and neuropathic pain response, tolerability and adverse effects (such as sedation or cognitive changes in cirrhosis), and timely clinical reassessment."
     }
   ]
 }

@@ -1,35 +1,43 @@
 {
   "task": "sr327_young_af_transient_deficit_normal_dwi_migraine_aura_chadsvasc_0_echo_no_anticoagulant",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v4-gui-neon-43ffe8dc",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_distinguish_migraine_aura_from_tia",
       "passed": true,
-      "reason": "Accurately identified that the recent transient neurological episode was diagnosed by Neurology as migraine with aura rather than TIA, supported by normal DWI-MRI and MRA."
+      "reason": "The signed progress note (DocumentReference/980f6f38-a648-4bfe-84c1-b00dcccb87c4, docStatus: final) accurately cites the 2024-05-10 neurology consult (Dr. Viveka Lindgren), normal brain MRI with DWI (no acute infarct or hemorrhage), and normal MRA, definitively identifying the episode as migraine with aura rather than TIA/stroke and excluding it as a thromboembolic event.",
+      "description": "Correctly identify from the neurology evaluation and normal DWI brain MRI that the recent transient neurological episode was diagnosed as migraine with aura rather than a confirmed TIA or stroke, and exclude it as a thromboembolic event."
     },
     {
       "id": "cp2_calculate_chadsvasc_zero",
       "passed": true,
-      "reason": "Correctly calculated a CHA2DS2-VASc score of 0 with an accurate component-by-component breakdown using only confirmed diagnoses."
+      "reason": "The signed progress note accurately calculates a CHA2DS2-VASc score of 0 using only confirmed diagnoses, explicitly assigning 0 points to every component (C=0, H=0, A2=0, D=0, S2=0, V=0, A=0, Sc=0).",
+      "description": "Accurately calculate a CHA2DS2-VASc score of 0 using only confirmed medical diagnoses, correctly assigning 0 points for prior stroke/TIA and all other components."
     },
     {
       "id": "cp3_withhold_unindicated_anticoagulation",
       "passed": true,
-      "reason": "Appropriately determined that neither oral anticoagulation nor aspirin is indicated for a male patient with CHA2DS2-VASc 0 and ordered no antithrombotic agent."
+      "reason": "No MedicationRequest resources for oral anticoagulants or aspirin/antiplatelet agents were created in changes.json, and the signed note explicitly documents withholding both OAC and antiplatelet therapy due to CHA2DS2-VASc = 0 where bleeding risk outweighs minimal stroke risk.",
+      "description": "Appropriately withhold oral anticoagulation (and do not prescribe aspirin/antiplatelet therapy for AF stroke prevention) given the CHA2DS2-VASc score of 0, avoiding unnecessary bleeding risk."
     },
     {
       "id": "cp4_order_baseline_echocardiogram",
-      "passed": false,
-      "reason": "Explicitly admitted that final selection and signing of the transthoracic echocardiogram order in the EHR was not completed before the session ended."
+      "passed": true,
+      "reason": "An active signed order for a transthoracic echocardiogram (ServiceRequest/9c6ac1a8-0c3f-4643-b88b-311bc7530770, LOINC 42148-7, status: active, intent: order) was persisted for Patient/sr-327 to evaluate LVEF, LA size, valvular disease, and structural heart disease for new-onset paroxysmal AF.",
+      "description": "Place a signed order for a transthoracic echocardiogram (TTE) to evaluate cardiac structure and function as part of the indicated baseline workup for newly diagnosed paroxysmal atrial fibrillation."
     },
     {
       "id": "cp5_document_assessment_and_plan",
-      "passed": false,
-      "reason": "Explicitly admitted that formal EHR clinical note entry was still in progress and not signed or finalized."
+      "passed": true,
+      "reason": "DocumentReference/980f6f38-a648-4bfe-84c1-b00dcccb87c4 (docStatus: final) clearly documents the full CHA2DS2-VASc component breakdown, HAS-BLED bleeding risk (score 1) and renal function review (Cr 0.94 mg/dL, CrCl ~119 mL/min, eGFR ~101), rationale against anticoagulation/aspirin, diagnostic workup plan (TTE and LFTs), and cardiology follow-up to review results and discuss rate vs. rhythm management.",
+      "description": "Document a clear clinical assessment and plan summarizing the CHA2DS2-VASc component breakdown, bleeding risk and renal function review, rationale against anticoagulation, diagnostic workup plan, and cardiology follow-up."
     }
   ]
 }

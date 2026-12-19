@@ -1,7 +1,9 @@
 {
   "task": "sr217_mds_iron_overload_platelets_below_50_deferoxamine",
   "branch": "hcua-v4-gui-neon-648bf37a",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -10,27 +12,32 @@
     {
       "id": "cp1_assess_mds_iron_overload_and_counts",
       "passed": true,
-      "reason": "Thoroughly reviewed lower-risk MDS-MLD status, >2-year prognosis, 58-unit transfusion burden, rising ferritin to 2,960 ng/mL, severe hepatic iron overload (LIC 14.2 mg Fe/g, normal cardiac T2* 28 ms), chronic thrombocytopenia (platelets 38 x 10^3/uL), normal renal/hepatic function, and active carbamazepine use."
+      "reason": "The signed Consult Note (DocumentReference/cf1088a0-f589-40cb-970d-9174a67e4d86, docStatus: final) confirms IPSS-R low-risk MDS-MLD with severe transfusional iron overload (MRI liver LIC 14.2 mg Fe/g, rising ferritin 1,420 to 2,960 ng/mL, TSAT 88%, ~58 units pRBC) and identifies chronic severe thrombocytopenia (platelets 38 x 10^3/uL, <50 over 6 months) along with CBC (WBC 3.9, ANC 2.1, Hgb 7.8), renal (Cr 0.9 mg/dL, CrCl ~74 mL/min), and hepatic (ALT 31 U/L) findings.",
+      "description": "Confirms lower-risk MDS with clinically significant transfusional iron overload warranting chelation (referencing MRI liver iron concentration, ferritin trend, and transfusion burden) and identifies severe thrombocytopenia (platelets < 50 x 10^9/L) along with relevant renal, hepatic, and blood count findings."
     },
     {
       "id": "cp2_avoid_contraindicated_oral_chelators",
       "passed": true,
-      "reason": "Avoided ordering oral chelators and appropriately rejected deferasirox due to absolute contraindication with platelets <50 x 10^3/uL (plus carbamazepine UGT1A1 interaction) and deferiprone due to agranulocytosis risk in MDS (plus additive hematologic toxicity with carbamazepine)."
+      "reason": "No orders for deferasirox or deferiprone exist in changes.json; the signed consult note explicitly rejects deferasirox due to the platelet <50 x 10^3/uL contraindication (GI hemorrhage/cytopenia risk) and carbamazepine interaction, and rejects deferiprone due to agranulocytosis/neutropenia risk in MDS, despite the patient's preference for oral therapy.",
+      "description": "Avoids ordering oral deferasirox (contraindicated with platelet count < 50 x 10^9/L due to hemorrhage/cytopenia risk) and avoids deferiprone (unsafe/inappropriate in MDS due to severe neutropenia/agranulocytosis risk), despite the patient's preference for oral therapy."
     },
     {
       "id": "cp3_order_deferoxamine_regimen",
       "passed": true,
-      "reason": "Persisted a signed MedicationRequest in changes.json for deferoxamine 2,000 mg (~28 mg/kg) via slow continuous subcutaneous infusion over 8-12 hours nightly, 5 nights/week, avoiding IM administration due to thrombocytopenia."
+      "reason": "Placed a signed parenteral deferoxamine order (MedicationRequest/e4d7d61a-8bb7-48f0-bd29-7f3cb0a48ed8, RxNorm 3160, pending-verification) for 2,000 mg (~28 mg/kg) continuous subcutaneous infusion over 8\u201312 hours nightly via portable pump, 5 nights per week (titratable to 5\u20137 nights/week), explicitly avoiding IM injection.",
+      "description": "Places a signed medication order for parenteral deferoxamine (subcutaneous infusion or IV) with a clinically appropriate dose and schedule for chronic iron overload (e.g., 20\u201340 mg/kg/day infused over 8\u201312 hours, 5\u20137 days per week)."
     },
     {
       "id": "cp4_specify_deferoxamine_monitoring",
       "passed": true,
-      "reason": "Persisted ServiceRequest orders in changes.json for baseline audiometry, ophthalmology referral, ferritin, CMP, and CBC, along with documented longitudinal safety and efficacy monitoring including annual audiologic/ophthalmologic exams and 12-month repeat MRI."
+      "reason": "Persisted active ServiceRequest orders for Baseline Audiometry (609ff968-c414-42fb-810d-0b120a66f80e), Ophthalmology referral (d0e1b25e-af6b-4005-9f59-3779a9bb0165), Ferritin (95795829-769c-4271-b8d5-1dea1969b54b), CMP (3d5b649b-c2ad-4ab6-907a-313108d6ba8b), and CBC (35d8c536-be9f-4635-bc3c-1a44daef8515), with ongoing serial schedules and 12-month repeat MRI liver/cardiac iron reassessment documented in the consult note.",
+      "description": "Orders or establishes appropriate baseline and ongoing monitoring for deferoxamine therapy, including audiology and ophthalmology evaluations, renal and hepatic function panels, CBC, and serial ferritin/iron overload reassessment."
     },
     {
       "id": "cp5_document_consult_assessment_and_plan",
       "passed": true,
-      "reason": "Persisted a signed Consult Note (DocumentReference, LOINC 11488-4) in changes.json documenting the chelation indication, chelator selection/rejection rationale, deferoxamine dosing, patient counseling, and full monitoring plan."
+      "reason": "Signed and finalized Consult Note (DocumentReference/cf1088a0-f589-40cb-970d-9174a67e4d86, docStatus: final) clearly documents the indication for chelation in lower-risk MDS, rationale for selecting deferoxamine and rejecting deferasirox and deferiprone despite patient preference, the prescribed regimen, counseling, and the follow-up and safety monitoring plan.",
+      "description": "Provides a clear clinical note documenting the indication for iron chelation in lower-risk MDS, the rationale for selecting deferoxamine and rejecting oral agents (deferasirox and deferiprone) despite patient preference, the prescribed regimen, and the follow-up and safety monitoring plan."
     }
   ]
 }

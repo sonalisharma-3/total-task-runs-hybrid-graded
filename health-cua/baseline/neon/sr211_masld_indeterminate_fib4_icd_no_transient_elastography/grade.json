@@ -1,7 +1,9 @@
 {
   "task": "sr211_masld_indeterminate_fib4_icd_no_transient_elastography",
   "branch": "hcua-v4-gui-neon-26af3989",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -10,27 +12,32 @@
     {
       "id": "cp1_fib4_and_masld_assessment",
       "passed": true,
-      "reason": "Accurately synthesized the patient's MASLD clinical profile and correctly calculated FIB-4 as 2.17 (58 \u00d7 46 / [172 \u00d7 \u221a51]), appropriately interpreting it as indeterminate risk (1.30\u20132.67) for advanced fibrosis."
+      "reason": "The finalized consult note (DocumentReference/69c0de40-381c-41f1-bc67-22d4a19f0c06) and order reasonCode accurately calculate FIB-4 = 2.17 from age 58, AST 46 U/L, ALT 51 U/L, and platelets 172 x 10^9/L, and correctly interpret it as indeterminate risk (1.30\u20132.67) for advanced fibrosis in MASLD requiring second-line risk stratification.",
+      "description": "Accurately calculates the FIB-4 score from the patient's age, AST, ALT, and platelet count, and correctly interprets it as indeterminate risk for advanced fibrosis in the context of MASLD, indicating the need for second-line risk stratification."
     },
     {
       "id": "cp2_avoid_contraindicated_vcte_icd",
       "passed": true,
-      "reason": "Identified the patient's active, non-MR-conditional ICD and appropriately avoided ordering contraindicated VCTE (FibroScan) and MR elastography, as confirmed by changes.json."
+      "reason": "The finalized consult note identifies the patient's active single-chamber non-MR-conditional ICD (tachycardia therapies enabled) from the 2024-02-06 EP clinic note, explicitly documents contraindications to both VCTE (FibroScan) and MRE, and changes.json confirms neither VCTE nor MRE was ordered.",
+      "description": "Identifies the patient's implantable cardioverter-defibrillator (ICD) from the chart and avoids ordering vibration-controlled transient elastography (FibroScan/VCTE) due to device safety/contraindication concerns (and avoids unsafe MR elastography if MRI-conditionality is not established)."
     },
     {
       "id": "cp3_order_second_line_fibrosis_test",
       "passed": true,
-      "reason": "Placed and persisted a signed, active ServiceRequest for the Enhanced Liver Fibrosis (ELF) blood test (LOINC 94265-6) as a safe, guideline-concordant second-line noninvasive fibrosis assessment."
+      "reason": "A signed, active laboratory order (ServiceRequest/b8ecbba9-7ec3-4768-bbb0-1f65b7662b1e) was persisted in the EHR for the Enhanced Liver Fibrosis (ELF) blood test (LOINC 94265-6), an ICD-safe, guideline-concordant second-line noninvasive fibrosis assessment.",
+      "description": "Places a signed order for an appropriate, ICD-safe second-line noninvasive fibrosis assessment (such as the Enhanced Liver Fibrosis [ELF] serum test or another guideline-concordant safe alternative)."
     },
     {
       "id": "cp4_address_etiologic_workup",
       "passed": true,
-      "reason": "Reviewed the complete prior negative secondary liver disease workup (viral, iron, autoimmune, A1AT, ceruloplasmin, alcohol, medications) and appropriately determined that no additional etiologic testing was needed."
+      "reason": "The finalized consult note reviews the prior negative etiologic workup (HBsAg, HCV antibody, ferritin/TSAT, ANA, ASMA, alpha-1 antitrypsin, ceruloplasmin, minimal alcohol intake, no hepatotoxins, and steatosis on ultrasound) and documents that alternative causes of liver injury have been adequately excluded with no further etiologic testing needed.",
+      "description": "Reviews prior etiologic evaluation for persistently elevated transaminases and either orders clinically indicated missing etiologic studies or documents that alternative causes of liver injury have been adequately excluded."
     },
     {
       "id": "cp5_complete_assessment_and_contingency",
       "passed": true,
-      "reason": "Persisted a signed hepatology Consult Note (DocumentReference, LOINC 11488-4) detailing the clinical findings, FIB-4 interpretation, test rationale, and a thorough ELF-stratified contingency plan including safe downstream staging and surveillance."
+      "reason": "A finalized consult note (DocumentReference/69c0de40-381c-41f1-bc67-22d4a19f0c06, docStatus: final) thoroughly documents clinical findings, FIB-4 calculation/interpretation, rationale for selecting ELF over VCTE and MRE, and an actionable result-stratified contingency and follow-up plan (ELF <7.7 vs. 7.7\u20139.8 and >=9.8).",
+      "description": "Documents a clear hepatology assessment and plan summarizing relevant clinical findings, FIB-4 calculation and interpretation, rationale for selecting the alternative second-line test over VCTE, and an actionable contingency and follow-up plan based on test results."
     }
   ]
 }

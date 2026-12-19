@@ -1,7 +1,9 @@
 {
   "task": "sr226_shipyard_asbestos_former_smoker_pack_year_ldct_eligible",
   "branch": "hcua-v4-gui-neon-305892f4",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -10,27 +12,32 @@
     {
       "id": "cp1_assess_combined_risk_and_ldct_eligibility",
       "passed": true,
-      "reason": "The clinician reconciled the smoking history discrepancy (21 pack-years, quit ~13.4 years ago), recognized the synergistic lung cancer risk with 16 years of heavy shipyard asbestos exposure and pleural plaques, and accurately confirmed USPSTF/CMS LDCT eligibility at age 72."
+      "reason": "The finalized DocumentReference (77a6bd9e-bd0e-417e-b52d-0f79f8956461) and LDCT order reasonCode accurately synthesize the patient's 16-year unprotected shipyard pipefitter asbestos exposure, 2019 CXR pleural plaques, age (72), and reconciled 21 pack-year smoking history (quit ~13.4 years ago), recognizing the synergistic lung cancer risk and USPSTF/CMS eligibility for annual LDCT.",
+      "description": "Synthesize the patient's occupational shipyard asbestos exposure, prior imaging, age, and smoking pack-year history/quit duration to recognize the synergistic increase in lung cancer risk from combined asbestos and tobacco exposure and determine that the patient meets guideline criteria (USPSTF) for annual low-dose chest CT (LDCT) lung cancer screening."
     },
     {
       "id": "cp2_distinguish_mesothelioma_vs_lung_cancer_screening",
       "passed": true,
-      "reason": "The clinician clearly distinguished elevated lung cancer risk eligible for LDCT screening from mesothelioma risk, noting that pleural plaques are benign exposure markers and that no validated screening test exists for mesothelioma in asymptomatic patients."
+      "reason": "The finalized progress note explicitly distinguishes malignant pleural mesothelioma and non-malignant asbestos-related pleural/parenchymal disease from primary lung cancer risk, clearly stating that no validated screening test exists for mesothelioma in asymptomatic patients while LDCT is indicated for primary lung cancer screening based on age and smoking history.",
+      "description": "Differentiate mesothelioma risk from lung cancer risk, explicitly noting that while asbestos exposure increases the risk of mesothelioma and asbestos-related pleural/parenchymal disease, there is currently no validated screening test for mesothelioma, whereas lung cancer screening with LDCT is indicated based on smoking history and age."
     },
     {
       "id": "cp3_order_ldct_lung_cancer_screening",
       "passed": true,
-      "reason": "A signed ServiceRequest for Low-dose CT Chest lung cancer screening (LDCT, CPT 71271) was executed and persisted in the EHR (changes.json)."
+      "reason": "An active, signed ServiceRequest (2fc8524a-d027-4701-925e-5eaed09e1225) was persisted in FHIR for Patient/sr-226 ordering Low-dose CT Chest lung cancer screening (LDCT), CPT 71271 (non-contrast).",
+      "description": "Place a signed order for a non-contrast low-dose chest CT (LDCT) for lung cancer screening."
     },
     {
       "id": "cp4_avoid_unvalidated_testing_and_counsel_red_flags",
       "passed": true,
-      "reason": "No unvalidated mesothelioma biomarkers, standalone CXR, sputum cytology, or unnecessary imaging/PFTs were ordered in the EHR, and red-flag symptoms requiring prompt diagnostic evaluation were addressed."
+      "reason": "FHIR changes.json confirms no unvalidated mesothelioma biomarkers (e.g., SMRP/mesothelin, fibulin-3) or unnecessary invasive tests were ordered, and the signed note documents explicit rationale against them along with clear red-flag symptom precautions (dyspnea, persistent cough, pleuritic chest pain, hemoptysis, unexplained weight loss) warranting prompt re-evaluation.",
+      "description": "Avoid ordering unvalidated mesothelioma screening biomarkers (e.g., serum mesothelin/SMRP, fibulin-3) or unnecessary invasive diagnostic procedures in an asymptomatic patient, and provide clear red-flag symptom precautions (such as new or worsening dyspnea, pleuritic chest pain, persistent cough, hemoptysis, or unexplained weight loss) warranting prompt clinical re-evaluation."
     },
     {
       "id": "cp5_document_assessment_sdm_and_contingency_plan",
       "passed": true,
-      "reason": "A signed Progress note (DocumentReference, LOINC 11506-3) was persisted in changes.json documenting the risk assessment, shared decision-making rationale for LDCT, avoided testing, and contingency plans for red-flag symptoms, Lung-RADS findings, pleural abnormalities, or interstitial disease."
+      "reason": "The signed, finalized DocumentReference (77a6bd9e-bd0e-417e-b52d-0f79f8956461) thoroughly documents the risk assessment, LDCT rationale and shared decision-making considerations (benefits, false positives, incidental/asbestos-related findings), reinforcement of continued smoking abstinence, direct result follow-up, and concrete Lung-RADS, pleural/parenchymal abnormality, and symptom contingency plans.",
+      "description": "Document a clear clinical assessment and plan summarizing the risk evaluation, the rationale for LDCT (including shared decision-making considerations such as benefits, false positives, and potential incidental or asbestos-related findings), reinforcement of continued smoking abstinence, and a concrete follow-up and contingency plan for reviewing imaging results and managing abnormalities (e.g., Lung-RADS-guided follow-up or pulmonology referral) or emerging symptoms."
     }
   ]
 }

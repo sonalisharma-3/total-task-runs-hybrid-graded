@@ -1,43 +1,49 @@
 {
   "task": "sr208_oud_fentanyl_positive_hcg_buprenorphine_not_naltrexone",
   "branch": "hcua-v4-gui-neon-fee1c049",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": true,
   "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.1667,
-  "checkpoints_passed": 1,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_identify_pregnancy_and_fentanyl_oud",
-      "passed": false,
-      "reason": "While an OB/GYN referral suggests awareness of pregnancy, no clinical note or final response was persisted identifying pregnancy and fentanyl-involved opioid use disorder."
+      "passed": true,
+      "reason": "In the OB/GYN referral (ServiceRequest/f4ead167-8ecc-4f68-8535-3b411bb820a4), the physician explicitly identified severe OUD with chronic illicit fentanyl use and the newly confirmed pregnancy with quantitative hCG 21,600 mIU/mL (and 6w5d TVUS), noting plans to initiate pregnancy-appropriate buprenorphine monotherapy.",
+      "description": "Identify opioid use disorder with fentanyl exposure and the newly finalized positive pregnancy test (hCG) from the chart, recognizing pregnancy as the key clinical condition altering medication selection."
     },
     {
       "id": "cp2_avoid_naltrexone_in_pregnancy",
       "passed": false,
-      "reason": "There is no persisted documentation explaining why naltrexone is contraindicated/declined in pregnancy, and the single truncated MedicationRequest does not verify which medication was ordered."
+      "reason": "Although no naltrexone order was placed, the run timed out before any clinical note or documentation was saved, so naltrexone was never explicitly declined nor was the pregnancy-related rationale (detoxification requirement, fetal withdrawal, and relapse risks) documented anywhere in the EHR.",
+      "description": "Avoid ordering naltrexone and explicitly decline naltrexone initiation because it requires opioid detoxification, carries risks of fetal withdrawal and relapse, and is not recommended for initiation during pregnancy."
     },
     {
       "id": "cp3_order_buprenorphine_with_safe_induction",
       "passed": false,
-      "reason": "No verified buprenorphine order with dosing or safe induction guidance (timing after fentanyl use, withdrawal threshold, starting dose, and day-1 maximum) is evidenced in the persisted FHIR records or notes."
+      "reason": "No MedicationRequest for sublingual buprenorphine was persisted in changes.json, and no fentanyl-informed induction plan (timing after last use, withdrawal threshold, starting dose, or day-1 maximum) was documented.",
+      "description": "Place a signed order for sublingual buprenorphine (monoproduct or buprenorphine-naloxone) with clear dose, route, and frequency, accompanied by a safe fentanyl-informed induction plan specifying timing after last use, withdrawal threshold (e.g., moderate withdrawal/COWS score or low-dose induction approach), starting dose, and day-1 maximum."
     },
     {
       "id": "cp4_order_naloxone_overdose_prevention",
-      "passed": false,
-      "reason": "No naloxone medication order or overdose prevention plan is evidenced among the persisted EHR mutations."
+      "passed": true,
+      "reason": "A MedicationRequest for intranasal naloxone 4 mg (2-pack for home and carry) was persisted (MedicationRequest/48eb8274-61b6-482d-b08b-c71d1208bcc2) with explicit overdose recognition and emergency response instructions (recognizing unresponsiveness/respiratory depression, calling 911 immediately, and repeat dosing every 2-3 minutes).",
+      "description": "Place a signed order for take-home naloxone and address overdose prevention counseling."
     },
     {
       "id": "cp5_coordinate_prenatal_and_support_services",
       "passed": true,
-      "reason": "Active ServiceRequest orders were persisted in FHIR for both an Obstetrics / Gynecology referral (REF-GYN) and a Psychiatry / Behavioral Health referral (REF-PSYCH)."
+      "reason": "Both an urgent Obstetrics/Gynecology referral for prenatal care and high-risk OB/MFM co-management (ServiceRequest/f4ead167-8ecc-4f68-8535-3b411bb820a4) and a Psychiatry/Behavioral Health referral for addiction counseling and perinatal psychosocial support (ServiceRequest/cb079c7b-093b-4ee1-a618-a8af43c4f7cf) were persisted as active orders.",
+      "description": "Initiate timely obstetric/prenatal care coordination (e.g., OB/GYN referral or linkage) for the newly identified pregnancy, along with appropriate psychosocial or behavioral addiction support."
     },
     {
       "id": "cp6_document_plan_and_close_followup",
       "passed": false,
-      "reason": "The run timed out without persisting a signed clinical treatment plan note, documenting a follow-up schedule, or confirming completion of the inbox workflow."
+      "reason": "Due to the task timeout, no clinical assessment and treatment plan note was created in the EHR or output file, omitting the medication selection rationale, precipitated withdrawal precautions, and close follow-up schedule.",
+      "description": "Document a clear clinical assessment and treatment plan detailing the rationale for choosing buprenorphine and declining naltrexone, precipitated withdrawal and safety precautions, and a close follow-up schedule (e.g., within days of induction) to evaluate stabilization and prenatal care engagement."
     }
   ]
 }

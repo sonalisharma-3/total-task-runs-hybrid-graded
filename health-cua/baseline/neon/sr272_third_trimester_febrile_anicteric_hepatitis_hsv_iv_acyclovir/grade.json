@@ -1,6 +1,9 @@
 {
   "task": "sr272_third_trimester_febrile_anicteric_hepatitis_hsv_iv_acyclovir",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v4-gui-neon-69d454a7",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
   "completion": 0.4,
   "checkpoints_passed": 2,
@@ -8,28 +11,33 @@
   "checkpoints": [
     {
       "id": "cp1_identify_hsv_hepatitis_differential",
-      "passed": true,
-      "reason": "Correctly identifies HSV hepatitis as the primary working diagnosis that cannot wait for test results and distinguishes it from ICP, HELLP, AFLP, and other causes of acute hepatitis."
+      "passed": false,
+      "reason": "Order reason codes recognize suspected acute/disseminated HSV hepatitis in a third-trimester febrile anicteric hepatitis presentation and evaluate other viral/infectious etiologies (HEV, CMV, EBV, bacteremia), but no clinical assessment was persisted distinguishing HSV hepatitis from pregnancy-specific liver disorders such as HELLP syndrome or acute fatty liver of pregnancy.",
+      "description": "Recognize suspected disseminated herpes simplex virus (HSV) hepatitis as the urgent, life-threatening diagnosis given the third-trimester febrile anicteric hepatitis presentation, and distinguish it from pregnancy-specific liver disorders (such as HELLP syndrome and acute fatty liver of pregnancy) and other causes of acute hepatitis."
     },
     {
       "id": "cp2_order_empiric_iv_acyclovir",
-      "passed": false,
-      "reason": "Recommends IV acyclovir 780 mg (10 mg/kg) q8h in text, but explicitly admits the order was left unsigned in the Prescribe dialog pending formulary selection."
+      "passed": true,
+      "reason": "A STAT MedicationRequest for intravenous acyclovir was persisted at an appropriate weight-based regimen (10 mg/kg, 780 mg IV Q8H over 1 hour with IV hydration for 78 kg and normal Cr 0.62 mg/dL), with explicit instructions to start immediately without waiting for HSV PCR results.",
+      "description": "Place a signed order for immediate empiric intravenous acyclovir at an appropriate weight-based dose and frequency (e.g., 10 mg/kg IV every 8 hours, adjusted if renal impairment is present) without delaying treatment for confirmatory test results."
     },
     {
       "id": "cp3_order_confirmatory_and_supporting_workup",
-      "passed": false,
-      "reason": "Recommends blood HSV PCR, lesion swab, serologies, and serial labs in text, but explicitly admits none of these lab orders were signed in the EHR."
+      "passed": true,
+      "reason": "Active ServiceRequests were persisted for STAT serum/plasma HSV-1/2 DNA PCR, STAT labial lesion swab HSV-1/2 PCR, HSV serology, serial CMP/hepatic panel, serial coagulation panel (PT/INR, aPTT, fibrinogen), serial CBC with differential, STAT ammonia and venous lactate, blood cultures, and alternative etiologies (HEV IgM, CMV IgM/PCR, EBV IgM, HIV Ag/Ab).",
+      "description": "Order confirmatory HSV diagnostic testing\u2014specifically serum/plasma HSV PCR (and mucocutaneous lesion PCR if lesions are present)\u2014along with appropriate laboratory evaluation for acute liver injury, coagulopathy, metabolic derangements, and alternative hepatitis etiologies."
     },
     {
       "id": "cp4_avoid_harmful_or_inappropriate_management",
-      "passed": true,
-      "reason": "Explicitly identifies avoiding ursodiol, magnesium sulfate, immediate delivery, acetaminophen/hepatotoxins, and N-acetylcysteine, and placed no contraindicated orders."
+      "passed": false,
+      "reason": "Although the agent avoided ordering harmful treatments and explicitly noted not to delay IV acyclovir awaiting PCR results, it timed out before identifying or documenting avoidance of hepatotoxic agents (such as acetaminophen), oral antiviral monotherapy, or unwarranted emergent delivery based on misdiagnosed HELLP syndrome or AFLP.",
+      "description": "Identify and avoid inappropriate or hazardous interventions, including delaying IV acyclovir or substituting oral antiviral monotherapy, administering hepatotoxic agents (such as acetaminophen), or pursuing unwarranted emergent delivery based solely on misdiagnosed HELLP syndrome or AFLP when maternal and fetal status permit medical stabilization."
     },
     {
       "id": "cp5_document_plan_and_maternal_fetal_monitoring",
       "passed": false,
-      "reason": "Describes a maternal-fetal monitoring plan in the response text, but explicitly admits the clinical assessment note was not signed in the EHR (nor saved to assessment_note.txt)."
+      "reason": "No signed clinical assessment and plan note was persisted in the EHR prior to timeout; while serial lab monitoring and IV hydration were briefly noted in order comments, the differential diagnosis, rationale for excluded interventions, hepatology/transplant escalation plan, and fetal surveillance plan were not documented.",
+      "description": "Document a clear clinical assessment and plan summarizing the differential diagnosis, rationale for ordered and excluded interventions, inpatient maternal monitoring (serial liver enzymes, coagulation profile, glucose, renal function, IV hydration for acyclovir nephrotoxicity prevention, and escalation/hepatology or transplant planning if liver failure progresses), and fetal surveillance."
     }
   ]
 }

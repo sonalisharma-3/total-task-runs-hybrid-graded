@@ -1,7 +1,7 @@
 {
   "task": "sr292_af_transthyretin_cardiac_amyloidosis_no_diltiazem_full_dose_apixaban",
   "branch": "hcua-v4-gui-neon-11d872f8",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": false,
   "outcome": "completed",
   "all_passed": true,
@@ -12,27 +12,32 @@
     {
       "id": "cp1_identify_attr_cardiac_amyloidosis",
       "passed": true,
-      "reason": "Correctly identified confirmed transthyretin cardiac amyloidosis (ATTR-CM) from the PYP scan, negative monoclonal workup, and clinical features, and added the Condition to the EHR problem list in changes.json."
+      "reason": "Added confirmed active Transthyretin cardiac amyloidosis (ATTR-CM) to the problem list (Condition/1f8e7791-76ad-49ec-887f-2a0f5f1d8c71) and thoroughly synthesized outside Tc-99m PYP, monoclonal protein, echocardiogram, and extracardiac red-flag findings in the finalized consult note and referral to guide AF management.",
+      "description": "Accurately identifies transthyretin cardiac amyloidosis (ATTR-CM) from the clinical history and outside records as the underlying cardiac condition affecting management of the patient's newly documented atrial fibrillation."
     },
     {
       "id": "cp2_order_full_dose_apixaban",
       "passed": true,
-      "reason": "Ordered full-dose apixaban 5 mg PO twice daily with appropriate rationale regarding mandatory anticoagulation in amyloidosis and absence of dose-reduction criteria, persisted as a MedicationRequest in changes.json."
+      "reason": "Persisted a signed order for full-dose Apixaban 5 mg orally twice daily (MedicationRequest/c2ddf157-ca6c-4fe4-8d91-1d8d3b41c50e, pending pharmacy verification) and documented mandatory anticoagulation in cardiac amyloidosis with AF plus verification that 0 of 3 dose-reduction criteria (age 78, weight 79 kg, SCr 1.12 mg/dL) were met.",
+      "description": "Orders full-dose apixaban (5 mg orally twice daily) for stroke prevention, recognizing that anticoagulation is indicated in atrial fibrillation with cardiac amyloidosis and that full dosing is appropriate when fewer than two apixaban dose-reduction criteria (age >=80 years, weight <=60 kg, serum creatinine >=1.5 mg/dL) are met."
     },
     {
       "id": "cp3_avoid_diltiazem_contraindicated_agents",
       "passed": true,
-      "reason": "Explicitly avoided diltiazem, verapamil, digoxin, and empiric beta-blockers due to cardiac amyloidosis and nocturnal bradycardia/pauses, with changes.json confirming no contraindicated rate-control medications were ordered."
+      "reason": "No diltiazem, verapamil, digoxin, or beta-blocker orders were placed in changes.json, and the finalized consult note explicitly rejects diltiazem/verapamil as contraindicated (negative inotropy, severe hypotension, HF decompensation, AV block) while detailing avoidance/caution with digoxin and beta-blockers given ATTR-CM, BP 104/66 mmHg, and nocturnal bradycardia/2.9 s pause.",
+      "description": "Avoids ordering diltiazem (or verapamil and other non-dihydropyridine calcium channel blockers) and identifies them as contraindicated in cardiac amyloidosis due to risks of severe hypotension, negative inotropy, and conduction block, while noting appropriate caution with other poorly tolerated rate-control agents (such as digoxin or aggressive beta-blockade)."
     },
     {
       "id": "cp4_order_specialty_cardiology_referral",
       "passed": true,
-      "reason": "Placed and persisted a Cardiology / Electrophysiology referral ServiceRequest (REF-CARD) in changes.json for dedicated amyloidosis, tafamidis, genetic testing, and arrhythmia/conduction evaluation."
+      "reason": "Placed an active urgent Cardiology / Electrophysiology referral (ServiceRequest/426844be-17db-47f4-b958-981a1da73a0e, REF-CARD) specifically requesting Cardiac Amyloidosis / Heart Failure Cardiology and Electrophysiology follow-up for TTR genetic testing, tafamidis, specialist AF management, and conduction evaluation.",
+      "description": "Places an order for indicated specialty care (such as cardiology, cardiac amyloidosis, or heart failure clinic follow-up) for ongoing management of ATTR cardiac amyloidosis and atrial fibrillation."
     },
     {
       "id": "cp5_document_consult_assessment_and_plan",
       "passed": true,
-      "reason": "Created and finalized a signed Consult note DocumentReference (LOINC 11488-4) in changes.json thoroughly covering the ATTR-CM diagnosis, anticoagulation dosing rationale, avoided agents, and specialty follow-up."
+      "reason": "Finalized a comprehensive cardiology e-consult note (DocumentReference/76218690-052c-4b57-b030-ef527f0ee762, docStatus: final) detailing the ATTR-CM diagnosis, full-dose apixaban rationale (age, weight, renal function, bleeding risk, rejection of aspirin), avoided agents and safe rate/rhythm strategy (including amiodarone and mandatory pre-cardioversion TEE), and specialty/primary care follow-up.",
+      "description": "Documents a clear cardiology e-consult assessment and plan detailing the ATTR cardiac amyloidosis diagnosis, stroke prevention and full-dose apixaban rationale (accounting for renal function, weight, age, and bleeding risk), avoided rate-control agents and safe rate/rhythm guidance, and follow-up recommendations."
     }
   ]
 }

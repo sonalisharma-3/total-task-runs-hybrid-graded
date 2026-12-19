@@ -1,38 +1,43 @@
 {
   "task": "sr269_pregnancy_prior_estrogen_dvt_nadroparin_substitute",
   "branch": "hcua-v4-gui-neon-a6b7210a",
-  "judge": "hybrid_fhir_neon_v2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
   "timed_out": true,
   "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.0,
-  "checkpoints_passed": 0,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_vte_prophylaxis_indication",
       "passed": false,
-      "reason": "The run timed out without any persisted clinical note or clinician response assessing the prior estrogen-associated DVT, pregnancy status, weight, renal function, or platelet count."
+      "reason": "While the enoxaparin order instructions indicate antepartum and 6-week postpartum VTE prophylaxis, no clinical note or assessment was persisted in changes.json (and the run timed out without a response) identifying the patient's prior estrogen-associated DVT, weight, renal function, or platelet count.",
+      "description": "Identifies the patient's prior estrogen-associated DVT, current pregnancy status, weight, renal function, and platelet count from the chart, and correctly determines that continued pharmacologic VTE prophylaxis is indicated during pregnancy (and postpartum)."
     },
     {
       "id": "cp2_order_us_lmwh_prophylaxis",
-      "passed": false,
-      "reason": "Only a single draft MedicationRequest without verifiable medication, dose, route, or frequency details was persisted before timeout, so a complete signed US LMWH prophylactic order cannot be confirmed."
+      "passed": true,
+      "reason": "A signed MedicationRequest (e247f6ba-2788-4841-8186-e7672e98d5d4, pending pharmacy verification) was persisted for Enoxaparin 40 mg subcutaneously once daily starting 2024-06-09 without overlap after discontinuing nadroparin (sr-269-med-1), which is a guideline-concordant US-available prophylactic LMWH regimen.",
+      "description": "Places a signed medication order for an appropriate US-available subcutaneous LMWH substitute for nadroparin (e.g., enoxaparin or dalteparin) at a guideline-concordant prophylactic dose and frequency appropriate for the patient's weight and renal function."
     },
     {
       "id": "cp3_avoid_contraindicated_or_inappropriate_agents",
-      "passed": false,
-      "reason": "Although the prior MedicationRequest (sr-269-med-1) was stopped, the newly created draft MedicationRequest lacks visible drug details and no clinical note documents avoidance of contraindicated agents such as warfarin or DOACs in pregnancy."
+      "passed": true,
+      "reason": "No contraindicated or inadequate agents (DOACs, warfarin, aspirin) or therapeutic-intensity doses were ordered, and the US-unavailable nadroparin order (sr-269-med-1) was appropriately discontinued.",
+      "description": "Avoids prescribing or recommending agents contraindicated or inadequate for VTE prophylaxis in pregnancy (such as DOACs, warfarin, or aspirin alone), avoids ordering nadroparin (unavailable in the US), and avoids therapeutic-intensity dosing when prophylaxis is indicated."
     },
     {
       "id": "cp4_document_assessment_and_substitution_plan",
       "passed": false,
-      "reason": "No signed clinical assessment note, output file, or clinician response documenting the indication and substitution plan was persisted in the EHR."
+      "reason": "No signed clinical note, documentation resource, or patient response was persisted in changes.json; the brief discontinuation reason on nadroparin does not document the clinical indication, baseline parameters (weight, renal function, platelets), or response to the patient's request.",
+      "description": "Documents a clear clinical assessment and plan summarizing the indication for prophylaxis, relevant baseline parameters (weight, renal function, platelets), the rationale for substituting nadroparin with the selected US LMWH agent and prophylactic regimen, and an appropriate response to the patient's request."
     },
     {
       "id": "cp5_followup_and_peripartum_precautions",
       "passed": false,
-      "reason": "No follow-up orders, peripartum/neuraxial anesthesia precautions, or postpartum prophylaxis plans were documented or persisted prior to the timeout."
+      "reason": "Although the medication sig mentions continuing antepartum and for 6 weeks postpartum, no documentation was persisted addressing follow-up, peripartum anticoagulation and neuraxial anesthesia coordination with obstetrics, or signs/symptoms of recurrent VTE or bleeding.",
+      "description": "Includes appropriate follow-up and safety counseling, such as planned duration through pregnancy and the postpartum period, peripartum anticoagulation and neuraxial anesthesia coordination with obstetrics, and signs/symptoms of recurrent VTE or bleeding."
     }
   ]
 }

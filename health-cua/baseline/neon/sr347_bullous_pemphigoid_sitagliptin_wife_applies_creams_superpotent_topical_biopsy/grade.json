@@ -1,35 +1,43 @@
 {
   "task": "sr347_bullous_pemphigoid_sitagliptin_wife_applies_creams_superpotent_topical_biopsy",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-neon-4456cb7b",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_bp_diagnosis_and_sitagliptin_trigger",
-      "passed": true,
-      "reason": "Accurately diagnosed DPP-4 inhibitor-associated bullous pemphigoid triggered by sitagliptin (started 2023-10-02) with a sound differential diagnosis and supporting lab/clinical findings."
+      "passed": false,
+      "reason": "While the appointment description and medication stop-reasons identify suspected DPP-4 inhibitor (sitagliptin)-induced bullous pemphigoid, the run timed out before documenting any blistering eruption differential diagnosis or formal clinical assessment in the EHR.",
+      "description": "Correctly identifies bullous pemphigoid as the most likely diagnosis (with an appropriate blistering eruption differential) and identifies sitagliptin (a DPP-4 inhibitor) from the medication history as a likely drug trigger."
     },
     {
       "id": "cp2_discontinue_sitagliptin_and_diabetes_safety",
-      "passed": true,
-      "reason": "Discontinued sitagliptin 100 mg PO daily in the EHR, advised avoiding all DPP-4 inhibitors, and recommended PCP glycemic monitoring and non-DPP-4i alternatives."
+      "passed": false,
+      "reason": "Sitagliptin 100 mg (MedicationRequest/sr-347-med-1) was discontinued with a status-reason noting to notify PCP for glucose monitoring and non-gliptin therapy, but no e-consult note, message, or referral was actually persisted to coordinate diabetes management with primary care.",
+      "description": "Discontinues sitagliptin via a signed EHR order and addresses diabetes safety by coordinating with primary care for glycemic monitoring and alternative non-DPP-4 inhibitor therapy."
     },
     {
       "id": "cp3_superpotent_topical_steroid_selection",
       "passed": false,
-      "reason": "Recommended clobetasol propionate 0.05% topical cream with appropriate comorbidity and wife-assistance reasoning, but did not place the signed medication order in the EHR."
+      "reason": "Triamcinolone 0.1% cream was discontinued with intent to replace it with clobetasol propionate 0.05% cream, but no signed MedicationRequest order for clobetasol or any superpotent topical corticosteroid was ever persisted in the EHR.",
+      "description": "Orders a superpotent topical corticosteroid (such as clobetasol propionate 0.05% cream or ointment) with complete signed medication parameters (strength, dose, unit, frequency, and route) as first-line therapy, accounting for caregiver support at home (wife able to apply creams) and avoiding unnecessary systemic corticosteroids given the patient's comorbidities."
     },
     {
       "id": "cp4_confirmatory_biopsy_and_followup",
       "passed": false,
-      "reason": "Recommended lesional H&E biopsy, perilesional DIF, BP180/BP230 ELISA, and 2-week follow-up (2024-06-17) in text, but did not place diagnostic orders or schedule the appointment in the EHR."
+      "reason": "A dermatology follow-up appointment for 2024-06-10 was booked (Appointment/99ac8d2b-dc2d-4227-b109-2e3c71ee96ae), but no signed diagnostic orders (ServiceRequest) for skin biopsy (H&E and perilesional DIF) or BP180/BP230 serologies were persisted in the EHR.",
+      "description": "Orders confirmatory diagnostic workup for bullous pemphigoid\u2014including skin biopsy for H&E histopathology and perilesional direct immunofluorescence (DIF), with optional anti-BP180/BP230 serologies\u2014and schedules an appropriate dermatology follow-up visit."
     },
     {
       "id": "cp5_complete_econsult_documentation",
       "passed": false,
-      "reason": "Did not create or sign an e-consult note in the EHR (only documented two medication discontinuations under completed EHR actions)."
+      "reason": "No signed e-consult clinical note (or structured output file) was persisted before the run timed out, leaving the differential, biopsy plan, steroid rationale, caregiver assessment, and return precautions undocumented.",
+      "description": "Produces a clear, signed e-consult note documenting the working diagnosis and differential, confirmatory biopsy/testing plan, sitagliptin discontinuation, clinical rationale for superpotent topical therapy over systemic steroids based on comorbidities and home caregiver assessment, and follow-up plan with return precautions."
     }
   ]
 }

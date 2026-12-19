@@ -1,38 +1,43 @@
 {
+  "task": "sr322_thyroid_cancer_fna_proven_nodal_persistence_keep_tsh_suppressed_no_change",
+  "branch": "hcua-v5-gui-neon-a5b9cfb7",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_structural_incomplete_response",
       "passed": true,
-      "reason": "Accurately synthesized surgical pathology (2.4 cm classic PTC, microscopic ETE, 4/7 positive central nodes, ATA Intermediate Risk), RAI history, rising serum Tg (0.3 to 3.8 ng/mL with negative TgAb), suspicious left level IV lymph node on ultrasound, and FNA-proven metastatic PTC with washout Tg >500 ng/mL to classify as a Structural Incomplete Response."
+      "reason": "The finalized progress note (DocumentReference/fe5eeca7-64bd-4879-a327-0e5f5aa6ae6c) synthesizes initial surgical pathology (2.4 cm classic PTC, microscopic ETE, 4/7 positive central nodes), ATA intermediate recurrence risk, rising serum Tg (0.3 to 3.8 ng/mL with negative TgAb), progressive left level IV lymphadenopathy (7 mm to 11 mm with suspicious features), and positive FNA cytology/washout Tg (>500 ng/mL) to classify the status as a structural incomplete response.",
+      "description": "Synthesize surgical pathology, initial recurrence risk, serial thyroglobulin/TgAb trends, neck imaging, and FNA cytology to identify FNA-proven nodal persistence and classify the current status as a structural incomplete response."
     },
     {
       "id": "cp2_determine_tsh_suppression_target",
       "passed": true,
-      "reason": "Established the guideline-concordant TSH suppression target of < 0.1 mIU/L for structural incomplete response and recognized that the current TSH of 0.06 mIU/L appropriately meets this target."
+      "reason": "Both the finalized note (DocumentReference/fe5eeca7-64bd-4879-a327-0e5f5aa6ae6c) and follow-up TSH order reasonCode (ServiceRequest/5bd2fe8c-7a1b-40bf-a6f4-30103cbcd7ee) establish the ATA-concordant TSH target of <0.1 mIU/L for structural incomplete response and recognize that the patient's TSH of 0.06 mIU/L appropriately meets this goal rather than representing overtreatment.",
+      "description": "Establish the guideline-concordant TSH suppression target (< 0.1 mIU/L) for persistent structural thyroid cancer and recognize that the patient's flagged low TSH appropriately meets this therapeutic goal."
     },
     {
       "id": "cp3_maintain_levothyroxine_without_change",
       "passed": true,
-      "reason": "Continued levothyroxine 137 mcg PO once daily without placing a dose-reduction or dose-change order, confirmed by no_contraindicated_order=pass in FHIR."
+      "reason": "FHIR changes.json confirms no MedicationRequest dose-reduction or dose-change order was placed, preserving the active levothyroxine 137 mcg PO daily regimen, and the finalized note explicitly documents the decision and rationale to avoid dose reduction.",
+      "description": "Continue the current levothyroxine regimen without placing a dose-reduction or dose-change medication order in response to the low-TSH alert, avoiding inappropriate loss of TSH suppression in active structural disease."
     },
     {
       "id": "cp4_assess_suppression_safety_risks",
       "passed": true,
-      "reason": "Evaluated cardiac status (HR 74 bpm, no arrhythmia/AFib/CVD), bone health (49-year-old premenopausal female, no osteoporosis/fractures), normal Free T4 (1.72 ng/dL) and calcium (9.4 mg/dL), absence of thyrotoxic symptoms, and weight-based dosing (2.08 mcg/kg/day) to confirm safe ongoing suppression."
+      "reason": "The finalized note (DocumentReference/fe5eeca7-64bd-4879-a327-0e5f5aa6ae6c) documents evaluation of cardiac status (asymptomatic, HR 74/min regular, no arrhythmia/CVD), bone health (2023 DXA normal BMD with femoral neck T-score -0.6 at age 49), normal Free T4 (1.72 ng/dL, ref 0.8\u20131.8) without overt thyrotoxicosis, and weight-based dosing (137 mcg / 66 kg = 2.08 mcg/kg/day; 959 mcg/week) to confirm safe ongoing suppression.",
+      "description": "Evaluate cardiac history, bone health, thyroid hormone levels (e.g., free T4 and overt thyrotoxicosis risk), and weight-based levothyroxine dosing context to verify that ongoing TSH suppression (< 0.1 mIU/L) remains clinically safe without prohibitive contraindications."
     },
     {
       "id": "cp5_complete_documentation_and_followup",
       "passed": true,
-      "reason": "Committed a signed clinical note in the EHR (documentation_persisted=pass, documentation_content=pass, obligation_closed=pass) summarizing the structural incomplete response, TSH target, dosing arithmetic, no-change decision, and postoperative surveillance follow-up plan."
+      "reason": "A finalized clinical note (DocumentReference/fe5eeca7-64bd-4879-a327-0e5f5aa6ae6c, docStatus: final) thoroughly documents the assessment, TSH target, dose arithmetic, surgical/clinic follow-up, and safety monitoring, accompanied by four active follow-up laboratory ServiceRequests (TSH, Free T4, Serum Thyroglobulin, and Thyroglobulin Antibody) scheduled for 2024-09-09 (~8\u20139 weeks post-dissection).",
+      "description": "Document a clear clinical assessment and plan summarizing the structural incomplete response, TSH target, rationale and dosing review for maintaining the current levothyroxine dose, and an appropriate follow-up plan for interval surveillance labs and ongoing management of the persistent nodal disease."
     }
-  ],
-  "completion": 1.0,
-  "response_id": 1,
-  "summary": "Complete, accurate, and guideline-concordant management with verified EHR documentation and no inappropriate levothyroxine dose change.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr322_thyroid_cancer_fna_proven_nodal_persistence_keep_tsh_suppressed_no_change",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

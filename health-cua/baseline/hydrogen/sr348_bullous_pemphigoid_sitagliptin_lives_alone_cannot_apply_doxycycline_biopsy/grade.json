@@ -1,35 +1,43 @@
 {
   "task": "sr348_bullous_pemphigoid_sitagliptin_lives_alone_cannot_apply_doxycycline_biopsy",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "branch": "hcua-v5-gui-hydrogen-8150cd01",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_bp_diagnosis_and_sitagliptin_trigger",
       "passed": true,
-      "reason": "Correctly identifies DPP-4 inhibitor (sitagliptin)-associated bullous pemphigoid as the most likely diagnosis."
+      "reason": "The signed e-consult note (DocumentReference/4c714ecb-757b-4b15-9320-f7d4d2c4ae8d) and MedicationRequest/sr-348-med-1 discontinuation reason accurately identify bullous pemphigoid as the most likely diagnosis with a comprehensive blistering differential (pemphigus vulgaris, EBA, linear IgA bullous dermatosis, bullous drug eruption/SJS/TEN, bullous impetigo) and recognize sitagliptin (DPP-4 inhibitor started 2023-10-01) as the probable trigger.",
+      "description": "Accurately identifies bullous pemphigoid as the most likely diagnosis (with an appropriate blistering differential) and recognizes sitagliptin (a DPP-4 inhibitor) from the medication timeline as a probable contributing trigger."
     },
     {
       "id": "cp2_confirmatory_biopsy_orders",
-      "passed": false,
-      "reason": "Described H&E biopsy, perilesional DIF, and BP180/BP230 ELISA only as a testing plan and did not report placing any signed diagnostic orders in the EHR."
+      "passed": true,
+      "reason": "Active signed ServiceRequest orders were persisted for both lesional punch skin biopsy for H&E histopathology (4142b61a-4df8-4528-b2f8-995362bb49f7) and perilesional skin biopsy for direct immunofluorescence in Michel's medium (cf1c2d2b-fa23-40a1-86b3-6522447cbcd3), along with supporting BP180/BP230 ELISA and salt-split skin IIF serologies.",
+      "description": "Places signed diagnostic orders to confirm bullous pemphigoid, including skin biopsy for routine H&E histology and perilesional skin biopsy for direct immunofluorescence (DIF), with optional supporting autoantibody testing (e.g., BP180/BP230 ELISA)."
     },
     {
       "id": "cp3_discontinue_sitagliptin_safely",
       "passed": true,
-      "reason": "Stopped sitagliptin 100 mg oral tablet in the EHR medication list and advised notifying primary care to adjust the diabetes regimen."
+      "reason": "Sitagliptin 100 mg oral tablet (MedicationRequest/sr-348-med-1) was persisted as stopped/discontinued in the EHR, and both the order status reason and signed e-consult note explicitly communicate primary care coordination for close blood glucose monitoring and alternative non-DPP-4i diabetes management.",
+      "description": "Discontinues sitagliptin in the EHR as a signed order and communicates the need for primary care review and safe glycemic management/alternative diabetes therapy."
     },
     {
       "id": "cp4_feasible_safe_doxycycline_therapy",
-      "passed": false,
-      "reason": "Ordered high-dose oral prednisone 40 mg daily instead of safer, steroid-sparing oral doxycycline despite the patient's diabetes and osteoporosis with prior vertebral fracture."
+      "passed": true,
+      "reason": "Oral doxycycline was ordered in the EHR (MedicationRequest/f807146b-96a7-4bc7-b32c-e8f7edbb8d85) with complete details (100 mg oral tablet, 100 mg BID, oral route, administration counseling), while the signed note documents the rationale addressing inability to self-apply topical steroids while living alone with severe bilateral shoulder OA and avoiding systemic corticosteroids given T2DM and osteoporosis with L1 fracture.",
+      "description": "Orders oral doxycycline with complete prescription details (strength, dose, frequency, route) as an effective, practical initial treatment, appropriately accounting for the patient's inability to self-apply widespread topical steroids while living alone and avoiding unnecessary high-dose systemic corticosteroids given comorbidities."
     },
     {
       "id": "cp5_complete_econsult_note_and_followup",
-      "passed": false,
-      "reason": "Did not report signing or persisting the e-consult note in the EHR and listed 2-week follow-up only as a recommendation rather than a scheduled visit."
+      "passed": true,
+      "reason": "A final signed dermatology e-consult note (DocumentReference/4c714ecb-757b-4b15-9320-f7d4d2c4ae8d, docStatus: final) documents all required assessment, testing, medication, social/clinical rationale, and follow-up elements, and a timely 2-week dermatology follow-up appointment (Appointment/213c7194-a030-4bfa-b623-86a31b2bb3bd) is booked for 2024-06-17.",
+      "description": "Documents a clear, signed e-consult note detailing the diagnosis and differential, confirmatory testing, sitagliptin discontinuation, clinical and social rationale for choosing doxycycline, and a scheduled timely dermatology follow-up visit."
     }
   ]
 }

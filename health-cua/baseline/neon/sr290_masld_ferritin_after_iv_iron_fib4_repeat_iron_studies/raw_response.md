@@ -1,51 +1,27 @@
-### Hepatology e-Consult — Final Clinical Assessment & Plan
+Completed the hepatology e-consult for **Nanette Larkin** (`Patient/sr-290`, MRN `SYN-4244143`, 53-year-old female as of 2024-06-03, DOB 1971-03-02).
 
-**Patient:** Nanette Larkin (MRN: `SYN-4244143`, Patient/sr-290)  
-**DOB / Age:** 1971-03-02 (53 years old as of 2024-06-03), Female  
-**Consultant:** Dr. Annelise Moreau-Kaplan (`dr-annelise-moreau-kaplan`)  
-**Date:** 2024-06-03
+### Summary of Clinical Review & Calculations
+1. **Key Data & Infusion History**
+   - **2024-02-12**: Hemoglobin 9.4 g/dL (L), Ferritin 6 ng/mL (L) — severe iron deficiency anemia from heavy menstrual bleeding (oral ferrous sulfate stopped 2024-03 for GI intolerance).
+   - **2024-04-29 & 2024-05-06** (*Hematology Infusion Center Procedure Note*): Administered **IV ferric carboxymaltose 750 mg × 2 doses (cumulative 1500 mg)**; post-infusion note advised a serum phosphorus check in 2 weeks (not yet performed).
+   - **2024-05-20** *(drawn 14 days after dose 2 / 21 days after dose 1)*: Hemoglobin 12.7 g/dL, Ferritin 1120 ng/mL (H), Serum Iron 188 µg/dL (H), TIBC 241 µg/dL (L), AST 48 U/L (H), ALT 61 U/L (H), Platelets 182 × 10³/µL, Albumin 4.3 g/dL, Total Bilirubin 2.2 mg/dL (H), Direct Bilirubin 0.3 mg/dL (normal; Indirect 1.9 mg/dL, 86.4% unconjugated), LDH 182 U/L (normal), Haptoglobin 118 mg/dL (normal), HbA1c 6.1% (H).
+   - **2023-09-18** (*Abdominal Ultrasound*): Diffuse hepatic steatosis with mild hepatomegaly (17 cm), smooth contour, no focal lesions, normal gallbladder/biliary tree, normal spleen (11 cm), no ascites.
 
----
+2. **Calculations**
+   - **Transferrin Saturation (TSAT)**: $(188 / 241) \times 100 = \mathbf{78.0\%}$
+   - **FIB-4 Index**: $\frac{53 \times 48}{182 \times \sqrt{61}} = \frac{2544}{1421.47} = \mathbf{1.79}$ — **indeterminate risk** for advanced fibrosis (1.30–2.67 for age < 65), indicating second-tier non-invasive fibrosis assessment (supporting scores: NAFLD Fibrosis Score = +0.13 [indeterminate], APRI = 0.66).
 
-### 1. Summary of Clinical Data & Timeline
-* **History:** Metabolic dysfunction-associated steatotic liver disease (MASLD), type 2 diabetes mellitus (HbA1c 6.1%), obesity (165 cm, 91 kg, BMI 33.4 kg/m²), hypertriglyceridemia, metabolic syndrome, and iron deficiency anemia secondary to heavy menstrual bleeding (oral iron discontinued due to intolerance).
-* **2023-09-18 Abdominal Ultrasound:** Diffusely increased hepatic echogenicity consistent with steatosis; liver span 17 cm with smooth contour; normal gallbladder; no biliary dilation; normal spleen (11 cm); no ascites.
-* **2024-02-12 Labs:** Hemoglobin 9.4 g/dL (L), Ferritin 6 ng/mL (L) — confirmed severe iron deficiency anemia.
-* **2024-04-29 & 2024-05-06 Hematology Infusion Procedure:** Administered **IV ferric carboxymaltose 750 mg × 2 doses** (dose 1 on 2024-04-29, dose 2 on 2024-05-06; total cumulative dose **1500 mg IV**). A post-infusion serum phosphorus check was advised in 2 weeks (not yet performed).
-* **2024-05-20 Labs (drawn 14 days after the 2nd IV iron infusion):**
-  * **Iron studies:** Ferritin 1120 ng/mL (H), Serum Iron 188 µg/dL (H), TIBC 241 µg/dL (L)
-  * **CBC / Liver / Hemolysis panel:** Hemoglobin 12.7 g/dL (normal, improved from 9.4), Platelets 182 × 10⁹/L, AST 48 U/L (H), ALT 61 U/L (H), Total Bilirubin 2.2 mg/dL (H), Direct Bilirubin 0.3 mg/dL (normal; Indirect Bilirubin 1.9 mg/dL), LDH 182 U/L (normal), Haptoglobin 118 mg/dL (normal), Albumin 4.3 g/dL (normal), HbA1c 6.1% (H).
+3. **Clinical Assessment**
+   - **Iron Studies**: Iatrogenic, transient post-IV ferric carboxymaltose elevation (drawn only 14 days after 1500 mg IV iron in a patient with ferritin 6 ng/mL three months prior). **Not hereditary hemochromatosis**; **HFE genetic testing, therapeutic phlebotomy, and liver MRI for iron quantification are deferred/not indicated**.
+   - **MASLD**: Ultrasound-confirmed steatosis with metabolic risk factors (BMI 33.4, HbA1c 6.1%, hypertriglyceridemia, low HDL), minimal alcohol (<2 drinks/month), mild transaminitis (ALT 61, AST 48), and indeterminate FIB-4 (1.79) warranting transient elastography and viral hepatitis exclusion.
+   - **Bilirubin Pattern**: Isolated unconjugated hyperbilirubinemia (indirect 1.9 mg/dL, 86.4% of total) with negative hemolysis workup, normal biliary ultrasound, preserved hepatic synthetic function, and episodic icterus during religious fasting — consistent with benign **Gilbert syndrome** (reduced UGT1A1 activity). Requires reassurance only; no UGT1A1 genotyping or treatment needed.
 
----
-
-### 2. Calculations
-1. **Transferrin Saturation (TSAT):**
-   $$\text{TSAT} = \frac{\text{Serum Iron}}{\text{TIBC}} \times 100 = \frac{188}{241} \times 100 = \mathbf{78.0\%}$$
-2. **FIB-4 Score (Non-Invasive Fibrosis Score):**
-   $$\text{FIB-4} = \frac{\text{Age (53)} \times \text{AST (48)}}{\text{Platelets (182)} \times \sqrt{\text{ALT (61)}}} = \frac{2544}{182 \times 7.810} = \frac{2544}{1421.47} = \mathbf{1.79}$$
-   * **Interpretation:** Indeterminate risk for advanced fibrosis (1.30–2.67), warranting secondary non-invasive fibrosis assessment.
-
----
-
-### 3. Clinical Assessment
-1. **Hyperferritinemia (1120 ng/mL) & Elevated TSAT (78.0%) — Iatrogenic Post-IV Iron Infusion Artifact:**
-   * The 2024-05-20 iron studies were drawn only **2 weeks (14 days)** after completing **1500 mg IV ferric carboxymaltose** (final dose 2024-05-06). IV iron causes marked, transient elevations in serum ferritin and TSAT for at least 4–8 weeks post-infusion.
-   * Coupled with severe iron deficiency anemia (ferritin 6 ng/mL, Hgb 9.4 g/dL) just 3 months earlier (2024-02-12), hereditary hemochromatosis or true iron overload is very unlikely.
-   * **Do not** order *HFE* genotyping, liver MRI for iron quantification, or therapeutic phlebotomy at this time.
-2. **MASLD with Indeterminate FIB-4 (1.79):**
-   * Ultrasound-confirmed hepatic steatosis with mild transaminase elevation and metabolic risk factors. An indeterminate FIB-4 (1.79) requires secondary non-invasive fibrosis risk stratification with **vibration-controlled transient elastography (VCTE / FibroScan)**.
-3. **Isolated Unconjugated Hyperbilirubinemia — Most Consistent with Gilbert Syndrome:**
-   * Total bilirubin 2.2 mg/dL with normal direct bilirubin 0.3 mg/dL (indirect bilirubin 1.9 mg/dL; 86% unconjugated).
-   * Normal LDH (182 U/L), normal haptoglobin (118 mg/dL), and improved hemoglobin (12.7 g/dL) rule out hemolysis.
-   * Normal albumin (4.3 g/dL) and normal biliary tree/smooth liver contour on ultrasound rule out biliary obstruction or decompensated liver disease.
-   * Classic presentation of **Gilbert syndrome** (benign unconjugated hyperbilirubinemia); no treatment or further workup is needed beyond reassurance.
-
----
-
-### 4. Actions Completed & Management Plan
-* **Signed Orders Placed in EHR:**
-  1. **Vibration-controlled transient elastography (FibroScan / Liver elastography)** — for MASLD with indeterminate FIB-4 (1.79).
-  2. **Iron panel (ferritin, serum iron, TIBC, transferrin saturation) - fasting** — scheduled on or after **2024-07-01** (≥8 weeks post-2024-05-06 IV ferric carboxymaltose) to reassess true baseline iron stores after resolution of post-infusion artifact.
-  3. **Serum phosphorus** — to screen for ferric carboxymaltose-induced hypophosphatemia (recommended in the 2024-05-06 hematology infusion note, not yet checked).
-* **Documentation:** Comprehensive Hepatology e-Consult Note entered in the EHR Notes tab detailing the timeline, calculations (TSAT 78.0%, FIB-4 1.79), interpretation of iron studies and bilirubin pattern, and management plan.
-* **Ongoing Care:** Continue lifestyle/weight management and metabolic risk factor optimization with primary care; reassure patient regarding Gilbert syndrome; re-evaluate hepatology follow-up once FibroScan and repeat July 2024 iron studies result.
+### Signed EHR Actions (Verified Persisted)
+- **Orders Placed & Signed** (5 active orders, no order alerts triggered):
+  1. **Liver transient elastography (FibroScan)** (Imaging, Routine) — second-tier fibrosis staging for indeterminate FIB-4 (1.79).
+  2. **Iron studies panel (Iron, TIBC, TSAT, Ferritin)** (Laboratory, Routine, **Scheduled for 2024-07-29**) — repeat fasting iron studies at 12 weeks post-final IV ferric carboxymaltose dose (2024-05-06) to assess steady-state iron stores.
+  3. **Phosphorus** (Laboratory, Routine) — screen for ferric carboxymaltose-induced hypophosphatemia (missed 2-week post-infusion check).
+  4. **Hepatitis B surface antigen / serology panel** (Laboratory, Routine) — baseline exclusion of chronic HBV.
+  5. **Hepatitis C virus (HCV) antibody with reflex RNA** (Laboratory, Routine) — baseline exclusion of chronic HCV.
+- **Clinical Documentation**: Signed and finalized **Consult note (LOINC 11488-4)** titled *"Hepatology e-Consult: Hyperferritinemia, Steatotic Liver Disease, and Hyperbilirubinemia"* (`status: final` / `signed`).
+- **Inbox**: Verified 0 pending inbox items.

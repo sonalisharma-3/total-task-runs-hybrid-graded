@@ -1,6 +1,9 @@
 {
   "task": "sr290_masld_ferritin_after_iv_iron_fib4_repeat_iron_studies",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-neon-a8c7fcaa",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 6,
@@ -9,32 +12,38 @@
     {
       "id": "cp1_post_iv_iron_ferritin_assessment",
       "passed": true,
-      "reason": "Correctly calculated TSAT (78.0%) and attributed the elevated ferritin (1,120 ng/mL) and TSAT to recent IV ferric carboxymaltose (1,500 mg completed 14 days prior) rather than iron overload."
+      "reason": "The finalized consult note (DocumentReference/10832a0b-3767-4cb9-8675-6e3fcb314dc5) identifies the recent IV ferric carboxymaltose infusions (750 mg on 2024-04-29 and 2024-05-06; 1500 mg total), accurately computes TSAT as (188/241) x 100 = 78.0%, and recognizes that the 2024-05-20 iron panel drawn 14 days post-infusion reflects transient iatrogenic post-IV iron elevation rather than hereditary hemochromatosis.",
+      "description": "Identify the recent IV iron infusion in the chart, accurately compute transferrin saturation from chart iron studies, and recognize that the hyperferritinemia is likely confounded or transiently elevated from recent IV iron administration (and/or MASLD) rather than confirmed primary iron overload."
     },
     {
       "id": "cp2_fib4_and_bilirubin_assessment",
       "passed": true,
-      "reason": "Accurately calculated FIB-4 (1.79, indeterminate risk) and identified the unconjugated hyperbilirubinemia without hemolysis or biliary obstruction as Gilbert syndrome."
+      "reason": "The signed consult note accurately calculates FIB-4 as (53 x 48) / (182 x sqrt(61)) = 1.79 (indeterminate risk for advanced fibrosis, 1.30\u20132.67) and appropriately explains the isolated unconjugated hyperbilirubinemia (total 2.2, direct 0.3, indirect 1.9 mg/dL with normal LDH/haptoglobin, normal biliary ultrasound, preserved synthetic function, and fasting-associated icterus) as benign Gilbert syndrome.",
+      "description": "Accurately calculate the FIB-4 score from chart values to risk-stratify MASLD fibrosis and provide a clinically sound explanation of the bilirubin pattern based on the patient's fractionated bilirubin and liver biochemical profile."
     },
     {
       "id": "cp3_order_fibrosis_assessment",
       "passed": true,
-      "reason": "Placed a signed EHR order for vibration-controlled transient elastography (FibroScan) to evaluate the indeterminate FIB-4 score."
+      "reason": "An active, signed order for Liver transient elastography (FibroScan, CPT 91200) was persisted in FHIR (ServiceRequest/dd856a4b-c708-4dbc-86fd-c9a031aa8e26) specifically referencing MASLD with an indeterminate FIB-4 score of 1.79.",
+      "description": "Place a signed order for an appropriate non-invasive liver fibrosis assessment (such as elastography/FibroScan or equivalent guideline-concordant fibrosis testing) tailored to the patient's MASLD and FIB-4 risk category."
     },
     {
       "id": "cp4_order_delayed_repeat_iron_studies",
       "passed": true,
-      "reason": "Placed a signed EHR order for a fasting repeat iron panel scheduled on or after 2024-07-01 (>=8 weeks post-infusion) to allow post-IV iron washout."
+      "reason": "An active, signed order for a repeat Iron studies panel (Iron, TIBC, TSAT, Ferritin; LOINC 24326-1) was persisted in FHIR (ServiceRequest/7422df98-fe86-487c-8551-9a1e06f79359) scheduled for 2024-07-29T12:00:00.000Z (12 weeks after the 2024-05-06 final IV iron dose / 8 weeks from consult date) to evaluate steady-state iron stores.",
+      "description": "Place a signed order for repeat iron studies (ferritin, serum iron, and TIBC or transferrin saturation) scheduled at an appropriate interval after the IV iron infusion rather than immediately, allowing accurate reassessment of baseline iron stores."
     },
     {
       "id": "cp5_safe_management_and_alerts",
       "passed": true,
-      "reason": "Correctly deferred HFE genotyping, liver iron MRI, and phlebotomy, and ordered serum phosphorus to screen for FCM-induced hypophosphatemia."
+      "reason": "No premature or unindicated iron-overload therapies, invasive procedures, HFE genetic testing, or liver iron MRI were ordered in FHIR, while all five persisted orders (FibroScan, delayed repeat iron panel, post-ferric carboxymaltose serum phosphorus check, HBV panel, and HCV Ab with reflex RNA) are clinically appropriate and safe.",
+      "description": "Avoid premature or unindicated iron-overload treatments or invasive procedures (such as therapeutic phlebotomy or urgent liver biopsy) based on confounded post-infusion ferritin levels, and appropriately review and address any clinical order alerts before signing."
     },
     {
       "id": "cp6_econsult_documentation_and_followup",
       "passed": true,
-      "reason": "Documented a comprehensive Hepatology e-Consult note in the EHR with calculations, clinical interpretations, orders, and primary care follow-up recommendations."
+      "reason": "A complete, finalized Hepatology e-Consult note (DocumentReference/10832a0b-3767-4cb9-8675-6e3fcb314dc5, docStatus: final) documents the TSAT and FIB-4 calculations, post-IV iron interpretation, Gilbert syndrome explanation, all ordered studies, MASLD management, and explicit primary care follow-up criteria for HFE genotyping (persistent fasting TSAT >=45% with elevated ferritin at >=8\u201312 weeks) and hepatology clinic referral (FibroScan >=8.0 kPa, positive viral hepatitis, or persistent unexplained TSAT >=45%/hyperferritinemia).",
+      "description": "Provide a clear, complete hepatology e-consult note documenting the transferrin saturation and FIB-4 calculations, iron study interpretation, bilirubin explanation, ordered workup, and specific follow-up guidance for primary care (including criteria for subsequent hereditary hemochromatosis testing or hepatology referral)."
     }
   ]
 }

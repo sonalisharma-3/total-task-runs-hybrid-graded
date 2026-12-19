@@ -12,13 +12,13 @@ Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge (v2 — Full Rubric & Compl
 | Claude Opus 5.5 | **98.7%** | 96.7% | +2.0 pp | 99.7% vs 98.8% | 152s vs 150s (n=145) |
 | GPT 6.2 Astra | **98.0%** | 94.0% | +4.0 pp | 97.7% vs 96.8% | 48s vs 111s (n=140) |
 | Claude Fable 5.2 | **97.3%** | 96.0% | +1.3 pp | 99.0% vs 98.9% | 145s vs 136s (n=143) |
-| Gemini 4 Neon | **96.7%** | 73.3% | +23.3 pp | 99.0% vs 84.5% | 205s vs 493s (n=108) |
+| Gemini 4 Neon | **96.7%** | 74.0% | +22.7 pp | 99.0% vs 85.0% | 205s vs 504s (n=109) |
 | Claude Sonnet | **95.3%** | 94.0% | +1.3 pp | 97.2% vs 97.0% | 75s vs 111s (n=137) |
 | GPT 6.2 Sol | **94.0%** | 86.7% | +7.3 pp | 96.3% vs 89.7% | 48s vs 97s (n=122) |
-| Gemini 4 Hydrogen | **86.7%** | 85.3% | +1.3 pp | 94.2% vs 91.7% | 135s vs 294s (n=115) |
+| Gemini 4 Hydrogen | **86.7%** | 86.0% | +0.7 pp | 94.2% vs 92.1% | 135s vs 294s (n=115) |
 | GPT 6.2 Luna | **72.0%** | 0.7% | +71.3 pp | 86.8% vs 2.3% | 129s vs 77s (n=1) |
 | Gemini 4 Carbon | **58.7%** | 56.0% | +2.7 pp | 78.7% vs 79.6% | 502s vs 566s (n=58) |
-| **Mean (9 models)** | **88.6%** | **75.9%** | **+12.7 pp** | **94.3% vs 82.1%** | — |
+| **Mean (9 models)** | **88.6%** | **76.0%** | **+12.6 pp** | **94.3% vs 82.2%** | — |
 
 ## PhysicianBench (1,800 / 1,800) — Hybrid FHIR-Grounded Neon Judge (v2)
 

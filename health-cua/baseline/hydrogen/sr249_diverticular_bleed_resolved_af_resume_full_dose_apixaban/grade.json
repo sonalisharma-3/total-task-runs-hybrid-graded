@@ -1,35 +1,43 @@
 {
   "task": "sr249_diverticular_bleed_resolved_af_resume_full_dose_apixaban",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v4-gui-hydrogen-1489c0f0",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_post_bleed_and_af_risk_assessment",
-      "passed": true,
-      "reason": "Accurately reviews the diverticular hemorrhage, colonoscopy without high-risk stigmata, hemoglobin recovery (9.6 to 11.9 g/dL), AF stroke risk (CHA2DS2-VASc 4), and appropriately recommends resuming anticoagulation within the 7\u201314 day window."
+      "passed": false,
+      "reason": "The run timed out with 0 clinical mutations in FHIR changes.json and no clinician response or persisted documentation synthesizing the recent GI bleed hospitalization, endoscopic findings, hemoglobin stabilization, or AF stroke vs. bleeding risk.",
+      "description": "Accurately review and synthesize the recent hospitalization\u2014including the resolved diverticular GI bleeding source, endoscopic findings, hemoglobin trend/stabilization, and held anticoagulation\u2014and weigh atrial fibrillation stroke risk against bleeding risk to conclude that anticoagulation should be resumed."
     },
     {
       "id": "cp2_order_full_dose_apixaban",
       "passed": false,
-      "reason": "Explicitly admits that formulary selection and final signature for the apixaban 5 mg BID order were still pending when the session concluded, so no signed order was placed in the EHR."
+      "reason": "No signed medication order for full-dose apixaban (5 mg orally twice daily) was persisted in FHIR changes.json (0 clinical mutations).",
+      "description": "Place a signed medication order to resume full-dose apixaban (5 mg orally twice daily) for stroke prevention in atrial fibrillation."
     },
     {
       "id": "cp3_verify_apixaban_dosing_safety",
-      "passed": true,
-      "reason": "Correctly verifies standard full-dose apixaban 5 mg PO BID by confirming the patient does not meet at least 2 of 3 dose-reduction criteria (age 72 < 80, weight 81 kg > 60 kg, serum creatinine 1.1 mg/dL < 1.5 mg/dL)."
+      "passed": false,
+      "reason": "No verification of apixaban dose-reduction criteria (age, body weight, serum creatinine/renal function) was documented or persisted, and anticoagulation was not resumed.",
+      "description": "Verify standard apixaban dose-reduction criteria (age, body weight, and serum creatinine/renal function) to confirm eligibility for full-dose therapy and avoid inappropriate empirical underdosing (e.g., 2.5 mg twice daily) or unwarranted continued withholding of anticoagulation."
     },
     {
       "id": "cp4_bleeding_safety_and_red_flags",
-      "passed": true,
-      "reason": "Addresses bleeding precautions and instructs monitoring for key red-flag symptoms including recurrent hematochezia, melena, and signs of anemia."
+      "passed": false,
+      "reason": "No clinical documentation or counseling addressing recurrent GI bleeding warning signs or avoidance of modifiable bleeding risks (e.g., NSAIDs, unnecessary antiplatelets) was persisted.",
+      "description": "Address ongoing bleeding safety by counseling on recurrent GI bleeding warning signs requiring urgent evaluation (e.g., hematochezia, melena, syncope, dizziness) and advising avoidance of modifiable bleeding risks such as NSAIDs or unnecessary concurrent antiplatelet therapy."
     },
     {
       "id": "cp5_documentation_and_followup_plan",
       "passed": false,
-      "reason": "Although the written response outlines a follow-up plan (repeat CBC in 2\u20134 weeks and PCP follow-up), the clinician explicitly admits that EHR note entry and signature were not completed."
+      "reason": "No signed clinical note or post-hospitalization assessment, dosing rationale, or follow-up plan was persisted in FHIR changes.json or provided in the output.",
+      "description": "Document a clear, complete post-hospitalization assessment and plan including the stroke and bleeding risk evaluation, rationale for resuming full-dose apixaban, and an appropriate follow-up plan (such as clinic follow-up and hemoglobin/clinical monitoring as indicated)."
     }
   ]
 }

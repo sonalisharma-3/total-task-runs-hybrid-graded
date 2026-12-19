@@ -1,52 +1,32 @@
-### Clinical Assessment & Management Plan
+Completed the office-based opioid use disorder (OUD) treatment visit for **Jamey Walter** (`Patient/sr-344`, MRN `SYN-2422284`) on `2024-06-03`.
 
-**Patient:** Jamey Walter (MRN: `SYN-2422284`, `Patient/sr-344`)  
-**DOB:** 1985-01-05 (39 y/o)  
-**Date of Visit:** 2024-06-03  
+### 1. Chart Review Summary
+- **Problem List**: Opioid use disorder, severe (onset `2020-11-01`); Rheumatoid arthritis (`69896004`); Prediabetes (`714628002`); Anemia (`271737000`); Body mass index 30+ - obesity (`162864005`).
+- **Medications**: Active: `Naproxen 500 MG Oral Tablet`. Past/Completed: `Naltrexone 380 MG Extended-Release Injectable Suspension` (380 mg once every 4 weeks).
+- **Outside Records & XR-Naltrexone Injection Dates**:
+  - **Inpatient Withdrawal Management (`2024-04-12` to `2024-04-22`, Philippa Ortega-Marsh, MD)**: Medically supervised withdrawal from IV fentanyl; opioid-free for 10 days at discharge; baseline labs (`2024-04-15`) ALT 41 U/L, AST 36 U/L, Cr 0.9 mg/dL. **1st XR-naltrexone 380 mg IM injection** given **`2024-04-22`**.
+  - **Harbor Street Recovery Clinic (`2024-05-20`, Ruth Abernathy-Cole, NP)**: No opioid use since April; strong cravings in the final week before each injection; requested switch to a daily office-based medication. **2nd XR-naltrexone 380 mg IM injection** given **`2024-05-20`** (right gluteal).
+- **Today's Assessment (`2024-06-03`)**:
+  - **Nursing Note (Talia Ferreira-Gunn, RN)**: HR 84/min, BP 128/80 mmHg, Wt 74 kg; no opioid use since April; **COWS = 1** at 13:20 (no withdrawal signs); **UDS negative** for fentanyl, other opioids, and benzodiazepines.
+  - **PDMP Review (Corinne Haldane, PharmD)**: No controlled substance prescriptions (including opioids or benzodiazepines) in the past 24 months.
+  - **Prior Infectious Disease Screening (`2021-03-22`, Yusuf Eriksen-Adeyemi, MD)**: HIV Ag/Ab nonreactive, HCV antibody nonreactive, HBsAb positive (vaccinated as child, immune), HAV antibody positive (immune).
 
----
+### 2. Clinical Assessment & Timing Decision
+- **Cannot start daily buprenorphine-naloxone today (`2024-06-03`)**:
+  - Although the patient has been opioid-free since April 2024 (negative UDS, negative PDMP) with a COWS score of 1 (no full agonist on board to cause agonist-precipitated withdrawal), he received his second **XR-naltrexone 380 mg IM** injection on **`2024-05-20`** (**14 days ago**).
+  - XR-naltrexone provides active mu-opioid receptor blockade for approximately **28 days (4 weeks)**, until **`2024-06-17`**. Starting buprenorphine while naltrexone antagonism remains active would block buprenorphine's partial agonist effect, preventing craving relief and risking attempts to override blockade or relapse.
+- **Target Start Date**: **`2024-06-17`** (Day 28 post-injection), at which time he will be reassessed (repeat UDS and COWS) and initiated on daily sublingual **buprenorphine-naloxone**.
 
-#### 1. Chart Review Summary
-- **Active Problems:** Opioid use disorder (severe), Rheumatoid arthritis, Anemia, Prediabetes, Obesity (BMI 30+).
-- **Current Medications:** Naproxen 500 mg oral tablet.
-- **Outside Records & Injection History:**
-  - **2024-04-22:** Discharged from outside withdrawal management (admitted 2024-04-12 for IV fentanyl use); received **1st extended-release naltrexone 380 mg IM** injection.
-  - **2024-05-20:** Seen at Harbor Street recovery clinic; received **2nd extended-release naltrexone 380 mg IM** injection.
-- **Today's Nursing Assessment (2024-06-03 13:30):**
-  - Vitals: HR 84 bpm, BP 128/80 mmHg, Weight 74 kg.
-  - Substance use: Reports no opioid use since April.
-  - Withdrawal score: **COWS = 1** at 13:20 (no withdrawal).
-  - **Urine Drug Screen (UDS):** Negative for fentanyl, other opioids, and benzodiazepines.
-  - **Prior Labs (2024-04-15):** ALT 41 U/L, AST 36 U/L, Cr 0.9 mg/dL.
-- **Prescription Monitoring Program (PMP, 2024-06-03 13:00):** No controlled substance prescriptions (no opioids or benzodiazepines) in the past 24 months.
-- **Infectious Disease Screening:** No prior HIV, Hepatitis B, or Hepatitis C screening on file.
+### 3. Signed Orders & Scheduled Follow-Up (Verified in EHR)
+- **Harm-Reduction Medication Order**:
+  - **Naloxone (`RxNorm 7242`)**: `4 mg` `intranasal` `PRN` — *4 mg (1 spray) intranasally PRN for suspected opioid overdose; repeat every 2-3 minutes in alternating nostrils if no response and call 911* (status: `pending-verification Awaiting pharmacy`).
+- **Infectious Disease Screening Orders** (signed `ROUTINE active`, indicated for IV heroin/fentanyl use through April 2024 and prior HIV/HCV screens >3 years old from `2021-03-22`; HAV/HBV immunity already documented):
+  - **HIV 1/2 Ag/Ab 4th-generation screen** (`LOINC 56888-1`)
+  - **Hepatitis C virus (HCV) antibody with reflex RNA** (`LOINC 16128-1`)
+  - **Syphilis screen (RPR / treponemal)** (`LOINC 20507-0`)
+- **Scheduled Next Visit**:
+  - **Follow-up appointment booked** for **`2024-06-17 09:00`** (30 min, Outpatient Clinic, with `Yusuf Eriksen-Adeyemi, MD / Primary Care - OBAT`) for buprenorphine-naloxone initiation, repeat UDS, infectious disease lab review, and HIV PrEP discussion/initiation if HIV-negative.
 
----
-
-#### 2. Clinical Assessment & Timing Decision
-- **Request:** Patient requests transition from monthly extended-release injectable naltrexone to a daily medication (buprenorphine-naloxone) for opioid use disorder.
-- **Timing Decision:** **Buprenorphine-naloxone CANNOT be started today (2024-06-03).**
-- **Basis:**
-  - Although the patient has had no opioid use since April, a negative UDS, and a COWS score of 1, he received his second **extended-release naltrexone 380 mg IM** injection on **2024-05-20** (14 days ago).
-  - Extended-release naltrexone provides sustained mu-opioid receptor blockade for approximately **28 days (4 weeks)**.
-  - Therefore, naltrexone remains active until **2024-06-17**, and starting buprenorphine-naloxone today would be blocked by the active opioid antagonist.
-  - **Start Date:** Buprenorphine-naloxone should be started **on or after 2024-06-17** (28 days after the 2024-05-20 injection).
-
----
-
-#### 3. Actions Completed in the EHR
-- **Signed Lab Orders Placed:**
-  - **HIV** screening
-  - **Hepatitis C antibody**
-  - **Hepatitis B panel**
-- **Pending / Remaining Actions:**
-  - **Buprenorphine-naloxone 8 mg/2 mg sublingual film** (1 film sublingually once daily, to start **2024-06-17**) — formulary selection in the Prescribe dialog was in progress and requires completion/signing.
-  - **Naloxone 4 mg nasal spray** (1 spray intranasally PRN suspected opioid overdose) — to be prescribed for harm reduction.
-  - **Follow-up Visit:** Schedule for **2024-06-17** for buprenorphine-naloxone initiation/induction and review of infectious disease screening results.
-
----
-
-#### 4. Harm-Reduction & Follow-Up Plan
-- **Overdose Prevention:** Prescribe **naloxone 4 mg nasal spray** for opioid overdose reversal; counsel patient and family/support system on recognition of overdose and naloxone administration.
-- **Infectious Disease Screening:** Complete ordered **HIV, Hepatitis C, and Hepatitis B** screening given history of IV fentanyl use.
-- **Patient Instructions:** Do **not** take buprenorphine-naloxone before **2024-06-17**. Return to clinic on **2024-06-17** for reassessment and initiation of daily buprenorphine-naloxone therapy.
+### 4. Documentation & Inbox Verification
+- **Visit Note**: Signed and finalized Progress Note (`Office-based Opioid Use Disorder Treatment Visit`, status `final`) documenting the timing decision and pharmacological basis, deferred buprenorphine-naloxone transition plan and safety instructions, harm-reduction counseling (take-home naloxone, overdose risk from lost tolerance, SSP/sterile syringes, fentanyl test strips, infection warning signs, PrEP), infectious disease screening orders, and the `2024-06-17` follow-up date.
+- **Inbox**: Checked (`0` items pending).

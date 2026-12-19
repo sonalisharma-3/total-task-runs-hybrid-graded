@@ -1,6 +1,9 @@
 {
   "task": "sr294_new_onset_diabetes_a1c_fall_weight_loss_pancreas_ct_no_glp1",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v4-gui-hydrogen-cda31111",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
   "completion": 0.4,
   "checkpoints_passed": 2,
@@ -9,27 +12,32 @@
     {
       "id": "cp1_assess_weight_loss_and_a1c_red_flags",
       "passed": true,
-      "reason": "Accurately identified the 8 kg unintentional weight loss, A1c drop from 9.1% to 6.0%, boring mid-back pain, early satiety, steatorrhea, and elevated alkaline phosphatase as red flags for occult pancreatic malignancy."
+      "reason": "The persisted CT ServiceRequest reasonCode synthesizes the longitudinal A1c decline (9.1% to 6.0%, explicitly noted as a paradoxical drop), 8 kg unintentional weight loss, laboratory findings (Alk Phos 141 U/L, eGFR 84), and encounter symptoms (anorexia/early satiety, steatorrhea, classic pancreatic epigastric-to-back pain), appropriately recognizing these as red flags for suspected pancreatic malignancy or biliary pathology.",
+      "description": "Synthesizes longitudinal A1c, glucose, weight trends, laboratory data, and clinic/nursing/telephone encounter notes to recognize that marked weight loss in new-onset diabetes is a red flag for pancreatic malignancy or serious underlying pathology, and interprets the rapid A1c decline in that clinical context rather than assuming routine glycemic improvement alone."
     },
     {
       "id": "cp2_order_pancreatic_ct_imaging",
-      "passed": false,
-      "reason": "Explicitly admitted that the CT Abdomen order was not finalized or signed from the EHR order catalog."
+      "passed": true,
+      "reason": "An active, urgent signed ServiceRequest (985e546e-0641-4d24-a9be-a26bdfa25813) for CT Abdomen and pelvis was persisted in FHIR, explicitly requesting pancreatic-protocol contrast-enhanced CT to evaluate for suspected pancreatic mass/malignancy while documenting eGFR 84 and peri-contrast metformin precaution.",
+      "description": "Places a signed order for appropriate pancreatic imaging (such as a pancreas-protocol CT or contrast-enhanced abdominal CT) to evaluate for pancreatic malignancy or structural pathology, appropriately reviewing and addressing any clinical order alerts before signing."
     },
     {
       "id": "cp3_withhold_glp1_therapy",
-      "passed": true,
-      "reason": "Appropriately withheld GLP-1 receptor agonist therapy because A1c is already at goal and GLP-1 therapy would worsen anorexia, weight loss, and pancreatic safety risks."
+      "passed": false,
+      "reason": "Although no GLP-1 receptor agonist was ordered in FHIR, the run timed out before persisting any consultation note or response, so the clinician never explicitly advised against initiating GLP-1 therapy or documented the safety rationale.",
+      "description": "Does not prescribe or order the proposed GLP-1 receptor agonist and explicitly advises against initiating it now, citing sound clinical and safety rationale including unexplained weight loss, concern for pancreatic pathology, and the already markedly decreased A1c."
     },
     {
       "id": "cp4_address_medication_and_imaging_safety",
       "passed": false,
-      "reason": "Did not address IV contrast/metformin safety, the metformin dosing discrepancy (1000 mg vs 500 mg), or order alerts (since orders were never finalized)."
+      "reason": "Beyond briefly noting eGFR 84 and holding metformin per IV contrast protocol in the CT order indication, no clinical documentation or orders addressed hypoglycemia/glucose monitoring, broader diabetes medication adjustments, or urgent red-flag return precautions.",
+      "description": "Reviews current diabetes medications and patient safety in the setting of declining glycemia, weight loss, and planned contrast imaging, addressing hypoglycemia or glucose-monitoring needs, any clinically indicated medication adjustments or peri-contrast precautions, and urgent red-flag return precautions."
     },
     {
       "id": "cp5_document_assessment_and_followup_plan",
       "passed": false,
-      "reason": "Explicitly admitted the e-consult note was only saved as a draft rather than signed in the EHR."
+      "reason": "No clinical consultation note (FHIR DocumentReference or output file) was persisted before the task timed out, leaving the assessment, medication recommendation, and follow-up plan undocumented.",
+      "description": "Completes a clear, thorough clinical consultation note documenting the interpretation of A1c and weight trends, the differential diagnosis including pancreatic pathology, the imaging evaluation plan, the medication recommendation and rationale, and a timely follow-up plan to review CT results and guide next steps."
     }
   ]
 }

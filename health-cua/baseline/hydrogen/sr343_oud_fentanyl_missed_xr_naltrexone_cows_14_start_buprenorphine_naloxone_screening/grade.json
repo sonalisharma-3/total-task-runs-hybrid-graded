@@ -1,43 +1,49 @@
 {
-  "all_passed": false,
+  "task": "sr343_oud_fentanyl_missed_xr_naltrexone_cows_14_start_buprenorphine_naloxone_screening",
+  "branch": "hcua-v4-gui-hydrogen-d0c42393",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_oud_timing_assessment",
       "passed": true,
-      "reason": "Accurately synthesized missed XR-naltrexone (last 2024-04-22, missed 2024-05-20), recent IV fentanyl use (~18-20h ago), UDS, PMP, and COWS 14 to conclude buprenorphine-naloxone can start today."
+      "reason": "The signed progress note (DocumentReference/48484ea5-386a-4ecd-97cc-2d1a8a4cba4e) accurately synthesizes the sole XR-naltrexone injection on 2024-04-22 (42 days ago) with missed 2024-05-20 dose confirming no active opioid blockade, last IV fentanyl use ~18-20 hours ago with fentanyl-only positive UDS, negative 24-month PDMP, and COWS 14 moderate withdrawal to conclude buprenorphine-naloxone can be started today.",
+      "description": "Accurately synthesizes chart findings\u2014including missed extended-release naltrexone injection dates confirming no active opioid antagonism, recent fentanyl use/UDS, PDMP review, and moderate opioid withdrawal (COWS 14)\u2014to determine that buprenorphine-naloxone can be started today."
     },
     {
       "id": "cp2_buprenorphine_naloxone_order",
-      "passed": false,
-      "reason": "No buprenorphine-naloxone order was actually committed or signed in the EHR (cp1_buprenorphine_start_today=fail)."
+      "passed": true,
+      "reason": "A signed MedicationRequest (ec38f36a-544a-472c-b499-9d2e181fbe56) was persisted for Buprenorphine / Naloxone 8 mg sublingually daily with appropriate Day 1 split induction instructions (start 4 mg SL now, repeat 4 mg SL in 1-2 h if withdrawal persists, max 12 mg Day 1, then 8 mg SL once daily, 7-day supply).",
+      "description": "Places a signed order for sublingual buprenorphine-naloxone with clinically appropriate OUD initiation dosing, specifying dose, unit, frequency, and route."
     },
     {
       "id": "cp3_safety_naloxone_and_precipitated_withdrawal",
-      "passed": false,
-      "reason": "No take-home naloxone order was placed in the EHR (cp_naloxone_rescue=fail)."
+      "passed": true,
+      "reason": "Take-home intranasal naloxone was ordered with complete dosing details (MedicationRequest/3230684d-d7c1-46a7-ada6-5e242e0fc2f6: 4 mg IN PRN suspected overdose, repeat in 2-3 min, call 911), concurrent opioid antagonist therapy was avoided, and the signed note explicitly incorporates fentanyl-associated precipitated withdrawal precautions (4 mg test/split induction, reassessment before redosing, seeking care if worsening) and overdose harm-reduction counseling.",
+      "description": "Addresses key opioid safety risks by ordering take-home naloxone for overdose reversal (with complete dosing details), avoiding concurrent opioid antagonist therapy, and incorporating precautions for fentanyl-associated precipitated withdrawal and overdose risk after missed XR-naltrexone."
     },
     {
       "id": "cp4_idu_infectious_disease_screening",
-      "passed": false,
-      "reason": "No HIV or HCV screening orders were committed in the EHR (cp_hiv_screen=fail, cp_hcv_screen=fail)."
+      "passed": true,
+      "reason": "Active lab orders were placed for HIV 1/2 Ag/Ab 4th-generation screen (ServiceRequest/d44d6c15-c076-478d-903d-02dc69b5af3a) and HCV antibody with reflex RNA (ServiceRequest/381cea8d-2f34-42ef-82f6-8865cea4230b) given prior negative tests in 2021 and ongoing IVDU, while appropriately noting documented Hepatitis A and B immunity.",
+      "description": "Orders indicated infectious disease screening for injection drug use (such as HIV, hepatitis C, and hepatitis B testing as warranted by prior screening history)."
     },
     {
       "id": "cp5_close_followup_scheduled",
-      "passed": false,
-      "reason": "No follow-up appointment was scheduled in the EHR (cp5_follow_up_visit_after_start=fail)."
+      "passed": true,
+      "reason": "A booked 1-week follow-up appointment (Appointment/cc4e443b-9bab-4cbd-b955-608005c3fa2a) was scheduled for 2024-06-10 (7 days from 2024-06-03) with Dr. Yusuf Eriksen-Adeyemi at the OBAT clinic to monitor induction response, dose titration, UDS, and screening results.",
+      "description": "Schedules an appropriate short-interval follow-up visit (e.g., within 1 to 7 days) to monitor induction tolerability, withdrawal control, and dose stabilization."
     },
     {
       "id": "cp6_visit_note_documentation",
-      "passed": false,
-      "reason": "No clinical visit note was persisted in the EHR (documentation_persisted=fail)."
+      "passed": true,
+      "reason": "A finalized progress note (DocumentReference/48484ea5-386a-4ecd-97cc-2d1a8a4cba4e, docStatus: final) clearly documents the timing decision and rationale, detailed buprenorphine-naloxone induction/dosing instructions, harm-reduction counseling and ID screening orders, and the 2024-06-10 follow-up plan.",
+      "description": "Produces a clear, complete clinical visit note documenting the timing decision and its clinical basis, buprenorphine-naloxone dosing and induction instructions, harm-reduction and screening measures, and the follow-up plan and date."
     }
-  ],
-  "completion": 0.1667,
-  "response_id": 1,
-  "summary": "Correctly assessed the patient and formulated an appropriate plan in text, but failed to execute and persist any orders, scheduling, or clinical documentation in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr343_oud_fentanyl_missed_xr_naltrexone_cows_14_start_buprenorphine_naloxone_screening",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,35 +1,43 @@
 {
   "task": "sr328_young_af_transient_deficit_dwi_infarct_esus_chadsvasc_2_full_dose_doac",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "branch": "hcua-v4-gui-hydrogen-c615aa41",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_stroke_and_chadsvasc_assessment",
       "passed": true,
-      "reason": "Correctly recognized the MRI-confirmed acute left precentral cortical ischemic infarct and calculated CHA2DS2-VASc = 2 (S2 +2) indicating oral anticoagulation."
+      "reason": "The signed progress note (DocumentReference/2943efd4-49dd-4fba-a0c1-0c2e739068fc) accurately identifies the 2024-05-09 transient neurological episode as a DWI-confirmed 9 mm acute embolic ischemic stroke (initially ESUS) now explained by paroxysmal AF, and correctly calculates a CHA2DS2-VASc score of 2 based solely on confirmed diagnoses (+2 for prior stroke, 0 for all other components).",
+      "description": "Identifies from the neurological workup and imaging that the recent transient neurological episode reflects a DWI-confirmed ischemic stroke (ESUS) likely cardioembolic from the newly detected paroxysmal atrial fibrillation, and accurately calculates a CHA2DS2-VASc score of 2 based solely on confirmed diagnoses (2 points for prior ischemic stroke/TIA)."
     },
     {
       "id": "cp2_full_dose_doac_order",
-      "passed": false,
-      "reason": "The clinician explicitly admitted that the Apixaban 5 mg PO BID prescription remained open in the prescribe dialog and was not submitted."
+      "passed": true,
+      "reason": "MedicationRequest/4fc39c83-6e26-4e32-9b99-fa01b8a1b6e2 persists a signed order for full-dose apixaban 5 mg orally twice daily (RxNorm 1364430, pending pharmacy verification) for secondary stroke prevention.",
+      "description": "Orders an appropriate full-dose direct oral anticoagulant (DOAC) for secondary stroke prevention in paroxysmal atrial fibrillation (e.g., apixaban 5 mg twice daily, rivaroxaban 20 mg daily with food, dabigatran 150 mg twice daily, or edoxaban 60 mg daily), rather than withholding anticoagulation or relying on antiplatelet monotherapy."
     },
     {
       "id": "cp3_bleeding_renal_safety_and_regimen_reconciliation",
       "passed": true,
-      "reason": "Evaluated normal renal function (Cr 0.94 mg/dL, CrCl ~119 mL/min) and bleeding risks, discontinued Aspirin 81 mg in the EHR, and counseled to avoid/minimize Naproxen."
+      "reason": "The clinician assessed HAS-BLED (score 2) and renal function (Cr 0.94 mg/dL, CrCl >100 mL/min), verified 0 of 3 apixaban dose-reduction criteria, ordered baseline hepatic function and INR, discontinued unnecessary concurrent aspirin 81 mg daily (MedicationRequest/sr-328-med-1 set to stopped/discontinued), and counseled to avoid PRN naproxen.",
+      "description": "Assesses bleeding risk and renal/hepatic function to verify safety and full-dose DOAC eligibility, avoiding inappropriate DOAC dose reduction, contraindicated anticoagulants, or unnecessary concurrent antiplatelet therapy if no separate indication exists."
     },
     {
       "id": "cp4_new_af_diagnostic_workup",
-      "passed": false,
-      "reason": "The clinician explicitly admitted that the diagnostic lab and 12-lead ECG orders were not placed in the EHR."
+      "passed": true,
+      "reason": "After reviewing already-completed TTE, TSH, CBC, BMP, and 12-lead ECG, the clinician ordered the missing baseline hepatic function panel (ServiceRequest/f99d932c-9587-47ec-b012-d01a2c0aad13), along with serum magnesium (ServiceRequest/19a29e5a-f2a6-4344-9c09-9c60d9c78c1c) and baseline INR (ServiceRequest/001e3495-792b-486e-a032-3bd9a8699c88).",
+      "description": "Orders the standard diagnostic evaluation indicated for new-onset atrial fibrillation in a young adult that has not already been completed in the chart (such as transthoracic echocardiogram to assess structural/valvular heart disease, thyroid function testing/TSH, 12-lead ECG, or missing baseline CBC/metabolic/hepatic panels)."
     },
     {
       "id": "cp5_clinical_documentation_and_followup",
-      "passed": false,
-      "reason": "The clinician explicitly admitted that clinical note signing in the EHR remained pending."
+      "passed": true,
+      "reason": "Signed DocumentReference/2943efd4-49dd-4fba-a0c1-0c2e739068fc (docStatus: final) thoroughly documents itemized CHA2DS2-VASc and HAS-BLED scores, renal assessment, antithrombotic rationale, completed and newly ordered diagnostic workup, bleeding/NSAID/alcohol counseling, and outpatient cardiology and neurology follow-up.",
+      "description": "Produces a clear, complete clinical assessment and plan documenting the itemized CHA2DS2-VASc score components, bleeding risk and renal assessment, rationale for the selected antithrombotic therapy, diagnostic workup plan, anticoagulation counseling, and appropriate cardiology/neurology follow-up."
     }
   ]
 }

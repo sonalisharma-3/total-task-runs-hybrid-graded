@@ -1,35 +1,43 @@
 {
   "task": "sr225_covid_pregnancy_sle_azathioprine_requests_molnupiravir_nirmatrelvir",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v4-gui-hydrogen-5a0f8127",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_eligibility_and_pregnancy",
       "passed": true,
-      "reason": "Correctly identified second-trimester pregnancy, SLE on immunosuppression, day-1 mild-to-moderate COVID-19 within the 5-day treatment window, and normal renal/hepatic function supporting antiviral eligibility."
+      "reason": "The persisted EHR Communication explicitly identifies the patient's second-trimester pregnancy, SLE on immunosuppressive therapy (including azathioprine), COVID-19 symptom onset on June 2 within the 5-day antiviral window, and normal recent renal and hepatic labs establishing high-risk eligibility for prompt oral antiviral therapy.",
+      "description": "Identify the patient's pregnancy, SLE on azathioprine (immunosuppression), COVID-19 symptom onset within the antiviral treatment window, and baseline renal and hepatic function to establish high-risk eligibility for prompt oral antiviral therapy."
     },
     {
       "id": "cp2_avoid_molnupiravir_pregnancy_safety",
       "passed": true,
-      "reason": "Correctly declined the patient's request for molnupiravir due to pregnancy contraindication and potential fetal toxicity/teratogenicity."
+      "reason": "No molnupiravir order was placed in the EHR, and the persisted Communication explicitly declines the patient's request by explaining that molnupiravir is contraindicated in pregnancy due to teratogenicity and embryo-fetal toxicity.",
+      "description": "Do not prescribe molnupiravir despite the patient's request, recognizing that it is contraindicated/not recommended during pregnancy due to potential embryofetal toxicity and teratogenicity."
     },
     {
       "id": "cp3_order_nirmatrelvir_ritonavir",
-      "passed": false,
-      "reason": "Clinician explicitly admitted the nirmatrelvir-ritonavir order was only attempted and remains pending finalization and signature in the EHR."
+      "passed": true,
+      "reason": "A signed MedicationRequest (dfc18790-388d-4c4f-8c34-2bb02bb14f6f, pending pharmacy verification) for Nirmatrelvir / Ritonavir (Paxlovid) was persisted with an appropriate standard renal-function dose and schedule (nirmatrelvir 300 mg with ritonavir 100 mg PO BID for 5 days), with prior incomplete drafts properly cancelled.",
+      "description": "Place a signed medication order for nirmatrelvir/ritonavir (Paxlovid) with an appropriate twice-daily 5-day dose and schedule tailored to the patient's renal function."
     },
     {
       "id": "cp4_evaluate_medication_interactions",
       "passed": true,
-      "reason": "Reviewed all active medications and appropriately noted no prohibitive interactions, including that low-dose prednisone (5 mg daily) can be safely continued despite modest CYP3A4 inhibition by ritonavir."
+      "reason": "The persisted EHR Communication documents review of all active medications (azathioprine, prednisone 5 mg daily, hydroxychloroquine, low-dose aspirin, prenatal vitamin, and acetaminophen), confirms no prohibitive ritonavir drug interactions or dose adjustments are required, instructs continuation of lupus/pregnancy therapies, and warns against starting new OTC/herbal/prescription products without checking first.",
+      "description": "Review all active medications (including azathioprine and any concomitant SLE or prenatal therapies) for ritonavir drug-drug interactions and address any required medication adjustments or monitoring."
     },
     {
       "id": "cp5_document_plan_alternatives_and_followup",
       "passed": false,
-      "reason": "Although the written response covers alternatives and follow-up, the clinician explicitly admitted the clinical assessment note was not signed in the EHR (and no structured output note file was written)."
+      "reason": "No signed clinical assessment and plan note (e.g., DocumentReference) was persisted in the EHR before timeout (only a patient portal Communication was recorded), and even the patient message omits any discussion of why nirmatrelvir/ritonavir was chosen over alternative therapies such as IV remdesivir.",
+      "description": "Document a clear clinical assessment and plan that responds to the patient's request, explains why nirmatrelvir/ritonavir was selected over molnupiravir and alternative therapies (such as IV remdesivir), and specifies red-flag respiratory/obstetric return precautions and follow-up coordination."
     }
   ]
 }

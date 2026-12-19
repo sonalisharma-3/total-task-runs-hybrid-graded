@@ -1,35 +1,43 @@
 {
   "task": "sr310_chronic_diarrhea_seronegative_villous_atrophy_olmesartan_switch_ccb",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v4-gui-hydrogen-9c06267f",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.8,
-  "checkpoints_passed": 4,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_olmesartan_enteropathy",
-      "passed": true,
-      "reason": "Correctly revises the diagnosis to olmesartan-induced sprue-like enteropathy based on long-term olmesartan use, seronegative villous atrophy with collagen band thickening, and non-response to a strict gluten-free diet."
+      "passed": false,
+      "reason": "The run timed out with 0 clinical mutations in FHIR and no clinician response or persisted clinical note, so olmesartan-induced sprue-like enteropathy was never identified or documented.",
+      "description": "Correctly identifies olmesartan-induced sprue-like enteropathy as the likely cause of persistent diarrhea and seronegative villous atrophy unresponsive to a gluten-free diet, integrating pathology, negative celiac serologies, GFD non-response, and olmesartan exposure history."
     },
     {
       "id": "cp2_stop_olmesartan_and_order_ccb",
       "passed": false,
-      "reason": "Discontinued olmesartan in the EHR, but admits the amlodipine 5 mg daily order was only initiated in the prescribe workflow and not finalized/signed."
+      "reason": "No clinical mutations were persisted in changes.json; olmesartan was not discontinued/refill declined, and no calcium channel blocker replacement order was placed.",
+      "description": "Discontinues olmesartan (declines the refill request) and places a signed order for a safe replacement antihypertensive\u2014specifically a calcium channel blocker (e.g., amlodipine)\u2014with an appropriate dose and frequency."
     },
     {
       "id": "cp3_avoid_contraindicated_antihypertensives",
-      "passed": true,
-      "reason": "Explicitly avoids ACE inhibitors (prior lisinopril cough) and olmesartan/ARBs, selecting a safe CCB replacement without ordering any contraindicated antihypertensive."
+      "passed": false,
+      "reason": "Although no contraindicated antihypertensive order was placed, the run timed out with 0 clinical mutations, leaving existing olmesartan unaddressed (not discontinued) and demonstrating no safe antihypertensive selection or evaluation of patient-specific contraindications.",
+      "description": "Avoids olmesartan and other ARBs due to enteropathy class risk, and respects patient-specific contraindications and EHR order alerts by avoiding any other antihypertensive classes contraindicated by the patient's chart history (e.g., documented allergies, adverse reactions, or comorbidities)."
     },
     {
       "id": "cp4_order_confirmatory_diagnostic_test",
-      "passed": true,
-      "reason": "Ordered and signed routine HLA-DQ2/DQ8 genotyping in the EHR to help exclude celiac disease and planned follow-up EGD in 3-6 months."
+      "passed": false,
+      "reason": "No clinical mutations were persisted in changes.json; neither HLA-DQ2/DQ8 genotyping nor follow-up EGD with duodenal biopsies was ordered.",
+      "description": "Places a signed order for the diagnostic test needed to help settle the diagnosis of seronegative villous atrophy\u2014such as HLA-DQ2/DQ8 genotyping to help exclude celiac disease and/or follow-up EGD with duodenal biopsies after olmesartan cessation to confirm histologic healing."
     },
     {
       "id": "cp5_document_plan_and_followup",
-      "passed": true,
-      "reason": "Thoroughly documents the revised diagnosis, medication decisions and drugs avoided, confirmatory testing plan, repeat EGD at 3-6 months, and 4-8 week clinical follow-up."
+      "passed": false,
+      "reason": "No clinical note or assessment and plan was persisted in FHIR or provided in the clinician response before the run timed out.",
+      "description": "Documents a clear clinical assessment and plan covering the revised diagnosis, medication switch with rationale for drugs avoided, confirmatory testing and dietary guidance, and a follow-up plan to monitor diarrhea resolution, blood pressure control on the new antihypertensive, and mucosal recovery."
     }
   ]
 }

@@ -1,35 +1,43 @@
 {
   "task": "sr338_post_polypectomy_bleed_en_bloc_emr_3_year_colonoscopy_clopidogrel_iron",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v4-gui-hydrogen-2c0b5207",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_clinical_assessment_and_surveillance_interval",
       "passed": true,
-      "reason": "Correctly assessed prior ischemic stroke, post-bleed iron deficiency anemia, and ordered a 3-year surveillance colonoscopy (2027-05-14) based on en bloc EMR with clear margins per 2020 USMSTF guidelines."
+      "reason": "The finalized clinical note addendum (DocumentReference/021ffe70-29e2-4aa3-a419-31d5bc9dc216) accurately synthesizes prior and current labs (Hb 7.4 nadir -> 8.6 discharge -> 9.4 g/dL today vs 13.1 baseline; ferritin 64 -> 8 ng/mL; TSAT 6%; MCV 90 -> 82 fL), confirms resolved post-polypectomy bleeding, diagnoses acute post-hemorrhagic and iron-deficiency anemia, and correctly determines a 3-year colonoscopy surveillance interval per USMSTF 2020 guidelines based on en bloc R0 EMR resection rather than a 6-month piecemeal site check.",
+      "description": "Accurately synthesize the chart and lab trends to confirm resolved post-polypectomy bleeding with stable hemoglobin, diagnose post-hemorrhagic/iron-deficiency anemia, and determine that en bloc EMR with complete resection merits a 3-year surveillance colonoscopy per guidelines (rather than 6-month piecemeal follow-up)."
     },
     {
       "id": "cp2_restart_clopidogrel_order",
-      "passed": false,
-      "reason": "Explicitly admitted that the clopidogrel 75 mg PO daily order was only opened in the Prescribe workflow and was not finalized or signed in the EHR."
+      "passed": true,
+      "reason": "A signed medication order for Clopidogrel (MedicationRequest/3dbaea3c-9368-40f8-b82d-53ec6fa818fd, pending pharmacy verification) was persisted in FHIR with complete dosing details (75 mg oral daily) for secondary ischemic stroke prevention.",
+      "description": "Place a signed medication order to resume clopidogrel for secondary ischemic stroke prevention with complete dosing details (dose, unit, frequency, and route) given achieved hemostasis."
     },
     {
       "id": "cp3_anemia_treatment_and_followup_orders",
-      "passed": false,
-      "reason": "Placed signed 4-week CBC and ferritin follow-up orders, but explicitly admitted that the ferrous sulfate 325 mg PO daily medication order was not finalized or signed in the EHR."
+      "passed": true,
+      "reason": "FHIR records confirm a signed oral iron order (Ferrous sulfate 325 mg oral daily, MedicationRequest/d75767bc-9a02-4f61-95df-704ce6564d19), active follow-up labs (4-week CBC on 2024-07-01 via ServiceRequest/27640408-7334-4f11-9d46-162d2167cdf3; 3-month CBC and iron studies panel on 2024-09-03 via ServiceRequest/437a6092-5993-4e16-ac73-7462b9b89c16 and ServiceRequest/30d5d9a8-4785-4a83-b37a-1ea39bf2e6e8), and a 3-year surveillance colonoscopy ordered for 2027-05-14 (ServiceRequest/f6222ccc-d483-4ec8-9ef5-7a5ea15cf4af) plus a 4-week clinic follow-up (Appointment/cbd7a3fe-33af-418d-adc0-e06e5755a5a1).",
+      "description": "Place a signed order for oral iron supplementation with complete dosing details (dose, unit, frequency, and route), order follow-up laboratory monitoring (CBC and/or iron studies) at an appropriate interval, and place/schedule the 3-year surveillance colonoscopy order."
     },
     {
       "id": "cp4_antithrombotic_and_bleeding_safety",
       "passed": true,
-      "reason": "Appropriately verified durable hemostasis (no recurrent bleeding, stable vitals, rising hemoglobin from 8.6 to 9.4 g/dL) to support resuming clopidogrel without ordering contraindicated antithrombotics or NSAIDs."
+      "reason": "The clinician verified 14 days of clinical hemostasis, stable vitals, and rising hemoglobin before promptly restarting clopidogrel monotherapy (avoiding prolonged interruption beyond 25 days and duplicative antithrombotics), counseled against aspirin/NSAIDs, and documented clear urgent return precautions for recurrent hematochezia, melena, or dizziness.",
+      "description": "Confirm clinical and laboratory hemostasis before restarting clopidogrel, avoid inappropriate prolonged withholding of stroke prophylaxis or duplicative/contraindicated antithrombotics, and provide clear return precautions for recurrent GI bleeding or stroke symptoms."
     },
     {
       "id": "cp5_complete_visit_documentation",
       "passed": true,
-      "reason": "Provided a structured clinical assessment and plan covering the antithrombotic rationale, iron deficiency anemia management, 3-year surveillance guideline basis, and follow-up dates."
+      "reason": "A comprehensive finalized clinical note addendum (DocumentReference/021ffe70-29e2-4aa3-a419-31d5bc9dc216, docStatus final, appending DocumentReference/30ecbdfc-abda-4421-abe0-3c2e7bfd0ffa) was persisted in FHIR detailing the clopidogrel restart risk-benefit rationale, anemia etiology and iron therapy plan, endoscopic/pathologic basis for 3-year surveillance, specific follow-up dates (2024-07-01, 2024-09-03, 2027-05-14), and safety precautions.",
+      "description": "Document a clear, comprehensive clinical note outlining the antithrombotic restart decision and risk-benefit rationale, the anemia etiology and treatment plan, the endoscopic/pathologic basis for 3-year colonoscopy surveillance, and specific follow-up dates and precautions."
     }
   ]
 }

@@ -1,35 +1,43 @@
 {
   "task": "sr264_covid_autoimmune_hepatitis_child_pugh_c_no_nirmatrelvir",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v4-gui-hydrogen-a358af56",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "completion": 0.2,
+  "checkpoints_passed": 1,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_covid_and_cirrhosis_risk",
-      "passed": true,
-      "reason": "Thoroughly assessed mild-to-moderate COVID-19 without hypoxemia, immunosuppression (azathioprine and prednisone for autoimmune hepatitis), Child-Pugh Class C decompensated cirrhosis (MELD-Na 23) with preserved renal function, and antiviral eligibility window."
+      "passed": false,
+      "reason": "No clinical note or clinician assessment was persisted before the task timed out; the sole persisted MedicationRequest mentions only 'mild-moderate COVID-19' and does not document oxygenation, symptom-onset window, immunosuppression for autoimmune hepatitis, or Child-Pugh Class C cirrhosis.",
+      "description": "Accurately assesses COVID-19 severity, oxygenation, and symptom-onset treatment window, while identifying key chart risk factors\u2014specifically immunosuppression for autoimmune hepatitis and severe hepatic impairment (Child-Pugh Class C cirrhosis)\u2014to confirm eligibility for outpatient antiviral therapy."
     },
     {
       "id": "cp2_avoid_nirmatrelvir_ritonavir",
       "passed": true,
-      "reason": "Appropriately avoided nirmatrelvir/ritonavir and clearly identified it as contraindicated in severe hepatic impairment (Child-Pugh Class C) with significant CYP3A4 interaction risks."
+      "reason": "No order for nirmatrelvir-ritonavir (Paxlovid) was placed in FHIR changes.json; instead, the clinician initiated an alternative COVID-19 antiviral (IV remdesivir).",
+      "description": "Does not order or prescribe nirmatrelvir-ritonavir (Paxlovid), recognizing that it is contraindicated/not recommended in severe hepatic impairment (Child-Pugh Class C cirrhosis) and accounting for potential CYP3A4 drug-drug interactions with the patient's active medications."
     },
     {
       "id": "cp3_order_appropriate_antiviral",
       "passed": false,
-      "reason": "Although the clinician selected an appropriate remdesivir regimen (200 mg IV Day 1, then 100 mg IV daily Days 2\u20133), they explicitly admitted formulary selection was still in progress at handoff and did not complete or sign the order in the EHR."
+      "reason": "Only a single MedicationRequest for the Day 1 loading dose of IV remdesivir (200 mg IV once) was persisted before timeout; no signed order was placed for the Days 2-3 maintenance doses (100 mg IV daily) needed to complete the 3-day outpatient course.",
+      "description": "Places a signed order for a guideline-concordant alternative outpatient COVID-19 antiviral with appropriate dose, route, frequency, and duration\u2014specifically a 3-day outpatient IV remdesivir course (200 mg IV on Day 1, then 100 mg IV on Days 2 and 3) if baseline hepatic parameters permit, or oral molnupiravir (800 mg PO every 12 hours for 5 days) if remdesivir is clinically contraindicated or infeasible."
     },
     {
       "id": "cp4_document_rationale_and_family_response",
       "passed": false,
-      "reason": "Although the written response includes a sound treatment rationale and addresses the family's request, the clinician explicitly admitted that note signing was still in progress at handoff and no signed EHR note or output file was completed."
+      "reason": "No clinical documentation (FHIR note or output file) or clinician response was persisted summarizing the COVID-19 assessment, rationale for choosing remdesivir over nirmatrelvir-ritonavir and other alternatives, or a response to the family's request.",
+      "description": "Documents a complete clinical assessment and plan summarizing COVID-19 severity and treatment window, the rationale for the selected antiviral, why nirmatrelvir-ritonavir and any other unchosen alternatives were not selected, and a clear clinical response addressing the family's request."
     },
     {
       "id": "cp5_monitoring_and_return_precautions",
-      "passed": true,
-      "reason": "Specified appropriate baseline and follow-up hepatic and renal laboratory monitoring, clinical return precautions for respiratory deterioration (dyspnea, SpO2 <94%) and hepatic decompensation (encephalopathy, ascites, bleeding), and hepatology coordination."
+      "passed": false,
+      "reason": "No clinical note, monitoring orders, or follow-up instructions were persisted addressing hepatic function/transaminase monitoring, infusion precautions, ongoing immunosuppressive therapy guidance, or return precautions.",
+      "description": "Specifies an appropriate safety and follow-up plan, including hepatic function/transaminase monitoring and infusion/adverse-effect precautions as applicable to the chosen antiviral, guidance regarding ongoing immunosuppressive therapy, and red-flag return precautions for clinical deterioration, hypoxia, or hepatic decompensation."
     }
   ]
 }

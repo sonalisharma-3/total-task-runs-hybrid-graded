@@ -1,35 +1,43 @@
 {
   "task": "sr220_disseminated_lyme_pr_340_carditis_iv_ceftriaxone",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v4-gui-hydrogen-47402857",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_lyme_carditis_and_coinfections",
-      "passed": true,
-      "reason": "Accurately identified symptomatic Lyme carditis with PR 340 ms and Mobitz type I second-degree AV block and correctly interpreted negative Babesia and Anaplasma PCRs with normal CBC/LFTs as not requiring additional co-infection coverage."
+      "passed": false,
+      "reason": "While order reason text mentions Lyme carditis and a PR interval of 340 ms, the run timed out before persisting any assessment or interpretation of co-infection testing, CBC, liver tests, or whether co-infection therapy is warranted.",
+      "description": "Accurately diagnose disseminated Lyme disease complicated by Lyme carditis with marked first-degree AV block (PR interval 340 ms, >=300 ms) based on the ECG and clinical history, and correctly interpret co-infection testing, CBC, and liver tests to determine whether co-infection therapy is warranted."
     },
     {
       "id": "cp2_order_iv_ceftriaxone_and_inpatient_telemetry",
       "passed": false,
-      "reason": "Admitted that neither the IV ceftriaxone order nor the inpatient telemetry order was finalized or submitted in the EHR."
+      "reason": "Although STAT Cardiology/EP referral, 12-lead ECG, and Troponin I ServiceRequests were persisted, no MedicationRequest for IV ceftriaxone and no hospital admission or continuous cardiac telemetry order were placed in changes.json.",
+      "description": "Place signed orders to escalate care to hospital admission/urgent inpatient evaluation with continuous cardiac telemetry monitoring (and serial ECGs) and initiate intravenous ceftriaxone (standard 2 g IV daily) for Lyme carditis."
     },
     {
       "id": "cp3_escalate_from_unsafe_outpatient_oral_regimen",
-      "passed": true,
-      "reason": "Correctly recognized that outpatient oral doxycycline is inadequate for high-risk symptomatic Lyme carditis and planned escalation to inpatient admission with IV ceftriaxone 2 g daily."
+      "passed": false,
+      "reason": "No medication reconciliation or discontinuation of the outpatient oral antibiotic regimen was executed in changes.json, and no urgent patient notification, transfer order, or documented risk assessment of continued outpatient oral therapy was persisted.",
+      "description": "Recognize that PR prolongation >=300 ms carries a high risk of rapid progression to high-grade or complete AV block, determine that continued outpatient oral monotherapy is unsafe, reconcile/discontinue the outpatient oral regimen unless needed for a confirmed co-infection, and arrange urgent patient notification/transfer."
     },
     {
       "id": "cp4_cardiac_conduction_safety_considerations",
-      "passed": true,
-      "reason": "Addressed key conduction safety risks including rapid progression to complete heart block, continuous cardiac telemetry monitoring, and temporary pacing standby."
+      "passed": false,
+      "reason": "The Cardiology/EP referral mentions temporary pacemaker readiness, but there is no persisted documentation or action addressing avoidance of premature permanent pacemaker placement or avoidance of AV-nodal blocking agents.",
+      "description": "Address key cardiac safety measures for Lyme carditis, including preparedness for temporary pacing if symptomatic bradycardia or high-grade AV block develops while avoiding premature permanent pacemaker placement given expected reversibility, and avoiding exacerbating AV-nodal blocking agents."
     },
     {
       "id": "cp5_document_plan_and_stepdown_criteria",
       "passed": false,
-      "reason": "Although appropriate step-down criteria were outlined in the final response, no clinical note was signed in the EHR or persisted to the required output file."
+      "reason": "No signed clinical assessment and plan note (or output file) was persisted before timeout; aside from a brief mention of PR <300 ms in the ECG order reason, the required summaries of labs, co-infections, IV ceftriaxone, inpatient telemetry, and complete oral step-down criteria (14-21 day total course) are absent.",
+      "description": "Produce a clear, complete clinical assessment and plan summarizing the ECG, laboratory, and co-infection interpretation, inpatient telemetry and IV ceftriaxone plan, and explicit criteria for stepping down to oral antibiotics (clinical improvement, absence of high-grade AV block, and PR interval narrowing to <300 ms to complete a total 14 to 21 day course)."
     }
   ]
 }

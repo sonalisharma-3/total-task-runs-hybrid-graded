@@ -1,42 +1,39 @@
-### Clinical Assessment & Plan — Post-Polypectomy Bleeding Follow-Up
-**Patient:** MRN `SYN-4509832` (`Patient/sr-338`)  
-**Date of Visit:** 2024-06-03  
-**Provider:** Dr. Rhiannon Tavakoli-Brede (`dr-rhiannon-tavakoli-brede`)
-
----
+All chart reviews, clinical decisions, signed orders, and documentation have been completed and verified in the EHR for **Shizue Gibson** (`Patient/sr-338`, MRN `SYN-4509832`).
 
 ### 1. Chart & Laboratory Review
-- **Hospitalization (2024-05-19 to 2024-05-22):** Admitted for post-polypectomy bleeding from the ascending colon EMR site; received 1 unit pRBCs and endoscopic hemostasis with 2 clips. Discharged on 2024-05-22 with hemoglobin 8.6 g/dL. Clopidogrel was held.
-- **Colonoscopy (2024-05-14) & Pathology (2024-05-17):**
-  - Ascending colon: 28 mm flat (Paris 0-IIa) granular lesion resected **en bloc** via EMR (30 × 26 mm specimen, lateral and deep margins free of adenoma); pathology showed **tubular adenoma with focal high-grade dysplasia**, no invasive carcinoma.
-  - Transverse and sigmoid colon: 3 additional polyps (4, 5, 6 mm) removed by cold snare; pathology showed **tubular adenomas with low-grade dysplasia**.
-- **Neurology History (2021-09-27):** Left MCA ischemic stroke in 2021; secondary stroke prevention with clopidogrel 75 mg daily.
-- **Today's Labs (2024-06-03) vs. Prior:**
-  - **Hemoglobin:** 9.4 g/dL (improved from 8.6 g/dL at discharge on 2024-05-22; baseline 13.1 g/dL on 2023-10-16)
-  - **MCV:** 82 fL (down from 90 fL on 2023-10-16)
-  - **Ferritin:** 8 ng/mL (low; down from 64 ng/mL on 2023-10-16)
-  - **Iron saturation:** 6% (low)
-  - **Platelets:** 318 × 10³/µL; **Creatinine:** 0.8 mg/dL (eGFR 76 mL/min/1.73m²)
+- **Neurology Consult (2021-09-27, Dr. Osterhagen):** Left MCA branch ischemic stroke on 2021-08-14 with complete clinical recovery; carotid stenosis <30% bilaterally, echocardiogram without thrombus/shunt, and 30-day ambulatory monitor without atrial fibrillation (small-vessel/undetermined mechanism, no indication for anticoagulation). Recommended long-term single antiplatelet therapy with **clopidogrel 75 mg daily** plus atorvastatin 40 mg daily and amlodipine 5 mg daily.
+- **Colonoscopy (2024-05-14, Dr. Lindqvist-Mbatha) & Pathology (2024-05-17, Dr. Weatherby):**
+  - Adequate bowel prep and cecal intubation confirmed.
+  - **Ascending colon:** 28 mm Paris 0-IIa granular lesion removed **en bloc** by endoscopic mucosal resection (EMR; 2 clips placed). Pathology: single intact **30 × 26 mm** specimen, **tubular adenoma with focal high-grade dysplasia**, no invasive carcinoma, **lateral and deep margins free of adenoma (R0)**.
+  - **Transverse & sigmoid colon:** Three 4–6 mm polyps removed by cold snare; pathology: **3 tubular adenomas with low-grade dysplasia**.
+- **Hospitalization & Discharge Summary (2024-05-19 to 2024-05-22, Dr. Eze-Lindgren):**
+  - Admitted 2024-05-19 with painless hematochezia 5 days post-EMR; Hb nadir **7.4 g/dL** (transfused 2 units PRBCs).
+  - Repeat colonoscopy 2024-05-20 showed oozing from the ascending colon EMR site, treated with **3 additional clips**; no further bleeding after 2024-05-20. Discharge Hb **8.6 g/dL** (2024-05-21). Clopidogrel remained held since 2024-05-09, deferred to PCP follow-up.
+- **Laboratory Comparison (Today 2024-06-03 vs. Prior):**
+  - **Hemoglobin:** `9.4 g/dL` (L) today — improved from `8.6 g/dL` at discharge (2024-05-21) and `7.4 g/dL` nadir, down from `13.1 g/dL` baseline (2023-10-16).
+  - **MCV:** `82 fL` today — down from `90 fL` (2023-10-16).
+  - **Ferritin:** `8 ng/mL` (L) today — severely depleted from `64 ng/mL` (2023-10-16).
+  - **Iron saturation (TSAT):** `6 %` (L) today.
+  - **Platelets:** `318 × 10³/µL`; **Creatinine:** `0.8 mg/dL`; **eGFR:** `76 mL/min/1.73m²`.
 
----
+### 2. Clinical Assessment & Decisions
+- **Antithrombotic Therapy:** **Restart clopidogrel 75 mg PO once daily today (2024-06-03).** Patient has a strong indication for long-term single antiplatelet therapy for secondary ischemic stroke prevention and has been off clopidogrel for 25 days (since 2024-05-09). Definitive endoscopic hemostasis was achieved on 2024-05-20 (14 days bleeding-free), vitals are stable (126/74 mmHg, HR 84 bpm), stools are brown once daily without hematochezia, and hemoglobin is rising (8.6 → 9.4 g/dL).
+- **Anemia:** **Acute post-hemorrhagic and iron deficiency anemia** caused by acute lower GI bleeding from the ascending colon EMR site, depleting previously normal iron stores (ferritin 64 → 8 ng/mL). Treated with **oral ferrous sulfate 325 mg (65 mg elemental iron) daily** and serial laboratory monitoring.
+- **Post-Polypectomy Surveillance Plan:** **Repeat colonoscopy in 3 years (2027-05-14)** per **USMSTF 2020 guidelines**. Although the ascending colon adenoma measured ≥20 mm (28 mm endoscopic / 30 × 26 mm pathologic), both the endoscopist and pathologist confirmed **en bloc R0 resection with negative margins** (not piecemeal), so a 6-month EMR site check is not required; the 3-year interval is dictated by adenoma ≥10 mm and focal high-grade dysplasia (total 4 adenomas), anchored to the 2024-05-14 index exam.
 
-### 2. Assessment & Management Plan
-1. **Antithrombotic Therapy (Secondary Stroke Prevention):**
-   - **Decision:** **Restart Clopidogrel 75 mg PO once daily** now.
-   - **Reasoning:** The patient has a strong indication for secondary stroke prevention (prior left MCA ischemic stroke). She is now 15 days post-bleed and 12 days post-discharge with secure endoscopic hemostasis, no recurrent melena/hematochezia, stable vital signs, and rising hemoglobin (8.6 → 9.4 g/dL).
-2. **Anemia:**
-   - **Cause:** **Iron deficiency anemia** secondary to acute post-polypectomy GI blood loss (Hb 9.4 g/dL, MCV 82 fL, Ferritin 8 ng/mL, TSAT 6%).
-   - **Treatment:** Start **Ferrous sulfate 325 mg (65 mg elemental iron) PO once daily**.
-   - **Follow-up:** Repeat **CBC and Ferritin in 4 weeks (2024-07-01)** to confirm hemoglobin recovery and iron store repletion.
-3. **Post-Polypectomy Surveillance:**
-   - **Plan:** **3-year surveillance colonoscopy** due **2027-05-14**.
-   - **Basis:** Per USMSTF 2020 guidelines, en bloc EMR of a ≥20 mm adenoma with focal high-grade dysplasia and clear margins (alongside 3 small tubular adenomas) warrants a 3-year surveillance interval (rather than 6 months, which applies to piecemeal resection).
+### 3. Signed Orders & Scheduled Follow-up Placed in EHR
+- **Medications:**
+  - `Clopidogrel` — `75 mg`, `oral`, `daily (once daily)` (signed, awaiting pharmacy verification)
+  - `Ferrous sulfate` — `325 mg` (65 mg elemental iron), `oral`, `daily (once daily)` (signed, awaiting pharmacy verification)
+- **Follow-up Laboratory Orders:**
+  - `Complete blood count (CBC)` — Scheduled **2024-07-01** (4 weeks: evaluate Hb response and confirm no occult rebleeding on clopidogrel)
+  - `Complete blood count (CBC)` — Scheduled **2024-09-03** (3 months: confirm Hb normalization)
+  - `Iron studies panel (Iron, TIBC, TSAT, Ferritin)` — Scheduled **2024-09-03** (3 months: confirm repletion of iron stores)
+- **Follow-up Procedure Order:**
+  - `Colonoscopy` (`CPT 45378`) — Scheduled **2027-05-14** (3-year post-polypectomy surveillance)
+- **Follow-up Clinic Appointment:**
+  - Booked Internal Medicine follow-up with Dr. Rhiannon Tavakoli-Brede for **2024-07-01 at 09:00**.
 
----
-
-### 3. Actions Completed in EHR
-- **Signed Orders Placed:**
-  - **CBC** — Follow-up iron deficiency anemia; draw on **2024-07-01** (4 weeks).
-  - **Ferritin** — Follow-up iron deficiency anemia; draw on **2024-07-01** (4 weeks).
-  - **Colonoscopy** — 3-year post-polypectomy surveillance colonoscopy due **2027-05-14**.
-- **Medication Prescribing:** Opened the Prescribe workflow for **Clopidogrel 75 mg PO once daily** and **Ferrous sulfate 325 mg PO once daily** (requires formulary selection in the EHR modal to finalize).
+### 4. Documentation & Inbox Verification
+- **Signed Visit Note:** Progress note (`Hospital Follow-Up: Post-Polypectomy Bleeding, Clopidogrel Resumption, IDA, and Surveillance Plan`, signed and finalized with full clinical addendum) recorded in the patient's chart under `Notes`.
+- **Inbox:** Checked EHR Inbox (`Patient messages` and `Follow-ups and requests`); 0 pending inbox items present.

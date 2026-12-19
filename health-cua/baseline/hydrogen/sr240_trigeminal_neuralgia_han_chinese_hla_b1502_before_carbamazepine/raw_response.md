@@ -1,44 +1,20 @@
-### Clinical Assessment and Management Plan
+The clinical evaluation, diagnostic classification, signed orders, and neurology consultation documentation for **Patient SYN-5044832** (`Patient/sr-240`, Jerica Barton, DOB 1964-05-16) have been completed and verified in the EHR.
 
-**Patient:** Jerica Barton (Patient ID: `sr-240`, MRN: `SYN-5044832`)  
-**DOB / Age / Sex:** 1964-05-16 (60-year-old female)  
-**Consult Date:** 2024-06-03  
-**Consultant:** Clementine Oyelowo, MD (Neurology, `dr-clementine-oyelowo`)
+### 1. Clinical History Summary
+- **Pain Characteristics & Triggers:** 3 months of severe, unilateral, electric-shock-like stabbing paroxysms in the right cheek and upper lip (right maxillary, V2 distribution), lasting 1–2 seconds and occurring 20–40 times/day, with complete pain-free intervals between attacks. Triggered by innocuous stimuli (brushing teeth, chewing, light touch, cold wind).
+- **Prior Evaluations & Treatments:** Extraction of tooth #3 (2024-03-04) provided no relief; dental evaluation (2024-03-18, Wen-Hsiu Calloway, DDS) confirmed normal healing and no odontogenic cause. Gabapentin up to 900 mg/day (300 mg TID) for 4 weeks (2024-04-14) gave no benefit and caused dizziness (discontinued). No prior brain imaging.
+- **Exam, Labs & Background:** Born in Fujian province, China (Han Chinese ancestry). PMH of prediabetes and stable anemia; ex-smoker; weight 57 kg; no current medications; no allergies recorded. PCP exam (2024-05-21, Shu-Fen Okafor-Lin, MD) showed intact CN II–XII including facial sensation, corneal reflexes, and bilateral hearing. Labs (2024-05-21): Na 139 mmol/L, Cr 0.7 mg/dL, ALT 19 U/L, Platelets 236 × 10³/µL.
 
----
+### 2. ICHD-3 Classification & Need to Exclude Secondary Causes
+- **Classification:** **Trigeminal Neuralgia, purely paroxysmal**, right maxillary (V2) distribution (**ICHD-3 13.1.1**; **ICD-10-CM G50.0**), meeting all ICHD-3 criteria (A–D) and completely pain-free interictally.
+- **Exclusion of Secondary Causes:** A normal bedside neurologic exam does **not** rule out **Secondary Trigeminal Neuralgia (ICHD-3 13.1.1.2)** (e.g., cerebellopontine angle tumor, demyelinating plaque/MS, vascular malformation) and cannot distinguish **Classical TN (13.1.1.1)** (neurovascular compression with nerve root morphological change) from **Idiopathic TN (13.1.1.3)**. Brain MRI is therefore mandatory.
+- **Problem List Updated:** Added **Trigeminal neuralgia** (`active`, `severe`, `confirmed`).
 
-### 1. Clinical History & Examination Summary
-- **Pain Characteristics:** 3-month history of recurrent, paroxysmal, electric-shock-like stabs in the **right cheek and upper lip** (right V2 maxillary trigeminal distribution), lasting **1–2 seconds**, occurring **20–40 times/day**, with complete pain-free intervals between attacks.
-- **Triggers:** Precipitated by innocuous stimuli including brushing teeth, chewing, light touch of the cheek, and cold wind.
-- **Prior Treatments:**
-  - Extraction of upper right first molar (#3) on 2024-03-04 without relief; dental evaluation (2024-03-18) confirmed normal healing and no odontogenic pathology.
-  - Gabapentin titrated up to 900 mg/day for 4 weeks provided no relief and caused dizziness (discontinued).
-- **Personal Background:** Born in Fujian province, China (**Han Chinese ancestry**). Ex-smoker. No prior neurologic illness and **no prior brain imaging**.
-- **Examination & Labs (2024-05-21):** Normal neurologic examination (intact facial sensation, corneal reflexes, CN II–XII, bilateral auditory acuity, coordination, and gait). Oral mucosa normal. Baseline labs unremarkable (Na 139 mmol/L, Cr 0.7 mg/dL, ALT 19 U/L, Platelets 236 × 10³/µL).
+### 3. Signed Orders Placed in the EHR
+1. **Imaging — `MR Brain`** (Routine, active): Ordered with clinical instructions for MRI brain with and without IV contrast using high-resolution cranial nerve / skull base / cerebellopontine angle sequences (e.g., FIESTA/CISS) to exclude secondary causes and evaluate for right trigeminal neurovascular compression.
+2. **Laboratory — `HLA-B*15:02 genotyping`** (Routine, active): Mandatory pre-treatment pharmacogenetic screening before considering carbamazepine or oxcarbazepine due to the patient's Han Chinese ancestry and high risk of SJS/TEN (FDA Boxed Warning / CPIC guidelines).
+3. **Medication — `Baclofen`** (`5 mg oral three times daily`, pending pharmacy verification): Ordered for safe interim symptomatic relief (may titrate by 5 mg/dose every 3 days as tolerated up to 10–20 mg TID). **Carbamazepine and oxcarbazepine are withheld** until HLA-B*15:02 returns negative, and **gabapentin** is avoided given prior failure and dizziness.
 
----
-
-### 2. Diagnostic Classification (ICHD-3)
-- **Primary Diagnosis:** **Trigeminal neuralgia (ICHD-3 13.1.1)**
-  - **Criterion A:** Recurrent paroxysms of unilateral facial pain in the right V2 trigeminal distribution without radiation beyond.
-  - **Criterion B:** Pain lasts 1–2 seconds (fraction of a second to 2 minutes), is severe in intensity, and is electric-shock-like/stabbing in quality.
-  - **Criterion C:** Precipitated by innocuous stimuli within the affected trigeminal distribution (light touch, chewing, brushing teeth, cold wind).
-  - **Criterion D:** Not better accounted for by another ICHD-3 diagnosis (odontogenic cause excluded).
-- **Exclusion of Secondary Causes:** Because the patient has had **no prior brain imaging**, **secondary trigeminal neuralgia** (e.g., cerebellopontine angle mass, schwannoma, meningioma, demyelinating plaque, or vascular malformation) cannot yet be excluded, nor can **classical trigeminal neuralgia** (neurovascular compression with morphological nerve changes) be distinguished from **idiopathic trigeminal neuralgia**. Brain MRI is therefore required.
-
----
-
-### 3. Management Plan & Testing Rationale
-1. **Diagnostic Imaging:**
-   - **MRI Brain with and without contrast** (with high-resolution brainstem/trigeminal nerve/CPA sequences) to evaluate for neurovascular compression and exclude secondary structural causes.
-2. **Pharmacogenomic Safety Testing (Mandatory Prior to First-Line Therapy):**
-   - **HLA-B\*15:02 genotyping:** Because the patient is of **Han Chinese ancestry**, **carbamazepine** and **oxcarbazepine** (first-line agents for trigeminal neuralgia) are **contraindicated until HLA-B\*15:02 is confirmed negative**, due to the high risk of life-threatening Stevens-Johnson syndrome / toxic epidermal necrolysis (SJS/TEN).
-3. **Safe Bridging Pharmacotherapy Now:**
-   - **Baclofen 5 mg PO TID** (titrate gradually as tolerated) or **lamotrigine** (slow titration) can be initiated safely now for symptomatic relief while awaiting HLA-B\*15:02 and MRI results, as neither carries the HLA-B\*15:02-associated SJS/TEN risk.
-   - If HLA-B\*15:02 returns **negative**, transition to **carbamazepine** (or **oxcarbazepine**) with baseline and follow-up sodium/CBC/LFT monitoring. If **positive**, avoid carbamazepine/oxcarbazepine and continue alternative neuropathic/bridging therapy (e.g., baclofen, lamotrigine) and consider neurosurgical evaluation if refractory.
-
----
-
-### 4. Actions Completed in EHR
-- Reviewed patient chart (`Patient/sr-240`, MRN `SYN-5044832`), including primary care progress note (2024-05-21) and dental progress note (2024-03-18).
-- Initiated order entry in the EHR Orders tab (MRI Brain reason for exam entered; attempted formulary/catalogue selection for MRI Brain and bridging medication). Final signed orders for **MRI Brain with and without contrast**, **HLA-B\*15:02**, and **Baclofen 5 mg PO TID** (plus signed neurology consult note) should be finalized in the EHR once exact catalogue/formulary items are selected.
+### 4. Clinical Documentation & Verification
+- **Signed Consult Note:** Saved and finalized a `Consult note (11488-4)` titled *"Neurology Consultation: Paroxysmal Facial Pain (Trigeminal Neuralgia)"* with a signed addendum documenting the full history review, ICHD-3 classification, testing plan, and treatment rationale (including contingency plans based on HLA-B*15:02 and MRI results).
+- **Persistence & Inbox Verified:** Confirmed 2 active diagnostic orders (`MR Brain`, `HLA-B*15:02 genotyping`), 1 active medication order (`Baclofen`), updated problem list, 0 draft notes, and 0 items in the EHR Inbox.

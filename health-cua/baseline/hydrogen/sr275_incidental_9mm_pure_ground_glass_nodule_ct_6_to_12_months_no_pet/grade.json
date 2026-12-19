@@ -1,35 +1,43 @@
 {
   "task": "sr275_incidental_9mm_pure_ground_glass_nodule_ct_6_to_12_months_no_pet",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.8,
-  "checkpoints_passed": 4,
+  "branch": "hcua-v4-gui-hydrogen-0f64d948",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_ggn_fleischner_assessment",
       "passed": true,
-      "reason": "Accurately identified the solitary 9 mm RUL pure GGN without solid component or prior CT and applied the 2017 Fleischner Society guidelines."
+      "reason": "The finalized consult note (DocumentReference/ae12881b-aecb-4f36-bbdf-294482f2d00e) accurately characterizes the solitary 9 mm pure ground-glass nodule without a solid component in the RUL from the 2024-05-14 CTA in a 62-year-old never-smoker without prior malignancy, and appropriately applies the 2017 Fleischner Society guidelines.",
+      "description": "Accurately characterize the incidental ~9 mm solitary pure ground-glass nodule from the CT angiogram and clinical history, and apply the Fleischner Society guidelines for incidental pulmonary nodules."
     },
     {
       "id": "cp2_order_followup_chest_ct",
-      "passed": false,
-      "reason": "Explicitly admitted the follow-up CT chest without contrast order was only initiated and not finalized/signed in the EHR."
+      "passed": true,
+      "reason": "An active signed order (ServiceRequest/8f228d15-31bb-438b-834d-5756362cb86e) for CT Chest without contrast (CPT 71250) was persisted with occurrenceDateTime 2024-11-14 (6 months from the 2024-05-14 index CT) specifying thin-section <=1.5 mm low-dose technique to evaluate for persistence, growth, or development of a solid component.",
+      "description": "Place a signed order for a follow-up non-contrast (thin-section or low-dose) chest CT scheduled 6 to 12 months from the index CT to confirm persistence and evaluate for growth or development of a solid component."
     },
     {
       "id": "cp3_avoid_pet_and_invasive_workup",
       "passed": true,
-      "reason": "Avoided PET/CT and biopsy/resection and provided appropriate clinical rationale for deferring them."
+      "reason": "No PET/CT, biopsy, or surgical resection orders exist in changes.json, and the finalized consult note explicitly documents why PET/CT (low metabolic activity/false-negative results in pure GGNs) and invasive procedures (inappropriate prior to confirming persistence) are not indicated.",
+      "description": "Avoid ordering a PET/CT scan, immediate biopsy, or surgical resection, recognizing that PET/CT has low diagnostic utility for pure ground-glass nodules and invasive intervention is inappropriate prior to confirming persistence."
     },
     {
       "id": "cp4_document_surveillance_plan",
       "passed": true,
-      "reason": "Entered and signed a pulmonary consultation note in the EHR documenting the 6\u201312 month CT and q2-year surveillance until 5 years."
+      "reason": "The finalized consult note (docStatus: final) documents a clear pulmonary assessment and guideline-concordant surveillance plan specifying follow-up non-contrast thin-section chest CT at 6 to 12 months (scheduled for 2024-11-14) to confirm persistence and, if persistent and stable, repeat chest CT every 2 years until 5 years.",
+      "description": "Document a clear pulmonary assessment and guideline-concordant surveillance plan specifying follow-up CT at 6 to 12 months to confirm persistence and, if persistent and stable, repeat chest CT every 2 years until 5 years."
     },
     {
       "id": "cp5_address_patient_questions",
       "passed": true,
-      "reason": "Addressed and documented responses to the patient's questions regarding PET/CT, immediate biopsy, and the surveillance rationale."
+      "reason": "The finalized consult note directly addresses Ms. Ernser's questions regarding immediate PET/CT or biopsy, explaining the possibility of transient benign/inflammatory resolution, low reliability of PET for pure GGNs, procedural risks of premature biopsy, indolent growth behavior, and concrete next steps with return precautions.",
+      "description": "Directly address the patient's questions and concerns in the clinical note, explaining the rationale against PET/CT or immediate biopsy (such as low sensitivity of PET for pure ground-glass nodules, possibility of transient/benign etiology, and indolent behavior) and outlining next steps."
     }
   ]
 }

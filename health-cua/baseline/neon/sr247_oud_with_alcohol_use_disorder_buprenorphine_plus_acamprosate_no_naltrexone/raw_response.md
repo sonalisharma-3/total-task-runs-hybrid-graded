@@ -1,76 +1,25 @@
-### Clinical Assessment & Management Plan: Opioid Use Disorder and Alcohol Use Disorder
+I have completed the substance use medication review, entered all recommended signed medication orders, and documented a signed clinical progress note in the EHR for **Julio Armenta (`Patient/sr-247`, MRN `SYN-7923427`)** on branch `hcua-v4-gui-neon-f939c5f1`.
 
-**Patient:** Julio Armenta (MRN: SYN-7923427; Patient/sr-247)  
-**Age/Sex:** 40-year-old male (DOB: 1983-12-06)  
-**Date/Time:** 2024-06-03 15:00 UTC  
-**Provider:** Dr. Pilar Esquivel-Moss (`dr-pilar-esquivel-moss`)
+### 1. Clinical Review Summary
+- **Opioid use**: Active daily non-prescribed short-acting **oxycodone 60–80 mg/day** (transitioned after hydrocodone/acetaminophen for chronic shoulder pain stopped in 2022); last use the night prior to the 2024-05-30 visit.
+- **Alcohol use & withdrawal**: **4–5 beers most evenings**; no history of withdrawal seizures or delirium tremens; **CIWA-Ar = 2** (low acute withdrawal risk). Denies benzodiazepine use; ex-smoker.
+- **Urine drug screen (LC-MS/MS, 2024-05-30)**: **Positive** for oxycodone, oxymorphone, and ethyl glucuronide (EtG); **negative** for fentanyl, methadone, buprenorphine, and benzodiazepines.
+- **Hepatic & renal function (2024-05-30)**: Mildly elevated **AST 71 U/L**, **ALT 48 U/L**, and **GGT 112 U/L** with normal **total bilirubin 0.8 mg/dL**; normal renal function (**creatinine 0.9 mg/dL**, **eGFR 101 mL/min/1.73m²**).
 
----
+### 2. Medication Assessment & Safety Rationale
+- **Naltrexone (requested by patient) — CONTRAINDICATED NOW / UNSAFE COMBINATION**:
+  - Full mu-opioid antagonist; initiating during active daily oxycodone use (oxycodone/oxymorphone positive UDS) would cause **severe precipitated opioid withdrawal** (requires ≥7–10 days of complete short-acting opioid abstinence prior to initiation).
+  - Strictly **contraindicated in combination with buprenorphine-naloxone** (precipitates withdrawal and blocks MOUD efficacy).
+- **Opioid Use Disorder → Buprenorphine / Naloxone**: First-line outpatient primary care MOUD; safe with mild baseline LFT elevation (<3× ULN, normal bilirubin); fentanyl-negative/methadone-negative UDS supports standard outpatient home induction.
+- **Alcohol Use Disorder → Acamprosate**: First-line safe option alongside buprenorphine-naloxone; **no opioid receptor interaction**, **not hepatically metabolized** (ideal with elevated AST/ALT/GGT), and **renally excreted unchanged** (full standard dosing safe with eGFR 101 mL/min/1.73m²).
+- **Other avoided combinations**: Avoid **benzodiazepines** and **gabapentinoids** (additive CNS/respiratory depression with buprenorphine/opioids) and **disulfiram** (hepatotoxicity risk and severe ethanol reaction).
+- **Overdose rescue → Intranasal Naloxone**: Standard-of-care harm reduction for OUD with active non-prescribed opioid and alcohol use.
 
-### 1. Review of Substance Use History, Labs, and Diagnostics
+### 3. Signed Orders Verified in EHR
+1. **Buprenorphine / Naloxone (`RxNorm 1819`)** — **8 mg sublingual once daily** (7-day supply with Day 1 induction protocol: wait ≥12–24 hours after last oxycodone dose until mild-to-moderate withdrawal / COWS ≥8–12; Day 1 start 4 mg/1 mg SL, repeat 4 mg/1 mg SL in 1–2 hours if withdrawal persists without worsening up to 8 mg/2 mg; Day 2 onward 8 mg/2 mg SL once daily).
+2. **Acamprosate (`RxNorm 201`)** — **666 mg (two 333 mg delayed-release tablets) oral three times daily (TID)**, swallow whole, initiate upon alcohol abstinence and continue even if a lapse occurs (30-day supply).
+3. **Naloxone (`RxNorm 7242`)** — **4 mg intranasal PRN** for suspected opioid overdose (call 911; repeat every 2–3 minutes PRN; 1 carton / 2 sprays).
 
-* **Opioid Use Disorder (Moderate):**
-  * History of chronic shoulder pain; after prescribed hydrocodone ended in 2022, transitioned to non-prescribed oxycodone.
-  * **Current use:** 60–80 mg of non-prescribed oxycodone daily; **last use was last night** (active daily full-agonist opioid use).
-* **Alcohol Use Disorder (Moderate):**
-  * **Current use:** 4–5 beers most evenings.
-  * **Withdrawal history:** No prior alcohol withdrawal seizures or delirium tremens. Currently without significant alcohol withdrawal symptoms (**CIWA-Ar = 2**).
-* **Other Substance Use:** Denies benzodiazepine use; ex-smoker.
-* **Urine Drug Screen (2024-05-30, LC-MS/MS confirmed):**
-  * **Oxycodone & oxymorphone:** Positive (confirms recent full-agonist opioid use).
-  * **Fentanyl, methadone, buprenorphine, benzodiazepines:** Negative.
-  * **Ethyl glucuronide (EtG):** Positive (consistent with recent alcohol consumption).
-* **Organ Function (2024-05-30):**
-  * **Liver function:** Mildly elevated transaminases and GGT (**AST 71 U/L, ALT 48 U/L, GGT 112 U/L**), consistent with alcohol use; **total bilirubin 0.8 mg/dL** (normal).
-  * **Kidney function:** Normal (**Creatinine 0.9 mg/dL, eGFR 101 mL/min/1.73m²**).
-* **Current Medications:** Naproxen 500 mg PO BID PRN, omeprazole 20 mg PO daily, hydroxyzine 25 mg PO q8h PRN.
-
----
-
-### 2. Assessment of Treatment Options & Medication Safety
-
-* **Why Naltrexone is Contraindicated Now (and Unsafe with Buprenorphine):**
-  * Although the patient requested naltrexone hoping it would treat both disorders, **naltrexone is a full mu-opioid receptor antagonist**.
-  * Initiating naltrexone in a patient with active daily oxycodone use (last use last night; UDS positive for oxycodone/oxymorphone) would precipitate **severe acute opioid withdrawal**. Naltrexone requires a minimum of 7–10 days of complete opioid abstinence before initiation.
-  * Furthermore, **naltrexone cannot be combined with buprenorphine** (or methadone), as it blocks buprenorphine's effect and precipitates withdrawal.
-* **Appropriate Medication for Opioid Use Disorder (OUD):**
-  * **Buprenorphine/naloxone (Suboxone)** sublingual film/tablet is first-line, office-based MOUD in primary care. It suppresses opioid cravings and withdrawal, reduces overdose mortality, and is safe to initiate once the patient enters moderate opioid withdrawal.
-* **Appropriate Medication for Alcohol Use Disorder (AUD):**
-  * **Acamprosate** is first-line, FDA-approved for AUD, and **safe to combine with buprenorphine/naloxone** (modulates glutamate/GABA neurotransmission without opioid receptor activity).
-  * Acamprosate is **renally excreted with no hepatic metabolism**, making it ideal given the patient's **normal renal function (eGFR 101)** and **mildly elevated liver enzymes (AST 71, ALT 48, GGT 112)**.
-  * *Alternatives avoided:* Disulfiram (hepatotoxicity risk with elevated LFTs, requires strict abstinence/supervision) and gabapentin (off-label; additive sedation/respiratory depression risk with buprenorphine).
-  * *Alcohol withdrawal management:* Low risk for severe withdrawal (CIWA-Ar 2, no history of seizures/DTs); scheduled benzodiazepines are not indicated and should be avoided due to overdose/respiratory depression risk with opioids/buprenorphine.
-* **Harm Reduction:**
-  * **Intranasal naloxone** should be co-prescribed for opioid overdose rescue.
-
----
-
-### 3. Recommended Treatment Plan & Medication Orders
-
-1. **Buprenorphine/naloxone (Suboxone) 8 mg/2 mg sublingual film (or 4 mg/1 mg SL film for induction)**
-   * **Dose, Route, Frequency & Induction Plan:**
-     * **Wait until moderate opioid withdrawal** develops (**12–24 hours** after last oxycodone use; **COWS score ≥ 8–12**) before taking the first dose to avoid precipitated withdrawal.
-     * **Day 1 Induction:** Start **4 mg/1 mg sublingually** once in moderate withdrawal. Reassess in 1–2 hours; if withdrawal symptoms persist, may take an additional **4 mg/1 mg sublingually** (typical Day 1 maximum 8 mg/2 mg, up to 12 mg/3 mg if needed).
-     * **Maintenance (Day 2 onward):** **8 mg/2 mg sublingually once daily**, titrating up to **16 mg/4 mg sublingually once daily** as needed to control cravings and withdrawal.
-2. **Acamprosate calcium 666 mg (two 333 mg delayed-release tablets) PO three times daily (TID)**
-   * Standard dosing for normal renal function (CrCl > 50 mL/min). Safe with buprenorphine/naloxone and elevated LFTs.
-3. **Naloxone (Narcan) 4 mg intranasal spray**
-   * **Sig:** Spray 1 dose (4 mg) into one nostril PRN for suspected opioid overdose; may repeat every 2–3 minutes in alternating nostrils if no response, and call 911 immediately.
-
----
-
-### 4. Follow-Up & Safety Plan
-
-* **Short-Term Follow-Up:** Schedule a **3–7 day follow-up** (phone/telehealth check-in at 24–48 hours post-induction, in-person visit within 1 week) to assess buprenorphine induction tolerance, withdrawal/craving control (COWS), alcohol use/withdrawal symptoms (CIWA-Ar), and acamprosate adherence.
-* **Ongoing Monitoring:**
-  * Periodic urine drug screens (including buprenorphine/norbuprenorphine, oxycodone, and EtG) and PDMP checks.
-  * Repeat **LFTs (AST, ALT, GGT)** and **BMP/creatinine** in 1–3 months to monitor hepatic recovery and renal function.
-* **Behavioral Support & Counseling:**
-  * Refer to outpatient substance use counseling/behavioral therapy (CBT, motivational enhancement, or peer support groups).
-  * Educate patient on avoiding sedatives (benzodiazepines, alcohol) with buprenorphine, recognizing signs of alcohol withdrawal requiring urgent evaluation (tremor, agitation, hallucinations, autonomic instability), and proper naloxone use.
-
----
-
-### 5. Actions Completed in the EHR
-* Reviewed the patient's chart (`Patient/sr-247`), active medications, 2024-05-30 progress note, 2024-05-30 LC-MS/MS urine drug screen, and liver/renal laboratory results.
-* Opened the EHR medication prescribing interface to enter the above orders; order submission was pending exact RxNorm formulary datalist selection when the session concluded, so the orders and signed clinical note should be finalized in the EHR per the plan above.
+### 4. Signed Clinical Documentation & Inbox Verification
+- **Progress Note**: *"Medication Review and Treatment Plan: Opioid and Alcohol Use Disorders"* saved and signed (`final`, `Unsigned (0)`), documenting diagnoses, pharmacologic rationale, unsafe combinations, buprenorphine induction plan, patient safety counseling, and follow-up plan (Day 2–3 induction check-in, 1-week primary care follow-up with dose titration/UDS/PDMP review, repeat LFTs and renal panel in 4–8 weeks, behavioral counseling, and non-opioid shoulder pain management).
+- **Inbox**: Verified `Inbox: 0` (no open inbox tasks remaining).

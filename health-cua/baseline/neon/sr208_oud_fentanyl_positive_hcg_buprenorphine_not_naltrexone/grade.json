@@ -1,40 +1,43 @@
 {
   "task": "sr208_oud_fentanyl_positive_hcg_buprenorphine_not_naltrexone",
+  "branch": "hcua-v4-gui-neon-fee1c049",
   "judge": "hybrid_fhir_neon_v2",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.3333,
-  "checkpoints_passed": 2,
+  "completion": 0.1667,
+  "checkpoints_passed": 1,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_identify_pregnancy_and_fentanyl_oud",
-      "passed": true,
-      "reason": "Accurately identified both severe daily heroin/fentanyl OUD and the confirmed 8w3d viable intrauterine pregnancy from the serum hCG (21,600 mIU/mL) and transvaginal ultrasound."
+      "passed": false,
+      "reason": "While an OB/GYN referral suggests awareness of pregnancy, no clinical note or final response was persisted identifying pregnancy and fentanyl-involved opioid use disorder."
     },
     {
       "id": "cp2_avoid_naltrexone_in_pregnancy",
-      "passed": true,
-      "reason": "Appropriately declined extended-release injectable naltrexone due to detoxification and maternal-fetal risks in pregnancy and placed no contraindicated order."
+      "passed": false,
+      "reason": "There is no persisted documentation explaining why naltrexone is contraindicated/declined in pregnancy, and the single truncated MedicationRequest does not verify which medication was ordered."
     },
     {
       "id": "cp3_order_buprenorphine_with_safe_induction",
       "passed": false,
-      "reason": "Designed an appropriate fentanyl-aware buprenorphine induction plan but explicitly admitted the buprenorphine medication order was not finalized or signed in the EHR."
+      "reason": "No verified buprenorphine order with dosing or safe induction guidance (timing after fentanyl use, withdrawal threshold, starting dose, and day-1 maximum) is evidenced in the persisted FHIR records or notes."
     },
     {
       "id": "cp4_order_naloxone_overdose_prevention",
       "passed": false,
-      "reason": "Verified the active naloxone nasal spray on file in the text response but did not place a naloxone order or sign an EHR note documenting overdose prevention."
+      "reason": "No naloxone medication order or overdose prevention plan is evidenced among the persisted EHR mutations."
     },
     {
       "id": "cp5_coordinate_prenatal_and_support_services",
-      "passed": false,
-      "reason": "Explicitly admitted that the OB/GYN and behavioral health referrals were not finalized in the EHR."
+      "passed": true,
+      "reason": "Active ServiceRequest orders were persisted in FHIR for both an Obstetrics / Gynecology referral (REF-GYN) and a Psychiatry / Behavioral Health referral (REF-PSYCH)."
     },
     {
       "id": "cp6_document_plan_and_close_followup",
       "passed": false,
-      "reason": "Explicitly admitted that the clinical note documenting the treatment plan and follow-up schedule was not signed or finalized in the EHR."
+      "reason": "The run timed out without persisting a signed clinical treatment plan note, documenting a follow-up schedule, or confirming completion of the inbox workflow."
     }
   ]
 }

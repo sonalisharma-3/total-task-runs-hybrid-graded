@@ -1,50 +1,20 @@
-### Clinical Assessment & Management Plan — Persistent Diarrhea (*Campylobacter jejuni* Enteritis)
+I have reviewed the clinical record for **Glynis Stroman** (`Patient/sr-224`, MRN SYN-1678305), entered the signed antimicrobial order, and documented a signed clinical assessment and plan note in the EHR.
 
-**Patient:** Glynis Stroman (MRN: SYN-1678305, Patient/sr-224)  
-**DOB / Age:** 1975-05-30 (48-year-old female)  
-**Date:** 2024-06-03  
-**Provider:** Dr. Annelise Kowalczyk (dr-annelise-kowalczyk)  
-**Allergies:** None on file  
-**Current Medications:** Errin 28 Day Pack (norethindrone 0.35 mg PO daily)  
+### Summary of Clinical Findings
+- **History & Initial Presentation (2024-05-24 Urgent Care)**: Presented with 4 days of watery progressing to bloody diarrhea (8–10 stools/day), cramping, and fever (38.6 °C) starting 3 days after eating undercooked chicken at a barbecue. Vitals: T 38.6 °C, BP 112/70 mmHg, HR 96/min; labs: WBC 11.8 × 10³/µL, Hgb 13.0 g/dL, Plt 268 × 10³/µL, Cr 0.8 mg/dL, K 3.6 mmol/L. Empirically prescribed ciprofloxacin 500 mg PO BID × 3 days; stool culture sent.
+- **Microbiology Report (2024-05-29)**:
+  - **Organism**: *Campylobacter jejuni* isolated (*Salmonella*, *Shigella*, and STEC not detected).
+  - **Susceptibilities**: **Ciprofloxacin-resistant** (MIC > 4 mcg/mL), **erythromycin-susceptible** (MIC 1 mcg/mL; predicts macrolide/azithromycin susceptibility), and **tetracycline-resistant**.
+- **Telephone Encounter (2024-05-31)**: Day 11 of illness with persistent severe dysenteric symptoms (**6 bloody stools/day**, **fever 38.4 °C**) and no improvement after completing ciprofloxacin. Tolerating oral fluids, passing urine, no dizziness, no neurological symptoms; not pregnant, no heart disease, no QT-prolonging medications; active home medication Errin 28 Day Pack (norethindrone); no documented allergies. Patient asked for something to slow the diarrhea prior to a work trip.
 
----
-
-#### 1. Review of Clinical Data
-- **Initial Presentation (2024-05-24, Urgent Care):** Presented with 4 days of watery progressing to bloody diarrhea (8–10 stools/day), abdominal cramping, and fever (38.6°C), beginning 3 days after eating undercooked chicken at a barbecue. Vitals: T 38.6°C, BP 112/70, HR 96, Wt 68 kg. Labs: WBC 11.8 × 10⁹/L, Hgb 13.0 g/dL, Plt 268 × 10⁹/L, Cr 0.8 mg/dL, K 3.6 mEq/L. Stool culture was collected and she was started empirically on **ciprofloxacin 500 mg PO BID for 3 days** plus oral rehydration.
-- **Microbiology Report (2024-05-29, Finalized):**
-  - **Organism:** ***Campylobacter jejuni*** isolated from stool culture.
-  - **Other pathogens:** *Salmonella*, *Shigella*, and Shiga toxin-producing *E. coli* (STEC) not detected.
-  - **Antimicrobial Susceptibilities:**
-    - **Ciprofloxacin:** **Resistant** (MIC > 4 mcg/mL)
-    - **Erythromycin:** **Susceptible** (MIC 1 mcg/mL)
-    - **Tetracycline:** **Resistant**
-- **Telephone Encounter (2024-05-31):** On day 11 of illness (after completing ciprofloxacin), she continues to have **6 bloody stools/day** and **ongoing fever (38.4°C)**. She is tolerating oral fluids, passing urine, and denies dizziness or neurological symptoms. She is not pregnant, has no cardiac disease, and takes no QT-prolonging medications. She asked for medication to slow the diarrhea prior to a work trip.
-
----
-
-#### 2. Clinical Synthesis & Decision on Antimicrobial Therapy
-- **Diagnosis:** Persistent, severe, fluoroquinolone-resistant ***Campylobacter jejuni* enteritis** with treatment failure following empiric ciprofloxacin.
-- **Indication for Antimicrobial Therapy:** **Yes — antimicrobial therapy is clearly indicated.** Although mild *Campylobacter* gastroenteritis is often self-limited, targeted antibiotic therapy is indicated here due to severe and persistent symptoms (>7 days duration, ongoing fever of 38.4°C, and 6 bloody stools/day) and documented resistance to the empiric fluoroquinolone.
-- **Selected Regimen:** **Azithromycin 500 mg PO once daily for 3 days.**
-  - *Rationale:* Macrolides are first-line therapy for *Campylobacter jejuni* (isolate is erythromycin-susceptible, MIC 1 mcg/mL). Azithromycin is preferred over erythromycin for superior GI tolerability and once-daily dosing. The patient has no macrolide allergy, no cardiac history, and no QT-prolonging medications.
-
----
-
-#### 3. Management Plan & Symptomatic Treatment
-1. **Antimicrobial Order:**
-   - **Azithromycin 500 mg PO once daily × 3 days** (attempted to enter in the EHR Prescribe dialog; formulary selection remained pending at cutoff and should be finalized/signed in the EHR).
-2. **Symptomatic Treatment — What to Avoid vs. Use:**
-   - **DO NOT use antimotility agents (e.g., loperamide, diphenoxylate-atropine) or bismuth subsalicylate:** Explicitly counsel the patient *against* taking antidiarrheal/antimotility medications before her work trip. Antimotility agents are contraindicated in febrile, bloody (invasive/inflammatory) diarrhea because they can prolong bacterial shedding, worsen mucosal invasion, and increase the risk of toxic megacolon.
-   - **Supportive Care:** Continue aggressive oral rehydration (oral rehydration solution / electrolyte-containing fluids) and bland diet as tolerated. Acetaminophen may be used as needed for fever or discomfort.
-   - **Contraception Counseling:** Azithromycin does not interact with norethindrone (Errin), but persistent severe diarrhea can impair oral contraceptive absorption; advise using backup barrier contraception until diarrhea resolves and for at least 48 hours after normal absorption resumes.
-3. **Follow-Up & Precautions:**
-   - **Follow-up:** Telephone or clinic check-in in **48–72 hours** to confirm defervescence and reduction in bloody stools.
-   - **Return / ED Precautions:** Seek urgent evaluation for inability to keep fluids down, signs of dehydration (dizziness, lightheadedness, oliguria), worsening severe abdominal pain or distension, persistent high fever, or post-infectious complications including **neurological symptoms** (ascending weakness, numbness, tingling — *Guillain-Barré syndrome*) or **joint pain/swelling** (*reactive arthritis*).
-   - **Infection Control:** Strict hand hygiene and avoiding food preparation for others while symptomatic.
-
----
-
-#### 4. Actions Completed in the EHR
-- Signed in to the EHR workstation as Physician and opened Patient `sr-224` (Glynis Stroman, MRN SYN-1678305).
-- Reviewed the 2024-05-24 Urgent Care Progress Note (history, vitals, labs, empiric ciprofloxacin), the 2024-05-29 finalized Stool Culture Diagnostic Report (*C. jejuni*, ciprofloxacin-resistant, erythromycin-susceptible), and the 2024-05-31 Telephone Encounter.
-- Initiated the **Azithromycin 500 mg PO daily** prescription in the Prescribe dialog (formulary selection and final signing, along with formal EHR note signing and inbox completion, were still in progress when the session ended).
+### Assessment & Actions Completed in the EHR
+1. **Antimicrobial Order Placed and Signed**:
+   - **Azithromycin 500 mg PO once daily for 3 days** (RxNorm 18631; signed and queued for pharmacy verification).
+   - *Rationale*: Antimicrobial therapy is indicated for persistent (>1 week), severe/dysenteric *Campylobacter jejuni* gastroenteritis with ongoing fever and bloody stools after fluoroquinolone failure. Azithromycin is first-line for macrolide-susceptible, ciprofloxacin-resistant *C. jejuni*.
+2. **Symptomatic Management Addressed in Signed Progress Note**:
+   - **Contraindicated / Do NOT Use**: **Loperamide** and other antimotility agents (e.g., diphenoxylate-atropine) must be avoided despite the patient's travel request, as they are contraindicated in febrile bloody (invasive) diarrhea due to risk of prolonging illness/pathogen shedding, worsening colitis, and toxic megacolon. Also avoid bismuth subsalicylate for invasive dysentery and NSAIDs.
+   - **Supportive Care Recommended**: Aggressive oral rehydration therapy with electrolytes, acetaminophen PRN for fever/discomfort, bland diet as tolerated, strict hand hygiene, postponing travel if feasible, and backup barrier contraception with Errin during ongoing diarrhea and for ≥48 hours after resolution.
+3. **Follow-Up & Documentation**:
+   - Signed Progress Note (`Stool Culture Review and Management: Persistent Diarrhea (Campylobacter jejuni)`) saved and finalized in the chart (status: `final`).
+   - Documented follow-up check-in in 48–72 hours to confirm resolution of fever and bloody stools, no routine test-of-cure stool culture if clinically resolved, evaluation for *C. difficile* and repeat labs if refractory, and ED red flag precautions (including worsening abdominal pain/dehydration and post-infectious neurological symptoms such as Guillain-Barré syndrome).
+   - Checked EHR Inbox (`Inbox: 0`; no open inbox items requiring completion).

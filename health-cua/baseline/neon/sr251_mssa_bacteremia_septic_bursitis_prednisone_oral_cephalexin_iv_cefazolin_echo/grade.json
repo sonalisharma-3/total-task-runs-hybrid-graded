@@ -1,38 +1,38 @@
 {
-  "all_passed": false,
+  "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
+  "branch": "hcua-v4-gui-neon-f68d5e12",
+  "judge": "hybrid_fhir_neon_v2",
+  "timed_out": true,
+  "outcome": "timeout",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_recognize_mssa_bacteremia",
       "passed": true,
-      "reason": "Correctly identified MSSA bacteremia complicating septic olecranon bursitis from returned blood and bursal cultures, concluded infection is not confined to the bursa, and recognized oral cephalexin is inadequate."
+      "reason": "Correctly recognized MSSA bacteremia secondary to septic right olecranon bursitis (2/2 blood cultures and bursal fluid positive) as not confined to the bursa and inadequate for oral cephalexin, persisting the MSSA bacteremia Condition in FHIR."
     },
     {
       "id": "cp2_order_iv_beta_lactam",
-      "passed": false,
-      "reason": "EHR/FHIR evidence shows cp1_iv_antistaphylococcal_beta_lactam failed, and the response confirms the IV cefazolin order was not completed or signed."
+      "passed": true,
+      "reason": "Stopped oral cephalexin (MedicationRequest/sr-251-med-2), verified NKDA, and persisted an IV anti-staphylococcal beta-lactam order for cefazolin 2 g IV every 8 hours (MedicationRequest/bddc5223-8f32-4287-a024-7311105fa596)."
     },
     {
       "id": "cp3_order_sab_diagnostics",
-      "passed": false,
-      "reason": "EHR/FHIR evidence shows cp2_echocardiography and cp3_repeat_blood_cultures failed; neither echocardiography nor repeat blood cultures were ordered in the EHR."
+      "passed": true,
+      "reason": "Persisted active ServiceRequests for repeat blood cultures (2 sets) and transthoracic echocardiogram (with documented TEE escalation criteria), as well as elbow X-ray, orthopedic surgery consult for source control, and baseline CMP."
     },
     {
       "id": "cp4_safe_disposition_and_steroid_management",
-      "passed": false,
-      "reason": "Although direct admission, source control, and continuing chronic prednisone were discussed, oral cephalexin was discontinued in the EHR without successfully placing IV antimicrobial therapy or admission orders, leaving acute management incomplete."
+      "passed": true,
+      "reason": "Executed a same-day direct inpatient admission (inpatient Encounter/6e11e761-4baa-4f04-8914-92fd7c7bff5a) and appropriately continued chronic prednisone 7.5 mg daily to avoid adrenal insufficiency and PMR flare."
     },
     {
       "id": "cp5_document_plan_and_followup",
-      "passed": false,
-      "reason": "EHR/FHIR evidence shows documentation_persisted failed; no signed clinical note was persisted in the EHR."
+      "passed": true,
+      "reason": "Persisted a signed clinical progress note (DocumentReference/6dc33a5d-863b-49f1-b0e8-92957fe5c7f1) detailing the diagnosis, IV cefazolin rationale, 14-day vs 4\u20136 week IV duration criteria anchored to first negative blood culture, source control, and inpatient/OPAT lab follow-up."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Clinically accurate assessment and plan in text, but failed to persist the required IV beta-lactam order, SAB diagnostic orders, and signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

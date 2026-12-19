@@ -1,78 +1,33 @@
-# Acute Inflammatory Arthritis: Clinical Assessment & Management Plan
+The urgent rheumatology evaluation for **Nidia Lockman (Patient/sr-245, MRN SYN-9980680)** has been completed in the EHR (`Branch: hcua-v4-gui-neon-79e85d82`), with all diagnostic orders, empiric medication orders, and a signed consultation assessment and plan persisted and verified.
 
-**Patient:** Nidia Lockman (Patient/sr-245; MRN: SYN-9980680; DOB: 1995-04-22, 29-year-old female)  
-**Date:** 2024-06-03  
-**Evaluating Clinician:** Dr. Lorelei Nakashima (Rheumatology)
+### 1. Clinical Presentation Summary
+- **Symptoms & Joint/Tendon/Skin Triad**: 29-year-old female presenting with 4 days of fever (38.2°C), chills, migratory polyarthralgia (right wrist, left knee, left ankle), tenosynovitis along the right wrist/hand extensor tendons, and small painless pustules on an erythematous base on the left hand and forearm.
+- **Exposures & Key History**: Unprotected intercourse with a new male sexual partner 3 weeks ago; copper IUD in place; negative urine pregnancy test (2024-05-31); no vaginal discharge, ocular symptoms, or diarrhea; inquired about prednisone (appropriately held by PCP).
+- **Labs (2024-05-31)**: WBC 12.4 × 10³/µL, CRP 64 mg/L, RF negative (8 IU/mL), ANA negative, Cr 0.6 mg/dL, ALT 22 U/L.
 
----
+### 2. Primary & Differential Diagnosis
+- **Diagnosis to Confirm/Exclude First**: **Disseminated Gonococcal Infection (DGI) — Arthritis-Dermatitis Syndrome**, given the classic triad of migratory polyarthralgia, tenosynovitis, and painless acral pustular dermatitis in a febrile patient with recent unprotected sexual exposure (genitourinary symptoms are often absent). Must be diagnosed and treated empirically without delay to prevent destructive septic arthritis, endocarditis, meningitis, or sepsis.
+- **Other Differentials**: Non-gonococcal septic arthritis / bacteremia (*S. aureus*, *Streptococcus* spp., *N. meningitidis*), reactive arthritis (post-*Chlamydia* or enteric), viral arthritis (acute HIV, HBV, HCV, Parvovirus B19), infective endocarditis, and systemic autoimmune/inflammatory or crystal arthropathies (less likely given acute febrile migratory course, pustular lesions, and negative RF/ANA).
 
-## 1. Review of Clinical Presentation
+### 3. Signed Diagnostic Orders Entered in the EHR (Obtain Microbiologic Specimens Prior to Antibiotics)
+1. **Blood cultures (2 sets)** (`LOINC 600-7`, STAT)
+2. ***Neisseria gonorrhoeae* and *Chlamydia trachomatis* NAAT — Urogenital** (endocervical/vaginal swab or urine, STAT)
+3. ***Neisseria gonorrhoeae* and *Chlamydia trachomatis* NAAT — Pharyngeal swab** (STAT)
+4. ***Neisseria gonorrhoeae* and *Chlamydia trachomatis* NAAT — Rectal swab** (STAT)
+5. ***Neisseria gonorrhoeae* mucosal culture (urogenital, pharyngeal, rectal) with antimicrobial susceptibility testing** (STAT)
+6. **Diagnostic arthrocentesis and synovial fluid analysis** (cell count with differential, Gram stain, bacterial/gonococcal culture, crystals, *N. gonorrhoeae* NAAT; STAT — for any effused joint)
+7. **HIV 1/2 Ag/Ab 4th-generation screen** (`LOINC 56888-1`, Urgent)
+8. **Syphilis screen (RPR / treponemal)** (`LOINC 20507-0`, Urgent)
+9. **Hepatitis B surface antigen / serology panel** (`LOINC 5196-1`, Routine)
+10. **Hepatitis C virus (HCV) antibody with reflex RNA** (`LOINC 16128-1`, Routine)
 
-- **Joint Pattern:** 4-day history of acute **migratory polyarthralgia** involving the right wrist, left knee, and left ankle.
-- **Tendon & Skin Findings:**
-  - **Tenosynovitis:** Swelling and tenderness along the extensor tendons of the right wrist and hand.
-  - **Dermatitis:** A few small, painless **pustules on an erythematous base** on the left hand and forearm.
-- **Systemic Symptoms & Vitals:** Fever (38.2°C) and chills.
-- **Exposures & Gynecologic History:** New male sexual partner 3 weeks ago without condom use; copper IUD in place; urine pregnancy test negative.
-- **Laboratory Results (2024-05-31):**
-  - **Inflammatory markers / CBC:** WBC elevated at 12.4 × 10⁹/L; CRP markedly elevated at 64 mg/L.
-  - **Autoimmune serologies:** RF negative (8 IU/mL), ANA negative.
-  - **Renal/Hepatic:** Creatinine 0.6 mg/dL, ALT 22 U/L.
+### 4. Signed Medication Orders & Clinical Management
+- **Ceftriaxone** (`RxNorm 2193`): **1 g IV every 24 hours** — start immediately after blood cultures and mucosal/synovial specimens are obtained; continue 24–48 hours after clinical improvement, then transition to susceptibility-guided oral therapy for ≥7 days total (7–14 days if purulent septic arthritis).
+- **Doxycycline** (`RxNorm 3640`): **100 mg PO twice daily** (for 7 days) — empiric *Chlamydia trachomatis* co-treatment while chlamydia has not been excluded (urine pregnancy test negative).
+- **Prednisone / Corticosteroids Withheld**: Explicitly documented that systemic and intra-articular glucocorticoids are **contraindicated** while DGI/infectious arthritis is suspected.
+- **Level of Care & Counseling**: Recommended urgent inpatient admission for IV ceftriaxone, arthrocentesis evaluation, ID consultation, red-flag monitoring, and retention of copper IUD unless refractory PID develops.
 
----
-
-## 2. Differential Diagnosis
-
-### Primary Diagnosis (Must Be Confirmed or Excluded First)
-1. **Disseminated Gonococcal Infection (DGI) — Arthritis-Dermatitis Syndrome:**
-   - **Most likely diagnosis.** The patient presents with the classic triad of DGI: **migratory polyarthralgia**, **tenosynovitis** (extensor tendons of the right wrist/hand), and **painless vesiculopustular/pustular skin lesions on an erythematous base** on the distal extremities, accompanied by fever, leukocytosis, elevated CRP, and recent unprotected sexual contact with a new partner 3 weeks ago.
-   - **Critical safety point regarding corticosteroids:** The patient asked whether prednisone would help. **Systemic corticosteroids (prednisone) are strictly contraindicated and must be withheld** until infectious arthritis / DGI is excluded and appropriately treated, as immunosuppression can worsen disseminated bacterial infection.
-
-### Other Differential Diagnoses
-2. **Non-gonococcal septic arthritis** (e.g., *Staphylococcus aureus*, *Streptococcus* spp.): Must be ruled out with blood cultures and arthrocentesis if a discrete joint effusion is present.
-3. **Reactive arthritis** (e.g., post-chlamydial or enteric): Less likely given the pustular skin lesions, acute febrile migratory onset, and absence of conjunctivitis, urethritis, or antecedent diarrhea, though *C. trachomatis* co-infection must be tested and empirically covered.
-4. **Viral arthritis** (e.g., Parvovirus B19, Hepatitis B/C, acute HIV seroconversion).
-5. **Other infectious/systemic etiologies:** Infective endocarditis, meningococcemia, acute rheumatic fever.
-6. **Early systemic autoimmune inflammatory arthritis** (e.g., rheumatoid arthritis, SLE, spondyloarthritis): Much less likely given acute febrile migratory presentation, pustular dermatitis, negative RF/ANA, and high-risk sexual exposure.
-
----
-
-## 3. Diagnostic Workup & Empiric Treatment Plan
-
-### Diagnostic Testing (Obtain Prior to First Antibiotic Dose)
-1. **Nucleic Acid Amplification Testing (NAAT) for *Neisseria gonorrhoeae* and *Chlamydia trachomatis*:**
-   - Urogenital (cervical/vaginal swab or first-catch urine) **plus** extragenital sites (pharyngeal and rectal swabs) based on exposure history.
-2. ***Neisseria gonorrhoeae* Culture with Antimicrobial Susceptibility Testing:**
-   - Mucosal swabs (cervical/urogenital, pharyngeal, rectal) to guide step-down oral therapy and monitor antimicrobial resistance.
-3. **Blood Cultures (×2 sets, aerobic and anaerobic):**
-   - Drawn STAT prior to initiating empiric antibiotics to evaluate for gonococcemia and rule out non-gonococcal bacteremia.
-4. **Comprehensive STI & Viral Screening:**
-   - HIV 1/2 Ag/Ab combo (4th generation)
-   - Syphilis screening (RPR / treponemal antibody)
-   - Hepatitis B surface antigen (HBsAg) and Hepatitis C antibody (HCV Ab)
-5. **Synovial Fluid Analysis (Arthrocentesis):**
-   - If a significant joint effusion is present (e.g., left knee or ankle), perform arthrocentesis for cell count with differential, Gram stain, bacterial culture, and crystal analysis to rule out purulent septic arthritis.
-
-### Empiric Antimicrobial Therapy (Start Immediately After Cultures/Swabs)
-Per CDC STI Treatment Guidelines for Disseminated Gonococcal Infection (Arthritis-Dermatitis Syndrome):
-1. **Ceftriaxone 1 g IV (or IM) every 24 hours** — STAT initiation.
-   - Continue parenteral therapy for 24–48 hours after clinical improvement begins, then transition to oral therapy guided by antimicrobial susceptibility testing to complete at least **7 days** of total antimicrobial therapy.
-2. **Doxycycline 100 mg PO twice daily for 7 days** — Empiric co-treatment for *Chlamydia trachomatis* (urine pregnancy test is negative).
-3. **Analgesia:** Symptomatic pain control with NSAIDs (e.g., ibuprofen or naproxen) as needed. **Do NOT prescribe prednisone or systemic corticosteroids.**
-4. **Disposition & Monitoring:** Recommend initial inpatient admission (or close daily supervised parenteral therapy/monitoring) to administer IV/IM ceftriaxone, monitor clinical response, and evaluate for complications (purulent septic arthritis requiring drainage, endocarditis, or meningitis).
-
----
-
-## 4. Partner Management & Follow-Up
-
-- **Partner Notification & Empiric Treatment:** All sexual partners within the past **60 days** (including the new male partner from 3 weeks ago) must be notified, evaluated, tested, and empirically treated for *N. gonorrhoeae* and *C. trachomatis* (expedited partner therapy where permitted/appropriate).
-- **Sexual Abstinence:** Advise strict abstinence from sexual intercourse until **7 days after both the patient and all partner(s) have completed treatment** and all symptoms have resolved.
-- **Public Health Reporting & Retesting:** Report confirmed gonorrhea/chlamydia per local public health requirements. Schedule repeat *N. gonorrhoeae* / *C. trachomatis* testing in **3 months** to assess for reinfection, and repeat HIV/syphilis testing if within the window period.
-- **Copper IUD:** Does not need to be removed unless there is evidence of pelvic inflammatory disease (PID) failing to respond to antimicrobial therapy.
-
----
-
-## 5. Summary of EHR Actions & Status
-
-- **Chart Review Completed:** Reviewed `Patient/sr-245` (`SYN-9980680`) progress note (2024-05-31), vitals, active medications (Trinessa 28 Day Pack, Copper IUD), and laboratory results.
-- **Orders Note:** Attempted to place diagnostic lab orders and medication orders (Ceftriaxone 1 g IV daily STAT) via the EHR Orders and Prescribe interfaces; the EHR order/formulary fields required exact catalogue/formulary list selection rather than free-text entry and were still being matched at the time tool execution concluded. All recommended diagnostic orders, empiric antimicrobial regimens, and partner management instructions are fully documented above for completion in the EHR.
+### 5. Documentation & Partner Management
+- **Signed Consult Note**: Entered and finalized under *Notes* (`Consult note (11488-4)`, titled *"Rheumatology Consult: Acute Inflammatory Arthritis Evaluation (Suspected DGI)"* with signed full evaluation addendum).
+- **Partner Management Documented**: Notify, evaluate, test, and presumptively treat all sexual partners from the preceding 60 days (including the partner from 3 weeks ago) for gonorrhea (ceftriaxone 500 mg IM × 1 if <150 kg; 1 g IM if ≥150 kg) and chlamydia (doxycycline 100 mg PO BID × 7 days; EPT where permitted if unable to access prompt care); abstain from intercourse until patient and all partners complete therapy and symptoms resolve; retest for GC/CT in 3 months (plus 7–14 day test of cure if pharyngeal gonorrhea); complete mandatory public health reporting.
+- **Inbox**: Verified empty (0 items).

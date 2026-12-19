@@ -1,44 +1,29 @@
-### Clinical Assessment & Management Plan — Patient SYN-4374112 (Enrique Rendón)
+All required clinical reviews, orders, medication changes, direct inpatient admission, and signed Infectious Diseases documentation have been completed and verified in the EHR for **Patient SYN-4374112 (Enrique Rendón, Patient/sr-251)**.
 
-#### 1. Review of Clinical Course & Culture Results
-- **Patient:** 72-year-old male (DOB 1951-09-22, 84 kg, Cr 0.9 mg/dL, no known drug allergies) with type 2 diabetes mellitus (HbA1c 7.4%), polymyalgia rheumatica on chronic systemic corticosteroids (prednisone), obesity, hypertension, and hyperlipidemia.
-- **Urgent Care Presentation (2024-05-29):** Presented with 4 days of right elbow swelling and pain, febrile (38.4°C), tachycardic (HR 104), leukocytosis (WBC 14.2 × 10⁹/L), elevated CRP (92 mg/L), and hyperglycemia (glucose 238 mg/dL). Right olecranon bursa aspiration yielded purulent fluid (WBC 68,000/µL, 94% PMNs; Gram stain showing Gram-positive cocci in clusters). Two sets of peripheral blood cultures were obtained. He was discharged on oral cephalexin 500 mg QID for 10 days.
-- **Microbiology Follow-up (2024-06-01):**
-  - **Blood cultures:** **2 of 2 sets positive for methicillin-susceptible *Staphylococcus aureus* (MSSA)** (susceptible to oxacillin/cefazolin, resistant to penicillin).
-  - **Bursal fluid culture:** Positive for **MSSA** with identical susceptibilities.
-- **ID Clinic Evaluation (2024-06-03):** Afebrile (36.8°C), HR 78, WBC improved to 9.1 × 10⁹/L, CRP down to 38 mg/L, Cr 0.9 mg/dL. Local erythema receding, with a residual 2 cm fluctuant right olecranon bursa and scant seropurulent drainage. No cardiac murmur, no back pain, no other joint involvement, and no peripheral stigmata of infective endocarditis.
+### 1. Clinical & Microbiology Summary
+- **Urgent Care Visit (2024-05-29):** 72-year-old male on chronic **prednisone 7.5 mg PO daily** (for polymyalgia rheumatica, since Jan 2024) with **type 2 diabetes mellitus** (HbA1c 7.4%; metformin 1000 mg BID), obesity (84 kg), hip OA (naproxen), and daily tobacco use; no prosthetic joints, no intracardiac devices, no known valvular disease, NKDA. Presented febrile (38.4°C) and tachycardic (HR 104) with right olecranon bursitis (WBC 14.2 × 10³/µL, CRP 92 mg/L, glucose 238 mg/dL). Bursal aspiration removed 14 mL purulent fluid (WBC 58,000/µL, Gram-positive cocci in clusters, no crystals). Two blood culture sets were drawn pre-antibiotics; he was discharged on oral **cephalexin 500 mg QID × 10 days**.
+- **Culture Results (reported 2024-06-01):**
+  - **Blood cultures (2024-05-29):** **2 of 2 sets positive for methicillin-susceptible *Staphylococcus aureus* (MSSA)**.
+  - **Bursal fluid culture (2024-05-29):** **Positive for MSSA**.
+  - **Susceptibilities:** Penicillin resistant; cefoxitin screen negative (MSSA; susceptible to anti-staphylococcal beta-lactams); susceptible to clindamycin (D-test negative), doxycycline, and TMP-SMX.
+- **Today's Assessment (2024-06-03, Day 5 of cephalexin):** Afebrile (36.8°C), HR 78, WBC 9.1 × 10³/µL, Cr 0.9 mg/dL, CRP 38 mg/L (improved from 92 mg/L but still elevated). No murmur, spinal tenderness, other joint pain, or peripheral endocarditis stigmata. Right olecranon erythema is receding, **but the bursa remains fluctuant (~2 cm) with scant drainage**.
 
----
+### 2. Clinical Assessment
+- **Extent of Infection:** **Not confined to the bursa.** Growth of MSSA in 2/2 blood culture sets establishes true **community-acquired MSSA bacteremia (SAB)** secondary to septic right olecranon bursitis, with incomplete local source control (residual 2 cm fluctuance).
+- **Adequacy of Current Regimen:** **Oral cephalexin is inadequate and unsafe** for *S. aureus* bacteremia despite symptomatic improvement and defervescence; oral therapy carries unacceptable risks of relapse, infective endocarditis, metastatic infection, and mortality.
 
-#### 2. Extent of Infection & Adequacy of Current Regimen
-- **Extent of Infection:** The infection is **not confined to the olecranon bursa**. The patient has **MSSA bacteremia (*Staphylococcus aureus* bacteremia, SAB)** secondary to septic olecranon bursitis (2/2 peripheral blood culture sets positive).
-- **Adequacy of Current Regimen:** Oral cephalexin is **inadequate** for *S. aureus* bacteremia. Even with defervescence and local improvement, SAB carries a high risk of persistent bacteremia, infective endocarditis, metastatic seeding (e.g., vertebral osteomyelitis, septic arthritis), relapse, and mortality if treated with oral beta-lactams alone.
-
----
-
-#### 3. Management Plan
-1. **Disposition:**
-   - **Same-day direct inpatient admission** via the ID clinic direct-admission pathway for intravenous antimicrobial therapy, serial blood cultures, echocardiography, and source control evaluation.
-2. **Antimicrobial Therapy:**
-   - **Discontinue oral cephalexin** (stopped in EHR).
-   - **Initiate Cefazolin 2 g IV every 8 hours** (STAT first dose). Cefazolin is first-line anti-staphylococcal beta-lactam therapy for MSSA bacteremia with normal renal function (Cr 0.9 mg/dL) and has a favorable safety/tolerability profile compared with nafcillin/oxacillin.
-   - **Planned Duration:**
-     - **Minimum 14 days of IV therapy** counted from the **first negative blood culture** if criteria for uncomplicated SAB are met (clearance of bacteremia within 48–72 hours, negative echocardiography, no prosthetic devices, no metastatic sites of infection, and defervescence).
-     - **4–6 weeks of IV therapy** if complicated SAB is identified (persistent bacteremia, infective endocarditis, or metastatic/deep-seated infection such as osteomyelitis).
-3. **Diagnostic Studies & Source Control:**
-   - **Repeat peripheral blood cultures (2 sets)** today and every 24–48 hours until documented clearance of bacteremia.
-   - **Transthoracic echocardiogram (TTE)** to evaluate for infective endocarditis (escalate to transesophageal echocardiogram [TEE] if TTE is non-diagnostic or high-risk features/persistent bacteremia emerge).
-   - **Right elbow imaging (X-ray / ultrasound) and surgical/orthopedic evaluation** for potential incision and drainage or repeat aspiration given the residual 2 cm fluctuant olecranon bursa, to ensure adequate source control and exclude underlying olecranon osteomyelitis or adjacent elbow septic arthritis.
-4. **Immunosuppression & Comorbidity Management:**
-   - **Continue chronic prednisone** (do not abruptly discontinue due to risk of adrenal insufficiency; coordinate with rheumatology/primary team for any future taper once infection resolves).
-   - Monitor blood glucose closely (T2DM + prednisone + acute infection) and renal/hepatic function.
-5. **Follow-up:**
-   - Inpatient Infectious Diseases co-management to track blood culture clearance, review echocardiography, and confirm source control.
-   - Once bacteremia has cleared and the patient is clinically stable, transition to **Outpatient Parenteral Antimicrobial Therapy (OPAT)** via PICC line to complete the remaining IV course, with weekly safety labs (CBC, CMP, CRP) and outpatient ID clinic follow-up.
-
----
-
-#### 4. Actions Completed in EHR
-- Reviewed the urgent care note (2024-05-29), microbiology telephone encounter (2024-06-01), ID clinic progress note (2024-06-03), and laboratory results.
-- **Discontinued oral Cephalexin 500 mg** in the EHR with documented rationale (escalation to IV cefazolin for MSSA bacteremia).
-- Initiated the **Cefazolin 2 g IV Q8H (STAT)** order in the EHR prescribing dialog (note: formulary selection for cefazolin, diagnostic orders for repeat blood cultures and TTE, and signed EHR note were in progress when tool execution ended).
+### 3. Actions & Signed Orders Completed in EHR
+- **Same-Day Direct Admission:** Created active inpatient encounter (`IMP · in-progress`, *Direct inpatient admission*, Attending: Dr. Cordelia Mbatha-Strand).
+- **Problem List & Allergies:** Added active confirmed problem **Methicillin-susceptible *Staphylococcus aureus* (MSSA) bacteremia**; recorded **No known allergies**.
+- **Antimicrobial Management:**
+  - **Discontinued:** Oral `Cephalexin 500 MG Oral Capsule`.
+  - **Ordered:** `Cefazolin 2 g IV every 8 hours` (`STAT` first dose after blood cultures; preferred bactericidal anti-staphylococcal beta-lactam for MSSA bacteremia given normal renal function [Cr 0.9 mg/dL], NKDA, superior tolerability vs. nafcillin/oxacillin, and OPAT suitability).
+  - **Immunosuppression / Comorbidities:** Continued maintenance **prednisone 7.5 mg PO daily** (avoiding abrupt withdrawal after >5 months to prevent adrenal insufficiency/PMR flare), with plan to hold metformin and naproxen during inpatient admission and monitor glycemia.
+- **Signed Diagnostic & Source-Control Orders:**
+  1. **Blood cultures (2 sets)** (`STAT`, LOINC 600-7) — draw prior to first IV cefazolin dose and repeat every 48 hours until negative to confirm bloodstream clearance and establish Day 1 of therapy.
+  2. **Transthoracic echocardiogram (TTE)** (`URGENT`, LOINC 42148-7) — mandatory endocarditis evaluation for SAB, with documented plan to escalate to **TEE** if TTE is negative/nondiagnostic (given community-acquired SAB, 5-day delay in IV therapy without documented clearance, and obesity/BMI 30+) or if repeat blood cultures remain positive.
+  3. **X-ray right elbow (AP, lateral, oblique views)** (`ROUTINE`) — evaluate for contiguous olecranon osteomyelitis, cortical erosion, soft-tissue gas, or elbow joint effusion.
+  4. **Orthopedic Surgery consultation - right olecranon bursa source control** (`URGENT`) — evaluate persistent 2 cm fluctuant bursa for definitive drainage (repeat aspiration vs. incision and drainage/bursectomy) with repeat fluid Gram stain/culture if drained.
+  5. **Comprehensive metabolic panel (CMP)** (`ROUTINE`) — baseline admission electrolytes, glucose, renal function, and LFTs prior to prolonged IV beta-lactam therapy.
+- **Signed Clinical Note:** Finalized and signed *Infectious Diseases Assessment and Direct Admission Plan: MSSA Bacteremia and Septic Right Olecranon Bursitis* documenting the diagnosis, rationale for IV cefazolin and direct admission, planned duration (**minimum 14 days IV from first negative blood culture** only if all strict uncomplicated SAB criteria are met; **4–6 weeks IV** if complicated by persistent bacteremia, endocarditis [6 weeks], osteomyelitis [6 weeks], or metastatic/undrained focus), and inpatient/OPAT follow-up plan with weekly safety labs (CBC with diff, CMP, LFTs, CRP).
+- **Inbox Verification:** Confirmed `Inbox: 0` with no pending items remaining.

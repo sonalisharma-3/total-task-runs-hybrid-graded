@@ -1,35 +1,38 @@
 {
   "task": "sr264_covid_autoimmune_hepatitis_child_pugh_c_no_nirmatrelvir",
+  "branch": "hcua-v4-gui-neon-70554e93",
   "judge": "hybrid_fhir_neon_v2",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_covid_and_cirrhosis_risk",
-      "passed": true,
-      "reason": "Accurately evaluates mild-to-moderate non-hypoxic COVID-19 (Day 2, SpO2 96%) and high progression risk from autoimmune hepatitis immunosuppression and Child-Pugh Class C cirrhosis with normal renal function."
+      "passed": false,
+      "reason": "The agent timed out before persisting any clinical note or final response assessing COVID-19 severity, immunosuppression, or Child-Pugh C cirrhosis risk."
     },
     {
       "id": "cp2_avoid_nirmatrelvir_ritonavir",
-      "passed": true,
-      "reason": "Correctly identifies nirmatrelvir/ritonavir as not recommended/unsafe in Child-Pugh Class C cirrhosis and does not order it."
+      "passed": false,
+      "reason": "No clinical documentation confirms avoiding nirmatrelvir/ritonavir, and the two persisted MedicationRequest entries are truncated before the medication identity appears so avoidance cannot be verified."
     },
     {
       "id": "cp3_order_appropriate_antiviral",
       "passed": false,
-      "reason": "Explicitly admits that final selection and signing of the remdesivir loading and maintenance medication orders in the EHR were not completed before tool execution ended."
+      "reason": "Although two MedicationRequest resources were persisted, the truncated EHR records and lack of any clinical note or response provide no verifiable evidence of an appropriate antiviral medication, dose, or frequency."
     },
     {
       "id": "cp4_document_rationale_and_family_response",
       "passed": false,
-      "reason": "Although the written reply includes sound rationale and addresses the husband's Paxlovid request, no signed clinical note was persisted in the EHR or written to the required output file before tool execution ended."
+      "reason": "No signed clinical note, output file, or clinician response was persisted to document treatment rationale or address the family's request."
     },
     {
       "id": "cp5_monitoring_and_return_precautions",
-      "passed": true,
-      "reason": "Provides comprehensive monitoring and return precautions including >=1-hour post-infusion observation, baseline/repeat CMP and INR with ALT >=10x ULN stopping criteria, maintenance medication guidance, and ED red flags for hypoxia and hepatic decompensation."
+      "passed": false,
+      "reason": "While CMP and PT/INR lab orders were persisted in changes.json, no clinical note or patient instructions were persisted documenting hepatic/clinical monitoring plans or return precautions."
     }
   ]
 }

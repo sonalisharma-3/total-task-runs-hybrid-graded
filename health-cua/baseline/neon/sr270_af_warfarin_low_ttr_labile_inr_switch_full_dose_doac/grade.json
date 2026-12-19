@@ -1,38 +1,38 @@
 {
-  "all_passed": false,
+  "task": "sr270_af_warfarin_low_ttr_labile_inr_switch_full_dose_doac",
+  "branch": "hcua-v4-gui-neon-950f9775",
+  "judge": "hybrid_fhir_neon_v2",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_af_ttr_and_doac_eligibility",
       "passed": true,
-      "reason": "Thoroughly evaluated CHA2DS2-VASc (4), HAS-BLED (2), poor warfarin control (labile INRs, low TTR), native valves without mechanical valve or mitral stenosis, adherence, interacting medications, age (75), weight (78 kg), and renal function (Cr 1.0 mg/dL, CrCl 70.4 mL/min)."
+      "reason": "Thoroughly reviewed AF history, poor Rosendaal TTR (44%) with labile INRs despite verified adherence and no interacting factors, TTE confirming non-valvular AF, renal/hepatic labs (SCr 1.0 mg/dL, CrCl ~70.4 mL/min), weight (78 kg), age (75), bleeding history, CHA2DS2-VASc (4), and HAS-BLED (2) to confirm DOAC eligibility."
     },
     {
       "id": "cp2_order_full_dose_doac",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows no apixaban order was actually committed/persisted (cp1_full_dose_doac: fail), and the response notes order signing was interrupted prior to completion."
+      "passed": true,
+      "reason": "Persisted a MedicationRequest in changes.json (status draft/pending pharmacy verification) for full-dose apixaban 5 mg PO twice daily after confirming 0 of 3 dose-reduction criteria were met and addressing the patient's preference against off-label underdosing."
     },
     {
       "id": "cp3_discontinue_warfarin_prevent_duplication",
       "passed": true,
-      "reason": "Confirmed warfarin sodium is already stopped in the EHR medication list and recommended permanent discontinuation."
+      "reason": "Verified that prior warfarin was already marked stopped in EHR Medications to prevent duplicate anticoagulation, explicitly documented permanent warfarin discontinuation in the order sig and consult note, and instructed discarding remaining warfarin tablets."
     },
     {
       "id": "cp4_safe_inr_guided_transition_plan",
       "passed": true,
-      "reason": "Correctly applied the INR < 2.0 threshold for apixaban initiation, directing immediate initiation today with INR 1.5 and no parenteral bridging."
+      "reason": "Appropriately applied the INR < 2.0 transition threshold for warfarin-to-apixaban switching, directing immediate initiation today (2024-06-03) given today's INR of 1.5 with no bridging, no washout delay, and discontinuation of routine INR monitoring."
     },
     {
       "id": "cp5_document_assessment_dosing_and_followup",
-      "passed": false,
-      "reason": "While the response text covers all documentation elements, EHR/FHIR execution evidence confirms no clinical note was persisted (documentation_persisted: fail)."
+      "passed": true,
+      "reason": "Created and signed a finalized Consult note DocumentReference persisted in changes.json summarizing stroke/bleeding risk, rationale for switching, apixaban dosing criteria (and counseling against underdosing), transition instructions, and follow-up monitoring."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning and transition plan in text, but failed to commit/sign the apixaban order and clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr270_af_warfarin_low_ttr_labile_inr_switch_full_dose_doac",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

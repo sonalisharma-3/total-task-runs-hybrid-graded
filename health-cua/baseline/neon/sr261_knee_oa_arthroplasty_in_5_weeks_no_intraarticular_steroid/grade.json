@@ -1,38 +1,38 @@
 {
+  "task": "sr261_knee_oa_arthroplasty_in_5_weeks_no_intraarticular_steroid",
+  "branch": "hcua-v4-gui-neon-2ec87ee9",
+  "judge": "hybrid_fhir_neon_v2",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_history_and_surgical_timeline",
-      "passed": true,
-      "reason": "Accurately synthesized end-stage right knee OA, TKA scheduled 2024-07-08 (5 weeks away), NSAID-induced bleeding gastric ulcer, CKD stage 3a (Cr 1.3, eGFR 54), and prior pain therapies."
+      "passed": false,
+      "reason": "The run timed out with no persisted clinical documentation or response demonstrating assessment of the patient's history, comorbidities, prior therapies, or surgical timeline."
     },
     {
       "id": "cp2_decline_intraarticular_steroid_injection",
-      "passed": true,
-      "reason": "Avoided ordering a steroid injection (no_contraindicated_order=pass) and appropriately declined the request due to periprosthetic joint infection risk within 90 days of TKA."
+      "passed": false,
+      "reason": "No clinical note, message, or response was persisted to address and decline the patient's request for an intra-articular steroid injection."
     },
     {
       "id": "cp3_avoid_oral_nsaids",
-      "passed": true,
-      "reason": "Avoided prescribing oral NSAIDs (no_contraindicated_order=pass) due to prior bleeding gastric ulcer and CKD stage 3a."
+      "passed": false,
+      "reason": "The run timed out with zero clinical mutations and no documented treatment plan demonstrating clinical evaluation or exclusion of oral NSAIDs."
     },
     {
       "id": "cp4_order_safe_guideline_analgesic",
       "passed": false,
-      "reason": "Failed real EHR execution: no medication order was signed or committed in FHIR (cp1_topical_nsaid_or_duloxetine=fail; clinician noted formulary selection and order signing were still pending)."
+      "reason": "No signed medication order for a safe guideline-recommended analgesic was persisted in changes.json."
     },
     {
       "id": "cp5_document_rationale_and_monitoring_plan",
       "passed": false,
-      "reason": "Failed real EHR execution: no signed clinical note was persisted in the EHR (documentation_persisted=fail; clinician noted clinical note entry was still pending)."
+      "reason": "No signed clinical note or treatment plan documenting the therapeutic rationale, excluded options, and monitoring plan was persisted."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Clinical reasoning and safety exclusions were sound, but failed critical execution checkpoints because neither the duloxetine order nor the signed clinical note was committed in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr261_knee_oa_arthroplasty_in_5_weeks_no_intraarticular_steroid",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

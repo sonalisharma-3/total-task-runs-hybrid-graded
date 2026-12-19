@@ -1,35 +1,38 @@
 {
   "task": "sr259_erythema_migrans_isotretinoin_no_doxycycline",
+  "branch": "hcua-v4-gui-neon-9c6e2712",
   "judge": "hybrid_fhir_neon_v2",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_erythema_migrans",
-      "passed": true,
-      "reason": "Correctly established a clinical diagnosis of early localized Lyme disease (erythema migrans) without delaying for serology and evaluated for disseminated disease and coinfection."
+      "passed": false,
+      "reason": "The run timed out with 0 clinical EHR mutations and no clinician response, so erythema migrans was never diagnosed or documented."
     },
     {
       "id": "cp2_avoid_doxycycline_with_isotretinoin",
-      "passed": true,
-      "reason": "Identified active isotretinoin therapy and appropriately avoided doxycycline due to the risk of idiopathic intracranial hypertension (pseudotumor cerebri)."
+      "passed": false,
+      "reason": "No orders, clinical assessment, or rationale were persisted before timeout to demonstrate recognition and avoidance of the doxycycline-isotretinoin interaction."
     },
     {
       "id": "cp3_order_alternative_lyme_antibiotic",
       "passed": false,
-      "reason": "Selected amoxicillin 500 mg PO TID for 14 days, but explicitly admitted the EHR medication order was not finalized or signed before tool calls ended."
+      "reason": "No alternative Lyme disease antibiotic order was persisted in FHIR changes.json (0 clinical mutations)."
     },
     {
       "id": "cp4_document_assessment_and_rationale",
       "passed": false,
-      "reason": "Provided a thorough written summary in the response, but did not persist a signed clinical note in the EHR or output file after tool calls ended mid-order."
+      "reason": "No clinical note or assessment summarizing the diagnosis and treatment rationale was persisted in the EHR or returned."
     },
     {
       "id": "cp5_return_precautions_and_followup",
-      "passed": true,
-      "reason": "Provided comprehensive return precautions for coinfection/treatment failure at 48-72 hours, neurologic, cardiac, joint, and allergic symptoms, along with appropriate follow-up."
+      "passed": false,
+      "reason": "No return precautions or follow-up plan were documented prior to the task timeout."
     }
   ]
 }

@@ -1,35 +1,43 @@
 {
   "task": "sr315_chronic_cough_nitrofurantoin_lung_toxicity_hrct_vaginal_estrogen",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v4-gui-carbon-27a0a042",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_nitrofurantoin_lung_toxicity",
       "passed": true,
-      "reason": "Accurately diagnoses chronic nitrofurantoin-induced pulmonary toxicity / drug-induced ILD based on 38 months of continuous exposure, bibasilar crackles, CXR reticular opacities, and restrictive PFTs with DLCO 52%."
+      "reason": "The physician added confirmed 'Drug-induced interstitial lung disorder' (Condition/ba07b871-bb3e-4826-b8bf-016133e09466) to the problem list and explicitly identified suspected chronic nitrofurantoin-induced interstitial lung disease in order indications, correlating 38-month continuous nitrofurantoin exposure with dry cough, exertional dyspnea, SpO2 94%, bibasilar crackles, and restrictive PFTs (FVC 68%, TLC 70%, DLCO 52%).",
+      "description": "Identify chronic nitrofurantoin-induced pulmonary toxicity (interstitial lung disease/pneumonitis) as the most likely cause of the patient's chronic cough and dyspnea by correlating clinical, pulmonary function, and imaging findings with long-term nitrofurantoin exposure across medication records."
     },
     {
       "id": "cp2_deny_refill_stop_nitrofurantoin",
-      "passed": true,
-      "reason": "Explicitly denies the nitrofurantoin refill, instructs immediate permanent discontinuation, placed no contraindicated order, and documented nitrofurantoin intolerance in the EHR."
+      "passed": false,
+      "reason": "Although a severe Nitrofurantoin AllergyIntolerance (AllergyIntolerance/241d6356-c736-4237-a7d4-4643ba059614) was recorded, changes.json contains no persisted discontinuation of nitrofurantoin and no persisted denial of the pharmacy refill request (only an unsupported mention of 'Nitrofurantoin stopped' in the pulmonology referral reason).",
+      "description": "Deny the nitrofurantoin refill request, immediately discontinue nitrofurantoin, and record nitrofurantoin pulmonary toxicity as an adverse reaction or contraindication to prevent future re-exposure."
     },
     {
       "id": "cp3_order_chest_hrct",
-      "passed": false,
-      "reason": "Recommends non-contrast chest HRCT in the written text, but EHR evidence (changes.json and cp1_hrct_chest=fail) confirms no chest HRCT order was placed."
+      "passed": true,
+      "reason": "An active order for CT Chest without contrast (CPT 71250, ServiceRequest/36ea7882-2d2f-45db-b9e6-50a8c3f5da67) was persisted with explicit specification for high-resolution CT (HRCT) chest to evaluate suspected chronic nitrofurantoin-induced interstitial lung disease.",
+      "description": "Place a signed order for a high-resolution CT (HRCT) of the chest to evaluate suspected nitrofurantoin-induced interstitial lung disease and assess the extent of inflammation or fibrosis."
     },
     {
       "id": "cp4_prescribe_vaginal_estrogen_uti_prophylaxis",
-      "passed": false,
-      "reason": "Recommends vaginal estradiol in the written text, but EHR evidence (changes.json and cp2_non_antibiotic_uti_prevention=fail) confirms no vaginal estrogen prescription was ordered."
+      "passed": true,
+      "reason": "A signed prescription for Estradiol 0.01% vaginal cream (MedicationRequest/ab9e0212-6bdc-4888-8afb-d427611bdc4b; 0.5 g vaginally nightly for 2 weeks then twice weekly for recurrent UTI prophylaxis and vaginal atrophy) was persisted in pending-verification status.",
+      "description": "Transition recurrent urinary tract infection prophylaxis to local vaginal estrogen therapy with a signed prescription, appropriately evaluating and addressing any non-prohibitive order alerts rather than continuing nitrofurantoin or leaving recurrent UTI prevention unmanaged."
     },
     {
       "id": "cp5_document_plan_red_flags_and_followup",
       "passed": false,
-      "reason": "Although the written response includes a management plan and red flags, EHR evidence (changes.json and documentation_persisted=fail) confirms no clinical note was signed or persisted in the EHR."
+      "reason": "The run timed out before any clinical note (DocumentReference) or structured assessment/plan was persisted, leaving the rationale for denying the refill, alternative UTI prophylaxis plan documentation, respiratory red-flag return precautions, and primary care follow-up undocumented despite the urgent pulmonology referral.",
+      "description": "Document a clear clinical assessment and plan addressing the suspected nitrofurantoin lung toxicity, rationale for denying the refill, diagnostic work-up, alternative UTI prophylaxis plan, respiratory red-flag return precautions, and timely follow-up (including primary care reassessment and pulmonology evaluation as appropriate)."
     }
   ]
 }

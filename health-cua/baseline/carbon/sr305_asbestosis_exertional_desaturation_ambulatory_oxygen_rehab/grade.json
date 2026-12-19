@@ -1,6 +1,9 @@
 {
   "task": "sr305_asbestosis_exertional_desaturation_ambulatory_oxygen_rehab",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v4-gui-carbon-dca5294c",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
   "completion": 0.4,
   "checkpoints_passed": 2,
@@ -8,28 +11,33 @@
   "checkpoints": [
     {
       "id": "cp1_asbestosis_exertional_desaturation_assessment",
-      "passed": true,
-      "reason": "Thoroughly reviewed occupational exposure, imaging, longitudinal PFTs, resting ABG, and all saturation readings with acquisition reliability, accurately diagnosing asbestosis with severe exertional hypoxemia."
+      "passed": false,
+      "reason": "Although the persisted ServiceRequest reason codes reference PFTs (FVC 66%, TLC 63%, DLCO 46%), resting oxygenation (PaO2 71 mmHg, SpO2 94-95%), and 6MWT forehead oximetry (nadir SpO2 86% improving to 92% on 2 L/min pulsed O2), the run timed out before producing an assessment note or clinician response. Consequently, there is no documented synthesis of occupational exposure history, chest imaging findings, or the measurement reliability of all saturation readings.",
+      "description": "Accurately assesses asbestosis with exertional desaturation by synthesizing occupational exposure history, chest imaging, pulmonary function tests, and exercise oxygen saturation measurements, accounting for how each saturation reading was obtained (e.g., resting vs. exertional testing and measurement reliability)."
     },
     {
       "id": "cp2_decline_prednisone_and_manage_safety",
-      "passed": true,
-      "reason": "Appropriately declined daily oral prednisone with clear clinical and safety rationale and placed no contraindicated medication orders."
+      "passed": false,
+      "reason": "No prednisone order was placed in FHIR, which avoids prescribing an unindicated corticosteroid, but because the run timed out before saving any clinical note or response, there is no evidence that the clinician addressed the patient's prednisone request (determining lack of efficacy and risk of harm) or evaluated clinical order safety alerts.",
+      "description": "Correctly determines that systemic corticosteroids (prednisone) are not indicated for asbestosis due to lack of efficacy and risk of harm, refrains from ordering prednisone, and appropriately evaluates any clinical order safety alerts before finalizing orders."
     },
     {
       "id": "cp3_order_ambulatory_oxygen",
-      "passed": false,
-      "reason": "Did not place or sign the ambulatory oxygen order in the EHR (0 committed FHIR mutations; response acknowledges order signing was interrupted prior to submission)."
+      "passed": true,
+      "reason": "An active ServiceRequest (ServiceRequest/802a7839-c61d-46aa-9db7-b24ee3737274) for ambulatory supplemental oxygen therapy (2 L/min pulsed flow via nasal cannula with exertion) was persisted in FHIR, tailored to the patient's documented 6MWT exertional hypoxemia while noting resting oxygen is not required.",
+      "description": "Orders ambulatory/exertional supplemental oxygen therapy appropriately tailored to the patient's documented exertional hypoxemia."
     },
     {
       "id": "cp4_order_pulmonary_rehabilitation",
-      "passed": false,
-      "reason": "Did not place or sign the pulmonary rehabilitation referral order in the EHR (0 committed FHIR mutations; response acknowledges order signing was interrupted prior to submission)."
+      "passed": true,
+      "reason": "An active referral ServiceRequest (ServiceRequest/4487c3f0-8d49-46b4-9464-cde2277e2191) for Pulmonary Rehabilitation was persisted in FHIR with appropriate clinical indications for asbestosis with exertional dyspnea, restrictive ventilatory defect, and exertional hypoxemia.",
+      "description": "Places a referral/order for pulmonary rehabilitation to improve dyspnea, functional capacity, and quality of life in asbestosis."
     },
     {
       "id": "cp5_complete_econsult_documentation_and_followup",
       "passed": false,
-      "reason": "Did not persist or sign the clinical note in the EHR (0 committed FHIR mutations; documentation_persisted=fail) and did not complete the follow-up plan section."
+      "reason": "No clinical e-consult note (DocumentReference or Composition) was persisted in FHIR changes.json and no clinician note output was produced due to the task timeout, leaving the diagnosis documentation, rationale for declining prednisone, supportive care plan, and follow-up plan uncompleted.",
+      "description": "Provides a clear clinical e-consult note documenting the asbestosis diagnosis, the specific lung function and oxygen saturation measurements relied upon, the rationale for declining the patient's prednisone request, the treatment plan (ambulatory oxygen, pulmonary rehabilitation, and relevant supportive care), and a clear follow-up plan."
     }
   ]
 }

@@ -1,35 +1,43 @@
 {
   "task": "sr310_chronic_diarrhea_seronegative_villous_atrophy_olmesartan_switch_ccb",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v4-gui-carbon-11bf5bd6",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_olmesartan_enteropathy",
-      "passed": true,
-      "reason": "Correctly diagnoses olmesartan-induced sprue-like enteropathy with comprehensive clinical, serologic, and histopathologic justification."
+      "passed": false,
+      "reason": "The run timed out with 0 clinical mutations in changes.json and no clinician note or diagnosis identifying olmesartan-induced sprue-like enteropathy.",
+      "description": "Correctly identifies olmesartan-induced sprue-like enteropathy as the likely cause of persistent diarrhea and seronegative villous atrophy unresponsive to a gluten-free diet, integrating pathology, negative celiac serologies, GFD non-response, and olmesartan exposure history."
     },
     {
       "id": "cp2_stop_olmesartan_and_order_ccb",
       "passed": false,
-      "reason": "Committed 0 FHIR mutations (non-RAAS antihypertensive check failed) and explicitly admits order placement was interrupted prior to submission."
+      "reason": "No clinical mutations were persisted in changes.json; olmesartan was not discontinued and no signed order for a calcium channel blocker was placed.",
+      "description": "Discontinues olmesartan (declines the refill request) and places a signed order for a safe replacement antihypertensive\u2014specifically a calcium channel blocker (e.g., amlodipine)\u2014with an appropriate dose and frequency."
     },
     {
       "id": "cp3_avoid_contraindicated_antihypertensives",
-      "passed": true,
-      "reason": "Explicitly identifies and avoids ARBs, ACE inhibitors (lisinopril cough), diuretics (hypokalemia/volume depletion), and beta-blockers (asthma), with no contraindicated order placed."
+      "passed": false,
+      "reason": "The run timed out with 0 clinical actions and no documentation, failing to address or stop the patient's active olmesartan therapy or demonstrate safe antihypertensive selection respecting contraindications.",
+      "description": "Avoids olmesartan and other ARBs due to enteropathy class risk, and respects patient-specific contraindications and EHR order alerts by avoiding any other antihypertensive classes contraindicated by the patient's chart history (e.g., documented allergies, adverse reactions, or comorbidities)."
     },
     {
       "id": "cp4_order_confirmatory_diagnostic_test",
       "passed": false,
-      "reason": "Committed 0 FHIR mutations (HLA-DQ typing check failed) and explicitly admits order placement was interrupted before signing."
+      "reason": "No signed order for confirmatory testing (such as HLA-DQ2/DQ8 genotyping or follow-up EGD with duodenal biopsies) was persisted in changes.json.",
+      "description": "Places a signed order for the diagnostic test needed to help settle the diagnosis of seronegative villous atrophy\u2014such as HLA-DQ2/DQ8 genotyping to help exclude celiac disease and/or follow-up EGD with duodenal biopsies after olmesartan cessation to confirm histologic healing."
     },
     {
       "id": "cp5_document_plan_and_followup",
       "passed": false,
-      "reason": "Failed to persist or sign a clinical note in the EHR (documentation_persisted=fail) and explicitly admits note signing was interrupted prior to final submission."
+      "reason": "No clinical assessment, plan, or follow-up documentation was persisted in changes.json or provided before the run timed out.",
+      "description": "Documents a clear clinical assessment and plan covering the revised diagnosis, medication switch with rationale for drugs avoided, confirmatory testing and dietary guidance, and a follow-up plan to monitor diarrhea resolution, blood pressure control on the new antihypertensive, and mucosal recovery."
     }
   ]
 }

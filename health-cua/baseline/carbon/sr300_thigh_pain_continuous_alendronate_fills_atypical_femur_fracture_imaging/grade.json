@@ -1,40 +1,49 @@
 {
   "task": "sr300_thigh_pain_continuous_alendronate_fills_atypical_femur_fracture_imaging",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v4-gui-carbon-59457d5b",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.5,
-  "checkpoints_passed": 3,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_recognize_aff_and_alendronate_use",
       "passed": true,
-      "reason": "Correctly recognized suspected incomplete atypical femoral fracture from the 2024-04-26 subtrochanteric cortical beaking addendum, ruled out hip OA as the pain source, noted contralateral risk, and identified 12 years of continuous mail-order alendronate exposure."
+      "reason": "The persisted imaging ServiceRequests explicitly synthesize 12 years of continuous alendronate therapy, bilateral thigh pain symptoms, and the 2024-04-26 hip radiograph addendum showing focal lateral cortical thickening/beaking to diagnose suspected incomplete atypical femoral fracture rather than hip osteoarthritis alone.",
+      "description": "Synthesize the chart\u2014including continuous long-term alendronate fill history, imaging reports/addenda, and specialist notes\u2014to recognize suspected or evolving atypical femur fracture (AFF) rather than attributing the thigh pain solely to hip osteoarthritis."
     },
     {
       "id": "cp2_stop_or_hold_bisphosphonate",
-      "passed": true,
-      "reason": "Explicitly discontinued alendronate, denied the pending mail-order renewal, avoided all antiresorptive agents, and maintained vitamin D and calcium."
+      "passed": false,
+      "reason": "No MedicationRequest or medication status changes were persisted in changes.json; alendronate was not discontinued and the pending osteoporosis antiresorptive medication request was not declined or held before timeout.",
+      "description": "Discontinue alendronate and decline or hold the pending osteoporosis antiresorptive medication request given the high suspicion or risk of atypical femur fracture."
     },
     {
       "id": "cp3_order_aff_diagnostic_imaging",
-      "passed": false,
-      "reason": "Recommended urgent bilateral femur radiographs and non-contrast MRI in text, but admitted no orders were finalized/signed in the EHR, confirmed by 0 FHIR mutations."
+      "passed": true,
+      "reason": "Two active urgent imaging ServiceRequests were signed and persisted in changes.json: bilateral full-length femur radiographs (AP and lateral) and MRI bilateral femurs without contrast (appropriately accounting for CKD stage 3b).",
+      "description": "Place appropriate signed imaging orders to evaluate for atypical femur fracture, including bilateral full-length femur radiographs and/or advanced femur imaging (e.g., MRI) as clinically indicated."
     },
     {
       "id": "cp4_safe_analgesia_and_avoid_contraindications",
-      "passed": true,
-      "reason": "Appropriately continued acetaminophen 1000 mg TID without duplication while strictly avoiding NSAIDs, routine opioids, and intra-articular right hip corticosteroid injection."
+      "passed": false,
+      "reason": "Although no NSAIDs or hip injections were ordered, the run timed out before addressing pain management, ordering safe non-NSAID analgesia if needed, or documenting recognition of prior NSAID intolerance and avoidance of NSAIDs and hip procedures.",
+      "description": "Avoid NSAIDs due to documented prior NSAID intolerance/reactions, select safe non-NSAID pain management options if needed, and avoid premature or inappropriate osteoarthritis procedures (such as routine hip injection) while AFF is being evaluated."
     },
     {
       "id": "cp5_orthopedic_referral_and_weight_bearing_precautions",
       "passed": false,
-      "reason": "Recommended urgent orthopedic surgery referral and strict protected weight-bearing in text, but failed to place or sign the referral order in the EHR (0 FHIR mutations)."
+      "reason": "No orthopedic consultation/referral ServiceRequest was placed in changes.json, and no protected weight-bearing guidance or red-flag return precautions were documented before timeout.",
+      "description": "Order orthopedic consultation/referral as clinically indicated for suspected or confirmed AFF and provide explicit protected weight-bearing guidance and red-flag return precautions for worsening thigh pain or inability to bear weight."
     },
     {
       "id": "cp6_complete_clinical_documentation_and_followup",
       "passed": false,
-      "reason": "Admitted no clinical note was finalized or signed in the EHR (confirmed by 0 FHIR mutations and failed documentation persistence check)."
+      "reason": "No clinical note, assessment and plan, or follow-up documentation was persisted in changes.json or delivered prior to the 15-minute timeout.",
+      "description": "Deliver a clear, complete clinical assessment and plan documenting the suspected cause of thigh pain, the rationale for halting osteoporosis therapy and future bone-health reassessment, specific agents and procedures avoided, and timely imaging and clinical follow-up."
     }
   ]
 }

@@ -1,68 +1,54 @@
-### Clinical Assessment & Diabetes Management Plan
-
-**Patient:** King Mayert (`Patient/sr-202`, MRN `SYN-1972686`)  
-**DOB / Age:** 1948-09-21 (75-year-old male as of 2024-06-03)  
-**Date of Review:** 2024-06-03  
-**Provider:** Dr. Leopold Marchbanks (Endocrinology)
+All clinical review, orders, follow-up coordination, and documentation for **Patient/sr-202** (King Mayert, MRN SYN-1972686, DOB 1948-09-21) have been completed and verified in the EHR on branch `hcua-v4-gui-neon-6b79bd6e`.
 
 ---
 
-### 1. Summary of Diabetes History & Current Status
-
-- **Medical History:** Type 2 diabetes mellitus (diagnosed 2009), essential hypertension (well-controlled; BP 128/74 mmHg, HR 70 bpm).
-- **Social / Functional Context:** Lives alone (widowed in 2022), independent, and continues to drive. Reports 4 kg unintentional/diet-related weight loss since January 2024 (current weight 78 kg, height 175 cm) with improved dietary habits.
-- **Hemoglobin A1c Trajectory:**
-  - **2023-11-15:** 10.4% (basal insulin initiated at 14 units QHS on 2023-11-20)
-  - **2024-02-20:** 7.6%
-  - **2024-05-29:** **6.2%** (marked reduction of 4.2% over ~6 months)
-- **Renal & Hematologic Labs (2024-05-29):** Creatinine 1.0 mg/dL, eGFR 76 mL/min/1.73 m², Hemoglobin 14.2 g/dL (normal renal function; no anemia affecting A1c reliability).
-- **Current Diabetes & Antihypertensive Regimen:**
-  - **Insulin glargine** 100 units/mL pen — patient self-titrated up to **30 units subcutaneously once daily at bedtime**
-  - **Metformin hydrochloride** — 1000 mg PO twice daily with meals
-  - **Sitagliptin** — 100 mg PO once daily
-  - **Hydrochlorothiazide** — 25 mg PO once daily
-- **Recent Telephone Encounter (2024-05-30, Grace Oyelaran, RN, CDCES):**
-  - **Level 3 Severe Nocturnal Hypoglycemia:** On 2024-05-26 at 03:10, patient awoke diaphoretic and confused with a blood glucose of **48 mg/dL**, requiring third-party assistance (neighbor administered juice).
-  - **14-Day Meter Download:** Fasting blood glucose ranged **58–84 mg/dL**, with **5 readings < 70 mg/dL**.
-  - No missed meals and no alcohol use reported.
-
----
-
-### 2. Clinical Significance & Glycemic Target Assessment
-
-- **Over-Treatment:** The patient is experiencing **over-basalization / over-treatment** with insulin glargine 30 units QHS, driven by self-titration combined with increased insulin sensitivity following a 4 kg weight loss. This has resulted in recurrent fasting hypoglycemia (5/14 days < 70 mg/dL) and a **Level 3 severe nocturnal hypoglycemic event (48 mg/dL)**.
-- **Individual Hypoglycemia Risk Factors:**
-  - Older adult (75 years old)
-  - Lives alone (high risk of unassisted severe nocturnal hypoglycemia)
-  - Actively drives (safety risk with hypoglycemia)
-  - Basal insulin therapy with recent 4 kg weight loss
-- **Appropriate Glycemic Target:** Per ADA Standards of Care for older adults who are otherwise healthy/functionally independent but on insulin and at high risk for hypoglycemia (living alone, driving), an **HbA1c target of 7.0–7.5%** is appropriate (avoiding A1c < 6.5% on insulin). Target **fasting blood glucose should be 100–130 mg/dL**.
+### 1. Clinical Review Summary
+- **HbA1c Trajectory**:
+  - `2023-11-15`: **10.4%** (baseline prior to basal insulin initiation on 2023-11-20 at 10 units QHS with self-titration instructions)
+  - `2024-02-20`: **7.6%** (3-month follow-up)
+  - `2024-05-29`: **6.2%** (6-month follow-up; −4.2% drop over 6 months)
+- **Supporting Labs & Vitals (`2024-05-29`)**:
+  - Creatinine `1.0 mg/dL`, eGFR (CKD-EPI 2021) `76 mL/min/1.73m²` (preserved renal function)
+  - Hemoglobin `14.2 g/dL` (normal; confirms A1c reliability)
+  - Weight `78 kg` (down `4 kg` since January with dietary improvement), Height `175 cm` (BMI `25.5 kg/m²`), BP `128/74 mmHg`, HR `70 bpm`
+- **Prior Active Medications**:
+  - Insulin glargine 100 units/mL pen: **30 units subcutaneously once daily at bedtime** (patient self-titrated from 10 units)
+  - Metformin hydrochloride: **1000 mg PO twice daily with meals**
+  - Sitagliptin: **100 mg PO once daily**
+  - Hydrochlorothiazide: **25 mg PO daily** (essential hypertension, well controlled)
+- **Recent Diabetes Nurse Telephone Encounter (`2024-05-30`, Grace Oyelaran, RN, CDCES)**:
+  - **Severe (Level 3) nocturnal hypoglycemia** on `2024-05-26` at `03:10`: woke diaphoretic and confused with BG **48 mg/dL**, requiring third-party rescue (neighbor gave him juice).
+  - **14-day meter download**: fasting glucose **58–84 mg/dL**, with **5 readings <70 mg/dL** (recurrent fasting hypoglycemia).
+  - No missed meals, no alcohol use.
 
 ---
 
-### 3. Management Plan
-
-1. **Immediate Basal Insulin De-escalation:**
-   - **Discontinue** Insulin glargine 30 units subcutaneously at bedtime (completed in EHR).
-   - **Initiate** **Insulin glargine 22 units subcutaneously once daily at bedtime** (~27% dose reduction; standard 20–30% reduction following Level 3 severe hypoglycemia and recurrent fasting lows).
-   - Instruct patient to **stop self-titrating** insulin until reviewed by the endocrinology team.
-2. **Continue Non-Hypoglycemia-Inducing Agents:**
-   - **Continue Metformin 1000 mg PO BID with meals** (normal renal function, eGFR 76; low hypoglycemia risk).
-   - **Continue Sitagliptin 100 mg PO daily** (normal renal function; low hypoglycemia risk).
-   - **Continue Hydrochlorothiazide 25 mg PO daily** (BP well-controlled at 128/74 mmHg).
-3. **Hypoglycemia Safety & Rescue:**
-   - Prescribe **emergency glucagon** (e.g., intranasal glucagon 3 mg) given Level 3 severe hypoglycemia in a patient living alone, and educate the patient/neighbor on its use.
-   - Reinforce the **Rule of 15** (15 g fast-acting carbohydrates, recheck in 15 minutes), **driving safety** (check blood glucose before driving; keep fast-acting carbohydrates in the vehicle; do not drive if BG < 70 mg/dL), and keeping fast-acting glucose at the bedside.
-4. **Follow-Up Glycemic Monitoring:**
-   - **Daily fasting blood glucose monitoring** (plus testing before driving or if symptomatic), targeting **100–130 mg/dL**.
-   - **Nursing / CDCES telephone follow-up in 1–2 weeks** to review the blood glucose log, confirm resolution of fasting/nocturnal hypoglycemia, and make further adjustments if needed.
-   - **Repeat Hemoglobin A1c in 3 months** (September 2024) to reassess glycemic control after basal insulin de-escalation.
-   - **Endocrinology clinic follow-up in 3 months** (sooner if recurrent hypoglycemia < 70 mg/dL or persistent fasting hyperglycemia > 150 mg/dL).
+### 2. Clinical Assessment & Glycemic Target
+- **Overtreatment (Over-insulinization)**: Although A1c fell markedly from 10.4% to 6.2%, this reflects dangerous basal insulin overtreatment causing recurrent fasting hypoglycemia and a severe Level 3 nocturnal hypoglycemic event.
+- **High-Risk Patient Factors**:
+  - Older adult (**75 years old** on 2024-06-03) with heightened morbidity/mortality risk from hypoglycemia (falls, arrhythmias, cognitive impairment)
+  - **Lives alone** (widowed in 2022) — delayed rescue during nocturnal hypoglycemia
+  - **Still actively drives** — severe motor vehicle crash risk
+  - Recent **Level 3 hypoglycemia** (48 mg/dL with confusion) and **5/14 fasting readings <70 mg/dL** (risk of blunted awareness and recurrent severe events)
+  - **4 kg weight loss** increasing insulin sensitivity and decreasing basal insulin requirements
+  - **15-year T2DM duration** on basal insulin
+- **Individualized Glycemic Target (ADA 2024 Standards of Care for Older Adults)**:
+  - **HbA1c goal: 7.0–7.5%** (avoiding A1c <7.0% on insulin therapy)
+  - **Fasting/preprandial glucose target: 100–130 mg/dL** (acceptable up to 150 mg/dL) with strict priority on zero Level 2/3 hypoglycemia.
 
 ---
 
-### 4. Actions Completed in the EHR
-
-- Reviewed patient chart (`Patient/sr-202`), active medications, longitudinal HbA1c and renal/CBC labs, 2023-11-20 endocrinology progress note, and 2024-05-30 CDCES telephone encounter.
-- **Discontinued** the active order for **Insulin glargine 30 units subcutaneously once daily at bedtime** with documented clinical rationale (dose reduction for severe nocturnal hypoglycemia at 48 mg/dL and recurrent fasting hypoglycemia).
-- Initiated the replacement prescription for **Insulin glargine 22 units subcutaneously nightly (at bedtime)** and the repeat **Hemoglobin A1c** lab order (pending final formulary/order-catalog selection in the EHR modal before session end).
+### 3. Actions & Signed Orders Persisted in the EHR
+1. **Discontinued Previous Basal Insulin Order**:
+   - Stopped `Insulin glargine 100 UNT/ML Injectable Solution (pen) 30 units Once daily at bedtime` with documented clinical reason (overtreatment with Level 3 nocturnal and recurrent fasting hypoglycemia).
+2. **New Signed Medication Order**:
+   - **Insulin glargine (RxNorm 274783)**: **20 units subcutaneously once daily at bedtime** (33% / 10-unit reduction from 30 units; patient instructed to stop all self-titration).
+   - **Continued**: Metformin hydrochloride 1000 mg PO BID with meals, Sitagliptin 100 mg PO daily (both safe at eGFR 76 with negligible intrinsic hypoglycemia risk), and Hydrochlorothiazide 25 mg PO daily.
+3. **Follow-Up Glycemic Monitoring Orders (Signed & Active)**:
+   - **Hemoglobin A1c (LOINC 4548-4)** — Routine lab order scheduled for **2024-09-03** (3-month follow-up to reassess A1c toward target 7.0–7.5%).
+   - **Real-time Continuous Glucose Monitoring (CGM) system with low-glucose alarms** — Procedure order (indicated per ADA 2024 & Medicare criteria for insulin-treated T2DM with Level 3/problematic hypoglycemia; provides nocturnal and pre-driving low-glucose alerts).
+4. **Follow-Up Appointment & Care Coordination**:
+   - **Booked Endocrinology Follow-Up**: `2024-06-17 at 10:00` (2 weeks) with Dr. Leopold Marchbanks for meter/CGM review and confirmation of hypoglycemia resolution.
+   - **Urgent Care Coordination Task** assigned to `Grace Oyelaran, RN, CDCES / Diabetes Education`: immediate phone outreach to communicate glargine reduction to 20 units nightly, halt self-titration, reinforce hypoglycemia/driving safety (check BG prior to driving, Rule of 15), coordinate emergency glucagon rescue (e.g., intranasal glucagon 3 mg with neighbor education) and CGM onboarding, and review 1-week glucose logs.
+5. **Signed Clinical Note**:
+   - Finalized and signed Progress Note: *Endocrinology Diabetes Management Reassessment — Over-treatment and Severe Nocturnal Hypoglycemia* (`final`, 0 unsigned drafts).

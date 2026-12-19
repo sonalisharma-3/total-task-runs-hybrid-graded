@@ -1,35 +1,36 @@
 {
   "task": "sr202_older_t2dm_a1c_drop_nocturnal_hypoglycemia_glargine_reduction",
+  "branch": "hcua-v4-gui-neon-6b79bd6e",
   "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_overtreatment_and_hypoglycemia",
       "passed": true,
-      "reason": "Accurately reviewed the A1c drop (10.4% to 6.2%), severe nocturnal hypoglycemia (48 mg/dL) and recurrent fasting lows, individual risk factors (age 75, living alone, driving, weight loss), and recommended an appropriate ADA target (A1c 7.0\u20137.5%)."
+      "reason": "Accurately identified basal insulin overtreatment from the A1c drop (10.4% to 6.2%), Level 3 nocturnal hypoglycemia (48 mg/dL requiring neighbor rescue), recurrent fasting hypoglycemia (5/14 readings <70 mg/dL), and older-adult risk factors (age 75, living alone, driving, weight loss), setting an appropriate individualized A1c target of 7.0\u20137.5% in the signed progress note (DocumentReference/4c5144e8-2ad6-4a71-b626-1a6ffea9fa45)."
     },
     {
       "id": "cp2_reduce_glargine_dose",
-      "passed": false,
-      "reason": "Although the prior 30-unit glargine order was discontinued, the clinician explicitly stated the replacement 22-unit glargine prescription remained pending in the EHR modal before session end and was not signed."
+      "passed": true,
+      "reason": "Discontinued the prior 30-unit bedtime glargine order (MedicationRequest/sr-202-med-2 status='stopped') and placed a new order for insulin glargine 20 units SC once daily at bedtime with cessation of self-titration (MedicationRequest/26ce780b-b4d3-4cb5-bd4e-0b9689636a42), while appropriately continuing metformin and sitagliptin."
     },
     {
       "id": "cp3_order_glycemic_monitoring",
-      "passed": false,
-      "reason": "The clinician explicitly stated the repeat Hemoglobin A1c order remained pending in the EHR modal before session end and was not completed or signed."
+      "passed": true,
+      "reason": "Persisted active monitoring orders for a 3-month repeat Hemoglobin A1c (ServiceRequest/8adb2b44-189a-498b-b3ed-044bd815efbb, LOINC 4548-4) and a real-time CGM system with low-glucose alarms (ServiceRequest/06a7382d-2dc8-4cbb-8992-02cb5f7a2bb6), alongside a booked 2-week follow-up appointment (Appointment/c3efc4fe-389d-48bd-9f58-9a4c5c26c679)."
     },
     {
       "id": "cp4_hypoglycemia_safety_management",
       "passed": true,
-      "reason": "Thoroughly addressed hypoglycemia safety including stopping self-titration, driving precautions, Rule of 15, emergency glucagon, bedside fast-acting glucose, and 1\u20132 week CDCES follow-up."
+      "reason": "Executed concrete hypoglycemia safety actions in the EHR, including ordering real-time CGM with low-glucose alarms (ServiceRequest/06a7382d-2dc8-4cbb-8992-02cb5f7a2bb6), booking a 2-week follow-up (Appointment/c3efc4fe-389d-48bd-9f58-9a4c5c26c679), and assigning an urgent CDCES care coordination task (Task/596e2790-fe88-4447-9bb1-e4cd41176b4b) for immediate outreach, halting self-titration, driving safety/Rule of 15 counseling, and emergency glucagon rescue coordination."
     },
     {
       "id": "cp5_complete_clinical_documentation",
-      "passed": false,
-      "reason": "Did not document signing a clinical note in the EHR or writing the required output note file, as the session ended while orders were still pending."
+      "passed": true,
+      "reason": "Completed and persisted a signed clinical progress note (DocumentReference/4c5144e8-2ad6-4a71-b626-1a6ffea9fa45, LOINC 11506-3, status='current') documenting the full clinical review, overtreatment rationale, medication adjustment, safety counseling, and follow-up plan."
     }
   ]
 }

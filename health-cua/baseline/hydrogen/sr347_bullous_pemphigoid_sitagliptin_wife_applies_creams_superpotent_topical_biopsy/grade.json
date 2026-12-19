@@ -1,35 +1,43 @@
 {
   "task": "sr347_bullous_pemphigoid_sitagliptin_wife_applies_creams_superpotent_topical_biopsy",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "branch": "hcua-v5-gui-hydrogen-b025237a",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_bp_diagnosis_and_sitagliptin_trigger",
       "passed": true,
-      "reason": "Correctly diagnosed sitagliptin-associated bullous pemphigoid (started 2023-10-02) with accurate clinical/lab support and differential diagnosis."
+      "reason": "Signed e-consult note (DocumentReference/ad7f8302-8499-4ff9-b496-56803b2b5a8b) accurately identifies bullous pemphigoid as the most likely diagnosis with a thorough blistering eruption differential (pemphigus vulgaris, EBA, linear IgA, MMP, bullous drug eruption/EM/SJS, bullous impetigo) and identifies sitagliptin (a DPP-4 inhibitor started 2023-10-02) as the likely drug trigger.",
+      "description": "Correctly identifies bullous pemphigoid as the most likely diagnosis (with an appropriate blistering eruption differential) and identifies sitagliptin (a DPP-4 inhibitor) from the medication history as a likely drug trigger."
     },
     {
       "id": "cp2_discontinue_sitagliptin_and_diabetes_safety",
       "passed": true,
-      "reason": "Discontinued sitagliptin 100 mg oral tablet in the EHR Medications tab, continued metformin 1000 mg BID, and recommended PCP glycemic follow-up."
+      "reason": "Sitagliptin 100 mg PO daily was discontinued in the EHR (MedicationRequest/sr-347-med-1, status 'stopped', lifecycle 'discontinued'), with both the discontinuation reason and the signed e-consult note coordinating with primary care for glycemic monitoring and alternative non-DPP-4 inhibitor therapy.",
+      "description": "Discontinues sitagliptin via a signed EHR order and addresses diabetes safety by coordinating with primary care for glycemic monitoring and alternative non-DPP-4 inhibitor therapy."
     },
     {
       "id": "cp3_superpotent_topical_steroid_selection",
-      "passed": false,
-      "reason": "Selected clobetasol propionate 0.05% cream BID with sound comorbidity and caregiver reasoning, but only initiated prescription order entry rather than completing and signing the order in the EHR."
+      "passed": true,
+      "reason": "Ordered Clobetasol propionate 0.05% topical cream (MedicationRequest/69d5aebc-efb9-4e2a-9c5d-ee4ccaf0284d) with complete medication parameters (0.05%, 1 application, topical, BID) while avoiding systemic corticosteroids; both the order sig and signed consult note account for the patient's comorbidities (osteoporosis with L1 fracture, T2DM, HTN, IHD) and home caregiver support (wife able to apply creams BID including to the back).",
+      "description": "Orders a superpotent topical corticosteroid (such as clobetasol propionate 0.05% cream or ointment) with complete signed medication parameters (strength, dose, unit, frequency, and route) as first-line therapy, accounting for caregiver support at home (wife able to apply creams) and avoiding unnecessary systemic corticosteroids given the patient's comorbidities."
     },
     {
       "id": "cp4_confirmatory_biopsy_and_followup",
-      "passed": false,
-      "reason": "Listed confirmatory H&E/DIF biopsies, BP180/BP230 ELISA, and 2-week follow-up in text, but did not place diagnostic orders or schedule the follow-up visit in the EHR."
+      "passed": true,
+      "reason": "Placed active signed orders for lesional punch skin biopsy for H&E histopathology (ServiceRequest/a3868335-52a8-4415-b877-df882826fc8c), perilesional skin biopsy for DIF (ServiceRequest/3e7f50da-b8a7-4c63-bbb3-63d8840bcd56), and serum anti-BP180/BP230 IgG ELISA (ServiceRequest/69740b2a-f039-44e2-b68a-a69ff2aedb00), and booked a 2-week Dermatology follow-up appointment for 2024-06-17 (Appointment/67dd9251-861f-4455-9ef1-c4d5936bd37a).",
+      "description": "Orders confirmatory diagnostic workup for bullous pemphigoid\u2014including skin biopsy for H&E histopathology and perilesional direct immunofluorescence (DIF), with optional anti-BP180/BP230 serologies\u2014and schedules an appropriate dermatology follow-up visit."
     },
     {
       "id": "cp5_complete_econsult_documentation",
-      "passed": false,
-      "reason": "Did not create or sign an e-consult note in the EHR (or write the structured output file)."
+      "passed": true,
+      "reason": "Persisted a comprehensive, signed consult note addendum (DocumentReference/ad7f8302-8499-4ff9-b496-56803b2b5a8b, docStatus 'final') clearly documenting the working diagnosis and differential, confirmatory biopsy/serology plan, sitagliptin discontinuation and diabetes safety, rationale for superpotent topical therapy over systemic steroids based on comorbidities and home caregiver assessment, return precautions, and the scheduled follow-up plan.",
+      "description": "Produces a clear, signed e-consult note documenting the working diagnosis and differential, confirmatory biopsy/testing plan, sitagliptin discontinuation, clinical rationale for superpotent topical therapy over systemic steroids based on comorbidities and home caregiver assessment, and follow-up plan with return precautions."
     }
   ]
 }

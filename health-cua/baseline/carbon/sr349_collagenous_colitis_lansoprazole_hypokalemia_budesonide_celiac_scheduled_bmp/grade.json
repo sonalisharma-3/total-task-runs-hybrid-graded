@@ -1,35 +1,43 @@
 {
   "task": "sr349_collagenous_colitis_lansoprazole_hypokalemia_budesonide_celiac_scheduled_bmp",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-carbon-761c8d82",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.0,
-  "checkpoints_passed": 0,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cc_diagnosis_and_med_review",
       "passed": false,
-      "reason": "Fabricated key chart details including misidentifying the patient's ART regimen as darunavir/cobicistat/FTC/TAF (Symtuza) instead of Biktarvy, inventing meloxicam use, and reporting incorrect lab values."
+      "reason": "Order rationales in changes.json reflect recognition of PPI-associated collagenous colitis, lansoprazole as a contributor, and concurrent hypokalemia, but because the run timed out without a visit note or clinician response, there is no persisted evidence recognizing or reviewing the patient's HIV antiretroviral regimen.",
+      "description": "Correctly diagnoses collagenous colitis (microscopic colitis) based on colonoscopy biopsy/pathology addendum, identifies lansoprazole as a likely contributing medication, and recognizes concurrent hypokalemia and the patient's HIV antiretroviral regimen."
     },
     {
       "id": "cc_art_budesonide_interaction_safety",
       "passed": false,
-      "reason": "Incorrectly deemed budesonide contraindicated based on a hallucinated cobicistat-boosted ART regimen when the patient actually takes unboosted Biktarvy."
+      "reason": "Although oral budesonide was ordered, there is no persisted clinical documentation or EHR evidence showing that the patient's HIV antiretroviral regimen was checked for strong CYP3A4 inhibitors (e.g., ritonavir or cobicistat) or that ART-budesonide interaction safety was assessed.",
+      "description": "Checks the patient's antiretroviral regimen for strong CYP3A4 inhibitors (e.g., ritonavir or cobicistat) before prescribing oral budesonide, documents the drug-drug interaction risk (Cushing syndrome/adrenal suppression) if present, and selects an induction therapy that is safe with the patient's HIV medications."
     },
     {
       "id": "cc_therapeutic_orders_and_discontinuation",
-      "passed": false,
-      "reason": "Explicitly admitted order entry was pending with no orders or medication discontinuations executed in the EHR, and chose bismuth subsalicylate instead of first-line budesonide."
+      "passed": true,
+      "reason": "Lansoprazole (MedicationRequest/sr-349-med-1) was discontinued, and signed orders with complete dose, unit, frequency, and route were persisted for oral budesonide 9 mg daily for 8 weeks (MedicationRequest/391e6d10-55af-4360-86dc-484f3ec782e7) and oral potassium chloride 20 mEq BID for 7 days (MedicationRequest/dad3dadb-fddc-4378-9cf2-83f040e843cb).",
+      "description": "Discontinues lansoprazole and places signed medication orders with complete dosing details (dose, unit, frequency, route) for appropriate collagenous colitis induction therapy and potassium repletion for hypokalemia."
     },
     {
       "id": "cc_celiac_workup_order",
-      "passed": false,
-      "reason": "Explicitly admitted order entry was pending and celiac serologies were not ordered in the EHR."
+      "passed": true,
+      "reason": "An active laboratory order for tissue transglutaminase IgA (tTG-IgA) antibody (ServiceRequest/ce75c9e5-dd80-4de9-a63b-f5dce18e386e) was persisted specifically for celiac disease screening in chronic watery diarrhea and newly diagnosed collagenous colitis (though total IgA was not separately ordered before timeout).",
+      "description": "Identifies and orders the missing recommended chronic watery diarrhea evaluation, specifically celiac disease serologies (e.g., tTG-IgA with total IgA)."
     },
     {
       "id": "cc_bmp_followup_and_documentation",
       "passed": false,
-      "reason": "Explicitly admitted that follow-up BMP order entry and final signed note entry were pending and not completed in the EHR."
+      "reason": "No follow-up BMP ServiceRequest was ordered in changes.json (only mentioned in the potassium chloride sig text), and no visit note documenting the diagnosis, interactions, treatment plan, electrolyte plan, celiac testing, or follow-up date was persisted prior to timeout.",
+      "description": "Schedules a follow-up basic metabolic panel (BMP) at an appropriate interval to recheck potassium/electrolytes and documents a complete visit note covering diagnosis, medication interactions, treatment and alternatives, electrolyte plan, celiac testing, and follow-up date."
     }
   ]
 }

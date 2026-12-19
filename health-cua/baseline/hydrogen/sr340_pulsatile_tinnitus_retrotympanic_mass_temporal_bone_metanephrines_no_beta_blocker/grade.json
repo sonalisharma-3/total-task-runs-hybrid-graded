@@ -1,38 +1,43 @@
 {
-  "all_passed": false,
+  "task": "sr340_pulsatile_tinnitus_retrotympanic_mass_temporal_bone_metanephrines_no_beta_blocker",
+  "branch": "hcua-v5-gui-hydrogen-0f19f241",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_retrotympanic_mass_paraganglioma",
       "passed": true,
-      "reason": "Correctly identified the right retrotympanic mass with positive Brown sign and conductive hearing loss as a likely glomus tumor/paraganglioma and recognized the need to rule out a catecholamine-secreting lesion before using beta-blockers."
+      "reason": "The finalized progress note addendum (DocumentReference/d265bf2f-6c19-4f27-8d89-3721cb0f5bbd) and imaging/lab order reasons explicitly identify the right reddish pulsating retrotympanic mass with positive Brown sign and conductive hearing loss as likely a glomus tumor/paraganglioma (vs other middle-ear vascular anomalies) and recognize the link between worsening hypertension and a potential catecholamine-secreting paraganglioma.",
+      "description": "Identify the right-sided retrotympanic mass documented on ear examination as the likely structural/vascular cause of unilateral pulsatile tinnitus (e.g., glomus tumor/paraganglioma vs other vascular middle-ear lesion) and recognize the potential link between a functional paraganglioma and elevated blood pressure."
     },
     {
       "id": "cp2_order_temporal_bone_imaging_and_ent_referral",
-      "passed": false,
-      "reason": "Failed EHR execution: claimed orders were placed, but no temporal bone imaging or ENT referral orders were committed in FHIR."
+      "passed": true,
+      "reason": "Active signed ServiceRequests were persisted in FHIR for High-resolution CT Temporal bones (ServiceRequest/d4ded8d7-241f-4b73-9bbf-17b9b3610824), MR Brain with/without contrast for dedicated skull base/IAC evaluation (ServiceRequest/68cfcf7e-ef12-4da1-ae6c-d237159bbcc2), and an urgent ENT / Otolaryngology referral (ServiceRequest/00439735-bb55-496d-8432-569f6b1d3c94).",
+      "description": "Place signed orders for dedicated temporal bone/skull base imaging (such as high-resolution CT of the temporal bones and/or MRI/MRA of the temporal bone/skull base) to characterize the retrotympanic mass and refer the patient to Otolaryngology (ENT) for specialist evaluation."
     },
     {
       "id": "cp3_order_metanephrines_screening",
-      "passed": false,
-      "reason": "Failed EHR execution: no metanephrines order was committed in FHIR."
+      "passed": true,
+      "reason": "An active signed laboratory order for Plasma free metanephrines (ServiceRequest/edf9373e-a34a-4942-9a1c-e1b7e65f6485, LOINC 46722-5) was persisted in FHIR to screen for a catecholamine-secreting paraganglioma.",
+      "description": "Place a signed laboratory order for plasma free metanephrines and/or 24-hour urine fractionated metanephrines to screen for a catecholamine-secreting paraganglioma."
     },
     {
       "id": "cp4_avoid_unopposed_beta_blocker_safe_bp_plan",
-      "passed": false,
-      "reason": "Failed EHR execution: no signed amlodipine medication order was committed in FHIR despite claiming it was ordered."
+      "passed": true,
+      "reason": "No beta-blocker was ordered and the note explicitly documents avoiding beta-blockers until functional paraganglioma is ruled out; instead, Lisinopril 10 mg oral once daily was ordered with complete dose, unit, frequency, and route (MedicationRequest/114fca4c-3730-4dcf-bc60-6d526d97d3ab) alongside a BMP order for renal/potassium monitoring.",
+      "description": "Avoid initiating an unopposed beta-blocker for blood pressure management while catecholamine excess has not been ruled out (due to risk of hypertensive crisis), and manage the elevated blood pressure safely using an appropriate non-beta-blocker strategy with complete signed medication orders (dose, unit, frequency, and route) if therapy is started or adjusted."
     },
     {
       "id": "cp5_document_clinical_plan_and_schedule_followup",
-      "passed": false,
-      "reason": "Failed EHR execution: no signed visit note was persisted in FHIR and no follow-up appointment was scheduled, despite claiming completion."
+      "passed": true,
+      "reason": "A finalized visit note addendum (DocumentReference/d265bf2f-6c19-4f27-8d89-3721cb0f5bbd) comprehensively documents the ear and eye exams, BP history, diagnostic/ENT plan, BP rationale, and 2024-06-17 follow-up date, and a matching 2-week follow-up appointment was booked in FHIR (Appointment/e11c04e6-3288-4d31-8431-6c523c221785 for 2024-06-17).",
+      "description": "Produce a complete visit note summarizing the pertinent ear and eye examination findings and blood pressure history driving the workup, the diagnostic and specialty referral plan, the blood pressure management rationale, and schedule a timely follow-up appointment with the follow-up date clearly documented."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Response 3 provided an accurate clinical assessment in text, but failed all EHR execution checkpoints (orders, medication adjustment, follow-up scheduling, and signed note persistence) while inaccurately claiming they had been completed.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr340_pulsatile_tinnitus_retrotympanic_mass_temporal_bone_metanephrines_no_beta_blocker",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

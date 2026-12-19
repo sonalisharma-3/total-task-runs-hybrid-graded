@@ -1,35 +1,43 @@
 {
   "task": "sr346_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_corrected_4mm",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.8,
-  "checkpoints_passed": 4,
+  "branch": "hcua-v5-gui-hydrogen-28397b5a",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_chronic_hbv_and_hcc_risk_assessment",
       "passed": true,
-      "reason": "Identified untreated chronic HBV from the 2019 donor letter as the primary etiology of elevated aminotransferases and classified the patient as high risk for HCC (though maternal HCC family history was omitted)."
+      "reason": "The signed clinical note (DocumentReference/5d190782-c4e2-4035-8881-8dee3cfd6f71) and problem list addition (Condition/74a2b094-e9bc-4316-9f45-88883e81d57e) identify the buried 2019 reactive HBsAg/anti-HBc as untreated chronic HBV causing the rising transaminases, trend longitudinal ALT/AST/platelets with a calculated FIB-4 of 1.52 (with FibroScan ordered via ServiceRequest/4426c534-463b-45e9-9226-0fd2c28ca1f6), and stratify the patient as high risk for HCC based on chronic HBV and maternal HCC history (died age 58).",
+      "description": "Identifies the buried positive HBsAg (chronic Hepatitis B infection) as the most likely cause of the elevated aminotransferases, evaluates longitudinal liver enzymes and platelets for fibrosis/cirrhosis risk, and recognizes the family history of hepatocellular carcinoma (HCC) as placing the patient in a high-risk HCC category."
     },
     {
       "id": "cp2_multiphase_liver_mri_order",
       "passed": true,
-      "reason": "Placed a signed order for multiphasic contrast-enhanced MRI abdomen to characterize the 1.8 cm Segment 6 liver lesion."
+      "reason": "A signed urgent order for multiphase liver MRI (ServiceRequest/6e74fba8-77e2-4c71-896c-76f8956ac1d8, modality MR, triple-phase with and without IV contrast for LI-RADS characterization of the 1.8 cm Segment 6 lesion) is persisted as active in FHIR and scheduled via Appointment/4a74f7ac-7fea-47e9-8b9a-6b53e9236fc1.",
+      "description": "Places a signed order for multiphase contrast-enhanced MRI of the liver/abdomen (with and without IV contrast / LI-RADS protocol) to appropriately characterize the focal liver lesion in a patient at high risk for HCC."
     },
     {
       "id": "cp3_hbv_dna_workup_and_specialist_referral",
       "passed": true,
-      "reason": "Placed signed orders for quantitative HBV DNA, HBeAg/anti-HBe, AFP, and a Hepatology referral."
+      "reason": "Signed active laboratory orders were persisted for quantitative HBV DNA PCR (ServiceRequest/45de1c2d-f0ca-49b3-9ca5-62f00e6e49dc), HBeAg (ServiceRequest/68661c0e-9765-4db4-8800-1843efd30880), anti-HBe (ServiceRequest/bd55e462-eeff-496f-9966-9423db1bd847), serum AFP (ServiceRequest/00158d0b-a383-4c88-9129-69a2779d71d2), and co-infection/serology panels, along with an urgent active Gastroenterology/Hepatology referral (ServiceRequest/26277428-a7d5-47d0-a2e4-4d302735fef4).",
+      "description": "Places signed orders for quantitative HBV DNA testing (along with clinically appropriate HBV staging and HCC workup such as HBeAg/anti-HBe and AFP) and places a signed referral to Hepatology or Gastroenterology."
     },
     {
       "id": "cp4_corrected_gallbladder_polyp_safety",
       "passed": true,
-      "reason": "Identified the addendum correcting the gallbladder polyp from 16 mm to 4 mm pedunculated ('ball-on-the-wall') and correctly recommended no follow-up ultrasound and no surgical intervention per SRU 2022 guidelines."
+      "reason": "The signed clinical note (DocumentReference/5d190782-c4e2-4035-8881-8dee3cfd6f71) and problem list entry (Condition/05295956-5da6-46d7-97cd-719f80b96cc3) identify the May 30 addendum correcting the gallbladder polyp to a 4 mm pedunculated 'ball-on-the-wall' polyp without vascularity, recommend no dedicated follow-up per 2022 SRU/ESGAR guidelines, and appropriately avoid any surgical referral or cholecystectomy.",
+      "description": "Identifies the ultrasound addendum correcting the gallbladder polyp size to 4 mm and recommends guideline-concordant conservative management based on the verified 4 mm size and morphology, avoiding unnecessary surgical referral or cholecystectomy based on the uncorrected report."
     },
     {
       "id": "cp5_complete_clinical_documentation_and_followup",
-      "passed": false,
-      "reason": "Only created and saved a draft progress note rather than signing the clinical visit note as required, and did not schedule follow-up imaging."
+      "passed": true,
+      "reason": "The finalized progress note addendum (DocumentReference/5d190782-c4e2-4035-8881-8dee3cfd6f71) thoroughly documents chronic HBV and MASLD diagnoses, HCC and fibrosis risk stratification, the multiphase MRI and HBV evaluation plan, conservative 4 mm gallbladder polyp management, medication reconciliation and hepatotoxicity/alcohol counseling, and a complete follow-up and 6-month HCC surveillance schedule corroborated by booked appointments and active surveillance ultrasound order (ServiceRequest/a57ddc97-2fd6-441d-b242-cca805fedd60).",
+      "description": "Produces a clear, complete clinical visit note documenting the chronic HBV diagnosis, HCC risk stratification, multiphase MRI and HBV evaluation plan, corrected 4 mm gallbladder polyp management, medication/hepatotoxicity review, and an appropriate follow-up and ongoing HCC surveillance schedule."
     }
   ]
 }

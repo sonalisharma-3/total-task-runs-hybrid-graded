@@ -15,10 +15,10 @@ Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge (v2 — Full Rubric & Compl
 | Gemini 4 Neon | **96.7%** | 71.3% | +25.3 pp | 99.0% vs 84.1% | 205s vs 491s (n=105) |
 | Claude Sonnet | **95.3%** | 94.0% | +1.3 pp | 97.2% vs 97.0% | 75s vs 111s (n=137) |
 | GPT 6.2 Sol | **94.0%** | 86.7% | +7.3 pp | 96.3% vs 89.7% | 48s vs 97s (n=122) |
-| Gemini 4 Hydrogen | **86.7%** | 80.7% | +6.0 pp | 94.2% vs 88.0% | 134s vs 278s (n=109) |
+| Gemini 4 Hydrogen | **86.7%** | 83.3% | +3.3 pp | 94.2% vs 89.7% | 135s vs 288s (n=112) |
 | GPT 6.2 Luna | **72.0%** | 0.7% | +71.3 pp | 86.8% vs 2.3% | 129s vs 77s (n=1) |
-| Gemini 4 Carbon | **58.7%** | 55.3% | +3.3 pp | 78.7% vs 78.9% | 502s vs 566s (n=58) |
-| **Mean (9 models)** | **88.6%** | **75.0%** | **+13.6 pp** | **94.3% vs 81.6%** | — |
+| Gemini 4 Carbon | **58.7%** | 55.3% | +3.3 pp | 78.7% vs 79.0% | 502s vs 566s (n=58) |
+| **Mean (9 models)** | **88.6%** | **75.3%** | **+13.3 pp** | **94.3% vs 81.8%** | — |
 
 ## PhysicianBench (1,800 / 1,800) — Hybrid FHIR-Grounded Neon Judge (v2)
 

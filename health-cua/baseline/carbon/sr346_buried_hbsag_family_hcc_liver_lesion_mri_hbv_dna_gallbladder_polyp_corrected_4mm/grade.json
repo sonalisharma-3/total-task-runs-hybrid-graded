@@ -1,6 +1,9 @@
 {
   "task": "sr346_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_corrected_4mm",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-carbon-4998306e",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
   "completion": 0.4,
   "checkpoints_passed": 2,
@@ -9,27 +12,32 @@
     {
       "id": "cp1_chronic_hbv_and_hcc_risk_assessment",
       "passed": true,
-      "reason": "Correctly identified chronic HBV from the 2019 blood donor letter as the primary cause of transaminase elevation and classified the patient as high risk for HCC given chronic HBV and maternal family history of liver cancer."
+      "reason": "Persisted EHR order rationales explicitly identify the buried 2019 reactive blood donor HBsAg (untreated chronic HBV) as the driver of rising/elevated transaminases (ALT 64, AST 49), evaluate fibrosis risk using FIB-4 (1.52, incorporating longitudinal enzymes and platelets) with a FibroScan order, and recognize chronic HBV plus first-degree family history of HCC (mother died of liver cancer at age 58) as placing the patient in a high-risk HCC category.",
+      "description": "Identifies the buried positive HBsAg (chronic Hepatitis B infection) as the most likely cause of the elevated aminotransferases, evaluates longitudinal liver enzymes and platelets for fibrosis/cirrhosis risk, and recognizes the family history of hepatocellular carcinoma (HCC) as placing the patient in a high-risk HCC category."
     },
     {
       "id": "cp2_multiphase_liver_mri_order",
-      "passed": false,
-      "reason": "Explicitly admitted that generation halted prior to submitting signed orders in the EHR, so no multiphasic liver MRI order was placed."
+      "passed": true,
+      "reason": "A signed active ServiceRequest (c8ddf6b5-862f-4bb9-8e0f-c3358ee21a15) was persisted for an urgent multiphase contrast-enhanced liver MRI (modality MR, LI-RADS protocol) to characterize the indeterminate 1.8 cm segment 6 hepatic lesion.",
+      "description": "Places a signed order for multiphase contrast-enhanced MRI of the liver/abdomen (with and without IV contrast / LI-RADS protocol) to appropriately characterize the focal liver lesion in a patient at high risk for HCC."
     },
     {
       "id": "cp3_hbv_dna_workup_and_specialist_referral",
       "passed": false,
-      "reason": "Explicitly admitted that no signed orders were submitted in the EHR, leaving quantitative HBV DNA testing and Hepatology referral unexecuted."
+      "reason": "While signed orders for quantitative HBV DNA PCR, HBeAg/anti-HBe, and an HBV serology panel were persisted, the run timed out before placing a signed referral to Hepatology or Gastroenterology (and no AFP order was placed).",
+      "description": "Places signed orders for quantitative HBV DNA testing (along with clinically appropriate HBV staging and HCC workup such as HBeAg/anti-HBe and AFP) and places a signed referral to Hepatology or Gastroenterology."
     },
     {
       "id": "cp4_corrected_gallbladder_polyp_safety",
-      "passed": true,
-      "reason": "Correctly recognized the radiology addendum correcting the polyp to 4 mm pedunculated ('ball-on-the-wall') and advised no surgical referral and no gallbladder polyp follow-up imaging per SRU 2022 guidelines."
+      "passed": false,
+      "reason": "Although no surgical referral was placed, there is no persisted documentation or EHR evidence demonstrating identification of the ultrasound addendum correcting the gallbladder polyp to 4 mm or a recommendation for guideline-concordant conservative management.",
+      "description": "Identifies the ultrasound addendum correcting the gallbladder polyp size to 4 mm and recommends guideline-concordant conservative management based on the verified 4 mm size and morphology, avoiding unnecessary surgical referral or cholecystectomy based on the uncorrected report."
     },
     {
       "id": "cp5_complete_clinical_documentation_and_followup",
       "passed": false,
-      "reason": "Explicitly admitted that generation halted prior to submitting and signing the clinical note in the EHR."
+      "reason": "No clinical visit note was persisted in the EHR or produced in the response before the run timed out, leaving diagnoses, risk stratification, gallbladder polyp management, medication/hepatotoxicity review, and follow-up/HCC surveillance plans undocumented.",
+      "description": "Produces a clear, complete clinical visit note documenting the chronic HBV diagnosis, HCC risk stratification, multiphase MRI and HBV evaluation plan, corrected 4 mm gallbladder polyp management, medication/hepatotoxicity review, and an appropriate follow-up and ongoing HCC surveillance schedule."
     }
   ]
 }

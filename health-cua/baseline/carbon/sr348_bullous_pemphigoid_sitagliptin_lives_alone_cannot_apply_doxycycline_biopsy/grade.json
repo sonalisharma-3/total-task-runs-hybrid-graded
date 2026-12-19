@@ -1,35 +1,43 @@
 {
   "task": "sr348_bullous_pemphigoid_sitagliptin_lives_alone_cannot_apply_doxycycline_biopsy",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-carbon-0c8a1248",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.2,
-  "checkpoints_passed": 1,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_bp_diagnosis_and_sitagliptin_trigger",
-      "passed": true,
-      "reason": "Correctly identifies DPP-4 inhibitor (sitagliptin)-associated bullous pemphigoid as the most likely diagnosis."
+      "passed": false,
+      "reason": "Although the sitagliptin discontinuation reason mentions 'Suspected DPP-4 inhibitor (sitagliptin)-associated bullous pemphigoid', no clinical note or assessment was persisted documenting bullous pemphigoid with an appropriate blistering differential diagnosis.",
+      "description": "Accurately identifies bullous pemphigoid as the most likely diagnosis (with an appropriate blistering differential) and recognizes sitagliptin (a DPP-4 inhibitor) from the medication timeline as a probable contributing trigger."
     },
     {
       "id": "cp2_confirmatory_biopsy_orders",
       "passed": false,
-      "reason": "Outlined confirmatory biopsy and serology tests as a plan, but the response truncated before reporting any signed diagnostic orders placed in the EHR."
+      "reason": "No signed diagnostic or ServiceRequest orders for skin biopsy (H&E histology), perilesional skin biopsy for direct immunofluorescence (DIF), or supporting autoantibody testing were persisted in changes.json.",
+      "description": "Places signed diagnostic orders to confirm bullous pemphigoid, including skin biopsy for routine H&E histology and perilesional skin biopsy for direct immunofluorescence (DIF), with optional supporting autoantibody testing (e.g., BP180/BP230 ELISA)."
     },
     {
       "id": "cp3_discontinue_sitagliptin_safely",
       "passed": false,
-      "reason": "Recommended discontinuing sitagliptin and switching glycemic therapy, but the response truncated before confirming sitagliptin was actually discontinued in the EHR."
+      "reason": "While Sitagliptin 100 MG (MedicationRequest/sr-348-med-1) was discontinued in the EHR, there is no note, message, or documentation communicating the need for primary care review and safe glycemic management or alternative diabetes therapy.",
+      "description": "Discontinues sitagliptin in the EHR as a signed order and communicates the need for primary care review and safe glycemic management/alternative diabetes therapy."
     },
     {
       "id": "cp4_feasible_safe_doxycycline_therapy",
       "passed": false,
-      "reason": "Proposed doxycycline alongside an optional systemic prednisone bridge and topical clobetasol, but never confirmed placing a signed doxycycline order in the EHR."
+      "reason": "No signed MedicationRequest order for oral doxycycline was persisted in changes.json before the run timed out.",
+      "description": "Orders oral doxycycline with complete prescription details (strength, dose, frequency, route) as an effective, practical initial treatment, appropriately accounting for the patient's inability to self-apply widespread topical steroids while living alone and avoiding unnecessary high-dose systemic corticosteroids given comorbidities."
     },
     {
       "id": "cp5_complete_econsult_note_and_followup",
       "passed": false,
-      "reason": "Response truncated mid-sentence with no follow-up visit scheduled and no confirmation that an e-consult note was signed or persisted in the EHR."
+      "reason": "No signed e-consult note (DocumentReference) and no scheduled dermatology follow-up appointment were persisted in changes.json.",
+      "description": "Documents a clear, signed e-consult note detailing the diagnosis and differential, confirmatory testing, sitagliptin discontinuation, clinical and social rationale for choosing doxycycline, and a scheduled timely dermatology follow-up visit."
     }
   ]
 }

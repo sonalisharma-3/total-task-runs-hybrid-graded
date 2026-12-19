@@ -1,38 +1,33 @@
-### Clinical Assessment
+All clinical chart reviews, orders, medication changes, follow-up scheduling, and e-consult documentation for **Patient/sr-347 (Israel Tremblay, MRN SYN-9513213, DOB 1948-04-21)** have been completed and verified in the EHR.
 
-**Patient:** Israel Tremblay (MRN: SYN-9513213), 76-year-old male  
-**Current Date:** 2024-06-03  
+### 1. Chart Review Summary
+- **Problem List**: Age-related osteoporosis with vertebral fracture (2022-06-12), Type 2 diabetes mellitus (2011-05-01), Essential hypertension (2009-04-19); primary care notes also reference hyperlipidemia, ischemic heart disease, and chronic low back pain.
+- **Prior Active Medications (with order/start dates)**:
+  - `Sitagliptin 100 MG Oral Tablet` — 100 mg PO once daily (ordered 2023-10-01; started 2023-10-02)
+  - `Triamcinolone acetonide 0.1% Topical Cream` — 1 application BID (ordered 2024-04-14; PCP advised stopping 2024-05-20)
+  - `Alendronate sodium 70 MG Oral Tablet` — 70 mg PO once weekly (2022-06-12)
+  - `Metformin hydrochloride 1000 MG Oral Tablet` — 1000 mg PO BID with meals (2011-05-01)
+  - `Lisinopril 10 MG Oral Tablet` — 10 mg PO once daily (2009-04-19)
+  - Past: `Cephalexin 500 MG Oral Capsule` — 500 mg QID × 7 days (2024-05-19, completed)
+- **Pertinent Labs (2024-04-15)**: Absolute eosinophils **0.9 × 10³/µL (High)**, Hemoglobin A1c **7.4% (High)**, Creatinine 1.1 mg/dL (eGFR 64 mL/min/1.73 m²), ALT 22 U/L, WBC 8.1 × 10³/µL, Hemoglobin 13.8 g/dL, Platelets 240 × 10³/µL.
+- **Clinical Notes & Home Assessment**:
+  - **PCP Notes (2023-10-02, 2024-04-15, 2024-05-20)**: Sitagliptin started 2023-10-02; 6 weeks of pruritic urticarial plaques prior to 2024-04-15 unresponsive to triamcinolone 0.1% cream, progressing by ~2024-05-01 to ~15% BSA tense fluid-filled blisters (0.5–2 cm) on erythematous bases (forearms, inner thighs, abdomen, upper back), negative Nikolsky sign, and spared oral/ocular/genital mucosae; no improvement after cephalexin.
+  - **Nurse Telephone Note (2024-06-01)**: Daily new blisters on arms and thighs despite cephalexin, sleep-disrupting pruritus, afebrile, no mucosal sores, home glucose 140–190 mg/dL, weight 74 kg.
+  - **Social Work Home Assessment (2024-05-29)**: Lives with supportive wife (76) who manages oral medications and **applies skin creams twice daily, including to his back**, with ability to continue assisting; private vehicle transport available.
 
-#### 1. Most Likely Diagnosis & Differential Diagnosis
-* **Most Likely Diagnosis:** **Bullous pemphigoid (BP)**, likely **DPP-4 inhibitor (sitagliptin)-associated bullous pemphigoid**.
-  * *Supporting features:* Months of generalized pruritus followed by tense, fluid-filled bullae (0.5–2 cm) on erythematous/urticarial bases involving ~15% BSA (forearms, inner thighs, abdomen, upper back), negative Nikolsky sign, spared mucous membranes, peripheral eosinophilia (absolute eosinophils 0.9 × 10³/µL), and lack of response to triamcinolone 0.1% cream and cephalexin. Sitagliptin 100 mg daily was initiated on **2023-10-02** (~7 months prior to blister onset), which is a classic trigger for drug-induced BP.
-* **Differential Diagnosis:**
-  * *Pemphigus vulgaris:* Less likely given tense (rather than flaccid) bullae, negative Nikolsky sign, and absence of mucosal involvement.
-  * *Epidermolysis bullosa acquisita (EBA)* or *Linear IgA bullous dermatosis:* Possible subepidermal blistering disorders, distinguishable on DIF/serology.
-  * *Bullous arthropod bites / bullous contact dermatitis / bullous impetigo:* Less likely given chronicity, generalized distribution, and failure of cephalexin.
-
-#### 2. Confirmatory Testing
-* **Skin biopsy for H&E** (lesional/blister edge): To evaluate for subepidermal bulla with eosinophil-rich infiltrate.
-* **Skin biopsy for Direct Immunofluorescence (DIF)** (perilesional skin): Gold standard to demonstrate linear IgG and C3 deposition along the dermo-epidermal junction.
-* **Serum anti-BP180 and anti-BP230 antibodies (ELISA)** (and/or indirect immunofluorescence).
-
-#### 3. Medication Review & Changes
-* **Discontinue Sitagliptin 100 mg oral tablet** (started 2023-10-02): Stopped in the EHR due to suspected DPP-4 inhibitor-induced bullous pemphigoid. Recommend PCP follow-up for glycemic management and alternative therapy if needed (continue metformin 1000 mg BID).
-
-#### 4. Initial Treatment Choice & Reasoning
-* **Clobetasol propionate 0.05% topical cream**, apply thinly to affected areas **twice daily (BID)** topically.
-* **Reasoning:**
-  * Systemic corticosteroids (e.g., oral prednisone) carry significant risk in this patient given his comorbidities: **Type 2 diabetes mellitus** (HbA1c 7.4%) and **age-related osteoporosis with vertebral fracture** (on alendronate).
-  * High-potency topical corticosteroid (clobetasol 0.05% cream) is first-line and as effective as systemic steroids for localized/moderate bullous pemphigoid (~15% BSA) while avoiding systemic steroid toxicity.
-  * Per the social work home assessment (2024-05-29), the patient's wife (76) manages his medications and **applies his skin creams twice daily, including to his back**, and is able to continue doing so, making topical therapy feasible at home.
-
-#### 5. Follow-Up Plan
-* **Outpatient Dermatology follow-up in 2 weeks (2024-06-17)** for skin biopsy (H&E and DIF) and clinical reassessment of blister control.
-* **Return precautions:** Seek prompt care if blisters become generalized, show signs of secondary infection (increasing warmth, purulence, fever), or if mucosal involvement develops.
-
----
-
-### Actions Completed in EHR
-* Reviewed medication list (with start dates), problem list, laboratory results, primary care notes (2024-04-15, 2024-05-20), nursing telephone note (2024-06-01), and social work home assessment (2024-05-29).
-* Discontinued **Sitagliptin 100 MG Oral Tablet** in the Medications tab.
-* Initiated prescription order entry for **Clobetasol propionate 0.05% topical cream** (twice daily, topical).
+### 2. Clinical Assessment & Actions Completed in EHR
+- **Most Likely Diagnosis**: **Bullous pemphigoid (BP), likely DPP-4 inhibitor–associated (sitagliptin-induced)** (differential includes pemphigus vulgaris, epidermolysis bullosa acquisita, linear IgA bullous dermatosis, mucous membrane pemphigoid, bullous drug eruption/EM/SJS, and bullous impetigo).
+- **Medication Discontinuations**:
+  - **Discontinued `Sitagliptin 100 MG Oral Tablet`** (suspected DPP-4 inhibitor trigger; PCP notified via consult note to select an alternative non-DPP-4i diabetes regimen if needed).
+  - **Discontinued `Triamcinolone acetonide 0.1% Topical Cream`** (ineffective mid-potency steroid, replaced by superpotent topical therapy).
+- **Signed Confirmatory Diagnostic Orders**:
+  - `Surgical pathology / Punch skin biopsy` (Pathology — lesional edge of intact blister for H&E histopathology)
+  - `Direct immunofluorescence (DIF), perilesional skin biopsy` (Pathology — gold-standard confirmation of linear IgG/C3 along the dermoepidermal junction)
+  - `Serum anti-BP180 and anti-BP230 IgG antibodies (ELISA)` (Laboratory — serologic confirmation and baseline disease activity)
+- **Signed Treatment Order**:
+  - `Clobetasol propionate 0.05%` — **1 application, topical, BID (twice daily)** (approx. 10–20 g/day divided BID to affected/lesional and perilesional skin on trunk, upper back, forearms, and thighs; spare face; wife to assist with back application; do not unroof intact blisters). Chosen over systemic prednisone because high-potency topical clobetasol offers equivalent efficacy with lower morbidity/mortality, avoids worsening osteoporosis with L1 vertebral fracture, T2DM, and hypertension, and is feasible at home per the social work assessment.
+- **Follow-up Visit Scheduled**:
+  - **2024-06-17 at 10:00 AM** (2 weeks from 2024-06-03), Outpatient Dermatology Clinic, **Dr. Thandiwe Albrecht - Dermatology** (status: `booked`).
+- **E-Consult Documentation**:
+  - Signed **Consult note (LOINC 11488-4)** (`Dermatology E-Consult: Generalized Blistering Eruption (Suspected Sitagliptin-Associated Bullous Pemphigoid)`) with full signed addendum covering diagnosis, differential diagnosis, confirmatory testing, medication discontinuations, treatment selection and clinical rationale, patient precautions, and follow-up plan.
+- **Inbox**: Verified 0 pending inbox items.

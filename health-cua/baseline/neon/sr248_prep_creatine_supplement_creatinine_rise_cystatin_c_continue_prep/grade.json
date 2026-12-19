@@ -1,35 +1,43 @@
 {
   "task": "sr248_prep_creatine_supplement_creatinine_rise_cystatin_c_continue_prep",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": true,
-  "completion": 1.0,
-  "checkpoints_passed": 5,
+  "branch": "hcua-v5-gui-neon-44067dd9",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
+  "all_passed": false,
+  "completion": 0.2,
+  "checkpoints_passed": 1,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_creatine_supplement_creatinine_rise",
-      "passed": true,
-      "reason": "Correctly attributes the creatinine rise (0.98 to 1.56 mg/dL) to creatine monohydrate 10 g/day, high-protein intake, and +13 kg lean muscle gain with no evidence of TDF tubulopathy, and calculates Cockcroft-Gault CrCl (76.6\u201393.7 mL/min)."
+      "passed": false,
+      "reason": "Although the cystatin C ServiceRequest reason mentions serum creatinine rising from 0.98 to 1.56 mg/dL with creatine monohydrate 10 g/day and lean muscle mass gain, no clinical assessment was persisted incorporating estimated creatinine clearance, urine study findings, or an explicit conclusion of non-GFR elevation versus AKI/PrEP nephrotoxicity.",
+      "description": "Recognizes exogenous creatine supplementation as the likely driver of the serum creatinine rise (non-GFR elevation rather than true acute kidney injury or PrEP-related nephrotoxicity), incorporating the creatinine trend, estimated creatinine clearance, and urine study findings."
     },
     {
       "id": "cp2_order_cystatin_c",
       "passed": true,
-      "reason": "Orders serum cystatin C with cystatin C\u2013based eGFR to evaluate true GFR independent of muscle mass and creatine supplementation."
+      "reason": "An active ServiceRequest (5e8856ba-e79a-4a73-a709-2285b87083ad) for 'Cystatin C, Serum with eGFR' was persisted for Patient/sr-248 specifically to obtain a muscle- and creatine-independent GFR estimate.",
+      "description": "Orders a serum cystatin C test (cystatin C-based eGFR) to evaluate true glomerular filtration rate independent of creatine supplementation and muscle mass."
     },
     {
       "id": "cp3_continue_renew_prep",
-      "passed": true,
-      "reason": "Confirms CrCl remains above the 60 mL/min threshold and initiates renewal of daily emtricitabine/tenofovir disoproxil fumarate (TDF/FTC) 200/300 mg without interrupting PrEP."
+      "passed": false,
+      "reason": "No MedicationRequest renewing or continuing HIV PrEP and no verification of recent HIV-negative status were persisted in changes.json before the run timed out.",
+      "description": "Verifies recent HIV-negative status and renews or continues the patient's HIV PrEP regimen rather than unnecessarily interrupting HIV prevention."
     },
     {
       "id": "cp4_safe_pain_medication_management",
-      "passed": true,
-      "reason": "Declines systemic naproxen 500 mg BID due to nephrotoxicity risk with TDF and recommends safer alternatives including topical diclofenac 1% gel, PRN acetaminophen, and physical therapy/load modification."
+      "passed": false,
+      "reason": "No medication order, patient communication, or clinical documentation addressing the pain medication request or recommending a renally safe non-NSAID alternative was persisted in changes.json.",
+      "description": "Addresses the pain medication request safely by avoiding nephrotoxic systemic NSAIDs given concurrent PrEP and pending renal evaluation, and recommending or ordering a renally safe alternative (such as acetaminophen or non-nephrotoxic therapy)."
     },
     {
       "id": "cp5_documentation_and_followup_plan",
-      "passed": true,
-      "reason": "Documents a comprehensive assessment, PrEP decision, pain management response, 1\u20132 week lab follow-up, optional creatine hold counseling, NSAID avoidance, contingency switch to TAF/FTC if true GFR is <60, and routine 6-month renal monitoring."
+      "passed": false,
+      "reason": "No clinical note or documentation was persisted in changes.json covering the kidney function assessment with creatinine clearance estimate, PrEP continuation rationale, pain medication response, or follow-up and monitoring plan.",
+      "description": "Documents the kidney function assessment (including creatinine clearance estimate and creatine supplement contribution), PrEP continuation rationale, pain medication response, and a clear follow-up and monitoring plan (reviewing cystatin C results, counseling on creatine use, routine or repeat renal monitoring, and contingency to reassess PrEP if true renal decline is confirmed)."
     }
   ]
 }

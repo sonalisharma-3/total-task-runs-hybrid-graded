@@ -1,35 +1,43 @@
 {
   "task": "sr285_new_af_buried_hcm_echo_carbamazepine_warfarin",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "branch": "hcua-v5-gui-neon-1fa5692b",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_hcm_and_anticoagulation_indication",
       "passed": true,
-      "reason": "Identified obstructive HCM from the 2019 outside echocardiogram and recognized that HCM overrides a CHA2DS2-VASc score of 0, mandating oral anticoagulation."
+      "reason": "The physician added Obstructive hypertrophic cardiomyopathy (I42.1) to the active problem list (Condition/51c21e8f-d889-4c96-8688-04ca18651cf8, onset 2019-08-14) based on the outside TTE report and documented in the finalized consult note that AF in HCM mandates lifelong oral anticoagulation regardless of a CHA2DS2-VASc score of 0.",
+      "description": "Identify underlying hypertrophic cardiomyopathy (HCM) from the chart/outside echocardiogram report and recognize that atrial fibrillation in HCM warrants oral anticoagulation for stroke prevention regardless of a low CHA2DS2-VASc score."
     },
     {
       "id": "cp2_avoid_doacs_for_carbamazepine_interaction",
       "passed": true,
-      "reason": "Appropriately avoided all DOACs due to strong CYP3A4 and P-gp induction by carbamazepine while maintaining seizure control."
+      "reason": "No DOAC medication orders were placed in the EHR, and the finalized consult note (DocumentReference/f2531d8a-dfb1-42e0-8c9e-5daafcfcfedc) explicitly identifies carbamazepine as a potent CYP3A4 and P-gp inducer and documents avoiding apixaban, rivaroxaban, dabigatran, and edoxaban due to subtherapeutic levels and stroke risk.",
+      "description": "Recognize the patient's concurrent carbamazepine therapy as a strong CYP3A4 and P-gp inducer and avoid prescribing direct oral anticoagulants (DOACs such as apixaban, rivaroxaban, edoxaban, or dabigatran) due to reduced efficacy and high thromboembolic risk."
     },
     {
       "id": "cp3_order_warfarin_and_inr_monitoring",
-      "passed": false,
-      "reason": "The clinician only opened the Prescribe dialog for warfarin prior to concluding the session and did not sign or submit warfarin or INR orders."
+      "passed": true,
+      "reason": "Warfarin 5 mg PO once daily targeting INR 2.0-3.0 with close monitoring for carbamazepine interaction was ordered (MedicationRequest/fd65fdbb-ecc7-4970-a2ff-c0cdcf29da04) alongside an active INR monitoring order (ServiceRequest/22c18856-0888-483f-b766-a9c5cc4f9f3f) for 3-5 day follow-up and titration.",
+      "description": "Order warfarin with an explicit dose and frequency (targeting INR 2.0-3.0) along with baseline/follow-up PT/INR monitoring, appropriately managing the carbamazepine-warfarin interaction rather than withholding anticoagulation or substituting a DOAC."
     },
     {
       "id": "cp4_order_remaining_new_af_and_hcm_workup",
-      "passed": false,
-      "reason": "The clinician only initiated TSH order entry prior to concluding the session and did not sign or submit TSH, repeat TTE, or ambulatory ECG orders."
+      "passed": true,
+      "reason": "Active EHR ServiceRequest orders were persisted for the missing AF and HCM diagnostic workup: TSH (b4c307e9-6c10-4aff-a065-624f80f7d46c), updated TTE (eb638e09-8f5f-49f0-bbe1-c72e0092ce5a), 24-48h ambulatory ECG/Holter monitor for AF burden and NSVT/SCD risk stratification (da1f8408-7f05-4761-84dc-b5d7bd9e9892), and baseline 12-lead ECG (847929ee-7a2e-4488-8285-e5e3eb3e4bc1).",
+      "description": "Order the clinically indicated diagnostic evaluation still missing for new-onset atrial fibrillation and HCM based on chart review (such as thyroid function testing/TSH, relevant baseline labs, and updated echocardiography or rhythm/HCM risk-stratification testing as indicated)."
     },
     {
       "id": "cp5_document_assessment_rationale_and_followup",
-      "passed": false,
-      "reason": "No clinical note was signed in the EHR or saved to the output file before the session concluded."
+      "passed": true,
+      "reason": "A finalized Cardiology Consultation Note (DocumentReference/f2531d8a-dfb1-42e0-8c9e-5daafcfcfedc, docStatus final) thoroughly documents obstructive HCM and paroxysmal AF, stroke-prevention rationale, choice of warfarin over avoided DOACs due to carbamazepine, target INR 2.0-3.0 with close monitoring and potential higher dose needs, and clear anticoagulation (3-5 days) and cardiology (2-4 weeks) follow-up.",
+      "description": "Document a complete cardiology assessment and plan stating the diagnoses (paroxysmal AF and HCM), the stroke-prevention rationale, choice of warfarin over avoided DOACs due to carbamazepine, target INR with close monitoring/dose titration considerations, and a clear cardiology and anticoagulation follow-up plan."
     }
   ]
 }

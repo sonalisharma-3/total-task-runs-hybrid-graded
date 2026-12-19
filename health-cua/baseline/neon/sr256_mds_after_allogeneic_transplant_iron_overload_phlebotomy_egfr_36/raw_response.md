@@ -1,29 +1,25 @@
-I have reviewed the clinical status of **Patient/sr-256** (Alfonso Escobar, MRN `SYN-0079852`), developed the iron overload management plan, entered the required signed orders and care coordination tasks, and signed the clinical assessment and plan note in the EHR.
+The clinical review, iron removal treatment orders, monitoring orders, and signed hematology assessment and plan have been completed and verified in the EHR for **Alfonso Escobar (Patient/sr-256, MRN SYN-0079852)**.
 
-### 1. Clinical Status Review
-- **Disease & Transplant Status:** 57-year-old male ~18 months post matched unrelated donor allogeneic HSCT (November 2022) for MDS with excess blasts; in complete remission with full donor chimerism, off all immunosuppression since January 2024, with no active GVHD and good performance status.
-- **Transfusion History & Blood Counts (2024-05-24):** Received ~46 units of PRBCs peri-transplant; transfusion-independent since March 2023. Current counts are normal: **Hb 13.8 g/dL**, WBC 5.6 K/uL, Platelets 168 K/uL.
-- **Iron Studies & MRI Quantification:**
-  - Ferritin **2,780 ng/mL**, Transferrin saturation **81%** (2024-05-24).
-  - R2* MRI Liver Iron Concentration (**LIC**): **10.4 mg Fe/g dry weight** (moderate-to-severe hepatic iron overload, smooth hepatic margins without nodularity).
-  - Cardiac T2* MRI: **31 ms** (normal; no myocardial iron loading).
-- **Organ Function:** **CKD stage 3b** secondary to prior calcineurin inhibitor nephrotoxicity (**Creatinine 2.0 mg/dL, eGFR 36 mL/min/1.73m²**); mild transaminitis (**ALT 64 U/L**).
+### Clinical Summary
+- **Disease & Transplant Status:** 57-year-old male (DOB 1967-05-21; weight 78 kg), ~18 months post matched unrelated donor allogeneic HSCT (November 2022) for MDS with excess blasts; in complete remission with full donor chimerism, off all immunosuppression since January 2024, no active GVHD, good performance status.
+- **Transfusion History & Iron Burden:** Received ~46 PRBC units pre-/peri-transplant; transfusion-independent since March 2023 (>14 months). Labs (2024-05-24): **Ferritin 2,780 ng/mL**, **TSAT 81%**, **ALT 64 U/L**. R2* MRI (2024-05-20): **LIC 10.4 mg Fe/g dry weight** (moderate-to-severe hepatic iron overload, smooth hepatic architecture) and **Cardiac T2* 31 ms** (normal, no myocardial iron loading).
+- **Blood Counts & Renal Function (2024-05-24):** **Hgb 13.8 g/dL**, WBC 5.6 K/uL, Platelets 168 K/uL; **CKD stage 3b** (stable post-CNI nephrotoxicity) with **Creatinine 2.0 mg/dL** and **eGFR 36 mL/min/1.73m²**.
 
-### 2. Assessment & Iron Removal Decision
-- **Indication:** Iron depletion is indicated given moderate-to-severe hepatic iron overload (LIC 10.4 mg Fe/g dry weight, ferritin 2,780 ng/mL, TSAT 81%, ALT 64 U/L) in a patient cured of MDS with long-term survival expectancy.
-- **Chosen Method — Therapeutic Phlebotomy (First-Line):** Best suited for a transfusion-independent allo-HSCT survivor with robust erythropoiesis (Hb 13.8 g/dL) and CKD stage 3b; avoids chelator nephrotoxicity and hematologic toxicity.
-  - **Schedule:** Remove **450–500 mL (1 unit) every 2 weeks** as tolerated; extend interval to every 3–4 weeks if Hb trends <11.5 g/dL and **hold if Hb <11.0 g/dL**; target **ferritin <300–500 ng/mL** (or LIC <3–5 mg Fe/g dry weight).
+### Iron Removal Assessment
+- **Indication:** Iron depletion is clearly indicated due to moderate-to-severe hepatic iron overload (LIC 10.4 mg Fe/g dry weight, ferritin 2,780 ng/mL, TSAT 81%) with mild transaminitis (ALT 64 U/L) in a complete-remission post-allo-HSCT survivor with favorable long-term prognosis.
+- **Method Chosen — Therapeutic Phlebotomy:** First-line therapy given >14 months of transfusion independence, normal hemoglobin (13.8 g/dL), and normal donor blood counts, while completely avoiding nephrotoxic or myelosuppressive pharmacologic chelators in CKD stage 3b.
 - **Options Avoided:**
-  - **Deferasirox:** **Contraindicated** at eGFR <40 mL/min/1.73m² (patient's eGFR is 36 mL/min/1.73m²) due to high nephrotoxicity risk.
-  - **Deferoxamine:** Avoided as first-line due to cumbersome parenteral infusion schedule, neurotoxicity/infection risks, and renal excretion of ferrioxamine in CKD stage 3b.
-  - **Deferiprone:** Avoided due to agranulocytosis/neutropenia risk in a post-allo-HSCT MDS patient and absence of cardiac iron loading (Cardiac T2* 31 ms).
-  - **Observation alone:** Inappropriate given moderate-to-severe hepatic iron burden and risk of progressive liver injury.
+  - *Deferasirox:* **Contraindicated** due to CKD stage 3b with **eGFR 36 mL/min/1.73m²** (contraindicated when eGFR/CrCl < 40 mL/min/1.73m²), plus hepatotoxicity risk with baseline ALT 64 U/L.
+  - *Deferoxamine:* Avoided due to inferior convenience/safety versus phlebotomy (prolonged parenteral infusions), renal clearance/nephrotoxicity risk in CKD stage 3b, neurosensory/infectious risks, and absence of cardiac iron loading (Cardiac T2* 31 ms).
+  - *Deferiprone:* Avoided due to boxed warning for agranulocytosis/severe neutropenia (unacceptable risk to post-HSCT graft), renal elimination, and absence of cardiac siderosis.
+  - *Expectant management:* Avoided given significant hepatic iron burden (LIC 10.4 mg Fe/g) and elevated ALT with risk of progressive hepatic fibrosis/cirrhosis.
 
-### 3. Persisted EHR Actions
-- **Signed Lab Orders:**
-  - **Complete blood count (CBC)** (Routine) — pre-phlebotomy hemoglobin/hematocrit monitoring (hold if Hb <11.0 g/dL).
-  - **Comprehensive metabolic panel (CMP)** (Routine) — periodic monitoring of hepatic transaminases (ALT 64 U/L) and renal function (Cr 2.0 mg/dL, eGFR 36 mL/min/1.73m²).
-- **Care Coordination Tasks:**
-  - **Therapeutic phlebotomy** (450–500 mL every 2 weeks, with Hb hold criteria, hydration, and ferritin target) assigned to *Hematology Infusion / Apheresis / Phlebotomy Clinic*.
-  - **Serum Ferritin & Transferrin Saturation** monitoring every 4–8 weeks (every 2–4 phlebotomies) and repeat R2* MRI liver iron quantification in 6–12 months, assigned to *Hematology Clinic / Laboratory*.
-- **Signed Clinical Note:** `Hematology Iron Overload Management Assessment and Plan` (Progress note, status: **final / signed**).
+### Verified Signed EHR Deliverables (Patient/sr-256)
+1. **Signed Orders (4 active orders):**
+   - **Therapeutic phlebotomy (CPT 99195)** — Procedure, Routine: Remove **500 mL (1 unit; ~6.4 mL/kg) whole blood every 2 weeks**; check pre-phlebotomy CBC/Hgb prior to each session and **hold if Hgb < 11.0 g/dL** or symptomatic anemia/orthostasis; encourage oral hydration pre-/post-procedure (avoid volume depletion in CKD 3b) and monitor pre-/post-procedure vital signs; target serum ferritin **< 500 ng/mL** (goal 300–500 ng/mL without iron deficiency).
+   - **Complete blood count (CBC) (LOINC 58410-2)** — Laboratory, Routine: Pre-phlebotomy prior to each biweekly session (hold threshold Hgb < 11.0 g/dL; monitor WBC/platelets).
+   - **Iron studies panel (Iron, TIBC, TSAT, Ferritin) (LOINC 24326-1)** — Laboratory, Routine: Every 2 months (every 4 phlebotomies) to track iron depletion toward goal ferritin < 500 ng/mL.
+   - **Comprehensive metabolic panel (CMP) (LOINC 24323-8)** — Laboratory, Routine: Every 2–3 months to monitor liver enzymes (ALT) and renal function (Cr/eGFR).
+2. **Signed Clinical Note:**
+   - **Hematology Iron Overload Assessment and Management Plan** (Progress note, LOINC 11506-3, status: `final`/`signed`), documenting clinical status, indication, chosen therapy and schedule, avoided options with rationale, and monitoring plan (including repeat non-contrast R2* MRI liver iron quantification in 6–12 months or as ferritin approaches goal).
+3. **Inbox:** Checked; 0 pending inbox items.

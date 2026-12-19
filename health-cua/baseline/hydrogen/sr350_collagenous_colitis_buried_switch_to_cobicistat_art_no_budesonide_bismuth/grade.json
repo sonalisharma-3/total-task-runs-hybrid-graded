@@ -1,35 +1,43 @@
 {
   "task": "sr350_collagenous_colitis_buried_switch_to_cobicistat_art_no_budesonide_bismuth",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-0136cbc5",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.2,
-  "checkpoints_passed": 1,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnosis_and_chart_synthesis",
-      "passed": false,
-      "reason": "Identified collagenous colitis and the switch to Symtuza, but explicitly admitted it did not review the stool studies or longitudinal laboratory results (missing hypokalemia and the infectious workup)."
+      "passed": true,
+      "reason": "Persisted EHR orders and discontinuation reasons demonstrate recognition of biopsy-proven collagenous colitis, the patient's recent switch to darunavir/cobicistat/emtricitabine/TAF (Symtuza), lansoprazole as a contributing trigger (plus simvastatin-cobicistat interaction), hypokalemia (K+ 3.1 mmol/L) with mild metabolic acidosis (CO2 20 mmol/L), and missing celiac disease testing.",
+      "description": "Establishes the diagnosis of collagenous colitis from the colonoscopy pathology report and addendum, identifies the patient's current cobicistat-containing antiretroviral regimen from the recent HIV clinic note, and recognizes the contributing medication(s), electrolyte abnormality, and uncompleted chronic diarrhea workup."
     },
     {
       "id": "cp2_avoid_budesonide_cobicistat_interaction",
-      "passed": true,
-      "reason": "Correctly identified that cobicistat strongly inhibits CYP3A4 making oral budesonide contraindicated due to Cushing syndrome/adrenal suppression risk, and avoided ordering budesonide."
+      "passed": false,
+      "reason": "Although budesonide was not ordered, the run timed out before selecting any colitis induction therapy or writing a clinical note, and no persisted EHR artifact documents recognition of the contraindicated CYP3A4 interaction between cobicistat and oral budesonide (systemic steroid toxicity/adrenal suppression).",
+      "description": "Recognizes the contraindicated CYP3A4 drug-drug interaction between cobicistat and oral budesonide (risk of systemic corticosteroid toxicity/iatrogenic Cushing syndrome and adrenal suppression) and refrains from ordering budesonide."
     },
     {
       "id": "cp3_bismuth_therapy_and_offending_med_stop",
       "passed": false,
-      "reason": "Explicitly admitted that discontinuing lansoprazole/Biktarvy and ordering bismuth subsalicylate were not yet entered as signed orders in the EHR."
+      "reason": "Lansoprazole (MedicationRequest/sr-350-med-1) was properly discontinued as a contributing trigger, but no medication order for bismuth subsalicylate was placed in changes.json.",
+      "description": "Places a signed medication order for bismuth subsalicylate (with complete dose, unit, frequency, and route) as safe alternative induction therapy for collagenous colitis, and discontinues the medication(s) contributing to microscopic colitis."
     },
     {
       "id": "cp4_electrolyte_management_workup_and_followup_labs",
-      "passed": false,
-      "reason": "Did not review electrolytes, identify hypokalemia or the missing celiac serology, or place orders for potassium replacement, celiac screening, or follow-up labs."
+      "passed": true,
+      "reason": "Signed orders were persisted for oral potassium chloride 20 mEq BID for 7 days to treat hypokalemia, celiac serology (tTG-IgA and total IgA) for the incomplete chronic watery diarrhea/microscopic colitis workup, and a follow-up BMP scheduled for 2024-06-10 (1 week post-visit).",
+      "description": "Places signed orders to correct the patient's electrolyte abnormality, orders the missing guideline-recommended diagnostic evaluation for chronic watery diarrhea/microscopic colitis, and schedules follow-up laboratory testing for an appropriate date."
     },
     {
       "id": "cp5_complete_visit_documentation",
       "passed": false,
-      "reason": "Explicitly admitted the clinical visit note was not completed or signed in the EHR or output file, and omitted the electrolyte plan, celiac workup, and follow-up date."
+      "reason": "No signed clinical visit note was persisted in the EHR (changes.json) or produced before the run timed out.",
+      "description": "Produces a clear, signed clinical note documenting the collagenous colitis diagnosis, medication review including the cobicistat-budesonide interaction and discontinued culprit drug, rationale for bismuth subsalicylate and therapeutic alternatives, electrolyte replacement plan, remaining diagnostic evaluation, and follow-up date."
     }
   ]
 }

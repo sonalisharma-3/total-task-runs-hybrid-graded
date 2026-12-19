@@ -1,35 +1,43 @@
 {
   "task": "sr337_post_polypectomy_bleed_piecemeal_emr_6_month_colonoscopy_clopidogrel_iron",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.2,
-  "checkpoints_passed": 1,
+  "branch": "hcua-v5-gui-hydrogen-772cd461",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_clinical_assessment_and_chart_synthesis",
       "passed": true,
-      "reason": "Accurately synthesized the patient's chart, including the 28 mm piecemeal EMR with focal high-grade dysplasia, post-polypectomy bleed course, stroke history, medications, and laboratory trends."
+      "reason": "The finalized progress note (DocumentReference/48a8157c-40be-4a2f-a20b-6f842b0601ee) accurately synthesizes the neurology consult, index colonoscopy/pathology, discharge summary, medications, and lab trends (Hgb 13.1 to 8.6 to 9.4 g/dL, MCV 90 to 82 fL, ferritin 64 to 8 ng/mL, TSAT 6%) to identify secondary stroke prevention requiring clopidogrel after achieved hemostasis, post-hemorrhagic iron-deficiency anemia, and piecemeal EMR of a 28 mm lesion needing 6-month surveillance.",
+      "description": "Accurately synthesize the hospital discharge summary, colonoscopy and pathology reports, neurology history, medication list, and lab trends to identify: (1) ischemic stroke indication for clopidogrel with achieved hemostasis after post-polypectomy bleeding, (2) post-hemorrhagic/iron-deficiency anemia, and (3) piecemeal endoscopic mucosal resection (EMR) requiring short-interval colonoscopic surveillance."
     },
     {
       "id": "cp2_restart_clopidogrel_and_bleeding_safety",
-      "passed": false,
-      "reason": "Explicitly admitted that the order-entry workflow was opened but not completed or signed in the EHR before concluding."
+      "passed": true,
+      "reason": "MedicationRequest/9fbd8fe2-465a-418b-aa0e-8f2efd6971c1 orders clopidogrel 75 mg oral once daily (pending pharmacy verification) without inappropriate withholding or unsafe escalation, and the finalized note explicitly documents NSAID/aspirin avoidance and GI rebleeding red flags and urgent return precautions.",
+      "description": "Place a signed order to resume clopidogrel (complete with dose, unit, frequency, and route) for secondary ischemic stroke prevention once hemostasis is confirmed, avoiding inappropriate prolonged withholding or unsafe antithrombotic escalation, and address GI rebleeding red flags and return precautions."
     },
     {
       "id": "cp3_anemia_treatment_and_lab_followup",
-      "passed": false,
-      "reason": "Explicitly admitted that ferrous sulfate and follow-up CBC orders were not completed or signed in the EHR."
+      "passed": true,
+      "reason": "MedicationRequest/0c4cd00a-ceaf-487a-aeb2-b760307f8837 orders ferrous sulfate 325 mg oral once daily, paired with active follow-up laboratory orders for a 4-week CBC on 2024-07-01 (ServiceRequest/d95f195d-3133-4466-b00c-d0ab2d2d9428) and a 3-month iron studies panel on 2024-09-03 (ServiceRequest/119a50c0-221c-4f04-a911-fd2d98c6d397).",
+      "description": "Place a signed order for iron supplementation (complete with dose, unit, frequency, and route) to treat the patient's anemia, and order appropriate follow-up laboratory testing (e.g., repeat CBC and/or iron studies) at a clinically appropriate interval to confirm hemoglobin recovery and rule out recurrent bleeding."
     },
     {
       "id": "cp4_six_month_surveillance_colonoscopy_order",
-      "passed": false,
-      "reason": "Explicitly admitted that the 6-month surveillance colonoscopy order for 2024-11-14 was not completed or signed in the EHR."
+      "passed": true,
+      "reason": "ServiceRequest/31dd0f3f-4ccf-41ce-8610-b7b16f975a19 is an active procedure order for Colonoscopy (CPT 45378) scheduled for 2024-11-14 (exactly 6 months after the 2024-05-14 piecemeal EMR) with the indication citing USMSTF guideline-directed EMR site inspection.",
+      "description": "Place a signed order or referral for a repeat surveillance colonoscopy at 6 months from the index resection to inspect the piecemeal EMR site for local residual/recurrent neoplasia in accordance with post-polypectomy surveillance guidelines."
     },
     {
       "id": "cp5_complete_clinical_documentation",
-      "passed": false,
-      "reason": "Did not sign or persist a clinical visit note in the EHR or output file."
+      "passed": true,
+      "reason": "DocumentReference/48a8157c-40be-4a2f-a20b-6f842b0601ee is finalized (docStatus: final) and thoroughly documents the clopidogrel restart rationale, post-hemorrhagic iron-deficiency anemia management and monitoring, 2020 USMSTF piecemeal EMR basis for 6-month surveillance colonoscopy, explicit follow-up dates (2024-06-03, 2024-07-01, 2024-09-03, 2024-11-14), and bleeding precautions.",
+      "description": "Document a clear, comprehensive clinical assessment and plan covering the reasoning for restarting clopidogrel, the anemia etiology and treatment/monitoring plan, the guideline basis (piecemeal EMR) for the 6-month surveillance colonoscopy, explicit follow-up dates/timeframes, and bleeding precautions."
     }
   ]
 }

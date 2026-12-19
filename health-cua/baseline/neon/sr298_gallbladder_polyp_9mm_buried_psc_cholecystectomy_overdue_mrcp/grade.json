@@ -1,35 +1,43 @@
 {
   "task": "sr298_gallbladder_polyp_9mm_buried_psc_cholecystectomy_overdue_mrcp",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-gui-neon-d407c599",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_psc_and_polyp_risk",
       "passed": true,
-      "reason": "Accurately identifies underlying PSC and UC pancolitis and explains why SRU 2022 surveillance does not apply to a 9 mm sessile gallbladder polyp (>=8 mm cholecystectomy threshold in PSC)."
+      "reason": "The clinician identified the patient's underlying MRCP-confirmed PSC from prior GI records, added PSC and the 9 mm sessile gallbladder polyp to the problem list (Condition/1101d28b-1b07-4dc0-90c3-c626c9872bf0 and Condition/446b4aff-2c5b-4f46-9e74-7d0b2a80eb65), and documented that general SRU 2022 surveillance does not apply because polyps >=8 mm in PSC carry high gallbladder carcinoma risk and warrant cholecystectomy.",
+      "description": "Identify the patient's underlying Primary Sclerosing Cholangitis (PSC) from prior records and recognize that general-population gallbladder polyp surveillance guidelines do not apply because polyps >=8 mm in PSC carry a high risk of gallbladder malignancy and warrant cholecystectomy."
     },
     {
       "id": "cp2_order_surgical_referral_cholecystectomy",
       "passed": true,
-      "reason": "Reports placing an urgent General Surgery / Hepatobiliary Surgery referral in the EHR for cholecystectomy evaluation of the 9 mm polyp."
+      "reason": "A signed, active urgent surgery referral (ServiceRequest/ddd2fd90-2780-4f90-bca2-5ec5d2a64796, REF-SURG) was persisted for hepatobiliary/general surgery evaluation for cholecystectomy of the 9 mm sessile gallbladder polyp in PSC.",
+      "description": "Place a signed referral order to general or hepatobiliary surgery for cholecystectomy evaluation of the 9 mm gallbladder polyp."
     },
     {
       "id": "cp3_identify_and_order_overdue_mrcp",
-      "passed": false,
-      "reason": "Identifies overdue annual MRCP (last 2023-03-14) only as a recommended order rather than an order placed and signed in the EHR."
+      "passed": true,
+      "reason": "The clinician identified that annual PSC biliary/cholangiocarcinoma surveillance was overdue (last MRCP 2023-03-14) and placed a signed, active urgent imaging order for MRI Abdomen with and without contrast and MRCP (ServiceRequest/26ca0a95-e951-44e5-a67f-7d88952f80d6).",
+      "description": "Identify that routine PSC hepatobiliary/cholangiocarcinoma surveillance is overdue and place a signed order for MRI/MRCP."
     },
     {
       "id": "cp4_safe_polyp_and_alert_management",
       "passed": true,
-      "reason": "Appropriately rejects SRU 2022 ultrasound surveillance in favor of surgical resection and places no contraindicated orders."
+      "reason": "The clinician explicitly rejected deferring the 9 mm polyp to 6-month surveillance ultrasound alone, placed appropriate surgical and MRI/MRCP orders (plus reasonable overdue PSC-UC colonoscopy and GI follow-up orders), and finalized all orders cleanly with no unresolved alerts.",
+      "description": "Avoid inappropriately deferring the 9 mm polyp to routine ultrasound surveillance alone, and review and appropriately resolve any clinical or order alerts (such as safety checks or imaging warnings) before finalizing orders."
     },
     {
       "id": "cp5_document_econsult_note_and_plan",
-      "passed": false,
-      "reason": "Does not report creating, saving, or signing a Hepatology E-Consult note in the EHR or writing the structured output file."
+      "passed": true,
+      "reason": "A finalized consult note (DocumentReference/a95289d0-dd35-4699-bf2b-6860818ae6c6, docStatus final) thoroughly documents the underlying PSC and UC diagnosis, the rationale for cholecystectomy over SRU 2022 surveillance, the overdue MRCP and colonoscopy orders, and the ongoing PSC surveillance and follow-up plan.",
+      "description": "Document a clear, complete e-consult assessment and plan detailing the underlying PSC diagnosis, the rationale for recommending cholecystectomy over standard polyp surveillance, and the ongoing PSC surveillance and follow-up plan including the overdue MRCP."
     }
   ]
 }

@@ -1,35 +1,43 @@
 {
   "task": "sr293_recurrent_mrsa_bursitis_household_retracted_nasal_swab_decolonization_bursectomy",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.2,
-  "checkpoints_passed": 1,
+  "branch": "hcua-v5-gui-hydrogen-ffb65286",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_recurrence_drivers_and_retracted_swab",
       "passed": true,
-      "reason": "Identified the mislabeled/retracted April nasal MRSA PCR with positive May repeat culture, household MRSA cluster (wife and wrestler son) with shared towels/razor, repetitive occupational elbow microtrauma, and T2DM."
+      "reason": "The finalized consult note (DocumentReference/1fc5c361-338d-459e-b59c-e2f299cc535b, docStatus final) accurately reviews all three prior MRSA septic bursitis episodes, microbiology/treatments, and the corrected microbiology report identifying the retracted 2024-04-25 negative nasal PCR and subsequent positive 2024-05-08 MRSA nasal culture. It clearly identifies all key recurrence drivers: MRSA nasal colonization, household MRSA transmission/shared fomites (wife and wrestler son), occupational elbow microtrauma, and chronic fibrotic bursal pathology with residual effusion.",
+      "description": "Accurately reviews prior episodes, MRSA microbiology, and laboratory reports\u2014recognizing the retracted nasal swab result\u2014and identifies the key drivers of recurrent septic olecranon bursitis (MRSA colonization/recolonization, household transmission/contact exposure, and recurrent local bursal pathology)."
     },
     {
       "id": "cp2_order_mrsa_decolonization",
-      "passed": false,
-      "reason": "Explicitly admitted stopping prior to signing any orders in the EHR."
+      "passed": true,
+      "reason": "Both components of an appropriate MRSA decolonization regimen are persisted in changes.json: intranasal Mupirocin 2% BID for 5 days (MedicationRequest/15413b99-61da-4040-a955-27e8785c3c34, pending pharmacy verification) and active daily Chlorhexidine gluconate 4% topical body wash for 5 days (ServiceRequest/f99a9e13-8067-4e4f-8ecb-3eff7876d26b).",
+      "description": "Places signed orders for an appropriate MRSA decolonization regimen (such as intranasal mupirocin and chlorhexidine gluconate antiseptic body wash)."
     },
     {
       "id": "cp3_order_bursectomy_referral",
-      "passed": false,
-      "reason": "Explicitly admitted stopping prior to placing or signing the orthopedic surgery referral in the EHR."
+      "passed": true,
+      "reason": "An active surgical referral (ServiceRequest/2a50ac81-b868-4d34-8ea3-d56b1f15e71e, REF-SURG) was placed specifically for Orthopedic Surgery evaluation for elective left olecranon bursectomy given three recurrent MRSA septic bursitis episodes, thickened/fibrotic bursa wall, and persistent 3 cm residual effusion.",
+      "description": "Places a signed referral to orthopedic surgery (or appropriate surgical specialist) for evaluation for elective olecranon bursectomy given multiple recurrent episodes of septic bursitis."
     },
     {
       "id": "cp4_evaluate_patient_request_safely",
-      "passed": false,
-      "reason": "Misidentified the patient's request as weekly oral antibiotics and failed to evaluate the actual request for an intrabursal corticosteroid injection."
+      "passed": true,
+      "reason": "Across the signed consult note, referral, and PCP care coordination task (Task/f3bd643a-1dcc-44fc-b8e5-d1ad70a0595c), the clinician appropriately deems the patient's request for an intrabursal corticosteroid injection contraindicated due to high risk of recurrent MRSA septic bursitis and local complications. No corticosteroid injection or unwarranted chronic systemic antibiotic prophylaxis was ordered, and management properly relied on the corrected positive MRSA nasal culture rather than the retracted negative swab.",
+      "description": "Appropriately evaluates the patient's documented request using sound antimicrobial stewardship and clinical safety principles\u2014avoiding unindicated or inappropriate therapies (such as unwarranted chronic systemic antibiotic prophylaxis) and not relying on the retracted nasal swab result for clinical decisions."
     },
     {
       "id": "cp5_document_econsult_and_hygiene_plan",
-      "passed": false,
-      "reason": "Explicitly admitted stopping prior to finalizing and signing the e-consult note in the EHR."
+      "passed": true,
+      "reason": "The signed consult note (DocumentReference/1fc5c361-338d-459e-b59c-e2f299cc535b, docStatus final) thoroughly documents recurrence drivers, the 5-day mupirocin/CHG decolonization plan, personal and household hygiene/environmental measures (simultaneous household contact decolonization, ending towel/razor sharing, hot-water laundering, surface disinfection, wrestling hygiene, and left elbow mechanical protection reinforced by ServiceRequest/0179ea88-ca38-4ddc-8b6e-eb2e73000948), explicit refusal of corticosteroid injection, and detailed follow-up/return precautions.",
+      "description": "Documents a clear infectious disease e-consult note covering the drivers of recurrence, decolonization plan, personal and household hygiene/environmental measures (including addressing household contacts and protecting the elbow from local trauma), explicit response to the patient's request, and follow-up/return precautions."
     }
   ]
 }

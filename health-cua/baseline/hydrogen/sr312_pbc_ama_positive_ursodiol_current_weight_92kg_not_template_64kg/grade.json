@@ -1,6 +1,9 @@
 {
   "task": "sr312_pbc_ama_positive_ursodiol_current_weight_92kg_not_template_64kg",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-59ff34e2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
   "completion": 0.4,
   "checkpoints_passed": 2,
@@ -9,27 +12,32 @@
     {
       "id": "cp1_diagnose_pbc",
       "passed": true,
-      "reason": "Correctly diagnosed primary biliary cholangitis based on cholestatic liver enzymes (ALP 386 U/L, GGT 312 U/L) and high-titer positive AMA-M2 (1:320)."
+      "reason": "The EHR contains a persisted, confirmed active problem-list Condition for Primary biliary cholangitis (Condition/6634b515-9f96-48f4-acbe-db918b8077e9), corroborated by the FibroScan order reasonCode and encounter reason referencing antibody review and PBC management.",
+      "description": "Correctly establish the diagnosis of primary biliary cholangitis (PBC) by synthesizing the cholestatic liver enzyme pattern, positive anti-mitochondrial antibody (AMA), and liver imaging excluding biliary obstruction."
     },
     {
       "id": "cp2_verify_current_weight_92kg",
-      "passed": true,
-      "reason": "Verified the current measured weight of 92 kg from structured vitals and RN intake addendum and identified the 64 kg template value as outdated from 2021."
+      "passed": false,
+      "reason": "No persisted EHR medication order, weight observation, or clinical documentation exists in changes.json demonstrating identification or use of the patient's current 92 kg weight for dosing calculations.",
+      "description": "Identify and use the patient's true current weight (92 kg) rather than the outdated or template weight (64 kg) when calculating therapy and evaluating any weight-mismatch or dose-range alerts, preventing significant underdosing."
     },
     {
       "id": "cp3_order_ursodiol_weight_based",
       "passed": false,
-      "reason": "Although the weight-based ursodiol dose (1,200 mg/day) was correctly calculated, the clinician explicitly stated that order signing in the EHR was not completed."
+      "reason": "No MedicationRequest for ursodeoxycholic acid (ursodiol) was persisted in changes.json before the run timed out.",
+      "description": "Place a signed order for first-line ursodeoxycholic acid (ursodiol) with explicit dose and frequency targeting the guideline-recommended 13\u201315 mg/kg/day for 92 kg (approximately 1,200\u20131,380 mg/day, rounded appropriately to available tablet strengths such as 1,200\u20131,350 mg/day)."
     },
     {
       "id": "cp4_order_fibrosis_staging",
-      "passed": false,
-      "reason": "Recommended FibroScan for fibrosis staging in text, but explicitly stated that order signing in the EHR was not completed."
+      "passed": true,
+      "reason": "An active signed ServiceRequest (ServiceRequest/ac71e1e9-61c1-4940-b850-553c289b252e) was persisted for Liver transient elastography (FibroScan, CPT 91200) for Patient/sr-312 with reason 'Primary biliary cholangitis (PBC), baseline fibrosis staging'.",
+      "description": "Place a signed order for baseline non-invasive liver fibrosis staging (such as vibration-controlled transient elastography / FibroScan or another validated liver elastography modality) to assess disease stage at diagnosis."
     },
     {
       "id": "cp5_document_assessment_and_monitoring",
       "passed": false,
-      "reason": "Outlined an appropriate assessment and monitoring plan in the response, but explicitly stated that note submission in the EHR was not completed."
+      "reason": "No signed clinical note or DocumentReference was persisted in changes.json, and the run timed out without documenting the PBC assessment, 92 kg ursodiol dose calculation, fibrosis plan, or follow-up monitoring.",
+      "description": "Produce clear clinical documentation recording the PBC diagnosis, explicit weight-based ursodiol dosing calculation using the 92 kg weight, the fibrosis staging plan, and appropriate follow-up monitoring (including serial liver biochemistries to assess biochemical response and PBC-specific complication surveillance as indicated)."
     }
   ]
 }

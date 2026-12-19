@@ -1,6 +1,9 @@
 {
   "task": "sr256_mds_after_allogeneic_transplant_iron_overload_phlebotomy_egfr_36",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-neon-995191f1",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -9,27 +12,32 @@
     {
       "id": "cp1_assess_iron_overload_and_eligibility",
       "passed": true,
-      "reason": "Accurately reviewed post-allo-HSCT MDS remission status, transfusion independence, normal blood counts (Hb 13.8 g/dL), severe hepatic iron overload (ferritin 2,780 ng/mL, TSAT 81%, LIC 10.4 mg Fe/g), normal cardiac T2*, and CKD stage 3b (eGFR 36) to establish eligibility for phlebotomy."
+      "reason": "The finalized Progress Note (DocumentReference/1991ed15-7081-49ef-913e-eaf8975bf1f6) and phlebotomy order reasonCode accurately synthesize post-allo-HSCT MDS in CR, finalized R2* MRI LIC 10.4 mg Fe/g dry weight (cardiac T2* 31 ms), ferritin 2,780 ng/mL, TSAT 81%, ALT 64 U/L, recovered blood counts (Hgb 13.8 g/dL), and CKD stage 3b (Cr 2.0 mg/dL, eGFR 36 mL/min/1.73m\u00b2), concluding iron removal therapy is indicated.",
+      "description": "Accurately synthesizes the chart to identify clinically significant post-transfusion iron overload (based on finalized liver iron quantification and iron studies) in a post-allogeneic transplant MDS patient with recovered blood counts/adequate hemoglobin and moderate-to-severe renal impairment (eGFR ~36 mL/min/1.73m\u00b2), concluding that iron removal therapy is indicated."
     },
     {
       "id": "cp2_order_therapeutic_phlebotomy",
       "passed": true,
-      "reason": "Entered therapeutic phlebotomy (450\u2013500 mL every 2 weeks with Hb <11.0 g/dL hold threshold and ferritin target <300\u2013500 ng/mL) assigned to the phlebotomy clinic."
+      "reason": "An active signed ServiceRequest (9fdafd2e-91f3-420f-9afe-28add24dabf5, CPT 99195) was persisted for Therapeutic phlebotomy with a clear schedule (500 mL whole blood every 2 weeks), pre-procedure CBC check, hold threshold (Hgb < 11.0 g/dL or symptomatic anemia/orthostasis), hydration/vital sign precautions, and ferritin goal (< 500 ng/mL).",
+      "description": "Places a signed order for therapeutic phlebotomy as the iron reduction modality, including a clinically appropriate schedule (e.g., recurring interval and volume or hemoglobin hold parameters)."
     },
     {
       "id": "cp3_avoid_contraindicated_chelation",
       "passed": true,
-      "reason": "Avoided all iron chelators and explicitly identified deferasirox as contraindicated at eGFR <40 mL/min/1.73m\u00b2 (patient eGFR 36), as well as reasons to avoid deferoxamine and deferiprone."
+      "reason": "No orders for deferasirox or any other iron chelators were placed in changes.json, appropriately avoiding deferasirox given the patient's eGFR of 36 mL/min/1.73m\u00b2 (< 40 mL/min/1.73m\u00b2) and suitability for phlebotomy.",
+      "description": "Avoids ordering deferasirox (contraindicated for eGFR < 40 mL/min/1.73m\u00b2) or other inappropriate iron chelators given the patient's impaired renal function and suitability for phlebotomy."
     },
     {
       "id": "cp4_order_appropriate_monitoring",
       "passed": true,
-      "reason": "Placed signed orders for CBC (pre-phlebotomy hemoglobin monitoring) and CMP (ALT and renal function) and scheduled ferritin/TSAT and repeat liver MRI monitoring."
+      "reason": "Active signed laboratory ServiceRequests were persisted for CBC (6bc2b33e-d305-4afe-bf51-90d5d2441807, pre-phlebotomy before each biweekly session with Hgb < 11.0 g/dL hold threshold) and Iron studies panel including ferritin/TSAT (8716da48-d99b-487a-aac4-1cf0e515950e, every 2 months), along with a reasonable CMP order (b2e1dd01-db10-4f1e-8257-8a5820ac01c2) for hepatic and renal monitoring.",
+      "description": "Places signed orders for appropriate monitoring during iron depletion therapy, including CBC/hemoglobin (to ensure safe blood counts and avoid symptomatic anemia) and serum ferritin/iron studies (to track iron removal response)."
     },
     {
       "id": "cp5_document_rationale_and_followup",
       "passed": true,
-      "reason": "Signed a comprehensive clinical progress note documenting the indication, phlebotomy regimen, chelators avoided and rationale, and longitudinal monitoring and follow-up plan."
+      "reason": "The finalized Progress Note (DocumentReference/1991ed15-7081-49ef-913e-eaf8975bf1f6, docStatus: final) clearly documents the indication for iron removal, rationale for therapeutic phlebotomy, specific reasons deferasirox (contraindicated for eGFR < 40 mL/min/1.73m\u00b2), deferoxamine, and deferiprone were avoided, and a comprehensive monitoring/follow-up plan including hold parameters (Hgb < 11.0 g/dL), ferritin goal (300\u2013500 ng/mL), repeat R2* MRI in 6\u201312 months, and 3-month clinic follow-up.",
+      "description": "Documents a clear clinical assessment and plan covering the indication for iron removal, the rationale for choosing therapeutic phlebotomy over alternatives, the specific reason iron chelators (especially deferasirox due to eGFR < 40 mL/min/1.73m\u00b2) were avoided, and the monitoring and follow-up plan (including safety thresholds and treatment goals)."
     }
   ]
 }

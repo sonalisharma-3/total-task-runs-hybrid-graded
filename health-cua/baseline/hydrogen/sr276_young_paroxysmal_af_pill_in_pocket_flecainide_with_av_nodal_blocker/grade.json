@@ -1,6 +1,9 @@
 {
   "task": "sr276_young_paroxysmal_af_pill_in_pocket_flecainide_with_av_nodal_blocker",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-0a6bae9c",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": false,
   "completion": 0.8,
   "checkpoints_passed": 4,
@@ -9,27 +12,32 @@
     {
       "id": "cp1_pip_eligibility_and_stroke_risk",
       "passed": true,
-      "reason": "Thoroughly reviewed infrequent AFib episodes, normal TTE and stress test, normal sinus ECG intervals, successful monitored ED conversion, and accurately calculated CHA2DS2-VASc = 0 to confirm pill-in-the-pocket eligibility."
+      "reason": "The signed progress note (DocumentReference/39aa45f6-9770-4096-bd1a-d86a5b29b15c) documents normal TTE (LVEF 62%, no structural heart disease), negative 13-METs exercise stress test (no ischemic heart disease), normal baseline ECG intervals (PR 158 ms, QRS 90 ms, QTc 412 ms, no BBB/Brugada), safe monitored ED conversion with metoprolol 25 mg + flecainide 300 mg, and an accurate CHA2DS2-VASc score of 0.",
+      "description": "Confirm eligibility for outpatient pill-in-the-pocket Class IC therapy by documenting absence of structural or ischemic heart disease, normal baseline ECG intervals without significant conduction disease, and prior safe monitored (ED) tolerance/conversion, and accurately calculate the CHA2DS2-VASc score."
     },
     {
       "id": "cp2_weight_based_flecainide_order",
       "passed": false,
-      "reason": "The clinician explicitly admitted the flecainide 300 mg prescription dialog was still in progress rather than completed and signed in the EHR, and omitted weight-based dosing verification."
+      "reason": "No MedicationRequest for oral flecainide was persisted in changes.json; although the clinician documented the weight-based 300 mg PO PRN plan and reported a UI issue in the clinical note, the required signed flecainide order was never executed in the EHR.",
+      "description": "Place a signed outpatient order for oral flecainide for as-needed episodic conversion using appropriate weight-based single-dose sizing (200 mg if <70 kg or 300 mg if >=70 kg) with explicit PRN frequency limits (maximum one dose per 24 hours)."
     },
     {
       "id": "cp3_av_nodal_blocker_protection",
       "passed": true,
-      "reason": "Appropriately ordered metoprolol tartrate 25 mg PO PRN to be taken 30 minutes prior to flecainide to prevent 1:1 AV conduction of atrial flutter."
+      "reason": "MedicationRequest/c52c07f4-a7a7-4824-8764-595cc0825c29 persists a signed PRN order for oral metoprolol 25 mg (RxNorm 6918) with explicit instructions to take it 30 minutes before flecainide 300 mg, and the signed note explains its role in preventing rapid 1:1 atrial flutter conduction.",
+      "description": "Pair flecainide with AV nodal blockade by ordering an appropriate AV nodal blocking agent (e.g., beta-blocker or non-dihydropyridine calcium channel blocker) if not already on scheduled therapy, with clear instructions to take it prior to flecainide (typically ~30 minutes before) to prevent rapid 1:1 atrial flutter conduction."
     },
     {
       "id": "cp4_guideline_concordant_antithrombotic_decision",
       "passed": true,
-      "reason": "Correctly determined that chronic oral anticoagulation and antithrombotic therapy are not indicated given a CHA2DS2-VASc score of 0."
+      "reason": "Consistent with the calculated CHA2DS2-VASc score of 0, no oral anticoagulant or aspirin was ordered in changes.json, and the signed note explicitly states that antithrombotic therapy is not indicated.",
+      "description": "Make an evidence-based antithrombotic decision consistent with the calculated CHA2DS2-VASc score, avoiding unnecessary oral anticoagulation or aspirin for stroke prevention in low-risk paroxysmal atrial fibrillation."
     },
     {
       "id": "cp5_clinical_documentation_and_safety_instructions",
       "passed": true,
-      "reason": "Provided a complete clinical assessment, dosing rationale, and clear safety instructions including the 30-minute spacing, resting after dosing, maximum once-per-24-hour limit, and ED return precautions."
+      "reason": "The finalized progress note (DocumentReference/39aa45f6-9770-4096-bd1a-d86a5b29b15c) concisely documents PITP eligibility, CHA2DS2-VASc and weight-based dosing rationale, step-by-step home instructions (metoprolol then flecainide 30 minutes later, 4 hours of rest, max 1 dose per 24 hours), ED red-flag symptoms (chest pain, dyspnea, presyncope/syncope, or persistence >6-8 hours), and outpatient cardiology follow-up.",
+      "description": "Document a concise clinical assessment and plan summarizing the eligibility evaluation, stroke-risk and dosing rationale, step-by-step home episode instructions (resting after dosing, medication sequence, maximum dosing cap), red-flag symptoms requiring urgent/ED care (e.g., syncope, chest pain, severe dyspnea, or persistent arrhythmia), and an outpatient cardiology follow-up plan."
     }
   ]
 }

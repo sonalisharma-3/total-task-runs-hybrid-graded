@@ -1,40 +1,49 @@
 {
   "task": "sr341_ed_pe_two_low_morning_testosterone_trt_baseline_psa_scheduled_hct_bp",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-a20f2963",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": false,
-  "completion": 0.1667,
-  "checkpoints_passed": 1,
+  "completion": 0.6667,
+  "checkpoints_passed": 4,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_hypogonadism_and_cv_assessment",
       "passed": true,
-      "reason": "Accurately diagnosed secondary hypogonadism from two low morning fasting testosterone levels and normal gonadotropins, assessed cardiovascular risk, and placed a signed lipid panel order."
+      "reason": "The finalized progress note and added Condition resources accurately diagnose secondary (hypogonadotropic) hypogonadism based on two separate early-morning fasting total testosterone levels (238 ng/dL on 2024-05-14 at 08:20 and 226 ng/dL on 2024-05-28 at 08:10) with consistent symptoms, confirm TRT is indicated, and thoroughly assess ED, lifelong PE, untreated Stage 2 hypertension, and cardiovascular/ASCVD risk.",
+      "description": "Accurately diagnose hypogonadism by confirming two separate low morning testosterone measurements (accounting for collection dates and timing) alongside clinical symptoms, determine that testosterone replacement therapy (TRT) is indicated, and assess erectile dysfunction, premature ejaculation, untreated hypertension, and cardiovascular risk."
     },
     {
       "id": "cp2_pre_trt_baseline_psa_and_safety",
-      "passed": false,
-      "reason": "Identified the need for a baseline PSA and checked baseline hematocrit, but explicitly left the PSA order unsigned and pending completion."
+      "passed": true,
+      "reason": "Baseline PSA was ordered prior to TRT exposure (ServiceRequest/0a556fdd-e7d6-426c-9a67-f92248a4cedc for 2024-06-03), recent baseline Hct (45.1%) was verified, TRT contraindications (prostate risk/DRE/LUTS, erythrocytosis, fertility plans) were screened, and safe ED/HTN prescribing was verified including confirming no nitrate use and normal renal function.",
+      "description": "Order or verify required pre-TRT baseline labs\u2014specifically baseline PSA and hematocrit/CBC\u2014prior to TRT exposure, screen for TRT contraindications (prostate cancer risk, erythrocytosis, fertility preservation concerns), and verify safe prescribing for ED and hypertension (e.g., no nitrate coadministration with PDE5 inhibitors)."
     },
     {
       "id": "cp3_trt_ed_pe_medication_orders",
       "passed": false,
-      "reason": "Did not place or sign medication orders for erectile dysfunction (sildenafil), premature ejaculation (paroxetine/sertraline), or testosterone therapy, listing them as pending."
+      "reason": "Complete signed medication orders were placed for ED (Sildenafil 50 mg oral PRN) and PE (Sertraline 50 mg oral daily), but no signed medication order for TRT was placed in changes.json because TRT prescribing was deferred pending baseline PSA results.",
+      "description": "Place complete signed medication orders (dose, unit, frequency, route) for TRT (with baseline PSA/hematocrit ensured before initiating therapy) and evidence-based first-line treatments for erectile dysfunction (e.g., a PDE5 inhibitor) and premature ejaculation (e.g., an SSRI or topical anesthetic, with or without behavioral strategies)."
     },
     {
       "id": "cp4_first_line_hypertension_order",
-      "passed": false,
-      "reason": "Did not place or sign the planned lisinopril order for Stage 2 hypertension, listing it as pending."
+      "passed": true,
+      "reason": "A complete signed MedicationRequest (cc3c3273-25dc-4711-bd4e-dafa815b9627) was placed for lisinopril 10 mg oral daily, an appropriate first-line ACE inhibitor that avoids worsening erectile dysfunction.",
+      "description": "Initiate an appropriate first-line antihypertensive agent as a complete signed order (dose, unit, frequency, route) for untreated hypertension, favoring agents unlikely to worsen erectile dysfunction (such as an ACE inhibitor, ARB, or calcium channel blocker) unless contraindicated."
     },
     {
       "id": "cp5_scheduled_hct_bp_followup",
       "passed": false,
-      "reason": "Did not book any follow-up clinic visit or follow-up testing in the EHR, providing only a written future plan."
+      "reason": "Although a 2-week BMP (ServiceRequest/69ce704a-920e-4dce-a6df-f5254b0f779e) and 2-week follow-up visit (Appointment/e283e39d-bef2-41d8-b821-f06c5a0aae9f) were ordered and booked for BP/lisinopril monitoring on 2024-06-17, no follow-up hematocrit/CBC (or 3\u20136 month testosterone/PSA) lab orders were placed in changes.json.",
+      "description": "Order and schedule guideline-appropriate follow-up testing and visits, including follow-up hematocrit (along with testosterone and PSA monitoring at 3\u20136 months for TRT) and timely blood pressure reassessment (e.g., 2\u20134 weeks, with renal/electrolyte labs if indicated by the chosen antihypertensive)."
     },
     {
       "id": "cp6_visit_note_and_counseling",
-      "passed": false,
-      "reason": "Did not document or sign a visit note in the EHR or save the required note file, with completed EHR actions limited to chart review and two lab orders."
+      "passed": true,
+      "reason": "The finalized progress note (DocumentReference/c0f7c070-f599-48ee-9461-77dd5bcb869a, docStatus final) clearly documents hormone results with collection dates/timing, treatment decisions for hypogonadism, ED, PE, and HTN, required patient counseling (TRT risks including erythrocytosis, prostate monitoring, and fertility suppression; PDE5 inhibitor precautions; lifestyle BP measures), and the follow-up schedule.",
+      "description": "Document a clear clinical visit note containing the interpretation of the hormone results and collection timing, treatment decisions for hypogonadism, ED, PE, and hypertension, key patient counseling (TRT risks including erythrocytosis, prostate monitoring, and fertility suppression; PDE5 inhibitor precautions; lifestyle BP measures), and the follow-up schedule."
     }
   ]
 }

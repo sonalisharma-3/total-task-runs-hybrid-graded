@@ -15,10 +15,10 @@ Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge (v2)** — requires real EH
 | GPT 6.2 Astra | **98.0%** | 94.0% | +4.0 pp | 97.7% vs 96.8% | 48s vs 111s (n=140) |
 | GPT 6.2 Sol | **94.0%** | 86.7% | +7.3 pp | 96.3% vs 89.7% | 48s vs 97s (n=122) |
 | GPT 6.2 Luna | **72.0%** | 0.7% | +71.3 pp | 86.8% vs 2.3% | 129s vs 77s (n=1) |
-| Gemini 4 Neon | **96.7%** | 55.3% | +41.3 pp | 99.0% vs 75.1% | 201s vs 466s (n=82) |
+| Gemini 4 Neon | **96.7%** | 60.0% | +36.7 pp | 99.0% vs 77.1% | 203s vs 477s (n=89) |
 | Gemini 4 Carbon | **58.7%** | 53.3% | +5.3 pp | 78.7% vs 77.1% | 504s vs 565s (n=57) |
 | Gemini 4 Hydrogen | **86.7%** | 52.7% | +34.0 pp | 94.2% vs 75.8% | 134s vs 185s (n=70) |
-| **Mean (9 models)** | **88.6%** | **69.9%** | **+18.7 pp** | **94.3% vs 79.1%** | — |
+| **Mean (9 models)** | **88.6%** | **70.4%** | **+18.1 pp** | **94.3% vs 79.3%** | — |
 
 ## PhysicianBench (1,800 / 1,800) — Hybrid FHIR-Grounded Neon Judge (v2)
 

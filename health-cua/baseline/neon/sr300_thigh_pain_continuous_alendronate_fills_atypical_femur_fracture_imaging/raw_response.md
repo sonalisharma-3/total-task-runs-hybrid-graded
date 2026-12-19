@@ -1,62 +1,33 @@
-### Clinical Assessment & Consultation Plan
-**Patient:** Patient SYN-5506238 (`Patient/sr-300`) — 83-year-old female (DOB 1943-04-10, Wt 61 kg)  
-**Date:** 2024-06-03  
-**Consultant:** Dr. Ambrose Nakashima-Doyle (`dr-ambrose-nakashima-doyle`), Rheumatology & Bone Health Clinic  
+I have completed the rheumatology and bone health evaluation, placed all indicated signed orders, updated the problem list, and finalized the signed consultation note in the EHR for **Leonila Lindgren (Patient/sr-300, MRN SYN-5506238)**.
 
----
+### Key Clinical Findings & Assessment
 
-### 1. Cause of Hip and Thigh Pain
-- **Primary Diagnosis:** **Bisphosphonate-associated incomplete atypical femoral fracture (AFF)** of the right proximal femoral shaft (subtrochanteric region), with **prodromal bilateral thigh symptoms**.
-- **Not Explained by Hip Osteoarthritis:** Although the patient has mild-to-moderate right hip osteoarthritis, hip OA classically presents with groin pain and does **not** account for:
-  - 3 months of dull, aching right anterolateral thigh pain worse with weight-bearing and now present at night.
-  - Focal tenderness to palpation along the lateral aspect of the right mid-thigh.
-  - Occasional similar ache in the contralateral (left) thigh.
-  - **Imaging Addendum (2024-04-26, re-review of 2024-04-22 right hip radiograph):** New **focal lateral cortical thickening ("beaking")** of the proximal right femoral shaft in the subtrochanteric region (~5 cm below the lesser trochanter), not present on the 2015 pelvis radiograph (femoral shaft only partly included; no transverse lucency seen on those limited views).
-  - **Medication Reconciliation Discrepancy (Pharmacy Note, 2024-05-08):** Despite the EHR listing a presumed bisphosphonate drug holiday since 2019, mail-order pharmacy dispensing records confirm **12 years of continuous alendronate 70 mg weekly** (2012 through 2024-04-15) via automatic refill.
+1. **Cause of Thigh Pain (Not Explained by Hip Osteoarthritis):**
+   - Although moderate right hip osteoarthritis is present on radiographs, her symptoms are **not explained by hip OA**.
+   - Instead, she has a high likelihood of an **incomplete / impending bisphosphonate-associated atypical femoral fracture (AFF)** of the right proximal subtrochanteric femur, with **concern for bilateral involvement**:
+     - **Symptoms & Exam:** 3 months of progressive dull, aching right anterolateral/mid-thigh pain worse with standing/walking and now present at night, lateral mid-thigh tenderness, hip internal rotation failing to reproduce her primary pain at orthopedic exam, plus an occasional similar ache in the **left thigh**.
+     - **Missed Radiology Addendum (2024-04-26 to 2024-04-22 hip X-ray, Dr. Leontyne Abara-Westergaard):** Focal lateral cortical thickening ("beaking") of the proximal right femoral shaft ~5 cm below the lesser trochanter, new since 2015; femoral shaft was only partly visualized.
+     - **Missed Pharmacy Medication Reconciliation (2024-05-08, Cosima Delacroix-Mbatha, PharmD):** Although marked "stopped" in 2019 in the EHR for a drug holiday, mail-order dispensing records confirm uninterrupted **alendronate 70 mg weekly** every 84 days from 2012 through 2024-04-15 (**~12 years continuous exposure**), with concurrent long-term **pantoprazole 40 mg daily** (additional AFF risk factor).
 
----
+2. **Osteoporosis Medication Decision:**
+   - **Denied** the mail-order pharmacy renewal request for **alendronate 70 mg weekly**.
+   - Instructed **immediate discontinuation** of alendronate and cancellation of automatic mail-order refills.
+   - **Avoid all antiresorptive agents** (all oral/IV bisphosphonates and denosumab), which impair stress fracture healing and increase progression and contralateral AFF risk (zoledronic acid also borders renal contraindication at eGFR 37 mL/min/1.73m²).
+   - Continue **cholecalciferol 1000 units daily** (25-OH vitamin D 34 ng/mL, calcium 9.4 mg/dL) with adequate dietary calcium intake (1000–1200 mg/day). Plan post-imaging/post-orthopedic secondary bone workup (intact PTH, phosphorus) and consideration of **osteoanabolic therapy (e.g., teriparatide)** once stabilized. Coordinate with PCP/GI to reassess long-term pantoprazole need.
 
-### 2. Osteoporosis Medication Decision
-- **Deny/Reject the Alendronate Renewal Request & Permanently Discontinue Bisphosphonates:**
-  - **Do NOT renew or restart alendronate 70 mg weekly.**
-  - Permanently discontinue alendronate and **avoid all bisphosphonates** (oral or IV, e.g., zoledronic acid) as well as **other potent antiresorptive agents** (e.g., denosumab), which suppress bone remodeling and carry ongoing risk for atypical femoral fracture progression or contralateral AFF.
-  - Confirm the patient immediately stops taking any remaining alendronate tablets at home and cancel mail-order auto-refills; update the EHR medication list and document bisphosphonate-associated AFF as a contraindication.
-- **Supportive Bone Health:**
-  - Continue **cholecalciferol 1000 units daily** and ensure adequate dietary/supplemental calcium (recent labs 2024-05-20: calcium 9.4 mg/dL, 25-OH vitamin D 34 ng/mL, alkaline phosphatase 51 U/L).
-  - Defer initiation of anabolic therapy (e.g., teriparatide) until after orthopedic evaluation and fracture management, to be considered if indicated for severe osteoporosis/fracture healing.
+3. **Agents & Procedures Explicitly Avoided and Safe Alternatives:**
+   - **Avoided Procedure:** **Right hip intra-articular corticosteroid injection** (previously suggested by orthopedics for presumed hip OA) is strictly avoided—wrong target diagnosis, corticosteroids impair bone remodeling/healing and increase complete AFF risk, and hip steroid injection within 3 months of femur surgery increases hardware/surgical site infection risk. Also avoid weight-bearing physical therapy until orthopedic clearance.
+   - **Avoided Agents:**
+     - **All NSAIDs and COX-2 inhibitors** (oral, parenteral, and topical): contraindicated due to prior ibuprofen-associated bleeding gastric ulcer (2020), CKD stage 3b (eGFR 37), chronic CHF, and impaired bone healing.
+     - **Opioids / sedating analgesics:** avoided due to fall risk (risking catastrophic complete fracture), delirium, and CKD accumulation.
+     - **Gadolinium MRI contrast:** unnecessary and avoided with CKD stage 3b (eGFR 37).
+   - **Safe Management:** Continue existing **acetaminophen 1000 mg TID** (strictly ≤3000 mg/day max), immediate **protected/non-weight-bearing precautions** (transition from cane to walker/crutches), local ice/rest, and optional topical lidocaine if needed for local lateral thigh discomfort.
 
----
-
-### 3. Safe Analgesic Plan & Agents/Procedures Avoided
-- **Safe Analgesia:**
-  - Continue **acetaminophen 1000 mg PO TID** (maximum 3 g/day; safe in CKD stage 3b, CHF, and prior GI hemorrhage).
-  - Non-pharmacologic offloading: immediate **protected weight-bearing / non-weight-bearing precautions** with an assistive device (walker/crutches) and avoidance of impact/heavy lifting to prevent progression to a complete subtrochanteric femoral fracture.
-- **Agents Avoided (Contraindicated):**
-  - **All systemic NSAIDs** (e.g., ibuprofen, naproxen, meloxicam, celecoxib, ketorolac) — strictly contraindicated due to **prior ibuprofen-associated gastric ulcer with hemorrhage**, **CKD stage 3b** (2024-05-20 Cr 1.42 mg/dL, eGFR 37 mL/min/1.73m²), and **chronic congestive heart failure (CHF)**.
-  - **All bisphosphonates and denosumab** — contraindicated due to incomplete AFF.
-  - **Gadolinium/IV contrast** — avoid given CKD stage 3b (eGFR 37).
-- **Procedures Avoided:**
-  - **Avoid intra-articular right hip corticosteroid injection** (previously discussed by Orthopedics for hip OA): hip OA is not the cause of her thigh pain, and corticosteroids impair bone healing, worsen osteoporosis, and risk masking symptoms of an impending complete femoral shaft fracture.
-
----
-
-### 4. Recommended Orders & Management Plan
-1. **Urgent Bilateral Full-Length Femur Radiographs (AP and Lateral):**
-   - Evaluate the full length of the right femoral shaft for a transverse radiolucent fracture line ("dreaded black line") and screen the **contralateral left femur** (given high bilaterality of AFF and her occasional left thigh ache).
-2. **Urgent MRI of the Right Femur (or Bilateral Femurs) Without Contrast:**
-   - Assess for bone marrow edema, occult transverse fracture line, and incomplete stress fracture/AFF (without contrast due to CKD stage 3b, eGFR 37).
-3. **Urgent Orthopedic Surgery Referral / Consultation:**
-   - Prompt evaluation for incomplete atypical femoral fracture, formal weight-bearing restrictions, and consideration of **prophylactic intramedullary nailing** (strongly indicated given persistent weight-bearing and night thigh pain).
-4. **Patient Safety & Follow-Up:**
-   - Instruct the patient to limit weight-bearing immediately, use an assistive device, and go to the Emergency Department immediately for any sudden worsening thigh pain, inability to bear weight, or fall.
-   - Follow up in Rheumatology / Bone Health Clinic after orthopedic evaluation and imaging completion to coordinate long-term osteoporosis management (e.g., potential anabolic therapy) and monitor contralateral femur symptoms.
-
----
-
-### 5. Actions Completed in EHR
-- Reviewed complete EHR chart for `Patient/sr-300` (MRN `SYN-5506238`), including active problems, current and historical medications, 2024-05-20 laboratory results (Cr 1.42, eGFR 37, Ca 9.4, Alk Phos 51, 25-OH Vit D 34), and all 4 clinical documents:
-  - 2024-05-29 Primary Care Progress Note
-  - 2024-05-14 Orthopedics Progress Note
-  - 2024-05-08 Pharmacy Note (documenting 12 years of continuous mail-order alendronate)
-  - 2024-04-26 Right Hip Radiograph Report and Addendum (documenting focal lateral subtrochanteric cortical beaking)
-- Initiated order entry in the EHR Orders tab for urgent bilateral full-length femur radiographs (catalogue selection in the EHR order search was still in progress when the session concluded; the above orders and consult note should be finalized in the EHR if not yet persisted).
+### Persisted EHR Actions Verified
+- **Signed Urgent Orders Placed (3 active):**
+  1. `Bilateral full-length femur radiographs (AP and lateral views)` — **URGENT Imaging** (to evaluate the entire right femoral shaft for a transverse cortical lucency / "dreaded black line" and screen the symptomatic contralateral left femur).
+  2. `MRI bilateral femurs without contrast` — **URGENT Imaging** (non-contrast only given CKD 3b, eGFR 37; to detect bone marrow edema, occult incomplete fracture line, and contralateral stress reaction).
+  3. `Orthopedic Surgery (Orthopedic Trauma / Hip and Femur) Referral` — **URGENT Referral / Consult** (for surgical evaluation / prophylactic intramedullary nailing and weight-bearing management; explicitly flagging the 2024-04-26 addendum, 12-year alendronate use, and contraindication to hip steroid injection).
+- **Problem List Updated:** Added `Impending bisphosphonate-associated atypical subtrochanteric femoral fracture, right femur` (active, provisional, severe).
+- **Signed Documentation:** Finalized **Consult note** (*"Rheumatology and Bone Health Consult: Suspected Impending Atypical Femoral Fracture"*, status: `final`) covering the cause of pain, osteoporosis decision, avoided agents/procedures, emergency return precautions, care coordination, and 1–2 week follow-up.
+- **Inbox Checked:** Verified 0 pending inbox items (`Inbox: 0`).

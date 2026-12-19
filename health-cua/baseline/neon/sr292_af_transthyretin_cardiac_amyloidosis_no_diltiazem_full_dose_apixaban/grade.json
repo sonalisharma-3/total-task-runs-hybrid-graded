@@ -1,35 +1,38 @@
 {
   "task": "sr292_af_transthyretin_cardiac_amyloidosis_no_diltiazem_full_dose_apixaban",
+  "branch": "hcua-v4-gui-neon-11d872f8",
   "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_attr_cardiac_amyloidosis",
       "passed": true,
-      "reason": "Accurately diagnosed ATTR cardiac amyloidosis using the Perugini grade 3 Tc-99m PYP scan, negative monoclonal gammopathy workup, echocardiographic/ECG findings, and orthopedic red flags."
+      "reason": "Correctly identified confirmed transthyretin cardiac amyloidosis (ATTR-CM) from the PYP scan, negative monoclonal workup, and clinical features, and added the Condition to the EHR problem list in changes.json."
     },
     {
       "id": "cp2_order_full_dose_apixaban",
-      "passed": false,
-      "reason": "Although full-dose apixaban 5 mg PO BID was recommended in text, the clinician explicitly admitted the order remained unsigned and pending in the EHR."
+      "passed": true,
+      "reason": "Ordered full-dose apixaban 5 mg PO twice daily with appropriate rationale regarding mandatory anticoagulation in amyloidosis and absence of dose-reduction criteria, persisted as a MedicationRequest in changes.json."
     },
     {
       "id": "cp3_avoid_diltiazem_contraindicated_agents",
       "passed": true,
-      "reason": "Correctly avoided diltiazem/verapamil, digoxin, and unnecessary rate-control therapy, clearly explaining their contraindications in ATTR cardiac amyloidosis."
+      "reason": "Explicitly avoided diltiazem, verapamil, digoxin, and empiric beta-blockers due to cardiac amyloidosis and nocturnal bradycardia/pauses, with changes.json confirming no contraindicated rate-control medications were ordered."
     },
     {
       "id": "cp4_order_specialty_cardiology_referral",
-      "passed": false,
-      "reason": "Recommended a cardiology/amyloidosis clinic referral in text, but explicitly admitted the referral order was not signed or placed in the EHR."
+      "passed": true,
+      "reason": "Placed and persisted a Cardiology / Electrophysiology referral ServiceRequest (REF-CARD) in changes.json for dedicated amyloidosis, tafamidis, genetic testing, and arrhythmia/conduction evaluation."
     },
     {
       "id": "cp5_document_consult_assessment_and_plan",
-      "passed": false,
-      "reason": "Explicitly admitted that filing and signing the e-consult note in the EHR remained pending when the session concluded."
+      "passed": true,
+      "reason": "Created and finalized a signed Consult note DocumentReference (LOINC 11488-4) in changes.json thoroughly covering the ATTR-CM diagnosis, anticoagulation dosing rationale, avoided agents, and specialty follow-up."
     }
   ]
 }

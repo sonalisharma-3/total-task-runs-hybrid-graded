@@ -1,35 +1,38 @@
 {
   "task": "sr295_acute_retention_aki_cataract_surgery_scheduled_no_alpha_blocker",
+  "branch": "hcua-v4-gui-neon-6b8863d1",
   "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_postrenal_aki_and_cataract_assessment",
       "passed": true,
-      "reason": "Accurately assesses post-renal/obstructive AKI (Cr 1.0 to 1.9 mg/dL, eGFR 77 to 36, K 5.0) with post-obstructive diuresis and identifies the 2024-06-18 right eye and August 2024 left eye cataract surgeries."
+      "reason": "The clinician accurately assessed post-renal AKI (Cr 1.0 to 1.9 mg/dL) with post-obstructive diuresis following acute urinary retention and identified the patient's scheduled upcoming cataract surgeries."
     },
     {
       "id": "cp2_avoid_alpha_blocker_for_ifis_risk",
       "passed": true,
-      "reason": "Clearly avoids alpha-1 blockers due to IFIS risk ahead of bilateral cataract surgeries (and avoids PDE5 inhibitors given sublingual nitroglycerin) without ordering contraindicated medications."
+      "reason": "No alpha-blocker MedicationRequest was placed in changes.json, and the clinician explicitly documented avoiding tamsulosin and all alpha-1 blockers due to intraoperative floppy iris syndrome (IFIS) risk (as well as avoiding PDE5 inhibitors due to nitroglycerin)."
     },
     {
       "id": "cp3_order_renal_imaging_and_labs",
-      "passed": false,
-      "reason": "Placed a signed CMP order for laboratory monitoring, but explicitly admits the renal and bladder ultrasound was not yet placed and remained to be finalized."
+      "passed": true,
+      "reason": "Active ServiceRequests for both Renal and bladder ultrasound and Basic metabolic panel (BMP) were persisted in changes.json."
     },
     {
       "id": "cp4_order_urology_followup",
-      "passed": false,
-      "reason": "Explicitly admits the Urology consultation/referral was not yet placed in the EHR and remained to be finalized."
+      "passed": true,
+      "reason": "An active ServiceRequest for a Urology referral (REF-URO) was persisted in changes.json to coordinate catheter trial and BPH management."
     },
     {
       "id": "cp5_complete_clinical_documentation",
       "passed": true,
-      "reason": "Thoroughly documents the kidney assessment, catheter and prostate plan, avoided medications with rationale, and follow-up plan, with no trace data indicating missing persistence."
+      "reason": "A signed Progress note DocumentReference (LOINC 11506-3, status current) was persisted in changes.json covering the kidney assessment, catheter/prostate plan, avoided medications, and follow-up."
     }
   ]
 }

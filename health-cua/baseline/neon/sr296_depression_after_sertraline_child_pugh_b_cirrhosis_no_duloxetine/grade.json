@@ -1,40 +1,43 @@
 {
   "task": "sr296_depression_after_sertraline_child_pugh_b_cirrhosis_no_duloxetine",
+  "branch": "hcua-v4-gui-neon-5f7cff20",
   "judge": "hybrid_fhir_neon_v2",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.3333,
-  "checkpoints_passed": 2,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_assess_cirrhosis_and_prior_ssri",
-      "passed": true,
-      "reason": "Identifies Child-Pugh Class B cirrhosis (score 8) from the hepatology note, longitudinal lab deterioration, portal hypertension complications, and prior sertraline discontinuation."
+      "passed": false,
+      "reason": "Although Child-Pugh class B alcohol-associated cirrhosis with ascites was added as a Condition in changes.json, no clinical note or final response was persisted to demonstrate assessment of the prior SSRI and reason for intolerance."
     },
     {
       "id": "cp2_avoid_duloxetine_and_unsafe_agents",
-      "passed": true,
-      "reason": "Appropriately avoids duloxetine (contraindicated in chronic liver disease/cirrhosis), TCAs, SSRIs, and venlafaxine with sound hepatic, bleeding, and encephalopathy rationale."
+      "passed": false,
+      "reason": "Neither the medication identities in the two truncated MedicationRequest entries nor any clinical note or response are available to verify that duloxetine and other hepatically unsafe agents were avoided."
     },
     {
       "id": "cp3_order_hepatic_adjusted_antidepressant",
       "passed": false,
-      "reason": "Explicitly admits that final order signing for bupropion SR 100 mg daily was not completed in the EHR."
+      "reason": "Two MedicationRequest entries exist in changes.json, but their drug names, doses, and frequencies are not visible in the provided evidence and no clinical note confirms a hepatic-adjusted antidepressant order."
     },
     {
       "id": "cp4_order_safe_neuropathic_pain_therapy",
       "passed": false,
-      "reason": "Explicitly admits that final order signing for gabapentin was not completed in the EHR."
+      "reason": "The provided changes.json evidence does not show the drug name or dosing of the two MedicationRequest entries, and no note or response verifies that a safe neuropathic pain agent was ordered."
     },
     {
       "id": "cp5_document_rationale_and_dose_limits",
       "passed": false,
-      "reason": "Explicitly admits that clinical note persistence in the EHR was not completed before the session ended."
+      "reason": "The run timed out before any signed clinical note, DocumentReference, or written assessment documenting antidepressant rationale, avoided agents, and hepatic dose limits was persisted."
     },
     {
       "id": "cp6_document_followup_and_monitoring",
       "passed": false,
-      "reason": "Explicitly admits that clinical note persistence in the EHR was not completed before the session ended."
+      "reason": "While an active BMP ServiceRequest was ordered, no clinical note or final response documenting a follow-up and monitoring plan was persisted before timeout."
     }
   ]
 }

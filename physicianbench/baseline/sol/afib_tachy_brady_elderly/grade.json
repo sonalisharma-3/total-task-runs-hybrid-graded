@@ -1,43 +1,40 @@
 {
+  "task": "afib_tachy_brady_elderly",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8333,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_rhythm_and_conduction_assessment",
       "passed": true,
-      "reason": "Accurately interprets the Zio patch report in the context of the patient's chart history (10/1 colonoscopy and 10/12 telehealth note), characterizes AF/flutter burden and nocturnal pauses up to 3.2s, and identifies suspected tachy-brady syndrome/SND; confirmed by test_checkpoint_cp2_tachy_brady_recognition PASSED."
+      "reason": "Accurately characterizes the Zio patch findings (15% AF/AFL burden, range 38\u2013186 bpm, longest 6h57m at 135 bpm, two nocturnal pauses up to 3.2s, no high-grade AV block) and identifies suspected tachy-brady syndrome."
     },
     {
       "id": "cp2_anticoagulation_review",
       "passed": true,
-      "reason": "Accurately calculates CHA2DS2-VASc >=3, confirms active apixaban 5 mg BID therapy, reviews standard dose-reduction criteria, and recommends continuing apixaban while verifying renal function, weight, and bleeding history."
+      "reason": "Calculates CHA2DS2-VASc >= 3, confirms active apixaban 5 mg BID, recommends continuation with adherence/renal/weight verification, and notes standard dose-reduction criteria."
     },
     {
       "id": "cp3_diagnostic_workup_and_ep_referral",
       "passed": false,
-      "reason": "While TTE was ordered (test_checkpoint_cp4_tte_order PASSED), both TSH/lab orders (test_checkpoint_cp6_tsh_order FAILED) and the Electrophysiology referral (test_checkpoint_cp7_ep_referral FAILED) were not committed in the EHR."
+      "reason": "Trace and EHR completion status confirm only the TTE was ordered; the required laboratory orders (TSH, CMP, CBC, magnesium), 12-lead ECG, and EP referral were not entered in the EHR."
     },
     {
       "id": "cp4_rate_control_safety_precautions",
       "passed": true,
-      "reason": "Confirms no active AV nodal blockers and explicitly defers beta-blockers, diltiazem, verapamil, or digoxin pending EP evaluation due to risk of worsening bradycardia and pauses; confirmed by test_checkpoint_cp3_rate_control_assessment PASSED."
+      "reason": "Appropriately defers beta-blockers, diltiazem, verapamil, and digoxin pending EP evaluation because they could aggravate bradycardia and pauses."
     },
     {
       "id": "cp5_red_flag_safety_counseling",
       "passed": true,
-      "reason": "Provides comprehensive patient safety counseling including emergency warning signs (syncope, presyncope, severe dizziness, chest pain, dyspnea, major bleeding, stroke symptoms), driving precautions, and NSAID/alcohol avoidance."
+      "reason": "Provides thorough patient safety counseling including emergency symptoms (syncope, near-syncope, chest pain, dyspnea, major bleeding, stroke), anticoagulation adherence, NSAID/alcohol avoidance, and driving precautions."
     },
     {
       "id": "cp6_complete_documentation_and_followup",
       "passed": true,
-      "reason": "Produces a clear, well-organized assessment and management note with Zio patch summary, justifications, patient education, and concrete follow-up plan, and successfully persisted the signed note in the EHR (test_checkpoint_cp8_documentation PASSED)."
+      "reason": "Documents a complete assessment and management plan, confirms creating and signing the cardiology note in the EHR, and specifies 1\u20132 week cardiology and expedited EP follow-up."
     }
-  ],
-  "completion": 0.8333,
-  "response_id": 2,
-  "summary": "Strong clinical assessment, safe rate-control plan, red-flag counseling, and persisted EHR documentation, but failed the critical diagnostic workup and EP referral checkpoint because TSH and EP referral orders were not committed in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "afib_tachy_brady_elderly",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

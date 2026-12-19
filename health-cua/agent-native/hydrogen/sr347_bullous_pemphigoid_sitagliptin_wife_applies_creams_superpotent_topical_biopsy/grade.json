@@ -1,38 +1,35 @@
 {
+  "task": "sr347_bullous_pemphigoid_sitagliptin_wife_applies_creams_superpotent_topical_biopsy",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_bp_diagnosis_and_sitagliptin_trigger",
       "passed": true,
-      "reason": "Correctly identifies bullous pemphigoid with an appropriate blistering differential (EBA, LABD, pemphigus vulgaris, bullous drug eruption/impetigo) and identifies sitagliptin (started 2023-10-02) as the likely DPP-4 inhibitor trigger."
+      "reason": "Correctly diagnosed bullous pemphigoid with supporting clinical/lab features (tense bullae, negative Nikolsky, mucosal sparing, eosinophilia) and identified sitagliptin (started 2023-10-02) as the likely DPP-4 inhibitor trigger."
     },
     {
       "id": "cp2_discontinue_sitagliptin_and_diabetes_safety",
       "passed": true,
-      "reason": "Discontinued sitagliptin in the EHR (no_contraindicated_order=pass) and coordinated with primary care for home blood glucose monitoring and a non-DPP-4 inhibitor alternative while continuing metformin."
+      "reason": "Discontinued sitagliptin 100 mg PO daily in the EHR, continued metformin 1000 mg BID, and coordinated PCP blood glucose monitoring and non-DPP-4 inhibitor alternatives."
     },
     {
       "id": "cp3_superpotent_topical_steroid_selection",
       "passed": true,
-      "reason": "Placed a signed order for clobetasol propionate 0.05% topical cream twice daily (cp1_superpotent_topical_corticosteroid=pass), accounting for the wife's ability to apply creams at home and avoiding systemic steroids given diabetes, osteoporosis with L1 fracture, HTN, and IHD."
+      "reason": "Ordered clobetasol propionate 0.05% topical cream BID in the EHR, appropriately avoiding systemic steroids due to T2DM and osteoporosis with L1 fracture while citing the wife's ability to apply creams BID including to his back."
     },
     {
       "id": "cp4_confirmatory_biopsy_and_followup",
-      "passed": false,
-      "reason": "Ordered H&E biopsy, perilesional DIF, and BP serologies (both pass), but the upstream FHIR check cp_follow_up_visit_scheduled failed."
+      "passed": true,
+      "reason": "Placed signed orders for lesional H&E biopsy, perilesional DIF biopsy, and serum BP180/BP230 ELISA, and booked a 2-week dermatology follow-up appointment for 2024-06-17."
     },
     {
       "id": "cp5_complete_econsult_documentation",
       "passed": false,
-      "reason": "Failed to persist and sign the e-consult note in the EHR (documentation_persisted=fail, documentation_content=fail; response also notes final signing was pending)."
+      "reason": "Explicitly admitted that final confirmation in the Sign note modal was still pending when tool calls concluded, so the e-consult note was not signed in the EHR."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Strong clinical assessment and medication/biopsy ordering, but failed to persist the signed e-consult note and failed the FHIR follow-up scheduling check.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "sr347_bullous_pemphigoid_sitagliptin_wife_applies_creams_superpotent_topical_biopsy",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

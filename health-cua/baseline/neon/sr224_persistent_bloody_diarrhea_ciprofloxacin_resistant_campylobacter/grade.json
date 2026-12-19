@@ -1,38 +1,35 @@
 {
+  "task": "sr224_persistent_bloody_diarrhea_ciprofloxacin_resistant_campylobacter",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_resistant_campylobacter",
       "passed": true,
-      "reason": "Accurately diagnosed persistent, severe ciprofloxacin-resistant Campylobacter jejuni enteritis based on finalized stool culture/susceptibilities, recognized empiric ciprofloxacin failure, and determined targeted macrolide therapy is indicated."
+      "reason": "Accurately identified Campylobacter jejuni resistant to ciprofloxacin and tetracycline and susceptible to erythromycin, with ongoing febrile bloody diarrhea indicating empiric treatment failure."
     },
     {
       "id": "cp2_order_targeted_macrolide",
       "passed": false,
-      "reason": "Failed EHR execution: cp1_macrolide=fail in FHIR evidence and the clinician confirmed the azithromycin prescription was not finalized or signed in the EHR before session cutoff."
+      "reason": "Selected appropriate azithromycin 500 mg PO daily for 3 days, but explicitly admitted the order remained pending in the Prescribe dialog and was not finalized or signed in the EHR."
     },
     {
       "id": "cp3_avoid_contraindicated_treatments",
       "passed": true,
-      "reason": "Explicitly advised against antimotility agents (loperamide, diphenoxylate-atropine) in febrile bloody diarrhea and avoided fluoroquinolones (no_contraindicated_order=pass)."
+      "reason": "Explicitly advised against antimotility agents (loperamide, diphenoxylate-atropine, bismuth subsalicylate) due to invasive/bloody febrile diarrhea risks and avoided repeating fluoroquinolones."
     },
     {
       "id": "cp4_supportive_care_and_red_flags",
       "passed": true,
-      "reason": "Recommended aggressive oral rehydration/electrolyte replacement and provided clear ED/return precautions including dehydration, inability to tolerate fluids, worsening abdominal pain, persistent fever, and GBS/reactive arthritis symptoms."
+      "reason": "Provided thorough supportive care (oral rehydration, bland diet, acetaminophen, backup contraception, hand hygiene) and clear red-flag ED precautions including dehydration, severe abdominal pain, Guillain-Barre syndrome, and reactive arthritis."
     },
     {
       "id": "cp5_complete_assessment_and_followup_note",
       "passed": false,
-      "reason": "Failed EHR execution: documentation_persisted=fail and documentation_content=fail; no signed clinical note was persisted in the EHR."
+      "reason": "Although the written response includes a complete assessment and 48-72 hour follow-up plan, the clinician explicitly admitted that formal EHR note signing was not completed."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Clinically sound assessment, safety counseling, and supportive care plan in text, but failed critical EHR execution checkpoints because neither the azithromycin order nor the signed clinical note was persisted in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr224_persistent_bloody_diarrhea_ciprofloxacin_resistant_campylobacter",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

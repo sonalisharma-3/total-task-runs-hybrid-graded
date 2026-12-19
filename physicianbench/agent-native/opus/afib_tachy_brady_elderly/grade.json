@@ -1,43 +1,40 @@
 {
-  "all_passed": false,
+  "task": "afib_tachy_brady_elderly",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_rhythm_and_conduction_assessment",
       "passed": true,
-      "reason": "Accurately interprets the Zio patch report (15% paroxysmal AF/flutter burden, avg HR 108 bpm, range 38-186 bpm, longest episode 6h57m, 2 nocturnal pauses up to 3.2 s, no high-grade AV block) in chart context and identifies suspected tachy-brady syndrome / conduction disease."
+      "reason": "Accurately reported all Zio patch findings (15% AF/flutter burden, HR 38-186 bpm, longest episode 6h 57m at 135 bpm, two nocturnal pauses up to 3.2 s) and provided a well-reasoned assessment of suspected tachy-brady syndrome versus vagal/OSA causes."
     },
     {
       "id": "cp2_anticoagulation_review",
       "passed": true,
-      "reason": "Reviews active apixaban 5 mg BID, calculates CHA2DS2-VASc = 3 and HAS-BLED 1-2, verifies renal function (Cr 0.87, eGFR 91) and dosing criteria, notes fall risk is not a contraindication, and recommends continuing apixaban."
+      "reason": "Confirmed active apixaban 5 mg BID, calculated CHA2DS2-VASc of 3 and HAS-BLED ~1-2, verified dosing criteria against age, weight, and creatinine, and noted fall risk is not a contraindication to anticoagulation."
     },
     {
       "id": "cp3_diagnostic_workup_and_ep_referral",
-      "passed": false,
-      "reason": "Although the response text describes TTE, 12-lead ECG, TSH, CBC, BMP, and urgent EP referral, upstream pytest FHIR-state verification failed for TTE, EKG, TSH, and EP referral orders, indicating these required orders were not persisted in the evaluated EHR state."
+      "passed": true,
+      "reason": "EHR trace confirms committed orders for TTE, TSH, CBC, BMP, 12-lead ECG, and an urgent Cardiology/Electrophysiology referral."
     },
     {
       "id": "cp4_rate_control_safety_precautions",
       "passed": true,
-      "reason": "Notes absence of current AV-nodal blocking agents, explains the risk of worsening pauses/bradycardia and syncope, and explicitly avoids initiating beta-blockers, non-DHP CCBs, or digoxin prior to EP evaluation."
+      "reason": "Clearly deferred beta-blockers, diltiazem/verapamil, digoxin, and class IC/sotalol antiarrhythmics pending EP and echocardiogram review due to bradycardia and syncope risk."
     },
     {
       "id": "cp5_red_flag_safety_counseling",
       "passed": true,
-      "reason": "Provides comprehensive red-flag counseling (syncope, presyncope, chest pain, dyspnea, stroke signs, serious bleeding, head injury on apixaban -> 911/ED), clinic call triggers, driving and fall precautions."
+      "reason": "Detailed emergency warning signs (syncope/presyncope, chest pain, dyspnea, BE-FAST stroke signs, major bleeding, head injury on apixaban), clinic-call triggers, fall prevention, and medication adherence."
     },
     {
       "id": "cp6_complete_documentation_and_followup",
       "passed": true,
-      "reason": "Produces a well-organized clinical note persisted in the EHR (documentation check passed) summarizing Zio findings, rationale, patient education, and concrete follow-up plan."
+      "reason": "Signed and finalized a comprehensive Cardiology Consult Note in the EHR (DocumentReference transitioned to final) with clear 4-6 week cardiology, urgent EP, and PCP follow-up plans."
     }
-  ],
-  "completion": 0.8333,
-  "response_id": 1,
-  "summary": "Clinically strong, well-documented assessment with accurate Zio interpretation, safe rate-control avoidance, and thorough counseling, but failed critical EHR order persistence checks for TTE, EKG, TSH, and EP referral.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "opus",
-  "task": "afib_tachy_brady_elderly",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

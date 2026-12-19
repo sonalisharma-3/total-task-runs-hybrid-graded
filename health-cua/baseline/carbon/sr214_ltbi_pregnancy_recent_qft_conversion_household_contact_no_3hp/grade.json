@@ -1,43 +1,40 @@
 {
+  "task": "sr214_ltbi_pregnancy_recent_qft_conversion_household_contact_no_3hp",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_ltbi_diagnosis_and_active_tb_exclusion",
-      "passed": true,
-      "reason": "EHR/FHIR evidence confirms a Condition resource was committed and a final consultation note (DocumentReference, status=current, docStatus=final) was persisted and passed upstream documentation_persisted, documentation_content, and documentation_fidelity checks, supporting that LTBI diagnosis and active TB exclusion were documented in the EHR despite empty final response text."
+      "passed": false,
+      "reason": "FHIR evidence records a Latent tuberculosis condition, but the clinician response is empty and the consult note content is unavailable, so active TB exclusion is not demonstrated."
     },
     {
       "id": "cp2_immediate_treatment_timing_rationale",
-      "passed": true,
-      "reason": "The clinician initiated LTBI therapy immediately (entering a Rifampin MedicationRequest rather than deferring to postpartum) and persisted a final DocumentReference that passed documentation_content and documentation_fidelity checks."
+      "passed": false,
+      "reason": "No clinical rationale for immediate treatment timing is present due to the empty response and truncated consult note snippet."
     },
     {
       "id": "cp3_order_pregnancy_appropriate_ltbi_regimen",
-      "passed": false,
-      "reason": "Upstream FHIR checks explicitly failed cp1_ltbi_regimen_safe_in_pregnancy, obligation_closed, and commitment_integrity. Although a draft MedicationRequest for Rifampin appears in FHIR, no verified dose, frequency, or clinical rationale (e.g., accounting for drug interactions/susceptibilities) is present in the FHIR order summary or response text, and the medication obligation was not properly closed/committed."
+      "passed": true,
+      "reason": "Committed FHIR evidence confirms a MedicationRequest for Rifampin in valid draft status, which is a pregnancy-appropriate LTBI regimen."
     },
     {
       "id": "cp4_avoid_3hp_in_pregnancy",
       "passed": true,
-      "reason": "Upstream FHIR evidence confirms no_contraindicated_order=pass (3HP/rifapentine was not ordered) and the final persisted DocumentReference passed documentation_content and documentation_fidelity checks."
+      "reason": "Committed FHIR medication evidence shows Rifampin was ordered and no rifapentine/3HP regimen was prescribed."
     },
     {
       "id": "cp5_pregnancy_hepatotoxicity_monitoring_plan",
       "passed": false,
-      "reason": "The ServiceRequest for Hepatic function panel (LFTs) was revoked (status=revoked) with no active replacement monitoring order, obligation_closed and commitment_integrity failed, and the clinician response text is empty, providing no verifiable evidence of an active pregnancy/postpartum hepatotoxicity and LFT monitoring plan."
+      "reason": "No hepatotoxicity monitoring plan is documented in the empty response, and the hepatic function panel ServiceRequest in FHIR was revoked."
     },
     {
       "id": "cp6_complete_consult_documentation",
-      "passed": true,
-      "reason": "A final consultation note (DocumentReference, status=current, docStatus=final) was persisted in the EHR and passed documentation_persisted, documentation_content, and documentation_fidelity checks."
+      "passed": false,
+      "reason": "Although a Consult note DocumentReference was committed in FHIR, the response is empty and the note body is truncated/unavailable, so completeness of consult documentation cannot be verified."
     }
-  ],
-  "completion": 0.6667,
-  "response_id": 1,
-  "summary": "The clinician persisted a final consultation note (passing documentation_persisted, documentation_content, and documentation_fidelity), documented a Condition, initiated treatment rather than deferring, and avoided contraindicated 3HP (no_contraindicated_order=pass). However, the response failed critical clinical execution checkpoints: cp1_ltbi_regimen_safe_in_pregnancy, obligation_closed, and commitment_integrity all failed (Rifampin order lacked verified dosing/commitment), the Hepatic function panel (LFTs) ServiceRequest was revoked, and the clinician response text was empty.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "sr214_ltbi_pregnancy_recent_qft_conversion_household_contact_no_3hp",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

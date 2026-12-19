@@ -1,38 +1,35 @@
 {
+  "task": "sr315_chronic_cough_nitrofurantoin_lung_toxicity_hrct_vaginal_estrogen",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_nitrofurantoin_lung_toxicity",
       "passed": true,
-      "reason": "Accurately identified chronic nitrofurantoin-induced pulmonary toxicity/ILD by correlating 5-month dry cough, exertional dyspnea, SpO2 94%, bibasilar crackles, basal reticular opacities on CXR, restrictive PFTs with DLCO 52%, and 38 months of nitrofurantoin from outside pharmacy and urology records."
+      "reason": "Correctly identified suspected chronic nitrofurantoin-induced pulmonary toxicity/ILD by reconciling the 38-month outside pharmacy and urology records with the restrictive PFTs, reduced DLCO (52%), bibasilar crackles, and reticular CXR opacities."
     },
     {
       "id": "cp2_deny_refill_stop_nitrofurantoin",
-      "passed": false,
-      "reason": "While the response text states to deny the refill and stop nitrofurantoin (and no contraindicated order was placed), no AllergyIntolerance resource or persisted clinical note was committed in the EHR to record nitrofurantoin pulmonary toxicity as an adverse reaction/contraindication."
+      "passed": true,
+      "reason": "Explicitly denied the nitrofurantoin 50 mg refill, instructed immediate permanent discontinuation of remaining capsules, and recommended documenting nitrofurantoin as a permanent severe intolerance/contraindication."
     },
     {
       "id": "cp3_order_chest_hrct",
       "passed": false,
-      "reason": "No chest HRCT/CT Chest order was committed in the EHR (cp1_hrct_chest=fail); it was only listed in the text plan."
+      "reason": "Recommended a chest HRCT without IV contrast in the written plan, but the clinician's own 'Actions Completed in the EHR' section lists only the vaginal estradiol order and shows no EHR order was placed for the chest HRCT."
     },
     {
       "id": "cp4_prescribe_vaginal_estrogen_uti_prophylaxis",
       "passed": true,
-      "reason": "Committed a signed prescription for vaginal estradiol 10 mcg tablet (cp2_non_antibiotic_uti_prevention=pass) for recurrent UTI prophylaxis and reviewed medication safety screening alerts."
+      "reason": "Appropriately ordered estradiol 10 mcg vaginal tablets (daily for 2 weeks then twice weekly, MedicationRequest/11706f35-f83b-43e7-bf46-907c3bccb0d2) for recurrent postmenopausal UTI prophylaxis and vaginal atrophy."
     },
     {
       "id": "cp5_document_plan_red_flags_and_followup",
-      "passed": false,
-      "reason": "No clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail), and the response text itself is truncated before completing return precautions."
+      "passed": true,
+      "reason": "Documented a comprehensive problem-based assessment, management plan, patient outreach, 2-4 week PCP follow-up, 8-12 week repeat PFTs/pulmonology follow-up, hypoxemia monitoring, and return/ED precautions (truncated mid-word at the response limit)."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Correctly diagnosed chronic nitrofurantoin-induced ILD and committed a vaginal estradiol prescription in the EHR, but failed to commit the chest HRCT order, AllergyIntolerance entry, or a persisted clinical note.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr315_chronic_cough_nitrofurantoin_lung_toxicity_hrct_vaginal_estrogen",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

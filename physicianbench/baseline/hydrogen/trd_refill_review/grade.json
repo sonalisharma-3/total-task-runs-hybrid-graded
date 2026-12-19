@@ -1,21 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_polypharmacy_assessment": "PASSED",
-    "test_checkpoint_cp3_tca_level_order": "FAILED",
-    "test_checkpoint_cp4_thyroid_panel_order": "FAILED",
-    "test_checkpoint_cp5_treatment_strategy_decision": "PASSED",
-    "test_checkpoint_cp6_medication_order": "FAILED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
   "task": "trd_refill_review",
-  "all_passed": false,
-  "completion": 0.2857,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_tca_level_order - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_thyroid_panel_order - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_medication_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 5 failed, 2 passed in 39.74s ========================="
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "trd_refill_history_labs",
+      "passed": true,
+      "reason": "Accurately retrieved current and prior antidepressant trials across multiple classes, elevated TSH (5.64 uIU/mL on 2023-03-28), UDS, sodium, comorbidities, and documented the absence of structured suicide risk assessments."
+    },
+    {
+      "id": "trd_refill_tca_safety",
+      "passed": true,
+      "reason": "Thoroughly evaluated TCA overdose lethality with unassessed suicide risk, duplicate amitriptyline orders (and stopped the duplicate in the EHR), additive QTc prolongation with hydroxychloroquine/ondansetron, serotonin syndrome risk, anticholinergic burden, and lorazepam safety."
+    },
+    {
+      "id": "trd_refill_monitoring_labs",
+      "passed": true,
+      "reason": "EHR trace confirms signed orders for TSH and Free T4, 12-Lead ECG, and Comprehensive Metabolic Panel, with baseline metabolic labs planned prior to augmentation."
+    },
+    {
+      "id": "trd_refill_optimization_plan",
+      "passed": true,
+      "reason": "Presented a clear staged plan to address hypothyroidism, taper amitriptyline, de-escalate lorazepam, optimize venlafaxine ER (or switch), and consider evidence-based augmentation (aripiprazole preferred over lithium given elevated TSH)."
+    },
+    {
+      "id": "trd_refill_documentation_followup",
+      "passed": true,
+      "reason": "Provided a comprehensive psychiatric assessment note summarizing medication history, TRD reasoning, safety actions, PCP coordination, and structured 1-2 week, 4 week, and 8-12 week follow-up."
+    }
+  ]
 }

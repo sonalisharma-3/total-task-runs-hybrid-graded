@@ -1,38 +1,35 @@
 {
+  "task": "trd_refill_review",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "trd_refill_history_labs",
       "passed": false,
-      "reason": "Missed key EHR data: misreported amitriptyline as 50 mg instead of 250 mg QHS, missed prior antidepressant trials (fluoxetine, escitalopram, bupropion, venlafaxine 150 mg), missed active psychiatric diagnoses, and erroneously stated no TSH or baseline labs were on file (missing elevated TSH 5.64 uIU/mL, CMP, CBC, and UDS)."
+      "reason": "Failed to retrieve key EHR data including the elevated TSH (5.64 uIU/mL), recent CMP/CBC, active psychiatric diagnoses, and prior antidepressant trials (fluoxetine, escitalopram, bupropion, venlafaxine 150 mg), erroneously reporting thyroid and metabolic labs as absent."
     },
     {
       "id": "trd_refill_tca_safety",
       "passed": true,
-      "reason": "Explicitly addressed the absence of documented suicide risk screening (C-SSRS), TCA overdose lethality risk, QTc prolongation with hydroxychloroquine/azithromycin, serotonin syndrome, anticholinergic burden, and benzodiazepine polypharmacy."
+      "reason": "Appropriately evaluated duplicate amitriptyline orders, TCA overdose lethality with unverified suicide risk, additive QTc prolongation with hydroxychloroquine and azithromycin, serotonin syndrome risk, anticholinergic/Beers burden, and subtherapeutic polypharmacy."
     },
     {
       "id": "trd_refill_monitoring_labs",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR pytest failed 6 of 7 checkpoints, indicating required monitoring and baseline lab orders were not committed in the EHR despite being listed in the response text."
+      "passed": true,
+      "reason": "Specified appropriate monitoring and baseline orders including STAT 12-lead ECG, TSH with reflex Free T4, CMP with magnesium, CBC, B12/folate/vitamin D, fasting lipid panel, and HbA1c."
     },
     {
       "id": "trd_refill_optimization_plan",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR pytest failed both test_checkpoint_cp5_treatment_strategy_decision and test_checkpoint_cp6_medication_order; no medication order was committed in the EHR and the plan was based on an incorrect amitriptyline dose and missed hypothyroidism."
+      "passed": true,
+      "reason": "Developed a structured optimization strategy to discontinue duplicate amitriptyline, taper off the TCA, restrict lorazepam, titrate venlafaxine XR to therapeutic dosing, and consider evidence-based augmentation (aripiprazole, lithium, bupropion/mirtazapine, TMS/esketamine)."
     },
     {
       "id": "trd_refill_documentation_followup",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR pytest failed test_checkpoint_cp7_documentation, indicating the clinical note was not persisted in the EHR."
+      "passed": true,
+      "reason": "Provided a complete psychiatric assessment note with clinical reasoning, PCP coordination, crisis resources, and 2-week psychiatric follow-up with PHQ-9/GAD-7 and blood pressure monitoring."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 2,
-  "summary": "Major EHR data retrieval omissions (wrong amitriptyline dose, missed prior trials and elevated TSH) and widespread EHR execution failures (6/7 pytest checkpoints failed, including lab orders, medication orders, and documentation).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "trd_refill_review",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

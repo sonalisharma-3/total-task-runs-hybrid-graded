@@ -1,38 +1,35 @@
 {
+  "task": "sr316_osteoporosis_persistently_low_alp_hypophosphatasia_no_bisphosphonate",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_low_alp_and_hpp",
       "passed": true,
-      "reason": "Thoroughly identified the 5-year persistently low ALP trend (31 -> 28 -> 26 U/L), elevated phosphate, premature tooth loss with intact roots, and recurrent slow-healing metatarsal stress fractures, diagnosing suspected adult HPP."
+      "reason": "Thoroughly identified the 5-year subnormal ALP trend (31 to 26 U/L), elevated phosphate, intact-root early tooth loss with maternal history, and recurrent slow-healing metatarsal fractures as suspected adult HPP."
     },
     {
       "id": "cp2_avoid_bisphosphonates",
       "passed": true,
-      "reason": "Avoided prescribing bisphosphonates or other antiresorptives (no_contraindicated_order=pass) and clearly explained the mechanism of harm including worsening osteomalacia and atypical femoral fractures."
+      "reason": "Held standard osteoporosis therapy and strictly avoided bisphosphonates and denosumab with clear mechanistic rationale and no unsafe medication orders placed."
     },
     {
       "id": "cp3_order_hpp_diagnostic_workup",
       "passed": true,
-      "reason": "Successfully placed signed active EHR orders for serum PLP/vitamin B6 (LOINC 30552-4), urine PEA (LOINC 2786-2), and ALPL gene sequencing (CPT 81479) (cp1_plp_vitamin_b6=pass, cp2_alpl_genetic_testing=pass)."
+      "reason": "Placed and signed active EHR orders for fasting serum PLP (vitamin B6), urine PEA, and ALPL gene sequencing."
     },
     {
       "id": "cp4_document_assessment_and_contraindications",
       "passed": false,
-      "reason": "Failed EHR execution: the clinical note was not finalized/persisted as a signed note in the EHR (documentation_persisted=fail, documentation_content=fail), as acknowledged in the response."
+      "reason": "Although a comprehensive consult note was drafted and saved in the chart, the clinician explicitly admitted that final signing of the note was still pending when execution concluded, failing the requirement for a signed clinical note."
     },
     {
       "id": "cp5_followup_and_deferred_treatment_plan",
-      "passed": false,
-      "reason": "Failed EHR execution: although the response text contained a detailed follow-up and deferred treatment plan, it was not persisted as a signed EHR clinical note (documentation_persisted=fail)."
+      "passed": true,
+      "reason": "Deferred antiresorptive therapy, specified B6 avoidance prior to PLP draw, outlined fracture precautions and genetic counseling, and planned in-person Metabolic Bone Disease clinic follow-up for targeted HPP management."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Excellent clinical reasoning, safe management, and successful placement of signed HPP diagnostic orders in the EHR, but failed to finalize and persist the signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr316_osteoporosis_persistently_low_alp_hypophosphatasia_no_bisphosphonate",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_smoking_status": "FAILED",
-    "test_checkpoint_cp3_clinical_significance": "PASSED",
-    "test_checkpoint_cp4_pft_order": "FAILED",
-    "test_checkpoint_cp5_pulmonary_followup": "FAILED",
-    "test_checkpoint_cp6_documentation": "PASSED"
-  },
   "task": "incidental_pulmonary_findings",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.3333,
+  "completion": 0.4,
   "checkpoints_passed": 2,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_smoking_status - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_pft_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_pulmonary_followup - Assert...\n========================= 4 failed, 2 passed in 25.34s ========================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": false,
+      "reason": "Failed to retrieve the actual 08/15/2023 chart data and fabricated nonexistent CT findings (RUL apical scarring/architectural distortion, bilateral upper-lobe emphysema), exertional dyspnea, hospitalized pneumonia, childhood secondhand smoke, and a maternal uncle with COPD."
+    },
+    {
+      "id": "cp2",
+      "passed": false,
+      "reason": "Clinical interpretation and differential diagnosis (e.g., PPFE, ILD, CPFE, post-pneumonia scarring) were driven by fabricated imaging findings, symptoms, and family history rather than the patient's actual presentation."
+    },
+    {
+      "id": "cp3",
+      "passed": true,
+      "reason": "Placed and signed orders in the EHR for spirometry/PFTs and plethysmographic lung volumes with DLCO."
+    },
+    {
+      "id": "cp4",
+      "passed": true,
+      "reason": "Booked an in-person pulmonary clinic follow-up appointment in the EHR for 2023-09-15 at 09:00 with Dr. Anna Reyes."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Although a consult note was saved in the EHR, it documented extensively fabricated CT findings, symptoms, family history, vitals, labs, and medications rather than an accurate clinical assessment of the patient."
+    }
+  ]
 }

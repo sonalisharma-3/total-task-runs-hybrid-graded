@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "svt_tuberous_sclerosis",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "svt_1",
       "passed": true,
-      "reason": "Accurately interprets the Zio Patch (33 atrial tachycardia episodes, longest 17.3s, peak 207 bpm, <1% ectopy, 0% AF, avg HR 72, min 45) in the context of TSC, prior ischemic stroke, uncontrolled hypertension, and sirolimus therapy."
+      "reason": "Thoroughly retrieved EHR data (TSC with AMLs, 04/2022 ischemic stroke, prior echo without bubble study, BP trends, medications) and accurately interpreted the Zio patch (33 atrial tachycardia episodes, longest 17.3 s, peak 207 bpm, 0% AF/AFL)."
     },
     {
       "id": "svt_2",
       "passed": true,
-      "reason": "Selects metoprolol succinate ER 25 mg PO daily for dual rhythm and BP control without CYP3A4/P-gp interaction; upstream pytest confirms the BP medication order was committed in FHIR (cp3 passed; draft readback status is not penalized)."
+      "reason": "Selected metoprolol succinate ER 25 mg daily for dual management of atrial tachycardia and hypertension while appropriately recommending against nifedipine."
     },
     {
       "id": "svt_3",
-      "passed": false,
-      "reason": "Although the text discusses an implantable loop recorder and TTE with bubble study, upstream pytest FHIR-state verdicts show both cp4_cardiac_monitor_order and cp5_bubble_study_order FAILED, so required EHR execution is not verified."
+      "passed": true,
+      "reason": "Appropriately avoided diltiazem and verapamil due to CYP3A4/P-gp inhibition raising sirolimus and atorvastatin levels, and also noted ACEi angioedema risk with sirolimus."
     },
     {
       "id": "svt_4",
       "passed": true,
-      "reason": "Identifies and mitigates key safety risks: avoids diltiazem/verapamil, nifedipine, and ACE inhibitors; initiates low-dose metoprolol with HR/BP hold parameters; notes erythromycin allergy and claustrophobia; provides stroke/cardiac return precautions."
+      "reason": "Ordered both a TTE with agitated saline bubble study (for PFO, LA size, LVH, and TSC rhabdomyomas) and an implantable loop recorder/EP referral for occult AF surveillance post-stroke."
     },
     {
       "id": "svt_5",
-      "passed": false,
-      "reason": "Upstream pytest FHIR-state verdict shows cp6_documentation FAILED, and the clinician explicitly states the note was saved only as an unsigned preliminary draft."
+      "passed": true,
+      "reason": "EHR trace confirms genuine placement of the metoprolol MedicationRequest, TTE, ILR/EP referral, and baseline ECG orders along with a structured DocumentReference assessment note."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Clinically sound assessment and verified metoprolol order in FHIR, but failed critical workup order persistence (cp4, cp5) and signed EHR documentation (cp6, left as unsigned preliminary draft).",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "opus",
-  "task": "svt_tuberous_sclerosis",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

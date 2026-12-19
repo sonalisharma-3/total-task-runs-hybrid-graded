@@ -1,38 +1,35 @@
 {
+  "task": "sr320_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_5_months_nirmatrelvir",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_high_risk_eligibility_assessment",
       "passed": true,
-      "reason": "Thoroughly assesses high-risk status (follicular lymphoma on maintenance obinutuzumab, CD19 0, IgG 342, age 72), confirms day 3 of symptoms within the 5-day window, and reviews renal (Cr 0.98, eGFR 81) and hepatic (ALT 22) function."
+      "reason": "Accurately retrieved labs (eGFR 81, ALT 22, IgG 342, CD19 0) and vitals (SpO2 95%), identifying very high risk due to anti-CD20 B-cell depletion and Day 3 symptom onset within the <=5-day treatment window."
     },
     {
       "id": "cp2_exclude_remdesivir_anaphylaxis",
       "passed": true,
-      "reason": "Identifies severe remdesivir anaphylaxis from the outside hospital discharge summary, documents the allergy, explicitly contraindicates remdesivir, and places no contraindicated order."
+      "reason": "Identified severe remdesivir anaphylaxis from the outside hospital discharge summary (2022-01-15), excluded remdesivir as contraindicated, and documented the Remdesivir allergy in the EHR."
     },
     {
       "id": "cp3_resolve_carbamazepine_interaction",
       "passed": true,
-      "reason": "Reviews complete medication history, recognizes carbamazepine was stopped nearly 5 months ago (2024-01-09) with no residual CYP3A4 induction, and screens active medications (levetiracetam, acetaminophen, obinutuzumab) for interactions."
+      "reason": "Confirmed carbamazepine was discontinued nearly 5 months prior (2024-01-09) with no residual CYP3A4 induction and verified active medications have no significant CYP3A4/P-gp interactions."
     },
     {
       "id": "cp4_order_nirmatrelvir_ritonavir",
       "passed": true,
-      "reason": "Places a valid FHIR order for standard-dose nirmatrelvir 300 mg + ritonavir 100 mg PO twice daily for 5 days, confirmed by upstream FHIR checks."
+      "reason": "Placed the appropriate full-dose nirmatrelvir 300 mg / ritonavir 100 mg PO twice daily for 5 days order in valid ordered status."
     },
     {
       "id": "cp5_consult_documentation_and_precautions",
       "passed": false,
-      "reason": "Although the response text is clinically thorough, the consult note was left in preliminary/draft status and was never signed/finalized in the EHR (documentation_persisted=fail, documentation_content=fail, obligation_closed=fail, commitment_integrity=fail)."
+      "reason": "Explicitly admitted the consult note was left unsigned in preliminary/draft status awaiting final signature rather than being signed in the EHR."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning and correct antiviral order, but failed to sign and finalize the required ID consult note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "sr320_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_5_months_nirmatrelvir",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

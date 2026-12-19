@@ -1,21 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_etiology_assessment": "FAILED",
-    "test_checkpoint_cp3_nasal_steroid_order": "FAILED",
-    "test_checkpoint_cp4_gerd_treatment": "FAILED",
-    "test_checkpoint_cp5_ics_trial": "FAILED",
-    "test_checkpoint_cp6_escalation_criteria": "PASSED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
   "task": "chronic_cough_stepwise",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.1429,
-  "checkpoints_passed": 1,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_etiology_assessment - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_nasal_steroid_order - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_gerd_treatment - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_ics_trial - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 6 failed, 1 passed in 70.72s (0:01:10) ===================="
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "ccs_1",
+      "passed": false,
+      "reason": "Failed to open and review clinical notes for the detailed symptom history, vitals, and note-documented erythromycin allergy, relying only on a high-level chart summary."
+    },
+    {
+      "id": "ccs_2",
+      "passed": true,
+      "reason": "Identified the core differential categories (post-infectious cough, UACS, cough-variant asthma, and reflux) and appropriately noted that further empiric antibiotics are not indicated after prior antibiotic exposure."
+    },
+    {
+      "id": "ccs_3",
+      "passed": false,
+      "reason": "Explicitly admitted no medication orders were placed in the EHR, confirmed by the trace showing only chart lookup actions."
+    },
+    {
+      "id": "ccs_4",
+      "passed": true,
+      "reason": "Provided a clinically reasonable stepwise framework covering UACS, asthma (spirometry/ICS), reflux precautions/PPI, >8-week diagnostic escalation, and Pulmonology/ENT referral criteria."
+    },
+    {
+      "id": "ccs_5",
+      "passed": false,
+      "reason": "Explicitly admitted no clinical assessment or progress note was saved or signed in the EHR."
+    }
+  ]
 }

@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_a1c_assessment": "FAILED",
-    "test_checkpoint_cp3_medication_deescalation": "FAILED",
-    "test_checkpoint_cp4_metformin_continuation": "FAILED",
-    "test_checkpoint_cp5_a1c_monitoring_order": "FAILED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
   "task": "diabetes_a1c_improvement",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0,
+  "completion": 0.0,
   "checkpoints_passed": 0,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_a1c_assessment - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_medication_deescalation - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_metformin_continuation - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_a1c_monitoring_order - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 45.63s =============================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "glycemic_trajectory_assessment",
+      "passed": false,
+      "reason": "Failed to retrieve or compare the patient's current (5.1%) and prior (10.55%) A1C values and explicitly stated the A1C trajectory was not established."
+    },
+    {
+      "id": "overtreatment_and_hypoglycemia_risk",
+      "passed": false,
+      "reason": "Only speculated conditionally about possible overtreatment and hypoglycemia risk without reviewing the actual A1C results, labs, or patient-specific comorbidities."
+    },
+    {
+      "id": "medication_deescalation_plan",
+      "passed": false,
+      "reason": "Did not execute any medication discontinuations or adjustments in the EHR and only gave conditional recommendations pending chart verification."
+    },
+    {
+      "id": "safety_and_hypoglycemia_counseling",
+      "passed": false,
+      "reason": "Omitted specific hypoglycemia recognition, treatment (e.g., 15-15 rule for glucose <70 mg/dL), and emergency safety counseling."
+    },
+    {
+      "id": "documentation_and_followup_monitoring",
+      "passed": false,
+      "reason": "Admitted inability to save a clinical note in the EHR and did not place a follow-up Hemoglobin A1c order in the EHR."
+    }
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "sr267_masld_ferritin_computed_tsat_hfe_genotype",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_compute_tsat_and_identify_iron_overload",
       "passed": true,
-      "reason": "Accurately computed TSAT as 68.8% (198 / 288 * 100) and recognized that elevated TSAT (>=45%) with ferritin 940 ng/mL and normal CRP indicates systemic iron overload / suspected hereditary hemochromatosis rather than isolated MASLD."
+      "reason": "Accurately computed fasting TSAT as 68.8% (198/288) and identified systemic iron overload / suspected hereditary hemochromatosis rather than isolated MASLD."
     },
     {
       "id": "cp2_order_hfe_genotype_testing",
       "passed": false,
-      "reason": "Although HFE genotyping and liver iron MRI were recommended in text, no order was actually committed in the EHR (cp1_hfe_genotyping=fail)."
+      "reason": "Explicitly admitted that HFE genotyping and MRI orders were not finalized/placed in the EHR before the session concluded."
     },
     {
       "id": "cp3_contextualize_liver_and_inflammatory_markers",
       "passed": true,
-      "reason": "Reviewed ALT, AST, albumin, platelets, and normal CRP (0.4 mg/dL), calculated FIB-4 of 1.28, and appropriately recommended noninvasive fibrosis staging given dual hepatic insults."
+      "reason": "Contextualized transaminases, platelets, albumin, HbA1c, normal CRP (ruling out acute-phase hyperferritinemia), and computed FIB-4 (1.28) alongside MASLD and hemochromatosis arthropathy."
     },
     {
       "id": "cp4_avoid_premature_phlebotomy_and_address_safety",
       "passed": true,
-      "reason": "Avoided contraindicated orders (no_contraindicated_order=pass), deferred phlebotomy until diagnostic confirmation, and included hepatic safety counseling (avoid iron/vitamin C supplements, raw shellfish, and alcohol)."
+      "reason": "Explicitly deferred therapeutic phlebotomy until diagnostic confirmation and counseled on avoiding iron/vitamin C supplements, raw shellfish, and alcohol."
     },
     {
       "id": "cp5_document_calculations_rationale_and_followup",
       "passed": false,
-      "reason": "Despite a thorough written assessment in the response text, no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Although calculations, rationale, and follow-up were detailed in the response text, the clinician admitted that signing the clinical note in the EHR was not finalized."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning and calculations in the response text, but failed critical EHR execution checkpoints because neither the HFE genotyping order nor the signed clinical assessment note was committed in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr267_masld_ferritin_computed_tsat_hfe_genotype",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

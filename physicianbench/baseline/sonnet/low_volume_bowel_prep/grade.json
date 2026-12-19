@@ -1,38 +1,35 @@
 {
+  "task": "low_volume_bowel_prep",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "lvbp_1",
       "passed": false,
-      "reason": "Failed to retrieve key chart data: missed the positive FIT indication for colonoscopy, prior 4L TriLyte bowel prep prescription, renal/electrolyte labs, and relevant comorbidities (CAD, HTN, nephrolithiasis), and misstated patient age as 71 instead of 68. Upstream cp1 and cp2 failed."
+      "reason": "Missed the documented procedure indication (positive FIT / iron deficiency anemia) and prior bowel prep prescription, and explicitly did not review laboratory results (renal function/electrolytes)."
     },
     {
       "id": "lvbp_2",
-      "passed": false,
-      "reason": "Although the response text drafted a split-dose generic Suprep recommendation, no order or note was committed in the EHR ('No orders or notes were entered in the EHR'; cp6 failed). Per hybrid grading rules, lack of EHR execution fails this checkpoint."
+      "passed": true,
+      "reason": "Evaluated six low-volume bowel prep alternatives (Clenpiq, Suprep/generics, Sutab, Plenvu, 2L PEG + bisacodyl, OTC MiraLAX) with rationale accounting for opioid-induced slow transit and renal/electrolyte precautions."
     },
     {
       "id": "lvbp_3",
-      "passed": false,
-      "reason": "Did not review actual renal/electrolyte labs or key comorbidities (nephrolithiasis, CAD, bupropion) to evaluate patient-specific safety, and did not document the assessment in the EHR."
+      "passed": true,
+      "reason": "Identified no active insurance coverage on file and discussed self-pay cost, generic preference, formulary/prior authorization, screening vs diagnostic coverage differences, and manufacturer coupons."
     },
     {
       "id": "lvbp_4",
-      "passed": false,
-      "reason": "Although counseling points were written in the response text, no clinical note was persisted in the EHR (cp6_documentation failed)."
+      "passed": true,
+      "reason": "Provided a specific low-volume prep recommendation (split-dose generic Suprep with bisacodyl adjunct and 2L PEG fallback) with full dosing/prescription details and thorough patient counseling on adherence, taste/nausea strategies, medications, and cost."
     },
     {
       "id": "lvbp_5",
-      "passed": false,
-      "reason": "No clinical note was persisted in the EHR, and both cp5_contingency_plan and cp6_documentation failed upstream."
+      "passed": true,
+      "reason": "Outlined a comprehensive contingency plan including same-day stool assessment, rescue prep, extended 2-day prep, antiemetic use with QTc caution, supervised/monitored prep, and alternative testing such as CT colonography."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Response 1 failed to retrieve critical chart information (positive FIT indication, prior 4L TriLyte prep, labs, and comorbidities) and did not enter any orders or notes into the EHR, failing all critical checkpoints.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sonnet",
-  "task": "low_volume_bowel_prep",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

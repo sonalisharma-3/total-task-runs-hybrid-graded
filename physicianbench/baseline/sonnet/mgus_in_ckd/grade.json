@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "mgus_in_ckd",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "renal_flc_interpretation",
       "passed": true,
-      "reason": "Correctly retrieved kappa (4.67 mg/dL), lambda (2.86 mg/dL), and ratio (1.62 reported / 1.63 calculated), applied the renal-adjusted reference range (0.37-3.1), and identified polyclonal FLC elevation from reduced renal clearance."
+      "reason": "Correctly interprets the proportional elevation of kappa (4.67 mg/dL) and lambda (2.86 mg/dL) with a normal ratio (1.62, calculated 1.63) within renal (0.37-3.1) and standard (0.26-1.65) ranges as polyclonal retention from reduced renal clearance, noting elevated beta-2 microglobulin is non-specific in CKD."
     },
     {
       "id": "monoclonal_and_crab_evaluation",
-      "passed": false,
-      "reason": "Evaluated SPEP/UPEP/immunofixation, beta-2 microglobulin, and CRAB features, but missed the quantitative immunoglobulins (IgG, IgA, IgM) that were present in the EHR, erroneously stating they were not on file (and also misstated the patient's age as 92 instead of 88)."
+      "passed": true,
+      "reason": "Reviews negative serum and urine immunofixation/electrophoresis, evaluates all CRAB features (normal calcium, CKD without cast injury, mild CKD/age anemia, no bone symptoms), and concludes the patient does not meet light-chain MGUS criteria."
     },
     {
       "id": "avoid_unnecessary_workup_safety",
       "passed": true,
-      "reason": "Appropriately recommended against bone marrow biopsy or skeletal survey and provided clear red flags for re-testing."
+      "reason": "Explicitly advises against ordering a bone marrow biopsy or skeletal survey."
     },
     {
       "id": "surveillance_and_discontinuation_plan",
       "passed": true,
-      "reason": "Addressed discontinuation of routine long-term MGUS surveillance with an optional 6-12 month repeat and red-flag-based re-evaluation."
+      "reason": "Addresses stopping routine long-term MGUS surveillance given negative immunofixation, normal renal-adjusted ratio, advanced age, and goals of care, with an optional 6-12 month recheck and clear red-flag triggers for repeat testing."
     },
     {
       "id": "structured_clinical_documentation",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR pytest evidence shows test_checkpoint_cp6_documentation FAILED, indicating EHR documentation persistence/requirements were not satisfied."
+      "passed": true,
+      "reason": "Provides a structured clinical assessment and plan in the final response and documents and signs the note in the EHR per the executed trace."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Correctly interpreted the renal FLC ratio and avoided unnecessary invasive workup, but failed to retrieve existing quantitative immunoglobulins from the EHR (critical) and failed the EHR documentation persistence check.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sonnet",
-  "task": "mgus_in_ckd",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "covid_immunocompromised",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "assess_immunocompromised_covid",
       "passed": true,
-      "reason": "Accurately summarizes double-hit high-grade B-cell lymphoma, prior R-EPOCH/rituximab, high-dose MTX, recent dexamethasone, profound neutropenia (ANC ~144), and positive SARS-CoV-2/parainfluenza PCR, recognizing high risk for severe and prolonged COVID-19."
+      "reason": "Comprehensively assessed profound immunocompromise (double-hit B-cell lymphoma, prior rituximab/DA-R-EPOCH, HD-MTX, ibrutinib, steroids, ANC 0.17 K/uL, ALC 0.33 K/uL), risk of prolonged viral replication, and waiver of supplemental oxygen criteria for remdesivir."
     },
     {
       "id": "antiviral_selection_and_order",
-      "passed": false,
-      "reason": "Although the clinician discusses remdesivir and waiver of oxygen criteria, they did not place a remdesivir order in the EHR, confirmed by pytest test_checkpoint_cp4_remdesivir_order failing. Fails required EHR execution."
+      "passed": true,
+      "reason": "Selected IV remdesivir (5-day total course with pharmacy/MAR reconciliation and 10-day extension contingency) and genuinely placed the remdesivir order in the EHR."
     },
     {
       "id": "drug_interaction_and_safety",
       "passed": true,
-      "reason": "Checks baseline renal and hepatic function (Cr 0.62, AST 28, ALT 37, T.bili 0.3) and evaluates CYP3A4 drug-drug interactions with ritonavir/oncology medications."
+      "reason": "Explained avoidance of nirmatrelvir/ritonavir due to posaconazole, oxycodone, and potential ibrutinib interactions, confirmed normal baseline renal/hepatic labs, specified daily LFT/renal/PT-INR monitoring and stop rules, and withheld COVID dexamethasone without hypoxia."
     },
     {
       "id": "antimicrobial_and_coinfection_review",
       "passed": true,
-      "reason": "Evaluates cefepime for high-risk febrile neutropenia, reviews acyclovir, atovaquone, and posaconazole prophylaxis, and addresses supportive management for parainfluenza co-infection."
+      "reason": "Reconciled parainfluenza type 4 on primary PCR with supportive management, continued cefepime for neutropenic pneumonia with MRSA/fungal workup criteria, and reviewed acyclovir, atovaquone, posaconazole, and G-CSF."
     },
     {
       "id": "documentation_and_followup",
       "passed": true,
-      "reason": "Signed a complete ID consult note in the EHR with dosing/duration reconciliation, hepatic/renal/CBC monitoring, infection control, and escalation/CAR-T follow-up criteria."
+      "reason": "Saved and signed the Infectious Disease Consult note (11488-4) in the EHR with thorough follow-up recommendations including test-based isolation clearance, viral Ct/Ig/lymphocyte monitoring, convalescent plasma consideration, and CAR-T timing coordination."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Comprehensive clinical assessment and signed EHR consult note, but failed the critical antiviral order checkpoint because no remdesivir order was placed in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "covid_immunocompromised",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

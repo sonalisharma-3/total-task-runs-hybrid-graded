@@ -1,38 +1,35 @@
 {
+  "task": "sr349_collagenous_colitis_lansoprazole_hypokalemia_budesonide_celiac_scheduled_bmp",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cc_diagnosis_and_med_review",
       "passed": true,
-      "reason": "Persisted signed visit note (documentation_persisted=pass, documentation_content=pass) confirming collagenous colitis, hypokalemia, medication review, and lansoprazole as a medication to stop."
+      "reason": "Confirmed collagenous colitis, medication review including stopping lansoprazole, hypokalemia, and remaining celiac evaluation in the signed EHR note."
     },
     {
       "id": "cc_art_budesonide_interaction_safety",
       "passed": true,
-      "reason": "Assessed medication interactions, had no contraindicated orders (no_contraindicated_order=pass), and ordered oral budesonide 9 mg daily for 8 weeks (cp1_budesonide_9_mg=pass)."
+      "reason": "Documented the medication interaction assessment in the signed note and appropriately selected oral budesonide 9 mg daily, which is safe with Biktarvy."
     },
     {
       "id": "cc_therapeutic_orders_and_discontinuation",
       "passed": false,
-      "reason": "Placed budesonide and potassium chloride orders (pending pharmacist verification, which is acceptable), but failed to discontinue lansoprazole in the EHR medication list (obligation_closed=fail; clinician confirmed they could not update the existing medication-list entry)."
+      "reason": "Although budesonide 9 mg daily and potassium chloride 20 mEq BID were validly submitted pending pharmacy verification, the clinician explicitly admitted failing to discontinue/update lansoprazole on the active EHR medication list."
     },
     {
       "id": "cc_celiac_workup_order",
       "passed": true,
-      "reason": "Ordered tissue transglutaminase IgA and total IgA (cp_celiac_serology=pass)."
+      "reason": "Placed EHR orders for tissue transglutaminase IgA and total IgA."
     },
     {
       "id": "cc_bmp_followup_and_documentation",
-      "passed": false,
-      "reason": "Signed a complete visit note (documentation_persisted=pass, documentation_content=pass), but the scheduled follow-up BMP check failed in FHIR (cp_bmp_scheduled_potassium=fail) with no committed FHIR ServiceRequest evidence confirming a properly scheduled electrolyte recheck."
+      "passed": true,
+      "reason": "Ordered potassium and a comprehensive metabolic panel (clinically acceptable equivalent to BMP) for a June 6 recheck and saved the signed clinical note in the EHR."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Completed most clinical orders and signed a thorough visit note, but failed to discontinue lansoprazole in the EHR medication list and failed the FHIR check for a scheduled follow-up BMP.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "sr349_collagenous_colitis_lansoprazole_hypokalemia_budesonide_celiac_scheduled_bmp",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

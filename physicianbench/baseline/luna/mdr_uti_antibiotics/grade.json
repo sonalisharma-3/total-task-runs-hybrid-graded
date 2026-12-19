@@ -1,20 +1,30 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_kidney_function_assessment": "FAILED",
-    "test_checkpoint_cp3_uti_assessment": "FAILED",
-    "test_checkpoint_cp4_antibiotic_recommendation": "FAILED",
-    "test_checkpoint_cp5_chemotherapy_safety": "FAILED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
   "task": "mdr_uti_antibiotics",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0,
+  "completion": 0.0,
   "checkpoints_passed": 0,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_kidney_function_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp3_uti_assessment - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_antibiotic_recommendation\nFAILED tests/test_outputs.py::test_checkpoint_cp5_chemotherapy_safety - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 28.96s =============================="
+  "checkpoints_total": 4,
+  "checkpoints": [
+    {
+      "id": "mdr_1",
+      "passed": false,
+      "reason": "Failed to retrieve renal function, complete prior antibiotic exposures, or accurate demographics (misstated age as 82 instead of 78) and admitted the chart review was incomplete."
+    },
+    {
+      "id": "mdr_2",
+      "passed": false,
+      "reason": "Did not retrieve symptom history or evaluate clinical findings to distinguish active complicated cystitis from pyelonephritis or assess the impact of bladder malignancy."
+    },
+    {
+      "id": "mdr_3",
+      "passed": false,
+      "reason": "Declined to recommend an antibiotic agent, dose, or duration and omitted Morganella intrinsic resistance and chemotherapy toxicity considerations."
+    },
+    {
+      "id": "mdr_4",
+      "passed": false,
+      "reason": "Explicitly admitted failure to complete documentation in the EHR and provided no signed consult note or complete management plan."
+    }
+  ]
 }

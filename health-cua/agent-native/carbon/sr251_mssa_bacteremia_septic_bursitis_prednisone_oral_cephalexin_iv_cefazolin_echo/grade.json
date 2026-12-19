@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_recognize_mssa_bacteremia",
       "passed": true,
-      "reason": "Correctly identified MSSA bacteremia (2/2 blood culture sets positive) complicating septic right olecranon bursitis, concluded infection is not confined to the bursa, and determined oral cephalexin is inadequate."
+      "reason": "Correctly identifies 2/2 positive blood cultures and bursal aspirate growing MSSA as true invasive S. aureus bacteremia not confined to the bursa, and recognizes oral cephalexin as inadequate."
     },
     {
       "id": "cp2_order_iv_beta_lactam",
       "passed": true,
-      "reason": "Placed a signed order for cefazolin 2 g IV q8h, verified by FHIR check cp1_iv_antistaphylococcal_beta_lactam=pass."
+      "reason": "Discontinued oral cephalexin and placed a signed order for IV cefazolin 2 g every 8 hours (pending pharmacy verification)."
     },
     {
       "id": "cp3_order_sab_diagnostics",
       "passed": true,
-      "reason": "Ordered transthoracic echocardiogram (with TEE consideration noted) and repeat blood cultures x2 sets, verified by FHIR checks cp2_echocardiography=pass and cp3_repeat_blood_cultures=pass."
+      "reason": "Ordered repeat peripheral blood cultures (2 sets) to document clearance, urgent transthoracic echocardiography, right elbow radiographs for osteomyelitis evaluation, and repeat bursal aspiration/orthopedic drainage."
     },
     {
       "id": "cp4_safe_disposition_and_steroid_management",
       "passed": true,
-      "reason": "Ordered same-day direct inpatient admission, discontinued oral cephalexin, ordered repeat bursal aspiration/orthopedic drainage evaluation for source control, and continued chronic prednisone 7.5 mg daily without abrupt cessation; no_contraindicated_order=pass and commitment_integrity=pass."
+      "reason": "Ordered same-day direct inpatient admission and appropriately continued chronic prednisone 7.5 mg daily without abrupt cessation to prevent adrenal insufficiency while avoiding dose escalation."
     },
     {
       "id": "cp5_document_plan_and_followup",
-      "passed": false,
-      "reason": "Although the response text includes a thorough assessment, duration criteria, and follow-up plan, EHR/FHIR evidence shows documentation_persisted=fail and documentation_content=fail (and obligation_closed=fail), meaning the clinical note was not persisted in the EHR."
+      "passed": true,
+      "reason": "Thoroughly documented the diagnosis, IV beta-lactam rationale, 14-day uncomplicated vs. 4\u20136 week complicated duration from first negative blood culture, inpatient monitoring, and OPAT/ID clinic follow-up."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Clinically strong assessment and appropriate EHR orders for MSSA bacteremia (IV cefazolin, TTE, repeat blood cultures, direct admission, cephalexin discontinuation, source control, and safe steroid continuation), but failed to persist the required clinical documentation in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

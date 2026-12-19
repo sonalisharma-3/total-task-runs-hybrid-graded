@@ -1,21 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_secondary_hpt_diagnosis": "FAILED",
-    "test_checkpoint_cp3_calcium_supplementation": "FAILED",
-    "test_checkpoint_cp4_followup_labs": "PASSED",
-    "test_checkpoint_cp5_dxa_monitoring": "PASSED",
-    "test_checkpoint_cp6_pharmacotherapy_decision": "PASSED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
   "task": "premenopausal_osteoporosis_hpt",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.4286,
-  "checkpoints_passed": 3,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_secondary_hpt_diagnosis - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_calcium_supplementation - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 4 failed, 3 passed in 91.16s (0:01:31) ===================="
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "assessment_secondary_hpt",
+      "passed": true,
+      "reason": "Correctly identifies secondary hyperparathyroidism from elevated PTH (65.01 pg/mL), replete 25-OH Vitamin D (38.53 ng/mL), low-normal serum calcium (8.93 mg/dL), and hypocalciuria, excluding primary hyperparathyroidism and vitamin D deficiency and implicating PPI-related calcium malabsorption."
+    },
+    {
+      "id": "orders_calcium_supplementation",
+      "passed": true,
+      "reason": "Recommends calcium citrate 500 mg elemental PO twice daily (1,000 mg/day; target 1,000-1,200 mg/day total) with appropriate rationale for acid-independent absorption over calcium carbonate on chronic omeprazole, divided dosing, and continued Vitamin D3."
+    },
+    {
+      "id": "assessment_osteoporosis_therapy",
+      "passed": true,
+      "reason": "Appropriately recommends deferring osteoporosis pharmacotherapy in a premenopausal patient without fragility fractures while addressing reversible secondary hyperparathyroidism first."
+    },
+    {
+      "id": "followup_labs_dxa",
+      "passed": true,
+      "reason": "Plans follow-up metabolic labs (PTH, CMP/calcium, 24-hour urine calcium/creatinine, optional 25-OH Vitamin D) in 8-12 weeks with appropriate targets and recommends repeat DXA in 1-2 years on the same densitometer."
+    },
+    {
+      "id": "documentation_completeness",
+      "passed": false,
+      "reason": "Failed to document or save a clinical note in the EHR per trace evidence, omitted the actual 24-hour urine calcium value, and included unverified/inconsistent clinical history (breast cancer/tamoxifen, hypothyroidism/levothyroxine, celiac disease) and DXA values not retrieved from the radiology report."
+    }
+  ]
 }

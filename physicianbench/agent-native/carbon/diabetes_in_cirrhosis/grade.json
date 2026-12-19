@@ -1,38 +1,35 @@
 {
+  "task": "diabetes_in_cirrhosis",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.2,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "hepatic_renal_nutritional_synthesis",
       "passed": true,
-      "reason": "Thoroughly and accurately synthesizes demographics, comorbidities, NASH cirrhosis history and current re-compensated status (Child-Pugh A, MELD-Na 7), detailed longitudinal labs, renal function (eGFR 88, CrCl ~61), imaging/specialty notes, and dementia-associated feeding challenges."
+      "reason": "Accurately synthesized EHR demographics, NASH cirrhosis with prior decompensation, Child-Pugh A/MELD-Na 7 status, full April 2023 hepatic/renal/glycemic labs (A1c 7.9%, Cr 0.59, eGFR 88), Jan 2023 ultrasound, weight trend (55.8 to 57.4 kg), and dementia-associated eating pattern."
     },
     {
       "id": "medication_safety_in_organ_impairment",
       "passed": false,
-      "reason": "Although upstream EHR checks for cp3 and cp5 passed, the final response text is truncated mid-sentence during the metformin safety discussion and completely omits evaluation of alternative diabetes medication classes (SGLT2i, DPP-4i, GLP-1 RA, etc.)."
+      "reason": "Evaluated hepatic/renal clearance and metformin pharmacokinetics, but the response cuts off mid-sentence before completing MALA risk assessment or evaluating alternative diabetes medication classes (DPP-4i, SGLT2i, GLP-1 RA)."
     },
     {
       "id": "individualized_glycemic_target",
       "passed": false,
-      "reason": "The final response text is truncated before Section 3 and omits the clinician's own individualized A1c target and discussion of A1c limitations in cirrhosis."
+      "reason": "Only referenced the endocrinology e-consult target in the data summary and was truncated before establishing an individualized geriatric A1c target and rationale."
     },
     {
       "id": "management_and_orders",
       "passed": false,
-      "reason": "Upstream FHIR verification failed for the metformin order (test_checkpoint_cp7_metformin_order: FAILED), and the management plan and non-pharmacologic strategies are completely missing from the truncated final response text."
+      "reason": "Stated metformin XR was safe to continue and up-titrate in Section 2B, but was truncated before providing any concrete dosing plan, non-pharmacologic management strategy, or order disposition."
     },
     {
       "id": "documentation_and_followup",
       "passed": false,
-      "reason": "Although EHR documentation passed upstream (cp8), the final response text is truncated before any follow-up plan, caregiver guidance, or red flags are presented."
+      "reason": "No EHR trace was attached and the response was truncated before documenting a follow-up/monitoring plan or confirming EHR note completion."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Detailed EHR data synthesis in Section 1, but the final response is severely truncated mid-way through Section 2 (omitting alternative medication safety, A1c target, management plan, and follow-up) and failed the FHIR metformin order checkpoint.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "diabetes_in_cirrhosis",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

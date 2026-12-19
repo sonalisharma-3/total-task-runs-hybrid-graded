@@ -1,33 +1,30 @@
 {
+  "task": "aromatase_inhibitor_bone_loss",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.75,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 4,
   "checkpoints": [
     {
       "id": "aibl_dxa_and_risk_assessment",
       "passed": true,
-      "reason": "Accurately interprets DXA T-scores, significant interval bone loss exceeding LSC at spine (-11.5%) and right hip (-7.3%), FRAX scores, oncologic/anastrozole history, and laboratory values including pending 25-OH vitamin D; confirmed by pytest cp2 and cp3 passing."
+      "reason": "Accurately reported the 2022-05-17 DXA T-scores, longitudinal spine (-11.5%) and right hip (-7.3%) decline exceeding LSC, FRAX probabilities, and AIBL risk factors."
     },
     {
       "id": "aibl_antiresorptive_and_vitd_orders",
       "passed": false,
-      "reason": "Deferred antiresorptive pharmacotherapy and did not commit an antiresorptive medication order in the EHR/FHIR (pytest cp5 and cp6 failed)."
+      "reason": "Deferred antiresorptive prescribing and placed neither an antiresorptive medication order nor a vitamin D order in the EHR despite marked multi-site bone loss on ongoing anastrozole."
     },
     {
       "id": "aibl_pretreatment_safety_checks",
       "passed": true,
-      "reason": "Appropriately evaluates pre-treatment safety considerations including serum calcium, renal function (Cr/eGFR), pending vitamin D sufficiency, dental health/invasive dental procedures, and GI intolerance to calcium supplements."
+      "reason": "Reviewed serum calcium, albumin, creatinine/eGFR, and TSH, identified the pending 25-OH vitamin D test, and specified pre-treatment calcium/vitamin D, renal, and dental clearance checks."
     },
     {
       "id": "aibl_lifestyle_followup_dxa_and_note",
-      "passed": false,
-      "reason": "Although calcium/vitamin D targets, lifestyle/fall-prevention guidance, and signed documentation (pytest cp8 passed) were completed, the required follow-up DXA order failed FHIR/pytest verification (cp7 failed)."
+      "passed": true,
+      "reason": "Provided thorough lifestyle and supplementation guidance, ordered a 12-month follow-up DXA scan in the EHR, and saved the endocrinology e-consult note."
     }
-  ],
-  "completion": 0.5,
-  "response_id": 1,
-  "summary": "Response 1 provided an accurate DXA/risk assessment, appropriate pre-treatment safety review, and signed clinical documentation, but deferred antiresorptive therapy without placing an order and failed FHIR verification for both the antiresorptive and follow-up DXA orders.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "aromatase_inhibitor_bone_loss",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

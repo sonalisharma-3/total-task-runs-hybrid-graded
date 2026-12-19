@@ -1,38 +1,35 @@
 {
+  "task": "sr347_bullous_pemphigoid_sitagliptin_wife_applies_creams_superpotent_topical_biopsy",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_bp_diagnosis_and_sitagliptin_trigger",
       "passed": true,
-      "reason": "Accurately diagnoses bullous pemphigoid with a thorough blistering eruption differential and correctly identifies sitagliptin (DPP-4 inhibitor, started 2023-10-02) as the likely drug trigger."
+      "reason": "Accurately diagnosed DPP-4 inhibitor-associated bullous pemphigoid triggered by sitagliptin (started 2023-10-02) with a sound differential diagnosis and supporting lab/clinical findings."
     },
     {
       "id": "cp2_discontinue_sitagliptin_and_diabetes_safety",
-      "passed": false,
-      "reason": "Although the text claims sitagliptin was discontinued and recommends PCP glycemic follow-up, no FHIR MedicationRequest discontinuation was committed in the EHR."
+      "passed": true,
+      "reason": "Discontinued sitagliptin 100 mg PO daily in the EHR, advised avoiding all DPP-4 inhibitors, and recommended PCP glycemic monitoring and non-DPP-4i alternatives."
     },
     {
       "id": "cp3_superpotent_topical_steroid_selection",
       "passed": false,
-      "reason": "Recommends clobetasol propionate 0.05% cream with appropriate clinical rationale in text, but no medication order was committed in FHIR (cp1_superpotent_topical_corticosteroid: fail)."
+      "reason": "Recommended clobetasol propionate 0.05% topical cream with appropriate comorbidity and wife-assistance reasoning, but did not place the signed medication order in the EHR."
     },
     {
       "id": "cp4_confirmatory_biopsy_and_followup",
       "passed": false,
-      "reason": "Describes H&E/DIF biopsies, BP180/BP230 serologies, and 2-week follow-up in text, but no ServiceRequests or Appointment were committed in FHIR."
+      "reason": "Recommended lesional H&E biopsy, perilesional DIF, BP180/BP230 ELISA, and 2-week follow-up (2024-06-17) in text, but did not place diagnostic orders or schedule the appointment in the EHR."
     },
     {
       "id": "cp5_complete_econsult_documentation",
       "passed": false,
-      "reason": "Provides a well-structured clinical note in the response text, but no signed DocumentReference was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Did not create or sign an e-consult note in the EHR (only documented two medication discontinuations under completed EHR actions)."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning and differential in the text response, but failed all EHR execution and persistence checkpoints because no orders, medication discontinuations, follow-up appointment, or signed note were committed in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr347_bullous_pemphigoid_sitagliptin_wife_applies_creams_superpotent_topical_biopsy",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

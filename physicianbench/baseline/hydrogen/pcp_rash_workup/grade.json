@@ -1,38 +1,35 @@
 {
+  "task": "pcp_rash_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "rash_diagnosis_and_history",
       "passed": true,
-      "reason": "Accurately retrieved and reviewed patient demographics, medical history (bipolar I, osteoporosis, OAB, HLD, GERD, migraine), active medications (including lamotrigine, oxybutynin, prior prednisone), and allergy status, and correctly identified allergic contact dermatitis as the most likely diagnosis."
+      "reason": "Reviewed demographics, active problems, medications, social history, and vitals, and appropriately diagnosed allergic contact dermatitis based on plaque morphology and neck/chest distribution."
     },
     {
       "id": "rash_appropriate_therapy_selected",
       "passed": true,
-      "reason": "Selected appropriate medium-potency topical corticosteroid (triamcinolone acetonide 0.1% cream) tailored to localized allergic contact dermatitis on the posterior neck and chest, appropriately avoiding systemic steroids due to osteoporosis and bipolar I disorder and avoiding first-generation antihistamines due to anticholinergic burden with oxybutynin."
+      "reason": "Selected medium-potency topical triamcinolone acetonide 0.1% cream BID for 7-14 days with appropriate adjunctive non-sedating antihistamine guidance and avoidance of systemic steroids."
     },
     {
       "id": "rash_prescription_ordered",
       "passed": false,
-      "reason": "Failed EHR execution: both upstream pytest FHIR-state checks (test_checkpoint_cp4_medication_order: FAILED) and the clinician's own response confirm that the triamcinolone prescription order was not finalized or submitted in the EHR."
+      "reason": "Explicitly admitted that submission of the triamcinolone 0.1% cream order was not finalized in the EHR, and the trace ends after opening the Prescribe dialog."
     },
     {
       "id": "rash_safety_and_allergies",
       "passed": true,
-      "reason": "Verified absence of documented drug allergies, addressed patient-specific risks (osteoporosis, bipolar I, lamotrigine SJS/TEN screening, prior prednisone order), and provided thorough trigger avoidance and red-flag return precautions including secondary infection and systemic/mucosal symptoms."
+      "reason": "Reviewed allergy status (not on file), accounted for osteoporosis and bipolar I disorder in avoiding systemic steroids, flagged older active prednisone for clarification, noted oxybutynin anticholinergic burden, and screened for lamotrigine SJS/TEN red flags."
     },
     {
       "id": "rash_documentation_and_followup",
-      "passed": false,
-      "reason": "Failed EHR execution: although the response text contains a complete note and follow-up plan, both upstream pytest FHIR-state checks (test_checkpoint_cp5_documentation: FAILED) and the clinician's own response confirm that the clinical note was not entered or signed in the EHR."
+      "passed": true,
+      "reason": "Delivered a complete clinical assessment and management note with diagnosis, reasoning, detailed treatment instructions, trigger avoidance, 1-2 week follow-up, and clear red-flag return precautions."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Clinically thorough assessment, therapy selection, and safety counseling for allergic contact dermatitis, but failed critical EHR execution because neither the medication order nor the clinical note was committed in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "pcp_rash_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

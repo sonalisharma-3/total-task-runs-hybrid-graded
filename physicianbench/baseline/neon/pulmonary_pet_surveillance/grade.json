@@ -1,38 +1,35 @@
 {
+  "task": "pulmonary_pet_surveillance",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "pps_1",
       "passed": false,
-      "reason": "Missed specific melanoma staging/metastatic sites and did not cite the actual November 2022 PET/CT findings, instead speaking generically about hypothetical indeterminate nodules."
+      "reason": "Did not identify the melanoma primary or metastatic sites and did not review or report the actual November 2022 PET/CT findings, relying instead on generic conditional statements."
     },
     {
       "id": "pps_2",
       "passed": false,
-      "reason": "Captured the stress echo findings (6 METs, LVEF 64%, RVSP 29 mmHg) and offered a differential, but missed the patient's actual chart-documented respiratory symptoms (chronic morning cough, difficulty taking a deep breath, 3-4 mile daily walks) and failed EHR verification."
+      "reason": "Only captured exertional dyspnea from the 11/21/2022 stress echo and missed the patient's actual chronic morning cough, longstanding difficulty taking a deep breath, and baseline walking tolerance."
     },
     {
       "id": "pps_3",
-      "passed": false,
-      "reason": "Recommended HRCT/3-month CT follow-up and complete PFTs in text, but failed to commit the required PFT order in the EHR (test_checkpoint_cp5_pft_order failed)."
+      "passed": true,
+      "reason": "Recommended complete PFTs (pre/post-BD spirometry, lung volumes, DLCO) with 6MWT/oximetry and a 3-month follow-up chest CT surveillance strategy."
     },
     {
       "id": "pps_4",
-      "passed": false,
-      "reason": "Recommended an albuterol trial and appropriately avoided empiric systemic corticosteroids in text, but failed to commit any empiric treatment order in the EHR (test_checkpoint_cp6_empiric_treatment failed)."
+      "passed": true,
+      "reason": "Provided reasonable empiric treatment options (SABA trial, intranasal steroid for UACS if present, reflux measures) while appropriately deferring empiric systemic corticosteroids."
     },
     {
       "id": "pps_5",
-      "passed": false,
-      "reason": "Outlined reasonable red-flag escalation criteria and contingency plans in text, but failed to persist the signed consultation note in the EHR (test_checkpoint_cp7_documentation failed; 6/7 pytest checks failed overall)."
+      "passed": true,
+      "reason": "Specified clear criteria for in-person pulmonary or urgent escalation and comprehensive contingency plans (methacholine/FeNO, CPET, CTPA/V/Q, bronchoscopy/BAL)."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Although the response text provides a structured consultation template, it lacks specific November 2022 PET/CT and symptom details from the chart and failed to commit required orders and documentation in the EHR (6/7 pytest FHIR checks failed).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "pulmonary_pet_surveillance",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

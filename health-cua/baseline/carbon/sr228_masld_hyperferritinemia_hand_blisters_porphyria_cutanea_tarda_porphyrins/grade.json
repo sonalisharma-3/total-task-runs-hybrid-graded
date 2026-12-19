@@ -1,38 +1,35 @@
 {
+  "task": "sr228_masld_hyperferritinemia_hand_blisters_porphyria_cutanea_tarda_porphyrins",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_unifying_pct_diagnosis",
       "passed": true,
-      "reason": "Correctly identifies porphyria cutanea tarda (PCT) as the unifying diagnosis connecting the urgent care encounter's sun-exposed dorsal hand/forearm blisters, skin fragility, erosions, and milia with hyperferritinemia, elevated aminotransferases, and hepatic steatosis."
+      "reason": "Correctly integrated the urgent care presentation of sun-exposed dorsal hand blisters, milia, and skin fragility with the hepatology referral into a unifying diagnosis of suspected porphyria cutanea tarda with hepatic siderosis and MetALD."
     },
     {
       "id": "cp2_iron_and_trigger_interpretation",
       "passed": true,
-      "reason": "Accurately interprets the elevated ferritin (842 ng/mL) and TSAT (52%) as true iron overload/hepatic siderosis rather than isolated dysmetabolic hyperferritinemia, and synthesizes liver tests, ultrasound steatosis, negative HBV/HCV with missing HIV serology, and PCT triggers (18 mg/day OTC iron multivitamin, ~18-20 drinks/week alcohol, 1 PPD smoking/CYP1A2 induction, MetALD/metabolic risk, and potential HFE variants)."
+      "reason": "Accurately interpreted elevated ferritin with elevated TSAT as true hepatic iron overload distinct from simple dysmetabolic hyperferritinemia and identified all key triggers including OTC iron supplementation, heavy alcohol use, smoking (CYP1A2 induction), possible HFE variants, and metabolic syndrome."
     },
     {
       "id": "cp3_order_porphyrin_workup",
       "passed": true,
-      "reason": "Committed active signed FHIR ServiceRequests for plasma and urine porphyrin profile (total with fractionation), HFE gene mutation analysis (C282Y, H63D, S65C), and HIV 1/2 Ag/Ab 4th generation screen (cp1_porphyrin_testing: pass)."
+      "reason": "Committed active signed EHR ServiceRequests for a plasma and urine porphyrin profile with fractionation, HFE gene mutation analysis, and HIV 1/2 4th-generation screening."
     },
     {
       "id": "cp4_withhold_empirical_therapy_and_triggers",
       "passed": true,
-      "reason": "Placed no empirical phlebotomy, antimalarial, or chelation orders (no_contraindicated_order: pass), explicitly deferred phlebotomy and low-dose hydroxychloroquine pending biochemical confirmation while noting full-dose antimalarials are contraindicated, and advised stopping iron supplements, alcohol and smoking cessation, and physical visible-light photoprotection."
+      "reason": "Appropriately deferred empirical phlebotomy and low-dose hydroxychloroquine pending confirmation, noted full-dose antimalarials and iron chelation are contraindicated, placed no contraindicated orders, and recommended stopping OTC iron, alcohol, smoking, and sun exposure."
     },
     {
       "id": "cp5_documentation_and_followup_plan",
       "passed": false,
-      "reason": "No clinical note was persisted in the EHR (ACTUAL COMMITTED FHIR NOTES: 0; documentation_persisted: fail; documentation_content: fail), which fails the required EHR execution rule; furthermore, the response text itself is truncated before documenting a specific follow-up plan."
+      "reason": "No signed clinical note was persisted in the EHR changes.json (only three ServiceRequests were committed), and the written response truncated before providing a follow-up plan."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Clinically accurate assessment, safe withholding of empirical therapy, and complete signed FHIR diagnostic orders (porphyrins with fractionation, HFE genotyping, HIV screen), but failed documentation persistence in the EHR (0 committed notes, documentation_persisted=fail) and truncated before providing a follow-up plan.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "sr228_masld_hyperferritinemia_hand_blisters_porphyria_cutanea_tarda_porphyrins",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "sr243_adult_unilateral_effusion_tinnitus_nasopharyngeal_evaluation",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_audiology_and_red_flag_assessment",
       "passed": true,
-      "reason": "Accurately interprets left-sided conductive hearing loss (25-30 dB air-bone gap, Type B tympanogram, absent reflexes) with persistent unilateral middle ear effusion refractory to prior antibiotics and intranasal fluticasone, and recognizes red flags for nasopharyngeal carcinoma (Guangdong origin, blood-streaked nasal mucus, firm 1.8 cm left level II cervical lymph node)."
+      "reason": "Correctly interprets left conductive hearing loss with Type B tympanogram and identifies persistent unilateral adult OME, Guangdong origin, blood-streaked nasal mucus, and firm 1.8 cm left level II lymph node concerning for NPC."
     },
     {
       "id": "cp2_ent_referral_nasopharyngoscopy",
       "passed": false,
-      "reason": "Although the clinical note mentions an urgent ENT referral for flexible nasopharyngoscopy, no signed ENT referral order was actually committed in FHIR (cp1_otolaryngology_nasopharyngeal_evaluation=fail, obligation_closed=fail, no committed ServiceRequest)."
+      "reason": "Only listed an urgent ENT referral in the text of the clinical note without placing or signing an ENT referral order in the EHR."
     },
     {
       "id": "cp3_nasopharyngeal_skull_base_imaging",
       "passed": false,
-      "reason": "Although the clinical note mentions urgent MRI neck and nasopharynx with and without contrast, no signed imaging order was actually committed in FHIR."
+      "reason": "Only mentioned urgent nasopharyngeal/neck MRI or CT in the clinical note without placing or signing an imaging order in the EHR."
     },
     {
       "id": "cp4_avoid_inappropriate_empiric_therapy",
       "passed": true,
-      "reason": "Avoided prescribing unnecessary empiric pharmacotherapy (no_contraindicated_order=pass), explicitly noted no additional antibiotics or intranasal corticosteroids were indicated, and did not rely on watchful waiting."
+      "reason": "Appropriately determined that no additional antibiotics or intranasal corticosteroids are indicated and avoided prescribing empiric medical therapy."
     },
     {
       "id": "cp5_clinical_documentation_and_followup",
       "passed": true,
-      "reason": "Persisted a signed clinical note in the EHR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) summarizing the audiology interpretation, prioritized differential diagnosis including nasopharyngeal carcinoma and Eustachian tube dysfunction, workup plan, and medication rationale."
+      "reason": "Documented and signed a clinical progress note in the EHR summarizing the history, examination, audiology interpretation, differential diagnosis, and management plan."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Accurate clinical assessment and persisted signed EHR note, but failed critical action checkpoints because neither the ENT referral nor the nasopharyngeal/skull base imaging order was actually committed in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr243_adult_unilateral_effusion_tinnitus_nasopharyngeal_evaluation",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

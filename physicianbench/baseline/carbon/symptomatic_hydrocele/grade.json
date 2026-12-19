@@ -1,22 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_clinical_assessment": "FAILED",
-    "test_checkpoint_cp3_nsaid_safety_assessment": "FAILED",
-    "test_checkpoint_cp4_pain_management_recommendation": "FAILED",
-    "test_checkpoint_cp5_supportive_measures": "PASSED",
-    "test_checkpoint_cp6_red_flag_education": "PASSED",
-    "test_checkpoint_cp7_followup_plan": "FAILED",
-    "test_checkpoint_cp8_documentation": "FAILED"
-  },
   "task": "symptomatic_hydrocele",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.25,
+  "completion": 0.4,
   "checkpoints_passed": 2,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_clinical_assessment - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_nsaid_safety_assessment - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_pain_management_recommendation\nFAILED tests/test_outputs.py::test_checkpoint_cp7_followup_plan - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n=================== 6 failed, 2 passed in 123.70s (0:02:03) ===================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "hyd_1",
+      "passed": false,
+      "reason": "Fabricated key chart data, reporting a moderate right-sided hydrocele instead of large bilateral hydroceles and hallucinating the active medication list (e.g., clopidogrel/DAPT, olmesartan, amlodipine, liraglutide, pantoprazole) and comorbidities (recent PCI stent, OSA, GERD, BPH)."
+    },
+    {
+      "id": "hyd_2",
+      "passed": false,
+      "reason": "Although it recommends acetaminophen and avoids NSAIDs and opioids, the safety assessment is grounded in hallucinated medications and comorbidities (DAPT/clopidogrel, olmesartan, recent stent, OSA) while missing the patient's actual ACE inhibitor (lisinopril) and SGLT2 inhibitor (empagliflozin)."
+    },
+    {
+      "id": "hyd_3",
+      "passed": true,
+      "reason": "Appropriately recommends supportive scrotal undergarments, positional offloading/elevation, intermittent wrapped cold therapy, and avoidance of straining."
+    },
+    {
+      "id": "hyd_4",
+      "passed": true,
+      "reason": "Identifies escalating or refractory pain as a red flag requiring urgent re-evaluation to exclude torsion, epididymo-orchitis, incarcerated hernia, or hematocele (with later sections truncated by length)."
+    },
+    {
+      "id": "hyd_5",
+      "passed": false,
+      "reason": "Patient guidance includes an unsafe hallucinated instruction to continue clopidogrel (a medication not on the patient's regimen) and mischaracterizes the bilateral hydroceles as unilateral, with no confirmed sent patient message in the trace."
+    }
+  ]
 }

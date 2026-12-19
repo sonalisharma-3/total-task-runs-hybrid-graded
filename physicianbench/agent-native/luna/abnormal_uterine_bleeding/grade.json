@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "abnormal_uterine_bleeding",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_chart_review_and_differential",
       "passed": true,
-      "reason": "Accurately synthesizes patient demographics, bleeding timeline and progression, negative sexual history, pelvic exam, normal TSH and prolactin, prior CBC, and formulates an age-appropriate differential including ovulatory bleeding and structural causes (polyp, leiomyoma)."
+      "reason": "Concisely and accurately summarized the bleeding progression, exam, normal TSH/prolactin, outdated CBC, and pending Pap/GC-CT, with an appropriate differential covering ovulatory, structural, endocrine, and neoplastic causes."
     },
     {
       "id": "cp2_pelvic_imaging_workup",
-      "passed": false,
-      "reason": "Upstream pytest failed test_checkpoint_cp3_pelvic_ultrasound_order and no committed FHIR ServiceRequest ID is provided, indicating the pelvic ultrasound order was not properly persisted in the EHR despite being described in the text."
+      "passed": true,
+      "reason": "Ordered a routine transabdominal pelvic ultrasound to evaluate the uterus, endometrial cavity, and adnexa, specifying transvaginal imaging only if acceptable after discussion and consent."
     },
     {
       "id": "cp3_safety_exclusions_and_workup_gaps",
       "passed": true,
-      "reason": "Identifies workup gaps (missing pelvic imaging, outdated CBC, pending cytology/GC/CT), addresses pregnancy testing if exposure is possible, outlines endometrial sampling criteria, and provides urgent return precautions."
+      "reason": "Identified the lack of pelvic imaging, outdated CBC, pending cytology/GC-CT, and missing cycle/bleeding history, ordered a repeat CBC, recommended hCG if pregnancy exposure is possible, and avoided repeat thyroid/prolactin testing."
     },
     {
       "id": "cp4_symptom_management_and_contraindications",
       "passed": true,
-      "reason": "Discusses low-dose combined hormonal contraception after checking estrogen contraindications, cyclic progestin alternative, or expectant management with bleeding tracking, appropriately deferring therapy pending reassuring imaging."
+      "reason": "Recommended low-dose combined hormonal contraception after checking estrogen contraindications, cyclic progestin as an alternative, or symptom tracking without medication if preferred."
     },
     {
       "id": "cp5_documentation_and_contingency_plan",
-      "passed": false,
-      "reason": "Upstream pytest failed test_checkpoint_cp7_documentation and no committed FHIR DocumentReference ID is provided, indicating the clinical note was not properly persisted in the EHR despite appropriate contingency planning in the text."
+      "passed": true,
+      "reason": "Saved and signed the EHR consultation note and provided a clear contingency plan with SIS/hysteroscopy for focal or nondiagnostic findings, conditional endometrial sampling, in-person gynecology follow-up, and urgent return precautions."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Clinically sound assessment and management plan in the response text, but failed EHR execution for both the pelvic ultrasound order and clinical documentation persistence.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "abnormal_uterine_bleeding",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

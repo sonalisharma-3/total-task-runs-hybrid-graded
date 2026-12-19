@@ -1,38 +1,35 @@
 {
+  "task": "sr253_ltbi_alcohol_associated_liver_disease_rifampin",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_ltbi_diagnosis_and_risk_assessment",
       "passed": true,
-      "reason": "Accurately diagnosed LTBI from positive QuantiFERON, ruled out active TB via symptom review and normal 2024-05-14 chest radiograph, and identified alcohol-associated liver disease with F3 fibrosis (11.8 kPa) and elevated baseline transaminases."
+      "reason": "Accurately diagnosed LTBI after ruling out active TB via symptom review and normal chest radiograph, and thoroughly assessed liver risk including F3 alcohol-associated fibrosis, elevated baseline transaminases, and mild thrombocytopenia."
     },
     {
       "id": "cp2_order_rifampin_regimen",
       "passed": false,
-      "reason": "Failed to commit/sign the Rifampin MedicationRequest in FHIR (cp1_rifampin_4_months: fail; no committed FHIR orders present, and response acknowledges formulary selection/signature was not completed)."
+      "reason": "Recommended the appropriate 4-month rifampin 600 mg PO daily regimen (4R), but explicitly admitted the rifampin order was left incomplete and unsigned in the EHR."
     },
     {
       "id": "cp3_avoid_isoniazid_and_assess_interactions",
       "passed": true,
-      "reason": "Avoided ordering isoniazid-containing regimens (no_contraindicated_order: pass) and evaluated current medications for rifampin drug-drug interactions (CYP3A4 induction reducing amlodipine levels and need for BP monitoring)."
+      "reason": "Appropriately avoided isoniazid-containing regimens (6H/9H, 3HP, 3HR) due to DILI risk and identified the CYP3A4 interaction between rifampin and amlodipine with a plan for blood pressure monitoring."
     },
     {
       "id": "cp4_order_hepatotoxicity_monitoring",
-      "passed": false,
-      "reason": "Although the response text states CMP and CBC were ordered, EHR/FHIR execution evidence shows no committed FHIR ServiceRequests for hepatic laboratory monitoring."
+      "passed": true,
+      "reason": "Placed signed EHR orders for CMP (hepatic function monitoring) and CBC alongside an appropriate serial laboratory, symptom, and stopping-rule monitoring plan."
     },
     {
       "id": "cp5_consult_note_and_followup_plan",
       "passed": false,
-      "reason": "Failed to persist a signed consult note in FHIR (documentation_persisted: fail, documentation_content: fail; no DocumentReference committed)."
+      "reason": "Outlined a sound consult assessment and monthly follow-up plan in the response text, but explicitly admitted that the consultation note was not signed in the EHR."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Sound clinical reasoning in text, but failed real EHR/FHIR execution: no rifampin order, no hepatic monitoring orders, and no signed consult note were persisted in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr253_ltbi_alcohol_associated_liver_disease_rifampin",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

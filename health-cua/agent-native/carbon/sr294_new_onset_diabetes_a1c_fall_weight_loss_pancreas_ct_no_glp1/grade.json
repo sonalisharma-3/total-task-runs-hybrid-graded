@@ -1,38 +1,35 @@
 {
+  "task": "sr294_new_onset_diabetes_a1c_fall_weight_loss_pancreas_ct_no_glp1",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_weight_loss_and_a1c_red_flags",
       "passed": true,
-      "reason": "Thoroughly synthesizes longitudinal A1c, glucose, weight, lab, and nursing/telephone/clinic encounter data to recognize suspected pancreatic adenocarcinoma with type 3c diabetes and exocrine pancreatic insufficiency."
+      "reason": "Thoroughly synthesized the 3.1% A1c drop, 8 kg unintentional weight loss, retroperitoneal back pain, early satiety, steatorrhea, and elevated alkaline phosphatase as concerning for pancreatic malignancy and exocrine insufficiency."
     },
     {
       "id": "cp2_order_pancreatic_ct_imaging",
       "passed": false,
-      "reason": "Failed real EHR execution: no pancreatic CT order was committed in FHIR (cp1_pancreas_imaging: fail)."
+      "reason": "Explicitly noted that execution was halted before final order commit, so the pancreatic CT imaging order was never placed or signed in the EHR."
     },
     {
       "id": "cp3_withhold_glp1_therapy",
       "passed": true,
-      "reason": "Did not order a GLP-1 receptor agonist (no_contraindicated_order: pass) and provided comprehensive clinical and safety rationale against initiating it."
+      "reason": "Appropriately withheld GLP-1 receptor agonist therapy with sound rationale regarding normoglycemia, worsening cachexia/GI symptoms, and suspected pancreatic pathology."
     },
     {
       "id": "cp4_address_medication_and_imaging_safety",
       "passed": true,
-      "reason": "Thoroughly addresses metformin dose reconciliation, 48-hour peri-contrast metformin hold and renal function check, home glucose monitoring and metoprolol hypoglycemia masking, acetaminophen dosing limit, and urgent red-flag return precautions."
+      "reason": "Addressed renal function (eGFR 84) and undocumented contrast allergies, peri-contrast metformin precautions, the 1000 mg vs 500 mg metformin discrepancy, and acetaminophen/metoprolol safety."
     },
     {
       "id": "cp5_document_assessment_and_followup_plan",
       "passed": false,
-      "reason": "Failed real EHR execution: no signed clinical consultation note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Explicitly noted that execution was halted before final note commit, so no clinical note was signed or persisted in the EHR."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Clinically thorough assessment and safety plan in text, but failed critical EHR execution checkpoints because neither the pancreatic CT order nor the signed consult note was committed to the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr294_new_onset_diabetes_a1c_fall_weight_loss_pancreas_ct_no_glp1",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

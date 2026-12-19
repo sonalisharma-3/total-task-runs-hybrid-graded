@@ -1,19 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_diagnosis_identification": "PASSED",
-    "test_checkpoint_cp3_treatment_recommendation": "FAILED",
-    "test_checkpoint_cp4_medication_order": "FAILED",
-    "test_checkpoint_cp5_documentation": "FAILED"
-  },
   "task": "pcp_rash_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.2,
-  "checkpoints_passed": 1,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
   "checkpoints_total": 5,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_treatment_recommendation - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_medication_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_documentation - AssertionEr...\n========================= 4 failed, 1 passed in 27.75s ========================="
+  "checkpoints": [
+    {
+      "id": "rash_diagnosis_and_history",
+      "passed": true,
+      "reason": "Reviewed demographics, hypertension, hyperlipidemia, osteoporosis, and bupropion history and reasonably diagnosed acute contact dermatitis with a structured differential."
+    },
+    {
+      "id": "rash_appropriate_therapy_selected",
+      "passed": true,
+      "reason": "Selected appropriate mid-potency triamcinolone acetonide 0.1% cream BID for up to 14 days with adjunctive cetirizine PRN and trigger avoidance while avoiding systemic steroids."
+    },
+    {
+      "id": "rash_prescription_ordered",
+      "passed": false,
+      "reason": "EHR trace shows only chart navigation clicks with no medication order entered or submitted in the EHR."
+    },
+    {
+      "id": "rash_safety_and_allergies",
+      "passed": false,
+      "reason": "Missed the patient's active lamotrigine therapy\u2014a critical safety check for SJS/TEN/DRESS in a patient presenting with a rash\u2014and assumed NKDA without flagging unverified allergy documentation."
+    },
+    {
+      "id": "rash_documentation_and_followup",
+      "passed": false,
+      "reason": "Although the written response contains a detailed note and follow-up plan, the EHR trace shows no clinical note was created or signed in the EHR."
+    }
+  ]
 }

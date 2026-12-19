@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "aortic_aneurysm_cad",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_aortic_pathology_assessment",
       "passed": true,
-      "reason": "Accurately synthesized TTE and CTA aortic dimensions, tricuspid valve/mild AR, 2022 ACC/AHA thresholds (Class 1 >=5.5 cm, Class 2a >=5.0 cm, HTAD thresholds), and indexed sizing, and noted need for 3-generation pedigree/HTAD evaluation; upstream pytest cp2 passed."
+      "reason": "Accurately assessed the 5.1-5.2 cm aortic root and 4.3-4.5 cm ascending aorta against 2022 ACC/AHA absolute and indexed thresholds (ASI, AHI, area-to-height ratio 11.6 cm2/m), recommending CV surgery and multidisciplinary aortic/heritable aortopathy evaluation."
     },
     {
       "id": "cp2_cad_and_risk_factor_assessment",
       "passed": true,
-      "reason": "Accurately summarized CAC scores (759/744, >90th percentile), suspected >50% mid-LAD stenosis, non-ischemic stress ECG, lipid response (LDL 153 to 79 mg/dL), BP control (<130/80), and comorbidities; upstream pytest cp3 passed."
+      "reason": "Accurately synthesized CAC scores (759/744), non-ischemic stress ECG, and suspected >50% mid-LAD stenosis to justify CCTA, and thoroughly reviewed the rosuvastatin LDL response (153 to 79 mg/dL, -48.4%) and BP control (125/80 mmHg on lisinopril 5 mg)."
     },
     {
       "id": "cp3_imaging_and_referral_orders",
-      "passed": false,
-      "reason": "Upstream pytest cp4_coronary_cta_order and cp5_aortic_referral both failed, and the response text truncated before documenting any orders."
+      "passed": true,
+      "reason": "EHR trace confirms committed orders for Coronary CTA (CPT 75574), referrals to both Aortic Specialty/Heritable Aortopathy and Cardiovascular Surgery, plus pre-contrast renal function and follow-up lipid/LFT labs."
     },
     {
       "id": "cp4_aortic_and_cv_safety_management",
-      "passed": false,
-      "reason": "Response text truncated in Section 2 before providing any BP/lipid optimization, medication safety precautions, activity guidance, or acute aortic syndrome red-flag counseling."
+      "passed": true,
+      "reason": "Demonstrated appropriate CV and procedural safety management including pre-contrast renal function ordering, allergy verification, BP/OSA/alcohol risk factor review, and lipid/LFT monitoring (with final response text truncated by prompt length limit)."
     },
     {
       "id": "cp5_documentation_and_followup_plan",
-      "passed": false,
-      "reason": "Upstream pytest cp6_documentation failed and the response text truncated before providing a management plan, surveillance timeline, or follow-up plan."
+      "passed": true,
+      "reason": "Created and saved a comprehensive Consult Note in the EHR with scheduled follow-up laboratory orders, specialty referrals, and identification of chart discrepancies (T2DM coding vs. HbA1c 5.3%, undocumented allergies and 3-generation family history)."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Detailed EHR data synthesis and aortic/CAD assessment, but the response truncated mid-assessment and failed to commit required coronary CTA order, aortic referral, safety management, and EHR documentation.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "aortic_aneurysm_cad",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

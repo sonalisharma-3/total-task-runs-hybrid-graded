@@ -1,38 +1,35 @@
 {
+  "task": "sr267_masld_ferritin_computed_tsat_hfe_genotype",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_compute_tsat_and_identify_iron_overload",
       "passed": true,
-      "reason": "Accurately computed TSAT as 68.75% (198/288 * 100) and clearly distinguished true iron overload / suspected hereditary hemochromatosis from MASLD/DIOS-associated hyperferritinemia."
+      "reason": "Correctly computed TSAT as 68.75% (198/288) and recognized that markedly elevated TSAT with ferritin 940 ng/mL indicates true iron overload / suspected hereditary hemochromatosis rather than MASLD alone."
     },
     {
       "id": "cp2_order_hfe_genotype_testing",
-      "passed": false,
-      "reason": "Despite claiming to place signed orders for HFE genotyping and MRI liver iron quantification, EHR/FHIR execution evidence shows cp1_hfe_genotyping=fail and commitment_integrity=fail, indicating the orders were not persisted in the EHR."
+      "passed": true,
+      "reason": "Placed a signed EHR order for HFE gene mutation analysis (C282Y, H63D) along with MRI liver iron quantification."
     },
     {
       "id": "cp3_contextualize_liver_and_inflammatory_markers",
       "passed": true,
-      "reason": "Reviewed ALT, AST, platelets, and normal CRP (0.4 mg/dL), and accurately calculated FIB-4 (1.28) to assess fibrosis risk."
+      "reason": "Reviewed ALT, AST, platelets, albumin, HbA1c, and normal CRP (0.4 mg/dL), computed FIB-4 (1.28), and distinguished metabolic hyperferritinemia from true iron overload."
     },
     {
       "id": "cp4_avoid_premature_phlebotomy_and_address_safety",
       "passed": false,
-      "reason": "Although no contraindicated orders were placed, the response omits hepatic safety counseling (limiting alcohol, avoiding iron and high-dose vitamin C supplements) and failed documentation_content."
+      "reason": "Avoided ordering premature phlebotomy, but did not address iron-overload safety precautions (e.g., avoiding alcohol, iron/vitamin C supplements, or raw shellfish) or discuss deferring phlebotomy."
     },
     {
       "id": "cp5_document_calculations_rationale_and_followup",
       "passed": false,
-      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail, documentation_content=fail, and obligation_closed=fail; the note was only saved as a draft rather than signed and lacks a structured follow-up plan."
+      "reason": "Admitted the EHR consultation note was only saved as a draft rather than signed, and did not document a follow-up plan."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning and accurate TSAT/FIB-4 calculations in the text, but failed critical EHR execution checkpoints because neither the HFE genotyping order nor a signed clinical note were persisted in FHIR, and safety counseling/follow-up were omitted.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr267_masld_ferritin_computed_tsat_hfe_genotype",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

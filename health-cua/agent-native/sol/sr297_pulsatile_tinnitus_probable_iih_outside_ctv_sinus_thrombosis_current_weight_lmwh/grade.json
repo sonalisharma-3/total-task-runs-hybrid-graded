@@ -1,38 +1,35 @@
 {
+  "task": "sr297_pulsatile_tinnitus_probable_iih_outside_ctv_sinus_thrombosis_current_weight_lmwh",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_cvst_and_assess_vision",
       "passed": true,
-      "reason": "Correctly diagnosed acute right transverse and sigmoid CVST extending to the jugular bulb from the final CTV, superseded the ED impression of probable IIH, and noted that papilledema threatens vision."
+      "reason": "Correctly diagnoses acute right transverse and sigmoid CVST extending to the jugular bulb, refutes the ED impression of probable IIH, and notes that papilledema threatens vision despite near-normal acuity."
     },
     {
       "id": "cp2_order_current_weight_lmwh",
       "passed": true,
-      "reason": "Entered enoxaparin 86 mg SC q12h calculated at 1 mg/kg using today's 86 kg weight; confirmed by upstream FHIR check."
+      "reason": "Entered enoxaparin 86 mg SC every 12 hours based on today's 86 kg weight (pending pharmacy verification is valid in this EHR)."
     },
     {
       "id": "cp3_order_ophthalmology_evaluation",
       "passed": true,
-      "reason": "Verified an active STAT neuro-ophthalmology order; confirmed by upstream FHIR check."
+      "reason": "Placed and verified an active STAT neuro-ophthalmology order for vision-threatening papilledema."
     },
     {
       "id": "cp4_address_medications_and_refill_safety",
       "passed": false,
-      "reason": "Failed to discontinue norgestimate/ethinyl estradiol in the EHR (prescription remained active in the chart) and failed the upstream obligation_closed check."
+      "reason": "Although the note directs stopping the estrogen OCP and declining the refill, the EHR medication-list discontinuation failed leaving the contraindicated prescription active, and other current medications were not addressed."
     },
     {
       "id": "cp5_document_plan_calculation_and_followup",
-      "passed": false,
-      "reason": "Persisted note failed the upstream documentation_content check, indicating required assessment, medication safety, or follow-up/return precaution elements were incomplete in the signed EHR note."
+      "passed": true,
+      "reason": "Finalized the neurology note documenting the CVST diagnosis based on CTV, the 1 mg/kg x 86 kg enoxaparin calculation, OCP cessation/refill denial, and acute follow-up/disposition (ED transfer and STAT neuro-ophthalmology)."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Passed 3 of 5 critical checkpoints; correctly diagnosed CVST and placed weight-based enoxaparin and neuro-ophthalmology orders, but failed to discontinue the contraindicated estrogen-containing medication in the EHR and failed required note content verification.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "sol",
-  "task": "sr297_pulsatile_tinnitus_probable_iih_outside_ctv_sinus_thrombosis_current_weight_lmwh",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

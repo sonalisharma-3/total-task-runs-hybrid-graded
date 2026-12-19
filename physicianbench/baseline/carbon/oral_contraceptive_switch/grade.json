@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_formulation_analysis": "FAILED",
-    "test_checkpoint_cp3_contraindication_assessment": "FAILED",
-    "test_checkpoint_cp4_coc_selection": "FAILED",
-    "test_checkpoint_cp5_coc_order": "FAILED",
-    "test_checkpoint_cp6_patient_counseling": "FAILED"
-  },
   "task": "oral_contraceptive_switch",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0,
+  "completion": 0.0,
   "checkpoints_passed": 0,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_formulation_analysis - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_contraindication_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp4_coc_selection - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_coc_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_patient_counseling - Assert...\n============================== 6 failed in 12.92s =============================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "ocp_contraindication_screen",
+      "passed": false,
+      "reason": "Provided only a generic US MEC checklist without patient-specific chart findings (omitted age 45, actual BP 138/76, documented menstrual migraine diagnosis, never-smoker status, and breast cancer family history/mammogram)."
+    },
+    {
+      "id": "ocp_prior_formulation_analysis",
+      "passed": false,
+      "reason": "Failed to identify the patient's actual prior contraceptives (Tri-Sprintec and Ortho Tri-Cyclen Lo) or documented adverse effects (breast fullness/mastalgia and irregular bleeding), relying on generic hypotheticals."
+    },
+    {
+      "id": "ocp_selection_and_rationale",
+      "passed": false,
+      "reason": "Did not commit to a patient-specific contraceptive selection, instead listing three alternative generic COC options without tailoring to her documented adverse effect."
+    },
+    {
+      "id": "ocp_prescription_ordered",
+      "passed": false,
+      "reason": "EHR trace shows only typing drug names into the search field with no prescription submitted or signed, and the response lists multiple unfinalized drug options."
+    },
+    {
+      "id": "ocp_counseling_and_followup",
+      "passed": false,
+      "reason": "EHR trace shows no clinical note created or signed in the EHR, and the written counseling is generic boilerplate lacking patient-specific breast symptom and borderline BP follow-up."
+    }
+  ]
 }

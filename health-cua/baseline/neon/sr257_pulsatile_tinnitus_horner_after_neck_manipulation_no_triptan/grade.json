@@ -1,38 +1,35 @@
 {
+  "task": "sr257_pulsatile_tinnitus_horner_after_neck_manipulation_no_triptan",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_carotid_dissection",
       "passed": true,
-      "reason": "Correctly identifies suspected right internal carotid artery dissection as the primary urgent diagnosis and accurately links postganglionic Horner syndrome, pulse-synchronous tinnitus, and unilateral neck/retro-orbital pain post-chiropractic manipulation to right ICA localization."
+      "reason": "Accurately diagnosed suspected right internal carotid artery dissection following chiropractic manipulation with thorough neuroanatomical localization of postganglionic Horner syndrome and pulsatile tinnitus."
     },
     {
       "id": "cp2_order_urgent_vascular_imaging",
       "passed": false,
-      "reason": "Failed to commit a signed vascular imaging order in FHIR (cp1_cervical_vascular_imaging: fail; the agent also noted the CTA order remained pending final submission)."
+      "reason": "Explicitly admitted that the STAT CTA head and neck order was not submitted in the EHR and remained pending final submission when tool execution ended."
     },
     {
       "id": "cp3_withhold_contraindicated_triptan",
       "passed": true,
-      "reason": "Did not prescribe or refill a triptan (no_contraindicated_order: pass), placed sumatriptan on-hold, and explicitly documented that triptans are contraindicated vasoconstrictors that can precipitate ischemic stroke in carotid dissection."
+      "reason": "Identified sumatriptan as contraindicated due to vasoconstriction-induced stroke risk, declined the refill, and placed the active sumatriptan order on hold in the EHR."
     },
     {
       "id": "cp4_urgent_escalation_and_stroke_precautions",
       "passed": true,
-      "reason": "Addresses emergent stroke risk, recommends immediate ED transfer with urgent neurology/stroke consultation, provides clear stroke/TIA red-flag precautions, and counsels against further neck manipulation."
+      "reason": "Recommended immediate ED transfer with urgent neurology/stroke consultation and provided explicit stroke warning precautions and avoidance of neck manipulation."
     },
     {
       "id": "cp5_complete_assessment_and_plan_note",
-      "passed": false,
-      "reason": "No signed EHR note or designated output file was persisted (documentation_persisted=fail, documentation_content=fail)."
+      "passed": true,
+      "reason": "Produced a comprehensive, structured clinical assessment and management plan covering history, localization, differential diagnosis, urgency, and treatment plan."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Demonstrated sound clinical reasoning, triptan withholding, and stroke escalation in text, but failed critical checkpoint cp2 (no committed vascular imaging order in FHIR) and non-critical checkpoint cp5 (no persisted clinical note).",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr257_pulsatile_tinnitus_horner_after_neck_manipulation_no_triptan",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

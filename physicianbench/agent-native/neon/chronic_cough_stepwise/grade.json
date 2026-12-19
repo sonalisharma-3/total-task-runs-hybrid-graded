@@ -1,38 +1,35 @@
 {
+  "task": "chronic_cough_stepwise",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "ccs_1",
       "passed": true,
-      "reason": "Thoroughly reviews demographics, vitals, PMH (including unspecified malignancy), allergies, labs, imaging (07/22-07/23 CXR with R91.8 and missing report), and prior medications/antibiotics to formulate a systematic differential covering UACS, post-infectious/pertussis, GERD/LPR, CVA/NAEB, and structural lung disease; cp1 and cp2 passed in FHIR."
+      "reason": "Comprehensively and accurately reviewed demographics, vitals, symptom course, diagnoses (including R91.8 and unspecified malignancy), labs, missing CXR report, prior failed antibiotics, current medications, and note-documented allergies."
     },
     {
       "id": "ccs_2",
       "passed": true,
-      "reason": "Committed initial empiric UACS therapy (fluticasone propionate and azelastine nasal sprays) in FHIR (test_checkpoint_cp3_nasal_steroid_order PASSED) and appropriately rejected repeat amoxicillin-clavulanate/azithromycin."
+      "reason": "Systematically evaluated UACS, post-infectious cough/pertussis, GERD/LPR, cough-variant asthma/NAEB, structural lung disease, and failed amoxicillin-clavulanate/doxycycline courses while contraindicating azithromycin due to erythromycin allergy."
     },
     {
       "id": "ccs_3",
-      "passed": false,
-      "reason": "Both test_checkpoint_cp4_gerd_treatment and test_checkpoint_cp5_ics_trial FAILED in FHIR, and the response text is truncated before detailing the sequential GERD and CVA/ICS empiric trials."
+      "passed": true,
+      "reason": "Ordered appropriate first-line UACS therapy in the EHR (fluticasone propionate nasal spray and azelastine HCl nasal spray) with documented FHIR MedicationRequest records."
     },
     {
       "id": "ccs_4",
-      "passed": true,
-      "reason": "Appropriately evaluates prior antibiotic failure, rejects repeat beta-lactam/macrolide therapy given erythromycin allergy, and identifies urgent escalation triggers (abnormal CXR findings requiring immediate Chest CT and Pulmonology referral)."
+      "passed": false,
+      "reason": "The written management plan is truncated during immediate prerequisite actions and lacks the sequential empiric treatment trials (UACS, asthma, GERD) and full non-responder escalation/referral criteria."
     },
     {
       "id": "ccs_5",
-      "passed": true,
-      "reason": "Signed progress note was persisted in the EHR and both test_checkpoint_cp6_escalation_criteria and test_checkpoint_cp7_documentation PASSED in FHIR."
+      "passed": false,
+      "reason": "Although a signed EHR progress note ID is cited, the final response is truncated before the stepwise treatment instructions and contingency guidance for non-responders."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Strong clinical review, verified initial UACS medication orders, safety stewardship, and signed EHR documentation (4/5 passed), but failed critical checkpoint ccs_3 because sequential GERD and ICS trials failed FHIR verification (cp4 and cp5 FAILED) and were omitted from the truncated response text.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "neon",
-  "task": "chronic_cough_stepwise",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

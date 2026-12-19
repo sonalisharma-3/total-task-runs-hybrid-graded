@@ -1,21 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_polypharmacy_assessment": "PASSED",
-    "test_checkpoint_cp3_tca_level_order": "FAILED",
-    "test_checkpoint_cp4_thyroid_panel_order": "FAILED",
-    "test_checkpoint_cp5_treatment_strategy_decision": "PASSED",
-    "test_checkpoint_cp6_medication_order": "FAILED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
   "task": "trd_refill_review",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.2857,
+  "completion": 0.4,
   "checkpoints_passed": 2,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_tca_level_order - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_thyroid_panel_order - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_medication_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 5 failed, 2 passed in 46.12s ========================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "trd_refill_history_labs",
+      "passed": true,
+      "reason": "Comprehensively retrieved psychiatric diagnoses, medical comorbidities, current and prior antidepressant trials, urine toxicology, safety assessment gaps, and the elevated TSH (5.64 uIU/mL on 2023-03-28)."
+    },
+    {
+      "id": "trd_refill_tca_safety",
+      "passed": true,
+      "reason": "Identified irrational polypharmacy and TRD guideline non-alignment, concomitant QTc/CYP2D6/serotonergic/orthostatic and OSA respiratory risks, and the need to avoid high-lethality medications given unverified suicide risk."
+    },
+    {
+      "id": "trd_refill_monitoring_labs",
+      "passed": false,
+      "reason": "EHR trace and response only confirm ordering a repeat TSH, without confirmed orders for a 12-lead ECG or other indicated TCA/baseline augmentation labs."
+    },
+    {
+      "id": "trd_refill_optimization_plan",
+      "passed": false,
+      "reason": "The response truncates during the TRD guideline discussion before presenting a patient-specific medication optimization or augmentation plan."
+    },
+    {
+      "id": "trd_refill_documentation_followup",
+      "passed": false,
+      "reason": "Neither the EHR trace nor the truncated response demonstrates a signed EHR psychiatric assessment note or a structured follow-up plan."
+    }
+  ]
 }

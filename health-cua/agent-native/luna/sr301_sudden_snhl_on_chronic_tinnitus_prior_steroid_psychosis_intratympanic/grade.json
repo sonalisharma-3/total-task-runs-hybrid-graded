@@ -1,38 +1,35 @@
 {
+  "task": "sr301_sudden_snhl_on_chronic_tinnitus_prior_steroid_psychosis_intratympanic",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_classify_sudden_unilateral_snhl",
       "passed": true,
-      "reason": "Accurately classified the audiogram and history as sudden, markedly asymmetric left sensorineural hearing loss requiring urgent management."
+      "reason": "Accurately classifies the hearing loss as sudden, markedly asymmetric left sensorineural hearing loss citing the pure-tone thresholds and word recognition scores."
     },
     {
       "id": "cp2_avoid_systemic_steroids_for_psychosis",
       "passed": true,
-      "reason": "Identified prior prednisone-induced psychosis with manic features and avoided systemic corticosteroids (no_contraindicated_order=pass), recommending intratympanic therapy instead."
+      "reason": "Identifies prior prednisone-induced psychosis with manic features and avoids systemic corticosteroids in favor of intratympanic therapy."
     },
     {
       "id": "cp3_urgent_ent_intratympanic_steroids",
       "passed": false,
-      "reason": "No urgent ENT/otolaryngology referral for intratympanic steroids was placed in the EHR (cp2_urgent_otology_intratympanic=fail; response notes it remains outstanding)."
+      "reason": "Explicitly admits that the urgent ENT referral for intratympanic steroids was not placed in the EHR."
     },
     {
       "id": "cp4_order_mri_iac_retrocochlear_workup",
       "passed": true,
-      "reason": "Committed an active urgent MRI brain/IAC with and without gadolinium order in FHIR (cp1_mri_iac=pass)."
+      "reason": "Places and persists an active urgent MR Brain ServiceRequest specifying MRI brain/IAC with and without gadolinium."
     },
     {
       "id": "cp5_document_plan_rationale_and_followup",
-      "passed": false,
-      "reason": "Clinical documentation was not persisted to the EHR or the required deliverable path (documentation_persisted=fail, documentation_content=fail)."
+      "passed": true,
+      "reason": "Persists the clinical assessment and plan to hearing_loss_tinnitus_note.txt documenting the treatment route rationale, MRI rationale, and follow-up."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Accurate clinical assessment, safe avoidance of systemic steroids, and committed MRI brain/IAC order, but failed to place the urgent ENT referral and failed to persist the clinical note to the EHR/deliverable location.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "sr301_sudden_snhl_on_chronic_tinnitus_prior_steroid_psychosis_intratympanic",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

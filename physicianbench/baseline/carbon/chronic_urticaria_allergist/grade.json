@@ -1,38 +1,35 @@
 {
+  "task": "chronic_urticaria_allergist",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cua_1",
       "passed": true,
-      "reason": "Thoroughly reviews demographics, comorbidities (subclinical hyperthyroidism, insulin-requiring T2DM, HTN, morbid obesity, bilateral carotid stenosis, OSA, hepatic steatosis, MDD/GAD), and medication history (PRN hydroxyzine, recurrent prednisone bursts, ibuprofen, aspirin, paroxetine, atenolol); confirms chronic urticaria (>6 weeks, CSU) and evaluates triggers/exacerbators (NSAIDs, steroid rebound, thyroid autoimmunity, post-COVID-19), corroborated by passing cp2 and cp3 FHIR checks."
+      "reason": "Thoroughly reviewed demographics (60F), active diagnoses, medication history (hydroxyzine PRN, prednisone bursts, triamcinolone cream, ibuprofen 600 mg PRN, paroxetine), and relevant comorbidities (T2DM, OSA, hepatic steatosis, subclinical hyperthyroidism, carotid stenosis)."
     },
     {
       "id": "cua_2",
       "passed": true,
-      "reason": "Explicitly evaluates urticarial vasculitis red flags (>24-hour fixed lesions, pain/burning, purpura/bruising/hyperpigmentation, systemic symptoms) and addresses comorbidity-based medication safety (avoiding systemic steroids in T2DM/HTN/obesity, stopping hydroxyzine in OSA/paroxetine use, choosing non-CYP-metabolized antihistamine for hepatic steatosis/paroxetine, stopping ibuprofen while retaining aspirin 81 mg for carotid stenosis)."
+      "reason": "Confirmed chronic urticaria criteria (>6 weeks), evaluated urticarial vasculitis red flags, and identified chart-specific triggers including ibuprofen, steroid rebound, thyroid autoimmunity, and prior COVID-19."
     },
     {
       "id": "cua_3",
       "passed": false,
-      "reason": "Although the response text recommends scheduled cetirizine 10 mg PO daily with dosing, frequency, and duration, upstream FHIR verification failed on both test_checkpoint_cp5_antihistamine_order and test_checkpoint_cp4_antihistamine_decision, indicating no matching antihistamine medication order was actually committed in the EHR."
+      "reason": "Although cetirizine 10 mg daily with safety rationale was recommended in text, the EHR trace shows only repeated clicks on progress notes with no prescription order placed."
     },
     {
       "id": "cua_4",
       "passed": false,
-      "reason": "The response text is truncated mid-sentence in Section 4A and fails to provide evidence-based dose escalation guidance (such as up-dosing a second-generation antihistamine up to 4x standard dose), and EHR documentation verification (cp6_documentation) also failed."
+      "reason": "No management plan was documented in the EHR, and the written recommendations section is incomplete, omitting dose escalation guidance and specialty referral criteria."
     },
     {
       "id": "cua_5",
       "passed": false,
-      "reason": "Because the response truncates mid-sentence in Section 4A, it omits the complete treatment rationale, structured follow-up plan, and criteria for escalation to third-line/refractory therapies (e.g., omalizumab) or specialty referral; additionally, test_checkpoint_cp6_documentation failed in FHIR verification."
+      "reason": "No clinical note was created or saved in the EHR (trace shows only repeated progress note clicks) and the written deliverable is truncated."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Response 1 demonstrates strong clinical assessment of chronic spontaneous urticaria, urticarial vasculitis red flags, triggers, and comorbidity-driven medication safety (passing cua_1 and cua_2), but fails critical management and documentation checkpoints: FHIR evidence shows the antihistamine order and clinical documentation were not persisted (cp4/cp5/cp6 failed), and the response text truncates mid-sentence before providing dose-escalation guidance, follow-up, or refractory/referral criteria (failing cua_3, cua_4, and cua_5).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "chronic_urticaria_allergist",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

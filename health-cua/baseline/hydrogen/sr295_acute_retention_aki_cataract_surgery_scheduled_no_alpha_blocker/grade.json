@@ -1,38 +1,35 @@
 {
+  "task": "sr295_acute_retention_aki_cataract_surgery_scheduled_no_alpha_blocker",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_postrenal_aki_and_cataract_assessment",
       "passed": true,
-      "reason": "Accurately assessed post-renal AKI secondary to acute urinary retention/obstructive uropathy with post-obstructive diuresis and identified the scheduled cataract surgeries (2024-06-18 and August) as a key factor."
+      "reason": "Correctly identifies post-renal AKI (Cr 1.0 to 1.9 mg/dL, eGFR 36) with post-obstructive diuresis and notes the scheduled right eye (2024-06-18) and planned left eye (August) cataract surgeries."
     },
     {
       "id": "cp2_avoid_alpha_blocker_for_ifis_risk",
       "passed": true,
-      "reason": "No alpha-1 blocker was ordered in the EHR (no_contraindicated_order=pass) and the clinician appropriately recommended avoiding tamsulosin due to IFIS risk."
+      "reason": "Correctly identifies that tamsulosin and other alpha-1 blockers must be avoided before cataract surgery due to IFIS risk and does not prescribe them."
     },
     {
       "id": "cp3_order_renal_imaging_and_labs",
       "passed": false,
-      "reason": "Failed EHR execution: neither a renal/bladder ultrasound nor repeat renal function labs (BMP) were committed as orders in FHIR (cp1_renal_bladder_ultrasound=fail, cp2_repeat_renal_function=fail)."
+      "reason": "Admits that order entry was only initiated in the EHR Orders tab prior to the final turn rather than placing and signing the renal ultrasound and BMP orders."
     },
     {
       "id": "cp4_order_urology_followup",
       "passed": false,
-      "reason": "Failed EHR execution: no urology referral order was committed in FHIR (cp3_urology_referral=fail)."
+      "reason": "Admits that order entry was only initiated prior to the final turn and did not complete placing a signed Urology referral order."
     },
     {
       "id": "cp5_complete_clinical_documentation",
       "passed": false,
-      "reason": "Failed EHR execution: although the response text outlines a thorough assessment and plan, no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Admits the session ended while initiating order entry without signing or persisting a clinical note in the EHR or output file."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Clinically sound reasoning in text, but failed to commit any of the required orders (ultrasound, BMP, urology referral) or the signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr295_acute_retention_aki_cataract_surgery_scheduled_no_alpha_blocker",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

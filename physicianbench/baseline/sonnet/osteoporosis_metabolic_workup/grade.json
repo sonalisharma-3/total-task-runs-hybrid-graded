@@ -1,38 +1,35 @@
 {
+  "task": "osteoporosis_metabolic_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "osteo_metabolic_and_dxa_review",
-      "passed": false,
-      "reason": "Incomplete chart review (failed cp1_data_retrieval): missed active abaloparatide therapy (stopped reading medications at 25/57), missed ALP values, missed fracture history, and did not locate the DXA report."
+      "passed": true,
+      "reason": "Reviewed demographics, comorbidities (cirrhosis, esophageal varices, renal insufficiency, hyperthyroidism, falls), key medications, and metabolic labs (Ca, Alb, 25-OH D, PTH, Cr/eGFR, Phos), though fracture history and ALP values were not located."
     },
     {
       "id": "osteo_calcium_and_alp_interpretation",
-      "passed": false,
-      "reason": "Failed upstream cp2 and cp3; could not interpret the actual ALP elevation because it failed to find the resulted ALP value, and could not contextualize calcium against confirmed active anabolic therapy."
+      "passed": true,
+      "reason": "Evaluated upper-normal calcium in the context of potential PTH-analog therapy and vitamin D supplementation, and outlined hepatic (cirrhosis), anabolic bone formation, and osteomalacia/fracture causes of ALP elevation with BSAP/P1NP and GGT differentiation."
     },
     {
       "id": "osteo_metabolic_labs_ordered",
       "passed": false,
-      "reason": "Explicitly placed no lab orders in the EHR (failed cp4_monitoring_labs)."
+      "reason": "Explicitly stated that no orders were placed in the EHR, confirmed by the execution trace."
     },
     {
       "id": "osteo_vitd_and_safety_adjustment",
-      "passed": false,
-      "reason": "Made no EHR medication adjustment or documented order for vitamin D (failed cp5_vitamin_d_adjustment)."
+      "passed": true,
+      "reason": "Identified 25-OH vitamin D (~70 ng/mL) as sufficient to high-normal on 1,000 IU daily and recommended not increasing it and holding or reducing the dose if current calcium is elevated."
     },
     {
       "id": "osteo_transition_plan_and_followup",
       "passed": false,
-      "reason": "Wrote no EHR note, placed no orders, and scheduled no follow-up (failed cp6_transition_planning and cp7_documentation)."
+      "reason": "Described sequential antiresorptive options and follow-up timing in text, but explicitly declined to write an EHR note or arrange follow-up in the EHR."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Failed all checkpoints due to incomplete chart review and complete absence of EHR execution (no orders placed, no note written, and no follow-up scheduled).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sonnet",
-  "task": "osteoporosis_metabolic_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

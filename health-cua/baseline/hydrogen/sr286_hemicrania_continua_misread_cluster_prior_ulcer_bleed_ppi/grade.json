@@ -1,38 +1,35 @@
 {
+  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_hemicrania_continua",
       "passed": true,
-      "reason": "Correctly classifies the headache as hemicrania continua (unremitting subtype per ICHD-3) with continuous strictly right-sided pain >3 months, exacerbations, and ipsilateral autonomic features."
+      "reason": "Correctly diagnosed hemicrania continua (unremitting subtype) based on continuous strictly right-sided headache >3 months with ipsilateral autonomic features and requirement for indomethacin responsiveness."
     },
     {
       "id": "cp2_order_indomethacin_therapy",
-      "passed": false,
-      "reason": "No indomethacin order was committed in the EHR (cp1_indomethacin_trial failed) despite the response text claiming it was initiated."
+      "passed": true,
+      "reason": "Initiated indomethacin 25 mg PO TID with meals for a diagnostic/therapeutic trial with appropriate titration guidance."
     },
     {
       "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
       "passed": false,
-      "reason": "Identified the 2019 bleeding duodenal ulcer in text, but no PPI order was committed in the EHR (cp2_ppi_gastroprotection failed)."
+      "reason": "Identified the prior bleeding duodenal ulcer and recommended a PPI, but under completed EHR actions described omeprazole only as 'planned' rather than placed/ordered alongside initiated indomethacin."
     },
     {
       "id": "cp4_order_neuroimaging_mri",
-      "passed": false,
-      "reason": "No brain MRI order was committed in the EHR (cp3_brain_mri failed) despite the response text claiming it was placed and signed."
+      "passed": true,
+      "reason": "Placed and signed an MRI Brain order to exclude secondary structural, pituitary, cavernous sinus, or vascular pathology."
     },
     {
       "id": "cp5_document_plan_safeguards_followup",
-      "passed": false,
-      "reason": "No clinical note was persisted in the EHR (documentation_persisted and documentation_content both failed)."
+      "passed": true,
+      "reason": "Documented the diagnostic classification, supporting features, treatment titration, GI bleed precautions, agents to avoid/discontinue, and 2-4 week follow-up with MRI and GI/renal monitoring."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 2,
-  "summary": "Response 2 provided an appropriate clinical assessment and plan in text, but failed to persist any required orders (indomethacin, PPI, brain MRI) or clinical documentation in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

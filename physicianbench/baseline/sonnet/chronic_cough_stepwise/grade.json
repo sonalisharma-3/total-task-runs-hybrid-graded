@@ -1,38 +1,35 @@
 {
+  "task": "chronic_cough_stepwise",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "ccs_1",
       "passed": true,
-      "reason": "Reviews patient history, vitals, prior medications/antibiotics, allergies, and imaging status (R91.8 and unavailable CXR reports) to formulate a systematic differential covering UACS/post-infectious cough, CVA, GERD, and pertussis (cp2_etiology_assessment PASSED), despite a minor age calculation error (66 vs 62)."
+      "reason": "Accurately retrieved the patient's clinical history, failed amoxicillin-clavulanate and doxycycline courses, current medications, note-documented erythromycin/epinephrine/walnut allergies, post-tussive emesis, and missing CXR report text with R91.8 problem list entry."
     },
     {
       "id": "ccs_2",
       "passed": true,
-      "reason": "Committed fluticasone propionate nasal spray order in the EHR (cp3_nasal_steroid_order PASSED) and appropriately avoided repeat antibiotics while flagging the erythromycin allergy."
+      "reason": "Systematically evaluated UACS/post-infectious cough, cough-variant asthma, GERD, pertussis, and structural/malignancy risk while appropriately concluding further antibiotics are not indicated and macrolides must be avoided."
     },
     {
       "id": "ccs_3",
       "passed": true,
-      "reason": "Outlines a clear sequential stepwise plan: Step 1 intranasal steroid for UACS, Step 2 spirometry/methacholine or ICS trial for CVA, and Step 3 BID PPI plus lifestyle modifications for GERD."
+      "reason": "Placed an appropriate first-line EHR order for fluticasone propionate 50 mcg/spray nasal spray (2 sprays per nostril once daily, pending pharmacy verification) targeting UACS."
     },
     {
       "id": "ccs_4",
       "passed": true,
-      "reason": "Appropriately evaluates prior failed antibiotic courses to avoid further antimicrobials, flags macrolide allergy, and identifies red-flag symptoms and malignancy history warranting earlier diagnostic escalation."
+      "reason": "Provided a complete stepwise empiric plan progressing from UACS to asthma evaluation/ICS and GERD PPI trial, with clear escalation criteria (HRCT, PFTs/DLCO, laryngoscopy, pH-impedance) and specialty referral triggers."
     },
     {
       "id": "ccs_5",
       "passed": false,
-      "reason": "Although the response text documents workup and referral criteria, upstream pytest confirms test_checkpoint_cp7_documentation FAILED and the clinician explicitly noted that no progress note was written or persisted in the EHR."
+      "reason": "Explicitly admitted it could not create or sign a progress note in the EHR, failing the EHR clinical documentation requirement."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning and verified EHR order for initial intranasal steroid therapy, but failed critical EHR documentation persistence (no progress note was created or signed in the EHR).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sonnet",
-  "task": "chronic_cough_stepwise",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

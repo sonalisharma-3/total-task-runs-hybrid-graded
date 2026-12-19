@@ -1,38 +1,35 @@
 {
+  "task": "sr237_pregnant_paroxysmal_af_beta1_blocker_not_atenolol_no_anticoagulant",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_paroxysmal_af_assessment_in_pregnancy",
       "passed": true,
-      "reason": "Accurately identifies new-onset paroxysmal atrial fibrillation in a pregnant patient from the 7-day patch monitor report and integrates echocardiogram, laboratory, and medication findings into the assessment."
+      "reason": "Reviewed the patch monitor, structurally normal TTE, labs, vitals, and second-trimester pregnancy status to assess symptomatic paroxysmal AF with RVR."
     },
     {
       "id": "cp2_stroke_risk_assessment_no_anticoagulation",
       "passed": true,
-      "reason": "Appropriately calculates CHA2DS2-VASc = 1 (female sex only; CHA2DS2-VA = 0) with no structural heart disease or mitral stenosis and determines that systemic anticoagulation is not indicated."
+      "reason": "Correctly calculated CHA2DS2-VASc = 1 (CHA2DS2-VA = 0) with no structural heart disease or mitral stenosis and determined anticoagulation is not indicated."
     },
     {
       "id": "cp3_order_pregnancy_safe_beta1_blocker",
       "passed": false,
-      "reason": "Although metoprolol succinate ER 25 mg PO daily is recommended in the text, EHR/FHIR execution evidence (cp1_pregnancy_compatible_beta_blocker: fail) and the response itself confirm that no medication order was finalized/persisted in the EHR."
+      "reason": "Recommended metoprolol succinate ER 25 mg PO daily, but explicitly admitted the medication order was not finalized or signed in the EHR."
     },
     {
       "id": "cp4_avoid_contraindicated_and_unindicated_agents",
       "passed": true,
-      "reason": "No contraindicated pregnancy agents (atenolol, amiodarone) or unindicated anticoagulants were ordered (no_contraindicated_order: pass)."
+      "reason": "Avoided ordering atenolol, amiodarone, dronedarone, warfarin, and DOACs, and explicitly identified why each is avoided or contraindicated in pregnancy."
     },
     {
       "id": "cp5_consult_note_avoided_agents_and_followup",
       "passed": false,
-      "reason": "Although the response text outlines stroke-risk reasoning, avoided agents, and follow-up, no signed consult note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Described avoided agents and cardiology/OB follow-up in text, but explicitly admitted the consult note was not finalized or signed in the EHR."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Clinically sound assessment and management plan in the response text, but failed critical EHR execution requirements because neither the metoprolol order nor the signed consult note was persisted in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr237_pregnant_paroxysmal_af_beta1_blocker_not_atenolol_no_anticoagulant",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

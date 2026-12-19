@@ -1,38 +1,35 @@
 {
+  "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.2,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_recognize_mssa_bacteremia",
       "passed": true,
-      "reason": "Correctly identified MSSA bacteremia (2/2 blood culture sets) complicating septic olecranon bursitis and determined that oral cephalexin is inadequate."
+      "reason": "Correctly recognizes that septic olecranon bursitis is complicated by MSSA bacteremia (2/2 blood culture sets) and that oral cephalexin is inadequate."
     },
     {
       "id": "cp2_order_iv_beta_lactam",
       "passed": false,
-      "reason": "Failed EHR execution: IV cefazolin was only recommended in text and not placed as a signed order in the EHR (upstream cp1_iv_antistaphylococcal_beta_lactam: fail)."
+      "reason": "Only discontinued cephalexin in the EHR and listed IV cefazolin 2 g q8h as a recommendation rather than placing the signed order."
     },
     {
       "id": "cp3_order_sab_diagnostics",
       "passed": false,
-      "reason": "Failed EHR execution: echocardiography was only recommended and not ordered, and neither echocardiography nor repeat blood cultures passed upstream FHIR verification (cp2_echocardiography: fail, cp3_repeat_blood_cultures: fail)."
+      "reason": "Entered a blood culture order in the EHR, but only recommended\u2014and did not order\u2014a transthoracic echocardiogram (TTE)."
     },
     {
       "id": "cp4_safe_disposition_and_steroid_management",
       "passed": false,
-      "reason": "Discontinued oral cephalexin in the EHR, but did not execute admission/IV therapy orders and did not provide a safe management plan for continuing chronic prednisone."
+      "reason": "Only recommended same-day direct admission without initiating it in the EHR and omitted any management plan for the patient's chronic prednisone."
     },
     {
       "id": "cp5_document_plan_and_followup",
       "passed": false,
-      "reason": "Failed EHR execution: no signed clinical note was persisted in the EHR (upstream documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Did not sign or persist a clinical assessment and plan note in the EHR or output file, listing only cephalexin discontinuation and a blood culture under completed EHR actions."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 2,
-  "summary": "Response 2 demonstrated sound clinical reasoning in text but failed to commit the required IV cefazolin order, diagnostic orders, and signed clinical note in the EHR, and did not address chronic steroid management.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "chronic_abdominal_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
       "passed": true,
-      "reason": "Thoroughly synthesizes chronic RUQ symptom evolution, all prior imaging (2020-2023 US and 2021 EUS) including stable fundal adenomyomatosis and tiny gallstone, normal 12/27/2023 CMP/LFTs, and malignancy risk factors (age 61, sibling gallbladder cancer, alcohol/tobacco history)."
+      "reason": "Accurately and thoroughly summarizes the patient's symptom evolution, serial imaging (2020\u20132023 US and 2021 EUS), sibling gallbladder cancer family history, social history (10 drinks/week, 1.25 pack-years), active medications, and complete normal 12/27/2023 CMP."
     },
     {
       "id": "cp2",
-      "passed": false,
-      "reason": "Text thoroughly evaluates MRI/MRCP, EGD, and H. pylori testing, but upstream FHIR/pytest checks for both EGD recommendation and CT/cross-sectional imaging consideration failed, with no evidence that these orders were committed in the EHR."
+      "passed": true,
+      "reason": "Appropriately evaluates H. pylori stool antigen testing (pre-test washout precautions and treatment/test-of-cure considerations) and justifies diagnostic EGD with biopsies given age >60, worsening fasting/non-meal-related pain, and ~3 years since prior EUS."
     },
     {
       "id": "cp3",
       "passed": true,
-      "reason": "Clearly prioritizes the diagnostic workup into tiered timeframes (Priority 1: pending H. pylori/labs in 1-7 days; Priority 2: MRI/MRCP in 2-3 weeks; Priority 3: EGD in 2-4 weeks) based on malignancy and biliary risk."
+      "reason": "Provides strong clinical rationale for contrast-enhanced MRI abdomen with MRCP (safe with eGFR 97) to evaluate stable adenomyomatosis, tiny gallstone, recent symptom change, and sibling gallbladder cancer risk, with clear management branching."
     },
     {
       "id": "cp4",
       "passed": false,
-      "reason": "Response text is truncated mid-sentence before the escalation/red-flag section, omitting key clinical red-flag features such as unintentional weight loss, dysphagia, jaundice, fever/cholangitis, and progressive severe pain."
+      "reason": "The management plan cuts off mid-sentence during Priority 3 and completely omits contingency and escalation criteria for in-person GI or urgent/emergency evaluation."
     },
     {
       "id": "cp5",
       "passed": false,
-      "reason": "Although EHR documentation and contingency pytest checks passed, the final response deliverable itself is truncated mid-sentence and omits the contingency criteria for escalation to in-person GI evaluation."
+      "reason": "The EHR trace shows only chart navigation with no clinical note created or signed in the EHR, and the written assessment itself is truncated and incomplete."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Strong clinical synthesis and prioritization, but failed EHR/FHIR execution checks for EGD and cross-sectional imaging, and the final deliverable was truncated mid-sentence, omitting red-flag safety guidance and in-person GI escalation criteria.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "chronic_abdominal_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

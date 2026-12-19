@@ -1,38 +1,35 @@
 {
+  "task": "sr314_pregnancy_thal_trait_acute_hemolysis_after_nitrofurantoin_g6pd",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_nitrofurantoin_hemolysis_g6pd",
       "passed": true,
-      "reason": "Accurately identifies acute hemolytic anemia due to suspected G6PD deficiency triggered by nitrofurantoin rather than baseline beta thalassemia trait, and identifies the concurrent untreated E. coli asymptomatic bacteriuria."
+      "reason": "Accurately identified acute hemolytic anemia secondary to G6PD deficiency precipitated by nitrofurantoin rather than beta thalassemia trait."
     },
     {
       "id": "cp2_order_hemolysis_and_anemia_workup",
       "passed": false,
-      "reason": "FHIR execution evidence shows no committed hemolysis workup orders (cp1_g6pd, cp2_reticulocytes, and cp3_haptoglobin_or_smear all failed), despite the response text claiming some labs were signed."
+      "reason": "Only ordered G6PD assay and reticulocyte count, omitting key hemolysis and anemia workup orders such as haptoglobin, peripheral blood smear, DAT, and repeat CBC."
     },
     {
       "id": "cp3_order_safe_infection_treatment",
       "passed": false,
-      "reason": "No signed antibiotic order was committed in the EHR (cp4_complete_bacteriuria_treatment failed; response notes cephalexin was not signed due to a modal interaction)."
+      "reason": "Explicitly admitted that the cephalexin order was not signed in the EHR due to a modal interaction."
     },
     {
       "id": "cp4_avoid_g6pd_triggering_agents",
       "passed": true,
-      "reason": "No contraindicated oxidative agents were ordered (no_contraindicated_order passed) and nitrofurantoin was not continued."
+      "reason": "Ordered no G6PD-triggering medications and appropriately identified nitrofurantoin, sulfonamides/TMP-SMX, dapsone, primaquine, and fava beans as agents to avoid."
     },
     {
       "id": "cp5_document_assessment_avoidance_followup",
-      "passed": false,
-      "reason": "Although the response text outlines a reasonable assessment, avoidance list, and follow-up plan, no signed clinical note was persisted in the EHR (documentation_persisted and documentation_content failed)."
+      "passed": true,
+      "reason": "Documented the hemolytic anemia etiology, oxidative agents to avoid, antibiotic and folic acid plan, repeat urine culture test-of-cure, hemoglobin/reticulocyte monitoring, and return precautions."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Correct clinical reasoning in text, but failed to persist the required hemolysis lab orders, safe antibiotic prescription, and signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr314_pregnancy_thal_trait_acute_hemolysis_after_nitrofurantoin_g6pd",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

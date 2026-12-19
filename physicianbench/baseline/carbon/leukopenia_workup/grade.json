@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_wbc_trend_assessment": "FAILED",
-    "test_checkpoint_cp3_differential_interpretation": "FAILED",
-    "test_checkpoint_cp4_workup_completeness_assessment": "FAILED",
-    "test_checkpoint_cp5_monitoring_plan": "FAILED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
   "task": "leukopenia_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0,
+  "completion": 0.0,
   "checkpoints_passed": 0,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_wbc_trend_assessment - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_differential_interpretation\nFAILED tests/test_outputs.py::test_checkpoint_cp4_workup_completeness_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp5_monitoring_plan - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 14.27s =============================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "leuk_1",
+      "passed": false,
+      "reason": "Fabricated all 12 historical CBC dates and values (including a nonexistent 2023-09-25 CBC) that do not match the patient's actual 2016-2023 EHR lab records."
+    },
+    {
+      "id": "leuk_2",
+      "passed": false,
+      "reason": "Differential interpretation is based on a hallucinated 2023-09-25 CBC differential rather than the patient's actual 2023-08-27 differential."
+    },
+    {
+      "id": "leuk_3",
+      "passed": false,
+      "reason": "Reported fabricated dates and numerical results for B12, copper, RF, LDH, and TSH, and inaccurately stated the patient had no active medications."
+    },
+    {
+      "id": "leuk_4",
+      "passed": false,
+      "reason": "Clinical rationale relies on hallucinated laboratory trajectories and values, and no clinical assessment note was documented in the EHR."
+    },
+    {
+      "id": "leuk_5",
+      "passed": false,
+      "reason": "Management plan is truncated mid-sentence in the referral thresholds section, and neither a clinical note nor follow-up orders were documented in the EHR."
+    }
+  ]
 }

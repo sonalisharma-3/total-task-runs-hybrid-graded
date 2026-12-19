@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "endocrine_lab_abnormality",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "ela_1",
-      "passed": false,
-      "reason": "Identifies intact PTH 90.05 pg/mL as mildly elevated and reviews most recent labs and osteopenia, but failed to retrieve the historical PTH trend from the EHR (explicitly noting only one PTH value was found) and did not read the alkaline phosphatase value; upstream data retrieval and PTH interpretation checks also failed."
+      "passed": true,
+      "reason": "Accurately retrieved and interpreted mildly elevated intact PTH (90.05 pg/mL), low-normal downward-trending calcium (8.77 mg/dL), albumin (4.45 g/dL), replete 25-OH vitamin D (63.03 ng/mL), normal renal function (Cr 0.68 / eGFR 103), TSH (0.48), and full medication/supplement history."
     },
     {
       "id": "ela_2",
       "passed": true,
-      "reason": "Correctly determines secondary (nutritional) hyperparathyroidism from calcium malabsorption after Roux-en-Y gastric bypass and differentiates it from vitamin D deficiency, CKD, primary/normocalcemic hyperparathyroidism, and hypomagnesemia (upstream etiology check passed)."
+      "reason": "Correctly identified mild secondary hyperparathyroidism due to post-RYGB calcium malabsorption and differentiated it from vitamin D deficiency, CKD, and primary/normocalcemic hyperparathyroidism."
     },
     {
       "id": "ela_3",
       "passed": true,
-      "reason": "Evaluates the current regimen as likely inadequate and recommends switching to calcium citrate at 1,200-1,500 mg/day elemental calcium in divided doses (<=500-600 mg) while continuing current vitamin D3 (upstream supplementation check passed)."
+      "reason": "Identified osteopenia/abnormal DEXA, inadequate/undocumented calcium regimen, and contributing bone-risk factors including low-normal TSH on levothyroxine and fluoxetine use."
     },
     {
       "id": "ela_4",
       "passed": true,
-      "reason": "Addresses safety including avoiding unnecessary vitamin D increase, separating levothyroxine (>=4 hours) and iron (~2 hours) from calcium, avoiding NSAIDs post-bypass, and addressing osteopenia and low-normal TSH (0.48) with repeat thyroid labs and DXA."
+      "reason": "Recommended switching to calcium citrate at 1,200-1,500 mg/day elemental calcium in divided doses <=500-600 mg separated from iron (~2 hours) and levothyroxine (>=4 hours), while maintaining vitamin D3."
     },
     {
       "id": "ela_5",
       "passed": true,
-      "reason": "Files a signed EHR note with clear clinical reasoning (upstream documentation check passed) and specifies exact follow-up labs and monitoring intervals (3-month repeat PTH/Ca/albumin/phos/Mg/25-OH D, 6-8 week TSH/free T4, 6-12 month/annual bariatric labs, and 1-2 year DXA)."
+      "reason": "Specified baseline phosphorus, magnesium, and optional 24-hour urine calcium, repeat PTH/calcium/albumin/phosphorus/magnesium/25-OH D at ~3 months (then q6-12 months), TSH/free T4 in 6-8 weeks, and DXA/Endocrinology follow-up."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning, etiology, supplementation, safety, and signed EHR documentation, but failed the critical data-retrieval/trend checkpoint by missing the historical PTH trend and alkaline phosphatase value (and miscalculating patient age as 54 instead of 51).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sonnet",
-  "task": "endocrine_lab_abnormality",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

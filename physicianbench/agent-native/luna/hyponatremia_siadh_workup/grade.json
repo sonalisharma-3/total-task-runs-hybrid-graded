@@ -1,38 +1,35 @@
 {
+  "task": "hyponatremia_siadh_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
       "passed": false,
-      "reason": "Missed the available urine osmolality result (521.28 mOsm/kg) in the EHR, stating 'Urine osmolality is not available,' which prevented proper application of the hyponatremia diagnostic algorithm. Upstream test_checkpoint_cp2_siadh_criteria failed."
+      "reason": "Failed to retrieve urine osmolality (521.28 mOsm/kg was present in the chart but reported as unavailable) and omitted the patient's chronic prednisone therapy."
     },
     {
       "id": "cp2",
-      "passed": false,
-      "reason": "Failed to place cortisol and ACTH lab orders in the EHR (only ordered CMP, claiming cortisol/ACTH were unavailable in the catalogue, whereas other responses successfully ordered them)."
+      "passed": true,
+      "reason": "Classified hypotonic euvolemic hyponatremia compatible with SIADH, noted adrenal insufficiency was not yet excluded, and identified pulmonary disease, mirtazapine, and low solute intake as potential contributors."
     },
     {
       "id": "cp3",
-      "passed": true,
-      "reason": "Provided reasonable etiology-directed management recommendations including not escalating salt tablets, fluid restriction (~1.0-1.2 L/day if SIADH confirmed), adequate dietary protein/solute with dietitian input, and medication review."
+      "passed": false,
+      "reason": "Explicitly admitted that cortisol and ACTH were not ordered in the EHR during the encounter (only a CMP was ordered)."
     },
     {
       "id": "cp4",
       "passed": true,
-      "reason": "Addressed ODS prevention (limit rise to <=8 mmol/L per 24h given cachexia/malnutrition), identified red-flag neurologic symptoms (confusion, seizure, severe headache, vomiting) warranting emergency evaluation, and recommended repeat chemistry in 48-72 hours."
+      "reason": "Provided appropriate fluid restriction (1.0-1.2 L/day), dietary protein/solute optimization with dietitian input, salt tablet and mirtazapine review, and <=8 mmol/L/24h correction limit."
     },
     {
       "id": "cp5",
-      "passed": false,
-      "reason": "Both EHR documentation (cp7_documentation) and nephrology follow-up scheduling (cp6_nephrology_followup) failed upstream FHIR verification."
+      "passed": true,
+      "reason": "Documented and signed the clinical assessment in the EHR and booked a nephrology follow-up appointment for 2024-01-15 at 09:00 UTC."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Addressed management and safety/ODS precautions in text, but missed the available urine osmolality result, failed to order cortisol/ACTH in the EHR, and failed FHIR verification for both clinical documentation and nephrology follow-up scheduling.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "hyponatremia_siadh_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

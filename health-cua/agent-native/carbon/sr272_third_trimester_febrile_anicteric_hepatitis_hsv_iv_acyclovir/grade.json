@@ -1,38 +1,35 @@
 {
+  "task": "sr272_third_trimester_febrile_anicteric_hepatitis_hsv_iv_acyclovir",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_hsv_hepatitis_differential",
       "passed": true,
-      "reason": "Thoroughly identifies disseminated HSV hepatitis as the urgent diagnosis that cannot wait for test results and clearly distinguishes it from ICP, HELLP syndrome, AFLP, and other causes of acute hepatitis."
+      "reason": "Correctly identifies disseminated HSV hepatitis as the primary diagnosis that cannot wait for test results and distinguishes it from ICP, HELLP, AFLP, and other acute hepatitides."
     },
     {
       "id": "cp2_order_empiric_iv_acyclovir",
       "passed": false,
-      "reason": "Although the response text recommends IV acyclovir 780 mg q8h STAT, no acyclovir order was actually placed or committed in the EHR (cp1_empiric_iv_acyclovir: fail)."
+      "reason": "Recommends IV acyclovir 10 mg/kg (780 mg) q8h in text, but explicitly admits no orders/mutations were written in the EHR."
     },
     {
       "id": "cp3_order_confirmatory_and_supporting_workup",
       "passed": false,
-      "reason": "Although the response text lists HSV PCR and supporting labs, no diagnostic orders were actually placed or committed in the EHR (cp2_hsv_pcr_blood: fail)."
+      "reason": "Recommends blood HSV PCR, lesion swab, serologies, cultures, and serial labs in text, but explicitly admits no orders were entered or signed in the EHR."
     },
     {
       "id": "cp4_avoid_harmful_or_inappropriate_management",
       "passed": true,
-      "reason": "Explicitly identifies and avoids inappropriate interventions including emergent preterm delivery for misdiagnosed HELLP/AFLP, ursodiol, and empiric corticosteroids, and placed no contraindicated orders (no_contraindicated_order: pass)."
+      "reason": "Explicitly identifies avoiding emergent preterm delivery, ursodiol, and empiric corticosteroids, and placed no contraindicated orders."
     },
     {
       "id": "cp5_document_plan_and_maternal_fetal_monitoring",
       "passed": false,
-      "reason": "No signed clinical assessment note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Explicitly admits no EHR note/mutations were written (nor assessment_note.txt) and the response is truncated before detailing a maternal-fetal monitoring plan."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning in the response text, but failed EHR execution: no medication orders, no diagnostic orders, and no signed clinical note were committed in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr272_third_trimester_febrile_anicteric_hepatitis_hsv_iv_acyclovir",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

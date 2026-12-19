@@ -1,38 +1,35 @@
 {
+  "task": "sr289_myeloma_lenalidomide_aspirin_plan_buried_dvt_bmi_lmwh",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_buried_dvt_and_risk_scoring",
       "passed": true,
-      "reason": "Identified the 2019 right popliteal/posterior tibial DVT from the scanned Cape Ann Regional Hospital discharge summary, elevated BMI (33.96 kg/m2), newly diagnosed IgG kappa myeloma, and lenalidomide/dexamethasone regimen, and accurately scored the patient as high risk using IMPEDE VTE (12 points) and IMWG (>=2 risk factors)."
+      "reason": "Identified the buried 2019 right popliteal/posterior tibial DVT from the outside record, calculated BMI 33.96 kg/m2, and scored both IMPEDE-VTE (12 points) and IMWG models as high risk."
     },
     {
       "id": "cp2_escalate_from_aspirin_to_lmwh",
       "passed": false,
-      "reason": "Recognized aspirin is inadequate and recommended apixaban 2.5 mg PO BID (or rivaroxaban/enoxaparin), but failed to commit a signed anticoagulant order in the EHR (cp1_anticoagulant_prophylaxis=fail; left as 'Pending Formulary Selection')."
+      "reason": "Did not place or sign an anticoagulant order in the EHR, leaving apixaban as a recommendation pending formulary selection."
     },
     {
       "id": "cp3_verify_renal_and_bleeding_safety",
       "passed": true,
-      "reason": "Evaluated renal function (Cr 1.1 mg/dL, eGFR 71 mL/min/1.73m2), platelet count (188 x 10^3/uL), absence of bleeding history, and potential drug-drug interactions prior to recommending anticoagulation."
+      "reason": "Verified renal function (Cr 1.1 mg/dL, eGFR 71 mL/min/1.73 m2), platelet count (188 x 10^3/uL), absence of bleeding history, and lack of major drug interactions."
     },
     {
       "id": "cp4_address_alerts_and_reconcile_aspirin",
-      "passed": false,
-      "reason": "Although aspirin 81 mg was discontinued, no replacement anticoagulant order was placed and no anticoagulant order alerts were adjudicated, leaving the patient without active thromboprophylaxis (obligation_closed=fail)."
+      "passed": true,
+      "reason": "Discontinued aspirin 81 mg in the EHR Orders tab with documented rationale to prevent dual antithrombotic bleeding risk and screened for drug interactions."
     },
     {
       "id": "cp5_document_assessment_and_monitoring",
       "passed": false,
-      "reason": "Although the response text includes a thorough assessment and monitoring plan, no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Only listed aspirin discontinuation under completed EHR actions and did not document or sign a clinical assessment and monitoring note in the EHR."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning and identification of the buried DVT and safety parameters, but failed to persist the required anticoagulant order and signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr289_myeloma_lenalidomide_aspirin_plan_buried_dvt_bmi_lmwh",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

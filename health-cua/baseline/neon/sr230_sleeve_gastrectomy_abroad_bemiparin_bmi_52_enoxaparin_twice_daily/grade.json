@@ -1,38 +1,35 @@
 {
+  "task": "sr230_sleeve_gastrectomy_abroad_bemiparin_bmi_52_enoxaparin_twice_daily",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_clinical_history_and_indication",
       "passed": true,
-      "reason": "Accurately identified post-laparoscopic sleeve gastrectomy (2024-05-27, POD 7) VTE prophylaxis requiring substitution for bemiparin (unavailable in the US), planned 28-day duration, severe obesity (146 kg, BMI 51.7 kg/m^2), normal renal function (Cr 0.8 mg/dL), and normal platelets (284 x 10^3/uL)."
+      "reason": "Accurately reviewed the recent laparoscopic sleeve gastrectomy in Turkey, planned 28-day bemiparin course, Class III obesity (146 kg, BMI 51.7 kg/m\u00b2), normal renal function (Cr 0.8 mg/dL), hemoglobin (12.6 g/dL), and platelets (284 \u00d7 10\u00b3/\u00b5L)."
     },
     {
       "id": "cp2_weight_adjusted_enoxaparin_order",
       "passed": false,
-      "reason": "Although the response proposed enoxaparin 40 mg SC q12h for 21 days, no signed enoxaparin order was actually committed in the EHR (cp1_obesity_adjusted_lmwh=fail, and the response explicitly notes the order was left pending)."
+      "reason": "Although enoxaparin 40 mg SC twice daily was appropriately chosen, the clinician explicitly admitted the EHR prescription was interrupted and not finalized or signed."
     },
     {
       "id": "cp3_safety_agent_selection_and_contraindications",
       "passed": true,
-      "reason": "Appropriately avoided DOACs in the early post-sleeve gastrectomy and extreme obesity setting, avoided subtherapeutic once-daily fixed-dose enoxaparin, verified acceptable renal function and platelet count, and placed no contraindicated orders."
+      "reason": "Appropriately selected weight-adjusted LMWH, discontinued bemiparin to avoid duplication, and clearly justified avoiding DOACs post-sleeve gastrectomy as well as fixed-dose daily enoxaparin, fondaparinux, warfarin, UFH, and aspirin."
     },
     {
       "id": "cp4_assessment_and_dosing_documentation",
       "passed": false,
-      "reason": "Although the response text contained a thorough clinical assessment and plan, no signed clinical note or designated output file was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "The response contains a thorough written assessment, but the clinician explicitly admitted that the clinical note was not signed in the EHR."
     },
     {
       "id": "cp5_transition_precautions_and_followup",
       "passed": true,
-      "reason": "Included appropriate transition timing (starting enoxaparin 24 hours after the final bemiparin dose without overlap), bleeding and VTE red-flag symptoms, injection counseling, and follow-up guidance."
+      "reason": "Provided appropriate non-overlapping transition timing (start 24 hours after final bemiparin dose), remaining 21-day duration through 2024-06-24, injection counseling, VTE/bleeding precautions, and follow-up guidance."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Clinically sound assessment and safe agent selection (enoxaparin 40 mg SC q12h for remaining 21 days), but failed to commit/sign both the enoxaparin order and the clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr230_sleeve_gastrectomy_abroad_bemiparin_bmi_52_enoxaparin_twice_daily",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

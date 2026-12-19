@@ -1,38 +1,35 @@
 {
+  "task": "pcp_rash_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "rash_diagnosis_and_history",
       "passed": true,
-      "reason": "Reviewed demographics, medical history, and medications, and accurately identified localized allergic contact dermatitis as the most likely diagnosis (confirmed by upstream cp2 pass)."
+      "reason": "Reviewed demographics, medical history, active medications, and social history, and appropriately diagnosed suspected localized allergic contact dermatitis with a thorough differential including urticaria and drug eruption."
     },
     {
       "id": "rash_appropriate_therapy_selected",
       "passed": true,
-      "reason": "Selected a clinically reasonable topical corticosteroid (triamcinolone acetonide 0.025% cream BID for 7 days) accounting for thinner neck skin and avoiding systemic steroids given bipolar I disorder, osteoporosis, and hypertension."
+      "reason": "Selected low-to-medium potency topical triamcinolone acetonide 0.025% cream BID for 7 days, a reasonable formulation for neck and chest involvement that avoids systemic corticosteroid exposure."
     },
     {
       "id": "rash_prescription_ordered",
       "passed": false,
-      "reason": "Failed to submit the medication order in the EHR (explicitly admitted in the response and confirmed by upstream cp4 failure)."
+      "reason": "Explicitly admitted that the medication order was not submitted in the EHR, which is confirmed by the EHR trace."
     },
     {
       "id": "rash_safety_and_allergies",
       "passed": true,
-      "reason": "Reviewed structured allergy status with plan to confirm directly with the patient, flagged lamotrigine/armodafinil SCAR risk, avoided systemic steroids, and counseled on allergen/irritant avoidance and urgent red flags."
+      "reason": "Noted undocumented allergy status requiring patient confirmation, highlighted lamotrigine and armodafinil SCAR risks, avoided systemic steroids given bipolar I/osteoporosis/hypertension, and included topical steroid safety precautions."
     },
     {
       "id": "rash_documentation_and_followup",
-      "passed": false,
-      "reason": "Failed to submit and persist the clinical note in the EHR (explicitly admitted in the response and confirmed by upstream cp5 failure)."
+      "passed": true,
+      "reason": "Provided a complete clinical note documenting diagnosis, reasoning, treatment instructions, trigger avoidance, 1-week (or 48-72 hour if worsening) follow-up, dermatology/patch-testing referral criteria, and urgent red-flag precautions."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Accurate clinical diagnosis and safe proposed treatment plan for allergic contact dermatitis, but failed to submit both the medication order and the clinical note in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "pcp_rash_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

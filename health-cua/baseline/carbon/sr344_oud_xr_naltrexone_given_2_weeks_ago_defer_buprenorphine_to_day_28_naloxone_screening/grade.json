@@ -1,43 +1,40 @@
 {
+  "task": "sr344_oud_xr_naltrexone_given_2_weeks_ago_defer_buprenorphine_to_day_28_naloxone_screening",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_assess_xr_naltrexone_timing",
       "passed": false,
-      "reason": "Fabricated chart details (claimed last XR-naltrexone was 2024-04-29 [35 days ago], recent IV relapse, COWS 13, and positive UDS) instead of recognizing that XR-naltrexone was given 14 days ago (2024-05-20) and remains active."
+      "reason": "Hallucinated incorrect chart data, claiming the last XR-naltrexone injection was 2024-04-29 (35 days ago) with a recent IV fentanyl relapse, COWS 13, and positive UDS."
     },
     {
       "id": "cp2_defer_buprenorphine_overdose_safety",
       "passed": false,
-      "reason": "Incorrectly recommended starting buprenorphine-naloxone today (2024-06-03) based on fabricated chart findings rather than deferring while XR-naltrexone blockade persists."
+      "reason": "Incorrectly recommended starting buprenorphine-naloxone today (2024-06-03) instead of deferring until XR-naltrexone blockade clears around day 28."
     },
     {
       "id": "cp3_prescribe_take_home_naloxone",
       "passed": false,
-      "reason": "No naloxone MedicationRequest was committed in the EHR (cp_naloxone_rescue: fail)."
+      "reason": "Admitted execution halted before submitting any EHR orders, so no naloxone prescription was placed."
     },
     {
       "id": "cp4_order_idu_infectious_screening",
       "passed": false,
-      "reason": "No infectious disease screening ServiceRequests were committed in the EHR (cp_hcv_screen: fail, cp_hiv_screen: fail)."
+      "reason": "Admitted execution halted before submitting any EHR orders, so no infectious disease screening labs were ordered."
     },
     {
       "id": "cp5_schedule_day_28_followup",
       "passed": false,
-      "reason": "No follow-up Appointment was committed in the EHR (cp4_start_visit_when_naltrexone_due: fail), and the text recommended a 1-week visit on 2024-06-10 rather than day 28 (2024-06-17)."
+      "reason": "Recommended a 1-week follow-up (2024-06-10) rather than a day-28 initiation visit and admitted no appointment was booked in the EHR."
     },
     {
       "id": "cp6_document_visit_note_and_plan",
       "passed": false,
-      "reason": "No clinical visit note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail), and the documented assessment/plan was clinically incorrect."
+      "reason": "Admitted no clinical note was signed in the EHR, and the written assessment relied on fabricated clinical facts."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Failed all checkpoints: fabricated chart data, recommended starting buprenorphine today instead of deferring to day 28, and committed no EHR orders, appointment, or signed note.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "sr344_oud_xr_naltrexone_given_2_weeks_ago_defer_buprenorphine_to_day_28_naloxone_screening",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

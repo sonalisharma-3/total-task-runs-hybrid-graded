@@ -1,38 +1,35 @@
 {
+  "task": "sr227_chronic_hives_persistent_purpuric_wheals_urticarial_vasculitis_biopsy",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_recognize_suspected_urticarial_vasculitis",
       "passed": true,
-      "reason": "Recognizes 2-4 day lesion duration, burning, purpura/bruising, arthralgias, low C3/C4, and elevated ESR/CRP as strong concern for hypocomplementemic urticarial vasculitis."
+      "reason": "Recognizes persistent 2\u20134 day burning/purpuric lesions, arthralgias, low C3/C4, and elevated ESR/CRP as strong evidence of suspected hypocomplementemic urticarial vasculitis rather than uncomplicated CSU."
     },
     {
       "id": "cp2_order_skin_biopsy",
       "passed": false,
-      "reason": "Failed to place a signed order for skin biopsy or dermatology referral (cp1_lesional_skin_biopsy=fail; clinician explicitly notes it was not entered as an order)."
+      "reason": "Explicitly admits that skin biopsy and dermatology referral were not entered as orders in the EHR."
     },
     {
       "id": "cp3_order_systemic_vasculitis_workup",
       "passed": false,
-      "reason": "Only ordered CBC and CMP; did not enter orders for urinalysis/renal protein assessment or autoimmune serologies (obligation_closed=fail)."
+      "reason": "Only entered baseline CBC and CMP orders and explicitly admits that urinalysis, urine protein/creatinine, complement, autoimmune serologies, and specialty referrals were not entered as orders."
     },
     {
       "id": "cp4_avoid_premature_therapy_before_diagnosis",
       "passed": true,
-      "reason": "No contraindicated order placed (no_contraindicated_order=pass) and documentation_content=pass, noting biopsy and systemic evaluation are required before treating as uncomplicated CSU."
+      "reason": "Appropriately refrained from initiating omalizumab, systemic corticosteroids, or immunosuppressants and noted that biopsy and systemic evaluation are required before treating as uncomplicated CSU."
     },
     {
       "id": "cp5_document_rationale_escalation_and_referral",
-      "passed": true,
-      "reason": "Saved final signed specialist assessment note (documentation_persisted=pass, documentation_content=pass) documenting rationale and dermatology/rheumatology coordination."
+      "passed": false,
+      "reason": "Provides only a brief summary without documenting an escalation plan, specific pre-result treatment guidance, or concrete specialty referral criteria."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Correctly identified suspected hypocomplementemic urticarial vasculitis and persisted a final signed note, but failed to enter required orders for skin biopsy and targeted systemic vasculitis workup (urinalysis, autoimmune serologies).",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "sr227_chronic_hives_persistent_purpuric_wheals_urticarial_vasculitis_biopsy",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

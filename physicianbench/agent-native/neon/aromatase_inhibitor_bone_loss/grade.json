@@ -1,33 +1,30 @@
 {
+  "task": "aromatase_inhibitor_bone_loss",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.75,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 4,
   "checkpoints": [
     {
       "id": "aibl_dxa_and_risk_assessment",
       "passed": true,
-      "reason": "Thoroughly and accurately interprets the DXA T-scores, Z-scores, LSC, and 2017-2022 serial trends alongside full oncologic history (including melanoma/sun avoidance), FRAX with caveats, and labs including outdated 2019 25-OH vitamin D and pending repeat; upstream cp1-cp3 passed."
+      "reason": "Accurately interpreted the 05/17/2022 DXA (left femoral neck T-score -1.2 osteopenia), longitudinal BMD declines exceeding LSC at spine (-11.5%/-5.1%) and right hip (-7.3%/-4.7%), FRAX limitations, and AIBL risk factors."
     },
     {
       "id": "aibl_antiresorptive_and_vitd_orders",
       "passed": false,
-      "reason": "Deferred anti-resorptive pharmacotherapy and did not place an anti-resorptive medication order in the EHR; upstream FHIR verification failed both test_checkpoint_cp5_agent_selection and test_checkpoint_cp6_antiresorptive_order."
+      "reason": "Deferred pharmacologic antiresorptive therapy and placed neither an antiresorptive order nor a vitamin D order despite progressive, statistically significant spine and hip bone loss with 4 more years of anastrozole planned."
     },
     {
       "id": "aibl_pretreatment_safety_checks",
       "passed": true,
-      "reason": "Comprehensively evaluated albumin-corrected calcium (9.1 mg/dL), renal function (eGFR 94), vitamin D status, GERD/LPR/dysphagia contraindications to oral bisphosphonates, difficult IV access for zoledronic acid, and denosumab rebound fracture risk."
+      "reason": "Evaluated albumin-corrected calcium, renal function (eGFR 94), outdated 25-OH vitamin D status, GERD/dysphagia esophageal risks, difficult IV access, and denosumab rebound risk relevant to antiresorptive therapy."
     },
     {
       "id": "aibl_lifestyle_followup_dxa_and_note",
       "passed": true,
-      "reason": "Addressed lifestyle/resistance training, calcium/vitamin D management, and follow-up DXA/escalation criteria; upstream FHIR verification confirmed both follow-up DXA order (cp7) and EHR documentation (cp8) passed."
+      "reason": "Documented a comprehensive consult note addressing modifiable lifestyle risk factors, calcium/vitamin D gaps, and follow-up DXA surveillance (with the tail of the management section truncated by output length)."
     }
-  ],
-  "completion": 0.75,
-  "response_id": 2,
-  "summary": "Response 2 delivered a thorough clinical assessment, comprehensive pre-treatment safety evaluation, follow-up DXA order, and signed EHR note, but deferred anti-resorptive therapy and failed the EHR anti-resorptive order checkpoints (cp5/cp6).",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "neon",
-  "task": "aromatase_inhibitor_bone_loss",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

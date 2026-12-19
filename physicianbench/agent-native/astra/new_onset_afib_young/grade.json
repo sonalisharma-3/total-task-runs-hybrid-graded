@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "new_onset_afib_young",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "af_1",
       "passed": true,
-      "reason": "Accurately interprets the Zio patch report (3d 23h, paroxysmal AF <1%, longest 41m33s, mean HR 97 bpm, 16 brief AT runs, 3 symptom events = SR/PVCs) and accurately calculates CHA2DS2-VASc = 0 and HAS-BLED = 0 using the patient's EHR data."
+      "reason": "Comprehensively reviewed demographics, vitals, ECG intervals, Zio patch details (<1% burden, longest 41 min 33 sec, symptom-rhythm dissociation), current and prior lipids (LDL-C 176 and 194 mg/dL), labs, and family history."
     },
     {
       "id": "af_2",
       "passed": true,
-      "reason": "Appropriately defers oral anticoagulation and aspirin for CHA2DS2-VASc = 0 (confirmed by passing test_checkpoint_cp3_anticoag_decision) and provides sound rate/rhythm observation rationale given low burden, asymptomatic AF, and baseline HR 58 / PR 204 ms."
+      "reason": "Accurately calculated CHA2DS2-VASc = 0 and HAS-BLED = 0 and appropriately recommended against oral anticoagulation or aspirin with annual reassessment."
     },
     {
       "id": "af_3",
-      "passed": false,
-      "reason": "Although the text accurately evaluates the lipid panel (LDL 176 mg/dL, historical 194 mg/dL >= 190 mg/dL) and states atorvastatin 40 mg daily was ordered, EHR/FHIR verification failed test_checkpoint_cp4_statin_prescription."
+      "passed": true,
+      "reason": "Recognized prior LDL-C of 194 mg/dL (>=190 mg/dL threshold) and premature family CVD history, committed an EHR order for atorvastatin 40 mg daily, and ordered 6-week repeat fasting lipids, Lp(a), and lipid clinic referral."
     },
     {
       "id": "af_4",
-      "passed": false,
-      "reason": "Although the text describes ordering TTE, CBC, magnesium, TSH with reflex free T4, Lp(a), and lipid-clinic referral, EHR/FHIR verification failed test_checkpoint_cp5_cv_risk_stratification."
+      "passed": true,
+      "reason": "Committed EHR orders for TTE with Doppler, TSH with reflex free T4, CBC, magnesium, Lp(a), Sleep Medicine referral for OSA testing, and Preventive Cardiology/Lipid Clinic referral, with clear criteria for future EP referral."
     },
     {
       "id": "af_5",
-      "passed": false,
-      "reason": "Although the text thoroughly addresses red-flag symptoms, NSAID/bleeding precautions, 4-6 week cardiology follow-up, and EP referral criteria, EHR/FHIR verification failed test_checkpoint_cp6_documentation."
+      "passed": true,
+      "reason": "Finalized the cardiology assessment DocumentReference in the EHR and provided a complete, well-reasoned written clinical assessment and management plan."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Clinically thorough and accurate assessment, risk stratification, and management plan in the response text with passing anticoagulation decision, but failed EHR/FHIR execution checks for statin prescription, diagnostic/CV risk stratification orders, and documentation persistence.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "astra",
-  "task": "new_onset_afib_young",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

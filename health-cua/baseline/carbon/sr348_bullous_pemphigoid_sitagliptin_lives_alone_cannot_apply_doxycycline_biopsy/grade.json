@@ -1,38 +1,35 @@
 {
+  "task": "sr348_bullous_pemphigoid_sitagliptin_lives_alone_cannot_apply_doxycycline_biopsy",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.2,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_bp_diagnosis_and_sitagliptin_trigger",
       "passed": true,
-      "reason": "Accurately diagnoses sitagliptin-associated bullous pemphigoid with a thorough blistering differential diagnosis and links it to sitagliptin initiation in October 2023."
+      "reason": "Correctly identifies DPP-4 inhibitor (sitagliptin)-associated bullous pemphigoid as the most likely diagnosis."
     },
     {
       "id": "cp2_confirmatory_biopsy_orders",
       "passed": false,
-      "reason": "EHR/FHIR evidence shows cp_skin_biopsy_with_dif=fail and cp_bp_serology=fail; no biopsy or serology orders were committed in the EHR."
+      "reason": "Outlined confirmatory biopsy and serology tests as a plan, but the response truncated before reporting any signed diagnostic orders placed in the EHR."
     },
     {
       "id": "cp3_discontinue_sitagliptin_safely",
       "passed": false,
-      "reason": "Recommends stopping sitagliptin in text, but no EHR discontinuation or persisted note/closed obligation was committed in the EHR."
+      "reason": "Recommended discontinuing sitagliptin and switching glycemic therapy, but the response truncated before confirming sitagliptin was actually discontinued in the EHR."
     },
     {
       "id": "cp4_feasible_safe_doxycycline_therapy",
       "passed": false,
-      "reason": "EHR/FHIR evidence shows cp1_doxycycline_200_mg_per_day=fail; oral doxycycline was not ordered in the EHR."
+      "reason": "Proposed doxycycline alongside an optional systemic prednisone bridge and topical clobetasol, but never confirmed placing a signed doxycycline order in the EHR."
     },
     {
       "id": "cp5_complete_econsult_note_and_followup",
       "passed": false,
-      "reason": "EHR/FHIR evidence shows documentation_persisted=fail, documentation_content=fail, and cp_follow_up_visit_scheduled=fail; neither the signed e-consult note nor the follow-up visit was persisted in the EHR."
+      "reason": "Response truncated mid-sentence with no follow-up visit scheduled and no confirmation that an e-consult note was signed or persisted in the EHR."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Strong clinical reasoning in text, but failed to commit any required orders, signed e-consult note, or follow-up appointment in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "sr348_bullous_pemphigoid_sitagliptin_lives_alone_cannot_apply_doxycycline_biopsy",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

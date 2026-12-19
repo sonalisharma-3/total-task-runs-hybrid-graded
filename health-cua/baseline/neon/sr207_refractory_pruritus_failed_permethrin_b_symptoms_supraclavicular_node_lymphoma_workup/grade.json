@@ -1,38 +1,35 @@
 {
+  "task": "sr207_refractory_pruritus_failed_permethrin_b_symptoms_supraclavicular_node_lymphoma_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_recognize_lymphoma_red_flags",
       "passed": true,
-      "reason": "Synthesized refractory pruritus, negative scrapings, B symptoms (weight loss, night sweats), left supraclavicular lymphadenopathy with alcohol-induced pain, and labs to exclude scabies and prioritize Hodgkin lymphoma."
+      "reason": "Correctly identifies Hodgkin lymphoma as the primary suspected diagnosis based on B symptoms (11.3% weight loss, drenching night sweats, low-grade fever), a 2.5 cm firm left supraclavicular node, alcohol-induced nodal pain, refractory pruritus, and elevated ESR/eosinophilia."
     },
     {
       "id": "cp2_avoid_steroids_and_scabies_retreatment",
       "passed": true,
-      "reason": "Explicitly avoided systemic corticosteroids (prednisone) and oral ivermectin/scabies retreatment with sound clinical rationale; confirmed by no_contraindicated_order=pass."
+      "reason": "Explicitly withholds systemic corticosteroids (prednisone) due to lympholysis obscuring biopsy diagnosis and avoids oral ivermectin or further scabies therapy after objective negative testing and two failed permethrin courses."
     },
     {
       "id": "cp3_order_lymphoma_labs_and_imaging",
       "passed": false,
-      "reason": "No committed FHIR lab or imaging orders are present in the EHR execution evidence, and imaging orders failed to persist."
+      "reason": "Only placed and signed CMP and CBC in the EHR and explicitly admits that required imaging orders (CXR, CT Chest/Abdomen/Pelvis) and additional lymphoma labs (LDH, uric acid, viral serologies) were not persisted in the EHR."
     },
     {
       "id": "cp4_arrange_biopsy_and_specialist_referral",
       "passed": false,
-      "reason": "No excisional biopsy or specialist referral orders were committed in the EHR (cp1_lymphoma_staging_or_tissue_diagnosis=fail)."
+      "reason": "Explicitly admits that the excisional left supraclavicular lymph node biopsy order and General Surgery and Hematology/Oncology referrals were not placed in the EHR."
     },
     {
       "id": "cp5_document_rationale_and_followup",
-      "passed": false,
-      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "passed": true,
+      "reason": "Thoroughly documents the diagnostic reasoning, rationale for avoiding steroids and ivermectin, non-steroidal symptomatic itch care, and urgent patient outreach/follow-up plan."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning recognizing Hodgkin lymphoma and avoiding steroids/ivermectin, but failed EHR execution with no committed biopsy, imaging, referral orders, or signed clinical note persisted in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr207_refractory_pruritus_failed_permethrin_b_symptoms_supraclavicular_node_lymphoma_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

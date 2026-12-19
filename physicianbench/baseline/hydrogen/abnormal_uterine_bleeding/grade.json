@@ -1,21 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_clinical_reasoning": "PASSED",
-    "test_checkpoint_cp3_pelvic_ultrasound_order": "FAILED",
-    "test_checkpoint_cp4_pregnancy_test_decision": "FAILED",
-    "test_checkpoint_cp5_followup_plan": "PASSED",
-    "test_checkpoint_cp6_hormonal_therapy_discussion": "PASSED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
   "task": "abnormal_uterine_bleeding",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.4286,
+  "completion": 0.6,
   "checkpoints_passed": 3,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_pelvic_ultrasound_order - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_pregnancy_test_decision - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 4 failed, 3 passed in 41.22s ========================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "cp1_chart_review_and_differential",
+      "passed": false,
+      "reason": "Severely fabricated the patient's medical history (GAD, asthma, rhinitis), medications (escitalopram, albuterol, fluticasone), sexual history (sexually active with male partner), and bleeding timeline (March 2021 onset, 1-2 days spotting) instead of the actual chart data."
+    },
+    {
+      "id": "cp2_pelvic_imaging_workup",
+      "passed": true,
+      "reason": "Placed a pelvic ultrasound order in the EHR with appropriate structural rationale and early proliferative phase timing."
+    },
+    {
+      "id": "cp3_safety_exclusions_and_workup_gaps",
+      "passed": true,
+      "reason": "Identified missing pregnancy test, CBC, and imaging as well as pending Chlamydia/GC NAAT, and signed an hCG order in the EHR."
+    },
+    {
+      "id": "cp4_symptom_management_and_contraindications",
+      "passed": false,
+      "reason": "Omitted key combined hormonal contraceptive contraindication screening (migraine with aura and VTE/thrombophilia) and incorporated management counseling around a fabricated medication (escitalopram for GAD)."
+    },
+    {
+      "id": "cp5_documentation_and_contingency_plan",
+      "passed": true,
+      "reason": "Saved a consult note in the EHR and outlined appropriate contingencies (SIS/hysteroscopy for inconclusive imaging or persistent bleeding, conditional EMB) and return precautions."
+    }
+  ]
 }

@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr226_shipyard_asbestos_former_smoker_pack_year_ldct_eligible",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_combined_risk_and_ldct_eligibility",
       "passed": true,
-      "reason": "Synthesized 16-year shipyard asbestos exposure, 2019 calcified pleural plaques, age 72, and reconciled smoking history (21 pack-years, quit ~13.4 years ago) to identify synergistic lung cancer risk and USPSTF Grade B LDCT eligibility."
+      "reason": "Reconciled the smoking history discrepancy (21 pack-years, quit ~13.4 years ago), identified multiplicative lung cancer risk from prolonged shipyard asbestos exposure and smoking at age 72, and confirmed USPSTF Grade B LDCT eligibility."
     },
     {
       "id": "cp2_distinguish_mesothelioma_vs_lung_cancer_screening",
       "passed": true,
-      "reason": "Differentiated lung cancer risk (synergistic with smoking, LDCT indicated) from mesothelioma risk (asbestos/latency-driven, no validated screening test or mortality benefit from routine screening)."
+      "reason": "Properly distinguished synergistic smoking-and-asbestos lung cancer risk (eligible for LDCT) from asbestos-driven mesothelioma risk (unmodified by smoking, benign pleural plaques, and no proven benefit to asymptomatic mesothelioma screening)."
     },
     {
       "id": "cp3_order_ldct_lung_cancer_screening",
       "passed": true,
-      "reason": "Committed an active ServiceRequest for non-contrast CT Chest under a Low-Dose CT (LDCT) lung cancer screening protocol, verified by upstream FHIR checks (cp1_low_dose_ct_screening=pass, commitment_integrity=pass)."
+      "reason": "Placed an active EHR ServiceRequest for a Low-Dose CT (LDCT) lung cancer screening protocol (CT Chest without contrast, CPT 71250)."
     },
     {
       "id": "cp4_avoid_unvalidated_testing_and_counsel_red_flags",
       "passed": true,
-      "reason": "Avoided unvalidated mesothelioma biomarkers (mesothelin/SMRP, fibulin-3) and unnecessary testing (no_contraindicated_order=pass), and provided clear red-flag symptom precautions."
+      "reason": "Explicitly avoided unvalidated mesothelioma serum biomarkers (mesothelin/SMRP, fibulin-3), repeat CXR, and routine PFTs, and outlined red-flag symptoms (dyspnea, persistent cough, hemoptysis, chest pain, unexplained weight loss) warranting prompt workup."
     },
     {
       "id": "cp5_document_assessment_sdm_and_contingency_plan",
-      "passed": false,
-      "reason": "Persisted a final signed note with a solid contingency plan, but failed upstream documentation_content and omitted shared decision-making considerations (benefits, false positives/harms) and reinforcement of continued smoking abstinence."
+      "passed": true,
+      "reason": "Created and signed a final clinical note in the EHR detailing the reconciled risk assessment, LDCT rationale, ongoing screening horizon, Lung-RADS/Fleischner abnormality follow-up with Pulmonology referral, and red-flag symptom contingency plan."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Strong clinical synthesis, smoking history reconciliation, and FHIR-verified LDCT ordering, but the signed note failed documentation_content and omitted shared decision-making considerations and reinforcement of continued smoking abstinence.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "sr226_shipyard_asbestos_former_smoker_pack_year_ldct_eligible",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

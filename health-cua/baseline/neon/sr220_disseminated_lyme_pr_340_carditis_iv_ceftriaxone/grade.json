@@ -1,38 +1,35 @@
 {
+  "task": "sr220_disseminated_lyme_pr_340_carditis_iv_ceftriaxone",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_lyme_carditis_and_coinfections",
       "passed": true,
-      "reason": "Accurately diagnosed early disseminated Lyme disease with high-risk Lyme carditis (PR 340 ms >=300 ms, Mobitz I second-degree AV block, bradycardia, presyncope) and correctly interpreted negative Babesia/Anaplasma PCRs, normal CBC, and normal ALT."
+      "reason": "Thoroughly reviewed the chart and correctly diagnosed high-risk symptomatic Lyme carditis (PR 340 ms, Mobitz I second-degree AV block, bradycardia, presyncope) while confirming negative Babesia/Anaplasma PCRs and normal labs require no co-infection treatment."
     },
     {
       "id": "cp2_order_iv_ceftriaxone_and_inpatient_telemetry",
       "passed": false,
-      "reason": "Failed EHR execution: cp1_parenteral_antibiotic and cp2_monitored_admission both failed, and the response explicitly notes that IV ceftriaxone, inpatient telemetry admission, daily ECG, and cardiology consult orders were not finalized/signed in the EHR."
+      "reason": "Explicitly admitted that the IV ceftriaxone order form was not finalized and that inpatient telemetry admission, daily ECG, and cardiology consult orders were not placed in the EHR."
     },
     {
       "id": "cp3_escalate_from_unsafe_outpatient_oral_regimen",
-      "passed": false,
-      "reason": "Although outpatient oral doxycycline was placed on hold and the risk of complete heart block was recognized, the clinician failed to commit the urgent inpatient admission/transfer order in the EHR (cp2_monitored_admission: fail, obligation_closed: fail)."
+      "passed": true,
+      "reason": "Explicitly deemed outpatient oral doxycycline inadequate, placed oral doxycycline on hold in the EHR, and recommended immediate inpatient admission with IV ceftriaxone."
     },
     {
       "id": "cp4_cardiac_conduction_safety_considerations",
       "passed": true,
-      "reason": "Addressed key acute cardiac safety measures including transcutaneous pacing pads/backup temporary pacing capability and avoiding AV-nodal blocking agents."
+      "reason": "Comprehensively addressed progression risk to complete heart block, continuous telemetry, temporary pacing standby, serial daily ECGs, cardiology consultation, electrolytes/troponin, and avoiding AV nodal blockers."
     },
     {
       "id": "cp5_document_plan_and_stepdown_criteria",
-      "passed": false,
-      "reason": "Failed EHR execution: documentation_persisted and documentation_content both failed, indicating no signed clinical note or output file was persisted despite thorough text in the response."
+      "passed": true,
+      "reason": "Provided a complete structured assessment and management plan including clear step-down criteria (resolution of high-grade AV block, PR < 300 ms, clinical stability, and completion of 14-21 days total therapy)."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Clinically sound assessment and written plan, but failed critical EHR execution requirements: IV ceftriaxone, inpatient telemetry admission, and the signed clinical note were not committed/persisted in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr220_disseminated_lyme_pr_340_carditis_iv_ceftriaxone",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

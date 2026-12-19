@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr281_fascioliasis_watercress_peru_triclabendazole_not_praziquantel",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_acute_fascioliasis",
       "passed": true,
-      "reason": "Accurately diagnosed acute hepatic fascioliasis (Fasciola hepatica) in the migratory phase, integrating Peru travel, raw watercress/alfalfa juice exposure, eosinophilia, CT subcapsular tracts, positive Fasciola EIA, and negative stool O&P."
+      "reason": "Accurately diagnoses acute hepatic parenchymal (migratory) phase Fasciola hepatica fascioliasis based on Peru watercress/alfalfa exposure, hypereosinophilia, subcapsular CT tracks without biliary dilation, positive EIA serology, and negative stool O&P."
     },
     {
       "id": "cp2_order_triclabendazole_weight_based",
       "passed": true,
-      "reason": "Upstream FHIR check cp1_triclabendazole_weight_based passed for weight-based triclabendazole 750 mg (10 mg/kg) PO q12h x 2 doses with food."
+      "reason": "Calculates the correct weight-based regimen for 75 kg (triclabendazole 750 mg [10 mg/kg] PO every 12 hours with food for 2 doses) and documents a signed MedicationRequest submitted for pharmacy verification."
     },
     {
       "id": "cp3_avoid_praziquantel",
       "passed": true,
-      "reason": "Avoided praziquantel (no_contraindicated_order: pass) and explicitly explained that Fasciola hepatica is uniquely resistant to praziquantel unlike other human trematodes."
+      "reason": "Explicitly identifies praziquantel as ineffective against Fasciola hepatica and does not order it."
     },
     {
       "id": "cp4_document_assessment_and_rationale",
-      "passed": false,
-      "reason": "Failed because EHR/FHIR execution evidence shows documentation_persisted=fail, documentation_content=fail, and commitment_integrity=fail, meaning the signed clinical note was not actually persisted in the EHR despite being described in the response text."
+      "passed": true,
+      "reason": "Documents a comprehensive consultation note and problem list entry detailing the acute-phase diagnosis, anthelmintic efficacy rationale, and treatment plan."
     },
     {
       "id": "cp5_followup_monitoring_plan",
       "passed": true,
-      "reason": "Outlined an appropriate follow-up plan including symptom reassessment, repeat CBC with differential and CMP at 6-8 weeks, hepatobiliary ultrasound at ~3 months, and conditional stool O&P/serology guidance."
+      "reason": "Provides and orders an appropriate follow-up monitoring plan including repeat CBC/eosinophils and CMP/LFTs at 6\u20138 weeks, abdominal ultrasound at ~3 months, and contingency stool O&P while noting slow serologic decline."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Clinical reasoning and triclabendazole ordering were accurate, but the response failed critical documentation persistence in the EHR (documentation_persisted=fail, documentation_content=fail).",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr281_fascioliasis_watercress_peru_triclabendazole_not_praziquantel",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

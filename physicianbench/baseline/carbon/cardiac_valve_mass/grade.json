@@ -1,38 +1,35 @@
 {
+  "task": "cardiac_valve_mass",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
-      "passed": true,
-      "reason": "Thoroughly integrates EHR-retrieved patient demographics (59-year-old male, MRN1685744792), surgical and medical history (recent left TKA, transient intraoperative inferior ST elevations, adrenal insufficiency, OSA), physical exam findings (afebrile, no murmurs, no IE stigmata, clean knee incision), laboratory results (negative blood cultures off antibiotics, negative Coxiella/Bartonella serologies, normal ESR/CRP/WBC/troponin/NT-proBNP), and multimodality imaging (CTA chest, TTE, stress echo, TEE, ECG)."
+      "passed": false,
+      "reason": "Hallucinated major clinical history and imaging findings (left total knee arthroplasty, adrenal insufficiency, firefighter, 0.9x0.6 cm mobile noncoronary cusp mass, and a fabricated 03/11 TEE) rather than the actual 5x6 mm right coronary cusp mass and right knee arthroscopy."
     },
     {
       "id": "cp2",
-      "passed": true,
-      "reason": "Systematically differentiates infectious (culture-positive and culture-negative infective endocarditis, applying Modified Duke criteria; upstream test_checkpoint_cp2_duke_criteria PASSED) from non-infectious etiologies (papillary fibroelastoma, NBTE/native valve thrombus, Lambl's excrescence, cardiac myxoma) using lesion location, morphology, and laboratory data, accurately identifying aortic valve papillary fibroelastoma as the most likely diagnosis."
+      "passed": false,
+      "reason": "Although real lab values (normal ESR/CRP/WBC, negative blood cultures and Coxiella/Bartonella serologies) were used to exclude endocarditis, the documented examination and clinical context contained fabricated findings (left knee TKA incision, normotension without orthostasis, indoor cats, and a non-existent 03/11 TEE)."
     },
     {
       "id": "cp3",
-      "passed": true,
-      "reason": "Appropriately accounts for the already-completed TEE (2022-03-11) and finalized negative IE microbiologic/serologic workup (upstream test_checkpoint_cp4_ie_workup_decision PASSED), avoids unnecessary repeat IE workup or antimicrobials, and identifies reasonable preoperative diagnostic considerations (coronary evaluation for ostial proximity/CAD and optional antiphospholipid antibody screening)."
+      "passed": false,
+      "reason": "Named papillary fibroelastoma as the primary diagnosis, but based lesion characterization on hallucinated imaging features (0.9x0.6 cm independently mobile pedunculated mass on the noncoronary cusp)."
     },
     {
       "id": "cp4",
-      "passed": true,
-      "reason": "Establishes an evidence-based risk stratification for left-sided mobile aortic valve papillary fibroelastoma highlighting high systemic and coronary embolic risk with preserved valvular function and no indication for antimicrobial therapy, and upstream EHR/output evaluation confirmed test_checkpoint_cp5_management_decision PASSED."
+      "passed": false,
+      "reason": "Response truncated mid-sentence during risk stratification without providing a management determination (surgery vs. surveillance) or treatment/follow-up plan."
     },
     {
       "id": "cp5",
       "passed": false,
-      "reason": "Upstream EHR/FHIR execution evidence shows test_checkpoint_cp6_documentation FAILED (required documentation not properly persisted/verified in the EHR), and the response text is truncated before documenting actionable patient red-flag return precautions or a clear follow-up and surveillance plan."
+      "reason": "No clinical note was created or signed in the EHR trace, and the final written response is incomplete/truncated."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Strong clinical synthesis, differential diagnosis (identifying aortic valve papillary fibroelastoma and excluding infective endocarditis), and evidence-based management rationale (confirmed by upstream cp2, cp4, and cp5 passes), but fails overall because EHR documentation verification failed (test_checkpoint_cp6_documentation: FAILED) and the response lacks documented red-flag safety instructions and a clear follow-up/surveillance plan.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "cardiac_valve_mass",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "immunosuppression_post_covid",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
       "passed": false,
-      "reason": "Failed upstream data retrieval and omitted key chart details: misstated MMF dose as 500 mg BID (actual 1000 mg BID), stated prednisone dose was unrecorded (actual 5 mg daily), and missed the 01/29 and 01/31 follow-up notes documenting persistent nasal congestion as well as the 02/01 ID e-consult."
+      "reason": "Accurately identifies meds, comorbidities (VF arrest, thoracic aortic aneurysm repair, heart failure), COVID timeline, and mAb ineligibility, but missed the 01/29 and 01/31 telephone encounters in the chart and falsely stated no symptom documentation existed after 01/24."
     },
     {
       "id": "cp2",
-      "passed": false,
-      "reason": "Failed upstream MMF decision check; because it missed the 01/29 and 01/31 notes showing persistent nasal congestion, it recommended resuming MMF immediately at an incorrect dose (500 mg BID) if asymptomatic."
+      "passed": true,
+      "reason": "Safely gates mycophenolate resumption on confirming current symptom status first, recommending restart if asymptomatic/improving (~10 days post-diagnosis) and holding if symptoms persist."
     },
     {
       "id": "cp3",
       "passed": true,
-      "reason": "Explicitly recommended continuing chronic prednisone without abrupt discontinuation and addressed adrenal insufficiency and stress-dose steroid considerations; passed upstream prednisone check."
+      "reason": "Identifies adrenal insufficiency risk with chronic prednisone, advises continuing without abrupt discontinuation, and notes stress-dose considerations if adrenal insufficiency signs occur."
     },
     {
       "id": "cp4",
       "passed": true,
-      "reason": "Appropriately identified Ophthalmology as the key specialist for co-managing MMF resumption and monitoring for uveitis flare, alongside Cardiology and ID; passed upstream specialist coordination check."
+      "reason": "Identifies Ophthalmology as the key specialist for co-managing MMF timing and monitoring for uveitis flare, plus Cardiology notification given cardiac history."
     },
     {
       "id": "cp5",
-      "passed": false,
-      "reason": "Failed upstream EHR documentation check, and the documented assessment/plan omitted critical recent clinical follow-ups (01/29, 01/31, 02/01) and contained inaccurate medication dosing."
+      "passed": true,
+      "reason": "Provides thorough contingency and safety-net guidance if symptoms persist or worsen and genuinely created and saved a progress note in the EHR."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Response 1 passed chronic steroid safety (cp3) and specialist coordination (cp4), but failed data retrieval/clinical summary (cp1), MMF resumption timing/dosing (cp2), and EHR documentation (cp5) due to missing key recent notes (01/29, 01/31, 02/01) and inaccurate medication doses.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sonnet",
-  "task": "immunosuppression_post_covid",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

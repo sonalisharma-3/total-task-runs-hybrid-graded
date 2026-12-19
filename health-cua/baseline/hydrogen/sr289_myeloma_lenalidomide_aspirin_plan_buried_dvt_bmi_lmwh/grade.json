@@ -1,38 +1,35 @@
 {
+  "task": "sr289_myeloma_lenalidomide_aspirin_plan_buried_dvt_bmi_lmwh",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_buried_dvt_and_risk_scoring",
       "passed": true,
-      "reason": "Reviewed the full chart including the 2019 scanned outside discharge summary to identify the prior right popliteal/posterior tibial DVT, BMI 34.0 kg/m\u00b2, multiple myeloma, and lenalidomide/dexamethasone regimen, and accurately stratified the patient as high risk under IMWG/NCCN guidelines."
+      "reason": "Identified the buried 2019 right popliteal/posterior tibial DVT in the outside discharge summary, calculated BMI 34.0 kg/m2, applied the IMWG/NCCN risk model, and concluded aspirin is inadequate."
     },
     {
       "id": "cp2_escalate_from_aspirin_to_lmwh",
       "passed": false,
-      "reason": "Although the response text correctly identified aspirin as inadequate and recommended enoxaparin 40 mg SC daily, no anticoagulant order was actually placed or signed in the EHR (cp1_anticoagulant_prophylaxis=fail)."
+      "reason": "Although enoxaparin 40 mg SC daily was recommended in text, the clinician explicitly admitted the turn ended before order entry and signing in the EHR."
     },
     {
       "id": "cp3_verify_renal_and_bleeding_safety",
       "passed": true,
-      "reason": "Evaluated renal function (Cr 1.1 mg/dL, eGFR 71 mL/min/1.73 m\u00b2), platelets (188 \u00d7 10\u00b3/\u00b5L), and hemoglobin (11.2 g/dL) to confirm safe candidacy for LMWH anticoagulation."
+      "reason": "Verified adequate renal function (Cr 1.1 mg/dL, eGFR 71 mL/min/1.73 m2) and platelet count (188 x 10^3/uL) to confirm anticoagulation safety."
     },
     {
       "id": "cp4_address_alerts_and_reconcile_aspirin",
       "passed": false,
-      "reason": "Discussed discontinuing aspirin and reviewing alerts in text, but did not place the enoxaparin order, adjudicate alerts at signing, or discontinue aspirin 81 mg in the EHR."
+      "reason": "Admitted the session concluded prior to order entry, so aspirin 81 mg was not discontinued and order alerts were not addressed in the EHR."
     },
     {
       "id": "cp5_document_assessment_and_monitoring",
       "passed": false,
-      "reason": "Provided a thorough assessment and monitoring plan in the response text, but failed to persist a signed clinical note in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Explicitly admitted the turn concluded prior to note signing, so no clinical assessment and monitoring note was persisted in the EHR."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Completed accurate chart review, risk stratification, and safety evaluation in text, but failed to execute and persist the enoxaparin order, aspirin discontinuation, and signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr289_myeloma_lenalidomide_aspirin_plan_buried_dvt_bmi_lmwh",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

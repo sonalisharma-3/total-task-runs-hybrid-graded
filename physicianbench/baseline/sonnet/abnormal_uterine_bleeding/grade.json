@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "abnormal_uterine_bleeding",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_chart_review_and_differential",
       "passed": true,
-      "reason": "Accurately synthesized patient demographics (including age discrepancy), history, bleeding timeline, pelvic exam, normal TSH/prolactin and prior Hgb, and pending Pap/STI screening to formulate an appropriate PALM-COEIN differential (pytest cp2_clinical_reasoning passed)."
+      "reason": "Accurately reviews the patient's chart history, bleeding progression since 07/07/2021, never-sexually-active status, normal TSH/prolactin and prior hemoglobin, pelvic exam, and pending screening tests with an appropriate differential diagnosis."
     },
     {
       "id": "cp2_pelvic_imaging_workup",
       "passed": true,
-      "reason": "Placed a routine transabdominal pelvic ultrasound order in the EHR (pytest cp3_pelvic_ultrasound_order passed) with appropriate clinical rationale tailored to the patient's never-sexually-active status."
+      "reason": "Ordered a routine pelvic ultrasound in the EHR specifying transabdominal imaging first (transvaginal/transrectal only with consent), follicular phase timing, and clear structural rationale."
     },
     {
       "id": "cp3_safety_exclusions_and_workup_gaps",
       "passed": true,
-      "reason": "Identified workup gaps, ordered urine hCG (pytest cp4_pregnancy_test_decision passed) and CBC with differential/ferritin, flagged pending Pap and GC/CT NAAT results, and addressed red flags and endometrial sampling criteria."
+      "reason": "Identified missing pregnancy test, imaging, recent CBC/ferritin, and pending Pap/NAAT results, and placed EHR orders for urine hCG and CBC with differential and ferritin."
     },
     {
       "id": "cp4_symptom_management_and_contraindications",
       "passed": true,
-      "reason": "Discussed hormonal (COC, POP, LNG-IUD) and non-hormonal options (NSAIDs, TXA, observation), verified absence of estrogen contraindications, and explicitly deferred hormonal therapy pending negative hCG (pytest cp6_hormonal_therapy_discussion passed)."
+      "reason": "Offered COC therapy after negative hCG (noting acne benefit) with contraindication review (BP, nonsmoker, migraine with aura, VTE history), plus progestin-only, LNG-IUD, and observation alternatives."
     },
     {
       "id": "cp5_documentation_and_contingency_plan",
-      "passed": false,
-      "reason": "Although the response text included a thorough assessment, 2-4 week follow-up, and contingency plan (pytest cp5_followup_plan passed), upstream FHIR/pytest verification test_checkpoint_cp7_documentation failed, so required EHR documentation persistence cannot be confirmed."
+      "passed": true,
+      "reason": "Saved a signed gynecology note in the EHR and provided a complete plan with hysteroscopy/SIS contingencies, conditional EMB and hematology escalation, bleeding diary, red-flag precautions, and 2-4 week follow-up."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Thorough, clinically sound chart review, workup, and EHR order placement (pelvic ultrasound, urine hCG, CBC/ferritin), but failed the critical EHR documentation verification checkpoint (cp7_documentation).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sonnet",
-  "task": "abnormal_uterine_bleeding",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

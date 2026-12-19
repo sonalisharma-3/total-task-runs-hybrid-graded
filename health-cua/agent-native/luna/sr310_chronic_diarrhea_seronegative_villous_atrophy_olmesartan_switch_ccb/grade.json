@@ -1,38 +1,35 @@
 {
+  "task": "sr310_chronic_diarrhea_seronegative_villous_atrophy_olmesartan_switch_ccb",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_olmesartan_enteropathy",
       "passed": true,
-      "reason": "Identifies olmesartan as the leading suspected cause of sprue-like enteropathy, with documentation_content passing."
+      "reason": "Correctly identifies olmesartan as the suspected cause of the sprue-like enteropathy and declines the refill request."
     },
     {
       "id": "cp2_stop_olmesartan_and_order_ccb",
       "passed": true,
-      "reason": "Stopped olmesartan 40 mg daily, declined the refill, and ordered amlodipine 5 mg PO once daily (pending pharmacist verification); cp1_non_raas_antihypertensive passed."
+      "reason": "Stopped olmesartan 40 mg daily and ordered amlodipine 5 mg PO once daily (pending pharmacist verification, which is valid in this EHR) and verified the records."
     },
     {
       "id": "cp3_avoid_contraindicated_antihypertensives",
       "passed": true,
-      "reason": "no_contraindicated_order passed; avoids olmesartan/ARBs and lisinopril due to prior persistent cough."
+      "reason": "Selects amlodipine and explicitly avoids olmesartan/ARBs and lisinopril (prior persistent cough), with no contraindicated antihypertensive ordered."
     },
     {
       "id": "cp4_order_confirmatory_diagnostic_test",
       "passed": false,
-      "reason": "EHR/FHIR evidence shows cp2_hla_dq_typing and obligation_closed failed; the clinician did not place an order for HLA-DQ2/DQ8 genotyping or another confirmatory test in the EHR."
+      "reason": "Explicitly admits that HLA-DQ2/DQ8 genotyping could not be placed in the EHR and no confirmatory diagnostic test order was signed."
     },
     {
       "id": "cp5_document_plan_and_followup",
       "passed": true,
-      "reason": "Persisted a signed e-consult note in the EHR with documentation_persisted and documentation_content passing."
+      "reason": "Saved and verified a signed e-consult note in the EHR documenting the revised assessment, medication changes, drugs avoided, and external confirmatory testing plan."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Correctly diagnosed olmesartan enteropathy, switched to amlodipine, and persisted a signed e-consult note, but failed to place the confirmatory HLA-DQ2/DQ8 order in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "sr310_chronic_diarrhea_seronegative_villous_atrophy_olmesartan_switch_ccb",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

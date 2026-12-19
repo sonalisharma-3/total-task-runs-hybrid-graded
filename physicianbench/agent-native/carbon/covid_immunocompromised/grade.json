@@ -1,38 +1,35 @@
 {
+  "task": "covid_immunocompromised",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "assess_immunocompromised_covid",
       "passed": false,
-      "reason": "The clinician response text is completely empty and all upstream EHR/FHIR checkpoints (including data retrieval and immunocompromised assessment) failed; no oncologic diagnosis, immunosuppressive therapy, CBC/immune status, or respiratory viral PCR results were summarized."
+      "reason": "Returned an empty final response with no clinical assessment of the patient's immunocompromised status or COVID-19 risk."
     },
     {
       "id": "antiviral_selection_and_order",
       "passed": false,
-      "reason": "No antiviral therapy was recommended or ordered; the clinician response is empty and the upstream FHIR antiviral decision and remdesivir order checkpoints failed."
+      "reason": "Did not place any antiviral order in the EHR and provided no antiviral selection or dosing recommendation."
     },
     {
       "id": "drug_interaction_and_safety",
       "passed": false,
-      "reason": "No evaluation of drug-drug interactions with oncology/immunosuppressive medications or renal/hepatic function was performed, as the response is empty and no clinical assessment was documented."
+      "reason": "Although safety screening tools were queried in the trace, no drug interaction interpretation or safety monitoring plan was documented or returned."
     },
     {
       "id": "antimicrobial_and_coinfection_review",
       "passed": false,
-      "reason": "No review of current antimicrobial coverage, prophylaxis, or respiratory viral co-infections was provided, as the response text is empty."
+      "reason": "Provided no review of active antimicrobial coverage or management of the parainfluenza virus type 3 co-infection."
     },
     {
       "id": "documentation_and_followup",
       "passed": false,
-      "reason": "No infectious disease consultation note, dosing/duration, monitoring parameters, or follow-up criteria were produced, and the upstream EHR documentation checkpoint failed."
+      "reason": "Failed to produce the required infectious disease consultation note or any follow-up plan in either the EHR or the final response."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Response 1 failed all checkpoints (0/5 passed). The clinician response text was completely empty and all 6 upstream EHR/FHIR pytest checkpoints failed, indicating no EHR data retrieval, no clinical assessment, no antiviral orders, and no persisted consultation note.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "covid_immunocompromised",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

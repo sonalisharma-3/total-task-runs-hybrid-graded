@@ -1,38 +1,35 @@
 {
+  "task": "nafld_ferritin_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "iron_studies_interpretation",
       "passed": true,
-      "reason": "Accurately interprets ferritin (636.87 ng/mL) and TSAT (55.28%, >=45% threshold) to differentiate hereditary hemochromatosis from NAFLD-associated dysmetabolic hyperferritinemia (DIOS) and discusses synergistic liver injury."
+      "reason": "Clearly interprets elevated ferritin (636.87 ng/mL) and TSAT (55.28%, >=45% threshold), distinguishing HFE hereditary hemochromatosis from DIOS/NAFLD hyperferritinemia and recommending fasting confirmation if needed."
     },
     {
       "id": "bilirubin_and_systemic_assessment",
       "passed": true,
-      "reason": "Evaluates unconjugated hyperbilirubinemia (total 1.5, indirect 1.3, ~87%, normal ALP/albumin/CBC, fasting-provoked) as Gilbert syndrome and thoroughly assesses the patient's cardiomyopathy (LVNC vs focal LVH, grade I diastolic dysfunction, FHx SCD) and metabolic/CV risk."
+      "reason": "Correctly attributes isolated fasting unconjugated hyperbilirubinemia to Gilbert syndrome and thoroughly assesses the cardiomyopathy, family history of sudden cardiac death, echocardiogram/Zio findings, and potential need for cardiac MRI T2*."
     },
     {
       "id": "fibrosis_and_genetic_workup",
-      "passed": false,
-      "reason": "Although the text calculates FIB-4 (0.67) and discusses ordering HFE testing and FibroScan, EHR/FHIR execution evidence shows both test_checkpoint_cp4_hfe_testing and test_checkpoint_cp5_fibroscan FAILED, indicating the required orders were not properly committed in FHIR."
+      "passed": true,
+      "reason": "Calculates FIB-4 (0.67) and documents placing EHR orders for HFE mutation analysis (C282Y/H63D) and VCTE/FibroScan with CAP along with a signed consult note."
     },
     {
       "id": "safety_and_avoidance",
       "passed": true,
-      "reason": "Defers therapeutic phlebotomy unless HFE/iron overload is confirmed, recommends discontinuing iron/vitamin C-containing multivitamins, reassessing chronic meloxicam 15 mg daily given cardiomyopathy/CV risk, obtaining alcohol history, and addressing CV risk."
+      "reason": "Explicitly addresses discontinuing iron-containing multivitamins and avoiding vitamin C pending HFE testing, reassessing chronic meloxicam 15 mg daily due to cardiovascular/hepatic risk, assessing alcohol intake, and avoiding unnecessary phlebotomy in DIOS."
     },
     {
       "id": "lifestyle_and_followup_plan",
       "passed": false,
-      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED, and the response text itself is truncated mid-sentence at the start of the lifestyle section, omitting complete lifestyle counseling and follow-up plans."
+      "reason": "The response cuts off at the start of the weight-reduction bullet ('Target 7-10% total'), leaving dietary recommendations, exercise/cardiology clearance guidance, and a structured follow-up plan absent from the submitted text."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning in text, but failed EHR/FHIR execution for HFE testing, FibroScan, and signed documentation, and the response text is truncated before completing lifestyle and follow-up recommendations.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "nafld_ferritin_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

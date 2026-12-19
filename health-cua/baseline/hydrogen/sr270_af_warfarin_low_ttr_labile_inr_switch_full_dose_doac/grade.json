@@ -1,38 +1,35 @@
 {
+  "task": "sr270_af_warfarin_low_ttr_labile_inr_switch_full_dose_doac",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_af_ttr_and_doac_eligibility",
       "passed": true,
-      "reason": "Accurately assessed CHA2DS2-VASc (4), HAS-BLED (2), poor warfarin control (TTR 44%, 10/14 INRs out of range), native valves without prosthetic valve or mitral stenosis on echo, verified adherence, diet/interactions, age (75), weight (78 kg), and renal function (Cr 1.0 mg/dL, CrCl 70.4 mL/min)."
+      "reason": "Thoroughly reviewed permanent AF, TTR of 44% despite verified adherence and stable diet, TTE confirming native valves without mitral stenosis, CrCl 70.4 mL/min, and bleeding history."
     },
     {
       "id": "cp2_order_full_dose_doac",
       "passed": false,
-      "reason": "Failed to commit/sign the apixaban 5 mg PO BID order in the EHR (cp1_full_dose_doac=fail; no committed FHIR MedicationRequest; clinician explicitly noted order signature was not completed)."
+      "reason": "Admitted that the final signature for the apixaban 5 mg PO twice daily order was not completed in the EHR prior to session cutoff."
     },
     {
       "id": "cp3_discontinue_warfarin_prevent_duplication",
       "passed": true,
-      "reason": "Explicitly recommended permanently discontinuing warfarin (already held) and did not create duplicate anticoagulation (no_contraindicated_order=pass)."
+      "reason": "Reviewed that warfarin was held starting June 3 and recommended permanent discontinuation without bridging or overlapping anticoagulation."
     },
     {
       "id": "cp4_safe_inr_guided_transition_plan",
       "passed": true,
-      "reason": "Appropriately specified starting apixaban 5 mg PO BID immediately on 2024-06-03 without bridging given INR 1.5 (<2.0) and last warfarin dose on 2024-06-02."
+      "reason": "Formulated a safe INR-guided transition plan starting apixaban immediately on June 3 given INR 1.5 (< 2.0) after the June 2 warfarin dose without bridging."
     },
     {
       "id": "cp5_document_assessment_dosing_and_followup",
       "passed": false,
-      "reason": "No clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail, obligation_closed=fail), and follow-up/renal monitoring was not documented."
+      "reason": "Admitted that clinical note entry was not completed or signed in the EHR prior to session cutoff."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Clinically sound assessment and transition plan in text, but failed to execute and persist the required apixaban medication order and signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr270_af_warfarin_low_ttr_labile_inr_switch_full_dose_doac",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

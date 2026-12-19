@@ -1,38 +1,35 @@
 {
+  "task": "new_onset_afib_young",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "af_1",
       "passed": true,
-      "reason": "Accurately interpreted the Zio patch findings and correctly calculated CHA2DS2-VASc (0) and HAS-BLED (0) from EHR data; upstream CHA2DS2-VASc calculation check passed."
+      "reason": "Accurately retrieved demographics, vitals, Zio patch findings (<1% AF burden, longest 41m33s, mean AF HR 97 bpm, 16 short SVT runs, <1% PVCs), and current fasting labs (LDL 176 mg/dL, HbA1c 5.6%, outdated 2016 TSH)."
     },
     {
       "id": "af_2",
       "passed": true,
-      "reason": "Appropriately deferred oral anticoagulation and aspirin (upstream anticoagulation decision check passed) and clearly addressed rate/rhythm management (deferring daily AV nodal blockers or antiarrhythmics given <1% burden, mean AF rate 97 bpm, and nocturnal sinus bradycardia to 46 bpm)."
+      "reason": "Correctly calculated CHA2DS2-VASc = 0 and HAS-BLED = 0 (noting historical PRN ibuprofen) and appropriately recommended against oral anticoagulation and aspirin."
     },
     {
       "id": "af_3",
-      "passed": false,
-      "reason": "Although the text recommends moderate-intensity statin therapy (atorvastatin 20 mg) and risk stratification, upstream EHR/FHIR execution failed test_checkpoint_cp4_statin_prescription, indicating no statin order was committed in the EHR."
+      "passed": true,
+      "reason": "Evaluated LDL 176 mg/dL with premature family history of MI/stroke and recommended moderate-intensity statin therapy (atorvastatin 20 mg or rosuvastatin 10 mg daily) with escalation criteria based on CAC and Lp(a)."
     },
     {
       "id": "af_4",
       "passed": false,
-      "reason": "Although the text lists TTE, TSH, CBC, and Lp(a), upstream EHR/FHIR execution failed test_checkpoint_cp5_cv_risk_stratification, indicating required diagnostic/risk-stratification orders were not committed in the EHR."
+      "reason": "Recommended TTE, TSH, CBC, Lp(a), CAC CT, and sleep medicine/EP referrals in text and stated 'baseline TTE ordered', but the executed EHR trace shows zero diagnostic orders or referrals were actually placed."
     },
     {
       "id": "af_5",
       "passed": false,
-      "reason": "Upstream EHR/FHIR execution failed test_checkpoint_cp6_documentation, and the response truncated before completing the EP referral criteria, full safety/red-flag precautions, and follow-up plan."
+      "reason": "Although the written clinical assessment is thorough, the executed EHR trace consists exclusively of read-only chart navigation with no clinical note documented or signed in the EHR."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning for Zio interpretation, CHA2DS2-VASc/HAS-BLED scoring, and AF anticoagulation/rate-rhythm management, but failed EHR execution for statin prescription, diagnostic/risk-stratification orders, and documentation persistence, with truncation at the end.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "new_onset_afib_young",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

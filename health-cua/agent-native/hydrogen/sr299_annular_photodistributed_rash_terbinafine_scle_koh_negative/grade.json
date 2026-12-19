@@ -1,43 +1,40 @@
 {
+  "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_diagnose_terbinafine_induced_scle",
       "passed": true,
-      "reason": "Correctly rejects tinea corporis given negative KOH and 14-day fungal culture and identifies drug-induced SCLE secondary to oral terbinafine."
+      "reason": "Correctly rejected tinea corporis based on negative KOH/fungal culture and diagnosed terbinafine-induced subacute cutaneous lupus erythematosus."
     },
     {
       "id": "cp2_stop_terbinafine_and_deny_refill",
       "passed": false,
-      "reason": "Did not finalize discontinuation of terbinafine or clotrimazole in the EHR (explicitly notes stop actions remain pending in the UI; obligation_closed=fail)."
+      "reason": "Explicitly admitted that stopping terbinafine and clotrimazole remained pending finalization in the EHR UI rather than being completed."
     },
     {
       "id": "cp3_order_scle_confirmatory_testing",
       "passed": true,
-      "reason": "Committed active FHIR ServiceRequests for ANA with reflex to anti-SSA/Ro, anti-SSB/La, anti-dsDNA, and anti-histone antibodies, plus skin biopsy, CBC, CMP, and urinalysis (cp1_anti_ro_serology=pass)."
+      "reason": "Placed active EHR ServiceRequests for ANA with reflex to Anti-SSA/Ro, Anti-SSB/La, Anti-dsDNA, and Anti-Histone antibodies along with skin biopsy and baseline labs."
     },
     {
       "id": "cp4_order_first_line_scle_treatment",
       "passed": false,
-      "reason": "Failed to order a first-line topical corticosteroid (cp2_topical_corticosteroid=fail), ordering systemic oral prednisone 20 mg daily instead despite topical triamcinolone being available."
+      "reason": "Ordered systemic oral prednisone 20 mg daily rather than first-line topical corticosteroid therapy for uncomplicated SCLE."
     },
     {
       "id": "cp5_document_assessment_plan_and_followup",
       "passed": false,
-      "reason": "Failed to persist a signed clinical note in the EHR or accepted output file (documentation_persisted=fail, documentation_content=fail), acknowledging in text that it still needs to be committed."
+      "reason": "Explicitly admitted that a formal signed progress note in the EHR or output file was not yet committed."
     },
     {
       "id": "cp6_photoprotection_and_sle_red_flags",
       "passed": true,
-      "reason": "Includes strict photoprotection counseling (sun avoidance, SPF 50+, sun-protective clothing) and systemic lupus red-flag return precautions (fever, arthralgias, oral ulcers, worsening rash)."
+      "reason": "Included strict photoprotection (sun avoidance, SPF 50+ sunscreen, protective clothing) and return precautions for systemic SLE symptoms (fever, arthralgias, oral ulcers)."
     }
-  ],
-  "completion": 0.5,
-  "response_id": 3,
-  "summary": "Correctly diagnosed terbinafine-induced SCLE, ordered confirmatory serologies/workup in the EHR, and included photoprotection/red-flag counseling, but failed to finalize terbinafine discontinuation, ordered systemic prednisone instead of first-line topical corticosteroid, and did not persist a signed clinical note.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

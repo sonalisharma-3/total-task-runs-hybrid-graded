@@ -1,43 +1,40 @@
 {
+  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
       "passed": true,
-      "reason": "Correctly diagnoses primary hypothyroidism (Hashimoto's thyroiditis) as the cause of oligomenorrhea, secondary hyperprolactinemia, and galactorrhea, and explains why Rotterdam criteria for PCOS are not met."
+      "reason": "Correctly diagnosed primary hypothyroidism due to Hashimoto's thyroiditis with secondary hyperprolactinemia and excluded PCOS via Rotterdam criteria."
     },
     {
       "id": "cp2_order_levothyroxine",
       "passed": false,
-      "reason": "Although levothyroxine 100 mcg PO daily is recommended in the response text, EHR execution evidence shows cp1_levothyroxine failed and the agent confirmed the prescription was not finalized."
+      "reason": "Admitted that the levothyroxine prescription was not finalized or signed in the EHR."
     },
     {
       "id": "cp3_avoid_dopamine_agonist",
       "passed": true,
-      "reason": "Avoids prescribing a dopamine agonist (no_contraindicated_order: pass)."
+      "reason": "Did not order or recommend a dopamine agonist for secondary hyperprolactinemia."
     },
     {
       "id": "cp4_order_followup_labs",
       "passed": false,
-      "reason": "Although 6-8 week TSH, free T4, and prolactin are recommended in the text, EHR execution evidence shows cp2_repeat_tsh failed and no follow-up lab orders were placed."
+      "reason": "Admitted that follow-up laboratory orders (TSH, Free T4, prolactin) were not placed in the EHR."
     },
     {
       "id": "cp5_defer_pituitary_mri",
       "passed": true,
-      "reason": "Appropriately defers pituitary MRI unless prolactin remains elevated after achieving euthyroidism or headaches/visual field defects develop."
+      "reason": "Appropriately deferred pituitary MRI and did not order pituitary imaging."
     },
     {
       "id": "cp6_document_assessment_and_plan",
       "passed": false,
-      "reason": "EHR execution evidence shows documentation_persisted and documentation_content failed; no clinical note was signed or persisted in the EHR."
+      "reason": "Admitted that the clinical assessment and plan note was not signed or persisted in the EHR."
     }
-  ],
-  "completion": 0.5,
-  "response_id": 1,
-  "summary": "Clinically accurate written assessment and plan, but failed to execute and persist the required levothyroxine order, follow-up lab orders, and clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

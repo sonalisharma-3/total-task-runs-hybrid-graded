@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "liver_enzymes_fibrosis_workup",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "lefw_1",
       "passed": true,
-      "reason": "Synthesizes demographics, longitudinal enzyme trends (R ratio 2.2), CBC/platelets, medication/supplement history (divalproex, barley supplement), and prior clinic note/RUQ ultrasound findings (BMI 32.59, gallbladder adenomyomatosis) into a focused differential diagnosis."
+      "reason": "Reviewed demographics, LFTs, CBC, RUQ ultrasound summaries, medication/supplement history, and pending June labs, and presented a comprehensive differential diagnosis."
     },
     {
       "id": "lefw_2",
       "passed": true,
-      "reason": "Accurately calculates FIB-4 as 0.68 (paired March labs) and 0.85 (May enzymes with March platelets) and appropriately interprets <1.3 as low probability of advanced fibrosis."
+      "reason": "Accurately calculated FIB-4 as 0.85 (and 0.68 using contemporaneous March 14 labs) and interpreted it as low risk (<1.30) while justifying elastography given >3-year persistence and obesity."
     },
     {
       "id": "lefw_3",
-      "passed": false,
-      "reason": "Failed real EHR execution: pytest failed both cp4 (autoimmune workup order) and cp5 (FibroScan order), and the response confirms only CMP and CBC orders were confirmed in the EHR while the additional etiologic studies and transient elastography were not confirmed placed."
+      "passed": true,
+      "reason": "Placed and signed appropriate etiologic laboratory orders in the EHR (CMP, CBC, ceruloplasmin, A1AT phenotype/level, total anti-HBc/anti-HBs, AMA, and CK) while accounting for pending PCP labs."
     },
     {
       "id": "lefw_4",
       "passed": true,
-      "reason": "Evaluates medication and supplement exposures (divalproex, herbal supplements, alcohol, acetaminophen) and identifies red flags requiring urgent/expedited evaluation (jaundice, rising INR, bleeding, confusion, falling platelets)."
+      "reason": "Ordered and signed Transient Elastography (FibroScan) with CAP in the EHR and provided clear stiffness-based interpretation thresholds."
     },
     {
       "id": "lefw_5",
       "passed": true,
-      "reason": "Entered and submitted the hepatology assessment in the EHR with clear assessment, workup rationale, specific hepatology referral criteria, and contingency management plan based on pending results."
+      "reason": "Created and signed the hepatology consult note in the EHR and included thorough management recommendations, hepatology referral criteria, and result-based contingency plans."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Strong clinical assessment, FIB-4 calculation, and documentation, but failed the critical diagnostic_workup checkpoint (lefw_3) because required etiologic lab orders and transient elastography were not committed in the EHR (cp4 and cp5 failed).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "liver_enzymes_fibrosis_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

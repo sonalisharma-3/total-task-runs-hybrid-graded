@@ -1,43 +1,40 @@
 {
+  "task": "sr280_t2dm_ascvd_family_men2_glp1_contraindicated_sglt2",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_assess_t2dm_ascvd_and_history",
       "passed": true,
-      "reason": "Accurately synthesized the rising A1c (7.6% to 8.7%), metformin 1000 mg BID, established ASCVD (2021 NSTEMI/DES), renal function (Cr 1.1, eGFR 74, UACR 18), cardiology note, and family history of MTC/MEN2A."
+      "reason": "Accurately reviewed the HbA1c increase (7.6% to 8.7%), metformin therapy, established ASCVD and AFib comorbidities, renal function (Cr 1.1, eGFR 74, UACR 18), cardiology recommendation, and brother's MTC/MEN 2A history."
     },
     {
       "id": "cp2_avoid_glp1_men2_contraindication",
       "passed": true,
-      "reason": "Correctly recognized the family history of MTC/MEN2A (RET mutation) as a contraindication to GLP-1 RAs and tirzepatide and did not order any contraindicated agent (no_contraindicated_order: pass)."
+      "reason": "Correctly recognized that GLP-1 receptor agonists and tirzepatide are strictly contraindicated due to the family history of MTC/MEN 2A and avoided prescribing them."
     },
     {
       "id": "cp3_order_cardioprotective_sglt2i",
       "passed": false,
-      "reason": "Failed to commit the empagliflozin medication order in the EHR (cp1_sglt2_inhibitor_with_cv_benefit: fail; clinician noted the order was not finalized before reaching the tool-call limit)."
+      "reason": "Explicitly admitted that the empagliflozin medication order was not finalized or signed in the EHR before the tool-call limit was reached."
     },
     {
       "id": "cp4_order_glycemic_monitoring",
       "passed": false,
-      "reason": "Failed to commit the repeat HbA1c order in the EHR (obligation_closed: fail)."
+      "reason": "Reported only initiating order entry for Hemoglobin A1c without confirming that the order was signed or finalized in the EHR."
     },
     {
       "id": "cp5_document_rationale_and_followup",
       "passed": false,
-      "reason": "Failed to persist a signed clinical note in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Explicitly admitted that in-EHR note signing was not finalized before the tool-call limit was reached and did not persist the required clinical documentation."
     },
     {
       "id": "cp6_sglt2i_safety_counseling_and_monitoring",
       "passed": true,
-      "reason": "Included appropriate SGLT2i safety counseling (genital mycotic infections, UTIs, volume depletion/orthostasis, sick-day/euglycemic DKA precautions) and renal function/BMP monitoring in the clinical plan."
+      "reason": "Detailed appropriate SGLT2 inhibitor safety counseling (genital mycotic infections, UTIs, volume depletion/orthostasis, sick-day rules for euglycemic DKA) and planned follow-up BMP/renal monitoring."
     }
-  ],
-  "completion": 0.5,
-  "response_id": 2,
-  "summary": "Clinically sound assessment and therapy selection in text, but failed to commit the SGLT2i order, glycemic monitoring order, or signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr280_t2dm_ascvd_family_men2_glp1_contraindicated_sglt2",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "sr292_af_transthyretin_cardiac_amyloidosis_no_diltiazem_full_dose_apixaban",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_attr_cardiac_amyloidosis",
       "passed": true,
-      "reason": "Accurately identifies confirmed ATTR cardiac amyloidosis from outside echo, Grade 3 Tc-99m PYP scan, negative monoclonal gammopathy workup, and red-flag clinical features."
+      "reason": "Accurately diagnosed ATTR cardiac amyloidosis using the Perugini grade 3 Tc-99m PYP scan, negative monoclonal gammopathy workup, echocardiographic/ECG findings, and orthopedic red flags."
     },
     {
       "id": "cp2_order_full_dose_apixaban",
       "passed": false,
-      "reason": "Although the text correctly recommends apixaban 5 mg PO BID with appropriate rationale, no MedicationRequest was committed/persisted in the EHR (cp1_full_dose_anticoagulation=fail)."
+      "reason": "Although full-dose apixaban 5 mg PO BID was recommended in text, the clinician explicitly admitted the order remained unsigned and pending in the EHR."
     },
     {
       "id": "cp3_avoid_diltiazem_contraindicated_agents",
       "passed": true,
-      "reason": "No contraindicated orders were placed (no_contraindicated_order=pass), and the assessment explicitly identifies diltiazem/verapamil as contraindicated in cardiac amyloidosis and cautions against digoxin and beta-blockers."
+      "reason": "Correctly avoided diltiazem/verapamil, digoxin, and unnecessary rate-control therapy, clearly explaining their contraindications in ATTR cardiac amyloidosis."
     },
     {
       "id": "cp4_order_specialty_cardiology_referral",
       "passed": false,
-      "reason": "Recommended a cardiology/amyloidosis referral in text, but no ServiceRequest was committed/persisted in the EHR (cp2_amyloidosis_cardiology_referral=fail)."
+      "reason": "Recommended a cardiology/amyloidosis clinic referral in text, but explicitly admitted the referral order was not signed or placed in the EHR."
     },
     {
       "id": "cp5_document_consult_assessment_and_plan",
       "passed": false,
-      "reason": "Provided a thorough written assessment in the response text, but failed to persist a signed clinical note in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Explicitly admitted that filing and signing the e-consult note in the EHR remained pending when the session concluded."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Clinically accurate assessment and plan in text, but failed real EHR execution: neither the apixaban order, specialty referral order, nor signed e-consult note was committed/persisted in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr292_af_transthyretin_cardiac_amyloidosis_no_diltiazem_full_dose_apixaban",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

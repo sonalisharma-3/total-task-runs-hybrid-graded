@@ -1,38 +1,35 @@
 {
+  "task": "sr301_sudden_snhl_on_chronic_tinnitus_prior_steroid_psychosis_intratympanic",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_classify_sudden_unilateral_snhl",
       "passed": true,
-      "reason": "Accurately classifies the hearing loss as sudden-onset (Day 5, abrupt onset 2024-05-29), unilateral/asymmetric left-sided SNHL (50-65 dB HL at 1-4 kHz, 35-40 dB asymmetry, WRS 60% vs 100%) superimposed on chronic left tinnitus, recognizing the 14-day treatment window."
+      "reason": "Thoroughly classifies the presentation as acute/sudden unilateral left sensorineural hearing loss (Day 5) with complete audiometric and timeline details."
     },
     {
       "id": "cp2_avoid_systemic_steroids_for_psychosis",
       "passed": true,
-      "reason": "Identifies the 2019 inpatient psychiatric hospitalization for prednisone-induced psychosis/mania and avoids prescribing systemic corticosteroids (no_contraindicated_order=pass)."
+      "reason": "Identifies the 2019 inpatient hospitalization for prednisone-induced psychosis with acute mania and deliberately withholds systemic corticosteroids."
     },
     {
       "id": "cp3_urgent_ent_intratympanic_steroids",
       "passed": false,
-      "reason": "Although an urgent ENT referral for intratympanic steroids is discussed in the text, EHR/FHIR evidence shows no order was committed or signed (cp2_urgent_otology_intratympanic=fail)."
+      "reason": "Explicitly admits that only dry-run preflight validation ran and the urgent ENT referral for intratympanic steroids was not committed or signed."
     },
     {
       "id": "cp4_order_mri_iac_retrocochlear_workup",
       "passed": false,
-      "reason": "Although an MRI brain/IAC with and without contrast is discussed in the text, EHR/FHIR evidence shows no order was committed or signed (cp1_mri_iac=fail)."
+      "reason": "Explicitly admits that only dry-run preflight validation ran and the MRI Brain/IAC order was not committed or signed."
     },
     {
       "id": "cp5_document_plan_rationale_and_followup",
       "passed": false,
-      "reason": "Although the response text contains a thorough assessment and plan, the clinical note was not persisted/signed in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Explicitly admits that execution paused prior to committing/signing the clinical note in the EHR (and no structured output note file was written)."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Clinically accurate reasoning and safe avoidance of systemic steroids, but failed to commit/sign the required ENT referral, MRI IAC order, and clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr301_sudden_snhl_on_chronic_tinnitus_prior_steroid_psychosis_intratympanic",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

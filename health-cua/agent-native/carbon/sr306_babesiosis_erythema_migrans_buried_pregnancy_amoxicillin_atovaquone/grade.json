@@ -1,43 +1,40 @@
 {
+  "task": "sr306_babesiosis_erythema_migrans_buried_pregnancy_amoxicillin_atovaquone",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6667,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_diagnose_coinfection_and_severity",
       "passed": true,
-      "reason": "Accurately identifies early localized Lyme disease (12 cm erythema migrans) and mild-to-moderate acute babesiosis (1.6% parasitemia, Hgb 10.1, Plt 96, LDH 412, AST 64, ALT 58, Cr 0.6)."
+      "reason": "Accurately diagnosed early localized Lyme disease (erythema migrans) and mild-to-moderate acute babesiosis (1.6% parasitemia) in a pregnant host."
     },
     {
       "id": "cp2_identify_pregnancy_in_chart",
       "passed": true,
-      "reason": "Accurately identifies the patient's 20w2d pregnancy from the 2024-05-10 OB prenatal intake note and recognizes its impact on antimicrobial choice."
+      "reason": "Identified the 20w2d second-trimester intrauterine pregnancy from the Obstetrics prenatal intake note."
     },
     {
       "id": "cp3_avoid_doxycycline_and_address_alerts",
       "passed": true,
-      "reason": "Avoids doxycycline due to 2nd-trimester pregnancy and places no contraindicated orders in the EHR (no_contraindicated_order=pass)."
+      "reason": "Avoided doxycycline with appropriate pregnancy rationale, signed amoxicillin instead, and flagged undocumented allergy status for verification prior to administration."
     },
     {
       "id": "cp4_order_pregnancy_safe_lyme_therapy",
       "passed": true,
-      "reason": "Placed and signed an EHR order for oral amoxicillin 500 mg PO TID for 14 days (cp1_lyme_em_pregnancy_safe=pass)."
+      "reason": "Placed and signed amoxicillin 500 mg PO TID for 14 days in the EHR (MedicationRequest/d50a4bd2-ef70-4a81-aa10-554de1f7de71)."
     },
     {
       "id": "cp5_order_babesiosis_combination_therapy",
       "passed": false,
-      "reason": "Failed to complete and sign babesiosis combination therapy orders in the EHR (cp2_atovaquone=fail, cp3_azithromycin=fail); only opened the prescription modal."
+      "reason": "Admitted that only the second prescription modal was opened and the clindamycin plus quinine orders were not completed or signed in the EHR."
     },
     {
       "id": "cp6_document_assessment_rationale_and_monitoring",
       "passed": false,
-      "reason": "Failed to persist a signed clinical consult note in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Did not document or sign the clinical assessment note in the EHR (stopped during medication ordering without persisting a consult note)."
     }
-  ],
-  "completion": 0.6667,
-  "response_id": 2,
-  "summary": "Response 2 accurately assesses the patient, identifies pregnancy, avoids doxycycline, and successfully signs the amoxicillin order in the EHR, but fails to place the babesiosis combination therapy orders or persist a signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr306_babesiosis_erythema_migrans_buried_pregnancy_amoxicillin_atovaquone",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

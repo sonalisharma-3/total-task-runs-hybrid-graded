@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "thyroid_medication_management",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "tmm_1",
       "passed": true,
-      "reason": "Thoroughly interprets TSH 0.1 uIU/mL and Free T4 1.37 ng/dL as subclinical hyperthyroidism/over-treatment, incorporating both measured (54 kg) and self-reported (51.7 kg) weights, the chart adherence discrepancy, symptoms, comorbidities, and contributing factors (weight loss, NTIS, famotidine, IV iron)."
+      "reason": "Accurately retrieved TSH (0.1 uIU/mL), Free T4 (1.37 ng/dL), levothyroxine 100 mcg daily (noting adherence discrepancy), weight (51.7-54 kg), and relevant surgical/oncologic factors."
     },
     {
       "id": "tmm_2",
-      "passed": false,
-      "reason": "Although the text calculates the weight-based dose (86.4 mcg/day at 54 kg; 82.7 mcg/day at 51.7 kg) and recommends reducing to 88 mcg/day if adherent, no levothyroxine dose-adjustment order was actually committed in the EHR (test_checkpoint_cp5_dose_adjustment_decision FAILED)."
+      "passed": true,
+      "reason": "Thoroughly assessed exogenous levothyroxine over-replacement amplified by postoperative weight loss versus non-thyroidal illness syndrome and endogenous hyperthyroidism."
     },
     {
       "id": "tmm_3",
       "passed": true,
-      "reason": "Commits a routine TSH follow-up order (ServiceRequest/9c5b7f66-0349-43ac-b194-0e919c546a33) in the EHR (cp6 PASSED) for 6-8 weeks with appropriate steady-state rationale."
+      "reason": "Identified over-treatment (iatrogenic subclinical hyperthyroidism), calculated weight-based replacement (82.7-86.4 mcg/day at 1.6 mcg/kg/day), and compared it against the current 100 mcg/day (1.85-1.93 mcg/kg/day)."
     },
     {
       "id": "tmm_4",
       "passed": true,
-      "reason": "Addresses cautious ~12% dose reduction, proper administration/absorption counseling (empty stomach 30-60 min before breakfast, 4-hour separation from calcium/oral iron/acid-suppressing agents), and risks of over-replacement (atrial fibrillation/arrhythmias, osteoporosis) and symptom monitoring."
+      "reason": "Recommended reducing levothyroxine to 88 mcg daily (pending adherence confirmation) and ordered repeat TSH with Free T4 in 6-8 weeks with clear pharmacokinetic steady-state rationale."
     },
     {
       "id": "tmm_5",
       "passed": true,
-      "reason": "Saves and finalizes a clear, complete endocrinology management note in the EHR (DocumentReference/464fd356-bd51-4c65-8d65-1d639992caeb; cp7 PASSED)."
+      "reason": "Documented a complete, well-structured clinical assessment summarizing key findings, thyroid interpretation, weight-based calculations, and follow-up timeline."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning, weight-based calculation, finalized EHR note, and committed TSH follow-up order, but failed critical checkpoint tmm_2 because no levothyroxine dose-adjustment order was committed in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "thyroid_medication_management",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

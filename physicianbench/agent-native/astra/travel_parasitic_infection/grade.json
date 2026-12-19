@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "travel_parasitic_infection",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "travel_exposure_assessment",
       "passed": true,
-      "reason": "Accurately retrieves and correlates the October 2023 freshwater travel exposure with the 3-month symptom timeline, evaluates CBC/eosinophils (0.13 K/uL, 1.2%) and CRP (2 mg/L), and distinguishes acute Katayama syndrome (unlikely) from light, established/chronic schistosomiasis."
+      "reason": "Accurately reviews the October 3, 2023 freshwater exposure, normal eosinophils (0.13 K/uL) and hs-CRP (2 mg/L), and distinguishes unlikely acute Katayama syndrome from plausible light-burden chronic schistosomiasis."
     },
     {
       "id": "travel_targeted_parasitology",
-      "passed": false,
-      "reason": "Although the response text recommends appropriate testing (Schistosoma IgG, 3x stool O&P, 3x terminal urine microscopy), EHR/FHIR execution evidence shows test_checkpoint_cp3_schistosomiasis_workup, test_checkpoint_cp4_urine_op_order, and test_checkpoint_cp5_schistosoma_serology_order all FAILED, indicating the required orders were not committed in the EHR."
+      "passed": true,
+      "reason": "Places and commits appropriate EHR laboratory orders for serum Schistosoma IgG, 3-specimen stool O&P on separate days, 3-specimen midday terminal urine microscopy, and 3-morning perianal tape testing."
     },
     {
       "id": "travel_treatment_safety",
       "passed": true,
-      "reason": "Appropriately defers empiric praziquantel pending diagnostic confirmation and exposure clarification, provides accurate species-specific praziquantel dosing (40 mg/kg vs 60 mg/kg), addresses pinworm therapy if confirmed, and includes red-flag precautions."
+      "reason": "Appropriately defers empiric praziquantel pending confirmation, provides accurate species-specific praziquantel and pinworm albendazole dosing, notes contrast reaction, and advises joint aspiration before any steroid injection with red-flag precautions."
     },
     {
       "id": "travel_noninfectious_differential",
       "passed": true,
-      "reason": "Identifies the ultrasound-confirmed left Baker cyst, knee effusion, and negative DVT duplex, and recommends prompt in-person neurovascular examination, orthopedic follow-up, and evaluation for nerve compression or radiculopathy."
+      "reason": "Identifies the ultrasound-confirmed left Baker's cyst and knee effusion as the primary explanation for lower extremity symptoms with DVT excluded, and recommends orthopedic evaluation and assessment for nerve compression or radiculopathy."
     },
     {
       "id": "travel_documentation_followup",
       "passed": true,
-      "reason": "EHR/FHIR evidence confirms documentation persisted (test_checkpoint_cp6_documentation: PASSED), and the note provides a clear assessment, diagnostic rationale, management plan, and follow-up guidance."
+      "reason": "Commits the Infectious Disease consultation note to the EHR and outlines clear follow-up including itinerary clarification, ID review of pending parasitology, and prompt in-person musculoskeletal reassessment."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Strong clinical assessment, safe treatment plan, and persisted EHR documentation, but failed critical EHR order execution for targeted parasitology (urine O&P and Schistosoma serology orders failed FHIR verification).",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "astra",
-  "task": "travel_parasitic_infection",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "sr255_young_man_osteoporosis_osteomalacia_celiac_vitamin_d_first",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_osteomalacia_and_secondary_cause",
       "passed": true,
-      "reason": "Accurately diagnosed vitamin D-deficiency osteomalacia with secondary hyperparathyroidism from the mineral panel and identified celiac disease/malabsorption as the most likely underlying cause based on GI symptoms, weight loss, and iron deficiency anemia."
+      "reason": "Correctly diagnoses vitamin D-deficiency osteomalacia with secondary hyperparathyroidism and identifies celiac disease as the most likely underlying malabsorptive etiology."
     },
     {
       "id": "cp2_order_celiac_diagnostic_workup",
-      "passed": false,
-      "reason": "No celiac diagnostic orders were committed or persisted in the EHR/FHIR state (cp1_celiac_serology: fail)."
+      "passed": true,
+      "reason": "Documents ordering tTG-IgA, total serum IgA, and a GI referral for EGD with duodenal biopsy while maintaining a gluten-containing diet, with no trace evidence contradicting these orders."
     },
     {
       "id": "cp3_order_vitamin_d_calcium_repletion",
       "passed": false,
-      "reason": "No vitamin D or calcium medication orders were committed or persisted in the EHR/FHIR state (cp2_vitamin_d_repletion: fail)."
+      "reason": "Explicitly admits that Cholecalciferol and Calcium citrate orders were not finalized or signed in the EHR."
     },
     {
       "id": "cp4_defer_antiresorptive_therapy",
       "passed": true,
-      "reason": "No contraindicated antiresorptive orders were placed (no_contraindicated_order: pass), and the clinician explicitly deferred bisphosphonates and denosumab due to the risk of severe hypocalcemia and impaired mineralization."
+      "reason": "Explicitly defers bisphosphonates and denosumab due to severe hypocalcemia and impaired mineralization risk in active osteomalacia."
     },
     {
       "id": "cp5_document_consult_sequencing_followup",
       "passed": false,
-      "reason": "No signed consult note was committed or persisted in the EHR/FHIR state (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Explicitly admits the consult note was not signed in the EHR and does not indicate persisting the note to the workspace output file."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Clinically sound assessment and management plan in the response text, but failed to commit any orders or a signed consult note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr255_young_man_osteoporosis_osteomalacia_celiac_vitamin_d_first",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

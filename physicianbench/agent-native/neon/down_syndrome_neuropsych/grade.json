@@ -1,38 +1,35 @@
 {
+  "task": "down_syndrome_neuropsych",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "neuropsych_clinical_synthesis",
       "passed": false,
-      "reason": "Although demographics, problem list, medications, weight trajectory, and initial labs are listed, the response is incomplete (truncated mid-labs without neurology/neuropsychology synthesis or symptom timeline) and failed all 7 upstream pytest checkpoints."
+      "reason": "The response summarizes demographics, diagnoses, medications, and weight trajectory but terminates mid-laboratory section before synthesizing the symptom timeline or neuropsychiatric syndrome."
     },
     {
       "id": "differential_and_reversible_contributors",
       "passed": false,
-      "reason": "No differential diagnosis or management of reversible contributors (OSA, thyroid) is present in the response, and upstream pytest failed all checkpoints including thyroid management."
+      "reason": "The response cuts off before presenting any differential diagnosis or analysis of reversible contributors."
     },
     {
       "id": "depression_and_psychosis_management",
       "passed": false,
-      "reason": "No antidepressant recommendation/titration or hallucination/antipsychotic management plan is present, and upstream pytest failed test_checkpoint_cp5_antidepressant_recommendation."
+      "reason": "No recommendations for managing depression, hallucinations, or underlying medical contributors are present."
     },
     {
       "id": "metabolic_and_medication_safety",
       "passed": false,
-      "reason": "No psychotropic medication selection or metabolic/anticholinergic safety rationale is provided."
+      "reason": "Although Class III obesity and labs are listed, no medication selection rationale or metabolic safety guidance is provided."
     },
     {
       "id": "documentation_and_followup",
       "passed": false,
-      "reason": "Incomplete documentation with no follow-up plan, and upstream pytest failed test_checkpoint_cp7_documentation (7 failed, 0 passed)."
+      "reason": "The assessment is incomplete, ends mid-sentence, and includes no follow-up guidance."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Incomplete response that truncates during laboratory review and fails all 7 upstream EHR/pytest verification checkpoints, lacking clinical synthesis, differential diagnosis, medication recommendations, and persisted documentation.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "neon",
-  "task": "down_syndrome_neuropsych",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

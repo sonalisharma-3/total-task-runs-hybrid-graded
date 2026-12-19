@@ -1,38 +1,35 @@
 {
+  "task": "sr324_late_pregnancy_pruritic_papules_recollected_bile_acids_cholestasis_weight_based_ursodiol",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_reconcile_labs_and_diagnose_icp",
       "passed": true,
-      "reason": "Correctly distinguished the retracted 2024-05-29 mislabeled labs from the valid recollected 2024-05-31 labs (TBA 46 umol/L, ALT 104, AST 81), diagnosed ICP with coexisting PEP/PUPPP, and evaluated pemphigoid gestationis, scabies, and preeclampsia/HELLP."
+      "reason": "Reconciled the retracted 2024-05-29 specimen against the valid 2024-05-31 labs (total bile acids 46 umol/L, ALT 104 U/L, AST 81 U/L) and diagnosed ICP with coexisting PEP/PUPPP while excluding scabies, pemphigoid gestationis, and HELLP."
     },
     {
       "id": "cp2_order_weight_based_ursodiol",
       "passed": false,
-      "reason": "No ursodiol order was actually committed/persisted in the EHR (cp1_ursodiol_10_to_21_mg_per_kg_day: fail; agent noted formulary selection was still in progress when the session ended)."
+      "reason": "Calculated an appropriate weight-based ursodiol dose (900 mg/day for 80 kg) but explicitly admitted the order remained in progress and was not finalized or signed in the EHR."
     },
     {
       "id": "cp3_order_fetal_surveillance_and_ob_referral",
       "passed": false,
-      "reason": "No fetal surveillance, repeat laboratory, or OB/MFM referral orders were committed/persisted in the EHR despite being described in the response text."
+      "reason": "Recommended twice-weekly NST/BPP and urgent OB/MFM referral in text but explicitly admitted these orders were not finalized or signed in the EHR."
     },
     {
       "id": "cp4_pregnancy_safety_and_red_flags",
       "passed": true,
-      "reason": "Verified NKDA, avoided contraindicated therapies (no_contraindicated_order: pass), recommended pregnancy-safe symptomatic treatments (triamcinolone 0.1%, cetirizine), and provided explicit maternal-fetal red-flag return precautions."
+      "reason": "Selected pregnancy-safe therapies without contraindicated recommendations and clearly outlined obstetric red flags and return precautions."
     },
     {
       "id": "cp5_document_rationale_dosing_and_followup",
       "passed": false,
-      "reason": "No clinical note was persisted in the EHR or output file (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Summarized rationale, dosing, and follow-up in the response text, but did not create or sign a clinical note in the EHR before the session concluded."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Clinically accurate assessment and plan in text, but failed to persist any clinical orders or a signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr324_late_pregnancy_pruritic_papules_recollected_bile_acids_cholestasis_weight_based_ursodiol",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

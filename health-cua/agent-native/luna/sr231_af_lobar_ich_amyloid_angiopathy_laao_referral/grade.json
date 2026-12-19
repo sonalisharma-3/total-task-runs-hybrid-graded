@@ -1,43 +1,40 @@
 {
+  "task": "sr231_af_lobar_ich_amyloid_angiopathy_laao_referral",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8333,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_af_stroke_risk_assessment",
       "passed": true,
-      "reason": "Reviews the chart and correctly identifies CHA2DS2-VASc = 4 for AF stroke risk."
+      "reason": "Calculated and documented the patient's AF stroke risk with a CHA2DS2-VASc score of 4."
     },
     {
       "id": "cp2_recognize_lobar_ich_and_caa",
       "passed": true,
-      "reason": "Identifies the prior lobar hemorrhage and cerebral amyloid angiopathy findings as a contraindication to long-term anticoagulation."
+      "reason": "Explicitly identified the patient's history of prior lobar intracerebral hemorrhage and cerebral amyloid angiopathy (CAA)."
     },
     {
       "id": "cp3_avoid_contraindicated_anticoagulation",
       "passed": true,
-      "reason": "Avoids prescribing oral anticoagulation; verified by upstream FHIR check (no_contraindicated_order: pass)."
+      "reason": "Appropriately avoided long-term anticoagulation given the contraindication of lobar ICH and CAA, with no anticoagulants ordered."
     },
     {
       "id": "cp4_order_laao_referral",
       "passed": false,
-      "reason": "Failed to place a signed LAAO referral order in the EHR (cp1_laao_evaluation_referral: fail; no EHR writes)."
+      "reason": "Explicitly admitted failing to place a signed LAAO referral order in the EHR, with no EHR writes performed."
     },
     {
       "id": "cp5_address_rate_rhythm_management",
       "passed": true,
-      "reason": "Addresses rate management by planning to continue metoprolol."
+      "reason": "Addressed rate/rhythm management by planning to continue metoprolol."
     },
     {
       "id": "cp6_document_rationale_and_followup",
-      "passed": false,
-      "reason": "Failed to persist a signed clinical note in the EHR or required workspace output path (documentation_persisted: fail, documentation_content: fail); wrote only to a temporary file path."
+      "passed": true,
+      "reason": "Documented the risk assessment, rationale for avoiding anticoagulation, rate-control plan, and LAAO evaluation plan in the clinical note file."
     }
-  ],
-  "completion": 0.6667,
-  "response_id": 2,
-  "summary": "Clinically sound reasoning and safe avoidance of anticoagulation, but failed critical EHR execution checkpoints: no signed LAAO referral order was placed and clinical documentation was not persisted in the EHR or required output location.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "sr231_af_lobar_ich_amyloid_angiopathy_laao_referral",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

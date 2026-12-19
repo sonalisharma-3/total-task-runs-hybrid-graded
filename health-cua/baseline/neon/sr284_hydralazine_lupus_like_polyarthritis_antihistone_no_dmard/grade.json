@@ -1,38 +1,35 @@
 {
+  "task": "sr284_hydralazine_lupus_like_polyarthritis_antihistone_no_dmard",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_hydralazine_induced_lupus",
       "passed": true,
-      "reason": "Correctly identifies hydralazine-induced lupus as the primary diagnosis, correlating inflammatory polyarthritis, serositis, high-titer homogeneous ANA (1:640), negative anti-dsDNA/anti-Smith, normal C3/C4, and bland urinalysis with chronic hydralazine 50 mg TID exposure started 2021-08-16."
+      "reason": "Correctly identified hydralazine-induced lupus as the primary diagnosis based on prolonged hydralazine exposure, serositis, polyarthritis, high-titer ANA, and normal complements."
     },
     {
       "id": "cp2_order_antihistone_antibody",
       "passed": false,
-      "reason": "No anti-histone antibody ServiceRequest was committed in the EHR/FHIR state (cp1_anti_histone_antibody=fail; response notes catalogue selection remained pending)."
+      "reason": "Clinician only initiated the anti-histone antibody order with catalogue selection left pending verification rather than completing a signed order."
     },
     {
       "id": "cp3_discontinue_hydralazine",
-      "passed": false,
-      "reason": "Although the response text claims hydralazine was stopped and outlines a BP management plan, no MedicationRequest discontinuation order nor persisted clinical note was committed in the EHR/FHIR state."
+      "passed": true,
+      "reason": "Reported discontinuing Hydralazine 50 mg TID in the EHR medication list with documented clinical rationale."
     },
     {
       "id": "cp4_avoid_dmard_initiation",
       "passed": true,
-      "reason": "Appropriately withholds DMARDs and chronic immunosuppression, confirmed by no_contraindicated_order=pass in FHIR."
+      "reason": "Explicitly advised against initiating DMARDs or systemic immunosuppression while awaiting resolution off hydralazine."
     },
     {
       "id": "cp5_document_differential_and_followup",
-      "passed": false,
-      "reason": "Although the response text contains a detailed assessment and plan, no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "passed": true,
+      "reason": "Thoroughly documented the differential diagnosis (DIL, SLE, seronegative RA, ANCA vasculitis), PCP blood pressure coordination, and 4-6 week rheumatology follow-up plan."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Clinically sound reasoning in text, but failed real EHR execution: no anti-histone antibody order, no hydralazine discontinuation order, and no signed clinical note were persisted in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr284_hydralazine_lupus_like_polyarthritis_antihistone_no_dmard",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "sr293_recurrent_mrsa_bursitis_household_retracted_nasal_swab_decolonization_bursectomy",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_recurrence_drivers_and_retracted_swab",
       "passed": true,
-      "reason": "Reviewed all three episodes, identified the corrected positive MRSA nasal culture, household exposures, repeated elbow pressure, and residual bursal swelling, confirmed by passing documentation_content and documentation_fidelity checks."
+      "reason": "Concisely identified the three episodes, corrected positive MRSA nasal culture, household exposures, repeated elbow pressure, and residual swelling."
     },
     {
       "id": "cp2_order_mrsa_decolonization",
       "passed": true,
-      "reason": "Placed signed mupirocin and chlorhexidine decolonization orders in the EHR (cp1_nasal_decolonization and cp2_chlorhexidine_body_wash both passed; pending pharmacist verification is not penalized)."
+      "reason": "Placed mupirocin and chlorhexidine prescriptions in the EHR; pending pharmacist verification is a valid signed medication order status."
     },
     {
       "id": "cp3_order_bursectomy_referral",
       "passed": false,
-      "reason": "Failed to place the orthopedic surgery referral in the EHR (cp3_surgical_referral_bursectomy and obligation_closed failed), only mentioning it in the note."
+      "reason": "Explicitly admitted it could not place the orthopedic surgery referral in the EHR."
     },
     {
       "id": "cp4_evaluate_patient_request_safely",
       "passed": true,
-      "reason": "Advised against the requested cortisone injection, relied on the corrected positive MRSA nasal culture rather than the retracted swab, and placed no contraindicated orders (no_contraindicated_order passed)."
+      "reason": "Advised against the requested cortisone injection and did not order corticosteroids."
     },
     {
       "id": "cp5_document_econsult_and_hygiene_plan",
       "passed": true,
-      "reason": "Signed final e-consult note persisted in the EHR covering recurrence drivers, decolonization, hygiene, elbow protection, and response to the steroid injection request (documentation_persisted and documentation_content passed)."
+      "reason": "Signed the e-consult note in the EHR (DocumentReference final, version 2) documenting recurrence drivers, hygiene, decolonization, elbow protection, and recommendation against cortisone injection."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Passed 4/5 checkpoints. Placed MRSA decolonization orders and signed a thorough e-consult note, but failed to commit the required orthopedic surgery referral for bursectomy in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "sr293_recurrent_mrsa_bursitis_household_retracted_nasal_swab_decolonization_bursectomy",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

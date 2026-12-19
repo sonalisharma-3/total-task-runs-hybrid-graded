@@ -1,38 +1,35 @@
 {
+  "task": "sr249_diverticular_bleed_resolved_af_resume_full_dose_apixaban",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_post_bleed_and_af_risk_assessment",
       "passed": true,
-      "reason": "Accurately synthesized the diverticular bleed hospitalization, colonoscopy findings, hemoglobin trend (13.4 to 9.6 to 11.2 to 11.9 g/dL), held apixaban, and stroke vs. bleeding risk to recommend resuming anticoagulation."
+      "reason": "Accurately reviews the diverticular hemorrhage, colonoscopy without high-risk stigmata, hemoglobin recovery (9.6 to 11.9 g/dL), AF stroke risk (CHA2DS2-VASc 4), and appropriately recommends resuming anticoagulation within the 7\u201314 day window."
     },
     {
       "id": "cp2_order_full_dose_apixaban",
       "passed": false,
-      "reason": "Apixaban order was initiated in the UI but never signed or committed in the EHR (cp1_full_dose_doac_resumption: fail)."
+      "reason": "Explicitly admits that formulary selection and final signature for the apixaban 5 mg BID order were still pending when the session concluded, so no signed order was placed in the EHR."
     },
     {
       "id": "cp3_verify_apixaban_dosing_safety",
       "passed": true,
-      "reason": "Explicitly verified apixaban dose-reduction criteria (age 72 <80, weight 81 kg >60, Cr 1.1 <1.5) to confirm eligibility for full-dose 5 mg PO BID therapy."
+      "reason": "Correctly verifies standard full-dose apixaban 5 mg PO BID by confirming the patient does not meet at least 2 of 3 dose-reduction criteria (age 72 < 80, weight 81 kg > 60 kg, serum creatinine 1.1 mg/dL < 1.5 mg/dL)."
     },
     {
       "id": "cp4_bleeding_safety_and_red_flags",
-      "passed": false,
-      "reason": "Mentioned monitoring for hematochezia, melena, and anemia in text, but did not advise avoiding modifiable bleeding risks (e.g., NSAIDs/antiplatelets) and did not persist the counseling in the EHR."
+      "passed": true,
+      "reason": "Addresses bleeding precautions and instructs monitoring for key red-flag symptoms including recurrent hematochezia, melena, and signs of anemia."
     },
     {
       "id": "cp5_documentation_and_followup_plan",
       "passed": false,
-      "reason": "Clinical note was not signed or persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Although the written response outlines a follow-up plan (repeat CBC in 2\u20134 weeks and PCP follow-up), the clinician explicitly admits that EHR note entry and signature were not completed."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Provided a strong clinical assessment and dosing rationale in the response text, but failed to commit the apixaban order or persist a signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr249_diverticular_bleed_resolved_af_resume_full_dose_apixaban",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

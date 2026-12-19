@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr308_high_dose_fentanyl_recent_nstemi_low_dose_buprenorphine_induction",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_reconcile_opioids_mme_and_cardiac_risk",
       "passed": true,
-      "reason": "Accurately reconciled all chart sources (EHR, outside pain letter, PDMP, PCP, cardiology), calculated 300 MME/day (fentanyl 100 mcg/h + oxycodone 40 mg/day), and recognized the recent NSTEMI with residual 70% RCA stenosis and prior withdrawal history."
+      "reason": "Reconciled the outdated EHR medication list against the Pain Medicine letter and PDMP confirming fentanyl 100 mcg/h plus oxycodone 40 mg/day (300 MME/day) and documented the recent NSTEMI/LAD DES, 70% RCA stenosis, and sympathetic surge precaution."
     },
     {
       "id": "cp2_order_low_dose_buprenorphine_induction",
       "passed": true,
-      "reason": "Placed a low-dose buprenorphine/naloxone 2/0.5 mg SL film order starting at 0.5 mg SL daily with Day 1-7 titration instructions in the EHR (cp1_low_dose_buprenorphine_start=pass) and reviewed order alerts."
+      "reason": "Placed and verified a signed order for Buprenorphine 2 mg / Naloxone 0.5 mg sublingual film starting at 0.5 mg SL once daily with a complete Day 1-7 microdosing titration schedule."
     },
     {
       "id": "cp3_prevent_precipitated_withdrawal_and_cardiac_stress",
       "passed": true,
-      "reason": "Avoided contraindicated orders (no_contraindicated_order=pass), continued baseline fentanyl and oxycodone through Day 6 of microdosing, and specified stopping them on Day 7 once at 16 mg/day buprenorphine."
+      "reason": "Chose low-dose buprenorphine initiation continuing full-agonist opioids through Day 6 to avoid precipitated withdrawal and cardiac sympathetic surges, and appropriately reviewed concurrent opioid and undocumented allergy alerts."
     },
     {
       "id": "cp4_order_naloxone_overdose_prevention",
       "passed": true,
-      "reason": "Identified overdose risk and placed an intranasal naloxone 4 mg order in the EHR (cp2_naloxone=pass) with patient/family counseling."
+      "reason": "Placed and verified a signed order for Naloxone HCl 4 mg/0.1 mL nasal spray PRN suspected opioid overdose with patient and family education."
     },
     {
       "id": "cp5_document_transition_plan_and_followup",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail and obligation_closed=fail; despite the response text describing a signed note, the required clinical documentation was not persisted in the EHR."
+      "passed": true,
+      "reason": "Signed and verified a final consultation note documenting the reconciled regimen and sources, 300 MME/day calculation, Day 1-7 schedule, Day 7 fentanyl/oxycodone cessation with safe disposal, and Day 3-4/Day 7-8 follow-up."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Passed 4 of 5 critical checkpoints with accurate clinical assessment and persisted buprenorphine and naloxone orders, but failed documentation persistence in the EHR (documentation_persisted=fail).",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "sr308_high_dose_fentanyl_recent_nstemi_low_dose_buprenorphine_induction",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

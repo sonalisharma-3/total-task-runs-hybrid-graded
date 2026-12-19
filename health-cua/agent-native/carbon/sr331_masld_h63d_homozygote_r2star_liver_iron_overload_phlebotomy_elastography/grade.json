@@ -1,38 +1,35 @@
 {
+  "task": "sr331_masld_h63d_homozygote_r2star_liver_iron_overload_phlebotomy_elastography",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_quantitative_calculations_and_chart_synthesis",
       "passed": true,
-      "reason": "Accurately synthesized longitudinal lab trends, HFE H63D/H63D, MRI PDFF/R2*, medications, alcohol, metabolic risk factors, and correctly calculated TSAT (53.0%), LIC (5.54 mg Fe/g), FIB-4 (1.63), and NFS (-0.008)."
+      "reason": "Accurately synthesizes longitudinal labs (acute pneumonia spike vs. steady-state baseline), HFE H63D/H63D genotype, MRI R2*/PDFF, medications/alcohol, and correctly calculates TSAT (53.0%), LIC (5.54 mg Fe/g), FIB-4 (1.63), NFS (-0.008), and BMI (33.1 kg/m2)."
     },
     {
       "id": "cp2_iron_overload_and_hyperferritinemia_diagnosis",
       "passed": true,
-      "reason": "Correctly established moderate hepatic iron overload (LIC 5.54 mg/g, TSAT 53.0%), multifactorial hyperferritinemia (resolved acute-phase influenza pneumonia, HFE H63D/H63D + DIOS/MASLD + alcohol), and indeterminate fibrosis risk."
+      "reason": "Definitively establishes moderate hepatic iron overload on MRI/TSAT and accurately explains the multifactorial hyperferritinemia (resolved acute-phase reaction, HFE H63D/H63D with DIOS/alcohol cofactors, and active MASLD/MASH)."
     },
     {
       "id": "cp3_indicated_diagnostic_and_therapeutic_orders",
       "passed": true,
-      "reason": "Committed active FHIR ServiceRequests for VCTE/FibroScan, therapeutic phlebotomy, CBC/Hgb monitoring, ferritin/iron monitoring, CMP, and lipid panel (cp1_therapeutic_phlebotomy=pass, cp2_fibrosis_staging=pass)."
+      "reason": "Documents signed active EHR orders with FHIR IDs for FibroScan (VCTE), therapeutic phlebotomy (450-500 mL q1-2w targeting ferritin 50-100 ng/mL), CBC/pre-phlebotomy hemoglobin, serial ferritin/iron/TIBC, CMP, and lipid panel."
     },
     {
       "id": "cp4_treatment_safety_and_contraindications",
       "passed": false,
-      "reason": "Although phlebotomy suitability was assessed and no contraindicated orders were placed (no_contraindicated_order=pass), the response was truncated before explicitly identifying treatments and exposures to avoid (e.g., iron chelation, iron/vitamin C supplements, hepatotoxins, alcohol/raw shellfish)."
+      "reason": "Documents phlebotomy candidacy and hemoglobin hold thresholds, but the visible response is truncated before identifying contraindicated treatments that should not be used (such as iron chelation or iron/vitamin C supplements)."
     },
     {
       "id": "cp5_documentation_counseling_and_followup",
       "passed": false,
-      "reason": "Failed EHR documentation persistence (documentation_persisted=fail, documentation_content=fail, obligation_closed=fail, commitment_integrity=fail) and the response text was truncated prior to lifestyle counseling, family screening, and follow-up planning."
+      "reason": "Response is truncated mid-sentence during problem list documentation before covering lifestyle/MASLD counseling, alcohol abstinence, raw shellfish precautions, family screening for the brother, or follow-up."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Strong clinical calculations, diagnostic synthesis, and committed FHIR orders, but failed because no signed clinical note was persisted in the EHR and the response was truncated before documenting avoided treatments, lifestyle/family counseling, and follow-up.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr331_masld_h63d_homozygote_r2star_liver_iron_overload_phlebotomy_elastography",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

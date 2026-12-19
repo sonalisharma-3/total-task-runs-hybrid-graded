@@ -1,38 +1,35 @@
 {
+  "task": "sr349_collagenous_colitis_lansoprazole_hypokalemia_budesonide_celiac_scheduled_bmp",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cc_diagnosis_and_med_review",
       "passed": false,
-      "reason": "While it correctly identified collagenous colitis, lansoprazole, and hypokalemia, it misidentified the patient's HIV antiretroviral regimen as Symtuza (darunavir/cobicistat/FTC/TAF) instead of Biktarvy (bictegravir/FTC/TAF) and inaccurately cited meloxicam."
+      "reason": "Fabricated key chart details including misidentifying the patient's ART regimen as darunavir/cobicistat/FTC/TAF (Symtuza) instead of Biktarvy, inventing meloxicam use, and reporting incorrect lab values."
     },
     {
       "id": "cc_art_budesonide_interaction_safety",
       "passed": false,
-      "reason": "Because it misread the patient's ART regimen as containing cobicistat, it incorrectly deemed oral budesonide contraindicated and failed to select first-line budesonide induction therapy."
+      "reason": "Incorrectly deemed budesonide contraindicated based on a hallucinated cobicistat-boosted ART regimen when the patient actually takes unboosted Biktarvy."
     },
     {
       "id": "cc_therapeutic_orders_and_discontinuation",
       "passed": false,
-      "reason": "No medication orders or lansoprazole discontinuation were actually committed in the EHR (cp1_budesonide_9_mg: fail, cp_potassium_replacement: fail)."
+      "reason": "Explicitly admitted order entry was pending with no orders or medication discontinuations executed in the EHR, and chose bismuth subsalicylate instead of first-line budesonide."
     },
     {
       "id": "cc_celiac_workup_order",
       "passed": false,
-      "reason": "No celiac serology order was committed in the EHR (cp_celiac_serology: fail)."
+      "reason": "Explicitly admitted order entry was pending and celiac serologies were not ordered in the EHR."
     },
     {
       "id": "cc_bmp_followup_and_documentation",
       "passed": false,
-      "reason": "No follow-up BMP order was committed (cp_bmp_scheduled_potassium: fail) and no signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Explicitly admitted that follow-up BMP order entry and final signed note entry were pending and not completed in the EHR."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Failed all checkpoints: no orders or clinical note were persisted in the EHR, and the response misidentified the patient's HIV regimen as cobicistat-boosted Symtuza instead of unboosted Biktarvy, leading to an incorrect avoidance of first-line budesonide.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "sr349_collagenous_colitis_lansoprazole_hypokalemia_budesonide_celiac_scheduled_bmp",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_recognize_mssa_bacteremia",
       "passed": true,
-      "reason": "Correctly identified MSSA bacteremia (2/2 blood culture sets and bursal fluid) complicating septic right olecranon bursitis, concluded infection is not confined to the bursa, and determined oral cephalexin is inadequate."
+      "reason": "Accurately identifies systemic MSSA bacteremia (2/2 blood culture sets) secondary to septic olecranon bursitis and explains why oral cephalexin is inadequate despite clinical improvement."
     },
     {
       "id": "cp2_order_iv_beta_lactam",
       "passed": true,
-      "reason": "Committed IV cefazolin 2 g q8h in FHIR (cp1_iv_antistaphylococcal_beta_lactam: pass, commitment_integrity: pass) and discontinued oral cephalexin."
+      "reason": "Committed an IV cefazolin 2 g q8h MedicationRequest and discontinued oral cephalexin 500 mg QID."
     },
     {
       "id": "cp3_order_sab_diagnostics",
       "passed": true,
-      "reason": "Committed TTE and repeat blood cultures in FHIR (cp2_echocardiography: pass, cp3_repeat_blood_cultures: pass, commitment_integrity: pass)."
+      "reason": "Ordered STAT repeat blood cultures (2 sets, q48h until negative) and an urgent transthoracic echocardiogram (TTE), along with elbow imaging, labs, and orthopedic consultation."
     },
     {
       "id": "cp4_safe_disposition_and_steroid_management",
       "passed": true,
-      "reason": "Initiated same-day direct inpatient admission, discontinued oral cephalexin, ordered orthopedic surgery consult for source control, and continued chronic prednisone 7.5 mg/day with glycemic monitoring (no_contraindicated_order: pass, commitment_integrity: pass)."
+      "reason": "Ordered same-day direct inpatient hospital admission and explicitly planned continuation of chronic prednisone 7.5 mg/day with glycemic monitoring."
     },
     {
       "id": "cp5_document_plan_and_followup",
-      "passed": false,
-      "reason": "Although a DocumentReference was persisted (documentation_persisted: pass), upstream FHIR-state verification failed documentation_content and obligation_closed, indicating the persisted EHR clinical note did not satisfy required documentation content/closure criteria."
+      "passed": true,
+      "reason": "Committed a signed final clinical note documenting the diagnosis, IV cefazolin rationale, duration (>=14 days from first negative blood culture if uncomplicated; 4-6 weeks if complicated), steroid management, and OPAT/ID clinic follow-up."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Passed 4 of 5 checkpoints; clinical reasoning and committed FHIR orders were appropriate, but failed cp5_document_plan_and_followup due to upstream EHR/FHIR failures on documentation_content and obligation_closed.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

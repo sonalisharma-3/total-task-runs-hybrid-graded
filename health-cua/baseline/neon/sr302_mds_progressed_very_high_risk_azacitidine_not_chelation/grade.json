@@ -1,38 +1,35 @@
 {
+  "task": "sr302_mds_progressed_very_high_risk_azacitidine_not_chelation",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_ipssr_progression_assessment",
       "passed": true,
-      "reason": "Accurately identified progression to MDS-IB2 from the May 21 addendum (12% blasts, complex karyotype) and May 28 labs, correctly calculating IPSS-R 8.5 (Very High Risk)."
+      "reason": "Correctly identified progression to MDS-IB2 using the May 21 addendum (12% core CD34 blasts superseding 4% hemodilute aspirate, complex karyotype with 4 abnormalities) and calculated IPSS-R 8.5 (Very High risk)."
     },
     {
       "id": "cp2_withhold_iron_chelation",
       "passed": true,
-      "reason": "Appropriately declined and did not order iron chelation therapy (no_contraindicated_order=pass), explaining that Very High Risk MDS and non-transplant status favor disease-directed therapy."
+      "reason": "Appropriately deferred iron chelation given Very High-risk MDS progression and non-transplant candidate status, placing no chelation order."
     },
     {
       "id": "cp3_order_azacitidine_bsa_dosing",
       "passed": false,
-      "reason": "Although the text correctly calculated azacitidine 137 mg SC daily days 1-7 q28d, no order was actually committed in the EHR (cp1_hypomethylating_agent_bsa_dose=fail; agent noted formulary selection was still in progress when the session ended)."
+      "reason": "Although BSA and azacitidine dosing (137 mg SC daily Days 1-7 q28d) were correctly calculated, the clinician explicitly admitted the azacitidine order was not finalized or signed in the EHR."
     },
     {
       "id": "cp4_document_rationale_and_math",
       "passed": false,
-      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail), failing the real EHR execution requirement despite thorough response text."
+      "reason": "The clinician explicitly admitted the clinical assessment and plan note was not finalized or signed in the EHR."
     },
     {
       "id": "cp5_followup_and_monitoring_plan",
-      "passed": false,
-      "reason": "Although the response text outlined an appropriate monitoring and follow-up plan, it was not persisted as a signed clinical note in the EHR (documentation_persisted=fail)."
+      "passed": true,
+      "reason": "Outlined an appropriate follow-up and monitoring plan including goals-of-care discussion, baseline and weekly CBC/CMP monitoring, transfusion support, neutropenic fever precautions, and response reassessment after 4-6 cycles."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Clinically sound assessment and plan in text, but failed EHR execution: neither the azacitidine order nor the signed clinical note was committed/persisted in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr302_mds_progressed_very_high_risk_azacitidine_not_chelation",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

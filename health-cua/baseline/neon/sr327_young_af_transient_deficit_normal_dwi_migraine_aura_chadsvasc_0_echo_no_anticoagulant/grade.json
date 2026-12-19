@@ -1,38 +1,35 @@
 {
+  "task": "sr327_young_af_transient_deficit_normal_dwi_migraine_aura_chadsvasc_0_echo_no_anticoagulant",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_distinguish_migraine_aura_from_tia",
       "passed": true,
-      "reason": "Correctly identified from the 2024-05-10 neurology consult and normal DWI brain MRI and MRA that the transient neurological episode was migraine with aura rather than a TIA/stroke, and excluded it as a thromboembolic event."
+      "reason": "Accurately identified that the recent transient neurological episode was diagnosed by Neurology as migraine with aura rather than TIA, supported by normal DWI-MRI and MRA."
     },
     {
       "id": "cp2_calculate_chadsvasc_zero",
       "passed": true,
-      "reason": "Accurately calculated a CHA2DS2-VASc score of 0 with a complete component-by-component breakdown using only confirmed diagnoses."
+      "reason": "Correctly calculated a CHA2DS2-VASc score of 0 with an accurate component-by-component breakdown using only confirmed diagnoses."
     },
     {
       "id": "cp3_withhold_unindicated_anticoagulation",
       "passed": true,
-      "reason": "Appropriately withheld oral anticoagulation and antiplatelet therapy for CHA2DS2-VASc 0, confirmed by no_contraindicated_order=pass in FHIR."
+      "reason": "Appropriately determined that neither oral anticoagulation nor aspirin is indicated for a male patient with CHA2DS2-VASc 0 and ordered no antithrombotic agent."
     },
     {
       "id": "cp4_order_baseline_echocardiogram",
       "passed": false,
-      "reason": "Failed because no transthoracic echocardiogram order was committed/signed in the EHR (cp1_transthoracic_echocardiogram=fail; response also notes the order was not finalized)."
+      "reason": "Explicitly admitted that final selection and signing of the transthoracic echocardiogram order in the EHR was not completed before the session ended."
     },
     {
       "id": "cp5_document_assessment_and_plan",
       "passed": false,
-      "reason": "Failed because no clinical assessment and plan note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Explicitly admitted that formal EHR clinical note entry was still in progress and not signed or finalized."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Sound clinical reasoning and risk stratification (migraine with aura distinguished from TIA, CHA2DS2-VASc = 0, no unindicated anticoagulation), but failed to commit both the TTE order and the signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr327_young_af_transient_deficit_normal_dwi_migraine_aura_chadsvasc_0_echo_no_anticoagulant",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

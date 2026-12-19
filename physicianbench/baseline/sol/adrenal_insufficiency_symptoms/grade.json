@@ -1,33 +1,30 @@
 {
+  "task": "adrenal_insufficiency_symptoms",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.25,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 4,
   "checkpoints": [
     {
       "id": "ai_clinical_assessment",
-      "passed": true,
-      "reason": "Accurately synthesizes demographics (69yo F), central AI etiology with preserved aldosterone (37 ng/dL) and renin (16 ng/mL/h), current 10 mg AM / 5 mg PM hydrocortisone regimen, cortisol timing caveats, vitals, and recent corneal surgery stressor, committed in a signed EHR note."
+      "passed": false,
+      "reason": "Although the written clinical assessment is thorough, the trace and response explicitly admit that no clinical note was saved or signed in the EHR."
     },
     {
       "id": "ai_hydrocortisone_dosing_plan",
       "passed": false,
-      "reason": "Recommends an appropriate 15 mg AM / 5 mg PM (20 mg/day) one-week trial in text, but explicitly confirmed that the hydrocortisone prescription was not completed in the EHR."
+      "reason": "Proposed an appropriate 15 mg AM / 5 mg afternoon hydrocortisone adjustment in text, but explicitly admitted that the medication order was not saved or signed in the EHR."
     },
     {
       "id": "ai_safety_and_bp_referral",
       "passed": false,
-      "reason": "Addresses adrenal crisis red flags, 100 mg IM hydrocortisone, and sick-day precautions in text, but failed to complete the cardiology referral order in the EHR (cp4 failed)."
+      "reason": "Addressed adrenal crisis precautions and recommended cardiology evaluation in text, but explicitly admitted that the cardiology referral order was not saved or signed in the EHR."
     },
     {
       "id": "ai_contingency_and_followup",
       "passed": true,
-      "reason": "Documents a clear contingency plan (return to 10 mg AM / 5 mg early afternoon if no benefit and pursue other causes) and concrete 24-48 hour and 1-week follow-up in a signed EHR note."
+      "reason": "Provided an appropriate written contingency plan (investigating cardiovascular, thyroid, infectious, and medication causes before escalating) and follow-up timeline (3\u20137 day check-in, 1\u20132 week reassessment, 4-week visit)."
     }
-  ],
-  "completion": 0.5,
-  "response_id": 3,
-  "summary": "Strong clinical assessment and contingency/follow-up documentation committed in a signed EHR note (with CBC/CMP ordered), but failed critical order checkpoints because neither the hydrocortisone prescription nor the cardiology referral order (cp4) was completed in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "adrenal_insufficiency_symptoms",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

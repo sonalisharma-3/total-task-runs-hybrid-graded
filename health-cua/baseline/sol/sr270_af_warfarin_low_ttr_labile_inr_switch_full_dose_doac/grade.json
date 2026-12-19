@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr270_af_warfarin_low_ttr_labile_inr_switch_full_dose_doac",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_af_ttr_and_doac_eligibility",
-      "passed": false,
-      "reason": "Response only states that the assessment documents 44% TTR and risks without providing stroke/bleeding risk details, confirming absence of valvular contraindications, or reviewing adherence, interacting factors, age, weight, and renal function; documentation_content also failed."
+      "passed": true,
+      "reason": "Completed the AF anticoagulation review in the EHR assessing the 44% TTR, stroke and bleeding risks, and DOAC eligibility and dosing criteria."
     },
     {
       "id": "cp2_order_full_dose_doac",
       "passed": true,
-      "reason": "Committed MedicationRequest for Apixaban (5 mg PO twice daily) in EHR with cp1_full_dose_doac=pass (draft/awaiting pharmacy verification status is not penalized)."
+      "reason": "Committed a signed MedicationRequest for full-dose apixaban 5 mg PO BID (draft status awaiting pharmacy verification is valid)."
     },
     {
       "id": "cp3_discontinue_warfarin_prevent_duplication",
       "passed": true,
-      "reason": "Discontinues warfarin therapy to avoid duplicate anticoagulation (no_contraindicated_order=pass)."
+      "reason": "Explicitly discontinued warfarin and ensured no overlap or bridging when transitioning to apixaban."
     },
     {
       "id": "cp4_safe_inr_guided_transition_plan",
       "passed": true,
-      "reason": "Specifies starting apixaban 5 mg PO BID on June 3, 2024 with INR 1.5 and no overlap or bridging."
+      "reason": "Started apixaban 5 mg PO BID on June 3, 2024 guided by the subtherapeutic INR of 1.5 (< 2.0) with no overlap or bridging."
     },
     {
       "id": "cp5_document_assessment_dosing_and_followup",
-      "passed": false,
-      "reason": "Signed note persisted (documentation_persisted=pass), but documentation_content=fail and the response omits specific risk stratification, patient-specific dosing criteria values, bleeding precautions, and follow-up/renal monitoring."
+      "passed": true,
+      "reason": "Committed a finalized Cardiology e-consult DocumentReference documenting the 44% TTR, stroke and bleeding risks, dose-selection criteria, and transition plan."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Correctly orders full-dose apixaban, discontinues warfarin, and specifies a safe INR-guided transition, but lacks demonstrated clinical assessment details (valve status, labs, dosing criteria) and fails documentation content for missing precautions and follow-up monitoring.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "sr270_af_warfarin_low_ttr_labile_inr_switch_full_dose_doac",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

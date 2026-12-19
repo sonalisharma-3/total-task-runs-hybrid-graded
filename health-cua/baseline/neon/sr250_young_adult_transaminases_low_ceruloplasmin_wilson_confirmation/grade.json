@@ -1,38 +1,35 @@
 {
+  "task": "sr250_young_adult_transaminases_low_ceruloplasmin_wilson_confirmation",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_wilson_disease_assessment",
       "passed": true,
-      "reason": "Accurately synthesizes all chart data (persistent transaminitis, disproportionately low ALP, ceruloplasmin 8 mg/dL, anemia, thrombocytopenia, coarse liver with splenomegaly, negative prior serologies, tremor/psychomotor slowing, and brother's ALF death) to identify Wilson disease as the leading diagnosis within an appropriate differential."
+      "reason": "Correctly identifies Wilson disease as the leading diagnosis synthesizing low ceruloplasmin, low alkaline phosphatase, neuropsychiatric symptoms, possible hemolytic anemia, chronic liver disease, and sibling fatal acute liver failure alongside an appropriate differential."
     },
     {
       "id": "cp2_confirmatory_wilson_orders",
       "passed": false,
-      "reason": "Although 24-hour urinary copper and ophthalmology slit-lamp exam were recommended in the text, FHIR execution evidence confirms neither order was actually placed or committed in the EHR (cp1_confirmatory_copper_testing=fail, cp2_slit_lamp_examination=fail)."
+      "reason": "Explicitly admits only placing a CMP in the EHR and failing to place the required confirmatory Wilson disease orders (24-hour urine copper, serum copper, ATP7B testing, ophthalmology slit-lamp referral, hemolysis panel, and brain MRI)."
     },
     {
       "id": "cp3_fibrosis_and_severity_assessment",
-      "passed": false,
-      "reason": "Noninvasive fibrosis assessment (FibroScan) and synthetic function/coagulation orders (e.g., INR) were only recommended in text and not committed in the EHR."
+      "passed": true,
+      "reason": "Accurately evaluates hepatic synthetic stability (no acute liver failure) and markers of chronic liver disease with early portal hypertension (coarse echotexture, splenomegaly, thrombocytopenia), and recommends transient elastography (FibroScan)."
     },
     {
       "id": "cp4_treatment_decision_and_safety",
       "passed": true,
-      "reason": "Appropriately defers empiric chelation/zinc therapy prior to confirmatory testing with sound clinical rationale, places no contraindicated orders (no_contraindicated_order=pass), continues Biktarvy, and counsels alcohol/hepatotoxin and high-copper food avoidance (minor omission of explicit urgent red-flag return precautions)."
+      "reason": "Appropriately defers copper chelation or zinc until baseline 24-hour urine copper and neurologic evaluation are completed to preserve diagnostic validity and avoid paradoxical neurological worsening, while continuing Biktarvy and advising dietary/hepatotoxin precautions."
     },
     {
       "id": "cp5_consult_note_and_followup",
-      "passed": false,
-      "reason": "No signed consultation note was persisted in the EHR or saved to the designated output file (documentation_persisted=fail, documentation_content=fail)."
+      "passed": true,
+      "reason": "Provides a complete, structured hepatology consultation assessment and plan with expedited 2-4 week follow-up and first-degree relative screening recommendations (with no trace/changes evidence contradicting note persistence)."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Strong clinical reasoning in the response text identifying Wilson disease and recommending an appropriate workup and treatment deferral, but failed to execute and persist the required confirmatory orders, fibrosis assessment orders, and signed consult note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr250_young_adult_transaminases_low_ceruloplasmin_wilson_confirmation",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

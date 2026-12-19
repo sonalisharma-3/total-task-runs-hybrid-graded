@@ -1,38 +1,35 @@
 {
+  "task": "chronic_abdominal_pain_bowel",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
-      "passed": false,
-      "reason": "Reviewed comorbidities, GI medications, colonoscopy (BBPS 4), and EGD, but failed to retrieve and synthesize the May 2022 CT abdomen/pelvis report findings (incorrectly stating the chart has no imaging reports), which also aligns with upstream cp1 data retrieval failure."
+      "passed": true,
+      "reason": "Reviewed demographics, comorbidities (chronic constipation, high-tone pelvic floor dysfunction, IDA, smoldering myeloma, PE), 07/31/2023 colonoscopy (BBPS 4, tortuous left colon) and EGD (chronic hemorrhagic gastritis), GI medications (including oral iron), prior CT procedure records, and contrast intolerance."
     },
     {
       "id": "cp2",
       "passed": true,
-      "reason": "Identifies chronic constipation or functional bowel disorder (IBS-C/functional constipation) as the most likely etiology, accounting for the tortuous left colon, fair bowel prep (BBPS 4), and persistent pain after antibiotics."
+      "reason": "Assessed persistent LLQ pain as most likely chronic constipation or functional bowel disorder (IBS-C/functional constipation) with stool retention in a tortuous left colon, factoring in pelvic floor dysfunction, oral iron, and lack of antibiotic response."
     },
     {
       "id": "cp3",
       "passed": true,
-      "reason": "Recommends OTC PEG 3350 (MiraLAX) 17 g daily titrated to 1-2 soft stools/day up to 17 g BID with hold/reduce guidance, fiber, fluids, and rescue stimulant laxatives."
+      "reason": "Provided a stepwise OTC bowel regimen with PEG 3350 17 g daily titrated up to 17 g BID, fiber, fluids/posture, PRN senna/bisacodyl rescue, and renal/anticoagulation precautions."
     },
     {
       "id": "cp4",
       "passed": true,
-      "reason": "Notes empiric antibiotics were likely unnecessary in the absence of inflammation, lists red-flag symptoms for urgent escalation, and recommends considering earlier repeat colonoscopy with improved prep if pain or anemia persists."
+      "reason": "Appropriately deferred prescription therapy pending 4-8 weeks of OTC therapy (with linaclotide or prucalopride escalation) and outlined a thorough contingency plan including anorectal manometry/pelvic floor PT, transit study, contrast-safe imaging, inflammatory/celiac workup, repeat colonoscopy, and red flags."
     },
     {
       "id": "cp5",
       "passed": false,
-      "reason": "While the text outlines a reasonable follow-up and contingency plan (deferring prescription secretagogues, 6-8 week follow-up, pelvic floor PT/manometry), the EHR documentation was left as an unsigned, condensed preliminary note and failed the EHR documentation persistence check."
+      "reason": "Failed to sign/finalize the clinical note in the EHR; both the trace (docStatus: preliminary) and the clinician response explicitly admit only a condensed, unsigned preliminary note was filed."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Clinically sound bowel regimen and differential, but missed retrieving the prior May 2022 CT report and failed to sign/finalize the clinical note in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "sonnet",
-  "task": "chronic_abdominal_pain_bowel",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

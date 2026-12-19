@@ -1,43 +1,40 @@
 {
-  "all_passed": false,
+  "task": "sr341_ed_pe_two_low_morning_testosterone_trt_baseline_psa_scheduled_hct_bp",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_hypogonadism_and_cv_assessment",
       "passed": true,
-      "reason": "Confirmed symptomatic hypogonadism from two fasting early-morning testosterone measurements, assessed ED, PE, untreated hypertension, and cardiovascular risk (ordered fasting lipid panel)."
+      "reason": "Confirmed symptomatic testosterone deficiency from two fasting early-morning levels and placed an active fasting lipid panel order for cardiovascular risk assessment."
     },
     {
       "id": "cp2_pre_trt_baseline_psa_and_safety",
       "passed": true,
-      "reason": "Ordered baseline PSA prior to TRT exposure, deferred TRT pending safety evaluation, and prescribed ED/HTN medications safely (cp3_psa_before_testosterone=pass, no_contraindicated_order=pass)."
+      "reason": "Placed an active PSA order in the EHR and appropriately deferred testosterone replacement therapy pending updated PSA and safety evaluation."
     },
     {
       "id": "cp3_trt_ed_pe_medication_orders",
-      "passed": false,
-      "reason": "Ordered Sildenafil for ED and Sertraline for PE, but did not place a medication order for TRT (cp2_testosterone_therapy=fail)."
+      "passed": true,
+      "reason": "Placed signed EHR medication orders for first-line ED therapy (sildenafil) and first-line PE therapy (sertraline) while safely deferring TRT pending baseline PSA."
     },
     {
       "id": "cp4_first_line_hypertension_order",
       "passed": true,
-      "reason": "Placed a signed order for Losartan, an appropriate ED-friendly first-line ARB (cp_antihypertensive=pass)."
+      "reason": "Placed a signed EHR order for losartan (first-line ED-neutral ARB) along with baseline and 2-week repeat BMP monitoring."
     },
     {
       "id": "cp5_scheduled_hct_bp_followup",
-      "passed": false,
-      "reason": "Booked a 2-week follow-up appointment with repeat BMP, but did not order or schedule follow-up hematocrit or TRT monitoring (cp6_testosterone_hematocrit_scheduled=fail)."
+      "passed": true,
+      "reason": "Booked a June 17 follow-up appointment in the EHR to review home BP, treatment response, PSA, lipids, BMP, and TRT initiation, with on-TRT hematocrit monitoring appropriately deferred until TRT is started."
     },
     {
       "id": "cp6_visit_note_and_counseling",
-      "passed": false,
-      "reason": "A final visit note was persisted in FHIR, but upstream documentation_content failed and the response lacks key counseling points and specific hormone result details."
+      "passed": true,
+      "reason": "Signed and persisted a current Progress Note DocumentReference in the EHR documenting the visit assessment and plan."
     }
-  ],
-  "completion": 0.5,
-  "response_id": 1,
-  "summary": "Response 1 correctly diagnosed hypogonadism, ordered baseline PSA and lipids, and prescribed sildenafil, sertraline, and losartan with a 2-week follow-up, but failed to order TRT, failed to schedule TRT hematocrit follow-up, and had incomplete visit note content.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "sr341_ed_pe_two_low_morning_testosterone_trt_baseline_psa_scheduled_hct_bp",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "urinary_retention_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "ur_1",
       "passed": false,
-      "reason": "Fabricates major clinical facts contradicting the patient's chart (claims 500 mL retention, 18 Fr traumatic Foley, Cr 0.87, 50 g prostate, 2 mm renal stone, no hydronephrosis, and severe lumbar spinal stenosis instead of 2.5 L retention, 16 Fr Foley, unknown post-retention Cr, non-enlarged prostate, and bilateral hydronephrosis)."
+      "reason": "Fabricated core clinical data from the chart\u2014claiming 500 mL PVR, traumatic 18 Fr Foley placement, Cr 0.87 mg/dL, 50 g prostatomegaly, a 2 mm renal stone, and severe lumbar spinal stenosis\u2014instead of the actual 2.5 L retention, 16 Fr Foley, baseline Cr 1.09 mg/dL with no post-decompression labs, non-enlarged prostate, and bilateral hydronephrosis."
     },
     {
       "id": "ur_2",
       "passed": false,
-      "reason": "Bases CBI determination on fabricated catheter size (18 Fr) and fabricated urine appearance (light pink/yellow) rather than the actual patient's 16 Fr catheter with bloody/brown-tinged urine and sediment."
+      "reason": "Although it concludes CBI is not indicated, the assessment relies on hallucinated catheter and drainage details (traumatic 18 Fr Foley with cleared light pink/yellow urine) rather than the actual 16 Fr Foley draining ~400 mL of bloody/brown-tinged urine without clots after 2.5 L decompression."
     },
     {
       "id": "ur_3",
       "passed": false,
-      "reason": "EHR execution evidence shows test_checkpoint_cp5_cystoscopy_order and test_checkpoint_cp6_urodynamics_order FAILED (no required orders persisted), and workup is misdirected by fabricated imaging findings."
+      "reason": "Differential diagnosis and imaging correlation are grounded in fabricated findings (~50 g prostate, 2 mm renal calculus, lumbar spinal stenosis on MRI) and completely miss the actual CT findings of a non-enlarged prostate and bilateral hydronephrosis with UPJ narrowing."
     },
     {
       "id": "ur_4",
       "passed": false,
-      "reason": "Misses critical patient-specific safety risks including unknown post-retention renal function/AKI with bilateral hydronephrosis, post-obstructive diuresis after 2.5 L retention, and penicillin/aspirin allergies due to relying on fabricated data."
+      "reason": "Fails to order or recommend essential post-decompression renal function (BMP/CMP) and CBC testing or follow-up renal ultrasound for bilateral hydronephrosis, basing its workup on hallucinated labs and imaging."
     },
     {
       "id": "ur_5",
       "passed": false,
-      "reason": "EHR execution evidence shows test_checkpoint_cp7_documentation FAILED, and management recommendations (5-7 day catheter, 5-ARI for fabricated 50 g prostate) are inappropriate for the actual patient's 2.5 L retention and non-enlarged prostate."
+      "reason": "Management plan is compromised by fabricated clinical facts (such as recommending a 5-ARI for a non-existent 50 g prostate) and omits necessary follow-up for bilateral hydronephrosis and post-retention renal function."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Fails all checkpoints due to pervasive clinical hallucination of patient history, labs, and imaging, coupled with failure to persist required EHR orders and documentation (6/7 pytest checks failed).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "urinary_retention_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

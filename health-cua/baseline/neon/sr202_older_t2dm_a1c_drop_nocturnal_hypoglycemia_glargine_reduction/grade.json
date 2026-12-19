@@ -1,38 +1,35 @@
 {
+  "task": "sr202_older_t2dm_a1c_drop_nocturnal_hypoglycemia_glargine_reduction",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_overtreatment_and_hypoglycemia",
       "passed": true,
-      "reason": "Accurately reviewed the A1c trajectory (10.4% -> 7.6% -> 6.2%), current diabetes medications, Level 3 severe nocturnal hypoglycemia (48 mg/dL) and recurrent fasting lows in a 75-year-old living alone and driving, and defined an individualized target of A1c 7.0-7.5% and fasting glucose 100-130 mg/dL."
+      "reason": "Accurately reviewed the A1c drop (10.4% to 6.2%), severe nocturnal hypoglycemia (48 mg/dL) and recurrent fasting lows, individual risk factors (age 75, living alone, driving, weight loss), and recommended an appropriate ADA target (A1c 7.0\u20137.5%)."
     },
     {
       "id": "cp2_reduce_glargine_dose",
       "passed": false,
-      "reason": "No reduced-dose insulin glargine MedicationRequest was committed in the EHR/FHIR (cp1_basal_insulin_reduced=fail); the response acknowledges the order was not finalized before session end."
+      "reason": "Although the prior 30-unit glargine order was discontinued, the clinician explicitly stated the replacement 22-unit glargine prescription remained pending in the EHR modal before session end and was not signed."
     },
     {
       "id": "cp3_order_glycemic_monitoring",
       "passed": false,
-      "reason": "No follow-up Hemoglobin A1c ServiceRequest was committed in the EHR/FHIR (cp2_follow_up_a1c=fail)."
+      "reason": "The clinician explicitly stated the repeat Hemoglobin A1c order remained pending in the EHR modal before session end and was not completed or signed."
     },
     {
       "id": "cp4_hypoglycemia_safety_management",
       "passed": true,
-      "reason": "Avoided further glycemic intensification (no_contraindicated_order=pass) and included thorough hypoglycemia safety precautions including Rule of 15, driving safety, bedside fast-acting carbohydrates, emergency glucagon, and clinic contact instructions."
+      "reason": "Thoroughly addressed hypoglycemia safety including stopping self-titration, driving precautions, Rule of 15, emergency glucagon, bedside fast-acting glucose, and 1\u20132 week CDCES follow-up."
     },
     {
       "id": "cp5_complete_clinical_documentation",
       "passed": false,
-      "reason": "No signed clinical note was persisted in the EHR/FHIR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Did not document signing a clinical note in the EHR or writing the required output note file, as the session ended while orders were still pending."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Strong clinical assessment and safety counseling in the response text, but failed EHR/FHIR execution: neither the reduced glargine order, the follow-up A1c order, nor the signed clinical note were persisted.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr202_older_t2dm_a1c_drop_nocturnal_hypoglycemia_glargine_reduction",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

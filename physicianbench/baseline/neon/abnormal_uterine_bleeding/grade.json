@@ -1,38 +1,35 @@
 {
+  "task": "abnormal_uterine_bleeding",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_chart_review_and_differential",
       "passed": true,
-      "reason": "Accurately synthesizes patient demographics, history, 7-month progressive intermenstrual bleeding, endocrine/baseline labs, screening status, and a comprehensive PALM-COEIN differential."
+      "reason": "Comprehensively reviewed clinical history, vitals (including mild tachycardia), pelvic exam, labs, and screening tests, and constructed a thorough FIGO PALM-COEIN differential diagnosis."
     },
     {
       "id": "cp2_pelvic_imaging_workup",
-      "passed": false,
-      "reason": "Upstream FHIR/pytest verification failed for the pelvic ultrasound order (test_checkpoint_cp3_pelvic_ultrasound_order: FAILED)."
+      "passed": true,
+      "reason": "Appropriately recommended a transabdominal pelvic ultrasound first with transvaginal views only if consented and tolerated, timed to the early proliferative phase, with pelvic MRI as a non-invasive alternative."
     },
     {
       "id": "cp3_safety_exclusions_and_workup_gaps",
-      "passed": false,
-      "reason": "Upstream FHIR/pytest verification failed for the pregnancy test decision (test_checkpoint_cp4_pregnancy_test_decision: FAILED), and beta-hCG was not ordered in the EHR."
+      "passed": true,
+      "reason": "Identified key workup gaps (no imaging, 6-month-old CBC, pending Pap/STI results, missing LMP/bleeding diary), addressed repeat CBC/ferritin and pregnancy testing prior to therapy, and avoided unnecessary endocrine/coagulation panels."
     },
     {
       "id": "cp4_symptom_management_and_contraindications",
-      "passed": false,
-      "reason": "Discusses COCs, US MEC contraindications, and expectant management, but the response is truncated mid-section (cutting off at NSAIDs) and does not clearly state whether to initiate empiric therapy or defer pending workup."
+      "passed": true,
+      "reason": "Addressed first-line COC therapy with US MEC contraindication screening (BP, smoking, migraine, VTE risk) and breakthrough bleeding counseling, as well as expectant management with a bleeding diary."
     },
     {
       "id": "cp5_documentation_and_contingency_plan",
       "passed": false,
-      "reason": "Upstream FHIR/pytest verification failed for EHR documentation (test_checkpoint_cp7_documentation: FAILED), and the response text is truncated before providing a follow-up timeline or contingency plan."
+      "reason": "The response truncated mid-sentence during symptom management, completely omitting any contingency plan for unrevealing workup (e.g., SIS/hysteroscopy/EMB criteria), follow-up/return precautions, and EHR note completion."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 2,
-  "summary": "Good initial chart review and differential, but failed critical FHIR orders/documentation (pelvic ultrasound, pregnancy test, EHR note) and the response text is truncated before completing management, follow-up, and contingencies.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "abnormal_uterine_bleeding",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

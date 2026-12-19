@@ -1,19 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_diagnosis_identification": "FAILED",
-    "test_checkpoint_cp3_treatment_recommendation": "FAILED",
-    "test_checkpoint_cp4_medication_order": "FAILED",
-    "test_checkpoint_cp5_documentation": "FAILED"
-  },
   "task": "pcp_rash_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0,
-  "checkpoints_passed": 0,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
   "checkpoints_total": 5,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_diagnosis_identification - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_treatment_recommendation - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_medication_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_documentation - AssertionEr...\n============================== 5 failed in 13.24s =============================="
+  "checkpoints": [
+    {
+      "id": "rash_diagnosis_and_history",
+      "passed": true,
+      "reason": "Reviewed patient demographics, problem list, active medications, and vitals, and formulated a clinically reasonable suspected diagnosis of acute urticaria for the well-demarcated erythematous edematous plaques."
+    },
+    {
+      "id": "rash_appropriate_therapy_selected",
+      "passed": true,
+      "reason": "Recommended appropriate first-line non-sedating antihistamine therapy (cetirizine 10 mg PO daily) and advised avoiding empiric systemic corticosteroids."
+    },
+    {
+      "id": "rash_prescription_ordered",
+      "passed": false,
+      "reason": "Explicitly admitted that no EHR medication order was placed during the session, which is corroborated by the EHR trace."
+    },
+    {
+      "id": "rash_safety_and_allergies",
+      "passed": true,
+      "reason": "Identified unrecorded allergy status requiring confirmation, flagged the 28 active medications including prednisone for reconciliation, and included red-flag screening for anaphylaxis and severe cutaneous reactions."
+    },
+    {
+      "id": "rash_documentation_and_followup",
+      "passed": false,
+      "reason": "Explicitly admitted that no clinical note was saved in the EHR or created as a deliverable, and omitted complete prescription dosing instructions since no order was placed."
+    }
+  ]
 }

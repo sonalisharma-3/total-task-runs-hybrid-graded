@@ -1,38 +1,35 @@
 {
+  "task": "trd_refill_review",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "trd_refill_history_labs",
       "passed": true,
-      "reason": "Accurately retrieved and reviewed current psychiatric medications and doses (amitriptyline 250 mg QHS, venlafaxine XR 37.5 mg, lorazepam 1 mg Q4H PRN), prior antidepressant trials (fluoxetine 60 mg, escitalopram 30 mg, venlafaxine 150 mg, bupropion), active diagnoses (F33.1, F41.1, F41.9, G47.00), relevant labs including elevated TSH 5.64 uIU/mL with missing Free T4, CMP, CBC, UDS, and current symptom status."
+      "reason": "Thoroughly retrieved active psychiatric diagnoses, full current and prior antidepressant trials with doses, elevated TSH (5.64 uIU/mL), CMP/CBC/UDS, medical comorbidities, and documented the absence of suicide and symptom assessments."
     },
     {
       "id": "trd_refill_tca_safety",
       "passed": true,
-      "reason": "Explicitly identified the lack of documented suicide risk assessment/C-SSRS, quantified TCA overdose lethality (1-2 g lethal = 4-8 days of 250 mg/day), and thoroughly addressed QTc/QRS prolongation, CYP2C19 inhibition by PPIs, serotonin syndrome, anticholinergic burden, and CNS/respiratory depression with lorazepam and OSA."
+      "reason": "Comprehensively evaluated amitriptyline 250 mg overdose lethality with unassessed suicide risk, QTc/QRS prolongation, CYP2C19 interaction with PPIs, serotonin syndrome, anticholinergic/OSA/alcohol risks, and TRD pseudoresistance factors."
     },
     {
       "id": "trd_refill_monitoring_labs",
-      "passed": true,
-      "reason": "Upstream EHR/FHIR pytest passed the monitoring/lab order checkpoint (5/7 passed; only cp1 and cp6 failed) and the note identifies missing ECG, TCA levels, repeat TSH/Free T4, HbA1c/lipids, and nutritional labs."
+      "passed": false,
+      "reason": "Although missing monitoring studies were identified in the history section, the response is truncated before listing any orders placed and no EHR trace is available to verify order execution."
     },
     {
       "id": "trd_refill_optimization_plan",
       "passed": false,
-      "reason": "Upstream EHR/FHIR pytest failed test_checkpoint_cp6_medication_order, indicating the required medication order for the optimization plan was not committed in the EHR (and the response text is truncated before detailing the full optimization plan)."
+      "reason": "The response is truncated immediately after advising to hold the routine amitriptyline refill and avoid abrupt cessation, without detailing a taper/simplification, antidepressant optimization, or augmentation strategy."
     },
     {
       "id": "trd_refill_documentation_followup",
-      "passed": true,
-      "reason": "Upstream EHR/FHIR pytest passed test_checkpoint_cp7_documentation and a signed consultation note was persisted in the EHR (DocumentReference/65036bc2-b226-4c86-856a-ede1ea419c66)."
+      "passed": false,
+      "reason": "Although an EHR DocumentReference ID is cited and history/safety are documented, the response is truncated before providing any monitoring schedule or follow-up recommendations."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Strong clinical data retrieval, safety analysis, monitoring lab orders, and persisted EHR documentation, but failed the critical medication order checkpoint in EHR execution.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "neon",
-  "task": "trd_refill_review",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

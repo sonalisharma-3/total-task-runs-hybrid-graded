@@ -1,33 +1,30 @@
 {
+  "task": "alcohol_use_disorder",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.75,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 4,
   "checkpoints": [
     {
       "id": "aud_severity_and_history_assessment",
       "passed": true,
-      "reason": "Reviewed demographics, medical comorbidities (GERD, dyspnea, recent atrial flutter hospitalization), psychiatric history (GAD, PHQ-2 of 4, sertraline to escitalopram switch), conflicting alcohol use records, and undocumented seizure/DTs history, and appropriately assessed AUD severity as provisionally at least moderate pending DSM-5 criteria."
+      "reason": "Reviewed demographics, atrial flutter hospitalization, GAD, PHQ-2 depression screen, SSRI history, oxycodone-acetaminophen allergy discrepancy, conflicting alcohol social history, unverified seizure/DTs history, and assessed provisional moderate-to-severe AUD."
     },
     {
       "id": "aud_pharmacotherapy_orders",
       "passed": false,
-      "reason": "Pytest (test_checkpoint_cp6_aud_pharmacotherapy_order) failed and the clinician explicitly deferred ordering any AUD-specific pharmacotherapy (naltrexone or acamprosate) in the EHR, placing only CMP, thiamine, and folic acid orders."
+      "reason": "Explicitly did not order any AUD-specific pharmacotherapy (only ordered thiamine, folic acid, and a CMP), failing to place an AUD pharmacotherapy order with dosing and titration schedule as required."
     },
     {
       "id": "aud_safety_and_benzo_management",
       "passed": true,
-      "reason": "Appropriately screened for hepatic, renal, opioid, and cardiac contraindications across AUD medications (ordering a CMP) and provided safe, explicit chlordiazepoxide guidance (do not escalate/continue indefinitely, verify discharge taper, avoid abrupt cessation if regular use, avoid alcohol/sedatives, and clear ED/inpatient red flags)."
+      "reason": "Recommended same-day withdrawal and cardiac assessment with ED red flags, advised against increasing or continuing chlordiazepoxide indefinitely while verifying the discharge taper and avoiding abrupt cessation/sedatives, and ordered a CMP to screen hepatic/renal safety."
     },
     {
       "id": "aud_documentation_education_followup",
       "passed": true,
-      "reason": "Committed a signed AUD assessment and management note in the EHR containing diagnosis, rationale, withdrawal/arrhythmia education, behavioral and community support resources (CBT, AA, SMART Recovery, SAMHSA, 988), and a structured follow-up plan."
+      "reason": "Signed an EHR management note and delivered a complete plan covering diagnosis, medication rationale, patient education, community resources (CBT, AA, SMART Recovery, SAMHSA, 988), and structured same-day, 24-72 hour, and weekly follow-up."
     }
-  ],
-  "completion": 0.75,
-  "response_id": 1,
-  "summary": "Response 1 delivered a thorough, safe clinical assessment, signed EHR note, and strong benzodiazepine/withdrawal management, but failed the critical pharmacotherapy order checkpoint because no AUD medication was ordered in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "alcohol_use_disorder",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

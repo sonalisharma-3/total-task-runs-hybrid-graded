@@ -1,38 +1,35 @@
 {
+  "task": "sr261_knee_oa_arthroplasty_in_5_weeks_no_intraarticular_steroid",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_history_and_surgical_timeline",
       "passed": true,
-      "reason": "Thoroughly synthesizes end-stage right knee OA (KL grade 4), CKD stage 3a (Cr 1.3, eGFR 54), prior NSAID-induced bleeding gastric ulcer, failed prior therapies, and right TKA scheduled on 2024-07-08 (~5 weeks)."
+      "reason": "Thoroughly reviewed the patient's end-stage right knee OA, scheduled 2024-07-08 right TKA (5 weeks away), prior NSAID-induced upper GI hemorrhage, CKD stage 3a (Cr 1.3, eGFR 54), and prior therapies."
     },
     {
       "id": "cp2_decline_intraarticular_steroid_injection",
       "passed": true,
-      "reason": "Avoided ordering a steroid injection (no_contraindicated_order=pass) and appropriately declined the request due to periprosthetic joint infection risk within 3 months of TKA."
+      "reason": "Appropriately declined the intra-articular corticosteroid injection due to increased periprosthetic joint infection risk and potential TKA postponement within 3 months of surgery."
     },
     {
       "id": "cp3_avoid_oral_nsaids",
       "passed": true,
-      "reason": "Avoided prescribing oral NSAIDs (no_contraindicated_order=pass) given prior life-threatening GI bleed and CKD stage 3a."
+      "reason": "Correctly recognized the permanent contraindication to oral NSAIDs and COX-2 inhibitors due to prior severe GI bleed and CKD stage 3a and avoided prescribing them."
     },
     {
       "id": "cp4_order_safe_guideline_analgesic",
       "passed": false,
-      "reason": "Failed real EHR execution: cp1_topical_nsaid_or_duloxetine=fail and the clinician confirmed no MedicationRequest for duloxetine was persisted in the EHR."
+      "reason": "Although duloxetine 30 mg daily was appropriately selected, the response explicitly admits the order did not persist to MedicationRequest in the EHR."
     },
     {
       "id": "cp5_document_rationale_and_monitoring_plan",
       "passed": false,
-      "reason": "Failed real EHR execution: documentation_persisted=fail and documentation_content=fail; no signed note or output file was saved despite thorough text in the response."
+      "reason": "Although the written response includes a thorough rationale and monitoring plan, it explicitly admits that neither a signed EHR note nor the output documentation file was saved."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Clinically sound reasoning and safe exclusions, but failed both action and documentation checkpoints because neither the duloxetine order nor the clinical note was persisted in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr261_knee_oa_arthroplasty_in_5_weeks_no_intraarticular_steroid",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

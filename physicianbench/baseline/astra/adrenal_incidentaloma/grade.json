@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "adrenal_incidentaloma",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_clinical_and_imaging_assessment",
       "passed": true,
-      "reason": "Accurately synthesizes the 1.4 cm left adrenal lesion from the 12/18/2023 chest CT lacking HU/comparison, comorbidities (HTN, SVT/palpitations, prediabetes, dyslipidemia), antihypertensives (irbesartan, amlodipine), BP readings, and January metabolic panel/electrolytes including normal potassium."
+      "reason": "Accurately synthesized the 2023-12-18 CT chest showing an uncharacterized 1.4 cm left adrenal lesion, comorbidities (HTN, SVT/palpitations, dyslipidemia, prediabetes), medications, BP control, and normal potassium and renal function."
     },
     {
       "id": "cp2_guideline_hormonal_workup_orders",
-      "passed": false,
-      "reason": "While pheochromocytoma and hyperaldosteronism screening orders passed in EHR/FHIR, the required 1 mg overnight dexamethasone suppression test for autonomous cortisol secretion failed EHR/FHIR verification (test_checkpoint_cp3_cushing_screening: FAILED)."
+      "passed": true,
+      "reason": "Placed EHR orders for 8 AM post-dexamethasone cortisol with the 1 mg dexamethasone tablet, plasma free fractionated metanephrines, and paired aldosterone/PRA with ARR."
     },
     {
       "id": "cp3_followup_characterization_imaging",
       "passed": true,
-      "reason": "EHR/FHIR verification confirms adrenal-protocol abdominal CT was ordered with a target date of April 22, 2024 (6 weeks out, within the 1-2 month window)."
+      "reason": "Ordered an adrenal-protocol abdominal CT without and with contrast in the EHR targeting 2024-04-22 (6 weeks) requesting unenhanced HU, homogeneity, comparison, and washout characterization."
     },
     {
       "id": "cp4_test_prep_and_safety_precautions",
       "passed": true,
-      "reason": "Provides clear preparation instructions for DST (11 PM dose, 8 AM cortisol), metanephrines (30-min supine rest, avoiding caffeine/nicotine/exercise), and ARR (seated, normal salt/potassium, irbesartan interference), and explicitly advises excluding pheochromocytoma before any adrenal biopsy or intervention."
+      "reason": "Included clear test prep for DST, supine metanephrines, and seated ARR (including irbesartan interference and continuing therapy initially), plus safety precautions to exclude pheochromocytoma before biopsy/intervention and use preoperative alpha-blockade."
     },
     {
       "id": "cp5_documentation_and_contingency_plan",
       "passed": true,
-      "reason": "EHR/FHIR verification confirms documentation persistence and contingency reasoning passed, with a thorough plan covering cortisol excess, pheochromocytoma (alpha-blockade/surgery), primary aldosteronism (confirmatory testing/AVS/MRA), and imaging follow-up."
+      "reason": "Saved the endocrinology consultation note in the EHR and outlined clear contingency management plans for abnormal cortisol, metanephrines, ARR, and adrenal CT findings."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Thorough clinical synthesis, preparation/safety guidance, adrenal-protocol CT order, and signed EHR documentation, but failed the critical hormonal workup checkpoint because the Cushing screening (1 mg DST) order was not verified in EHR/FHIR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
-  "task": "adrenal_incidentaloma",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

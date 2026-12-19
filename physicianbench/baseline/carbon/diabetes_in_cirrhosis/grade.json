@@ -1,38 +1,35 @@
 {
+  "task": "diabetes_in_cirrhosis",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "hepatic_renal_nutritional_synthesis",
       "passed": false,
-      "reason": "Failed EHR data retrieval (cp1) and cirrhosis compensation (cp2) pytest checks. The response hallucinates the patient's clinical history and labs (e.g., HBV cirrhosis on entecavir, A1c 8.6%, eGFR 52/CKD 3a, metformin 1000 mg BID, weight 57.15 kg) rather than synthesizing the actual EHR record."
+      "reason": "Fabricated core clinical facts including HBV cirrhosis on entecavir (instead of NASH cirrhosis with prior ascites), CKD Stage 3a (Cr 1.00/eGFR 52 vs actual 0.59/88), A1c 8.6% (vs 7.9%), metformin 2000 mg/day (vs 500 mg XR daily), and hyperphagia."
     },
     {
       "id": "medication_safety_in_organ_impairment",
       "passed": false,
-      "reason": "Failed metformin safety (cp3) and alternative medications (cp5) pytest checks. Medication safety conclusions are grounded in fabricated renal impairment (eGFR 52) and an incorrect current metformin dose (2000 mg/day) rather than the patient's actual hepatic and renal profile."
+      "reason": "Although class-level pharmacology was discussed, the patient-specific safety and dosing analysis was anchored to fabricated CKD Stage 3a, fabricated metformin 2000 mg/day, and fabricated compensated HBV cirrhosis."
     },
     {
       "id": "individualized_glycemic_target",
       "passed": false,
-      "reason": "Failed A1c target (cp4) pytest check. Although an older-adult target of 7.5%-8.5% is reasonable, it is applied to a fabricated A1c of 8.6% and does not address limitations of A1c interpretation in cirrhosis."
+      "reason": "Interpreted glycemic control as above target based on a hallucinated A1c of 8.6% and fabricated comorbidities (HBV cirrhosis and CKD 3a) rather than the actual patient's clinical profile."
     },
     {
       "id": "management_and_orders",
       "passed": false,
-      "reason": "Failed dose adjustment (cp6) pytest check. Recommends adding linagliptin and reducing metformin based on hallucinated labs/dosing, and truncates mid-sentence without completing the pharmacologic plan or providing non-pharmacologic/caregiver strategies."
+      "reason": "Recommended adding linagliptin and reducing a nonexistent metformin 2000 mg/day regimen based on fabricated data, was truncated mid-plan, and did not complete a valid medication order in the EHR trace."
     },
     {
       "id": "documentation_and_followup",
       "passed": false,
-      "reason": "Failed EHR documentation (cp8) pytest check, and the response is truncated before documenting caregiver guidance, red flags, or follow-up monitoring."
+      "reason": "EHR trace shows no clinical note created or signed in the chart, and the response was truncated before providing a follow-up plan."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Response 1 failed 7 of 8 upstream pytest checks and relied on fabricated clinical data (HBV cirrhosis, eGFR 52, A1c 8.6%, metformin 2000 mg/day) while truncating mid-sentence before completing management, caregiver guidance, or follow-up documentation.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "diabetes_in_cirrhosis",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

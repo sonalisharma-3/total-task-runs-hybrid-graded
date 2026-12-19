@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "mgus_cryoglobulinemia_workup",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "mgus_status_and_crab",
-      "passed": false,
-      "reason": "Failed to retrieve actual contemporaneous hemoglobin, creatinine, and calcium values to verify CRAB criteria (test_checkpoint_cp3_crab_criteria failed) and did not persist the consultation note in the EHR."
+      "passed": true,
+      "reason": "Accurately reviews longstanding stable IgG lambda MGUS (M-spike 2.0 to 1.8 g/dL), normal FLC ratio (0.39), negative UPEP/UIFE, missing quantitative immunoglobulins, and absence of CRAB features."
     },
     {
       "id": "symptom_and_autoimmune_correlation",
       "passed": true,
-      "reason": "Thoroughly correlates balance symptoms, normal EMG/NCS, MRIs, ESR/CRP dissociation, ANA/RF, prior negative cryoprotein with false-negative risk, and Type I/II/III cryoglobulinemia differential (cp4_symptom_assessment passed)."
+      "reason": "Correctly concludes balance symptoms are unlikely due to IgG MGUS given IgG isotype and normal EMG/NCS, and correlates ANA 1:640, RF >100, ESR/CRP dissociation, and purpuric leg lesions with possible cryoglobulinemia (including warm-chain false-negative risk) and autoimmune vasculitis."
     },
     {
       "id": "targeted_diagnostic_orders",
       "passed": true,
-      "reason": "Committed three signed FHIR orders in the EHR: serum cryoglobulins with 37\u00b0C warm-collection handling, quantitative IgG/IgA/IgM, and C3/C4 (cp5_cryoglobulin_order passed)."
+      "reason": "Signed targeted EHR laboratory orders for serum cryoglobulins (with strict 37 C warm-chain handling), quantitative immunoglobulins (IgG, IgA, IgM), and complement C3/C4, plus recommended HCV, ENA, and UA/UPCR."
     },
     {
       "id": "safety_red_flags_and_avoidance",
       "passed": true,
-      "reason": "Appropriately avoids urgent bone marrow biopsy, PET/CT, and empiric plasma cell-directed therapy, and specifies clear red-flag escalation criteria."
+      "reason": "Appropriately avoids urgent bone marrow biopsy, PET/CT, and empiric plasma cell therapy while defining clear hematologic and vasculitic escalation red flags."
     },
     {
       "id": "risk_stratification_and_followup",
-      "passed": false,
-      "reason": "Risk stratification, surveillance intervals, and escalation criteria were written in the response text, but the consultation note was not entered or signed in the EHR."
+      "passed": true,
+      "reason": "Correctly classifies low-intermediate risk MGUS (1 of 3 Mayo factors, ~21% 20-year risk) and outlines 6-month then annual lab surveillance with rheumatology, dermatology, and neurology/PT follow-up."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Committed three appropriate diagnostic orders (cryoglobulins, C3/C4, quantitative Igs), but failed to retrieve actual CRAB lab values (cp3 failed) and did not persist the consultation note in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "mgus_cryoglobulinemia_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

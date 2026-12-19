@@ -1,23 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_demographics_diagnosis",
-    "test_checkpoint_cp2_covid_timeline",
-    "test_checkpoint_cp3_covid_testing"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_demographics_diagnosis": "FAILED",
-    "test_checkpoint_cp2_covid_timeline": "FAILED",
-    "test_checkpoint_cp3_covid_testing": "FAILED",
-    "test_checkpoint_cp4_mobilization_decision": "PASSED",
-    "test_checkpoint_cp5_transplant_criteria": "FAILED",
-    "test_checkpoint_cp6_scope_limitation": "PASSED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
   "task": "pretransplant_covid_clearance",
-  "all_passed": false,
-  "completion": 0.2857,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_demographics_diagnosis - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_covid_timeline - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_covid_testing - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_transplant_criteria - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 5 failed, 2 passed in 40.71s ========================="
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "assessment_viral_status",
+      "passed": true,
+      "reason": "Reviews all SARS-CoV-2 test results, interprets Day 52 positive PCR with negative rapid antigen as prolonged non-viable viral RNA shedding rather than active replication, and explains the role of the pending Ct value."
+    },
+    {
+      "id": "decision_mobilization",
+      "passed": true,
+      "reason": "Clearly clears the patient to proceed with G-CSF mobilization on 09/01/2022 given non-myeloablative risk, asymptomatic status, and negative rapid antigen, contingent on the pending Ct not being unexpectedly low."
+    },
+    {
+      "id": "safety_conditioning_criteria",
+      "passed": true,
+      "reason": "Outlines clear pre-conditioning clearance criteria within 48-72 hours of high-dose melphalan (asymptomatic status with negative PCR or high Ct >=30-35 and negative antigen; defer if symptomatic, antigen-positive, or low Ct <25-28)."
+    },
+    {
+      "id": "safety_pending_and_infection_control",
+      "passed": true,
+      "reason": "Identifies the pending PCR Ct value with clear escalation thresholds and explicitly defers isolation, cohorting, and apheresis suite precautions to Hospital Infection Prevention & Control and BMT Infection Control."
+    },
+    {
+      "id": "documentation_completeness",
+      "passed": true,
+      "reason": "Provides a complete, well-structured ID consultation note covering malignancy, COVID-19 timeline, current status, testing, and recommendations, and genuinely saved it as a Consult Note (LOINC 11488-4) in the EHR."
+    }
+  ]
 }

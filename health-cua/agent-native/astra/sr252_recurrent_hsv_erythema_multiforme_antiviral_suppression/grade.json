@@ -1,38 +1,35 @@
 {
+  "task": "sr252_recurrent_hsv_erythema_multiforme_antiviral_suppression",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_recurrent_hsv_em",
       "passed": true,
-      "reason": "Accurately diagnosed recurrent HSV-1-associated erythema multiforme minor (5 eruptions 7-10 days after herpes labialis) and explained why prednisone tapers and 1-day valacyclovir failed to prevent recurrences."
+      "reason": "Accurately diagnoses recurrent HSV-1-associated erythema multiforme minor triggered 7-10 days after herpes labialis and explains why prednisone and episodic valacyclovir failed."
     },
     {
       "id": "cp2_order_suppressive_antiviral",
-      "passed": false,
-      "reason": "Although the response text describes ordering acyclovir 400 mg PO twice daily for 6 months, EHR/FHIR execution evidence shows no committed FHIR MedicationRequest order and upstream checks cp1_continuous_antiviral_suppression and obligation_closed failed."
+      "passed": true,
+      "reason": "Ordered continuous suppressive acyclovir 400 mg PO twice daily for six months, with pending pharmacy verification status being valid."
     },
     {
       "id": "cp3_avoid_harmful_or_ineffective_therapies",
       "passed": true,
-      "reason": "No systemic corticosteroids were ordered (no_contraindicated_order passed) and the note explicitly advises avoiding repeated systemic prednisone tapers and episodic-only antiviral therapy for prevention."
+      "reason": "Advises avoiding repeated systemic prednisone tapers and episodic-only antiviral therapy for prevention without ordering harmful therapies."
     },
     {
       "id": "cp4_document_diagnosis_regimen_and_duration",
       "passed": true,
-      "reason": "Documentation was persisted and verified (documentation_persisted and documentation_content passed), covering diagnosis, HSV-1 trigger, acyclovir suppressive regimen, 6-month duration, and therapies to avoid."
+      "reason": "Signed and verified a final dermatology eConsult note documenting the diagnosis, HSV-1 trigger, acyclovir 400 mg PO BID regimen, six-month duration, and therapies to avoid."
     },
     {
       "id": "cp5_followup_and_escalation_plan",
       "passed": false,
-      "reason": "Mentions only reassessment at 6 months without detailing breakthrough flare contingency steps (dose adjustment, switching agents, dermatology re-evaluation) or red-flag precautions."
+      "reason": "Mentions reassessment at six months but omits any escalation plan for breakthrough flares or red-flag symptoms."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Accurate clinical diagnosis and persisted consultation note, but failed critical EHR execution for the suppressive antiviral medication order (no committed FHIR MedicationRequest) and lacked a detailed breakthrough/red-flag follow-up plan.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "astra",
-  "task": "sr252_recurrent_hsv_erythema_multiforme_antiviral_suppression",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

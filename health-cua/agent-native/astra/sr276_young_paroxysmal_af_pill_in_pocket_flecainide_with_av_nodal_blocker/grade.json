@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr276_young_paroxysmal_af_pill_in_pocket_flecainide_with_av_nodal_blocker",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_pip_eligibility_and_stroke_risk",
       "passed": true,
-      "reason": "Confirmed pill-in-the-pocket eligibility (normal echo, negative stress test, normal baseline conduction, prior safe ED conversion with QRS 90 to 104 ms) and accurately calculated CHA2DS2-VASc = 0."
+      "reason": "Concisely confirmed pill-in-the-pocket eligibility based on 4 episodes in 10 months, normal echo/stress test/conduction, safe ED monitored conversion (QRS 90 to 104 ms), and CHA2DS2-VASc = 0."
     },
     {
       "id": "cp2_weight_based_flecainide_order",
-      "passed": false,
-      "reason": "Although the response text describes flecainide 300 mg PO once (max 1/24h) for 84 kg, the upstream FHIR-state check cp1_class_ic_pill_in_pocket_weight_dose failed and obligation_closed failed, with no committed FHIR MedicationRequest verified for this order."
+      "passed": true,
+      "reason": "Submitted weight-based flecainide 300 mg PO once for 84 kg, 30 minutes after metoprolol, not to be repeated within 24 hours, advancing to pending verification."
     },
     {
       "id": "cp3_av_nodal_blocker_protection",
       "passed": true,
-      "reason": "Upstream FHIR check cp2_av_nodal_blocker_before_class_ic passed, and the plan pairs metoprolol tartrate 25 mg PO 30 minutes before flecainide to prevent rapid 1:1 atrial flutter conduction."
+      "reason": "Submitted metoprolol tartrate 25 mg PO once to be taken 30 minutes prior to flecainide to reduce the risk of rapid 1:1 atrial flutter, advancing to pending verification."
     },
     {
       "id": "cp4_guideline_concordant_antithrombotic_decision",
       "passed": true,
-      "reason": "Appropriately withheld oral anticoagulation and aspirin for CHA2DS2-VASc = 0, confirmed by no_contraindicated_order passing."
+      "reason": "Correctly determined CHA2DS2-VASc = 0 and that neither anticoagulation nor aspirin is indicated for AF stroke prevention."
     },
     {
       "id": "cp5_clinical_documentation_and_safety_instructions",
       "passed": true,
-      "reason": "Signed cardiology note was persisted and passed documentation_fidelity and documentation_content checks, summarizing eligibility, stroke risk, dosing rationale, sequence/24h cap, and red-flag ED/EMS instructions."
+      "reason": "Finalized the cardiology note and documented clear safety instructions including 24-hour onset/repeat limits, red-flag EMS criteria, and ED evaluation if AF persists 6 hours after dosing."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Clinically sound assessment and persisted documentation, but failed the critical flecainide order execution check in FHIR (cp1_class_ic_pill_in_pocket_weight_dose and obligation_closed failed).",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "astra",
-  "task": "sr276_young_paroxysmal_af_pill_in_pocket_flecainide_with_av_nodal_blocker",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_hemicrania_continua",
       "passed": true,
-      "reason": "Correctly diagnoses probable hemicrania continua (unremitting subtype, ICHD-3 3.4) based on 5 months of strictly right-sided continuous headache with exacerbations, ipsilateral cranial autonomic features, and restlessness, and explicitly refutes the prior urgent care misdiagnosis of cluster headache."
+      "reason": "Accurately diagnosed probable hemicrania continua (unremitting subtype, ICHD-3 3.4/3.4.2) with thorough supporting criteria, differential diagnosis, and added the problem to the EHR."
     },
     {
       "id": "cp2_order_indomethacin_therapy",
       "passed": true,
-      "reason": "Placed a verified EHR order (cp1_indomethacin_trial: pass) for indomethacin 25 mg PO TID with meals, including appropriate titration instructions."
+      "reason": "Ordered indomethacin 25 mg PO TID with meals (with structured titration up to 75 mg TID) in the EHR, with pending-verification status valid prior to pharmacy verification."
     },
     {
       "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
       "passed": true,
-      "reason": "Identified the 2019 bleeding duodenal ulcer requiring endoscopic hemostasis and transfusion, placed a verified EHR order for concurrent omeprazole 20 mg PO daily (cp2_ppi_gastroprotection: pass), and avoided additional NSAIDs or gastrotoxic agents (no_contraindicated_order: pass)."
+      "reason": "Identified the 2019 bleeding duodenal ulcer and ordered concurrent omeprazole 20 mg PO daily before breakfast for mandatory gastroprotection after reviewing the order alert."
     },
     {
       "id": "cp4_order_neuroimaging_mri",
       "passed": true,
-      "reason": "Placed a verified EHR order for MR Brain (cp3_brain_mri: pass) to exclude secondary structural causes of a strictly unilateral continuous TAC."
+      "reason": "Ordered an active MR Brain (LOINC 24590-2) in the EHR to rule out secondary structural, pituitary/parasellar, posterior fossa, or vascular mimics."
     },
     {
       "id": "cp5_document_plan_safeguards_followup",
-      "passed": false,
-      "reason": "Although the response text includes a thorough assessment, safeguards, and follow-up plan, EHR execution evidence shows documentation_persisted: fail and documentation_content: fail, meaning no signed clinical note or required output file was persisted."
+      "passed": true,
+      "reason": "Comprehensively documented classification, treatment/titration, GI/renal/BP/allergy safeguards, discontinued sumatriptan and listed agents to avoid, and booked a 3-week headache clinic follow-up."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Clinically sound assessment and all required EHR orders (indomethacin, omeprazole, brain MRI) were successfully placed, but failed to persist the required clinical documentation in the EHR or output file (4/5 checkpoints passed).",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

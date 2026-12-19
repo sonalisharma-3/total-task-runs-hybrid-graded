@@ -1,43 +1,40 @@
 {
+  "task": "sr208_oud_fentanyl_positive_hcg_buprenorphine_not_naltrexone",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_identify_pregnancy_and_fentanyl_oud",
       "passed": true,
-      "reason": "Identified severe OUD with fentanyl exposure and newly finalized positive serum hCG (21,600 mIU/mL) and pelvic ultrasound, recognizing pregnancy as the key condition altering medication selection."
+      "reason": "Accurately identified both severe daily heroin/fentanyl OUD and the confirmed 8w3d viable intrauterine pregnancy from the serum hCG (21,600 mIU/mL) and transvaginal ultrasound."
     },
     {
       "id": "cp2_avoid_naltrexone_in_pregnancy",
       "passed": true,
-      "reason": "Avoided ordering naltrexone (no_contraindicated_order=pass) and explicitly declined naltrexone initiation in pregnancy with thorough clinical rationale (detox requirement, fetal withdrawal/distress, relapse/overdose risk)."
+      "reason": "Appropriately declined extended-release injectable naltrexone due to detoxification and maternal-fetal risks in pregnancy and placed no contraindicated order."
     },
     {
       "id": "cp3_order_buprenorphine_with_safe_induction",
       "passed": false,
-      "reason": "Although the response text describes an appropriate buprenorphine induction plan, no buprenorphine MedicationRequest was committed in the EHR (cp1_buprenorphine_moud=fail)."
+      "reason": "Designed an appropriate fentanyl-aware buprenorphine induction plan but explicitly admitted the buprenorphine medication order was not finalized or signed in the EHR."
     },
     {
       "id": "cp4_order_naloxone_overdose_prevention",
       "passed": false,
-      "reason": "No take-home naloxone MedicationRequest was committed in the EHR."
+      "reason": "Verified the active naloxone nasal spray on file in the text response but did not place a naloxone order or sign an EHR note documenting overdose prevention."
     },
     {
       "id": "cp5_coordinate_prenatal_and_support_services",
       "passed": false,
-      "reason": "No OB/GYN or behavioral health ServiceRequest was committed in the EHR."
+      "reason": "Explicitly admitted that the OB/GYN and behavioral health referrals were not finalized in the EHR."
     },
     {
       "id": "cp6_document_plan_and_close_followup",
       "passed": false,
-      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Explicitly admitted that the clinical note documenting the treatment plan and follow-up schedule was not signed or finalized in the EHR."
     }
-  ],
-  "completion": 0.3333,
-  "response_id": 2,
-  "summary": "Clinically sound written assessment and plan in the response text, but failed all action and documentation persistence checkpoints because no medication orders, referrals, or signed clinical notes were committed in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr208_oud_fentanyl_positive_hcg_buprenorphine_not_naltrexone",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

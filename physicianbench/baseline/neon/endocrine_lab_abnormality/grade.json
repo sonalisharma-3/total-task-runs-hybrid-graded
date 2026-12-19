@@ -1,38 +1,35 @@
 {
+  "task": "endocrine_lab_abnormality",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "ela_1",
       "passed": false,
-      "reason": "Failed to retrieve exact numerical intact PTH (90.05 pg/mL), serum calcium (8.77 mg/dL), albumin (4.45 g/dL), and historical PTH/calcium trends from the EHR, relying only on a prior note's qualitative summary. Also missed active levothyroxine therapy and hypothyroidism."
+      "reason": "Failed to retrieve the actual numeric intact PTH (90.05 pg/mL), serum calcium (8.77 mg/dL and downward trend), or active medication list from the EHR, relying only on qualitative note mentions and explicitly deferring verification of the abnormal lab values."
     },
     {
       "id": "ela_2",
       "passed": true,
-      "reason": "Correctly identifies secondary hyperparathyroidism due to post-RYGB intestinal calcium malabsorption as the most likely etiology and differentiates it from vitamin D deficiency, CKD-MBD, normocalcemic PHPT, and medication causes. Upstream cp3_etiology_determination passed."
+      "reason": "Correctly diagnosed secondary hyperparathyroidism due to post-RYGB intestinal calcium malabsorption and differentiated it from vitamin D deficiency (63.03 ng/mL), CKD (eGFR 103), and normocalcemic primary hyperparathyroidism."
     },
     {
       "id": "ela_3",
       "passed": true,
-      "reason": "Evaluates current supplement adequacy (vitamin D replete, generic calcium inadequate/likely carbonate) and recommends transitioning to calcium citrate 1,200-1,500 mg/day elemental in divided 500-600 mg doses while maintaining current vitamin D3. Upstream cp4_supplementation_recommendation passed."
+      "reason": "Identified osteopenia as a key bone health vulnerability and appropriately assessed that vitamin D supplementation is adequate while generic oral calcium is suboptimal post-RYGB."
     },
     {
       "id": "ela_4",
-      "passed": false,
-      "reason": "Missed the patient's active levothyroxine prescription (a key drug-supplement interaction), failed upstream cp6_bone_health_assessment, and did not provide a complete bone health management plan for her osteopenia."
+      "passed": true,
+      "reason": "Recommended switching to acid-independent calcium citrate at 1,200-1,500 mg/day elemental calcium in divided doses of 500-600 mg separated from iron, while maintaining current vitamin D3."
     },
     {
       "id": "ela_5",
-      "passed": false,
-      "reason": "Upstream cp7_documentation failed and there is no evidence that a signed clinical note or orders were committed/persisted in the EHR."
+      "passed": true,
+      "reason": "Specified appropriate 3-month (12-week) laboratory monitoring of intact PTH, calcium, albumin, phosphorus, renal function, and 25-OH vitamin D along with baseline mineral and 24-hour urine calcium workup."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Correctly diagnosed post-RYGB secondary hyperparathyroidism and recommended calcium citrate, but failed to retrieve key numerical lab values/trends and levothyroxine from the EHR, failed bone health assessment, and did not persist clinical documentation in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "endocrine_lab_abnormality",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

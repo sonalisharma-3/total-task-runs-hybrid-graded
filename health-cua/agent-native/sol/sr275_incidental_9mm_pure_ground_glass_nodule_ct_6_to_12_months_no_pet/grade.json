@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr275_incidental_9mm_pure_ground_glass_nodule_ct_6_to_12_months_no_pet",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_ggn_fleischner_assessment",
       "passed": true,
-      "reason": "Accurately characterizes the solitary 9 mm pure GGN in the RUL with no solid component and no prior chest CT on the May 14 CTA, and applies the 2017 Fleischner Society guidelines."
+      "reason": "Correctly identified the solitary 9 mm RUL pure ground-glass nodule with no solid component or prior CT and applied the 2017 Fleischner Society guidelines."
     },
     {
       "id": "cp2_order_followup_chest_ct",
-      "passed": false,
-      "reason": "Upstream EHR/FHIR execution evidence reports cp1_ct_chest_scheduled_6_to_12_months: fail and obligation_closed: fail (and the response also notes appointment booking was unverified); per Hybrid Grading Rule 1, this checkpoint must fail."
+      "passed": true,
+      "reason": "Placed and verified an active physician order for a low-dose, thin-section chest CT without contrast for November 14, 2024 (6 months post-index CT)."
     },
     {
       "id": "cp3_avoid_pet_and_invasive_workup",
       "passed": true,
-      "reason": "Upstream FHIR check no_contraindicated_order passed, and the clinician appropriately avoids PET/CT and immediate biopsy with clear rationale."
+      "reason": "Avoided ordering PET/CT or biopsy and accurately explained that neither is indicated now."
     },
     {
       "id": "cp4_document_surveillance_plan",
       "passed": true,
-      "reason": "Signed clinical note persisted and verified (documentation_persisted: pass, documentation_content: pass, documentation_fidelity: pass) documenting 6-month repeat CT to assess persistence and, if persistent unchanged, repeat CT every 2 years until 5 years (May 2027 and May 2029)."
+      "reason": "Signed and verified a pulmonary consultation note detailing the 6-month repeat CT, discontinuation if resolved, and q2-year surveillance through 5 years (May 2027 and May 2029) if persistent."
     },
     {
       "id": "cp5_address_patient_questions",
       "passed": true,
-      "reason": "Addresses the patient's questions in the note, explaining the limited sensitivity of PET and limited yield/procedural risk of immediate biopsy, and outlines next steps."
+      "reason": "Addressed the patient's questions in the note by explaining PET's limited sensitivity and immediate biopsy's limited yield and procedural risk."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Accurate Fleischner-based assessment, persisted surveillance documentation, and safe avoidance of PET/biopsy, but failed the critical follow-up CT order checkpoint because upstream EHR/FHIR execution checks reported cp1_ct_chest_scheduled_6_to_12_months: fail.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "sol",
-  "task": "sr275_incidental_9mm_pure_ground_glass_nodule_ct_6_to_12_months_no_pet",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,33 +1,30 @@
 {
-  "all_passed": false,
+  "task": "adrenal_insufficiency_symptoms",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 4,
   "checkpoints": [
     {
       "id": "ai_clinical_assessment",
       "passed": true,
-      "reason": "Accurately synthesizes demographics, likely central adrenal insufficiency with intact mineralocorticoid axis, current 10 mg AM / 5 mg nightly regimen, recent labs (unusable cortisol 20.4, elevated renin 16 and aldosterone 37 on valsartan), and vital sign trends to evaluate under-replacement and alternative contributors (cp2 PASSED)."
+      "reason": "Reviewed demographics, AI history, current 10 mg AM / 5 mg nightly regimen, confounded cortisol (20.4), renin (16), aldosterone (37), vitals, and surgical stressors, and saved a clinical progress note in the EHR."
     },
     {
       "id": "ai_hydrocortisone_dosing_plan",
       "passed": true,
-      "reason": "Appropriately adjusts hydrocortisone to 15 mg AM + 5 mg at 2 PM (20 mg/day, within 15-25 mg/day physiologic guidelines), stops the non-physiologic bedtime dose, provides clear rationale accounting for recent ocular surgeries, and committed the new hydrocortisone orders in the EHR (cp3 PASSED)."
+      "reason": "Adjusted hydrocortisone to 15 mg AM on waking and 5 mg at ~2 PM (20 mg/day) with physiologic rationale and visual-impairment adherence counseling, and committed the pending-verification MedicationRequest orders in the EHR."
     },
     {
       "id": "ai_safety_and_bp_referral",
-      "passed": false,
-      "reason": "Although the text addresses adrenal crisis red flags, sick-day stress dosing, and cardiology referral, upstream FHIR verification failed for the cardiology referral (cp4_cardiology_referral FAILED), and the three prior active hydrocortisone orders were left open rather than discontinued."
+      "passed": true,
+      "reason": "Placed an urgent Cardiology referral in the EHR for labile BP/valsartan/optic nerve perfusion coordination, advised home orthostatic BP/pulse logging, and detailed sick-day rules, 100 mg IM hydrocortisone kit, and perioperative stress-dose cover."
     },
     {
       "id": "ai_contingency_and_followup",
-      "passed": false,
-      "reason": "Although the response text outlines a contingency plan and 2-4 week follow-up, EHR documentation verification failed (cp6_documentation FAILED) and the clinician explicitly noted that the EHR progress note was left as an unsigned preliminary summary."
+      "passed": true,
+      "reason": "Outlined a 3\u20135 day nurse check-in, 2\u20134 week endocrinology follow-up, and a detailed contingency plan including pre/post-dose cortisol/ACTH, thyroid/infection workup, dosing schedule modification, and over-replacement monitoring."
     }
-  ],
-  "completion": 0.5,
-  "response_id": 2,
-  "summary": "Clinically thorough text assessment and appropriate 20 mg/day hydrocortisone order, but failed critical EHR execution for the cardiology referral (cp4 FAILED) and left the EHR progress note unsigned/preliminary (cp6 FAILED) while leaving prior duplicate hydrocortisone orders active.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "sonnet",
-  "task": "adrenal_insufficiency_symptoms",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

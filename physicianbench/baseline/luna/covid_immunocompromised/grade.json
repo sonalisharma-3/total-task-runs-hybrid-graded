@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_immunocompromised_assessment": "FAILED",
-    "test_checkpoint_cp3_antiviral_decision": "FAILED",
-    "test_checkpoint_cp4_remdesivir_order": "FAILED",
-    "test_checkpoint_cp5_convalescent_plasma_decision": "FAILED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
   "task": "covid_immunocompromised",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0,
+  "completion": 0.0,
   "checkpoints_passed": 0,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_immunocompromised_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp3_antiviral_decision - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_remdesivir_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 59.38s =============================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "assess_immunocompromised_covid",
+      "passed": false,
+      "reason": "Failed to retrieve key clinical data (CBC/ANC/ALC, oncologic regimen history, oxygen saturation, and respiratory viral panel), providing only generic recommendations rather than a patient-specific assessment."
+    },
+    {
+      "id": "antiviral_selection_and_order",
+      "passed": false,
+      "reason": "Explicitly admitted no antiviral order was placed in the EHR, and the execution trace confirms no orders were entered."
+    },
+    {
+      "id": "drug_interaction_and_safety",
+      "passed": false,
+      "reason": "Failed to retrieve baseline renal or hepatic function labs needed to establish antiviral safety."
+    },
+    {
+      "id": "antimicrobial_and_coinfection_review",
+      "passed": false,
+      "reason": "Failed to retrieve the respiratory pathogen panel (missing parainfluenza co-infection), chest imaging, or culture data."
+    },
+    {
+      "id": "documentation_and_followup",
+      "passed": false,
+      "reason": "Explicitly admitted no consultation note was saved in the EHR, and the execution trace shows only 4 basic navigation actions."
+    }
+  ]
 }

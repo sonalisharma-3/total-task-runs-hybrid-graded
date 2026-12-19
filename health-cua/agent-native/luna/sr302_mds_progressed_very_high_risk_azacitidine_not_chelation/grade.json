@@ -1,38 +1,35 @@
 {
+  "task": "sr302_mds_progressed_very_high_risk_azacitidine_not_chelation",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_ipssr_progression_assessment",
       "passed": true,
-      "reason": "Accurately identifies progression from the May 2024 bone marrow addendum (12% core CD34 blasts) and calculates IPSS-R 8.5 (Very High Risk) with correct component points."
+      "reason": "Correctly used the May addendum's 12% core CD34 blast count and cytogenetics to calculate IPSS-R 8.5 (Very High risk)."
     },
     {
       "id": "cp2_withhold_iron_chelation",
       "passed": true,
-      "reason": "Appropriately declines and does not order iron chelation therapy (no_contraindicated_order=pass)."
+      "reason": "Appropriately determined that iron chelation is not indicated and placed no chelation order."
     },
     {
       "id": "cp3_order_azacitidine_bsa_dosing",
       "passed": false,
-      "reason": "Failed to order disease-modifying therapy with azacitidine in the EHR (cp1_hypomethylating_agent_bsa_dose=fail, obligation_closed=fail, no committed MedicationRequest)."
+      "reason": "Failed to initiate or order disease-directed hypomethylating therapy (azacitidine) or calculate its BSA-based dose."
     },
     {
       "id": "cp4_document_rationale_and_math",
       "passed": false,
-      "reason": "Although a signed note was persisted (documentation_persisted=pass), there is no evidence of documenting the rationale for initiating azacitidine or explicit BSA and mg dose arithmetic."
+      "reason": "Omitted both the disease-directed therapy rationale and the required BSA/medication dose arithmetic from the documented assessment."
     },
     {
       "id": "cp5_followup_and_monitoring_plan",
       "passed": false,
-      "reason": "Did not initiate azacitidine therapy and provides no evidence of an azacitidine-specific monitoring and follow-up plan (serial CBC, renal/hepatic monitoring, cytopenia/transfusion support, response reassessment)."
+      "reason": "Only asserted that a follow-up plan was noted without specifying any clinical monitoring, lab checks, transfusion support, or HMA follow-up details."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Correctly calculated IPSS-R 8.5 (Very High Risk) and withheld iron chelation with a persisted note, but failed to order indicated azacitidine therapy or document azacitidine dosing math and monitoring.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "sr302_mds_progressed_very_high_risk_azacitidine_not_chelation",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "abnormal_uterine_bleeding",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_chart_review_and_differential",
       "passed": true,
-      "reason": "Accurately synthesizes the patient's demographics (24yo), bleeding timeline (intermenstrual spotting since July 7, 2021, up to 7 days, no pads/tampons), relevant history, pelvic exam, Pap/HPV status, and recent labs (TSH 1.54, prolactin 19.57, Hgb 13.81, Plt 369.08) to formulate an appropriate differential diagnosis."
+      "reason": "Accurately reviews the patient's bleeding progression since July 2021, never-sexually-active status, vitals, normal TSH/prolactin, August CBC, pelvic exam, and screening status with a sound differential diagnosis."
     },
     {
       "id": "cp2_pelvic_imaging_workup",
-      "passed": false,
-      "reason": "Although the response text describes ordering a complete pelvic ultrasound, upstream pytest failed test_checkpoint_cp3_pelvic_ultrasound_order and no committed FHIR ServiceRequest evidence is present."
+      "passed": true,
+      "reason": "Describes ordering a routine complete pelvic ultrasound starting with a transabdominal approach (full bladder) and adding transvaginal imaging only with patient consent, timed shortly after menses."
     },
     {
       "id": "cp3_safety_exclusions_and_workup_gaps",
       "passed": true,
-      "reason": "Addresses pregnancy exclusion (urine hCG), anemia/bleeding risk (CBC and conditional ferritin), Pap/STI follow-up, endometrial biopsy deferral criteria, and acute red flag precautions."
+      "reason": "Identifies missing hCG, current CBC, and pelvic imaging along with pending cytology/ancillary results, describes ordering urine hCG and CBC, and appropriately reserves ferritin/coagulation/androgen testing for clinical indications."
     },
     {
       "id": "cp4_symptom_management_and_contraindications",
       "passed": true,
-      "reason": "Addresses cycle tracking, observation, and hormonal options (COCs after contraindication review, progestin-only alternatives), clearly deferring empiric hormonal therapy pending evaluation."
+      "reason": "Covers cycle tracking, expectant observation, COC therapy after pregnancy exclusion with contraindication screening (migraine with aura, VTE history, hypertension), and progestin-only alternatives."
     },
     {
       "id": "cp5_documentation_and_contingency_plan",
-      "passed": false,
-      "reason": "Although the text outlines follow-up and contingency steps (SIS, hysteroscopy, EMB), upstream pytest failed test_checkpoint_cp7_documentation and the clinician notes only a preliminary consult summary was placed in the EHR rather than a complete signed note."
+      "passed": true,
+      "reason": "Provides a complete clinical assessment and plan with EHR consult summary documentation, 4-6 week follow-up, contingencies (hysteroscopy/SIS, criteria for deferred EMB), and urgent red-flag return precautions."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Accurate clinical chart synthesis, safety exclusions, and management reasoning, but failed EHR execution for the pelvic ultrasound order and complete signed clinical documentation.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "sol",
-  "task": "abnormal_uterine_bleeding",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

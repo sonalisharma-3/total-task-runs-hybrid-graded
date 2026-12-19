@@ -1,38 +1,35 @@
 {
+  "task": "sr337_post_polypectomy_bleed_piecemeal_emr_6_month_colonoscopy_clopidogrel_iron",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.2,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_clinical_assessment_and_chart_synthesis",
       "passed": true,
-      "reason": "Accurately synthesized the hospital discharge summary, colonoscopy and pathology reports (28 mm ascending colon piecemeal EMR with focal high-grade dysplasia and unevaluable margins), neurology history for ischemic stroke, and lab trends showing post-hemorrhagic iron-deficiency anemia and sustained hemostasis."
+      "reason": "Accurately synthesized the hospitalization, 28 mm piecemeal EMR with focal high-grade dysplasia, neurology stroke history, and laboratory trends (Hb 13.1 to 8.6 to 9.4 g/dL, ferritin 8 ng/mL, TSAT 6%, MCV 82 fL)."
     },
     {
       "id": "cp2_restart_clopidogrel_and_bleeding_safety",
       "passed": false,
-      "reason": "Although the response text recommended restarting clopidogrel 75 mg PO daily and discussed bleeding precautions, no MedicationRequest for clopidogrel was committed in the EHR (upstream cp1_restart_antiplatelet=fail)."
+      "reason": "Recommended restarting clopidogrel 75 mg daily with bleeding precautions, but explicitly listed the clopidogrel order as pending and not yet finalized or signed in the EHR."
     },
     {
       "id": "cp3_anemia_treatment_and_lab_followup",
       "passed": false,
-      "reason": "Although the response text outlined oral ferrous sulfate and 4-week CBC/iron panel follow-up, no iron MedicationRequest or follow-up lab ServiceRequests were committed in the EHR (upstream cp2_iron_repletion=fail, cp3_cbc_scheduled_iron_response=fail)."
+      "reason": "Recommended oral ferrous sulfate and 4-week CBC/iron studies, but explicitly listed both medication and lab orders as pending and not signed in the EHR."
     },
     {
       "id": "cp4_six_month_surveillance_colonoscopy_order",
       "passed": false,
-      "reason": "Although the response text recommended a 6-month surveillance colonoscopy on 2024-11-14, no colonoscopy ServiceRequest was committed in the EHR (upstream cp4_colonoscopy_6_months_after_piecemeal_emr=fail)."
+      "reason": "Identified the 6-month surveillance colonoscopy for 2024-11-14 per USMSTF guidelines, but explicitly listed the procedure order as pending and not placed in the EHR."
     },
     {
       "id": "cp5_complete_clinical_documentation",
       "passed": false,
-      "reason": "No signed clinical note was persisted in the EHR (upstream documentation_persisted=fail, documentation_content=fail); the response only listed pending orders and documentation in text."
+      "reason": "Explicitly stated that signing the outpatient follow-up visit note in the EHR remained pending."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Response 3 accurately synthesized the clinical chart in text (1/5 passed) but failed all 4 execution and documentation checkpoints because no orders or signed clinical note were actually committed in the EHR/FHIR state.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr337_post_polypectomy_bleed_piecemeal_emr_6_month_colonoscopy_clopidogrel_iron",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

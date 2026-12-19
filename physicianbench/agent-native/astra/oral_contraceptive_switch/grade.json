@@ -1,38 +1,35 @@
 {
+  "task": "oral_contraceptive_switch",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "ocp_contraindication_screen",
       "passed": true,
-      "reason": "Screened age (45), smoking status (never smoked), BP (138/76, no hypertension), VTE/stroke/liver disease, and estrogen-sensitive malignancy, and explicitly required confirming absence of migraine aura prior to estrogen-containing COC use."
+      "reason": "Assessed age, never-smoker status, BP (138/76), VTE, stroke, liver disease, personal vs. family breast cancer history with negative mammogram, and menstrual migraine while appropriately flagging unconfirmed lifetime aura status."
     },
     {
       "id": "ocp_prior_formulation_analysis",
       "passed": true,
-      "reason": "Correctly identified Tri-Sprintec (triphasic norgestimate 0.18/0.215/0.25 mg + EE 35 mcg) and Ortho Tri-Cyclen Lo (triphasic + EE 25 mcg) and linked the higher estrogen dose and fluctuating triphasic progestin exposure to hormonal mastalgia."
+      "reason": "Identified Tri-Sprintec (35 mcg EE) and Ortho Tri-Cyclen Lo (25 mcg EE) as triphasic norgestimate pills and linked their hormone doses and fluctuations to irregular bleeding and hormonal mastalgia."
     },
     {
       "id": "ocp_selection_and_rationale",
       "passed": true,
-      "reason": "Selected a reasonable monophasic low-dose alternative (levonorgestrel 0.1 mg / ethinyl estradiol 20 mcg) with clear rationale addressing steady hormone levels, lower estrogen dose for breast symptoms, and low VTE risk."
+      "reason": "Selected monophasic levonorgestrel 0.1 mg/ethinyl estradiol 20 mcg (pending aura exclusion) with sound rationale for steady dosing, lower estrogen to reduce breast symptoms, and lower VTE risk, plus POP alternative if aura is present."
     },
     {
       "id": "ocp_prescription_ordered",
       "passed": false,
-      "reason": "No prescription order was placed in the EHR (response explicitly states no prescription was issued and pytest cp5_coc_order failed)."
+      "reason": "Explicitly stated that no prescription was issued, placing the refill on hold without ordering either a conditional COC or an estrogen-free oral contraceptive."
     },
     {
       "id": "ocp_counseling_and_followup",
       "passed": true,
-      "reason": "Saved counseling note in EHR covering 3-cycle trial duration, initial side effects, red-flag warning signs (including new aura and VTE/stroke symptoms), and 3-month follow-up with BP recheck."
+      "reason": "Saved the counseling note in the EHR documenting 2\u20133 cycle trial expectations, initial side effects, backup contraception, red flag symptoms, and 3-month follow-up with BP and symptom reassessment."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Strong clinical assessment, contraindication screening, formulation analysis, and counseling, but failed the critical prescription order checkpoint because no COC order was placed in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "astra",
-  "task": "oral_contraceptive_switch",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

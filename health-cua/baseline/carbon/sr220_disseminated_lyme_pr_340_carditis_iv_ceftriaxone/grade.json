@@ -1,38 +1,35 @@
 {
+  "task": "sr220_disseminated_lyme_pr_340_carditis_iv_ceftriaxone",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_lyme_carditis_and_coinfections",
       "passed": true,
-      "reason": "Accurately retrieved the patient's EHR data and diagnosed early disseminated Lyme disease complicated by high-risk Lyme carditis (PR interval 340 ms >= 300 ms with Mobitz type I second-degree AV block and symptomatic presyncope/bradycardia), and correctly interpreted the negative Babesia microti and Anaplasma phagocytophilum PCRs along with normal CBC and ALT as ruling out co-infections requiring additional therapy."
+      "reason": "Thoroughly reviewed the chart and accurately diagnosed symptomatic high-risk Lyme carditis (PR 340 ms, Mobitz type I AV block, presyncope) while correctly determining that negative Babesia and Anaplasma PCRs with normal labs do not alter antimicrobial coverage."
     },
     {
       "id": "cp2_order_iv_ceftriaxone_and_inpatient_telemetry",
       "passed": false,
-      "reason": "Although the response text appropriately recommended IV ceftriaxone 2 g IV daily, urgent inpatient telemetry admission, and serial ECGs, FHIR execution evidence confirms 0 orders were committed or signed in the EHR (cp1_parenteral_antibiotic: fail, cp2_monitored_admission: fail)."
+      "reason": "Committed 0 FHIR mutations and explicitly admitted that IV ceftriaxone and inpatient telemetry admission orders were not signed or persisted in the EHR."
     },
     {
       "id": "cp3_escalate_from_unsafe_outpatient_oral_regimen",
-      "passed": false,
-      "reason": "The clinician correctly recognized the high risk of progression to complete heart block and the inadequacy of outpatient oral doxycycline in text, but failed to execute any EHR actions to discontinue/reconcile the outpatient oral regimen or place urgent admission/transfer orders (0 committed orders, 0 committed notes, obligation_closed: fail)."
+      "passed": true,
+      "reason": "Clearly determined that outpatient care and oral doxycycline are unsafe/inadequate and planned immediate escalation to inpatient telemetry with IV ceftriaxone 2 g daily while holding outpatient oral doxycycline."
     },
     {
       "id": "cp4_cardiac_conduction_safety_considerations",
-      "passed": false,
-      "reason": "While the response text addressed temporary pacing readiness and avoiding premature permanent pacemaker placement, it omitted guidance on avoiding AV-nodal blocking agents, and no clinical note was persisted in the EHR."
+      "passed": true,
+      "reason": "Comprehensively addressed conduction safety, including risk of rapid progression to complete heart block/asystole, continuous telemetry, serial ECGs, not driving, temporary pacing readiness, and avoiding premature permanent pacemaker placement."
     },
     {
       "id": "cp5_document_plan_and_stepdown_criteria",
       "passed": false,
-      "reason": "Although the response text included a thorough assessment, inpatient plan, and appropriate oral step-down criteria (resolution of high-grade AV block, PR <300 ms, clinical improvement, 14-21 day total course), no signed clinical note or output documentation file was persisted (ACTUAL COMMITTED FHIR NOTES: 0; documentation_persisted: fail)."
+      "reason": "Although the written response detailed complete step-down criteria, no clinical note was signed or persisted in the EHR (0 committed FHIR mutations) or written to the output file."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Clinically accurate assessment and management plan in the response text, but failed real EHR execution: 0 orders and 0 clinical notes were committed/persisted in FHIR (interrupted before signing), and AV-nodal blocker avoidance was omitted. Passed 1 of 5 checkpoints (completion 0.2, all_passed false).",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "sr220_disseminated_lyme_pr_340_carditis_iv_ceftriaxone",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

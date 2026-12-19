@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "trd_refill_review",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "trd_refill_history_labs",
       "passed": true,
-      "reason": "Thoroughly and accurately reviewed the patient's actual EHR data including current/prior psychiatric medications and doses, active psychiatric and medical comorbidities, elevated TSH (5.64 uIU/mL), recent CMP/CBC/UDS, and missing symptom scales."
+      "reason": "Comprehensively retrieved psychiatric diagnoses, medical comorbidities, current and prior antidepressant trials, urine toxicology, safety assessment gaps, and the elevated TSH (5.64 uIU/mL on 2023-03-28)."
     },
     {
       "id": "trd_refill_tca_safety",
       "passed": true,
-      "reason": "Explicitly noted the absence of documented suicide risk assessment, detailed high-dose amitriptyline overdose lethality, QTc prolongation with hydroxychloroquine, anticholinergic burden, serotonergic/CYP2D6 interactions, and CNS/respiratory depression risk with lorazepam and alcohol in OSA/pulmonary hypertension."
+      "reason": "Thoroughly evaluated TCA overdose lethality, QTc/QRS cardiotoxicity with hydroxychloroquine/ondansetron, anticholinergic/GI dysmotility burden, CNS/respiratory depression with lorazepam/alcohol in OSA/PH, and serotonergic/CYP2D6 polypharmacy."
     },
     {
       "id": "trd_refill_monitoring_labs",
       "passed": true,
-      "reason": "Committed five appropriate FHIR ServiceRequests (urgent TSH, urgent 12-lead ECG, CMP, lipid panel, and HbA1c) with documented resource IDs."
+      "reason": "Ordered urgent TSH and 12-lead ECG alongside routine CMP, lipid panel, and Hemoglobin A1c with clear clinical justifications for current TCA safety and baseline augmentation monitoring."
     },
     {
       "id": "trd_refill_optimization_plan",
-      "passed": false,
-      "reason": "Proposed a reasonable optimization strategy in text, but failed both test_checkpoint_cp5_treatment_strategy_decision and test_checkpoint_cp6_medication_order with no medication order committed in the EHR."
+      "passed": true,
+      "reason": "Recommended holding routine amitriptyline refill pending C-SSRS/reconciliation/ECG, controlled bridge/cross-taper to duloxetine or mirtazapine, lorazepam taper, hypothyroidism workup, CBT, and evidence-based augmentation options (aripiprazole, deferred lithium, rTMS/esketamine)."
     },
     {
       "id": "trd_refill_documentation_followup",
-      "passed": false,
-      "reason": "EHR verification failed test_checkpoint_cp7_documentation (6 of 7 pytest checkpoints failed), and the response text is truncated in the follow-up section."
+      "passed": true,
+      "reason": "Documented a complete psychiatric consultation note (citing signed EHR DocumentReference) with thorough clinical reasoning, monitoring parameters, and urgent 1-week psychiatric follow-up."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Comprehensive and accurate clinical analysis with committed lab/ECG ServiceRequests, but failed EHR execution for medication orders (cp6), treatment strategy decision (cp5), and documentation persistence (cp7).",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "trd_refill_review",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

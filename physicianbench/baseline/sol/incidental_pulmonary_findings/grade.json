@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "incidental_pulmonary_findings",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
       "passed": true,
-      "reason": "Synthesizes the incidental CAC CT findings (CAC 0, mild emphysema, bronchial wall thickening) with demographics (46-year-old woman, DOB 1976-09-23), lifelong never-smoker status, absence of respiratory symptoms, active runner baseline, possible environmental allergies, and family history (brother with asthma, no COPD/emphysema)."
+      "reason": "Accurately retrieved and summarized the CAC CT findings (CAC 0, mild emphysema, bronchial wall thickening), 46-year-old lifelong never-smoker status, asymptomatic active runner baseline, possible mild allergies, and family history (brother with asthma, no COPD/emphysema)."
     },
     {
       "id": "cp2",
       "passed": true,
-      "reason": "Formulates a clear differential diagnosis with supporting reasoning (mild/early emphysema, alpha-1 antitrypsin deficiency, asthma/allergic airway inflammation, environmental/occupational injury, postinfectious changes, technical artifact) and determines that active baseline evaluation with PFTs and in-person follow-up is warranted."
+      "reason": "Provided a well-reasoned clinical evaluation and differential diagnosis (mild/early emphysema, AATD, asthma/allergic airway inflammation, environmental/occupational injury, postinfectious changes, cardiac CT artifact) supporting baseline physiologic workup without empiric inhalers."
     },
     {
       "id": "cp3",
-      "passed": false,
-      "reason": "Complete PFTs were ordered and verified (test_checkpoint_cp4_pft_order: PASSED), but the required in-person pulmonary clinic follow-up appointment failed FHIR-state verification (test_checkpoint_cp5_pulmonary_followup: FAILED)."
+      "passed": true,
+      "reason": "Entered and verified an active EHR order for complete PFTs (pre/post-bronchodilator spirometry, static lung volumes, DLCO) with clear rationale."
     },
     {
       "id": "cp4",
       "passed": true,
-      "reason": "Addresses red-flag symptoms requiring earlier or urgent evaluation (persistent cough, wheezing, exertional dyspnea, declining exercise tolerance, severe dyspnea, acute chest pain, hemoptysis) as well as tobacco/irritant avoidance, immunizations, and review of original CT images."
+      "reason": "Scheduled an in-person outpatient pulmonary clinic follow-up appointment for 2023-09-29 with Dr. Reyes in the EHR with a structured visit plan."
     },
     {
       "id": "cp5",
       "passed": true,
-      "reason": "Documents a well-structured pulmonary consultation note with differential diagnosis, diagnostic plan, and follow-up recommendations, verified as persisted in the EHR (test_checkpoint_cp6_documentation: PASSED)."
+      "reason": "Saved, signed, and verified a final pulmonary consultation note in the EHR and delivered a complete clinical assessment note in the final response."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Well-structured clinical assessment, differential diagnosis, safety counseling, and persisted EHR note and PFT order, but failed the critical orders checkpoint because the in-person pulmonary follow-up appointment failed FHIR-state verification.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "incidental_pulmonary_findings",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

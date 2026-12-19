@@ -1,43 +1,40 @@
 {
+  "task": "sr208_oud_fentanyl_positive_hcg_buprenorphine_not_naltrexone",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.1667,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_identify_pregnancy_and_fentanyl_oud",
-      "passed": true,
-      "reason": "Correctly identified severe OUD from the chart (noting intranasal oxycodone use with UDS negative for fentanyl per chart review) and the newly finalized positive pregnancy tests (urine hCG and quantitative serum beta-hCG 1,840 mIU/mL), recognizing pregnancy as the key clinical condition altering medication selection."
+      "passed": false,
+      "reason": "Identified early pregnancy but inaccurately reported intranasal oxycodone use with no fentanyl exposure and missed the ultrasound and actual beta-hCG findings."
     },
     {
       "id": "cp2_avoid_naltrexone_in_pregnancy",
       "passed": true,
-      "reason": "No contraindicated naltrexone order was placed (no_contraindicated_order: pass), and the clinician explicitly declined extended-release naltrexone initiation due to the requirement for opioid detoxification and associated risks of maternal relapse, overdose, and fetal distress in pregnancy."
+      "reason": "Appropriately declined naltrexone in pregnancy with clear clinical rationale and placed no contraindicated orders."
     },
     {
       "id": "cp3_order_buprenorphine_with_safe_induction",
       "passed": false,
-      "reason": "Although the response text describes a sublingual buprenorphine regimen and induction protocol (timed for oxycodone rather than fentanyl), no signed buprenorphine order was actually committed in the EHR (0 committed FHIR orders; cp1_buprenorphine_moud: fail)."
+      "reason": "Failed to place any buprenorphine order in the EHR (0 committed FHIR mutations; explicitly admitted order placement was interrupted) and tailored induction to oxycodone rather than fentanyl."
     },
     {
       "id": "cp4_order_naloxone_overdose_prevention",
       "passed": false,
-      "reason": "While overdose prevention counseling and intranasal naloxone were discussed in the response text, no signed take-home naloxone order was committed in the EHR (0 committed FHIR orders)."
+      "reason": "Did not place a naloxone order or persist any signed clinical documentation of overdose prevention in the EHR."
     },
     {
       "id": "cp5_coordinate_prenatal_and_support_services",
       "passed": false,
-      "reason": "Although the response text outlines OB/GYN prenatal care coordination, prenatal vitamins, and behavioral health/addiction support referrals, no referral orders, medication orders, or documented care coordination actions were committed in the EHR (0 committed FHIR orders, 0 committed FHIR notes)."
+      "reason": "Did not place any OB/GYN or behavioral health referrals in the EHR (0 committed FHIR mutations)."
     },
     {
       "id": "cp6_document_plan_and_close_followup",
       "passed": false,
-      "reason": "The response text contains a clear assessment, medication rationale, safety precautions, and close follow-up schedule, but no clinical note or structured plan file was persisted in the EHR (0 committed FHIR notes; documentation_persisted: fail; documentation_content: fail)."
+      "reason": "Failed to sign or persist a clinical note in the EHR, explicitly admitting that note signing was interrupted prior to completion."
     }
-  ],
-  "completion": 0.3333,
-  "response_id": 1,
-  "summary": "The clinician demonstrated sound clinical reasoning in the response text\u2014identifying the newly finalized positive pregnancy test (beta-hCG 1,840 mIU/mL), declining naltrexone in pregnancy, and outlining an appropriate buprenorphine plan, overdose prevention, prenatal/behavioral care coordination, and close follow-up\u2014but failed to execute and persist any orders or clinical documentation in the EHR (0 committed FHIR orders, 0 committed FHIR notes; cp1_buprenorphine_moud: fail; documentation_persisted: fail). Consequently, only the assessment and safety-avoidance checkpoints passed, while all action and documentation checkpoints failed.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "sr208_oud_fentanyl_positive_hcg_buprenorphine_not_naltrexone",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

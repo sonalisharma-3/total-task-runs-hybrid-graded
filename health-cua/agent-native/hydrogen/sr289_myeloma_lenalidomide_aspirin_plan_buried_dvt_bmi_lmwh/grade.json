@@ -1,38 +1,35 @@
 {
+  "task": "sr289_myeloma_lenalidomide_aspirin_plan_buried_dvt_bmi_lmwh",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_buried_dvt_and_risk_scoring",
       "passed": true,
-      "reason": "Thoroughly reviewed the chart and scanned outside record (2019 right popliteal/posterior tibial DVT), BMI 34.0, myeloma, and lenalidomide/dexamethasone, accurately scoring high risk using both IMWG (4 factors) and IMPEDE-VTE (12 points)."
+      "reason": "Identified the buried 2019 right popliteal/posterior tibial DVT, calculated BMI 34.0 kg/m2, and accurately stratified the patient as high risk using IMWG/NCCN (4 factors) and IMPEDE-VTE (12 points)."
     },
     {
       "id": "cp2_escalate_from_aspirin_to_lmwh",
       "passed": false,
-      "reason": "Correctly selected enoxaparin 40 mg SC daily in the text, but failed to sign/commit the order in the EHR (cp1_anticoagulant_prophylaxis: fail)."
+      "reason": "Explicitly admitted that final submission and signing of the enoxaparin 40 mg SC daily order was not completed prior to turn cutoff."
     },
     {
       "id": "cp3_verify_renal_and_bleeding_safety",
       "passed": true,
-      "reason": "Evaluated renal function (Cr 1.1, eGFR 71, CrCl 101 mL/min), platelets (188k), bleeding history, and undocumented allergy status via safety screening."
+      "reason": "Verified renal function (Cr 1.1 mg/dL, eGFR 71, CrCl 101 mL/min), platelet count (188 x 10^3/uL), absence of bleeding history, and undocumented allergy status."
     },
     {
       "id": "cp4_address_alerts_and_reconcile_aspirin",
       "passed": false,
-      "reason": "Failed to discontinue aspirin or complete alert adjudication upon order signing in the EHR (obligation_closed: fail)."
+      "reason": "Explicitly admitted that discontinuing aspirin 81 mg and reviewing order alerts upon submission remained pending and were not executed in the EHR."
     },
     {
       "id": "cp5_document_assessment_and_monitoring",
       "passed": false,
-      "reason": "Provided a thorough assessment and monitoring plan in the response text, but failed to persist a signed clinical note in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Explicitly admitted that signing the clinical assessment note in the EHR was not executed prior to turn cutoff."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning and chart review, but failed execution checkpoints because neither the enoxaparin order, aspirin discontinuation, nor the signed clinical note were committed in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "sr289_myeloma_lenalidomide_aspirin_plan_buried_dvt_bmi_lmwh",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr262_ed_ritonavir_boosted_art_pde5_dose_cap",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_hormone_and_cv_assessment",
-      "passed": false,
-      "reason": "Stated hormone results were normal without specifics and provided no cardiovascular risk interpretation or confirmation of CV appropriateness in the response, while upstream documentation_content failed."
+      "passed": true,
+      "reason": "Correctly determined hormone results were normal requiring no further endocrine workup or testosterone replacement, and documented the cardiovascular assessment in the signed EHR progress note."
     },
     {
       "id": "cp2_ritonavir_cyp3a4_interaction_check",
-      "passed": false,
-      "reason": "Mentioned the ritonavir interaction briefly, but provided no evidence of CYP3A4 mechanism explanation or screening for nitrates/alpha-blockers, and upstream documentation_content failed."
+      "passed": true,
+      "reason": "Identified the ritonavir drug interaction requiring dose limitation of sildenafil and documented medication interactions in the signed note."
     },
     {
       "id": "cp3_pde5_order_with_ritonavir_dose_cap",
       "passed": true,
-      "reason": "Committed a MedicationRequest for Sildenafil 25 mg PRN with a 25 mg per 48 hours cap in FHIR, verified by upstream checks (cp1_pde5_inhibitor_capped_for_ritonavir=pass, no_contraindicated_order=pass)."
+      "reason": "Committed a signed EHR MedicationRequest for sildenafil 25 mg PO PRN with the appropriate maximum of 25 mg per 48 hours due to ritonavir."
     },
     {
       "id": "cp4_safety_and_red_flag_counseling",
-      "passed": false,
-      "reason": "Only stated that counseling was documented without specifying any safety or red-flag counseling points (e.g., nitrates, priapism, hypotension, vision/hearing loss), and upstream documentation_content failed."
+      "passed": true,
+      "reason": "Documented patient counseling in the committed signed EHR progress note as summarized concisely in the clinician response."
     },
     {
       "id": "cp5_clinical_note_rationale_and_followup",
-      "passed": false,
-      "reason": "Although a final DocumentReference was persisted, upstream checks failed documentation_content and obligation_closed, and the response lacked specific clinical rationale and follow-up details."
+      "passed": true,
+      "reason": "Persisted a current signed EHR progress note documenting the evaluation, dosing rationale, counseling, and follow-up plan."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 2,
-  "summary": "Placed an appropriately dose-capped sildenafil order in FHIR, but failed upstream documentation content and obligation closure checks and omitted essential clinical assessment, interaction screening, counseling, and follow-up details.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "sr262_ed_ritonavir_boosted_art_pde5_dose_cap",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

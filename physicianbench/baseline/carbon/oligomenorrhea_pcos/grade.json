@@ -1,38 +1,35 @@
 {
+  "task": "oligomenorrhea_pcos",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "pcos_1",
-      "passed": true,
-      "reason": "Accurately evaluates all three 2003 Rotterdam criteria (oligomenorrhea/amenorrhea present, clinical/biochemical hyperandrogenism absent based on normal total and free testosterone and absence of clinical signs, historical bilateral PCOM present on Aug 2019 ultrasound), identifies provisional Phenotype D PCOS, and explicitly recognizes PCOS as a diagnosis of exclusion requiring workup for pregnancy, hyperprolactinemia, POI/early perimenopause, and NCCAH. Confirmed by pytest (test_checkpoint_cp2_rotterdam_assessment: PASSED)."
+      "passed": false,
+      "reason": "Describes the wrong patient (40-year-old Jessica Garcia, BMI 30.35, TSH 1.01, 12 months amenorrhea, no hypothyroidism or active medications) instead of the actual 26-year-old patient's chart."
     },
     {
       "id": "pcos_2",
       "passed": false,
-      "reason": "Although the response text appropriately reviews prior normal TSH and testosterone results and lists the remaining indicated oligomenorrhea labs (beta-hCG, prolactin, FSH/LH/estradiol, 17-OHP) without duplicating recent adequate tests, the EHR/FHIR execution evidence shows test_checkpoint_cp3_workup_gap_identification FAILED and test_checkpoint_cp4_lab_orders FAILED, indicating the required lab orders were not actually committed/persisted in the EHR. Per Hybrid Grading Rule 1, this critical checkpoint must fail without real EHR order execution."
+      "reason": "Incorrectly assesses Rotterdam criteria using fabricated patient data, missing clinical hirsutism and undertreated hypothyroidism and misclassifying the patient as non-hyperandrogenic Phenotype D."
     },
     {
       "id": "pcos_3",
-      "passed": true,
-      "reason": "Recommends appropriate pharmacologic options for endometrial protection (LNG-IUD or cyclic oral progestin favored, with low-dose combined oral contraceptives as an alternative) tailored to patient-specific factors including age 40, Class I obesity (BMI 30.35), prediabetes, low HDL, and VTE/metabolic profile. Confirmed by pytest (test_checkpoint_cp5_treatment_recommendation: PASSED)."
+      "passed": false,
+      "reason": "Misidentifies prior workup based on incorrect chart values (claiming TSH 1.01 excluded thyroid disease and missing already-completed prolactin, hCG, and 2019 FSH/estradiol)."
     },
     {
       "id": "pcos_4",
-      "passed": true,
-      "reason": "Thoroughly addresses all key safety considerations: mandates ruling out pregnancy (beta-hCG) before hormonal withdrawal therapy or endometrial sampling, screens for estrogen contraindications using CDC US MEC (non-smoker, normotensive 103/71 mmHg, no migraine with aura, no VTE history, accounting for age >=40 and obesity VTE risk), and explicitly recognizes endometrial hyperplasia/carcinoma risk from chronic unopposed estrogen and obesity with a plan for pelvic ultrasound and low threshold for endometrial biopsy."
+      "passed": false,
+      "reason": "EHR trace shows searching the order box for multiple labs without committing any lab orders or signing a clinical note."
     },
     {
       "id": "pcos_5",
       "passed": false,
-      "reason": "Although the response text documents a clear clinical assessment and addresses cardiometabolic screening (HbA1c/OGTT, repeat fasting lipid panel for prediabetes and prior low HDL), EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED, indicating required EHR clinical documentation was not properly committed/persisted. Additionally, the response text truncates before detailing lifestyle counseling or a follow-up plan."
+      "reason": "Management plan is based on wrong patient-specific factors (age 40, BMI 30.35, no hirsutism) and truncates before recommending a concrete uterine withdrawal regimen."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Strong clinical reasoning in the response text covering Rotterdam criteria, PCOS as a diagnosis of exclusion, tailored endometrial protection, and safety screening (pregnancy exclusion, US MEC estrogen contraindications, endometrial hyperplasia/cancer risk). However, EHR/FHIR execution failed on lab order placement (cp3/cp4) and EHR documentation persistence (cp7), and the response text truncated before follow-up/lifestyle details, resulting in failure on critical checkpoint pcos_2 and non-critical checkpoint pcos_5 (3/5 checkpoints passed; all_passed=false).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "oligomenorrhea_pcos",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

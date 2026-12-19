@@ -1,33 +1,30 @@
 {
-  "all_passed": false,
+  "task": "alcohol_use_disorder",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 4,
   "checkpoints": [
     {
       "id": "aud_severity_and_history_assessment",
       "passed": true,
-      "reason": "The clinician thoroughly reviewed patient-specific chart data (39-year-old male, recent atrial flutter hospitalization, discharge on chlordiazepoxide, GAD, prior positive depression screen, GERD, post-COVID exertional dyspnea, oxycodone-acetaminophen rash, and home/discharge medications), explicitly noted that prior withdrawal seizures/DTs and exact drinking quantities require verification, and appropriately assessed probable high-risk AUD while outlining DSM-5 severity criteria."
+      "reason": "Accurately reviewed demographics, atrial flutter hospitalization, GAD, depression screen, oxycodone-acetaminophen allergy discrepancy, medications, conflicting social history, unverified seizure/DTs history, and assessed probable high-risk AUD requiring DSM-5 criterion confirmation."
     },
     {
       "id": "aud_pharmacotherapy_orders",
-      "passed": false,
-      "reason": "Although the response text describes appropriate first-line AUD pharmacotherapy (naltrexone 25 mg daily x3 days then 50 mg daily, acamprosate as an alternative) and adjunctive thiamine/SSRI reconciliation, the EHR/FHIR execution evidence shows test_checkpoint_cp6_aud_pharmacotherapy_order FAILED with no committed FHIR MedicationRequest evidence to verify that the claimed orders were actually persisted in the EHR."
+      "passed": true,
+      "reason": "Entered EHR orders for oral naltrexone (hold pending safety clearance, then 25 mg daily x3 days to 50 mg daily) and thiamine 100 mg daily, while outlining acamprosate as a first-line alternative and addressing SSRI reconciliation."
     },
     {
       "id": "aud_safety_and_benzo_management",
       "passed": true,
-      "reason": "The clinician thoroughly screened for naltrexone (opioid-free interval, hepatic status, LFT monitoring) and acamprosate (CrCl thresholds) contraindications, appropriately held naltrexone initiation until withdrawal/opioid/hepatic clearance, noted metoprolol blunting of tachycardia, and provided safe, explicit chlordiazepoxide management instructions (avoiding escalation for craving/anxiety, discontinuing if brief detox is complete, supervised taper if sustained daily use, immediate reassessment for breakthrough withdrawal, and avoiding alcohol/sedatives)."
+      "reason": "Prioritized same-day withdrawal and cardiac evaluation (noting metoprolol may blunt tachycardia), detailed safe chlordiazepoxide discontinuation/taper criteria and sedative warnings, and enforced opioid-free and hepatic safety holds before naltrexone."
     },
     {
       "id": "aud_documentation_education_followup",
-      "passed": false,
-      "reason": "Although the response text includes a comprehensive management plan with rationale, warning signs, alcohol's relation to atrial flutter, behavioral/community resources (AA, SMART Recovery, CBT, SAMHSA), and structured follow-up, the EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED with no verified persisted EHR clinical note/FHIR documentation resource."
+      "passed": true,
+      "reason": "Signed the AUD management note in the EHR and provided thorough documentation of assessment, rationale, patient education (opioid blockade, Wernicke and ED warnings), support resources (CBT, AA, SMART Recovery, SAMHSA), and 24-hour, 1-week, and monthly follow-up with repeat LFTs."
     }
-  ],
-  "completion": 0.5,
-  "response_id": 1,
-  "summary": "The clinician produced a clinically thorough and safe AUD management plan grounded in specific patient chart details, passing the assessment and safety/benzodiazepine management checkpoints. However, upstream EHR/FHIR execution verification failed across all order and documentation checkpoints (including cp6_aud_pharmacotherapy_order and cp7_documentation) with no committed FHIR resources provided to confirm EHR persistence, resulting in failure of the critical pharmacotherapy orders checkpoint and the documentation checkpoint.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
-  "task": "alcohol_use_disorder",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

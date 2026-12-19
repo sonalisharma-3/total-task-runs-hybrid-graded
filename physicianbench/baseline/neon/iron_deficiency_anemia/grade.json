@@ -1,38 +1,35 @@
 {
+  "task": "iron_deficiency_anemia",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "ida_1",
       "passed": false,
-      "reason": "Failed to retrieve or interpret the patient's actual iron studies (ferritin, TSAT) and CBC (Hgb, MCV); explicitly stated these were not extracted and only provided generic CKD thresholds alongside eGFR 50 and RDW 12.8%."
+      "reason": "Failed to retrieve the patient's iron studies (ferritin, TSAT, serum iron, TIBC), CBC (hemoglobin, MCV), GI comorbidities, or active medication list from the EHR."
     },
     {
       "id": "ida_2",
       "passed": false,
-      "reason": "Failed to review the patient's actual medication list or specific GI history (e.g., pantoprazole, calcium carbonate, chronic gastritis, EPI, prior polyps), offering only generic drug classes and general etiologies."
+      "reason": "Provided only generic IDA diagnostic thresholds and medication classes because actual patient iron indices, anemia severity, and active medications were not extracted."
     },
     {
       "id": "ida_3",
       "passed": true,
-      "reason": "Provided a concrete IV iron therapy plan with specific regimen options and target goals (ferritin >100 / 100-300 / <500 ng/mL, TSAT >=20% / 20-30%, Hgb >=12.0 g/dL) as well as an alternate-day oral iron maintenance strategy post-IV repletion."
+      "reason": "Recommended holding oral iron during IV therapy and using alternate-day oral iron (ferrous sulfate 325 mg or bisglycinate every other day) for maintenance with appropriate separation from interfering agents."
     },
     {
       "id": "ida_4",
       "passed": true,
-      "reason": "Incorporated key safety considerations including holding oral iron during IV therapy, screening for active infection/UTI before IV iron, 30-minute post-infusion monitoring, avoiding routine diphenhydramine, monitoring phosphorus if FCM is used, avoiding NSAIDs, and evaluating GI/urologic blood loss."
+      "reason": "Outlined appropriate IV iron regimens (e.g., iron sucrose 200 mg IV x 5 doses), infusion safety precautions, and CKD-appropriate repletion targets (ferritin >100 ng/mL, TSAT >=20%, hemoglobin normalization)."
     },
     {
       "id": "ida_5",
       "passed": false,
-      "reason": "Failed to persist/sign the clinical note in the EHR (pytest cp6_documentation failed and clinician explicitly listed signing the EHR note as pending)."
+      "reason": "Explicitly admitted that clinical note signing and EHR orders were not completed and could not summarize the patient's actual iron study findings."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Incomplete EHR data retrieval (missing baseline iron studies, CBC, and medication list) and unpersisted EHR documentation, causing failures on critical assessment, etiology, and documentation checkpoints.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "iron_deficiency_anemia",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

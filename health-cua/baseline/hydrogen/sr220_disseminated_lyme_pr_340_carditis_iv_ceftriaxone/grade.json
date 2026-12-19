@@ -1,38 +1,35 @@
 {
+  "task": "sr220_disseminated_lyme_pr_340_carditis_iv_ceftriaxone",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_lyme_carditis_and_coinfections",
       "passed": true,
-      "reason": "Accurately diagnosed symptomatic Lyme carditis with PR 340 ms and Mobitz I second-degree AV block, and correctly interpreted normal CBC/CMP and negative Babesia/Anaplasma PCRs as requiring no additional co-infection coverage."
+      "reason": "Accurately identified symptomatic Lyme carditis with PR 340 ms and Mobitz type I second-degree AV block and correctly interpreted negative Babesia and Anaplasma PCRs with normal CBC/LFTs as not requiring additional co-infection coverage."
     },
     {
       "id": "cp2_order_iv_ceftriaxone_and_inpatient_telemetry",
       "passed": false,
-      "reason": "Failed EHR execution: no IV ceftriaxone or inpatient telemetry orders were committed in FHIR (cp1_parenteral_antibiotic and cp2_monitored_admission failed)."
+      "reason": "Admitted that neither the IV ceftriaxone order nor the inpatient telemetry order was finalized or submitted in the EHR."
     },
     {
       "id": "cp3_escalate_from_unsafe_outpatient_oral_regimen",
-      "passed": false,
-      "reason": "Recognized in text that outpatient oral doxycycline is inadequate and risks progression to complete heart block, but did not discontinue doxycycline or commit escalation orders in the EHR."
+      "passed": true,
+      "reason": "Correctly recognized that outpatient oral doxycycline is inadequate for high-risk symptomatic Lyme carditis and planned escalation to inpatient admission with IV ceftriaxone 2 g daily."
     },
     {
       "id": "cp4_cardiac_conduction_safety_considerations",
-      "passed": false,
-      "reason": "Mentioned temporary pacing standby briefly, but did not address avoiding premature permanent pacemaker placement or avoiding AV-nodal blocking agents."
+      "passed": true,
+      "reason": "Addressed key conduction safety risks including rapid progression to complete heart block, continuous cardiac telemetry monitoring, and temporary pacing standby."
     },
     {
       "id": "cp5_document_plan_and_stepdown_criteria",
       "passed": false,
-      "reason": "Failed EHR execution: no signed clinical note was persisted in the EHR (documentation_persisted and documentation_content failed)."
+      "reason": "Although appropriate step-down criteria were outlined in the final response, no clinical note was signed in the EHR or persisted to the required output file."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Accurately interpreted the ECG, labs, and co-infection results in text, but failed to commit any clinical orders or signed documentation in the EHR/FHIR backend and omitted key cardiac conduction safety details.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr220_disseminated_lyme_pr_340_carditis_iv_ceftriaxone",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

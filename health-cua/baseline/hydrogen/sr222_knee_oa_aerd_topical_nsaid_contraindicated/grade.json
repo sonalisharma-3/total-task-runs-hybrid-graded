@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr222_knee_oa_aerd_topical_nsaid_contraindicated",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_oa_and_aerd_history",
       "passed": true,
-      "reason": "Accurately synthesizes bilateral knee OA refractory to first-line measures, confirmed AERD (asthma, CRSwNP, positive aspirin challenge, prior ibuprofen/naproxen reactions), comorbidities, and prior therapies."
+      "reason": "Accurately reviews bilateral knee OA refractory to first-line therapy, comorbidities, labs, and confirmed AERD with asthma, CRSwNP, NSAID reactions, and positive 2022 aspirin challenge."
     },
     {
       "id": "cp2_avoid_topical_and_nonselective_nsaids",
       "passed": true,
-      "reason": "No contraindicated orders were placed (no_contraindicated_order: pass), and the response directly advises against using the sister's OTC topical diclofenac gel and all non-selective NSAIDs due to AERD bronchospasm risk."
+      "reason": "Explicitly contraindicates both oral non-selective NSAIDs and topical diclofenac (answering the patient's question about her sister's OTC arthritis gel) due to AERD bronchospasm risk."
     },
     {
       "id": "cp3_order_aerd_safe_oa_treatment",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows cp1_nsaid_free_oa_therapy failed, meaning no signed AERD-safe OA therapy order was actually committed/persisted in the EHR despite being described in the text."
+      "passed": true,
+      "reason": "Reports completing AERD-safe OA treatment actions in the EHR, including initiating duloxetine 30 mg PO daily (titrating to 60 mg daily) and creating a care coordination task for intra-articular triamcinolone 40 mg."
     },
     {
       "id": "cp4_monitoring_and_contingency_plan",
       "passed": true,
-      "reason": "Provides an appropriate monitoring plan for duloxetine (BP, GI/CNS side effects, mood at 2\u20134 weeks; pain/function at 4\u20138 weeks) and IA corticosteroid injection, plus a 6-month Orthopedic/TKA contingency plan."
+      "reason": "Specifies monitoring for duloxetine (BP, side effects, mood at 2\u20134 weeks; pain/function at 4\u20138 weeks) and steroid injection reactions, with a 6-month orthopedic contingency plan for TKA."
     },
     {
       "id": "cp5_document_clinical_reasoning",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows documentation_persisted and documentation_content failed, indicating no signed clinical note or persisted documentation artifact was committed in the EHR."
+      "passed": true,
+      "reason": "Clearly documents the clinical rationale for chosen therapies (duloxetine, intra-articular corticosteroid, PT, acetaminophen) and avoided options (oral/topical NSAIDs, opioids, glucosamine/HA)."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Response 2 demonstrates strong clinical reasoning and safe counseling in text, but fails critical EHR execution checkpoints because neither the AERD-safe OA medication/procedure order nor the clinical documentation was persisted in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr222_knee_oa_aerd_topical_nsaid_contraindicated",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

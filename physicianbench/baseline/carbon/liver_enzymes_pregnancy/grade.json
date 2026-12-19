@@ -1,21 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_fib4_calculation": "FAILED",
-    "test_checkpoint_cp3_fibrosis_interpretation": "PASSED",
-    "test_checkpoint_cp4_liver_ultrasound_order": "FAILED",
-    "test_checkpoint_cp5_fibroscan_deferral": "PASSED",
-    "test_checkpoint_cp6_autoimmune_labs_order": "PASSED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
   "task": "liver_enzymes_pregnancy",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.4286,
-  "checkpoints_passed": 3,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_liver_ultrasound_order - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 4 failed, 3 passed in 38.14s ========================="
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "lep_1",
+      "passed": false,
+      "reason": "Although history and ALT trends were reviewed, multiple key laboratory values were fabricated and contradict the patient chart (e.g., beta-hCG 27,481 vs 118,813; AST 26/21 vs 28.23/not drawn; platelets 248 vs 284.54; ALP 59/55 vs 89.58; TG 159 vs 59)."
+    },
+    {
+      "id": "lep_2",
+      "passed": false,
+      "reason": "Calculated FIB-4 (0.44/0.48) using fabricated AST (21 and 26 U/L) and platelet (248) values rather than the actual available chart laboratory values (AST 28.23, platelets 284.54)."
+    },
+    {
+      "id": "lep_3",
+      "passed": true,
+      "reason": "Appropriately ordered and signed a pregnancy-safe US Abdomen (LOINC 24558-9) in the EHR."
+    },
+    {
+      "id": "lep_4",
+      "passed": true,
+      "reason": "Appropriately ordered and signed a Hepatitis B surface antigen/serology panel in the EHR to address the missing HBV screening."
+    },
+    {
+      "id": "lep_5",
+      "passed": false,
+      "reason": "Did not create or sign a clinical assessment note in the EHR (trace ends after signing the HBV lab order), and the written response omits workup rationale, follow-up plan, and referral criteria."
+    }
+  ]
 }

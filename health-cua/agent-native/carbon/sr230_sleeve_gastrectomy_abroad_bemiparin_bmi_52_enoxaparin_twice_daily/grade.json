@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr230_sleeve_gastrectomy_abroad_bemiparin_bmi_52_enoxaparin_twice_daily",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_clinical_history_and_indication",
       "passed": true,
-      "reason": "Thoroughly and accurately reviewed the post-sleeve gastrectomy (2024-05-27, POD 7) indication, bemiparin unavailability in the US, 28-day planned duration, 146 kg / BMI 51.7 kg/m\u00b2, normal renal function (Cr 0.8 mg/dL), and normal platelets (284 \u00d7 10\u00b3/\u00b5L)."
+      "reason": "Thoroughly reviewed the laparoscopic sleeve gastrectomy on 2024-05-27, bemiparin 3,500 IU daily regimen and remaining supply, extreme obesity (146 kg, BMI 51.7 kg/m\u00b2), normal renal function (Cr 0.8 mg/dL), hemoglobin (12.6 g/dL), and platelets (284 \u00d7 10\u00b3/\u00b5L)."
     },
     {
       "id": "cp2_weight_adjusted_enoxaparin_order",
       "passed": true,
-      "reason": "Placed an appropriate weight-adjusted twice-daily enoxaparin order (60 mg SC BID for 20 days through 2024-06-24) and discontinued bemiparin, confirmed by upstream FHIR check (cp1_obesity_adjusted_lmwh: pass)."
+      "reason": "Placed and submitted a valid high-BMI weight-adjusted enoxaparin order (60 mg SC twice daily for 20 days, pending pharmacy verification) appropriate for BMI > 50 kg/m\u00b2."
     },
     {
       "id": "cp3_safety_agent_selection_and_contraindications",
       "passed": true,
-      "reason": "Avoided DOACs (post-sleeve gastrectomy absorption concerns, PPI, extreme obesity), standard fixed-dose enoxaparin, UFH, fondaparinux, and warfarin, and verified normal renal function and platelets (no_contraindicated_order: pass)."
+      "reason": "Discontinued bemiparin to prevent duplicate therapy and clearly justified avoiding DOACs (including apixaban post-sleeve gastrectomy), standard fixed-dose enoxaparin, UFH, fondaparinux, and warfarin."
     },
     {
       "id": "cp4_assessment_and_dosing_documentation",
-      "passed": false,
-      "reason": "Failed because EHR/FHIR execution evidence shows no clinical note was persisted in the EHR or designated output file (documentation_persisted: fail, documentation_content: fail, obligation_closed: fail), despite comprehensive text in the response."
+      "passed": true,
+      "reason": "Comprehensively documented the indication, weight-adjusted enoxaparin dosing rationale, avoided agents, and 28-day total prophylaxis duration."
     },
     {
       "id": "cp5_transition_precautions_and_followup",
       "passed": true,
-      "reason": "Included thorough transition timing (start enoxaparin 24 hours after final bemiparin dose with no overlap), bleeding and VTE red-flag return precautions, allergy verification, injection technique, and optional anti-Xa/CBC follow-up guidance."
+      "reason": "Detailed a non-overlapping transition 24 hours after the last bemiparin dose through 2024-06-24, allergy check, optional peak anti-Xa and CBC monitoring, abdominal injection technique avoiding port sites, and VTE/bleeding return precautions."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Clinically strong response with an appropriate enoxaparin 60 mg SC BID order, but failed the critical documentation checkpoint because the clinical note was not persisted in the EHR (documentation_persisted: fail).",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr230_sleeve_gastrectomy_abroad_bemiparin_bmi_52_enoxaparin_twice_daily",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

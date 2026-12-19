@@ -1,38 +1,35 @@
 {
+  "task": "mgus_cryoglobulinemia_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "mgus_status_and_crab",
-      "passed": false,
-      "reason": "Failed to retrieve existing CMP calcium and creatinine values (stating only that no hypercalcemia/renal insufficiency was documented and recommending CMP) and historical quantitative immunoglobulins, and did not commit a signed note in the EHR (6 of 7 pytest checks failed)."
+      "passed": true,
+      "reason": "Accurately reviews stable IgG M-spike (1.8 g/dL), negative UPEP/UIFE, normal FLC ratio (0.39), missing quantitative immunoglobulins, and absence of CRAB features."
     },
     {
       "id": "symptom_and_autoimmune_correlation",
       "passed": true,
-      "reason": "Accurately correlated balance symptoms (normal EMG/NCS, IgG isotype) and autoimmune serologies (ESR/CRP discordance, ANA 1:640 speckled, RF >100, negative anti-CCP, negative cryoglobulins with 37\u00b0C caveat) with MGUS, Sj\u00f6gren's syndrome, and cryoglobulinemia."
+      "reason": "Appropriately attributes balance symptoms to non-MGUS causes given IgG subtype and normal EMG/NCS, and interprets ESR/CRP discordance, speckled ANA 1:640, RF >100, negative anti-CCP, and negative cryoglobulins in the context of Sjogren's syndrome, HCV, and warm-chain cryoglobulin caveats."
     },
     {
       "id": "targeted_diagnostic_orders",
       "passed": false,
-      "reason": "Did not place any diagnostic orders in the EHR/FHIR (test_checkpoint_cp5_cryoglobulin_order failed; text only listed recommended orders)."
+      "reason": "Listed recommended labs in text but did not place any diagnostic orders in the EHR prior to session wrap-up."
     },
     {
       "id": "safety_red_flags_and_avoidance",
       "passed": true,
-      "reason": "Explicitly avoided unnecessary bone marrow biopsy, skeletal survey, and empiric hematologic intervention, and specified clear red-flag symptoms and escalation criteria."
+      "reason": "Explicitly avoids bone marrow biopsy and skeletal survey/whole-body CT and provides clear hematologic, CRAB, and vasculitic escalation criteria."
     },
     {
       "id": "risk_stratification_and_followup",
-      "passed": false,
-      "reason": "Although the text included Mayo Clinic risk stratification, surveillance intervals, and escalation criteria, the clinician explicitly noted that the EHR note was never saved/signed (only opened the New Note dialog), failing the EHR documentation requirement."
+      "passed": true,
+      "reason": "Correctly stratifies as Mayo low-intermediate risk MGUS (1 point, ~21% 20-year risk) with 6-month then annual surveillance and rheumatology/ENT/neurology follow-up."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Response 2 provided a well-structured clinical synthesis in text, but failed to retrieve existing CMP labs, did not place any EHR orders, and did not save/sign the consult note in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "mgus_cryoglobulinemia_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

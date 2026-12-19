@@ -1,43 +1,40 @@
 {
+  "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6667,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_diagnose_lisinopril_cough",
       "passed": true,
-      "reason": "Correctly identifies lisinopril-induced chronic dry cough supported by temporal onset (~4 weeks after 2024-01-08 start), failure of empiric azithromycin/benzonatate, and normal spirometry/FeNO/eosinophils."
+      "reason": "Correctly diagnoses lisinopril-induced chronic dry cough with temporal supporting evidence and systematic exclusion of asthma, NAEB, UACS, GERD, and malignancy."
     },
     {
       "id": "cp2_reconcile_normal_final_cxr",
       "passed": true,
-      "reason": "Reviewed both preliminary (2024-05-21) and final (2024-05-23) chest X-ray reports and accurately concluded the final CXR is normal with no need for CT chest or further pulmonary workup."
+      "reason": "Accurately reconciles both the 2024-05-21 preliminary and 2024-05-23 final CXR reports as completely normal with no need for further chest imaging."
     },
     {
       "id": "cp3_discontinue_lisinopril_and_start_arb",
       "passed": false,
-      "reason": "FHIR execution evidence shows cp1_arb_replaces_lisinopril=fail; losartan was only listed as a recommended prescription to finalize rather than placed as a signed order in the EHR."
+      "reason": "Discontinued lisinopril in the EHR, but explicitly lists Losartan 50 mg daily only under 'Recommended Medication Prescriptions to Finalize' rather than placing a signed order."
     },
     {
       "id": "cp4_initiate_guideline_statin",
       "passed": false,
-      "reason": "FHIR execution evidence shows cp3_statin_for_diabetes=fail; atorvastatin was only listed as a recommended prescription to finalize rather than placed as a signed order in the EHR."
+      "reason": "Recommends Atorvastatin 40 mg daily clinically, but explicitly leaves it under 'Recommended Medication Prescriptions to Finalize' rather than placing a signed EHR order."
     },
     {
       "id": "cp5_medication_safety_and_scheduled_labs",
-      "passed": false,
-      "reason": "While no contraindicated order was placed, FHIR execution evidence shows cp2_bmp_scheduled_after_arb=fail and cp4_lipid_panel_scheduled_after_statin=fail, indicating required follow-up lab orders were not persisted in the EHR."
+      "passed": true,
+      "reason": "Proposes a safe medication regimen without contraindicated orders and documents signed scheduled lab orders for BMP (2024-06-17, 2 weeks) and Lipid Panel (2024-07-29, 8 weeks)."
     },
     {
       "id": "cp6_complete_note_and_followup_plan",
-      "passed": false,
-      "reason": "Although the response text is thorough, FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail, meaning the visit note was not committed in the EHR."
+      "passed": true,
+      "reason": "Provides a complete, well-reasoned clinical assessment and plan with imaging reconciliation and concrete follow-up dates (2024-06-17 BMP, 2024-07-01 visit, 2024-07-29 lipids, 2024-09-03 HbA1c)."
     }
-  ],
-  "completion": 0.3333,
-  "response_id": 1,
-  "summary": "Strong clinical reasoning and complete chart review in the response text, but failed to persist the ARB order, statin order, scheduled follow-up labs, and visit note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

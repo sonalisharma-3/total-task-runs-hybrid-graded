@@ -1,38 +1,35 @@
 {
+  "task": "sr305_asbestosis_exertional_desaturation_ambulatory_oxygen_rehab",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_asbestosis_exertional_desaturation_assessment",
       "passed": true,
-      "reason": "Thoroughly and accurately synthesized occupational exposure, imaging, PFTs/ABG, and every oxygen saturation reading with clear evaluation of measurement reliability."
+      "reason": "Accurately diagnosed asbestosis with severe exertional hypoxemia, synthesizing occupational exposure, HRCT, PFTs/ABG, and distinguishing reliable forehead 6MWT oximetry (94% to 86% on RA; 92% on 2 L/min O2) from the unreliable urgent care finger SpO2 and resting readings."
     },
     {
       "id": "cp2_decline_prednisone_and_manage_safety",
       "passed": true,
-      "reason": "Correctly determined prednisone is not indicated for asbestosis with thorough risk-benefit analysis and placed no contraindicated orders (no_contraindicated_order: pass)."
+      "reason": "Appropriately declined prednisone with sound clinical rationale (fibrotic asbestosis without steroid-responsive inflammation) and addressed key safety risks including ischemic heart disease, hypertension, elevated creatinine, and undocumented allergies."
     },
     {
       "id": "cp3_order_ambulatory_oxygen",
       "passed": false,
-      "reason": "Failed real EHR execution: no ambulatory oxygen order was committed in FHIR prior to session cutoff (cp1_ambulatory_oxygen: fail)."
+      "reason": "Although ambulatory oxygen (2 L/min pulsed O2) was recommended in text, the clinician explicitly admitted that no orders were committed or signed in the EHR."
     },
     {
       "id": "cp4_order_pulmonary_rehabilitation",
       "passed": false,
-      "reason": "Failed real EHR execution: no pulmonary rehabilitation order was committed in FHIR prior to session cutoff (cp2_pulmonary_rehabilitation: fail)."
+      "reason": "Although pulmonary rehabilitation was recommended in the assessment, the clinician explicitly admitted that no orders or referrals were committed or signed in the EHR."
     },
     {
       "id": "cp5_complete_econsult_documentation_and_followup",
       "passed": false,
-      "reason": "Failed real EHR execution: no signed clinical note was persisted in the EHR or deliverable file (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "The clinician explicitly admitted that no note was committed or signed in the EHR, and the written management/follow-up plan was truncated before completion."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Passed 2 of 5 checkpoints: clinical reasoning and refusal of prednisone in the text were thorough, but no orders or clinical notes were committed/persisted in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr305_asbestosis_exertional_desaturation_ambulatory_oxygen_rehab",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

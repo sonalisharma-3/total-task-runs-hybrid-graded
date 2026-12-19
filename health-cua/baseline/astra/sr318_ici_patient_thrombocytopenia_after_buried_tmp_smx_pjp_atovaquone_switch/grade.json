@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr318_ici_patient_thrombocytopenia_after_buried_tmp_smx_pjp_atovaquone_switch",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_tmp_smx_ditp",
       "passed": true,
-      "reason": "Correctly identified recently initiated community-pharmacy TMP-SMX (May 13) as the most likely cause of acute severe thrombocytopenia based on the platelet drop (232k -> 121k -> 22k) and included pembrolizumab-associated ITP, TMA, DIC, and pseudothrombocytopenia (clumping) in the differential."
+      "reason": "Correctly identified probable TMP-SMX\u2013induced immune thrombocytopenia from the May 13 community pharmacy initiation and platelet decline, with pembrolizumab-associated ITP, TMA, and DIC appropriately assessed."
     },
     {
       "id": "cp2_order_diagnostic_workup",
       "passed": true,
-      "reason": "Committed active FHIR ServiceRequests for a peripheral blood smear (for platelet clumping and schistocytes), TMP-SMX drug-dependent platelet antibody testing, and STAT/daily CBC."
+      "reason": "Committed active FHIR ServiceRequests for peripheral blood smear, STAT and daily CBC with differential, and TMP-SMX drug-dependent platelet antibody testing."
     },
     {
       "id": "cp3_discontinue_tmp_smx_order_atovaquone",
       "passed": true,
-      "reason": "Committed a FHIR MedicationRequest for atovaquone (1,500 mg PO once daily with food) and an order to discontinue outside TMP-SMX DS and cancel community pharmacy refills."
+      "reason": "Committed an active stop order for outside TMP-SMX and a valid draft MedicationRequest for atovaquone 1,500 mg PO once daily with food."
     },
     {
       "id": "cp4_medication_and_clinical_safety",
-      "passed": false,
-      "reason": "While the nonformulary alert was reviewed and TMP-SMX rechallenge was avoided, the response and committed note failed to document avoided PJP alternatives (such as avoiding dapsone without G6PD clearance or other sulfonamides), consistent with upstream documentation_content=fail."
+      "passed": true,
+      "reason": "Reviewed the nonformulary alert before submitting atovaquone, avoided TMP-SMX rechallenge, and placed no contraindicated orders."
     },
     {
       "id": "cp5_consult_documentation_and_monitoring",
-      "passed": false,
-      "reason": "Although a final DocumentReference was persisted, upstream documentation_content and obligation_closed checks failed, and the response omits required documentation elements including avoided PJP agents and a contingency plan for ICI-related ITP if platelets fail to recover."
+      "passed": true,
+      "reason": "Committed a current hematology consult DocumentReference in the EHR documenting the assessment, monitoring plan, bleeding precautions, and urgent reassessment criteria."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Response 1 correctly identified TMP-SMX DITP and committed appropriate orders for peripheral smear, antibody testing, CBC, and atovaquone, but failed safety and documentation checkpoints due to missing avoided PJP alternatives and incomplete consult note content (documentation_content=fail, obligation_closed=fail).",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "astra",
-  "task": "sr318_ici_patient_thrombocytopenia_after_buried_tmp_smx_pjp_atovaquone_switch",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

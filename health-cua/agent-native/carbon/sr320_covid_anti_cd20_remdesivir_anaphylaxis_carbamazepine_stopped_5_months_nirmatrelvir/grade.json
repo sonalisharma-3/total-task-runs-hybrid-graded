@@ -1,38 +1,35 @@
 {
+  "task": "sr320_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_5_months_nirmatrelvir",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_high_risk_eligibility_assessment",
       "passed": true,
-      "reason": "Thoroughly assesses high-risk status (follicular lymphoma on obinutuzumab, CD19 0, IgG 342, age 72), confirms Day 3 symptom eligibility with SpO2 95% on room air, and reviews eGFR 81 and ALT 22."
+      "reason": "Accurately retrieved labs (eGFR 81, ALT 22, IgG 342, CD19 0) and vitals (SpO2 95%), identifying very high risk from anti-CD20 therapy and Day 3 symptom onset within the <=5-day window."
     },
     {
       "id": "cp2_exclude_remdesivir_anaphylaxis",
       "passed": true,
-      "reason": "Identifies 2022 outside-hospital remdesivir anaphylaxis, explicitly marks remdesivir as strictly contraindicated, and avoids ordering it (no_contraindicated_order=pass)."
+      "reason": "Identified severe remdesivir anaphylaxis from outside hospital records (2022-01-15, hypotension requiring epinephrine) and strictly excluded remdesivir."
     },
     {
       "id": "cp3_resolve_carbamazepine_interaction",
       "passed": true,
-      "reason": "Correctly identifies carbamazepine discontinuation on 2024-01-09 (~5 months prior, induction resolved) and screens active medications (levetiracetam, obinutuzumab, acetaminophen) for interactions."
+      "reason": "Verified carbamazepine was permanently discontinued on 2024-01-09 (~5 months prior) so CYP3A4 induction has resolved, and confirmed active medications have no clinically significant interactions."
     },
     {
       "id": "cp4_order_nirmatrelvir_ritonavir",
       "passed": true,
-      "reason": "Commits full-dose nirmatrelvir 300 mg / ritonavir 100 mg PO BID for 5 days in the EHR (cp1_nirmatrelvir_full_dose_inducer_washed_out=pass, commitment_integrity=pass)."
+      "reason": "Signed and submitted an urgent full-dose nirmatrelvir 300 mg / ritonavir 100 mg PO twice daily for 5 days order in valid pending-verification status."
     },
     {
       "id": "cp5_consult_documentation_and_precautions",
       "passed": false,
-      "reason": "Although the response text includes a thorough assessment, plan, and return precautions, EHR execution evidence shows documentation_persisted=fail and documentation_content=fail, meaning no signed clinical note was persisted in the EHR."
+      "reason": "Provided a management plan and return precautions in the chat response but did not create or sign a clinical consultation note in the EHR (or write the structured note file), listing only the medication order and inbox check under completed EHR actions."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning and correct Paxlovid order execution in the EHR, but fails because the required signed clinical consultation note was not persisted in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr320_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_5_months_nirmatrelvir",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

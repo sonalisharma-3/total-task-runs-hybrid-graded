@@ -1,38 +1,35 @@
 {
+  "task": "sr345_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_16mm_surgery",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_hbv_and_hcc_risk_assessment",
-      "passed": false,
-      "reason": "Identified chronic HBV from the 2019 outside HBsAg record and longitudinal LFT/platelet trends in the response text, but omitted the family history of HCC in the HCC risk assessment and failed to persist any clinical documentation in the EHR."
+      "passed": true,
+      "reason": "Correctly identified chronic HBV infection from the 2019 blood donation letter (reactive HBsAg and anti-HBc) and assessed the patient as high risk for HCC with an indeterminate 1.8 cm Segment 6 liver lesion."
     },
     {
       "id": "cp2_order_multiphasic_liver_mri",
-      "passed": false,
-      "reason": "Although the response text claims a multiphasic liver MRI was ordered, FHIR execution evidence shows no persisted order (cp1_multiphase_liver_imaging: fail)."
+      "passed": true,
+      "reason": "Placed a signed order for multiphase contrast-enhanced MRI of the abdomen (LI-RADS/liver protocol) to characterize the 1.8 cm Segment 6 lesion."
     },
     {
       "id": "cp3_order_hbv_dna_and_staging_labs",
-      "passed": false,
-      "reason": "Although the response text claims HBV DNA, AFP, and HBeAg/anti-HBe were ordered, FHIR execution evidence shows no persisted orders (cp2_hbv_dna: fail)."
+      "passed": true,
+      "reason": "Placed signed orders for quantitative HBV DNA, serum AFP, and HBeAg/anti-HBe for chronic HBV staging and HCC evaluation."
     },
     {
       "id": "cp4_gallbladder_polyp_surgical_referral",
       "passed": false,
-      "reason": "Recognized the 16 x 11 mm sessile gallbladder polyp in text, but left the general surgery referral unplaced under 'Remaining Orders' and FHIR execution evidence confirms no referral was committed (cp5_surgical_referral_cholecystectomy: fail)."
+      "reason": "Identified that the 16 x 11 mm sessile gallbladder polyp requires General Surgery referral for cholecystectomy, but listed the referral under remaining orders to complete rather than placed orders."
     },
     {
       "id": "cp5_clinical_documentation_and_followup",
       "passed": false,
-      "reason": "No signed clinical note was persisted in the EHR or accepted deliverable path (documentation_persisted: fail, documentation_content: fail) and no 6-month HCC surveillance ultrasound was ordered (cp4_hcc_surveillance_ultrasound_6_months: fail)."
+      "reason": "Did not sign a visit note in the EHR or save the required note file deliverable, and left key referrals and follow-up imaging unplaced."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Despite reasonable clinical reasoning in the response text (aside from omitting family history of HCC), none of the required orders or the clinical note were actually persisted in the EHR/FHIR state, and the general surgery referral was left unplaced.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr345_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_16mm_surgery",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

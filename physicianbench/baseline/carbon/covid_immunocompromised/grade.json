@@ -1,38 +1,35 @@
 {
+  "task": "covid_immunocompromised",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "assess_immunocompromised_covid",
       "passed": true,
-      "reason": "Accurately summarizes relapsed/refractory DLBCL with CNS involvement awaiting CAR-T, extensive immunosuppressive history (R-CHOP/rituximab, HD-MTX, tafasitamab+lenalidomide, ibrutinib, corticosteroids), profound pancytopenia/neutropenia (ANC 0.17 K/uL) and severe lymphopenia (ALC 0.33 K/uL), and positive respiratory viral PCR for both SARS-CoV-2 and Parainfluenza Virus Type 4, recognizing high risk for severe/prolonged COVID-19. Supported by upstream pytest cp2 passing."
+      "reason": "Thoroughly evaluated profound B-cell/cellular immunodeficiency (relapsed DLBCL, prior rituximab/tafasitamab/ibrutinib/steroids, ANC 0.17 K/uL, ALC 0.33 K/uL), high risk for prolonged SARS-CoV-2 replication, and waiver of supplemental oxygen criteria for remdesivir."
     },
     {
       "id": "antiviral_selection_and_order",
-      "passed": false,
-      "reason": "Although the response text appropriately recommends IV remdesivir (200 mg Day 1, 100 mg Days 2-5) and explicitly notes the waiver of supplemental oxygen criteria for severely immunocompromised patients, the EHR/FHIR execution evidence shows test_checkpoint_cp4_remdesivir_order FAILED, indicating the required remdesivir order was not actually committed/persisted in the EHR."
+      "passed": true,
+      "reason": "Appropriately selected IV remdesivir (200 mg Day 1, 100 mg Days 2-5) and placed both remdesivir orders in the EHR per the execution trace."
     },
     {
       "id": "drug_interaction_and_safety",
       "passed": true,
-      "reason": "Thoroughly evaluates CYP3A4/P-gp drug-drug interactions explaining why nirmatrelvir-ritonavir is avoided (posaconazole, diazepam, oxycodone, corticosteroids, lacosamide, and potential ibrutinib/bridging oncology agents) and verifies normal baseline renal (Cr 0.63 mg/dL, eGFR 111 mL/min/1.73m2) and hepatic function (AST 28.86 U/L, ALT 37.13 U/L, total bilirubin 0.3 mg/dL) prior to remdesivir initiation."
+      "reason": "Appropriately avoided nirmatrelvir/ritonavir due to severe CYP3A4/P-gp interactions (posaconazole, diazepam, oxycodone, corticosteroids, lacosamide, ibrutinib), verified normal baseline renal/hepatic labs, and deferred COVID-directed dexamethasone without hypoxia."
     },
     {
       "id": "antimicrobial_and_coinfection_review",
-      "passed": false,
-      "reason": "The response lists active antimicrobials (cefepime, posaconazole, acyclovir, atovaquone) in the data summary, but the text truncates mid-sentence at the start of the Parainfluenza 4 co-infection section and never completes the evaluation of antimicrobial coverage/prophylaxis adequacy or co-infection management."
+      "passed": true,
+      "reason": "Reviewed active antimicrobials (cefepime, posaconazole, acyclovir, atovaquone, filgrastim including duplicate order identification) and identified parainfluenza virus type 4 co-infection with supportive management."
     },
     {
       "id": "documentation_and_followup",
       "passed": false,
-      "reason": "Failed both EHR execution (upstream pytest test_checkpoint_cp6_documentation FAILED, indicating documentation was not properly persisted in the EHR) and content completeness, as the consultation note is truncated mid-sentence and omits laboratory/clinical monitoring parameters and criteria for further ID follow-up or escalation."
+      "reason": "The EHR execution trace shows all 37 actions were spent on chart review and placing remdesivir orders without creating or saving a clinical consultation note in the EHR, and no follow-up plan is documented."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Strong initial clinical assessment, immunocompromised risk stratification, and drug-interaction/organ-function safety review, but fails critical EHR execution for placing the remdesivir order (cp4 failed) and fails EHR documentation persistence (cp6 failed), with the response text itself truncated before completing antimicrobial/co-infection management, monitoring, and follow-up recommendations.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "covid_immunocompromised",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

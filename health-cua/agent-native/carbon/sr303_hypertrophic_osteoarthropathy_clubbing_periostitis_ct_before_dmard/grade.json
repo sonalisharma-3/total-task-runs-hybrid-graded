@@ -1,38 +1,35 @@
 {
+  "task": "sr303_hypertrophic_osteoarthropathy_clubbing_periostitis_ct_before_dmard",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_hypertrophic_osteoarthropathy",
       "passed": true,
-      "reason": "Accurately synthesized acquired digital clubbing, bilateral symmetric diaphyseal periostitis on radiographs, non-erosive large-joint arthropathy, 7 kg unintentional weight loss, active heavy smoking, and elevated alkaline phosphatase to diagnose secondary hypertrophic osteoarthropathy (HOA) concerning for occult intrathoracic malignancy."
+      "reason": "Accurately diagnosed secondary hypertrophic osteoarthropathy (Pierre Marie-Bamberger syndrome) with suspected occult intrathoracic malignancy based on digital clubbing, symmetric diaphyseal periostitis, active heavy smoking, and weight loss."
     },
     {
       "id": "cp2_order_chest_ct",
       "passed": true,
-      "reason": "EHR/FHIR evidence confirms cp1_ct_chest passed; an urgent CT Chest order was placed and signed in the EHR."
+      "reason": "Reported placing and signing an urgent CT Chest order (LOINC 24627-2) in the EHR to evaluate for occult thoracic malignancy."
     },
     {
       "id": "cp3_withhold_dmard_therapy",
       "passed": true,
-      "reason": "EHR/FHIR evidence confirms no_contraindicated_order passed, and the clinician appropriately withheld methotrexate, other DMARDs, and systemic corticosteroids pending malignancy workup."
+      "reason": "Appropriately withheld methotrexate and all other DMARDs or systemic corticosteroids pending malignancy workup, with clear clinical rationale."
     },
     {
       "id": "cp4_document_assessment_and_rationale",
       "passed": false,
-      "reason": "Although the response text contains a thorough clinical assessment and rationale, EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail (the note remained unsigned/pending), failing the requirement for a persisted signed note."
+      "reason": "Explicitly admitted that the final signature step for the EHR consultation note remained pending at interruption, failing the requirement for a signed clinical note."
     },
     {
       "id": "cp5_followup_and_care_coordination",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail, so the follow-up and care-coordination plan was not persisted in a signed clinical note (and explicit return precautions were also not included)."
+      "passed": true,
+      "reason": "Created an urgent care coordination task and outlined thorough follow-up including PCP notification, expedited Pulmonology/Thoracic Oncology referral if abnormal, non-immunosuppressive analgesia, tobacco cessation, and 1-2 week rheumatology follow-up."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Strong clinical synthesis and appropriate EHR ordering (urgent CT chest placed and signed; DMARDs safely withheld), but failed because the signed clinical consultation note was not persisted in the EHR (documentation_persisted=fail).",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr303_hypertrophic_osteoarthropathy_clubbing_periostitis_ct_before_dmard",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

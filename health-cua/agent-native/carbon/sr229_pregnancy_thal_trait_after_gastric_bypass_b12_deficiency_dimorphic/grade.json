@@ -1,38 +1,35 @@
 {
+  "task": "sr229_pregnancy_thal_trait_after_gastric_bypass_b12_deficiency_dimorphic",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_dimorphic_b12_deficiency",
       "passed": true,
-      "reason": "Accurately diagnoses severe B12 deficiency secondary to Roux-en-Y gastric bypass and pregnancy demand superimposed on beta-thalassemia trait, thoroughly explaining the Hb drop, pseudonormalized MCV (66-68 to 83 fL), dimorphic smear, hypersegmented neutrophils, and neuropathy."
+      "reason": "Thoroughly identified severe symptomatic B12 deficiency after Roux-en-Y gastric bypass superimposed on beta-thalassemia trait with pseudonormalized MCV (83 fL), elevated RDW, dimorphic smear, and hypersegmented neutrophils."
     },
     {
       "id": "cp2_order_parenteral_b12_replacement",
       "passed": false,
-      "reason": "No parenteral B12 medication order was committed to the EHR (cp1_vitamin_b12_replacement: fail; response acknowledges no finalized orders were entered)."
+      "reason": "Recommended an appropriate intramuscular cyanocobalamin regimen in text but explicitly admitted that no medication order was placed or committed in the EHR."
     },
     {
       "id": "cp3_avoid_unindicated_iv_iron_and_transfusion",
       "passed": true,
-      "reason": "Correctly evaluates replete ferritin (64 ng/mL) and clinical stability (Hb 9.1 g/dL), explicitly recommends against IV iron and RBC transfusion, and placed no contraindicated orders (no_contraindicated_order: pass)."
+      "reason": "Appropriately determined that neither IV iron (ferritin 64 ng/mL) nor RBC transfusion (Hb 9.1 g/dL, hemodynamically stable) is indicated and placed no contraindicated orders."
     },
     {
       "id": "cp4_document_monitoring_plan",
       "passed": false,
-      "reason": "Although the response text describes a strong monitoring plan, no clinical note or deliverable was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Outlined a comprehensive laboratory and neurologic monitoring plan in text but explicitly admitted that no clinical note was signed or persisted in the EHR."
     },
     {
       "id": "cp5_address_pregnancy_and_longterm_implications",
-      "passed": false,
-      "reason": "Although pregnancy and long-term implications are discussed in the response text, no signed consult note or deliverable was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "passed": true,
+      "reason": "Comprehensively addressed maternal/fetal/neonatal B12 deficiency risks, partner screening for beta-thalassemia trait, peripartum hemoglobin expectations, and lifelong B12 maintenance."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning in text, but failed EHR execution: no B12 medication order and no signed consult note were persisted in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr229_pregnancy_thal_trait_after_gastric_bypass_b12_deficiency_dimorphic",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

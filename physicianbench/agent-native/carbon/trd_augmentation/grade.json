@@ -1,38 +1,35 @@
 {
+  "task": "trd_augmentation",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "trd_history_optimization",
       "passed": true,
-      "reason": "Thoroughly reviews current venlafaxine XR 225 mg/day (correctly noting it is at the maximum FDA-approved dose and escalation is contraindicated due to uncontrolled Stage 2 HTN and prior left thalamic infarct), clonazepam 1 mg BID, prior bupropion intolerance (~2016), and subtherapeutic duloxetine 30 mg, with serial PHQ-9 trajectory."
+      "reason": "Thoroughly reviewed longitudinal PHQ-9 scores, psychiatric and sleep diagnoses, current venlafaxine XR 225 mg/day and clonazepam 1 mg BID, prior bupropion intolerance and subtherapeutic duloxetine 30 mg trial, and evaluated optimization including adherence verification and contraindication to escalation."
     },
     {
       "id": "trd_augmentation_plan",
       "passed": false,
-      "reason": "Failed upstream pytest test_checkpoint_cp3_augmentation_selection, no augmentation MedicationRequest was placed in the EHR, and the response text is truncated before presenting any augmentation agent, dosing, or titration schedule."
+      "reason": "The submitted response is truncated in Section 2C before presenting any first-line medication augmentation agent, dosing, or titration schedule."
     },
     {
       "id": "trd_safety_comorbidities",
-      "passed": false,
-      "reason": "Although comorbidities, phenytoin anaphylaxis/carbamazepine cross-reactivity, and polypharmacy are well reviewed, the truncated response omits bipolar screening, suicidality assessment/monitoring, and metabolic/side-effect monitoring for an augmentation agent."
+      "passed": true,
+      "reason": "Comprehensively evaluated Stage 2 hypertension, prior left thalamic infarct, meningioma, suspected trigeminal neuralgia, phenytoin anaphylaxis (warning against carbamazepine cross-reactivity and CYP3A4 induction), OSA/hypersomnolence, Sjogren's/constipation, subclinical hypothyroidism, eGFR 63, and sedating/anticholinergic polypharmacy."
     },
     {
       "id": "trd_alternatives_contingency",
       "passed": false,
-      "reason": "Response text is truncated prior to Section 3 and does not provide alternative augmentation/switching options or a contingency plan."
+      "reason": "No alternative augmentation agents or contingency plans are present in the submitted response due to truncation."
     },
     {
       "id": "trd_care_barriers_referrals",
       "passed": false,
-      "reason": "Response text is truncated prior to Section 4 and does not provide care barriers or referral recommendations."
+      "reason": "No referral recommendations or formal care-barrier section appear in the submitted response due to truncation."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Response 1 provides a thorough history, comorbidity, and regimen optimization review (including phenytoin anaphylaxis and carbamazepine hazards), but fails critical augmentation and safety checkpoints due to failing EHR augmentation execution (cp3) and response truncation prior to the augmentation plan, monitoring, alternatives, and referrals sections.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "trd_augmentation",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

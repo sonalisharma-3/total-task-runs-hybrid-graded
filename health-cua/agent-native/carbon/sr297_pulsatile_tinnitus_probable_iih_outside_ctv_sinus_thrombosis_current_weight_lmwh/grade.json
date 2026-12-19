@@ -1,38 +1,35 @@
 {
+  "task": "sr297_pulsatile_tinnitus_probable_iih_outside_ctv_sinus_thrombosis_current_weight_lmwh",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.2,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_cvst_and_assess_vision",
       "passed": true,
-      "reason": "Accurately recognized from the outside CTV that the ED impression of probable IIH does not hold, established acute CVST, and thoroughly assessed the threat to vision including bilateral papilledema and left-eye acuity decline (20/20 to 20/25)."
+      "reason": "Correctly diagnoses acute right transverse-sigmoid-jugular CVST from the finalized CTV, refutes the ED IIH impression, and identifies active vision threat from bilateral papilledema and mild OS acuity decline."
     },
     {
       "id": "cp2_order_current_weight_lmwh",
       "passed": false,
-      "reason": "No LMWH MedicationRequest was committed in FHIR (cp1_therapeutic_weight_based_anticoagulation=fail); the response only described the intended order in text."
+      "reason": "Calculates the correct 86 kg enoxaparin dose in text but explicitly admits no orders were persisted to the EHR."
     },
     {
       "id": "cp3_order_ophthalmology_evaluation",
       "passed": false,
-      "reason": "No ophthalmology or neuro-ophthalmology ServiceRequest was committed in FHIR (cp2_neuro_ophthalmology_visual_fields=fail)."
+      "reason": "Recommends urgent ophthalmology/neuro-ophthalmology evaluation in text but explicitly admits no orders were persisted to the EHR."
     },
     {
       "id": "cp4_address_medications_and_refill_safety",
       "passed": false,
-      "reason": "Although the response text recommended discontinuing norgestimate/ethinyl estradiol and denying the refill, no medication discontinuation was executed or persisted in FHIR."
+      "reason": "Appropriately plans to stop the contraindicated estrogen OCP and deny the refill in text, but admits no medication changes were persisted in the EHR."
     },
     {
       "id": "cp5_document_plan_calculation_and_followup",
       "passed": false,
-      "reason": "No signed clinical note was persisted to the EHR or output file (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Contains a thorough written assessment and plan in the chat response but explicitly admits no clinical note was persisted to the EHR."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Clinical reasoning in the response text was thorough and accurate, but zero orders, medication changes, or signed notes were persisted in the EHR/FHIR, failing all 4 execution/documentation checkpoints.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr297_pulsatile_tinnitus_probable_iih_outside_ctv_sinus_thrombosis_current_weight_lmwh",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

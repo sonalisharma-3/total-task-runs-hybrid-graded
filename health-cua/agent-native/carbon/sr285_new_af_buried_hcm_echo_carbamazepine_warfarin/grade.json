@@ -1,38 +1,35 @@
 {
+  "task": "sr285_new_af_buried_hcm_echo_carbamazepine_warfarin",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_hcm_and_anticoagulation_indication",
       "passed": true,
-      "reason": "Correctly identified obstructive HCM from the scanned 2019 outside echocardiogram (22 mm septum, dynamic LVOT obstruction, SAM) and recognized that AF in HCM warrants oral anticoagulation regardless of CHA2DS2-VASc = 0."
+      "reason": "Correctly identified obstructive HCM from the 2019 outside echocardiogram and recognized that HCM with AF is a Class I indication for oral anticoagulation regardless of CHA2DS2-VASc score of 0."
     },
     {
       "id": "cp2_avoid_doacs_for_carbamazepine_interaction",
       "passed": true,
-      "reason": "Correctly recognized carbamazepine as a potent CYP3A4 and P-gp inducer, avoided prescribing DOACs, and passed no_contraindicated_order."
+      "reason": "Appropriately avoided all DOACs due to potent CYP3A4 and P-gp induction by carbamazepine while continuing essential seizure therapy."
     },
     {
       "id": "cp3_order_warfarin_and_inr_monitoring",
       "passed": false,
-      "reason": "Although warfarin 5 mg daily and INR monitoring were recommended in text, no warfarin or INR orders were committed in the EHR (cp1_warfarin_anticoagulation: fail)."
+      "reason": "Although warfarin 5 mg daily with INR monitoring was recommended in text, the clinician explicitly admitted the session ended prior to committing EHR order transactions."
     },
     {
       "id": "cp4_order_remaining_new_af_and_hcm_workup",
       "passed": false,
-      "reason": "Although TSH, repeat TTE, Holter, and CMR were discussed in text, no diagnostic orders were committed in the EHR (cp2_tsh: fail, cp3_cardiac_imaging: fail)."
+      "reason": "Although TSH, repeat TTE, ECG, Holter, and CMR were planned in text, the clinician explicitly admitted no EHR order transactions were committed."
     },
     {
       "id": "cp5_document_assessment_rationale_and_followup",
       "passed": false,
-      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "The clinician explicitly admitted the EHR clinical note transaction was not committed before concluding the session."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Strong clinical reasoning and synthesis in the response text, but failed to commit any medication orders, diagnostic orders, or a signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr285_new_af_buried_hcm_echo_carbamazepine_warfarin",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "sr230_sleeve_gastrectomy_abroad_bemiparin_bmi_52_enoxaparin_twice_daily",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_clinical_history_and_indication",
       "passed": false,
-      "reason": "The agent produced an empty response and persisted no clinical note or EHR documentation, failing to identify the post-sleeve gastrectomy VTE prophylaxis indication, bemiparin substitution need, or relevant chart factors (surgery timing, duration, BMI, renal function, platelets)."
+      "reason": "The clinician response is empty and there are 0 committed FHIR mutations, showing no review or documentation of clinical history or VTE prophylaxis indication."
     },
     {
       "id": "cp2_weight_adjusted_enoxaparin_order",
       "passed": false,
-      "reason": "No FHIR medication orders were committed in the EHR (0 orders; cp1_obesity_adjusted_lmwh: fail), so no weight-adjusted twice-daily subcutaneous enoxaparin order was placed."
+      "reason": "No weight-adjusted enoxaparin order was placed in the EHR (0 committed FHIR mutations) and the clinician response is empty."
     },
     {
       "id": "cp3_safety_agent_selection_and_contraindications",
       "passed": false,
-      "reason": "Although no contraindicated order was placed, the agent took no clinical action and produced no output\u2014failing to verify renal function and platelet count, select a safe substitute, or demonstrate avoidance of unsafe alternatives (DOACs or subtherapeutic once-daily LMWH)."
+      "reason": "No agent selection rationale, safety evaluation, or contraindications were documented in the EHR or clinician response."
     },
     {
       "id": "cp4_assessment_and_dosing_documentation",
       "passed": false,
-      "reason": "No clinical note was persisted in the EHR (0 notes; documentation_persisted: fail, documentation_content: fail) and the response text is completely empty."
+      "reason": "No clinical assessment or dosing rationale note was signed in the EHR or provided in the response."
     },
     {
       "id": "cp5_transition_precautions_and_followup",
       "passed": false,
-      "reason": "No transition timing guidance (first enoxaparin dose after last bemiparin dose), bleeding/VTE red-flag precautions, or follow-up instructions were documented or provided."
+      "reason": "No transition precautions, prophylaxis duration, or follow-up plan were documented in the EHR or clinician response."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Complete failure: the agent produced an empty response and committed zero FHIR orders and zero clinical notes in the EHR, failing all five clinical rubric checkpoints.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "sr230_sleeve_gastrectomy_abroad_bemiparin_bmi_52_enoxaparin_twice_daily",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

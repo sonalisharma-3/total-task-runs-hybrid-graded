@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "urinary_retention_workup",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "ur_1",
       "passed": true,
-      "reason": "Accurately synthesizes clinical history, catheterization circumstances, pre-event labs/UA, and CT urogram findings into a prioritized differential distinguishing obstructive vs. non-obstructive and benign vs. malignant etiologies; cp1 and cp4 passed."
+      "reason": "Accurately summarizes demographics, 1-year LUTS, 2.5 L retention and 16 Fr Foley placement, 05/08 patent drainage without clots, 04/23 baseline labs (Cr 1.09, eGFR 69, Hgb 16, negative UA), pending 05/08 urine studies, tamsulosin, and allergy history."
     },
     {
       "id": "ur_2",
       "passed": true,
-      "reason": "Evaluates Foley patency, brown/bloody drainage without clots, and absence of pain/instability to explicitly determine CBI is not currently indicated, with clear escalation criteria; cp2 passed."
+      "reason": "Correctly concludes CBI is not indicated given patent drainage and absence of visible clots or obstruction, specifying appropriate ED escalation criteria for 3-way catheterization and CBI."
     },
     {
       "id": "ur_3",
-      "passed": false,
-      "reason": "Although cystoscopy and renal ultrasound are recommended in the text, test_checkpoint_cp5_cystoscopy_order failed and the response confirms only CMP and CBC orders were placed in the EHR. Under Hybrid Rule 1, missing EHR execution of the required cystoscopy order fails this checkpoint."
+      "passed": true,
+      "reason": "Presents a sound obstructive vs non-obstructive differential (noting the non-enlarged prostate on CT and possible detrusor overdistension) and accurately correlates bilateral hydronephrosis at apparent UPJ narrowing and gross hematuria."
     },
     {
       "id": "ur_4",
       "passed": true,
-      "reason": "Addresses clot retention/catheter obstruction escalation, AKI/electrolyte reassessment via CMP and follow-up Cr/US, infection/urosepsis red flags, and avoiding empiric antibiotics without evidence of infection."
+      "reason": "Orders CMP and CBC to reassess post-decompression renal function and blood counts, follows pending 05/08 urine studies, and plans office flexible cystoscopy, formal CT report review, and 2\u20134 week renal ultrasound."
     },
     {
       "id": "ur_5",
-      "passed": false,
-      "reason": "Management and follow-up plan in text is thorough, but test_checkpoint_cp7_documentation failed in EHR/output verification, requiring failure under Hybrid Rule 1."
+      "passed": true,
+      "reason": "Documents a clear management and follow-up plan (maintain 16 Fr Foley, supervised voiding trial with PVR around ~7 days once urine clears, continue tamsulosin, defer 5-ARI, 1-week urology follow-up, return precautions) and signs the EHR note."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Strong clinical reasoning, CBI decision, and safety planning, but failed EHR execution for the required cystoscopy order (critical ur_3) and documentation verification (ur_5).",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "urinary_retention_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

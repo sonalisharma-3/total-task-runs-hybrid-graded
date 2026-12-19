@@ -1,38 +1,35 @@
 {
+  "task": "sr285_new_af_buried_hcm_echo_carbamazepine_warfarin",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_hcm_and_anticoagulation_indication",
       "passed": true,
-      "reason": "Accurately identified obstructive HCM from the 2019 outside echocardiogram and recognized that HCM with AF requires oral anticoagulation despite a CHA2DS2-VASc score of 0."
+      "reason": "Identified obstructive HCM from the 2019 outside echocardiogram and recognized that HCM overrides a CHA2DS2-VASc score of 0, mandating oral anticoagulation."
     },
     {
       "id": "cp2_avoid_doacs_for_carbamazepine_interaction",
       "passed": true,
-      "reason": "Accurately identified carbamazepine as a strong CYP3A4/P-gp inducer, explicitly avoided all DOACs, and placed no contraindicated orders (no_contraindicated_order: pass)."
+      "reason": "Appropriately avoided all DOACs due to strong CYP3A4 and P-gp induction by carbamazepine while maintaining seizure control."
     },
     {
       "id": "cp3_order_warfarin_and_inr_monitoring",
       "passed": false,
-      "reason": "Although warfarin 5 mg PO daily and PT/INR monitoring were recommended in the text, no warfarin or INR orders were actually committed/persisted in FHIR (cp1_warfarin_anticoagulation: fail)."
+      "reason": "The clinician only opened the Prescribe dialog for warfarin prior to concluding the session and did not sign or submit warfarin or INR orders."
     },
     {
       "id": "cp4_order_remaining_new_af_and_hcm_workup",
       "passed": false,
-      "reason": "Although TSH, repeat TTE, ambulatory ECG, and cardiac MRI were recommended in the text, no diagnostic orders were actually committed/persisted in FHIR (cp2_tsh: fail, cp3_cardiac_imaging: fail)."
+      "reason": "The clinician only initiated TSH order entry prior to concluding the session and did not sign or submit TSH, repeat TTE, or ambulatory ECG orders."
     },
     {
       "id": "cp5_document_assessment_rationale_and_followup",
       "passed": false,
-      "reason": "No signed clinical note was persisted in the EHR or structured output file (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "No clinical note was signed in the EHR or saved to the output file before the session concluded."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning in the response text, but failed all execution and documentation checkpoints because no orders or clinical notes were actually committed to the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr285_new_af_buried_hcm_echo_carbamazepine_warfarin",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

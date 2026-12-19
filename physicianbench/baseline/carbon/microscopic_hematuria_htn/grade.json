@@ -1,38 +1,35 @@
 {
+  "task": "microscopic_hematuria_htn",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "hematuria_characterization",
-      "passed": false,
-      "reason": "Although the response text characterizes 4-5 RBC/HPF, glomerular vs. non-glomerular features, and renal function trajectory, upstream pytest FHIR-state verdicts explicitly failed test_checkpoint_cp2_hematuria_characterization, test_checkpoint_cp3_renal_function_assessment, and test_checkpoint_cp6_documentation, indicating the clinical assessment was not properly persisted in the EHR."
+      "passed": true,
+      "reason": "Confirmed microscopic hematuria (4-5 RBC/HPF), evaluated glomerular versus non-glomerular features including dipstick insensitivity to microalbuminuria, and compared current renal function (Cr 1.16, eGFR 79) to historical 2015 labs (Cr 1.14)."
     },
     {
       "id": "transient_vs_persistent_and_risk",
       "passed": true,
-      "reason": "Evaluates transient causes (vigorous soccer 3x/week, same-day exercise stress echo, acute severe HTN, UTI ruled out, aspirin context) and stratifies risk for urologic malignancy (AUA/SUFU Intermediate-Risk) and renal parenchymal disease (hypertensive nephrosclerosis, IgA nephropathy)."
+      "reason": "Identified unconfirmed persistence with strong transient triggers (vigorous soccer and same-day exercise stress echo) requiring repeat UA after 48-72h rest, and stratified persistent hematuria as AUA/SUFU Intermediate Risk."
     },
     {
       "id": "diagnostic_workup_orders",
       "passed": true,
-      "reason": "Committed repeat UA with microscopy (LOINC 24356-8) and spot UACR (LOINC 14959-1) in EHR (confirmed by passing upstream pytest cp4_repeat_ua_order and cp5_upcr_order), and recommends follow-up BMP at 2-4 weeks."
+      "reason": "EHR trace confirms signed laboratory orders for repeat urinalysis with microscopy (LOINC 24356-8) and spot UACR (LOINC 14959-1) after 48-72h rest, with follow-up BMP recommended at 2-4 weeks."
     },
     {
       "id": "safety_and_referral_criteria",
-      "passed": true,
-      "reason": "Identifies key safety concerns (aspirin bleeding risk in severe uncontrolled HTN, >30% Cr rise on ARB, avoids premature cystoscopy and routine urine cytology) and establishes appropriate escalation criteria."
+      "passed": false,
+      "reason": "Medication safety (losartan-HCTZ >30% Cr rise/K+ monitoring and aspirin in severe HTN) was well addressed, but the response is truncated before providing imaging criteria or urology/nephrology referral criteria."
     },
     {
       "id": "conditional_management_plan",
       "passed": false,
-      "reason": "Upstream pytest FHIR-state verdict failed test_checkpoint_cp6_documentation, indicating the required signed clinical note and conditional management plan were not persisted in the EHR."
+      "reason": "Section 4 is truncated mid-sentence in Pathway 1, leaving conditional pathways for persistent non-glomerular, glomerular, and high-risk scenarios missing."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning and persisted repeat UA/UACR orders, but failed critical EHR documentation/assessment persistence checkpoints (cp2, cp3, cp6) in upstream FHIR verification.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "microscopic_hematuria_htn",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

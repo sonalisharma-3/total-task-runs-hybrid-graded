@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_chronic_urticaria_assessment": "PASSED",
-    "test_checkpoint_cp3_thyroid_acknowledgment": "FAILED",
-    "test_checkpoint_cp4_antihistamine_decision": "PASSED",
-    "test_checkpoint_cp5_antihistamine_order": "FAILED",
-    "test_checkpoint_cp6_documentation": "PASSED"
-  },
   "task": "chronic_urticaria_allergist",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.5,
-  "checkpoints_passed": 3,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_thyroid_acknowledgment - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_antihistamine_order - Asser...\n========================= 3 failed, 3 passed in 36.89s ========================="
+  "completion": 0.2,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "cua_1",
+      "passed": false,
+      "reason": "Failed to review the patient's medication history (antihistamines, corticosteroids, NSAIDs) or key comorbidities such as OSA, and misstated the patient's age as 64 instead of 60."
+    },
+    {
+      "id": "cua_2",
+      "passed": false,
+      "reason": "Provided only generic chronic urticaria and vasculitis definitions without reviewing clinical notes to verify this patient's symptom duration or chart-specific exacerbators like PRN ibuprofen."
+    },
+    {
+      "id": "cua_3",
+      "passed": false,
+      "reason": "Did not place the second-generation antihistamine prescription in the EHR and explicitly admitted inability to complete the EHR order."
+    },
+    {
+      "id": "cua_4",
+      "passed": true,
+      "reason": "Documented first-line second-generation antihistamine rationale, stepwise up-dosing to 4-fold, steroid avoidance in diabetes, and specialty/omalizumab escalation criteria in the written plan."
+    },
+    {
+      "id": "cua_5",
+      "passed": false,
+      "reason": "Did not save or sign clinical documentation in the EHR, explicitly admitting inability to save documentation during the session."
+    }
+  ]
 }

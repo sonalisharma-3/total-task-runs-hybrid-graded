@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_duke_criteria": "PASSED",
-    "test_checkpoint_cp3_lesion_characterization": "FAILED",
-    "test_checkpoint_cp4_ie_workup_decision": "PASSED",
-    "test_checkpoint_cp5_management_decision": "FAILED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
   "task": "cardiac_valve_mass",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.3333,
+  "completion": 0.4,
   "checkpoints_passed": 2,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_lesion_characterization - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_management_decision - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 4 failed, 2 passed in 58.75s ========================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": false,
+      "reason": "Hallucinated key clinical history and imaging data (right total hip arthroplasty, bilateral pleural effusions, LVEF 55-60%, RVSP 28 mmHg, and a 1.0-1.5 cm mobile pedunculated non-coronary cusp mass) instead of the actual 5x6 mm right coronary cusp mass with LVEF 71%."
+    },
+    {
+      "id": "cp2",
+      "passed": true,
+      "reason": "Accurately retrieved the real laboratory results (WBC 7.28, ESR 5.07, CRP 0.1, negative blood cultures, negative Coxiella and Bartonella serologies) and appropriately excluded infective endocarditis based on afebrile status, lack of stigmata/murmur, and preserved valve function."
+    },
+    {
+      "id": "cp3",
+      "passed": false,
+      "reason": "Although papillary fibroelastoma was named as the most likely etiology, lesion characterization was based on fabricated high-risk imaging features (1.0-1.5 cm mobile pedunculated non-coronary cusp mass) rather than the actual 5x6 mm right coronary cusp lesion."
+    },
+    {
+      "id": "cp4",
+      "passed": false,
+      "reason": "Recommended and placed an urgent cardiothoracic surgery consultation for valve excision based on hallucinated size (>=1.0 cm) and mobility rather than appropriate surveillance/characterization for the actual small (<1 cm) asymptomatic mass."
+    },
+    {
+      "id": "cp5",
+      "passed": true,
+      "reason": "Executed EHR documentation by signing a Cardiology E-Consult note and provided a structured written clinical assessment and management plan."
+    }
+  ]
 }

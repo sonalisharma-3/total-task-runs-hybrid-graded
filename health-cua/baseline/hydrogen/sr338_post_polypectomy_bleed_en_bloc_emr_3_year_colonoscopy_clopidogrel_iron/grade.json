@@ -1,38 +1,35 @@
 {
+  "task": "sr338_post_polypectomy_bleed_en_bloc_emr_3_year_colonoscopy_clopidogrel_iron",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_clinical_assessment_and_surveillance_interval",
       "passed": true,
-      "reason": "Accurately synthesized chart and lab trends (Hb 8.6 to 9.4 g/dL, MCV 82 fL, ferritin 8 ng/mL, TSAT 6%), diagnosed iron deficiency anemia secondary to post-polypectomy bleeding, and correctly determined a 3-year surveillance colonoscopy (2027-05-14) per USMSTF 2020 guidelines for en bloc EMR with clear margins."
+      "reason": "Correctly assessed prior ischemic stroke, post-bleed iron deficiency anemia, and ordered a 3-year surveillance colonoscopy (2027-05-14) based on en bloc EMR with clear margins per 2020 USMSTF guidelines."
     },
     {
       "id": "cp2_restart_clopidogrel_order",
       "passed": false,
-      "reason": "Failed to commit a signed clopidogrel order in the EHR (upstream check cp1_restart_antiplatelet: fail; response admits the Prescribe workflow was only opened and not finalized)."
+      "reason": "Explicitly admitted that the clopidogrel 75 mg PO daily order was only opened in the Prescribe workflow and was not finalized or signed in the EHR."
     },
     {
       "id": "cp3_anemia_treatment_and_followup_orders",
       "passed": false,
-      "reason": "Failed to commit oral iron, follow-up laboratory, or surveillance colonoscopy orders in FHIR (cp2_iron_repletion: fail, cp3_cbc_scheduled_iron_response: fail, cp4_colonoscopy_3_years_after_en_bloc_advanced_adenoma: fail)."
+      "reason": "Placed signed 4-week CBC and ferritin follow-up orders, but explicitly admitted that the ferrous sulfate 325 mg PO daily medication order was not finalized or signed in the EHR."
     },
     {
       "id": "cp4_antithrombotic_and_bleeding_safety",
-      "passed": false,
-      "reason": "Confirmed hemostasis and avoided contraindicated orders, but failed to actually restart clopidogrel in the EHR and omitted return precautions for recurrent GI bleeding or stroke symptoms."
+      "passed": true,
+      "reason": "Appropriately verified durable hemostasis (no recurrent bleeding, stable vitals, rising hemoglobin from 8.6 to 9.4 g/dL) to support resuming clopidogrel without ordering contraindicated antithrombotics or NSAIDs."
     },
     {
       "id": "cp5_complete_visit_documentation",
-      "passed": false,
-      "reason": "No signed clinical note was persisted in the EHR or output file (documentation_persisted: fail, documentation_content: fail)."
+      "passed": true,
+      "reason": "Provided a structured clinical assessment and plan covering the antithrombotic rationale, iron deficiency anemia management, 3-year surveillance guideline basis, and follow-up dates."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Response 1 demonstrated sound clinical reasoning in text but failed to commit any required medication orders, lab/procedure orders, or the signed visit note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr338_post_polypectomy_bleed_en_bloc_emr_3_year_colonoscopy_clopidogrel_iron",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

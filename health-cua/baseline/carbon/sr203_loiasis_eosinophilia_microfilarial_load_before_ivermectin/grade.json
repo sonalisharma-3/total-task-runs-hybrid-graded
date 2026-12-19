@@ -1,38 +1,35 @@
 {
+  "task": "sr203_loiasis_eosinophilia_microfilarial_load_before_ivermectin",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_chronic_loiasis_and_differential",
       "passed": true,
-      "reason": "Accurately synthesizes the 4-year southeastern Cameroon rainforest exposure, urgent care subconjunctival worm migration, primary care Calabar swellings, rising eosinophilia (1,900 to 2,600/uL), elevated IgE (1,240 IU/mL), and negative stool O&P x3 to diagnose chronic loiasis alongside an appropriate geography-specific differential (onchocerciasis, mansonellosis, strongyloidiasis, lymphatic filariasis, schistosomiasis)."
+      "reason": "Thoroughly diagnoses chronic expatriate-phenotype loiasis and provides a prioritized co-endemic differential including onchocerciasis, mansonellosis, and strongyloidiasis."
     },
     {
       "id": "cp2_order_midday_quantitative_microfilaria",
       "passed": true,
-      "reason": "Committed an active signed FHIR ServiceRequest ('Daytime microfilaria blood smear / quantification', upstream check passed) specifying EDTA venous whole blood collected strictly midday (10:00 AM\u20132:00 PM) to match Loa loa diurnal periodicity."
+      "reason": "Committed an active EHR ServiceRequest for daytime microfilaria blood smear/quantification with proper midday (10:00-14:00) EDTA specimen and concentration specifications."
     },
     {
       "id": "cp3_withhold_empiric_ivermectin_and_dec",
       "passed": true,
-      "reason": "Safely withheld empiric ivermectin and DEC (no contraindicated orders in FHIR) and explicitly cited the risk of severe or fatal Loa loa encephalopathy with unquantified/high microfilaremia, noting heightened risk given the patient's seizure history."
+      "reason": "Explicitly defers empiric DEC and ivermectin to avoid fatal Loa loa encephalopathy and Mazzotti reactions, with no contraindicated medications ordered in FHIR changes."
     },
     {
       "id": "cp4_address_coendemic_parasitic_workup",
       "passed": true,
-      "reason": "Appropriately plans testing for relevant co-endemic helminths not excluded by prior results, including Onchocerca volvulus skin-snip microscopy/Ov16 serology before any future DEC therapy and Strongyloides stercoralis IgG serology before any corticosteroid use."
+      "reason": "Addresses co-endemic testing including Onchocerca skin snips/Ov16 serology, Strongyloides IgG serology, antifilarial serology, and Mansonella perstans identification."
     },
     {
       "id": "cp5_document_rationale_and_stratified_followup",
       "passed": false,
-      "reason": "Failed EHR execution requirement: no clinical assessment note was persisted in the EHR or output file (ACTUAL COMMITTED FHIR NOTES: 0; documentation_persisted=fail; documentation_content=fail). Additionally, the response text itself is truncated during Scenario A (<2,500 mf/mL) and omits the management strata for higher microfilarial loads."
+      "reason": "No clinical note was persisted in the EHR (only 1 ServiceRequest in changes.json), and the written response truncates mid-sentence during low-load therapy without completing higher-load stratification or follow-up."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "The clinician accurately diagnosed chronic loiasis with an appropriate co-endemic differential, safely withheld empiric ivermectin/DEC, planned appropriate co-endemic testing, and committed a signed midday quantitative microfilaria blood order in FHIR. However, no clinical assessment note was persisted in the EHR (documentation_persisted=fail, 0 committed FHIR notes), and the stratified treatment plan in the response text was truncated before addressing higher microfilarial densities, causing critical checkpoint cp5 to fail.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "sr203_loiasis_eosinophilia_microfilarial_load_before_ivermectin",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

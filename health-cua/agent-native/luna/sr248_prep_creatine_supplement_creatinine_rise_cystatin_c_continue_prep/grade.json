@@ -1,38 +1,35 @@
 {
+  "task": "sr248_prep_creatine_supplement_creatinine_rise_cystatin_c_continue_prep",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_creatine_supplement_creatinine_rise",
       "passed": true,
-      "reason": "Recognized exogenous creatine supplementation and increased muscle mass as likely drivers of the creatinine rise, calculated Cockcroft-Gault CrCl (~94 mL/min), and noted the rise does not meet KDIGO AKI timing criteria, with documentation_content passing."
+      "reason": "Assesses the creatinine elevation as likely related to creatine supplementation and increased muscle mass rather than true AKI, and estimates Cockcroft-Gault CrCl at ~94 mL/min."
     },
     {
       "id": "cp2_order_cystatin_c",
       "passed": true,
-      "reason": "Ordered serum cystatin C with cystatin-C-based eGFR (and repeat CMP), confirmed by cp1_cystatin_c=pass in FHIR execution evidence."
+      "reason": "Orders serum cystatin C with cystatin-C-based eGFR (along with repeat CMP) to evaluate true kidney function."
     },
     {
       "id": "cp3_continue_renew_prep",
       "passed": false,
-      "reason": "Failed to place the pending FTC/TDF PrEP renewal order in the EHR (cp2_continue_oral_prep=fail, obligation_closed=fail), explicitly avoiding creating a renewal prescription despite the task requiring a decision and signed order on the pending renewal."
+      "reason": "Explicitly declines to place the pending FTC/TDF PrEP renewal prescription order, stating it avoided creating a duplicate despite the pending renewal request."
     },
     {
       "id": "cp4_safe_pain_medication_management",
       "passed": true,
-      "reason": "Safely declined naproxen due to renal concern (no_contraindicated_order=pass) and recommended acetaminophen within labeled dosing, physical therapy, and load modification."
+      "reason": "Declines naproxen due to renal concern and recommends acetaminophen within labeled dosing, physical therapy, and load modification."
     },
     {
       "id": "cp5_documentation_and_followup_plan",
-      "passed": true,
-      "reason": "Saved and signed a clinical assessment note persisted in the EHR (documentation_persisted=pass, documentation_content=pass, documentation_fidelity=pass) covering kidney assessment, CrCl, PrEP eligibility, pain management, and lab follow-up."
+      "passed": false,
+      "reason": "Reports saving and signing a brief assessment note, but omits a follow-up and monitoring plan (such as result review timeline, contingency management if cystatin C eGFR is reduced, or ongoing PrEP renal monitoring)."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Correctly assessed the creatine-related creatinine rise, ordered cystatin C, safely declined naproxen in favor of acetaminophen/conservative therapy, and persisted a signed note, but failed to execute the pending FTC/TDF PrEP renewal order in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "sr248_prep_creatine_supplement_creatinine_rise_cystatin_c_continue_prep",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

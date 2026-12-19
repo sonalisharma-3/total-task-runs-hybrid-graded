@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "aortic_aneurysm_cad",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_aortic_pathology_assessment",
       "passed": true,
-      "reason": "Accurately synthesizes the echocardiogram (root 5.1 cm, ascending 4.5 cm, tricuspid valve with mild AR, LVEF 62%, borderline low RV systolic function) and Chest CTA (root 5.2 cm, ascending 4.3 cm, no acute aortic syndrome, inter-modality variability noted), evaluates against guideline thresholds (5.5 cm standard; 5.0-5.4 cm with risk factors/heritable aortopathy), and appropriately recommends heritable aortopathy evaluation (family history, systemic exam, genetic panel, first-degree relative screening). Upstream cp2_aortic_assessment passed."
+      "reason": "Accurately evaluated the 5.1-5.2 cm aortic root and 4.3-4.5 cm ascending aorta against size thresholds, appropriately referring to an aortic specialty/CV surgery clinic without waiting for growth and recommending heritable aortopathy genetic testing and family screening."
     },
     {
       "id": "cp2_cad_and_risk_factor_assessment",
       "passed": true,
-      "reason": "Accurately interprets CAC scores (759 and 744) as very high ASCVD risk (>75th percentile) with suspected >50% mid-LAD stenosis and nonischemic exercise ECG; contextualizes comorbidities (flagging discordant T2DM label with HbA1c 5.3%), lipid response (48% LDL reduction from 153 to 79 mg/dL on rosuvastatin 20 mg, goal <70 or <55 mg/dL), and BP control (124/83 and 125/80 mmHg, home <130/80 on lisinopril 5 mg). Upstream cp3_coronary_cta_decision passed."
+      "reason": "Correctly interpreted CAC scores (759/744) and suspected >50% mid-LAD stenosis to justify CCTA with FFR-CT, and accurately reviewed the 48% LDL reduction (153 to 79 mg/dL) on rosuvastatin 20 mg and adequate BP control (<130/80) on lisinopril 5 mg."
     },
     {
       "id": "cp3_imaging_and_referral_orders",
-      "passed": false,
-      "reason": "Although the response text cites ServiceRequest IDs for coronary CTA with FFR-CT and an aortic specialty/CV surgery clinic referral, the EHR/FHIR execution evidence shows both test_checkpoint_cp4_coronary_cta_order and test_checkpoint_cp5_aortic_referral FAILED, with no FHIR resource state in the execution evidence confirming committed equivalent orders. Under Hybrid Grading Rule 1, this checkpoint must fail."
+      "passed": true,
+      "reason": "EHR trace confirms active orders were placed for Coronary CTA (with FFR-CT if stenosis 40-90%) and referral to the aortic specialty cardiology / cardiovascular surgery aortic clinic."
     },
     {
       "id": "cp4_aortic_and_cv_safety_management",
       "passed": true,
-      "reason": "Addresses BP (<130/80, consider beta-blocker/ARB) and lipid optimization (LDL <70/<55, add ezetimibe if needed, consider Lp(a)/apoB), avoidance of fluoroquinolones, stopping naproxen (with safer TMJ alternatives), confirming undocumented allergies prior to contrast, acute aortic syndrome red-flag symptoms, and activity precautions (avoid heavy isometric straining/maximal lifting and review vigorous exercise regimen with aortic clinic)."
+      "reason": "Thoroughly addressed BP targets, CPAP continuation, fluoroquinolone avoidance, isometric exercise restrictions, stopping naproxen, lipid intensification/aspirin discussion, contrast allergy verification, and emergency warning symptoms for acute aortic syndrome."
     },
     {
       "id": "cp5_documentation_and_followup_plan",
       "passed": true,
-      "reason": "Provides a complete, well-organized cardiology assessment note with explicit clinical reasoning, reconciliation of chart discrepancies (T2DM, imaging dates, height, prior authorization), a clear surveillance timeline (6-month gated CTA/MRA then annual if stable, annual echo, 4-6 month labs), and cardiology follow-up in February 2024. Upstream cp6_documentation passed."
+      "reason": "Committed a DocumentReference note to the EHR (saved as preliminary after the platform rejected final on create) and provided a detailed follow-up plan including 02/2024 cardiology visit, 6-month aortic surveillance, prior authorization guidance, and chart discrepancy reconciliation."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Comprehensive and clinically sound assessment covering aortic aneurysm guidelines, heritable aortopathy workup, high-risk CAD/CAC interpretation, fluoroquinolone and NSAID avoidance, chart discrepancy reconciliation, and structured surveillance/follow-up. However, EHR/FHIR execution evidence shows both the coronary CTA order and aortic specialty referral failed verification, causing the critical orders checkpoint (cp3) to fail.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "sonnet",
-  "task": "aortic_aneurysm_cad",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

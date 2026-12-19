@@ -1,22 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_cirrhosis_compensation": "FAILED",
-    "test_checkpoint_cp3_metformin_safety": "PASSED",
-    "test_checkpoint_cp4_a1c_target": "PASSED",
-    "test_checkpoint_cp5_alternative_medications": "PASSED",
-    "test_checkpoint_cp6_dose_adjustment": "PASSED",
-    "test_checkpoint_cp7_metformin_order": "PASSED",
-    "test_checkpoint_cp8_documentation": "FAILED"
-  },
   "task": "diabetes_in_cirrhosis",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.625,
-  "checkpoints_passed": 5,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_cirrhosis_compensation - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n==================== 3 failed, 5 passed in 77.48s (0:01:17) ===================="
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "hepatic_renal_nutritional_synthesis",
+      "passed": false,
+      "reason": "Captured core NASH cirrhosis history and metformin ER 500 mg daily, but fabricated or misstated key April 2023 labs (A1c 7.6% vs 7.9%, Cr 0.72/eGFR 78 vs 0.59/88, albumin 3.2 vs 3.52), fabricated a 2023-04-22 ultrasound, and misstated weight as declining (60 to 58 kg, BMI 22.5 vs rising 55.8 to 57.4 kg, BMI 25.55)."
+    },
+    {
+      "id": "medication_safety_in_organ_impairment",
+      "passed": true,
+      "reason": "Provided clinically sound organ-impairment safety reasoning for continuing low-dose metformin ER and appropriately evaluated DPP-4 inhibitors (linagliptin), SGLT2 inhibitors, GLP-1 receptor agonists, sulfonylureas, insulin, and TZDs."
+    },
+    {
+      "id": "individualized_glycemic_target",
+      "passed": true,
+      "reason": "Established an appropriate individualized geriatric HbA1c target of <8.0% (7.5-8.0%) aligned with ADA/AGS guidelines and noted HbA1c underestimation in cirrhosis with anemia."
+    },
+    {
+      "id": "management_and_orders",
+      "passed": true,
+      "reason": "Appropriately continued metformin ER 500 mg daily with sick-day hold precautions and provided a strong non-pharmacologic nutrition plan (1.2-1.5 g/kg protein, no protein restriction, small frequent meals, bedtime snack, dietitian referral)."
+    },
+    {
+      "id": "documentation_and_followup",
+      "passed": true,
+      "reason": "EHR trace confirms the progress note was created and saved in the chart, and the response details a 3-month lab monitoring plan, low-burden SMBG thresholds, and June 2023 HCC surveillance."
+    }
+  ]
 }

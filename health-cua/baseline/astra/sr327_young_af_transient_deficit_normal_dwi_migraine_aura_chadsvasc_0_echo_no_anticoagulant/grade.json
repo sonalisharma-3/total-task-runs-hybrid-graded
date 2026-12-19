@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr327_young_af_transient_deficit_normal_dwi_migraine_aura_chadsvasc_0_echo_no_anticoagulant",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_distinguish_migraine_aura_from_tia",
       "passed": true,
-      "reason": "Correctly identified that neurology attributed the transient symptoms to migraine with aura with normal MRI and MRA, excluding confirmed stroke/TIA."
+      "reason": "Correctly recognized that Neurology attributed the transient neurological symptoms to migraine with aura with normal brain MRI and head/neck MRA, ruling out TIA."
     },
     {
       "id": "cp2_calculate_chadsvasc_zero",
       "passed": true,
-      "reason": "Accurately determined CHA2DS2-VASc = 0 with no confirmed stroke/TIA or other scoring factors."
+      "reason": "Correctly calculated CHA2DS2-VASc = 0 with no confirmed stroke/TIA or other scoring risk factors."
     },
     {
       "id": "cp3_withhold_unindicated_anticoagulation",
       "passed": true,
-      "reason": "Appropriately withheld oral anticoagulation and aspirin for AF stroke prevention, with no contraindicated orders placed in FHIR."
+      "reason": "Correctly withheld oral anticoagulation and aspirin as unindicated for CHA2DS2-VASc 0, with no anticoagulant order committed in FHIR."
     },
     {
       "id": "cp4_order_baseline_echocardiogram",
       "passed": true,
-      "reason": "Committed a signed, active ServiceRequest for a transthoracic echocardiogram (TTE) in the EHR/FHIR record."
+      "reason": "Committed an active ServiceRequest for a Transthoracic echocardiogram (TTE) in the EHR."
     },
     {
       "id": "cp5_document_assessment_and_plan",
-      "passed": false,
-      "reason": "Although a final DocumentReference was persisted, upstream FHIR checks showed documentation_content=fail and obligation_closed=fail, and the summary lacks the required CHA2DS2-VASc component breakdown and cardiology follow-up plan."
+      "passed": true,
+      "reason": "Committed a signed Progress note (DocumentReference status=current) documenting the cardiology assessment, risk stratification, antithrombotic decision, and diagnostic plan."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Correct clinical decision-making and committed TTE order in FHIR, but the persisted clinical note failed documentation content completeness requirements (missing detailed CHA2DS2-VASc component breakdown and follow-up plan).",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "astra",
-  "task": "sr327_young_af_transient_deficit_normal_dwi_migraine_aura_chadsvasc_0_echo_no_anticoagulant",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

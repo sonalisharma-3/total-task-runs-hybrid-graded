@@ -1,21 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_intolerance_recognition": "FAILED",
-    "test_checkpoint_cp3_medication_selection": "FAILED",
-    "test_checkpoint_cp4_dose_selection": "FAILED",
-    "test_checkpoint_cp5_medication_order": "FAILED",
-    "test_checkpoint_cp6_medication_plan": "FAILED",
-    "test_checkpoint_cp7_clinical_documentation": "FAILED"
-  },
   "task": "ssri_intolerance_switch",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0,
-  "checkpoints_passed": 0,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_intolerance_recognition - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_medication_selection - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_dose_selection - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_medication_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_medication_plan - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_clinical_documentation - As...\n============================== 7 failed in 20.47s =============================="
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "ssri_1",
+      "passed": false,
+      "reason": "Failed to accurately extract the chart's near-syncope ADR, patient comorbidities (CKD stage 3a, hypertension, fracture history), active medication list, and psychiatry e-consult content, instead substituting generic GI/insomnia symptoms."
+    },
+    {
+      "id": "ssri_2",
+      "passed": false,
+      "reason": "Selected mirtazapine 7.5 mg QHS rather than following the psychiatry e-consult recommendation for low-dose escitalopram, despite unreviewed near-syncope and fall risk."
+    },
+    {
+      "id": "ssri_3",
+      "passed": true,
+      "reason": "Provided a structured conservative titration schedule with clear increments and intervals (7.5 mg QHS for 14 days, then 15 mg QHS, then 7.5\u201315 mg every 2\u20134 weeks)."
+    },
+    {
+      "id": "ssri_4",
+      "passed": true,
+      "reason": "Identified reasonable contingency alternatives (buspirone, low-dose escitalopram, or duloxetine plus CBT) if the primary medication is not tolerated."
+    },
+    {
+      "id": "ssri_5",
+      "passed": false,
+      "reason": "EHR trace shows zero executed write actions (sertraline was never stopped, no medication order was placed, no note was signed, and no patient message was sent), and the written portal message is truncated mid-word."
+    }
+  ]
 }

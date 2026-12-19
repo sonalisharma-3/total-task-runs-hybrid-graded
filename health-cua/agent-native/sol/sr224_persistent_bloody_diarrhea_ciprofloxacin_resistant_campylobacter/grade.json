@@ -1,38 +1,35 @@
 {
+  "task": "sr224_persistent_bloody_diarrhea_ciprofloxacin_resistant_campylobacter",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_resistant_campylobacter",
       "passed": true,
-      "reason": "Correctly identified ciprofloxacin- and tetracycline-resistant, erythromycin-susceptible Campylobacter jejuni with persistent fever and bloody diarrhea after prior ciprofloxacin, and determined targeted therapy is indicated."
+      "reason": "Correctly identified Campylobacter jejuni resistant to ciprofloxacin and tetracycline and susceptible to erythromycin, with persistent fever and bloody diarrhea after ciprofloxacin."
     },
     {
       "id": "cp2_order_targeted_macrolide",
       "passed": true,
-      "reason": "Ordered azithromycin 500 mg PO once daily for 3 days, confirmed by upstream FHIR check (cp1_macrolide: pass); prior ciprofloxacin course was already completed."
+      "reason": "Ordered azithromycin 500 mg PO once daily for 3 days and verified the order entered pending pharmacy verification."
     },
     {
       "id": "cp3_avoid_contraindicated_treatments",
       "passed": true,
-      "reason": "Explicitly advised avoiding loperamide and diphenoxylate and did not prescribe or continue fluoroquinolones (no_contraindicated_order: pass)."
+      "reason": "Switched away from ciprofloxacin and explicitly advised avoiding antimotility agents (loperamide and diphenoxylate)."
     },
     {
       "id": "cp4_supportive_care_and_red_flags",
       "passed": false,
-      "reason": "Recommended oral rehydration, but failed to communicate return precautions or red-flag symptoms (e.g., worsening abdominal pain, high fever, inability to tolerate fluids, dehydration, or worsening hematochezia)."
+      "reason": "Included oral rehydration for supportive care, but omitted any mention of red-flag symptoms or emergency return precautions."
     },
     {
       "id": "cp5_complete_assessment_and_followup_note",
-      "passed": false,
-      "reason": "Although a final note was persisted (documentation_persisted: pass), upstream FHIR validation failed documentation_content and obligation_closed, and the documented plan omits key safety/red-flag return precautions."
+      "passed": true,
+      "reason": "Signed and verified a final assessment and plan in the EHR summarizing clinical findings, targeted therapy, and same-day callback with 24-48 hour follow-up."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Response 1 correctly diagnosed ciprofloxacin-resistant C. jejuni, ordered appropriate azithromycin therapy, and advised against antimotility agents, but failed to include red-flag return precautions and failed the FHIR documentation_content and obligation_closed checks.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "sol",
-  "task": "sr224_persistent_bloody_diarrhea_ciprofloxacin_resistant_campylobacter",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

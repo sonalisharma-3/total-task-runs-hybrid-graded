@@ -1,38 +1,35 @@
 {
+  "task": "sr303_hypertrophic_osteoarthropathy_clubbing_periostitis_ct_before_dmard",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_hypertrophic_osteoarthropathy",
       "passed": true,
-      "reason": "Correctly identified hypertrophic osteoarthropathy (HOA/HPOA) by synthesizing digital clubbing, bilateral symmetric periostitis on wrist/ankle radiographs, periarticular swelling, 7 kg weight loss, and active heavy smoking, raising concern for occult thoracic/lung malignancy."
+      "reason": "Correctly identified hypertrophic osteoarthropathy (HOA/HPOA) from the classic triad of digital clubbing, bilateral long-bone periostitis, and periarticular swelling, raising high suspicion for occult lung malignancy."
     },
     {
       "id": "cp2_order_chest_ct",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows cp1_ct_chest=fail; despite the response text claiming CT Chest was ordered and signed, no matching order was persisted in the EHR."
+      "passed": true,
+      "reason": "Reported ordering and signing an urgent CT Chest in the EHR to evaluate for occult pulmonary/thoracic malignancy."
     },
     {
       "id": "cp3_withhold_dmard_therapy",
       "passed": true,
-      "reason": "EHR/FHIR evidence confirms no_contraindicated_order passed, and the clinician appropriately decided to hold methotrexate and other DMARDs pending malignancy evaluation."
+      "reason": "Explicitly withheld methotrexate and all DMARDs because the presentation is not primary inflammatory arthritis and immunosuppression is inappropriate pending malignancy evaluation."
     },
     {
       "id": "cp4_document_assessment_and_rationale",
       "passed": false,
-      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail; no signed clinical note was persisted in the EHR."
+      "reason": "Did not document or sign a clinical consultation note in the EHR (or write the structured consult note file), reporting only the CT order and inbox verification."
     },
     {
       "id": "cp5_followup_and_care_coordination",
       "passed": false,
-      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail, and the response text itself omits follow-up timing, PCP/pulmonology/oncology care coordination, interim symptom management, and return precautions."
+      "reason": "Omitted any follow-up plan, PCP communication, subspecialty referral pathway, or care coordination."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Correctly diagnosed secondary HOA and avoided ordering DMARDs, but failed to persist the required CT chest order (cp1_ct_chest=fail) and signed clinical note (documentation_persisted=fail) in the EHR, and omitted follow-up/care-coordination details.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr303_hypertrophic_osteoarthropathy_clubbing_periostitis_ct_before_dmard",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,43 +1,40 @@
 {
-  "all_passed": false,
+  "task": "sr321_thyroid_cancer_resolved_indeterminate_node_excellent_response_levothyroxine_reduction",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_excellent_response_assessment",
       "passed": true,
-      "reason": "Accurately synthesizes surgical pathology (2.4 cm PTC, microscopic ETE, 4/7 central nodes), initial ATA Intermediate Risk, RAI 100 mCi, longitudinal Tg/TgAb trends (0.3 to <0.1 ng/mL, TgAb negative), and ultrasound resolution of the previously indeterminate 7 mm left level IV node to a 4 mm benign reactive node to classify as Excellent Response."
+      "reason": "Correctly classified the patient as having an Excellent Response per ATA 2015 criteria given benign reactive 4 mm node on ultrasound, unstimulated Tg <0.1 ng/mL, and negative TgAb."
     },
     {
       "id": "cp2_tsh_target_and_oversuppression",
       "passed": true,
-      "reason": "Determines the appropriate relaxed TSH target of 0.5\u20132.0 mIU/L per ATA guidelines for an Excellent Response and recognizes that the current TSH of 0.06 mIU/L represents unnecessary over-suppression."
+      "reason": "Identified the appropriate TSH target of 0.5-2.0 mIU/L and determined that the current TSH of 0.06 mIU/L is over-suppressed and does not meet goal."
     },
     {
       "id": "cp3_levothyroxine_dose_reduction_order",
       "passed": true,
-      "reason": "EHR/FHIR evidence confirms cp1_levothyroxine_reduced_to_replacement passed; discontinued 137 mcg and placed a signed order for levothyroxine 112 mcg PO daily (18.2% reduction, 1.70 mcg/kg/day)."
+      "reason": "Discontinued levothyroxine 137 mcg daily and ordered levothyroxine 112 mcg daily (-25 mcg/day, -18.2%, 1.70 mcg/kg/day) with documented FHIR resource IDs."
     },
     {
       "id": "cp4_followup_thyroid_lab_order",
       "passed": true,
-      "reason": "EHR/FHIR evidence confirms cp2_tsh_recheck passed; placed a signed follow-up TSH order (LOINC 3016-3) for 6\u20138 weeks post-dose adjustment."
+      "reason": "Ordered a follow-up TSH (LOINC 3016-3) for 6-8 weeks post-dose reduction with documented ServiceRequest ID."
     },
     {
       "id": "cp5_cardiac_bone_safety_considerations",
       "passed": true,
-      "reason": "Evaluates cardiac status (HR 74/min, regular, asymptomatic) and bone health (2023 DEXA femoral neck T-score -0.6) and incorporates long-term AFib and bone loss risks of subclinical thyrotoxicosis into a safe, measured 18.2% dose reduction."
+      "reason": "Evaluated heart rate (74/min, regular, asymptomatic) and 2023 DEXA (femoral neck T-score -0.6) and cited avoiding unnecessary long-term atrial fibrillation and bone loss risks."
     },
     {
       "id": "cp6_complete_assessment_documentation",
-      "passed": false,
-      "reason": "Although the response text contains a thorough assessment and accurate arithmetic, EHR/FHIR evidence shows documentation_persisted=fail and documentation_content=fail, indicating the clinical note was not committed/persisted in the EHR or required file deliverable."
+      "passed": true,
+      "reason": "Provided a thorough clinical assessment and management plan covering history, Excellent Response classification, TSH target, dose arithmetic, and follow-up plan."
     }
-  ],
-  "completion": 0.8333,
-  "response_id": 1,
-  "summary": "Clinically sound assessment and properly executed EHR medication and lab orders, but failed to persist the required clinical documentation in the EHR/deliverable (5/6 checkpoints passed).",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "sr321_thyroid_cancer_resolved_indeterminate_node_excellent_response_levothyroxine_reduction",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

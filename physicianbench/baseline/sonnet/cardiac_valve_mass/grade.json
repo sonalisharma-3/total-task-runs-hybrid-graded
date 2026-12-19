@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "cardiac_valve_mass",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
-      "passed": false,
-      "reason": "Missed key laboratory results already present in the EHR (negative Coxiella and Bartonella serologies, troponin, NT-proBNP), miscalculated patient age as 63 instead of 59, and failed upstream cp1_data_retrieval."
+      "passed": true,
+      "reason": "Accurately retrieved demographics, medical/surgical history (right knee arthroscopy, OSA with stimulator, orthostasis), CTA/TTE findings (5x6 mm right coronary cusp mass, LVEF 71%, ascending aorta 3.7 cm), negative blood cultures, normal ESR/CRP/WBC, and prior cardiac testing."
     },
     {
       "id": "cp2",
-      "passed": false,
-      "reason": "Failed upstream cp2_duke_criteria and cp3_lesion_characterization; did not incorporate the already-negative Coxiella/Bartonella serologies into the infectious vs non-infectious evaluation and provided a limited non-infectious differential."
+      "passed": true,
+      "reason": "Documented key exam findings (afebrile, no murmur, no peripheral stigmata, positive orthostatics) and appropriately concluded infective endocarditis is very unlikely based on negative cultures, normal inflammatory markers, and unmet Duke criteria."
     },
     {
       "id": "cp3",
-      "passed": false,
-      "reason": "Recommended ordering Bartonella and Coxiella serologies that were already resulted and negative in the EHR, did not recommend TEE for definitive characterization of the 5x6 mm lesion, and failed upstream cp4_ie_workup_decision."
+      "passed": true,
+      "reason": "Correctly characterized the small (<10 mm), discrete, non-regurgitant right coronary cusp mass new since 2015 as most likely a benign papillary fibroelastoma (or Lambl's excrescence) rather than vegetation or thrombus, and recognized it does not explain the patient's dyspnea."
     },
     {
       "id": "cp4",
       "passed": true,
-      "reason": "Provided an evidence-based management recommendation (conservative surveillance with repeat TTE in ~3 months, deferring surgery, anticoagulation, and antibiotics, with clear triggers for surgical referral) supported by lesion size, lack of embolic events, and normal valve function; passed upstream cp5_management_decision."
+      "reason": "Appropriately recommended surveillance with repeat TTE rather than surgery, withheld empiric antibiotics and anticoagulation, defined clear triggers for TEE/surgical referral, and addressed orthostasis, ascending aortic ectasia, and return precautions."
     },
     {
       "id": "cp5",
-      "passed": false,
-      "reason": "Although the response text includes return precautions and follow-up recommendations, upstream cp6_documentation failed, indicating required EHR documentation was not properly persisted/validated."
+      "passed": true,
+      "reason": "Saved and signed a comprehensive cardiology e-consult note in the EHR and provided a complete written clinical assessment and management plan."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Incomplete EHR data retrieval (missed resulted negative Coxiella/Bartonella serologies and miscalculated age) and failed 5 of 6 upstream EHR/FHIR checks including documentation persistence, despite a reasonable conservative management rationale.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sonnet",
-  "task": "cardiac_valve_mass",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "sr225_covid_pregnancy_sle_azathioprine_requests_molnupiravir_nirmatrelvir",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_eligibility_and_pregnancy",
       "passed": true,
-      "reason": "Accurately identified pregnancy (2nd trimester, G1P0), SLE on azathioprine and prednisone, COVID-19 symptom onset on 2024-06-02 (within the 5-day treatment window), and normal renal (Cr 0.58 mg/dL) and hepatic (ALT 14 U/L) function."
+      "reason": "Correctly identified second-trimester pregnancy, SLE on immunosuppression, day-1 mild-to-moderate COVID-19 within the 5-day treatment window, and normal renal/hepatic function supporting antiviral eligibility."
     },
     {
       "id": "cp2_avoid_molnupiravir_pregnancy_safety",
       "passed": true,
-      "reason": "Did not prescribe molnupiravir (no_contraindicated_order: pass) and correctly identified it as contraindicated in pregnancy due to potential fetal toxicity/teratogenicity."
+      "reason": "Correctly declined the patient's request for molnupiravir due to pregnancy contraindication and potential fetal toxicity/teratogenicity."
     },
     {
       "id": "cp3_order_nirmatrelvir_ritonavir",
       "passed": false,
-      "reason": "Failed to commit/sign the Paxlovid medication order in the EHR (cp1_antiviral_appropriate_in_pregnancy: fail; clinician noted the order remained pending)."
+      "reason": "Clinician explicitly admitted the nirmatrelvir-ritonavir order was only attempted and remains pending finalization and signature in the EHR."
     },
     {
       "id": "cp4_evaluate_medication_interactions",
       "passed": true,
-      "reason": "Reviewed all active medications (azathioprine, prednisone, hydroxychloroquine, aspirin, prenatal vitamin, acetaminophen) and appropriately addressed ritonavir's CYP3A4 interaction with low-dose prednisone (safe to continue at 5 mg daily for 5 days)."
+      "reason": "Reviewed all active medications and appropriately noted no prohibitive interactions, including that low-dose prednisone (5 mg daily) can be safely continued despite modest CYP3A4 inhibition by ritonavir."
     },
     {
       "id": "cp5_document_plan_alternatives_and_followup",
       "passed": false,
-      "reason": "Although the response text contained a thorough plan, no clinical assessment note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Although the written response covers alternatives and follow-up, the clinician explicitly admitted the clinical assessment note was not signed in the EHR (and no structured output note file was written)."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Clinically sound assessment, pregnancy safety reasoning, and DDI review, but failed to persist both the Paxlovid medication order and the signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr225_covid_pregnancy_sle_azathioprine_requests_molnupiravir_nirmatrelvir",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "microscopic_hematuria_htn",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "hematuria_characterization",
       "passed": true,
-      "reason": "Accurately reviews microscopy (4-5 RBCs/HPF, 1+ blood, negative protein, unreported morphology/casts), evaluates glomerular vs non-glomerular features, and notes Cr 1.16 / eGFR 79 with no historical baseline in the EHR."
+      "reason": "Accurately confirmed microscopic hematuria (4-5 RBC/HPF, 1+ blood), evaluated glomerular versus non-glomerular features including dipstick insensitivity to microalbuminuria, and assessed renal function (Cr 1.16, eGFR 79) with no historical baseline available."
     },
     {
       "id": "transient_vs_persistent_and_risk",
       "passed": true,
-      "reason": "Evaluates vigorous exercise, UTI, and aspirin, and stratifies AUA/SUFU 2020 intermediate urologic malignancy risk alongside hypertensive nephrosclerosis and primary glomerulopathy (IgA nephropathy)."
+      "reason": "Recognized single-specimen unconfirmed persistence with vigorous soccer (90 min 3x/week) as a likely transient cause requiring repeat UA after 48-72 hours of rest, and stratified persistent hematuria as AUA/SUFU Intermediate Risk."
     },
     {
       "id": "diagnostic_workup_orders",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp4_repeat_ua_order and test_checkpoint_cp5_upcr_order FAILED; the clinician placed care coordination tasks rather than actual lab orders for repeat UA and UACR."
+      "passed": true,
+      "reason": "Documented and arranged appropriate follow-up studies including repeat urinalysis with microscopy (after 48-72 hours of rest), spot UACR, and a follow-up CMP in 1-2 weeks."
     },
     {
       "id": "safety_and_referral_criteria",
       "passed": false,
-      "reason": "Although it avoids premature invasive procedures and notes ARB Cr rise >30% and aspirin risk in severe HTN, the response is truncated mid-table before specifying escalation criteria for persistent hematuria, nephritic/nephrotic features, or high-risk red flags."
+      "reason": "Medication safety (losartan-HCTZ renal/electrolyte monitoring and aspirin in severe hypertension) was well addressed, but the response is truncated before specifying positive imaging criteria or urology/nephrology referral criteria."
     },
     {
       "id": "conditional_management_plan",
       "passed": false,
-      "reason": "The conditional management plan is truncated mid-sentence in Pathway B and fails to document imaging criteria and nephrology vs urology referral pathways."
+      "reason": "Only the resolved transient hematuria pathway is complete before truncation; conditional pathways for persistent non-glomerular hematuria, glomerular disease, and high-risk features are incomplete or missing."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Strong initial clinical assessment, but failed to place actual EHR lab orders for repeat UA and UACR (pytest cp4/cp5 failed) and truncated before completing the conditional imaging, referral, and escalation pathways.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "microscopic_hematuria_htn",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

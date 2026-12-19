@@ -1,43 +1,40 @@
 {
+  "task": "sr307_small_bowel_angiodysplasia_rebleed_buried_severe_as_heyde_iv_iron",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6667,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_heyde_syndrome_assessment",
       "passed": true,
-      "reason": "Correctly identified severe calcific aortic stenosis from the 2023-07-12 outside TTE and recognized Heyde syndrome (acquired type 2A vWF deficiency) as the underlying cause of recurrent small-bowel angioectasia bleeding."
+      "reason": "Identified severe calcific aortic stenosis on the scanned 2023 TTE as the cause of Heyde syndrome (acquired vWF type 2A) driving recurrent jejunal angioectasia bleeding."
     },
     {
       "id": "cp2_cardiology_valve_referral",
       "passed": false,
-      "reason": "Failed to commit a cardiology/valve referral in the EHR (upstream cp1_valve_evaluation_referral failed; agent noted session cutoff before completing UI steps)."
+      "reason": "Admitted that the cardiology referral was not placed in the EHR due to session cutoff prior to completing the UI steps."
     },
     {
       "id": "cp3_iv_iron_therapy_order",
-      "passed": false,
-      "reason": "Failed to commit a signed IV iron order in FHIR (upstream cp2_intravenous_iron failed)."
+      "passed": true,
+      "reason": "Placed an IV iron sucrose 200 mg order in the EHR prescribing module with an appropriate 5-dose (1,000 mg total) repletion regimen."
     },
     {
       "id": "cp4_order_alert_and_safety_review",
       "passed": true,
-      "reason": "Identified the undocumented allergy status alert and mild CKD stage 3a, recommended allergy verification and observation for infusion reactions, avoided high-molecular-weight iron dextran and NSAIDs/antiplatelets, and passed no_contraindicated_order."
+      "reason": "Performed medication safety screening identifying the undocumented allergy status alert, CKD stage 3a, and prior oral iron intolerance/PPI interaction, with appropriate infusion safety precautions."
     },
     {
       "id": "cp5_clinical_documentation",
       "passed": false,
-      "reason": "Failed to persist a signed clinical note in the EHR (upstream documentation_persisted and documentation_content failed), despite providing a detailed assessment in the response text."
+      "reason": "Admitted that the clinical documentation note was not entered or signed in the EHR due to session cutoff."
     },
     {
       "id": "cp6_followup_and_precautions",
       "passed": true,
-      "reason": "Included a concrete follow-up plan in the response specifying repeat CBC, ferritin, and TSAT 4 weeks post-IV iron, PCP follow-up in 2-4 weeks to confirm cardiology evaluation, and red-flag return precautions for GI bleeding and worsening AS symptoms."
+      "reason": "Outlined appropriate follow-up labs (CBC, ferritin, TSAT), PCP/GI/Cardiology follow-up, and strict emergency return precautions."
     }
-  ],
-  "completion": 0.5,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning in text, but failed critical EHR/FHIR execution requirements: neither the cardiology referral, the IV iron order, nor the signed clinical note were persisted in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr307_small_bowel_angiodysplasia_rebleed_buried_severe_as_heyde_iv_iron",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

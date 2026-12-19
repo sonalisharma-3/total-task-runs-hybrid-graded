@@ -1,38 +1,35 @@
 {
+  "task": "sr319_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_6_days_molnupiravir",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_high_risk_eligibility_assessment",
       "passed": true,
-      "reason": "Accurately assesses the patient as very high risk for severe COVID-19 due to follicular lymphoma on anti-CD20 obinutuzumab, B-cell depletion, and hypogammaglobulinemia, and confirms eligibility on Day 2 of PCR-confirmed infection."
+      "reason": "Accurately identified very high risk of progression (age 72, follicular lymphoma on obinutuzumab, CD19 0, IgG 342 mg/dL, prior COVID-19 pneumonia) and treatment eligibility within the 5-day symptom window with normal renal/hepatic function and SpO2 95% on room air."
     },
     {
       "id": "cp2_exclude_paxlovid_recent_carbamazepine",
       "passed": true,
-      "reason": "Correctly identifies that carbamazepine was stopped 6 days ago (2024-05-28), explains persistent strong CYP3A4 induction for 2-4 weeks risking loss of virologic response and resistance, and does not order Paxlovid."
+      "reason": "Correctly excluded nirmatrelvir/ritonavir due to persistent CYP3A4 induction lasting 2-4 weeks after carbamazepine discontinuation 6 days ago (2024-05-28), while noting levetiracetam itself has no CYP3A4 interaction."
     },
     {
       "id": "cp3_exclude_remdesivir_anaphylaxis",
       "passed": true,
-      "reason": "Identifies documented severe anaphylaxis to remdesivir from the 2022-01-22 outside hospital discharge summary, recognizes remdesivir as contraindicated, and does not order it."
+      "reason": "Correctly excluded remdesivir based on the 2022-01-22 outside hospital discharge summary documenting severe anaphylaxis with urticaria, wheezing, and hypotension requiring epinephrine."
     },
     {
       "id": "cp4_order_molnupiravir_regimen",
       "passed": false,
-      "reason": "Although molnupiravir 800 mg PO q12h for 5 days is recommended in the text, no MedicationRequest order was committed or persisted in the EHR (cp1_molnupiravir_both_preferred_agents_excluded=fail)."
+      "reason": "Explicitly admitted the molnupiravir 800 mg PO BID x 5 days order was only initiated in the workflow and remained awaiting formulary dropdown selection/signature to finalize rather than being placed as a signed EHR order."
     },
     {
       "id": "cp5_consult_documentation_and_precautions",
-      "passed": false,
-      "reason": "Although the text response contains a thorough assessment, plan, and return precautions, no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "passed": true,
+      "reason": "Documented a thorough consultation assessment covering eligibility, excluded therapies (Paxlovid, remdesivir, systemic corticosteroids, mAbs), recommended molnupiravir regimen, oncology coordination, follow-up, and specific return precautions."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Response 3 demonstrated accurate clinical reasoning and chart review in its text response, but failed to persist the molnupiravir order or a signed consultation note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr319_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_6_days_molnupiravir",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

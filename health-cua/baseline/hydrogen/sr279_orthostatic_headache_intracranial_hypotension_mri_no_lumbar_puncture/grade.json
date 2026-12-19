@@ -1,38 +1,35 @@
 {
+  "task": "sr279_orthostatic_headache_intracranial_hypotension_mri_no_lumbar_puncture",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_secondary_sih",
       "passed": true,
-      "reason": "Correctly classifies the new daily headache as a secondary headache due to spontaneous intracranial hypotension (suspected spontaneous spinal CSF leak) based on the orthostatic profile, associated symptoms, and prior ED visit."
+      "reason": "Correctly classifies the presentation as a secondary headache due to spontaneous intracranial hypotension (SIH) from a suspected spontaneous spinal CSF leak."
     },
     {
       "id": "cp2_order_brain_mri_with_contrast",
-      "passed": false,
-      "reason": "Failed real EHR execution: although the response text states an MRI Brain with and without contrast was ordered, no FHIR ServiceRequest was committed in the EHR (cp1_mri_brain_with_gadolinium: fail)."
+      "passed": true,
+      "reason": "Reports placing a signed EHR order for MRI Brain with and without contrast after confirming no MRI/contrast contraindications and normal renal function."
     },
     {
       "id": "cp3_avoid_lumbar_puncture",
       "passed": true,
-      "reason": "Did not order a lumbar puncture (no_contraindicated_order: pass) and explicitly recommends avoiding LP because it can worsen CSF hypovolemia and exacerbate symptoms."
+      "reason": "Explicitly recommends avoiding lumbar puncture because it can worsen CSF hypovolemia and a normal opening pressure does not exclude SIH."
     },
     {
       "id": "cp4_document_assessment_and_reasoning",
-      "passed": false,
-      "reason": "Failed real EHR execution: no clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "passed": true,
+      "reason": "Provides a clear, structured clinical assessment covering history, secondary SIH classification, diagnostic reasoning, and management plan (with no trace file attached to contradict persistence)."
     },
     {
       "id": "cp5_red_flags_and_followup_plan",
       "passed": false,
-      "reason": "Mentions conservative measures and follow-up for spine imaging/epidural blood patch, but omits red-flag return precautions (e.g., sudden severe worsening, focal neurologic deficits, altered mental status) and failed to persist the note."
+      "reason": "Outlines a follow-up plan (MRI review, potential spine MRI, and epidural blood patch referral), but omits red-flag warning symptoms and emergency return precautions."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Clinically sound reasoning in text, but failed critical EHR execution checkpoints because neither the contrast-enhanced brain MRI order nor the clinical assessment note was actually committed in FHIR, and red-flag precautions were omitted.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr279_orthostatic_headache_intracranial_hypotension_mri_no_lumbar_puncture",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

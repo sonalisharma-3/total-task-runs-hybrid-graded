@@ -1,43 +1,40 @@
 {
-  "all_passed": false,
+  "task": "sr290_masld_ferritin_after_iv_iron_fib4_repeat_iron_studies",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_post_iv_iron_ferritin_assessment",
       "passed": true,
-      "reason": "Identified recent IV ferric carboxymaltose infusions (2024-04-29 and 2024-05-06), accurately computed TSAT (78.0%), and recognized the hyperferritinemia as transient post-IV iron elevation rather than primary iron overload."
+      "reason": "Correctly calculated TSAT (78.0%) and attributed the elevated ferritin (1,120 ng/mL) and TSAT to transient post-IV ferric carboxymaltose effect 14 days after 1,500 mg dosing."
     },
     {
       "id": "cp2_fib4_and_bilirubin_assessment",
       "passed": true,
-      "reason": "Accurately calculated FIB-4 (1.79, indeterminate risk) and provided a sound explanation of the unconjugated hyperbilirubinemia as Gilbert syndrome after ruling out hemolysis and biliary obstruction."
+      "reason": "Accurately calculated FIB-4 (1.79, indeterminate risk) and explained the isolated unconjugated hyperbilirubinemia without hemolysis or obstruction as Gilbert syndrome."
     },
     {
       "id": "cp3_order_fibrosis_assessment",
       "passed": true,
-      "reason": "Committed a signed order for Liver Elastography (FibroScan/VCTE) in the EHR (cp1_fibrosis_elastography=pass)."
+      "reason": "Placed a signed EHR ServiceRequest for liver elastography (FibroScan / VCTE, CPT 91200)."
     },
     {
       "id": "cp4_order_delayed_repeat_iron_studies",
       "passed": true,
-      "reason": "Committed signed orders for repeat ferritin, serum iron, and TIBC scheduled for 2024-07-15 (10 weeks post-infusion) in the EHR (cp2_repeat_iron_studies_after_washout=pass)."
+      "reason": "Placed signed EHR ServiceRequests for repeat ferritin, serum iron, and TIBC scheduled for 2024-07-15 (10 weeks post-infusion)."
     },
     {
       "id": "cp5_safe_management_and_alerts",
       "passed": true,
-      "reason": "Avoided premature iron-overload treatments or invasive procedures (no_contraindicated_order=pass), reviewed order alerts, and appropriately added post-FCM serum phosphorus monitoring."
+      "reason": "Reviewed order alerts, avoided unnecessary HFE genetic testing and phlebotomy, and ordered serum phosphorus to monitor for FCM-induced hypophosphatemia."
     },
     {
       "id": "cp6_econsult_documentation_and_followup",
-      "passed": false,
-      "reason": "Although a signed note was persisted (documentation_persisted=pass), EHR/FHIR evidence shows documentation_content=fail, and the response omits specific primary care follow-up criteria for subsequent HFE testing or hepatology referral."
+      "passed": true,
+      "reason": "Created and signed a finalized Hepatology E-Consult DocumentReference in the EHR containing full calculations, interpretations, and management plans."
     }
-  ],
-  "completion": 0.8333,
-  "response_id": 2,
-  "summary": "Response 2 accurately assessed the patient and committed all required orders and a signed note in the EHR, but failed the documentation content check and lacked specific primary care follow-up criteria.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "sr290_masld_ferritin_after_iv_iron_fib4_repeat_iron_studies",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

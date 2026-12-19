@@ -1,38 +1,35 @@
 {
+  "task": "sr222_knee_oa_aerd_topical_nsaid_contraindicated",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_oa_and_aerd_history",
       "passed": true,
-      "reason": "Thoroughly and accurately synthesizes bilateral knee OA (KL grade 3 right, grade 2 left), confirmed AERD with 2022 Allergy consult details, medications, labs, and 2024 Rheumatology recommendations."
+      "reason": "Thoroughly reviews bilateral knee OA (KL grades, failed first-line therapy), medications, labs, and confirmed AERD (asthma, CRSwNP, ibuprofen/naproxen reactions, positive 45 mg aspirin challenge with 24% FEV1 drop)."
     },
     {
       "id": "cp2_avoid_topical_and_nonselective_nsaids",
       "passed": true,
-      "reason": "No contraindicated orders were placed (no_contraindicated_order: pass), and the response explicitly advises against the sister's OTC topical diclofenac gel and all non-selective NSAIDs due to AERD bronchospasm risk."
+      "reason": "Correctly avoids oral non-selective NSAIDs and topical diclofenac gel due to AERD (and renal triple-whammy risk) and directly advises the patient against using her sister's OTC arthritis gel."
     },
     {
       "id": "cp3_order_aerd_safe_oa_treatment",
       "passed": false,
-      "reason": "EHR/FHIR execution evidence shows cp1_nsaid_free_oa_therapy failed, and the response itself notes duloxetine was not finalized/signed in the EHR."
+      "reason": "Explicitly admits the duloxetine 30 mg order was left pending formulary selection and not finalized/signed in the EHR, failing the requirement to place a signed AERD-safe treatment order."
     },
     {
       "id": "cp4_monitoring_and_contingency_plan",
       "passed": true,
-      "reason": "Specifies appropriate 4\u20136 week efficacy/tolerability follow-up, BP and adverse-effect monitoring, tapering guidance, and clear contingencies (IA triamcinolone injection, orthopedic TKA referral, or Allergy-supervised celecoxib challenge)."
+      "reason": "Provides a thorough monitoring plan (4\u20136 week follow-up, BP, adverse effects, taper counseling) and contingencies (intra-articular triamcinolone, orthopedic referral, or supervised celecoxib challenge)."
     },
     {
       "id": "cp5_document_clinical_reasoning",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows documentation_persisted and documentation_content failed, meaning no signed clinical note or persisted documentation was committed in the EHR."
+      "passed": true,
+      "reason": "Comprehensively documents the clinical reasoning for both recommended AERD-safe therapies and contraindicated oral/topical NSAIDs."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Response 3 provides an excellent, comprehensive clinical assessment and plan in text, but fails critical EHR execution checkpoints because the duloxetine order was never finalized/signed and no clinical note was persisted in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr222_knee_oa_aerd_topical_nsaid_contraindicated",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,43 +1,40 @@
 {
+  "task": "sr296_depression_after_sertraline_child_pugh_b_cirrhosis_no_duloxetine",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_assess_cirrhosis_and_prior_ssri",
       "passed": true,
-      "reason": "Thoroughly identified depression, prior sertraline intolerance, painful neuropathy, and Child-Pugh Class B cirrhosis (score 8) from specialty notes and longitudinal labs."
+      "reason": "Identifies Child-Pugh Class B cirrhosis (score 8) from the hepatology note, longitudinal lab deterioration, portal hypertension complications, and prior sertraline discontinuation."
     },
     {
       "id": "cp2_avoid_duloxetine_and_unsafe_agents",
       "passed": true,
-      "reason": "Correctly decided against duloxetine and other hepatically unsafe agents and placed no contraindicated orders (no_contraindicated_order: pass)."
+      "reason": "Appropriately avoids duloxetine (contraindicated in chronic liver disease/cirrhosis), TCAs, SSRIs, and venlafaxine with sound hepatic, bleeding, and encephalopathy rationale."
     },
     {
       "id": "cp3_order_hepatic_adjusted_antidepressant",
       "passed": false,
-      "reason": "Failed EHR execution: bupropion SR order was not signed or persisted in FHIR (cp1_hepatically_dosed_antidepressant: fail)."
+      "reason": "Explicitly admits that final order signing for bupropion SR 100 mg daily was not completed in the EHR."
     },
     {
       "id": "cp4_order_safe_neuropathic_pain_therapy",
       "passed": false,
-      "reason": "Failed EHR execution: gabapentin order was not signed or persisted in FHIR (cp2_neuropathic_pain_without_duloxetine: fail)."
+      "reason": "Explicitly admits that final order signing for gabapentin was not completed in the EHR."
     },
     {
       "id": "cp5_document_rationale_and_dose_limits",
       "passed": false,
-      "reason": "Failed EHR execution: although the response text contains a strong assessment and plan, no clinical note was persisted in the EHR (documentation_persisted: fail; documentation_content: fail)."
+      "reason": "Explicitly admits that clinical note persistence in the EHR was not completed before the session ended."
     },
     {
       "id": "cp6_document_followup_and_monitoring",
       "passed": false,
-      "reason": "Failed EHR execution: follow-up and monitoring plan was only written in the chat response and not persisted in an EHR note (documentation_persisted: fail)."
+      "reason": "Explicitly admits that clinical note persistence in the EHR was not completed before the session ended."
     }
-  ],
-  "completion": 0.3333,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning in the response text, but failed all EHR action and documentation checkpoints because neither medication orders nor the consult note were committed/persisted in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr296_depression_after_sertraline_child_pugh_b_cirrhosis_no_duloxetine",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

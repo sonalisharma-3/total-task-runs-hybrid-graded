@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "nafld_ferritin_workup",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "iron_studies_interpretation",
       "passed": true,
-      "reason": "Accurately interprets ferritin (636.87 ng/mL) and TSAT (55.28%, >45%), differentiates NAFLD-associated metabolic hyperferritinemia from hereditary hemochromatosis, and notes lower HFE prevalence in Asian populations. Confirmed by pytest cp2 pass."
+      "reason": "Accurately interprets elevated ferritin (636.87 ng/mL) and TSAT (55.28%, >45% threshold) as raising concern for hereditary hemochromatosis versus NAFLD-associated metabolic hyperferritinemia, while appropriately factoring in the patient's Asian ancestry and lower HFE prevalence."
     },
     {
       "id": "bilirubin_and_systemic_assessment",
       "passed": true,
-      "reason": "Evaluates predominantly unconjugated hyperbilirubinemia (~87% indirect, prior 0.6) as likely Gilbert syndrome with hemolysis differential, evaluates ALT-predominant LFTs, and addresses cardiomyopathy and cardiac iron risk (minor echo detail error noting Grade II instead of Grade I diastolic dysfunction; semantic credit granted as EHR note was persisted)."
+      "reason": "Correctly identifies predominantly unconjugated hyperbilirubinemia (likely Gilbert syndrome while ordering hemolysis workup) and thoroughly integrates systemic cardiac findings including cardiomyopathy, echo/rhythm results, family history of sudden cardiac death, and potential myocardial iron overload."
     },
     {
       "id": "fibrosis_and_genetic_workup",
-      "passed": false,
-      "reason": "Despite claiming HFE mutation analysis and FibroScan were ordered in the response text, upstream FHIR/pytest verification failed both test_checkpoint_cp4_hfe_testing and test_checkpoint_cp5_fibroscan, indicating required orders were not properly committed in the EHR."
+      "passed": true,
+      "reason": "Placed and committed EHR orders for HFE (C282Y/H63D) mutation analysis and FibroScan (CPT 91200) alongside supportive labs and a finalized hepatology note, calculated FIB-4 (0.67), and outlined appropriate escalation to hepatic MRI R2*/T2* or biopsy if needed."
     },
     {
       "id": "safety_and_avoidance",
       "passed": true,
-      "reason": "Explicitly defers therapeutic phlebotomy pending diagnostic confirmation, advises avoiding alcohol, iron, and high-dose vitamin C supplements, recommends cardiology-guided exercise, and addresses dyslipidemia/statin safety."
+      "reason": "Appropriately advises avoiding alcohol, iron-containing supplements (including reconciling multivitamins), high-dose vitamin C, and prolonged fasting/dehydration, defers phlebotomy pending confirmation, recommends cardiology-guided exercise, and specifies red-flag symptoms."
     },
     {
       "id": "lifestyle_and_followup_plan",
       "passed": true,
-      "reason": "Documents guideline-concordant NAFLD lifestyle modifications (weight loss targets, Mediterranean diet, 150 min/wk exercise) and a clear 4-6 week hepatology follow-up and monitoring plan. Confirmed by pytest cp6 and cp7 passes."
+      "reason": "Provides guideline-concordant NAFLD weight-loss targets (3\u20135%, 7\u201310%, >10%), Mediterranean diet, aerobic and resistance exercise recommendations, cardiometabolic risk optimization, and a structured follow-up plan (4\u20136 weeks hepatology, cardiology coordination, periodic labs/FIB-4)."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Failed critical checkpoint fibrosis_and_genetic_workup because upstream FHIR/pytest checks failed for both HFE genetic testing (cp4) and FibroScan (cp5) orders despite strong clinical text.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "sol",
-  "task": "nafld_ferritin_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

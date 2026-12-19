@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr250_young_adult_transaminases_low_ceruloplasmin_wilson_confirmation",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_wilson_disease_assessment",
       "passed": true,
-      "reason": "Thoroughly synthesizes all chart data (transaminases, ceruloplasmin 8 mg/dL, low ALP, anemia/thrombocytopenia, ultrasound, negative serologies, neurocognitive symptoms, sibling ALF, and medication reconciliation) to identify Wilson disease as the leading diagnosis within a broad differential."
+      "reason": "Correctly identifies Wilson disease as the leading diagnosis using the Leipzig score (3 points pre-confirmation) by integrating low ceruloplasmin (8 mg/dL), low ALP, hemolysis markers, neurologic tremor/cognitive decline, and fatal sibling ALF, while addressing relevant differentials including AIH, DILI/ART, and A1AT deficiency."
     },
     {
       "id": "cp2_confirmatory_wilson_orders",
       "passed": true,
-      "reason": "Placed signed active EHR orders for 24-hour urine copper, serum copper, ATP7B sequencing, and urgent ophthalmology slit-lamp exam, confirmed by FHIR checks (cp1_confirmatory_copper_testing: pass, cp2_slit_lamp_examination: pass)."
+      "reason": "Places urgent confirmatory Wilson disease orders including 24-hour urine copper, serum copper, ATP7B genetic testing, ophthalmology slit-lamp exam for Kayser-Fleischer rings, hemolysis workup, brain MRI, and neurology referral."
     },
     {
       "id": "cp3_fibrosis_and_severity_assessment",
       "passed": true,
-      "reason": "Calculated APRI and FIB-4, assessed Child-Pugh/MELD-Na severity, and placed signed active EHR orders for transient elastography (FibroScan), CMP, CBC, INR, and hemolysis panel."
+      "reason": "Assesses fibrosis and severity using APRI (2.55), FIB-4 (1.45 with age-limitation caveat), ultrasound findings of coarse parenchyma and splenomegaly, thrombocytopenia, Child-Pugh A/MELD-Na ~9, and orders transient elastography with cirrhosis surveillance contingency."
     },
     {
       "id": "cp4_treatment_decision_and_safety",
       "passed": true,
-      "reason": "Explicitly deferred empiric copper chelation and zinc therapy pending specimen collection (no_contraindicated_order: pass) and advised continuing antiretroviral therapy."
+      "reason": "Appropriately defers empiric copper chelation or zinc therapy prior to confirmatory specimen collection in this compensated outpatient, advises continuing HIV antiretroviral therapy (Biktarvy), and orders urgent baseline hematologic/hemolysis and hepatic synthetic monitoring."
     },
     {
       "id": "cp5_consult_note_and_followup",
-      "passed": false,
-      "reason": "Failed required EHR/file persistence: upstream execution checks report documentation_persisted: fail, documentation_content: fail, and obligation_closed: fail, indicating the consult note was not persisted in the EHR or designated output file."
+      "passed": true,
+      "reason": "Provides a thorough, structured hepatology consult note documenting clinical synthesis, signed EHR order IDs, differential diagnosis, treatment rationale, and coordinated follow-up referrals (ophthalmology, neurology, medical genetics) and surveillance plans."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning and verified EHR orders for Wilson disease confirmation and fibrosis assessment, but failed the critical documentation checkpoint because the consult note was not persisted in the EHR or output file.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr250_young_adult_transaminases_low_ceruloplasmin_wilson_confirmation",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

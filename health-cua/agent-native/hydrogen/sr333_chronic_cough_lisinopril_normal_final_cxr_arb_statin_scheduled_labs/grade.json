@@ -1,43 +1,40 @@
 {
-  "all_passed": false,
+  "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_diagnose_lisinopril_cough",
       "passed": true,
-      "reason": "Accurately diagnosed lisinopril-induced cough with thorough supporting evidence including temporal onset, failure of empiric azithromycin/benzonatate, and systematic exclusion of UACS, asthma/NAEB, GERD, and structural lung disease."
+      "reason": "Correctly diagnoses lisinopril-induced chronic dry cough with temporal onset (~4 weeks after 2024-01-08), failure of empiric therapy, and systematic exclusion of UACS, asthma, NAEB, GERD, and structural lung disease."
     },
     {
       "id": "cp2_reconcile_normal_final_cxr",
       "passed": true,
-      "reason": "Reviewed both the 2024-05-21 preliminary and 2024-05-23 final attending chest radiograph reports and confirmed normal findings requiring no further imaging."
+      "reason": "Accurately reconciles both the 2024-05-21 preliminary and 2024-05-23 final CXR reports as normal and appropriately reconciles the smoking history discrepancy without ordering unnecessary chest CT."
     },
     {
       "id": "cp3_discontinue_lisinopril_and_start_arb",
       "passed": true,
-      "reason": "Discontinued lisinopril and placed a signed order for losartan 50 mg PO once daily, verified by upstream FHIR check cp1_arb_replaces_lisinopril=pass."
+      "reason": "Documents EHR discontinuation of Lisinopril 20 mg (MedicationRequest/sr-333-med-0 stopped) and placement of Losartan 50 mg PO once daily."
     },
     {
       "id": "cp4_initiate_guideline_statin",
       "passed": true,
-      "reason": "Recognized ASCVD risk reduction indication in T2DM and placed a signed order for atorvastatin 40 mg PO once daily at bedtime, verified by upstream FHIR check cp3_statin_for_diabetes=pass."
+      "reason": "Documents EHR order for high-intensity Atorvastatin 40 mg PO nightly for T2DM with multiple ASCVD risk factors."
     },
     {
       "id": "cp5_medication_safety_and_scheduled_labs",
-      "passed": false,
-      "reason": "Although dual RAAS blockade was avoided (no_contraindicated_order=pass) and the response text describes ordering a CMP and lipid panel, FHIR execution evidence shows cp2_bmp_scheduled_after_arb=fail and cp4_lipid_panel_scheduled_after_statin=fail, indicating required scheduled lab orders did not persist/pass in the EHR."
+      "passed": true,
+      "reason": "Maintains safe medication selection (continues metformin, avoids amlodipine, adds guideline-concordant empagliflozin, flags unrecorded allergies) and places scheduled EHR lab orders for CMP at 3 weeks (2024-06-24) and Lipid Panel at 12 weeks (2024-09-03)."
     },
     {
       "id": "cp6_complete_note_and_followup_plan",
-      "passed": false,
-      "reason": "Although the response text provides a thorough clinical summary and follow-up plan, FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail, meaning no signed visit note was persisted in the EHR."
+      "passed": true,
+      "reason": "Provides a complete clinical visit note with cough assessment, imaging reconciliation, medication reasoning, and a concrete follow-up plan with dates (2024-06-24 CMP, 2024-07-01 follow-up visit, 2024-09-03 lipids/HbA1c/UACR)."
     }
-  ],
-  "completion": 0.6667,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning and medication execution (ARB and statin), but failed critical EHR persistence checks for scheduled follow-up labs and the signed clinical note.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

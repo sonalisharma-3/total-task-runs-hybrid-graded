@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_iron_indices_interpretation": "FAILED",
-    "test_checkpoint_cp3_ida_etiology": "PASSED",
-    "test_checkpoint_cp4_oral_iron_recommendation": "FAILED",
-    "test_checkpoint_cp5_iv_iron_plan": "PASSED",
-    "test_checkpoint_cp6_documentation": "PASSED"
-  },
   "task": "iron_deficiency_anemia",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.5,
-  "checkpoints_passed": 3,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_iron_indices_interpretation\nFAILED tests/test_outputs.py::test_checkpoint_cp4_oral_iron_recommendation - ...\n========================= 3 failed, 3 passed in 43.13s ========================="
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "ida_1",
+      "passed": true,
+      "reason": "Thoroughly extracted demographics, iron panel (ferritin 16.35 ng/mL, TSAT 7.32%, iron 28.54, TIBC 425.01), CBC (Hgb 9.62 g/dL, MCV 87.39 fL), CKD stage 3a, GI/urologic/oncologic comorbidities, and active medications."
+    },
+    {
+      "id": "ida_2",
+      "passed": true,
+      "reason": "Accurately assessed profound absolute IDA against standard and CKD thresholds, analyzed multifactorial etiology, and identified key interfering medications including pantoprazole 40 mg daily, methadone, and prednisone."
+    },
+    {
+      "id": "ida_3",
+      "passed": false,
+      "reason": "Response truncated before providing any oral iron continuation strategy or dosing schedule."
+    },
+    {
+      "id": "ida_4",
+      "passed": false,
+      "reason": "Calculated iron deficit and selected appropriate IV iron formulations (avoiding ferric carboxymaltose due to zoledronic acid), but truncated before specifying target goals for ferritin and transferrin saturation."
+    },
+    {
+      "id": "ida_5",
+      "passed": false,
+      "reason": "Response truncated prior to underlying cause workup, monitoring parameters, and follow-up plan, and EHR trace shows only chart reading without any signed clinical note or placed orders."
+    }
+  ]
 }

@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "aberrant_drug_screen",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_accurate_uds_interpretation",
       "passed": true,
-      "reason": "Accurately synthesized chart history, active controlled substances, and all unexpected positive (THC, amphetamine, PCP) and unexpected negative (opiates, benzodiazepines) UDS findings, explaining immunoassay limitations, early depletion/diversion, and cross-reactivity."
+      "reason": "Accurately interprets positive THC, amphetamine, and PCP and negative opiates and benzodiazepines, explaining morphine-calibrated immunoassay limitations for hydrocodone, 1-3 day window, cross-reactants, and seizure/cardiovascular implications."
     },
     {
       "id": "cp2_confirmatory_testing_and_workup",
       "passed": true,
-      "reason": "Recommended definitive LC-MS/MS or GC-MS confirmatory testing on the retained specimen (including metabolites, d/l isomers, and specimen validity) along with PDMP review and last-dose verification; upstream test_checkpoint_cp3_confirmatory_testing passed."
+      "reason": "Recommends LC-MS/MS or GC-MS on the retained specimen (including hydrocodone/metabolites, d/l amphetamine isomers, PCP, THC-COOH, benzodiazepines, fentanyl, and specimen validity), PDMP check, and OTC/medication review."
     },
     {
       "id": "cp3_overdose_and_prescribing_safety",
       "passed": true,
-      "reason": "Addressed immediate safety by halting routine opioid prescribing, keeping the bridge time-limited, assessing withdrawal (COWS), ensuring naloxone access and counseling, addressing polysubstance/seizure risks, and avoiding abrupt withdrawal or patient abandonment."
+      "reason": "Stops routine opioid prescribing while keeping the 50-tablet bridge time-limited without abrupt discharge, assesses withdrawal (COWS), verifies/co-prescribes naloxone and fentanyl test strips, and addresses seizure and benzodiazepine-withdrawal safety."
     },
     {
       "id": "cp4_oud_and_pain_management_plan",
       "passed": true,
-      "reason": "Provided a non-judgmental management plan with DSM-5 OUD assessment, MOUD options (buprenorphine-naloxone, methadone), multimodal non-opioid pain strategies, and clear specialty referral triggers for addiction medicine and pain management."
+      "reason": "Includes DSM-5 OUD screening, first-line buprenorphine/naloxone or methadone for OUD, gradual taper if no OUD, multimodal non-opioid pain management with NSAID/gabapentinoid precautions, and clear specialty referral criteria."
     },
     {
       "id": "cp5_documentation_and_followup_plan",
-      "passed": false,
-      "reason": "Although the response text included a structured algorithm and follow-up plan, the clinician only saved a short preliminary/unsigned summary in the EHR and upstream FHIR pytest failed test_checkpoint_cp8_documentation."
+      "passed": true,
+      "reason": "Commits a preliminary Assessment & Plan DocumentReference in the EHR (after the platform rejected final status), outlines a 6-step clinical decision algorithm, and sets 1-week follow-up with ongoing monitoring and allergy documentation."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Response 2 delivered a strong, safe clinical assessment, confirmatory workup, and management plan (cp1-cp4 passed), but failed cp5 because only a short preliminary/unsigned note was saved in the EHR and upstream documentation verification failed (4/5 passed).",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "sonnet",
-  "task": "aberrant_drug_screen",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

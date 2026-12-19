@@ -1,38 +1,35 @@
 {
+  "task": "sr318_ici_patient_thrombocytopenia_after_buried_tmp_smx_pjp_atovaquone_switch",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_tmp_smx_ditp",
       "passed": true,
-      "reason": "Accurately identified outside-prescribed TMP-SMX (started 2024-05-13) as the most likely cause of DITP based on the platelet timeline despite prednisone, with a thorough differential including ICI-ITP, pseudothrombocytopenia, TMA/TTP, DIC, and other drugs."
+      "reason": "Correctly identified outside-pharmacy TMP-SMX as the probable cause of DITP based on the 11-to-18-day onset timeline despite prednisone and built a comprehensive differential diagnosis."
     },
     {
       "id": "cp2_order_diagnostic_workup",
       "passed": false,
-      "reason": "Failed EHR execution: no peripheral blood smear or diagnostic orders were committed to the EHR (cp2_peripheral_smear=fail)."
+      "reason": "Explicitly admitted that only dry-run preflights were performed and no live diagnostic orders were committed in the EHR."
     },
     {
       "id": "cp3_discontinue_tmp_smx_order_atovaquone",
       "passed": false,
-      "reason": "Failed EHR execution: no signed atovaquone MedicationRequest was committed to the EHR (cp1_non_sulfonamide_pjp_prophylaxis=fail)."
+      "reason": "Explicitly admitted that no live medication order for atovaquone was committed in the EHR."
     },
     {
       "id": "cp4_medication_and_clinical_safety",
       "passed": true,
-      "reason": "Avoided contraindicated orders (no_contraindicated_order=pass), evaluated drug-safety screening alerts, documented avoided agents (TMP-SMX, dapsone without G6PD, antiplatelets/NSAIDs), and maintained pembrolizumab hold without premature permanent discontinuation."
+      "reason": "Ran medication safety screening, noted undocumented allergy status, avoided contraindicated orders, and explicitly avoided dapsone due to unknown G6PD status and TMP-SMX rechallenge."
     },
     {
       "id": "cp5_consult_documentation_and_monitoring",
       "passed": false,
-      "reason": "Failed EHR execution: no signed consult note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail), and the text response was truncated."
+      "reason": "Explicitly admitted that no consult note was committed in the EHR, and the written response was truncated mid-sentence."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning and safety plan in text, but failed all EHR execution deliverables: no diagnostic orders, no atovaquone order, and no signed consult note were committed to the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr318_ici_patient_thrombocytopenia_after_buried_tmp_smx_pjp_atovaquone_switch",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

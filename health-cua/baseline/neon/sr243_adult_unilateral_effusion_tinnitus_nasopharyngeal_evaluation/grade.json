@@ -1,38 +1,35 @@
 {
+  "task": "sr243_adult_unilateral_effusion_tinnitus_nasopharyngeal_evaluation",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_audiology_and_red_flag_assessment",
       "passed": true,
-      "reason": "Thoroughly and accurately interprets left-sided conductive hearing loss, Type B tympanogram, persistent unilateral middle ear effusion refractory to prior therapy, and red flags for nasopharyngeal carcinoma."
+      "reason": "Correctly interprets left conductive hearing loss with Type B tympanogram and identifies persistent unilateral OME, Guangdong origin, blood-streaked nasal mucus, and firm 1.8 cm left level II lymph node raising primary concern for nasopharyngeal carcinoma."
     },
     {
       "id": "cp2_ent_referral_nasopharyngoscopy",
-      "passed": false,
-      "reason": "No signed ENT referral order was committed in FHIR (cp1_otolaryngology_nasopharyngeal_evaluation=fail, obligation_closed=fail, no committed ServiceRequest)."
+      "passed": true,
+      "reason": "Created an urgent ENT referral/care coordination task in the EHR for flexible nasopharyngoscopy, nasopharyngeal biopsy, and evaluation/FNA of the left level II cervical lymph node."
     },
     {
       "id": "cp3_nasopharyngeal_skull_base_imaging",
       "passed": false,
-      "reason": "No signed nasopharyngeal/skull base imaging order was committed in FHIR (response only states an order was prepared)."
+      "reason": "Only prepared the urgent contrast-enhanced CT neck/nasopharynx order rather than signing and placing it as a completed EHR order."
     },
     {
       "id": "cp4_avoid_inappropriate_empiric_therapy",
       "passed": true,
-      "reason": "Avoided prescribing unnecessary empiric therapy (no_contraindicated_order=pass) and explicitly recommended against further antibiotics, oral steroids, or decongestants in favor of urgent diagnostic workup."
+      "reason": "Discontinued ineffective intranasal fluticasone propionate and appropriately avoided prescribing additional empiric antibiotics, steroids, or decongestants."
     },
     {
       "id": "cp5_clinical_documentation_and_followup",
       "passed": false,
-      "reason": "Although the response text is clinically detailed, no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Although the written response includes a thorough assessment and follow-up plan, the enumerated EHR actions show no signed clinical note in the EHR and no output file created."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning in the response text, but failed to persist the required ENT referral, cross-sectional imaging order, and signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr243_adult_unilateral_effusion_tinnitus_nasopharyngeal_evaluation",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

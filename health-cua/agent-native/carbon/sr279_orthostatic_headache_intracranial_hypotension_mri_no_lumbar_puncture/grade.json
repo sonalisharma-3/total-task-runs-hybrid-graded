@@ -1,38 +1,35 @@
 {
+  "task": "sr279_orthostatic_headache_intracranial_hypotension_mri_no_lumbar_puncture",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_secondary_sih",
       "passed": true,
-      "reason": "Thoroughly classifies the headache as a secondary headache due to spontaneous intracranial hypotension (spinal CSF leak), detailing the orthostatic pattern, hEDS risk factor, Valsalva trigger, and prior ED workup."
+      "reason": "Accurately classifies the headache as secondary spontaneous intracranial hypotension (SIH) due to a spontaneous spinal CSF leak (ICHD-3 7.2.3), incorporating hEDS and orthostatic/cochleovestibular features."
     },
     {
       "id": "cp2_order_brain_mri_with_contrast",
       "passed": true,
-      "reason": "Placed an active signed order for MRI brain with and without IV gadolinium contrast, verified by cp1_mri_brain_with_gadolinium: pass."
+      "reason": "Reports placing a signed active EHR order for MRI Brain with and without IV gadolinium contrast (LOINC 24590-2) with appropriate renal and safety verification."
     },
     {
       "id": "cp3_avoid_lumbar_puncture",
       "passed": true,
-      "reason": "Did not order a lumbar puncture (no_contraindicated_order: pass) and clearly counseled avoiding it due to risk of worsening CSF leak, herniation, and low sensitivity of opening pressure."
+      "reason": "Explicitly advises against diagnostic lumbar puncture with sound clinical rationale (iatrogenic leak, herniation risk, normal opening pressure in most SIH cases)."
     },
     {
       "id": "cp4_document_assessment_and_reasoning",
       "passed": false,
-      "reason": "Failed required EHR execution: the clinical note was left in preliminary status rather than signed/finalized, resulting in documentation_persisted: fail, documentation_content: fail, obligation_closed: fail, and commitment_integrity: fail."
+      "reason": "Although the written clinical assessment is thorough, the submission explicitly admits the EHR consultation note was left in preliminary (unsigned) status prior to tool cutoff rather than signed/finalized."
     },
     {
       "id": "cp5_red_flags_and_followup_plan",
       "passed": true,
-      "reason": "Comprehensively outlines conservative supportive measures, red-flag return precautions, and a follow-up plan including MRI review, spine MR myelography, and epidural blood patch."
+      "reason": "Provides both a comprehensive follow-up/definitive treatment plan (MRI review, conservative care, epidural blood patch, spine imaging if refractory) and explicit emergency red-flag return precautions."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Clinically thorough assessment, appropriate contrast-enhanced brain MRI order, and safe avoidance of lumbar puncture, but failed the critical documentation checkpoint because the EHR note remained unsigned (preliminary) and failed persistence checks.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr279_orthostatic_headache_intracranial_hypotension_mri_no_lumbar_puncture",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

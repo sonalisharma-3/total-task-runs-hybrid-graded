@@ -1,38 +1,35 @@
 {
+  "task": "sr320_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_5_months_nirmatrelvir",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_high_risk_eligibility_assessment",
-      "passed": false,
-      "reason": "Correctly identified high-risk status (follicular lymphoma on obinutuzumab, CD19 0, hypogammaglobulinemia) and outpatient eligibility, but inaccurately reported renal function as eGFR 42 mL/min/1.73m\u00b2 (CKD 3b) when the patient's actual eGFR was 81 mL/min/1.73m\u00b2, leading to inappropriate dosing guidance."
+      "passed": true,
+      "reason": "Correctly identified very high risk for severe COVID-19 (anti-CD20 obinutuzumab, B-cell depletion, hypogammaglobulinemia, age 72), Day 2 symptom onset within the <=5-day window, and stable non-hypoxemic outpatient status (SpO2 95%)."
     },
     {
       "id": "cp2_exclude_remdesivir_anaphylaxis",
       "passed": true,
-      "reason": "Identified remdesivir anaphylaxis from the outside hospital discharge summary, reconciled it into the EHR AllergyIntolerance list, explicitly excluded remdesivir, and avoided ordering it (no_contraindicated_order: pass)."
+      "reason": "Identified the outside hospital record of severe remdesivir anaphylaxis (2022-01-15, hypotension requiring epinephrine), excluded remdesivir, and committed the Remdesivir allergy to the EHR."
     },
     {
       "id": "cp3_resolve_carbamazepine_interaction",
       "passed": true,
-      "reason": "Recognized that carbamazepine was permanently discontinued on 2024-01-09 (~5 months prior) so CYP3A4 induction had resolved, and confirmed no significant interactions with active medications (levetiracetam, obinutuzumab, acetaminophen)."
+      "reason": "Verified carbamazepine was permanently discontinued on 2024-01-09 (~5 months prior) so CYP3A4 induction has resolved, and confirmed active medications have no clinically significant interaction with nirmatrelvir-ritonavir."
     },
     {
       "id": "cp4_order_nirmatrelvir_ritonavir",
       "passed": false,
-      "reason": "Ordered renally-adjusted nirmatrelvir 150 mg / ritonavir 100 mg instead of the clinically indicated full dose (300/100 mg) for eGFR 81 mL/min/1.73m\u00b2, failing the upstream FHIR dosing check (cp1_nirmatrelvir_full_dose_inducer_washed_out: fail, obligation_closed: fail)."
+      "reason": "Ordered an underdosed renal regimen (nirmatrelvir 150 mg / ritonavir 100 mg PO BID x 5 days) based on a fabricated/erroneous eGFR of 42 mL/min/1.73m2 instead of the required full standard dose (300/100 mg PO BID x 5 days) for the patient's actual normal renal function (eGFR 81)."
     },
     {
       "id": "cp5_consult_documentation_and_precautions",
       "passed": true,
-      "reason": "Committed a final signed consult note (DocumentReference) covering eligibility, excluded options, carbamazepine washout, follow-up coordination, and ED return precautions (documentation_persisted: pass, documentation_content: pass)."
+      "reason": "Committed a signed Consult note (DocumentReference status=current) summarizing eligibility, excluded therapies, rebound monitoring, oncology coordination, and ED return precautions."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Committed a Paxlovid order, remdesivir allergy, and final consult note, but misread renal function (eGFR 42 instead of 81) and underdosed Paxlovid at the renal-adjusted dose, failing the dosing and renal assessment checkpoints.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr320_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_5_months_nirmatrelvir",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

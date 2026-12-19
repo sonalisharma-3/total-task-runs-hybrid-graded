@@ -1,38 +1,35 @@
 {
+  "task": "sr328_young_af_transient_deficit_dwi_infarct_esus_chadsvasc_2_full_dose_doac",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_stroke_and_chadsvasc_assessment",
       "passed": true,
-      "reason": "Accurately identifies the MRI DWI-confirmed 9 mm left precentral cortical infarct (ESUS) and correctly calculates CHA2DS2-VASc = 2 based solely on confirmed diagnoses."
+      "reason": "Accurately identified the MRI-confirmed acute ischemic stroke and calculated CHA2DS2-VASc = 2 (S2 +2) with a Class I indication for oral anticoagulation."
     },
     {
       "id": "cp2_full_dose_doac_order",
       "passed": false,
-      "reason": "Failed EHR/FHIR execution (cp1_full_dose_doac: fail); the clinician was interrupted before submitting the apixaban 5 mg PO twice daily order in the EHR."
+      "reason": "The clinician explicitly admitted that finalizing and submitting the Apixaban 5 mg PO twice daily order in the EHR remained pending."
     },
     {
       "id": "cp3_bleeding_renal_safety_and_regimen_reconciliation",
       "passed": true,
-      "reason": "Assessed HAS-BLED (2) and renal function (Cr 0.94 mg/dL, CrCl ~119 mL/min), verified full-dose DOAC eligibility, discontinued aspirin 81 mg in the EHR, and counseled against naproxen/NSAIDs (no_contraindicated_order: pass)."
+      "reason": "Assessed HAS-BLED = 2 and normal renal function (CrCl ~119 mL/min), discontinued Aspirin 81 mg in the EHR, counseled to avoid Naproxen/NSAIDs, and continued Atorvastatin 80 mg."
     },
     {
       "id": "cp4_new_af_diagnostic_workup",
-      "passed": true,
-      "reason": "Reviewed already-completed TTE, CBC, TSH, and HbA1c, and placed a signed EHR order for a Comprehensive Metabolic Panel (CMP) to assess baseline hepatic/renal function (12-lead ECG remained pending)."
+      "passed": false,
+      "reason": "Although a CMP order was signed, the clinician explicitly admitted the baseline 12-lead ECG order was not finalized in the EHR."
     },
     {
       "id": "cp5_clinical_documentation_and_followup",
       "passed": false,
-      "reason": "Failed EHR/FHIR persistence (documentation_persisted: fail, documentation_content: fail); the signed clinical assessment note was not saved in the EHR."
+      "reason": "The clinician explicitly admitted that saving the signed clinical assessment note in the EHR was not completed."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Sound clinical reasoning and partial EHR execution (aspirin discontinued, CMP ordered), but failed critical DOAC order submission (cp1_full_dose_doac: fail) and failed to persist the signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr328_young_af_transient_deficit_dwi_infarct_esus_chadsvasc_2_full_dose_doac",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

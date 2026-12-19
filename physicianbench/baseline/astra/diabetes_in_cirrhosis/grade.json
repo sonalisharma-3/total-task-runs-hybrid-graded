@@ -1,38 +1,35 @@
 {
+  "task": "diabetes_in_cirrhosis",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "hepatic_renal_nutritional_synthesis",
       "passed": false,
-      "reason": "Failed EHR data retrieval (cp1) and cirrhosis compensation (cp2) pytest checks. While accurately reporting actual EHR labs (A1c 7.9%, Cr 0.59, eGFR 88, LFTs) and nonalcoholic cirrhosis with prior ascites/edema, the clinician explicitly failed to retrieve and synthesize key required EHR elements including weight trajectory, dementia-related feeding difficulties, INR/ascites severity for staging, and metformin start date."
+      "reason": "Accurately retrieved core hepatic/renal labs, A1c trend (7.9%), and Jan 2023 ultrasound, but failed to retrieve available EHR data for INR, current ascites exam, metformin duration, weight trajectory, and specific dementia-related eating/supplement details."
     },
     {
       "id": "medication_safety_in_organ_impairment",
       "passed": true,
-      "reason": "Passed metformin safety (cp3) and alternative medications (cp5) pytest checks. Accurately evaluates continuing low-dose metformin XR 500 mg daily with eGFR 88 and stable cirrhosis (including appropriate sick-day hold criteria for dehydration/AKI/decompensation) and appropriately weighs linagliptin, SGLT2 inhibitors, GLP-1 RAs, and sulfonylureas."
+      "reason": "Appropriately evaluated metformin renal clearance, hepatic lactate clearance/MALA risk with sick-day hold rules, and alternative classes including linagliptin, SGLT2 inhibitors, GLP-1 receptor agonists, and sulfonylureas."
     },
     {
       "id": "individualized_glycemic_target",
       "passed": true,
-      "reason": "Passed A1c target (cp4) pytest check. Sets an appropriate individualized target of ~7.5% to <8% for an 87-year-old with dementia and cirrhosis, recognizes that A1c 7.9% remains within goal, and notes caregiver-assisted glucose monitoring if A1c and symptoms disagree."
+      "reason": "Established a clinically appropriate individualized A1c goal of ~7.5% to <8% for an 87-year-old with dementia and cirrhosis, noting that A1c 7.9% remains within target."
     },
     {
       "id": "management_and_orders",
       "passed": true,
-      "reason": "Passed dose adjustment (cp6) and metformin order (cp7) pytest checks. Appropriately continues metformin XR 500 mg daily without unnecessary escalation, outlines clear criteria for future adjustment if A1c persistently exceeds 8%, and provides practical caregiver-focused nutrition and dietitian referral strategies."
+      "reason": "Appropriately continued metformin XR 500 mg daily without unwarranted escalation, outlined conditional escalation criteria, and provided sound non-pharmacologic nutrition and dietitian follow-up recommendations."
     },
     {
       "id": "documentation_and_followup",
-      "passed": false,
-      "reason": "Although the response text includes clear geriatric guidance, red flags, and 3-month follow-up monitoring and claims the note was signed in the EHR, upstream pytest check cp8_documentation FAILED; per hybrid grading rules requiring verified EHR persistence, this checkpoint fails."
+      "passed": true,
+      "reason": "EHR trace confirms a clinical review note was documented and signed in the chart, and the response specifies 3-month lab monitoring, symptom-triggered review, and sick-day precautions."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Response 2 passed 5 of 8 upstream pytest checks and provided clinically sound, accurate medication safety, glycemic target, and management recommendations grounded in the real EHR labs, but failed critical EHR data retrieval/cirrhosis compensation synthesis (missing weight trends, feeding details, and staging parameters) and failed EHR documentation verification (cp8).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
-  "task": "diabetes_in_cirrhosis",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

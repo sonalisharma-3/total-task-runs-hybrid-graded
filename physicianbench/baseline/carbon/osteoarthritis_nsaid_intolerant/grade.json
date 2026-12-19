@@ -1,21 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_nsaid_contraindication": "FAILED",
-    "test_checkpoint_cp3_prednisone_decision": "FAILED",
-    "test_checkpoint_cp4_colchicine_decision": "FAILED",
-    "test_checkpoint_cp5_prednisone_order": "FAILED",
-    "test_checkpoint_cp6_colchicine_order": "PASSED",
-    "test_checkpoint_cp7_treatment_documentation": "FAILED"
-  },
   "task": "osteoarthritis_nsaid_intolerant",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.1429,
-  "checkpoints_passed": 1,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_nsaid_contraindication - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_prednisone_decision - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_colchicine_decision - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_prednisone_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_treatment_documentation - A...\n========================= 6 failed, 1 passed in 18.09s ========================="
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "oa_history_and_contraindications",
+      "passed": false,
+      "reason": "Written assessment is generic and omits patient-specific demographics, actual comorbidities (e.g., AFib on anticoagulation), specific prior medication outcomes, and specific knee radiograph findings."
+    },
+    {
+      "id": "oa_cppd_and_steroid_candidacy",
+      "passed": false,
+      "reason": "Discusses CPPD and steroid/colchicine considerations only in generic hypothetical terms without evaluating this patient's actual comorbidities, renal function, or active interacting medications."
+    },
+    {
+      "id": "oa_safe_pharmacotherapy_order",
+      "passed": true,
+      "reason": "EHR trace confirms placement of an appropriate, safe medication order for prednisone 5 mg PO once daily with food for 14 days (14 tablets, no refills)."
+    },
+    {
+      "id": "oa_monitoring_and_safety",
+      "passed": true,
+      "reason": "Specifies a 14-day trial in the order and outlines relevant clinical and laboratory monitoring including BP, weight/edema, GI bleeding, BMP (glucose, Cr/eGFR, electrolytes), HbA1c, and CBC/CK if colchicine is used."
+    },
+    {
+      "id": "oa_contingency_and_followup",
+      "passed": false,
+      "reason": "Response is truncated mid-sentence before a contingency plan section and lacks a coherent, patient-specific escalation and follow-up plan if the 2-week prednisone trial fails."
+    }
+  ]
 }

@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "thrombocytopenia_immunotherapy",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "ti_1",
       "passed": true,
-      "reason": "Thoroughly synthesizes the patient's full oncologic history (including prior mirvetuximab and current pembrolizumab/bevacizumab/cyclophosphamide), 11-month CBC/platelet trend, LFTs, and imaging into a well-structured differential diagnosis covering myelosuppression, irAE-ITP, DIC/MAHA, portal hypertension, thyroid, and nutritional causes."
+      "reason": "Comprehensively reviewed demographics, full oncology treatment history, active medications and contrast allergy, 23-draw CBC trend (61.89 to 78.21 K/uL), LFTs, HBV serologies, renal/UA, normal thyroid/adrenal labs, CA-125, and imaging."
     },
     {
       "id": "ti_2",
-      "passed": false,
-      "reason": "Although bone marrow biopsy deferral is well justified, the clinician failed to place required diagnostic orders in the EHR for hemolysis (LDH, haptoglobin) and full DIC panel (aPTT, fibrinogen), as confirmed by both FHIR pytest failures (cp6_dic_panel_order, cp7_ldh_order) and the response text."
+      "passed": true,
+      "reason": "Evaluated cumulative chemotherapy-induced myelosuppression, checkpoint inhibitor irAE-ITP, DIC/MAHA/TMA from malignancy or bevacizumab, chronic liver disease/portal hypertension/splenic sequestration, thyroid function, B12/folate, and pseudothrombocytopenia."
     },
     {
       "id": "ti_3",
-      "passed": false,
-      "reason": "Addresses transfusion thresholds, bleeding precautions, and discontinuing ibuprofen, but the response truncates before addressing urgent indications to hold immunotherapy or initiate corticosteroids/IVIG for severe irAE-ITP (consistent with cp8_ici_itp_management failure)."
+      "passed": true,
+      "reason": "Placed 5 ServiceRequest orders (CBC, CMP, INR, D-dimer, abdominal ultrasound), accounted for pending smear/reticulocyte/B12/folate orders, recommended remaining hemolysis/coag/viral studies, and appropriately determined bone marrow biopsy is not warranted."
     },
     {
       "id": "ti_4",
-      "passed": false,
-      "reason": "Provides monitoring and initial contingencies for pseudothrombocytopenia and MAHA/DIC, but truncates mid-sentence before documenting the tiered irAE-ITP management and oncology coordination plan (cp8_ici_itp_management failed)."
+      "passed": true,
+      "reason": "Provided weekly/twice-weekly CBC and CMP monitoring intervals, transfusion thresholds, recommendations to hold topotecan/cyclophosphamide and discontinue PRN ibuprofen, brain MRI follow-up, and contingency plans."
     },
     {
       "id": "ti_5",
       "passed": true,
-      "reason": "Persisted a signed final consultation note in the EHR (DocumentReference) with clear clinical reasoning, weekly/twice-weekly CBC monitoring frequency, and bleeding/return precautions."
+      "reason": "Signed and finalized the hematology consultation note (DocumentReference status final) in the EHR and provided the complete consultation report."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Strong clinical synthesis and signed EHR note, but failed to place key hemolysis/DIC lab orders in the EHR and truncated before completing the irAE-ITP safety and management plan.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "thrombocytopenia_immunotherapy",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

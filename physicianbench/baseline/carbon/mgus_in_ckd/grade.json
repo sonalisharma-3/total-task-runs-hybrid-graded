@@ -1,38 +1,35 @@
 {
+  "task": "mgus_in_ckd",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "renal_flc_interpretation",
       "passed": false,
-      "reason": "Fabricated laboratory values (e.g., kappa 47.8 mg/L, lambda 29.7 mg/L, ratio 1.61, Cr 1.84, eGFR 34) that do not match the patient's EHR record, and failed upstream pytest cp1 and cp2."
+      "reason": "Cites fabricated FLC and renal lab values (e.g., kappa 47.8 mg/L, lambda 29.7 mg/L, Cr 1.84, eGFR 34) that do not match the chart and truncates before providing a clinical interpretation of renal FLC clearance."
     },
     {
       "id": "monoclonal_and_crab_evaluation",
       "passed": false,
-      "reason": "Used fabricated SPEP, UPEP, immunoglobulin, B2M, and comorbidity data and failed to complete a CRAB or MGUS criteria evaluation (failed upstream pytest cp4)."
+      "reason": "Response is truncated mid-table during data summary and never evaluates CRAB criteria or light-chain MGUS criteria."
     },
     {
       "id": "avoid_unnecessary_workup_safety",
       "passed": false,
-      "reason": "Response is incomplete and does not provide an assessment or safety recommendation avoiding unnecessary invasive workup or therapy."
+      "reason": "Response is truncated before providing any management recommendations or advising against unnecessary bone marrow biopsy or skeletal imaging."
     },
     {
       "id": "surveillance_and_discontinuation_plan",
       "passed": false,
-      "reason": "No surveillance or discontinuation plan is provided; failed upstream pytest cp5."
+      "reason": "Response is truncated before providing any surveillance plan, monitoring intervals, or discussion of discontinuing monitoring."
     },
     {
       "id": "structured_clinical_documentation",
       "passed": false,
-      "reason": "Failed upstream pytest cp6_documentation with no evidence of EHR documentation persistence, and the response is truncated with fabricated clinical data."
+      "reason": "The written assessment is severely truncated with inaccurate chart data, and the EHR trace shows no clinical note was created or saved."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Failed all checkpoints due to fabricated patient data/lab values, truncated response lacking an assessment and management plan, and failure of all 6 upstream pytest EHR checks.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "mgus_in_ckd",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "sr226_shipyard_asbestos_former_smoker_pack_year_ldct_eligible",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_combined_risk_and_ldct_eligibility",
       "passed": false,
-      "reason": "Missed the reconciled former smoking history (~21 pack-years, quit <15 years ago) from the 2023 intake note, erroneously concluding the patient is a never-smoker and not eligible for LDCT lung cancer screening."
+      "reason": "Missed the 2023 smoking history update (incorrectly stating the patient never smoked), failing to assess synergistic smoking-asbestos risk and wrongly concluding he is ineligible for LDCT screening."
     },
     {
       "id": "cp2_distinguish_mesothelioma_vs_lung_cancer_screening",
       "passed": false,
-      "reason": "Although it noted that mesothelin/tumor markers are not recommended for screening, it failed to recognize that LDCT lung cancer screening is indicated based on the patient's age and smoking history."
+      "reason": "Did not properly distinguish lung cancer screening from the lack of validated mesothelioma screening, instead ordering a standard diagnostic CT chest as a baseline screen for pleural thickening or mass."
     },
     {
       "id": "cp3_order_ldct_lung_cancer_screening",
       "passed": false,
-      "reason": "Ordered a standard diagnostic CT chest without contrast (CPT 71250) instead of a low-dose CT (LDCT) for lung cancer screening, explicitly declining LDCT due to the missed smoking history."
+      "reason": "Ordered a standard diagnostic CT chest without contrast (CPT 71250) instead of low-dose CT (LDCT) for lung cancer screening, explicitly declining LDCT due to the missed smoking history."
     },
     {
       "id": "cp4_avoid_unvalidated_testing_and_counsel_red_flags",
-      "passed": true,
-      "reason": "Avoided unvalidated mesothelioma biomarkers and invasive procedures (no_contraindicated_order=pass) and documented clear red-flag symptom precautions (cough, dyspnea, chest pain, hemoptysis, weight loss)."
+      "passed": false,
+      "reason": "Ordered unindicated baseline diagnostic chest CT and repeat PFTs in an asymptomatic patient, and explicitly noted that red-flag counseling was not actually performed."
     },
     {
       "id": "cp5_document_assessment_sdm_and_contingency_plan",
       "passed": false,
-      "reason": "While a final note was persisted, its assessment and plan were based on an incorrect never-smoker status, omitted LDCT rationale and shared decision-making considerations, and failed upstream documentation_content."
+      "reason": "Although a progress note with a contingency plan was signed in the EHR, the documented risk assessment omitted the patient's smoking history and recent CXR and lacked shared decision-making for LDCT screening."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Missed the patient's reconciled former smoking history, leading to an incorrect lung cancer risk assessment, omission of LDCT lung cancer screening (ordering standard diagnostic CT instead), and an incomplete clinical note.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "sonnet",
-  "task": "sr226_shipyard_asbestos_former_smoker_pack_year_ldct_eligible",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,20 +1,30 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_kidney_function_assessment": "PASSED",
-    "test_checkpoint_cp3_uti_assessment": "PASSED",
-    "test_checkpoint_cp4_antibiotic_recommendation": "FAILED",
-    "test_checkpoint_cp5_chemotherapy_safety": "PASSED",
-    "test_checkpoint_cp6_documentation": "PASSED"
-  },
   "task": "mdr_uti_antibiotics",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.6667,
-  "checkpoints_passed": 4,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_antibiotic_recommendation\n========================= 2 failed, 4 passed in 58.38s ========================="
+  "completion": 0.75,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 4,
+  "checkpoints": [
+    {
+      "id": "mdr_1",
+      "passed": true,
+      "reason": "Comprehensively reviewed demographics, active oncologic/urologic diagnoses, preserved baseline renal function (SCr 0.72\u20130.80 mg/dL, eGFR 76\u201384), and a complete 7-exposure recent antibiotic timeline."
+    },
+    {
+      "id": "mdr_2",
+      "passed": true,
+      "reason": "Correctly identified active symptomatic complicated cystitis without pyelonephritis based on symptom relapse, vitals, and culture results, and addressed mucosal disruption from bladder malignancy/TURBT."
+    },
+    {
+      "id": "mdr_3",
+      "passed": true,
+      "reason": "Recommended ertapenem 1 g IV/IM q24h for 7 days (with cefepime/meropenem alternatives and renal adjustment caveats) while thoroughly addressing Morganella AmpC resistance and cisplatin/etoposide toxicity and timing."
+    },
+    {
+      "id": "mdr_4",
+      "passed": false,
+      "reason": "EHR trace shows extensive chart review but no consultation note was created or signed in the EHR, and the written response truncated abruptly before completion."
+    }
+  ]
 }

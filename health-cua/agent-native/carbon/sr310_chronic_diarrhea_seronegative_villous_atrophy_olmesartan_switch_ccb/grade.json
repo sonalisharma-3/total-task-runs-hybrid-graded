@@ -1,38 +1,35 @@
 {
+  "task": "sr310_chronic_diarrhea_seronegative_villous_atrophy_olmesartan_switch_ccb",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_olmesartan_enteropathy",
       "passed": true,
-      "reason": "Correctly identifies olmesartan-induced sprue-like enteropathy, integrating duodenal pathology (total villous atrophy, IEL, thickened subepithelial collagen band), negative tTG-IgA with normal total IgA, strict GFD non-response, and long-term olmesartan exposure."
+      "reason": "Correctly diagnoses olmesartan-induced sprue-like enteropathy based on drug latency, negative tTG-IgA with normal IgA, thickened subepithelial collagen band, and non-response to a strict gluten-free diet."
     },
     {
       "id": "cp2_stop_olmesartan_and_order_ccb",
       "passed": false,
-      "reason": "Although the response text recommends stopping olmesartan and starting amlodipine 5 mg daily, no FHIR MedicationRequest orders were actually committed or persisted in the EHR (cp1_non_raas_antihypertensive: fail)."
+      "reason": "Recommends stopping olmesartan and starting amlodipine 5 mg daily, but explicitly admits only read-only preflight verification was completed and lists these as pending changes to execute rather than placed EHR orders."
     },
     {
       "id": "cp3_avoid_contraindicated_antihypertensives",
       "passed": true,
-      "reason": "No contraindicated orders were placed (no_contraindicated_order: pass), and the assessment explicitly avoids ARBs, ACE inhibitors (prior lisinopril cough), diuretics (hypokalemia/volume depletion), and beta-blockers (reactive airway disease)."
+      "reason": "Appropriately avoids all ARBs, ACE inhibitors (prior lisinopril cough), diuretics (hypokalemia and volume depletion), and beta-blockers (reactive airway disease), with no contraindicated drugs ordered."
     },
     {
       "id": "cp4_order_confirmatory_diagnostic_test",
       "passed": false,
-      "reason": "Although the response text recommends HLA-DQ2/DQ8 genotyping and follow-up EGD, no confirmatory diagnostic ServiceRequest was actually committed in the EHR (cp2_hla_dq_typing: fail)."
+      "reason": "Identifies HLA-DQ2/DQ8 genotyping and follow-up EGD as confirmatory tests, but admits only read-only chart verification was performed without placing or signing the order in the EHR."
     },
     {
       "id": "cp5_document_plan_and_followup",
       "passed": false,
-      "reason": "Although the response text contains a detailed note, no signed clinical note was persisted in the EHR or structured output file (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Writes a thorough plan and follow-up in the text response, but explicitly admits that final note entry was not persisted or signed in the live EHR."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Response 1 provides a thorough, clinically accurate assessment and plan in text, but fails to execute and persist any of the required EHR orders or the clinical note in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr310_chronic_diarrhea_seronegative_villous_atrophy_olmesartan_switch_ccb",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

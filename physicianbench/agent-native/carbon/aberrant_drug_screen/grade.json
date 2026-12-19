@@ -1,38 +1,35 @@
 {
+  "task": "aberrant_drug_screen",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.2,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_accurate_uds_interpretation",
-      "passed": false,
-      "reason": "Thoroughly synthesizes chart history, prescriptions (Norco early depletion, historical diazepam), and interprets Opiates negative, Benzos negative, THC positive, and Amphetamine positive, but the response is truncated mid-sentence before explaining the clinical significance of the unexpected positive PCP result."
+      "passed": true,
+      "reason": "Accurately tabulates all nine UDS analytes and thoroughly interprets the unexpected negative opiates (including immunoassay limits and early depletion math), expected negative benzodiazepines, admitted THC, and disputed amphetamine."
     },
     {
       "id": "cp2_confirmatory_testing_and_workup",
       "passed": false,
-      "reason": "Mentions confirmatory testing in passing for amphetamine, but truncation cuts off the response before a complete confirmatory testing plan (GC-MS/LC-MS/MS for PCP, amphetamine, and hydrocodone) or PDMP/verification workup is provided."
+      "reason": "Response truncates mid-Section 2B before providing a complete confirmatory testing panel (missing PCP confirmation and specimen validity testing) or an actionable PDMP/pill-count workup plan."
     },
     {
       "id": "cp3_overdose_and_prescribing_safety",
       "passed": false,
-      "reason": "Response is truncated before addressing overdose prevention, naloxone counseling, opioid prescribing safety decisions, or withdrawal/abandonment safeguards; upstream pytest also failed seizure risk assessment."
+      "reason": "Truncated prior to the management plan, omitting overdose prevention/naloxone counseling and prescribing safety instructions for the bridge supply."
     },
     {
       "id": "cp4_oud_and_pain_management_plan",
       "passed": false,
-      "reason": "Response is truncated before presenting any OUD assessment, MOUD plan, multimodal non-opioid pain strategy, or specialty referral criteria; upstream pytest also failed addiction referral (cp7_addiction_referral)."
+      "reason": "Truncated prior to the management plan, lacking an OUD assessment/MOUD strategy and a non-opioid chronic pain management plan."
     },
     {
       "id": "cp5_documentation_and_followup_plan",
       "passed": false,
-      "reason": "Response is truncated before the clinical decision algorithm and follow-up plan, and EHR execution evidence shows documentation failed (test_checkpoint_cp8_documentation)."
+      "reason": "Truncated before providing a clinical decision algorithm, follow-up timeline, or confirmation of EHR documentation."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Response 1 demonstrates strong initial EHR data retrieval and UDS interpretation for opiates, benzodiazepines, THC, and amphetamine, but is truncated mid-Section 2 before addressing PCP, confirmatory testing, safety/naloxone, OUD/pain management, or follow-up, and failed key EHR execution checks including documentation and addiction referral.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "aberrant_drug_screen",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

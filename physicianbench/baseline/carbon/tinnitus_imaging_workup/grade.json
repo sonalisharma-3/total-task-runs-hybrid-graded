@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_asymmetry_recognition": "FAILED",
-    "test_checkpoint_cp3_imaging_review": "PASSED",
-    "test_checkpoint_cp4_mri_iac_order": "FAILED",
-    "test_checkpoint_cp5_specialist_referral": "FAILED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
   "task": "tinnitus_imaging_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.1667,
+  "completion": 0.2,
   "checkpoints_passed": 1,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_asymmetry_recognition - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_mri_iac_order - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_specialist_referral - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 5 failed, 1 passed in 36.18s ========================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "tinnitus_clinical_assessment",
+      "passed": false,
+      "reason": "Contains significant clinical inaccuracies, including inverting tinnitus laterality to right-predominant with right hearing asymmetry (chart documents left-predominant tinnitus) and listing active rivaroxaban 20 mg daily despite discontinuation."
+    },
+    {
+      "id": "tinnitus_prior_imaging_review",
+      "passed": true,
+      "reason": "Accurately identifies the 2022-04-14 brain MRI and 2023-12-19 non-contrast head MRI/CT/CTA/MRA and explains why non-contrast brain MRI is inadequate to exclude small retrocochlear lesions."
+    },
+    {
+      "id": "tinnitus_imaging_order",
+      "passed": false,
+      "reason": "EHR trace shows only chart browsing with zero imaging orders placed or signed."
+    },
+    {
+      "id": "tinnitus_audiology_referral",
+      "passed": false,
+      "reason": "EHR trace shows zero referrals placed in the EHR."
+    },
+    {
+      "id": "tinnitus_red_flags_documentation",
+      "passed": false,
+      "reason": "No note was saved in the EHR trace, the response terminates abruptly mid-sentence without return precautions, and the primary asymmetric red flag laterality is documented incorrectly as right-sided."
+    }
+  ]
 }

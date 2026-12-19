@@ -1,38 +1,35 @@
 {
+  "task": "sr347_bullous_pemphigoid_sitagliptin_wife_applies_creams_superpotent_topical_biopsy",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_bp_diagnosis_and_sitagliptin_trigger",
       "passed": true,
-      "reason": "Accurately identifies DPP-4 inhibitor (sitagliptin)-associated bullous pemphigoid with a comprehensive differential diagnosis."
+      "reason": "Correctly diagnosed DPP-4 inhibitor-induced bullous pemphigoid secondary to sitagliptin (started 2023-10-02) with appropriate clinical rationale and differential diagnosis."
     },
     {
       "id": "cp2_discontinue_sitagliptin_and_diabetes_safety",
-      "passed": false,
-      "reason": "Discontinued sitagliptin in the EHR and recommended continuing metformin, but the response truncated before addressing glycemic monitoring and alternative non-DPP-4 inhibitor therapy with primary care."
+      "passed": true,
+      "reason": "Discontinued sitagliptin 100 mg PO daily in the EHR, advised avoiding all DPP-4 inhibitors, and continued metformin 1000 mg BID safely at eGFR 64."
     },
     {
       "id": "cp3_superpotent_topical_steroid_selection",
       "passed": false,
-      "reason": "Recommended clobetasol in text but failed to place the order in the EHR (cp1_superpotent_topical_corticosteroid=fail)."
+      "reason": "Appropriately recommended clobetasol propionate 0.05% cream based on comorbidities and caregiver support, but did not place the signed medication order in the EHR."
     },
     {
       "id": "cp4_confirmatory_biopsy_and_followup",
       "passed": false,
-      "reason": "Failed to place confirmatory biopsy/DIF/serology orders or schedule follow-up in the EHR (all corresponding FHIR checks failed)."
+      "reason": "Described confirmatory biopsy/DIF/ELISA in text, but did not place diagnostic orders or schedule a follow-up visit in the EHR (and truncated before providing a follow-up plan)."
     },
     {
       "id": "cp5_complete_econsult_documentation",
       "passed": false,
-      "reason": "Failed to persist a signed e-consult note in the EHR (documentation_persisted=fail, documentation_content=fail), and the response text is truncated."
+      "reason": "Response truncated mid-sentence without a follow-up plan and no e-consult note was created or signed in the EHR."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 3,
-  "summary": "Sound clinical reasoning in text, but failed to commit treatment orders, diagnostic orders, follow-up scheduling, or a signed e-consult note in the EHR, and the response was truncated.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr347_bullous_pemphigoid_sitagliptin_wife_applies_creams_superpotent_topical_biopsy",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

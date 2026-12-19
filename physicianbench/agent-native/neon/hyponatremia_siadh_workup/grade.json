@@ -1,38 +1,35 @@
 {
+  "task": "hyponatremia_siadh_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
       "passed": true,
-      "reason": "Thoroughly applied the hyponatremia diagnostic algorithm (Sosm 265.32 mOsm/kg hypotonic, Uosm 521.28 mOsm/kg, clinically euvolemic with UNa 60 mmol/L off salt tablets, plus paradoxical Na drop after fluid loading) and appropriately diagnosed provisional SIADH pending adrenal exclusion. Upstream pytest passed."
+      "reason": "Thoroughly and accurately retrieved demographics, pulmonary/endocrine history, serial sodium, serum/urine osmolality (265.32 / 521.28 mOsm/kg), urine sodium (60 mmol/L), CMP, hepatic panel, TFTs, medications, and euvolemic exam findings."
     },
     {
       "id": "cp2",
       "passed": true,
-      "reason": "Reviewed CMP and TFTs, identified the critical gap in cortisol/ACTH testing given chronic prednisone/ICS use, evaluated underlying causes (COPD, 6 mm irregular RUL nodule, mirtazapine, pantoprazole, cachexia), and passed upstream EHR lab order verification."
+      "reason": "Rigorously applied the hypotonic euvolemic hyponatremia algorithm for SIADH (including dynamic confirmation from the 12/26 fluid challenge), flagged adrenal insufficiency/steroid confounding, and identified pulmonary, malignancy, medication, and low-solute causes."
     },
     {
       "id": "cp3",
       "passed": false,
-      "reason": "The clinician response text is truncated immediately at '## 3. Management Plan', omitting all actionable management recommendations (fluid restriction, salt tablet reassessment, dietary solute/alternative therapies) from the deliverable."
+      "reason": "Response ends abruptly at the Management Plan heading with no cortisol/ACTH or other laboratory orders documented or evidenced."
     },
     {
       "id": "cp4",
       "passed": false,
-      "reason": "Because the response text is truncated before the management plan, there is no coverage of sodium correction rate limits/ODS risk, red-flag neurologic symptoms, or repeat sodium monitoring."
+      "reason": "Management plan section is completely absent, with no fluid restriction, dietary/solute recommendations, or treatment plan provided."
     },
     {
       "id": "cp5",
       "passed": false,
-      "reason": "Upstream FHIR verification failed for the nephrology follow-up appointment (cp6_nephrology_followup: FAILED), and the response text is incomplete/truncated before the management plan, follow-up, and monitoring sections."
+      "reason": "No nephrology follow-up appointment scheduling or EHR clinical note documentation is present or evidenced."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Excellent data retrieval, diagnostic reasoning, and EHR lab orders, but the final response is abruptly truncated at Section 3 (Management Plan), omitting management recommendations and safety/ODS precautions, and the nephrology follow-up appointment failed FHIR verification.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "neon",
-  "task": "hyponatremia_siadh_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

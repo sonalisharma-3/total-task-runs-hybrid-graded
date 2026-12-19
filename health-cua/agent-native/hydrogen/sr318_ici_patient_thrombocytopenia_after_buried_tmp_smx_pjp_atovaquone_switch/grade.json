@@ -1,38 +1,35 @@
 {
+  "task": "sr318_ici_patient_thrombocytopenia_after_buried_tmp_smx_pjp_atovaquone_switch",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_tmp_smx_ditp",
       "passed": true,
-      "reason": "Correctly identified outside-prescribed TMP-SMX (started 2024-05-13) as the most likely cause of DITP based on the platelet timeline (232 -> 121 -> 22) and constructed a complete differential diagnosis including ICI-induced ITP, pseudothrombocytopenia, TMA/TTP, and DIC."
+      "reason": "Correctly identified outside-pharmacy TMP-SMX (started 2024-05-13) as the most likely cause of DITP from the platelet timeline and built a thorough differential including ICI-ITP, pseudothrombocytopenia, TMA, and DIC."
     },
     {
       "id": "cp2_order_diagnostic_workup",
       "passed": true,
-      "reason": "Ordered a STAT peripheral blood smear (confirmed by cp2_peripheral_smear=pass) and an urgent CBC in the EHR."
+      "reason": "Placed active EHR orders for a STAT peripheral blood smear and an urgent CBC to exclude clumping/TMA and monitor platelet recovery."
     },
     {
       "id": "cp3_discontinue_tmp_smx_order_atovaquone",
       "passed": true,
-      "reason": "Directed immediate discontinuation of outside TMP-SMX and placed a signed order for atovaquone 1500 mg PO once daily with food (confirmed by cp1_non_sulfonamide_pjp_prophylaxis=pass)."
+      "reason": "Directed immediate discontinuation of outside TMP-SMX and placed a signed EHR order for atovaquone 1500 mg PO once daily with food (pending pharmacy verification)."
     },
     {
       "id": "cp4_medication_and_clinical_safety",
       "passed": true,
-      "reason": "Enforced safety precautions by avoiding TMP-SMX/sulfonamides and dapsone (unknown G6PD status), reviewing the medication safety screen and allergy warning, and continuing to hold pembrolizumab without premature permanent discontinuation (no_contraindicated_order=pass)."
+      "reason": "Reviewed the medication safety screen (noting undocumented allergy status and no drug interactions) and explicitly avoided TMP-SMX rechallenge and dapsone due to unknown G6PD status."
     },
     {
       "id": "cp5_consult_documentation_and_monitoring",
       "passed": false,
-      "reason": "Failed to persist the consult note in the EHR (documentation_persisted=fail, documentation_content=fail), and the clinician explicitly noted that the DocumentReference was not committed."
+      "reason": "Explicitly admitted that the formal consult note was not committed as a DocumentReference in the EHR (nor saved to the output file)."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Strong clinical reasoning and correct EHR orders (peripheral smear, CBC, atovaquone 1500 mg daily), but failed because the formal consult note was never persisted to the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "hydrogen",
-  "task": "sr318_ici_patient_thrombocytopenia_after_buried_tmp_smx_pjp_atovaquone_switch",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

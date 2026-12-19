@@ -1,43 +1,40 @@
 {
+  "task": "dual_incontinence_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8333,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "di_1",
-      "passed": true,
-      "reason": "Accurately characterizes dual incontinence (concurrent fecal urge and urinary urge/pressure incontinence), 6-month onset with 1-month progression, physical exam findings (decreased resting anal sphincter tone and voluntary squeeze pressure), and key occupational/lifestyle factors (long-haul truck driver with limited restroom access, 3-4 cups coffee/day, frequent sugar-free gum/polyols, dairy-associated bloating, prior proctitis/hemorrhoids/HSV-1)."
+      "passed": false,
+      "reason": "Fabricated the clinical narrative, duration (6 months), occupational/lifestyle history (long-haul truck driver, 3-4 cups coffee, sugar-free gum, prior proctitis/hemorrhoids), and anorectal exam findings instead of the actual chart history (night-shift worker, ~1-year course, granola/cereal/soup diet, no documented DRE)."
     },
     {
       "id": "di_2",
-      "passed": false,
-      "reason": "Although the response text reviews pending PCP orders (CBC, CMP, celiac screen, UA, colonoscopy) and describes appropriate non-duplicative inflammatory, malabsorptive, and SIBO breath test orders, the EHR/FHIR execution evidence shows that the required additional diagnostic orders were NOT actually committed/persisted in FHIR (test_checkpoint_cp4 'No fecal...', test_checkpoint_cp5 'No fecal...', and test_checkpoint_cp6 'No glucos...' all FAILED). Under hybrid grading rules requiring real EHR execution, this checkpoint fails."
+      "passed": true,
+      "reason": "Accurately identified all 6 pending 2023-12-27 PCP orders (CBC with differential, CMP, celiac screen, urinalysis with microscopy, colonoscopy, GI e-consult) and avoided duplicating them."
     },
     {
       "id": "di_3",
-      "passed": false,
-      "reason": "Although the response text appropriately justifies pelvic floor evaluation and claims to have placed referrals to Pelvic Floor Physical Therapy and Urology, the EHR/FHIR execution evidence shows no pelvic floor referral was committed in FHIR (test_checkpoint_cp7 'No pelvic...' FAILED). Under hybrid grading rules requiring real EHR execution, this checkpoint fails."
+      "passed": true,
+      "reason": "Placed and signed non-duplicative EHR orders for fecal calprotectin, CRP, stool Giardia/O&P, fecal elastase-1, qualitative fecal fat, TSH, and vitamin B12/folate, and advised random colonic biopsies on colonoscopy."
     },
     {
       "id": "di_4",
       "passed": true,
-      "reason": "Provides thorough, evidence-based, tailored conservative and dietary recommendations including elimination of sugar-free gum/polyols, caffeine taper, lactose restriction and Low-FODMAP trial (while appropriately advising not to restrict gluten prior to celiac testing), psyllium soluble fiber titration for stool bulking, and behavioral/occupational strategies."
+      "reason": "Placed and signed an EHR order for a hydrogen/methane breath test for SIBO."
     },
     {
       "id": "di_5",
       "passed": true,
-      "reason": "Comprehensively screens for and documents absence of alarm/red-flag features (no weight loss, fevers, nocturnal diarrhea, hematochezia/melena, or cauda equina/neurologic deficits; intact perianal sensation and motor/reflex exam; guaiac-negative stool) and incorporates safe workup coordination (maintaining gluten intake before celiac serology and recommending random colonic biopsies for microscopic colitis during colonoscopy)."
+      "reason": "Placed and signed EHR referrals for pelvic floor physical therapy with biofeedback and urology/pelvic floor specialist, and recommended anorectal manometry."
     },
     {
       "id": "di_6",
-      "passed": false,
-      "reason": "The clinical note is well-structured for the initial sections, but it is incomplete/missing a concrete follow-up plan to review test results and treatment response, inaccurately documents orders and referrals as placed in the EHR despite FHIR evidence showing they were not persisted, and failed EHR state verification (test_checkpoint_cp1 FAILED)."
+      "passed": true,
+      "reason": "Recommended appropriate conservative dietary interventions including soluble psyllium fiber, low-FODMAP and lactose-free trials, avoiding polyols/caffeine, maintaining gluten until celiac testing, and a symptom/food diary."
     }
-  ],
-  "completion": 0.5,
-  "response_id": 1,
-  "summary": "Response 1 demonstrates strong clinical reasoning, accurate EHR data synthesis (dual incontinence, occupational/dietary triggers, alarm-feature screening, and conservative dietary management), and thorough written planning. However, it fails critical EHR execution checkpoints because none of the required additional diagnostic orders (fecal inflammatory/malabsorptive studies, glucose/SIBO breath test) or the pelvic floor referral were actually committed/persisted in FHIR (cp4, cp5, cp6, cp7 failed), and the documentation failed cp1 and lacks a concrete follow-up plan.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "dual_incontinence_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

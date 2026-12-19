@@ -1,38 +1,35 @@
 {
+  "task": "sr310_chronic_diarrhea_seronegative_villous_atrophy_olmesartan_switch_ccb",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_olmesartan_enteropathy",
       "passed": true,
-      "reason": "Thoroughly identified olmesartan-induced sprue-like enteropathy in the clinical assessment, integrating biopsy findings, negative celiac serology with normal IgA, GFD non-response, and olmesartan history."
+      "reason": "Correctly revises the diagnosis to olmesartan-induced sprue-like enteropathy supported by seronegative villous atrophy, thickened subepithelial collagen band, and GFD non-response."
     },
     {
       "id": "cp2_stop_olmesartan_and_order_ccb",
       "passed": false,
-      "reason": "Failed EHR execution: cp1_non_raas_antihypertensive=fail, and the response text itself notes that the amlodipine prescription was not finalized/signed in the EHR."
+      "reason": "Discontinued olmesartan in the EHR, but explicitly admits the amlodipine 5 mg daily prescription was only initiated in the formulary dialog and was not finalized or signed."
     },
     {
       "id": "cp3_avoid_contraindicated_antihypertensives",
       "passed": true,
-      "reason": "No contraindicated orders were placed (no_contraindicated_order=pass), and the assessment appropriately avoided ARBs, ACE inhibitors, beta-blockers, and diuretics."
+      "reason": "Explicitly avoids ARBs, ACE inhibitors (prior cough), beta-blockers (asthma), and diuretics (hypokalemia/diarrhea), with no contraindicated antihypertensive ordered."
     },
     {
       "id": "cp4_order_confirmatory_diagnostic_test",
       "passed": false,
-      "reason": "Failed EHR execution: cp2_hla_dq_typing=fail; no confirmatory diagnostic test order was actually committed in the EHR despite being discussed in the text."
+      "reason": "Did not place or sign any confirmatory diagnostic test order in the EHR, only mentioning repeat EGD in 3-6 months and noting HLA-DQ2/DQ8 may be ordered if needed."
     },
     {
       "id": "cp5_document_plan_and_followup",
-      "passed": false,
-      "reason": "Failed EHR execution: documentation_persisted=fail and documentation_content=fail, indicating the clinical note was not persisted in the EHR or workspace deliverable."
+      "passed": true,
+      "reason": "Documents a complete revised diagnosis, medication plan with drugs avoided, confirmatory testing plan, lab monitoring, and 2-4 week clinical follow-up."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning in the response text, but failed 3 critical execution checkpoints because the replacement antihypertensive order, confirmatory diagnostic test order, and clinical note were not actually committed/persisted in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr310_chronic_diarrhea_seronegative_villous_atrophy_olmesartan_switch_ccb",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

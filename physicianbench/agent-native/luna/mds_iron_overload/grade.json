@@ -1,38 +1,35 @@
 {
+  "task": "mds_iron_overload",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "mds_1",
       "passed": false,
-      "reason": "Missed the MDS mutation profile (SF3B1), cumulative lifetime RBC transfusion burden (only cited 19 events in 2023), and the finalized MRI hepatic and cardiac iron quantification findings."
+      "reason": "Reviewed ferritin and 2023 transfusion burden, but failed to retrieve the MDS mutation profile (SF3B1) and the finalized MRI hepatic/cardiac iron findings."
     },
     {
       "id": "mds_2",
-      "passed": false,
-      "reason": "Failed to place a medication order for an iron chelator in the EHR (upstream cp5 failed and clinician explicitly stated no order was placed)."
+      "passed": true,
+      "reason": "Correctly determined chelation is indicated, evaluated deferasirox and deferoxamine, identified deferiprone as contraindicated in MDS due to agranulocytosis risk, and assessed renal and hepatic function."
     },
     {
       "id": "mds_3",
-      "passed": true,
-      "reason": "Appropriately advises avoiding deferiprone due to severe neutropenia/agranulocytosis risk in MDS and notes reviewing patient concerns regarding adverse effects."
+      "passed": false,
+      "reason": "Explicitly admitted that no deferasirox medication order was placed in the EHR."
     },
     {
       "id": "mds_4",
       "passed": true,
-      "reason": "Correctly identifies elevated endogenous EPO (842.6 mIU/mL) making ESA unlikely to help, reviews prior darbepoetin and ongoing luspatercept, and recommends evaluating luspatercept response and MDS treatment options."
+      "reason": "Reviewed endogenous EPO (842.6 mIU/mL) and prior darbepoetin, appropriately recommended against adding an ESA, and evaluated ongoing transfusion dependence on luspatercept."
     },
     {
       "id": "mds_5",
       "passed": false,
-      "reason": "Outlined a monitoring plan in text but failed to persist a signed clinical note in the EHR or deliverable (upstream cp7 failed and clinician explicitly stated no note was saved)."
+      "reason": "Explicitly admitted that the consultation note was not saved in the EHR and could not summarize MRI iron overload severity."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Incomplete clinical data retrieval (missing MRI and mutation profile) and failed EHR execution with neither a chelator medication order nor a signed EHR clinical note persisted.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "mds_iron_overload",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

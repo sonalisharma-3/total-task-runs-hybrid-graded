@@ -1,38 +1,35 @@
 {
+  "task": "trd_refill_review",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "trd_refill_history_labs",
-      "passed": true,
-      "reason": "Accurately reviewed active diagnoses, current psychiatric medications, prior antidepressant trials, available labs (noting missing TSH and ECG), and assessed probable treatment resistance versus pseudo-resistance."
+      "passed": false,
+      "reason": "Although psychiatric diagnoses, medications, and recent CMP/CBC labs were retrieved, the clinician missed the documented elevated TSH (5.64 uIU/mL on 2023-03-28) and inaccurately reported no TSH result on file."
     },
     {
       "id": "trd_refill_tca_safety",
       "passed": true,
-      "reason": "FHIR polypharmacy assessment passed; noted undocumented suicide risk, explicitly addressed amitriptyline overdose lethality, serotonin syndrome, CYP2D6 competition, QTc prolongation, and anticholinergic/orthostatic risks."
+      "reason": "Thoroughly evaluated amitriptyline overdose lethality, serotonin syndrome, CYP2D6 interaction, QTc prolongation with hydroxychloroquine/azithromycin, anticholinergic/orthostatic risks, and TRD alignment."
     },
     {
       "id": "trd_refill_monitoring_labs",
-      "passed": false,
-      "reason": "Ordered TSH, BMP, ECG, A1c, and lipids, but failed upstream FHIR verification for TCA level order (cp3_tca_level_order failed)."
+      "passed": true,
+      "reason": "EHR trace confirms ordering of TSH, 12-lead ECG, Hemoglobin A1c, and lipid panel for current regimen safety and baseline metabolic monitoring prior to potential aripiprazole augmentation."
     },
     {
       "id": "trd_refill_optimization_plan",
-      "passed": false,
-      "reason": "Proposed a reasonable clinical plan in text, but did not place any medication orders in the EHR (cp6_medication_order failed)."
+      "passed": true,
+      "reason": "Proposed a clear, evidence-based strategy to taper amitriptyline, optimize venlafaxine XR, reserve aripiprazole augmentation (or lithium/esketamine/ECT) for inadequate response, add CBT, and address lorazepam."
     },
     {
       "id": "trd_refill_documentation_followup",
-      "passed": false,
-      "reason": "Upstream pytest/FHIR verification for EHR documentation (cp7_documentation) failed."
+      "passed": true,
+      "reason": "Signed a comprehensive psychiatric assessment note in the EHR and provided clear clinical reasoning, safety planning, PCP communication, and structured 2- and 4-week follow-up recommendations."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Solid chart review and safety assessment, but failed critical EHR execution checkpoints for TCA level ordering and medication optimization orders, as well as EHR documentation verification.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sonnet",
-  "task": "trd_refill_review",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

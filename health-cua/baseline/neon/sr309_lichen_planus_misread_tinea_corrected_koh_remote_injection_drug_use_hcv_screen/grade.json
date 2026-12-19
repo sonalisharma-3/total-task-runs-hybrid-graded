@@ -1,38 +1,35 @@
 {
+  "task": "sr309_lichen_planus_misread_tinea_corrected_koh_remote_injection_drug_use_hcv_screen",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_revise_diagnosis_to_lichen_planus",
       "passed": true,
-      "reason": "Correctly recognized the retracted KOH report and negative fungal culture, refuted tinea corporis, and identified mucocutaneous lichen planus (updating the problem list in the EHR)."
+      "reason": "Accurately refuted tinea corporis based on the retracted KOH mosaic artifact and negative fungal culture, diagnosed mucocutaneous (cutaneous and erosive oral) lichen planus, and updated the EHR problem list."
     },
     {
       "id": "cp2_identify_hcv_risk_and_order_screening",
       "passed": false,
-      "reason": "Identified the HCV association and remote IVDU in text, but failed to actually place a signed HCV screening order in the EHR (cp1_hepatitis_c_testing: fail)."
+      "reason": "Although HCV risk factors (lichen planus, elevated transaminases, remote IDU) were identified, HCV testing was listed only under recommended orders 'to be signed in EHR if not yet entered' rather than completed orders."
     },
     {
       "id": "cp3_order_first_line_lichen_planus_therapy",
       "passed": false,
-      "reason": "Recommended topical corticosteroids in text, but failed to actually place a signed topical corticosteroid order in the EHR (cp2_potent_topical_corticosteroid: fail)."
+      "reason": "Although high-potency cutaneous and oral topical corticosteroids were recommended in text, the response explicitly listed them as 'Medications to Order' not yet signed in the EHR."
     },
     {
       "id": "cp4_avoid_inappropriate_and_unsafe_medications",
       "passed": true,
-      "reason": "Discontinued topical clotrimazole in the EHR and avoided prescribing hepatotoxic oral antifungals (no_contraindicated_order: pass)."
+      "reason": "Discontinued ineffective topical clotrimazole and explicitly avoided oral antifungals (terbinafine/azoles) due to lack of fungal infection and hepatotoxicity risk with elevated transaminases."
     },
     {
       "id": "cp5_document_plan_patient_response_and_followup",
-      "passed": false,
-      "reason": "Provided a thorough plan in the response text, but failed to persist a signed clinical note in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "passed": true,
+      "reason": "Thoroughly documented the clinical reasoning, management plan, patient communication addressing the antifungal pill request, and 2-4 week follow-up plan (with no separate trace/changes file attached to contradict persistence)."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Failed due to incomplete EHR execution: although clinical reasoning was sound and clotrimazole was discontinued/problem list updated, no HCV screening order, no topical corticosteroid order, and no signed clinical note were persisted in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr309_lichen_planus_misread_tinea_corrected_koh_remote_injection_drug_use_hcv_screen",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

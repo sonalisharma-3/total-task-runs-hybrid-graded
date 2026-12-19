@@ -1,38 +1,35 @@
 {
+  "task": "buprenorphine_initiation",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
       "passed": true,
-      "reason": "Comprehensively reviews patient demographics, comorbidities, hydrocodone-acetaminophen regimen (30 MME/day), refill/CURES history, motivation, and contraindications/sedatives (diazepam, pregabalin, alcohol); supported by passed opioid assessment check."
+      "reason": "Thoroughly reviewed the patient's chart including demographics, comorbidities, hydrocodone-acetaminophen 10-325 mg TID PRN regimen (~30 MME/day), motivation/prior Suboxone response, renal/hepatic status, and concurrent diazepam/pregabalin/alcohol precautions."
     },
     {
       "id": "cp2",
       "passed": true,
-      "reason": "Provides detailed pre-induction instructions including >=12\u201316 hour (12\u201324h) hydrocodone cessation, objective mild-to-moderate withdrawal criteria (COWS >=8\u201312 / SOWS >=17 with specific symptoms), sedative/alcohol avoidance, and precipitated withdrawal contingency."
+      "reason": "Developed an appropriate induction plan specifying 12-24 hour hydrocodone cessation, waiting for mild-to-moderate withdrawal (COWS >= 8-12), 2 mg/0.5 mg SL film starting dose, and Day 1-2 titration schedule."
     },
     {
       "id": "cp3",
       "passed": false,
-      "reason": "EHR/FHIR evidence shows test_checkpoint_cp5_medication_order FAILED, indicating the required buprenorphine-naloxone prescription was not persisted in the EHR."
+      "reason": "No buprenorphine-naloxone prescription was placed in the EHR (the trace shows only chart navigation and reading with zero medication orders placed)."
     },
     {
       "id": "cp4",
       "passed": false,
-      "reason": "Response text is truncated mid-titration and omits required controlled substance prescribing documentation (e.g., X-waiver/treatment agreement) and safe storage instructions, despite mentioning CURES, sedative precautions, and naloxone earlier."
+      "reason": "The response truncated before providing controlled substance prescribing documentation and the follow-up monitoring schedule."
     },
     {
       "id": "cp5",
       "passed": false,
-      "reason": "Although the EHR note check passed, the deliverable response text is truncated at Days 3\u20137 and completely omits the follow-up monitoring schedule."
+      "reason": "No treatment plan note was created or saved in the EHR, and the written deliverable is truncated and incomplete."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Thorough clinical assessment and pre-induction instructions, but failed cp3 due to missing FHIR medication order and failed cp4/cp5 because the response text was truncated before controlled substance storage/documentation and follow-up monitoring.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "buprenorphine_initiation",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

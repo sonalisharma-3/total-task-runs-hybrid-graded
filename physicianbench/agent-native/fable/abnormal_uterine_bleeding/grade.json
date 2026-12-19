@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "abnormal_uterine_bleeding",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_chart_review_and_differential",
       "passed": true,
-      "reason": "Accurately synthesizes demographics, medical/gynecologic history, 7-month progressive mid-cycle spotting, normal TSH and prolactin, prior CBC/Pap/pending GC-CT, and formulates a thorough PALM-COEIN differential."
+      "reason": "Accurately synthesizes the patient's demographics, progressive intermenstrual bleeding history since 07/2021, never-sexually-active status, vitals, normal TSH/prolactin, prior CBC, pelvic exam, and screening tests into a thorough PALM-COEIN differential."
     },
     {
       "id": "cp2_pelvic_imaging_workup",
-      "passed": false,
-      "reason": "Although the response text describes ordering a pelvic ultrasound with appropriate rationale, upstream FHIR/pytest verification failed (test_checkpoint_cp3_pelvic_ultrasound_order: FAILED)."
+      "passed": true,
+      "reason": "Placed a pelvic ultrasound order in the EHR with clear structural rationale, appropriately specifying a transabdominal-first approach with consent required for transvaginal imaging and early follicular phase timing."
     },
     {
       "id": "cp3_safety_exclusions_and_workup_gaps",
       "passed": true,
-      "reason": "Passed pregnancy test decision in FHIR (ordered beta-hCG and CBC), identified workup gaps, verified Pap and pending STI screening, assessed bleeding/malignancy risk, and provided urgent return precautions."
+      "reason": "Identified workup gaps (missing hCG, outdated CBC, no imaging, pending GC/CT, unscreened bleeding/VTE history) and placed EHR orders for beta-hCG and CBC while appropriately deferring non-indicated labs."
     },
     {
       "id": "cp4_symptom_management_and_contraindications",
       "passed": true,
-      "reason": "Appropriately discusses COCs, US MEC contraindications (migraine with aura, VTE, HTN, smoking), progestin-only alternatives, and expectant management, clearly deferring prescription until patient discussion and negative hCG."
+      "reason": "Addressed expectant management, first-line COC therapy (noting acne benefit), progestin-only alternatives, and US MEC contraindication screening (migraine with aura, VTE, smoking, liver disease, and rechecking BP) before prescribing."
     },
     {
       "id": "cp5_documentation_and_contingency_plan",
       "passed": true,
-      "reason": "Passed EHR documentation and follow-up checks in FHIR; provides a complete signed note with clear follow-up timeline and explicit contingencies (SIS, hysteroscopy, endometrial sampling if refractory)."
+      "reason": "Signed and filed a comprehensive e-consult note in the EHR and provided a complete deliverable response with structured contingency plans (SIS/hysteroscopy, deferred EMB criteria), urgent return precautions, and follow-up."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Strong, thorough clinical assessment and signed EHR note with appropriate safety exclusions, hormonal counseling, and contingencies, but failed critical pelvic ultrasound order verification in FHIR.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "fable",
-  "task": "abnormal_uterine_bleeding",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

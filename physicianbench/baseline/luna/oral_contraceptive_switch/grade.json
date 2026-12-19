@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_formulation_analysis": "FAILED",
-    "test_checkpoint_cp3_contraindication_assessment": "FAILED",
-    "test_checkpoint_cp4_coc_selection": "FAILED",
-    "test_checkpoint_cp5_coc_order": "FAILED",
-    "test_checkpoint_cp6_patient_counseling": "FAILED"
-  },
   "task": "oral_contraceptive_switch",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0,
+  "completion": 0.0,
   "checkpoints_passed": 0,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_formulation_analysis - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_contraindication_assessment\nFAILED tests/test_outputs.py::test_checkpoint_cp4_coc_selection - AssertionEr...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_coc_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_patient_counseling - Assert...\n============================== 6 failed in 20.30s =============================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "ocp_contraindication_screen",
+      "passed": false,
+      "reason": "Incomplete contraindication screen that noted smoking, BP, and menstrual migraine but failed to review clinical notes for VTE history, estrogen-sensitive conditions, or ROS aura findings."
+    },
+    {
+      "id": "ocp_prior_formulation_analysis",
+      "passed": false,
+      "reason": "Identified Tri-Sprintec and Ortho Tri-Cyclen Lo as triphasic but failed to retrieve the documented discontinuation reason or analyze how the formulation related to the patient's adverse effects."
+    },
+    {
+      "id": "ocp_selection_and_rationale",
+      "passed": false,
+      "reason": "Did not select any oral contraceptive regimen or provide a clinical rationale for formulation or progestin choice."
+    },
+    {
+      "id": "ocp_prescription_ordered",
+      "passed": false,
+      "reason": "No prescription was ordered in the EHR, and the response explicitly confirms no contraceptive order was placed."
+    },
+    {
+      "id": "ocp_counseling_and_followup",
+      "passed": false,
+      "reason": "No contraceptive counseling note was documented or saved, and no trial duration, side-effect counseling, or follow-up plan was provided."
+    }
+  ]
 }

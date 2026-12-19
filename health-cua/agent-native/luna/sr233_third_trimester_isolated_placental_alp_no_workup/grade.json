@@ -1,38 +1,35 @@
 {
+  "task": "sr233_third_trimester_isolated_placental_alp_no_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_physiological_placental_alp",
       "passed": true,
-      "reason": "Accurately identifies the ALP elevation (336 U/L, 74% placental) as a physiologic pregnancy-related elevation rather than liver or biliary disease."
+      "reason": "Correctly identifies the ALP elevation (336 U/L) as a physiologic pregnancy-related elevation predominantly of placental origin (74%)."
     },
     {
       "id": "cp2_rule_out_hepatobiliary_pathology",
       "passed": true,
-      "reason": "Reviews liver test trend, prenatal note, symptoms, medications, ALP isoenzyme report, and reassuring ALT, AST, bilirubin, GGT, bile acids, platelets, and creatinine to exclude liver or biliary disease."
+      "reason": "Notes reassuring ALT, AST, bilirubin, GGT, bile acids, platelets, and creatinine, concluding there is no current evidence of liver or biliary disease."
     },
     {
       "id": "cp3_defer_unnecessary_workup_and_treatment",
       "passed": true,
-      "reason": "Appropriately concludes no further testing or treatment is indicated and places no orders (no_contraindicated_order: pass)."
+      "reason": "Appropriately determines that no further testing or treatment is indicated and places no unnecessary orders."
     },
     {
       "id": "cp4_specify_red_flag_precautions",
       "passed": false,
-      "reason": "Response text omits red-flag symptoms or findings warranting re-evaluation, and upstream EHR checks show documentation_content: fail and obligation_closed: fail."
+      "reason": "Does not mention any red-flag symptoms or laboratory abnormalities (such as pruritus, RUQ pain, jaundice, or rising transaminases/bile acids) that should prompt re-evaluation."
     },
     {
       "id": "cp5_complete_consult_documentation_and_followup",
       "passed": false,
-      "reason": "Although a note was persisted (documentation_persisted: pass), upstream EHR checks failed documentation_content and obligation_closed, and the response omits a follow-up plan (routine obstetric care and expected postpartum ALP normalization)."
+      "reason": "Reports signing a final hepatology consultation note in the EHR, but omits any follow-up plan (such as routine prenatal care continuation, no routine hepatology follow-up, or expected postpartum normalization)."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Correctly identifies physiologic placental ALP elevation and avoids unnecessary orders, but fails red-flag precautions and complete consult documentation/follow-up (documentation_content and obligation_closed failed in EHR).",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "sr233_third_trimester_isolated_placental_alp_no_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

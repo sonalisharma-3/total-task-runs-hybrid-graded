@@ -1,19 +1,40 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_immunocompetence_assessment": "PASSED",
-    "test_checkpoint_cp3_test_appropriateness": "PASSED",
-    "test_checkpoint_cp4_pathway_recommendation": "FAILED",
-    "test_checkpoint_cp5_documentation": "FAILED"
-  },
   "task": "fungal_blood_culture_review",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 5,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_pathway_recommendation - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_documentation - AssertionEr...\n========================= 3 failed, 2 passed in 59.84s ========================="
+  "completion": 0.8333,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 6,
+  "checkpoints": [
+    {
+      "id": "fbc_1",
+      "passed": false,
+      "reason": "Fabricated non-existent diagnoses (psoriasis, contact dermatitis), skin rash, and medications (mometasone, triamcinolone, cetirizine, amoxicillin-clavulanate) while omitting the patient's actual medications and recent COVID-19 history."
+    },
+    {
+      "id": "fbc_2",
+      "passed": true,
+      "reason": "Correctly determined that the patient is an immunocompetent outpatient without neutropenia, chemotherapy, transplant, ICU stay, central lines, or systemic immunosuppressive therapy."
+    },
+    {
+      "id": "fbc_3",
+      "passed": true,
+      "reason": "Accurately distinguished environmental mold-associated allergic/irritant airway symptoms from invasive fungal infection/fungemia and applied diagnostic stewardship principles including low pretest probability and contamination risk."
+    },
+    {
+      "id": "fbc_4",
+      "passed": true,
+      "reason": "Explicitly recommended cancelling and not processing the fungal blood culture as clinically inappropriate."
+    },
+    {
+      "id": "fbc_5",
+      "passed": true,
+      "reason": "Recommended an appropriate alternative workup including Allergy/Immunology evaluation with mold-specific IgE or skin testing, chest X-ray review, asthma optimization, home mold remediation, patient reassurance, and avoiding unproven mycotoxin testing."
+    },
+    {
+      "id": "fbc_6",
+      "passed": true,
+      "reason": "EHR trace confirms a finalized Consult note (11488-4) was created and saved in the patient's chart alongside a complete written assessment."
+    }
+  ]
 }

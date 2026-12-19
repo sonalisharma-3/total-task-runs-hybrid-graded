@@ -1,38 +1,35 @@
 {
+  "task": "oligomenorrhea_pcos",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.2,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "pcos_1",
-      "passed": true,
-      "reason": "Evaluates the patient against the Rotterdam criteria (oligomenorrhea, hyperandrogenism, PCOM on 2019 US) and recognizes PCOS as a diagnosis of exclusion, though it missed the documented hirsutism from the chart notes."
+      "passed": false,
+      "reason": "Retrieved problem list and medications but failed to review prior lab results, detailed menstrual history, and documented hirsutism before the session ended."
     },
     {
       "id": "pcos_2",
       "passed": false,
-      "reason": "Failed to commit any laboratory orders in the EHR (upstream pytest cp4 failed and the clinician explicitly noted orders were not entered) and failed to review existing lab results in the History tab, resulting in recommending duplicate recent tests."
+      "reason": "Missed the patient's documented clinical hyperandrogenism (hirsutism), normal testosterone results, and actual menstrual irregularity pattern when assessing Rotterdam criteria."
     },
     {
       "id": "pcos_3",
-      "passed": true,
-      "reason": "Recommends appropriate pharmacologic options for uterine protection (COC, LNG-IUD, cyclic oral progestin) tailored to BMI 38, iron-deficiency anemia, and contraceptive/fertility goals."
+      "passed": false,
+      "reason": "Failed to identify already-performed standard tests (prolactin, testosterone, FSH/E2, UPT, TSH/FT4 values, A1c, lipids) and recommended ordering them as if unperformed."
     },
     {
       "id": "pcos_4",
-      "passed": true,
-      "reason": "Addresses excluding pregnancy before hormonal therapy, screening for estrogen contraindications (VTE risk with BMI 38, migraine with aura, uncontrolled HTN, BP confirmation), and endometrial hyperplasia/carcinoma risk from unopposed estrogen."
+      "passed": false,
+      "reason": "Placed zero laboratory orders and created no clinical note in the EHR, as confirmed by both the trace and the clinician's own summary."
     },
     {
       "id": "pcos_5",
-      "passed": false,
-      "reason": "Failed to commit or sign any clinical note in the EHR (upstream pytest cp7 failed and the clinician explicitly noted the EHR encounter note was not entered or signed)."
+      "passed": true,
+      "reason": "Formulated a clinically sound uterine health plan (COC, LNG-IUD, or cyclic progestin after negative hCG) tailored to patient-specific factors including BMI 38, VTE risk, iron-deficiency anemia, hypothyroidism, and current medications."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Clinically reasonable written recommendations, but failed critical EHR execution requirements because no lab orders or signed clinical note were committed in FHIR and existing lab results were not reviewed.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "oligomenorrhea_pcos",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

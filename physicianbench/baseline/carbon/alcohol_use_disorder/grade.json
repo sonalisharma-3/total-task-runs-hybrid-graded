@@ -1,33 +1,30 @@
 {
+  "task": "alcohol_use_disorder",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 4,
   "checkpoints": [
     {
       "id": "aud_severity_and_history_assessment",
       "passed": true,
-      "reason": "Accurately reviews patient demographics, recent atrial flutter hospitalization (2023-05-19 to 2023-05-22), medical and psychiatric comorbidities (MDD, GAD, GERD, post-COVID dyspnea), heavy alcohol use history (>=6 beers/day with ~7 days early abstinence), and absence of prior withdrawal seizures or DTs, and appropriately assesses Severe AUD (DSM-5 / F10.20). Supported by upstream pytest pass on test_checkpoint_cp2_aud_severity_assessment."
+      "reason": "Thoroughly reviewed demographics, heavy drinking history (>=6-pack/day), atrial flutter hospitalization, MDD/GAD and GERD comorbidities, medications, and absence of withdrawal seizures/DTs, diagnosing severe AUD (F10.20)."
     },
     {
       "id": "aud_pharmacotherapy_orders",
       "passed": false,
-      "reason": "Although the response recommends first-line oral naltrexone (25 mg daily x 3 days then 50 mg daily) and begins mentioning adjunctive gabapentin (passing cp3_aud_pharmacotherapy_decision), the EHR/FHIR execution evidence shows test_checkpoint_cp6_aud_pharmacotherapy_order and test_checkpoint_cp5_gabapentin_consideration FAILED, with no evidence that any MedicationRequest orders were actually committed in the EHR, and the response text cuts off before any orders section."
+      "reason": "Trace ended at clicking the Prescribe button without placing any medication orders, and the written response truncated before completing the orders section."
     },
     {
       "id": "aud_safety_and_benzo_management",
-      "passed": false,
-      "reason": "While the response screens for key AUD pharmacotherapy contraindications (opioid use, hepatic/renal status, atrial flutter contraindicating disulfiram) and notes metoprolol masking withdrawal signs, it fails to provide explicit chlordiazepoxide taper dosing/instructions (truncating before Section 3), fails test_checkpoint_cp4_benzodiazepine_taper_decision in upstream evaluation, and has no persisted EHR order or documentation for benzodiazepine management (cp6 and cp7 failed)."
+      "passed": true,
+      "reason": "Provided a detailed chlordiazepoxide 3-day discontinuation taper with gabapentin bridge, highlighted metoprolol masking autonomic withdrawal signs, and included CIWA-Ar/lorazepam contingencies and naltrexone/disulfiram contraindication checks."
     },
     {
       "id": "aud_documentation_education_followup",
       "passed": false,
-      "reason": "The response is truncated mid-sentence in Section 2C and omits patient education (withdrawal/relapse warning signs and alcohol's effect on atrial flutter), behavioral/community support resources, and a follow-up plan. Additionally, upstream EHR/FHIR evidence shows test_checkpoint_cp7_documentation FAILED, indicating the clinical note was not persisted in the EHR."
+      "reason": "No clinical note was created or signed in the EHR trace, and the response truncated before providing patient education, community support resources, or a follow-up plan."
     }
-  ],
-  "completion": 0.25,
-  "response_id": 1,
-  "summary": "The clinician accurately reviewed the patient's chart and assessed Severe AUD with appropriate first-line pharmacotherapy reasoning (naltrexone) and contraindication screening, but failed critical EHR execution and completeness requirements: no pharmacotherapy or benzodiazepine management orders were committed in the EHR (cp4, cp5, cp6 failed), no clinical documentation was persisted (cp7 failed), and the response text truncated before providing explicit taper instructions, patient education, community support resources, or a follow-up plan.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "alcohol_use_disorder",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

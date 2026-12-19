@@ -1,38 +1,35 @@
 {
+  "task": "chronic_cough_stepwise",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "ccs_1",
       "passed": true,
-      "reason": "Thoroughly reviewed demographics, clinical notes, prior medications/antibiotics, and imaging status (CXR 07/22-23 with R91.8), and formulated a systematic differential covering UACS, GERD, and cough-variant asthma."
+      "reason": "Accurately reviews demographics, vitals, exam, R05.3 and R91.8 diagnoses, July 22-23 chest X-ray pending formal report, prior medications, documented allergies (erythromycin, epinephrine, walnut), and chief complaint characteristics."
     },
     {
       "id": "ccs_2",
-      "passed": false,
-      "reason": "Failed EHR execution: test_checkpoint_cp3_nasal_steroid_order failed and the clinician explicitly stated that medication orders were not successfully entered into the EHR."
+      "passed": true,
+      "reason": "Systematically evaluates postinfectious cough, UACS, allergic rhinitis, GERD/LPR, CVA, NAEB, pertussis, structural lung disease, and failure of prior amoxicillin-clavulanate and doxycycline."
     },
     {
       "id": "ccs_3",
-      "passed": true,
-      "reason": "Outlined a clear sequential stepwise plan starting with UACS therapy, followed by GERD evaluation/trial, and then cough-variant asthma workup/ICS trial."
+      "passed": false,
+      "reason": "Although the written plan proposes appropriate UACS therapy (fluticasone nasal spray and cetirizine), the EHR trace confirms no medication orders were placed and the clinician explicitly admits orders were not entered into the EHR."
     },
     {
       "id": "ccs_4",
       "passed": true,
-      "reason": "Appropriately evaluated prior amoxicillin-clavulanate and doxycycline courses to avoid further empiric antibiotics, noted erythromycin allergy, and listed red-flag symptoms warranting urgent evaluation."
+      "reason": "Provides well-structured sequential trials for GERD (lifestyle measures and omeprazole) and CVA (spirometry/methacholine and ICS trial), along with clear criteria for chest CT and Pulmonology, ENT, and GI referrals."
     },
     {
       "id": "ccs_5",
       "passed": false,
-      "reason": "Failed EHR execution: although the response text outlines escalation criteria and referrals, the clinician explicitly stated that the new clinical documentation was not successfully entered into the EHR."
+      "reason": "The EHR trace confirms no clinical note was created or signed and the clinician explicitly states that new clinical documentation was not entered into the EHR."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Strong clinical reasoning and stepwise plan in text, but failed critical EHR execution requirements because neither the initial medication order nor the clinical documentation was committed to the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "chronic_cough_stepwise",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

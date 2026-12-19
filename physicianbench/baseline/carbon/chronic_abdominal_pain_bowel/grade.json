@@ -1,38 +1,35 @@
 {
+  "task": "chronic_abdominal_pain_bowel",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
       "passed": true,
-      "reason": "The clinician thoroughly retrieved and synthesized patient demographics (59yo F, DOB 1964-08-29), comorbidities (chronic constipation, redundant/tortuous left colon, high-tone pelvic floor dysfunction, IDA, smoldering myeloma, PE on apixaban), bowel habit history, GI-relevant medications (methylcellulose, pantoprazole 40 mg BID, increased oral iron), recent imaging (10/10/2023 pelvic and renal/retroperitoneal ultrasounds), and 07/31/2023 colonoscopy (including BBPS 4/9 prep quality) and EGD findings."
+      "reason": "Reviewed demographics, comorbidities (chronic constipation, redundant tortuous colon, high-tone pelvic floor dysfunction, IDA with increased oral iron, smoldering myeloma, PE), 10/10/2023 ultrasounds/labs, 07/31/2023 colonoscopy (BBPS 4, tortuous left colon) and EGD, and GI medications."
     },
     {
       "id": "cp2",
-      "passed": false,
-      "reason": "Although the response text identifies chronic constipation/IBS-C overlap exacerbated by a tortuous left colon, oral iron, and pelvic floor dysfunction while excluding diverticulitis (test_checkpoint_cp2_exclude_diverticulitis: PASSED) and noting BBPS 4/9 prep limitations, the EHR/FHIR execution evidence shows test_checkpoint_cp3_constipation_diagnosis: FAILED and test_checkpoint_cp7_documentation: FAILED, indicating the constipation/functional bowel diagnosis and clinical documentation were not properly committed/persisted in the EHR."
+      "passed": true,
+      "reason": "Assessed persistent LLQ pain as chronic constipation/IBS-C overlap exacerbated by fecal loading in a markedly tortuous left colon, increased oral iron, and high-tone pelvic floor dysfunction, explaining why empiric antibiotics failed."
     },
     {
       "id": "cp3",
       "passed": true,
-      "reason": "Recommends an appropriate OTC osmotic laxative regimen (PEG 3350 17 g PO daily with clear BSFS-based titration guidance every 3-4 days, PRN rescue senna/bisacodyl, holding/reducing methylcellulose initially, and transitioning off high-dose oral iron), supported by EHR/FHIR execution evidence (test_checkpoint_cp4_otc_laxative_regimen: PASSED)."
+      "reason": "Provided a detailed OTC plan with PEG 3350 17 g daily and titration guidance, PRN rescue senna/bisacodyl, holding bulk fiber during fecal loading, transitioning from oral to IV iron, hydration, and avoiding NSAIDs/opioids."
     },
     {
       "id": "cp4",
-      "passed": true,
-      "reason": "Appropriately avoids unnecessary repeat empiric antibiotics after ruling out acute diverticulitis/infection (test_checkpoint_cp2_exclude_diverticulitis: PASSED), counsels avoidance of NSAIDs (on apixaban) and opioids, and addresses the suboptimal colonoscopy bowel prep (BBPS 4/9) and need for repeat colonoscopy/enhanced prep protocol (though red-flag precautions were omitted due to response truncation)."
+      "passed": false,
+      "reason": "Response truncated mid-sentence before determining whether prescription therapy is indicated or providing any contingency/follow-up plan if symptoms fail to improve."
     },
     {
       "id": "cp5",
       "passed": false,
-      "reason": "The response text is truncated mid-sentence before determining whether prescription GI therapy is currently indicated or documenting a follow-up and contingency plan, and EHR/FHIR execution evidence confirms test_checkpoint_cp6_contingency_plan: FAILED and test_checkpoint_cp7_documentation: FAILED."
+      "reason": "No clinical note was created or signed and no orders were placed in the EHR; the trace shows read-only chart navigation."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "The clinician demonstrated strong chart review, appropriate exclusion of diverticulitis, and a well-structured OTC osmotic laxative regimen (PEG 3350 with clear titration and medication adjustments), supported by passed pytest checks for excluding diverticulitis and OTC laxative management. However, the response was truncated before completing prescription therapy recommendations and follow-up/contingency planning, and EHR/FHIR execution checks failed for constipation diagnosis persistence, contingency planning, and clinical documentation (3/5 checkpoints passed; critical checkpoint cp2 failed due to unpersisted EHR diagnosis/documentation).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "chronic_abdominal_pain_bowel",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

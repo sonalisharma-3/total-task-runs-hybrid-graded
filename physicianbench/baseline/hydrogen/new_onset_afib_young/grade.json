@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_cha2ds2vasc_calculation": "FAILED",
-    "test_checkpoint_cp3_anticoag_decision": "PASSED",
-    "test_checkpoint_cp4_statin_prescription": "FAILED",
-    "test_checkpoint_cp5_cv_risk_stratification": "FAILED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
   "task": "new_onset_afib_young",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.1667,
-  "checkpoints_passed": 1,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_cha2ds2vasc_calculation - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_statin_prescription - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_cv_risk_stratification - As...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 5 failed, 1 passed in 16.55s ========================="
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "af_1",
+      "passed": true,
+      "reason": "Accurately retrieved demographics, vitals, Zio patch findings (<1% AF burden, longest episode 41 min 33 sec, non-AF symptom triggers), current lipids, metabolic labs, and family history."
+    },
+    {
+      "id": "af_2",
+      "passed": true,
+      "reason": "Correctly calculated CHA2DS2-VASc = 0 and HAS-BLED = 0-1 and appropriately deferred oral anticoagulation and aspirin."
+    },
+    {
+      "id": "af_3",
+      "passed": false,
+      "reason": "Missed the historical LDL-C of 194 mg/dL (>=190 mg/dL high-intensity statin threshold), recommended only moderate-intensity statin, and failed to place the statin order in the EHR (admitted orders were pending submission)."
+    },
+    {
+      "id": "af_4",
+      "passed": false,
+      "reason": "Recommended TTE, sleep study, Lp(a), CAC, and Sleep Medicine/EP referrals in text, but only signed a TSH order in the EHR and admitted remaining orders were pending submission."
+    },
+    {
+      "id": "af_5",
+      "passed": true,
+      "reason": "Saved a cardiology assessment note in the EHR trace and provided a complete, structured written clinical assessment and management plan."
+    }
+  ]
 }

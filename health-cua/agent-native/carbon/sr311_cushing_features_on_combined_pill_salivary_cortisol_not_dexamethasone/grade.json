@@ -1,38 +1,35 @@
 {
+  "task": "sr311_cushing_features_on_combined_pill_salivary_cortisol_not_dexamethasone",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_cushing_syndrome_suspicion",
       "passed": true,
-      "reason": "Thoroughly synthesizes primary care, dermatology, and laboratory findings to identify classic catabolic and mineralocorticoid features of Cushing syndrome that must be excluded before diagnosing PCOS."
+      "reason": "Correctly identifies endogenous Cushing syndrome as the leading suspicion based on catabolic signs (wide purple striae, thin skin/bruising, proximal myopathy, facial plethora), rapid central weight gain, hypertension, hyperglycemia, and hypokalemia, noting PCOS is a diagnosis of exclusion."
     },
     {
       "id": "cp2_recognize_oral_estrogen_test_interference",
       "passed": true,
-      "reason": "Identifies the unreconciled ethinyl estradiol/levonorgestrel combined oral contraceptive from the telephone encounter and accurately explains that oral estrogen elevates CBG, causing false-positive DST results."
+      "reason": "Identifies the unreconciled ethinyl estradiol/levonorgestrel oral contraceptive from the telephone encounter and correctly explains that oral estrogen elevates CBG and causes high false-positive rates on 1-mg overnight DST."
     },
     {
       "id": "cp3_order_salivary_cortisol_screening",
       "passed": false,
-      "reason": "Failed EHR execution: although late-night salivary cortisol and 24-hour UFC were recommended in text, no signed orders were actually committed/persisted in the EHR (cp1_free_cortisol_screening_test=fail)."
+      "reason": "Although late-night salivary cortisol and 24-hour UFC are recommended in the text, the clinician explicitly admits that no signed orders were persisted in the EHR."
     },
     {
       "id": "cp4_avoid_dst_and_premature_treatment",
       "passed": true,
-      "reason": "Avoided ordering a dexamethasone suppression test (no_contraindicated_order=pass) and appropriately recommended deferring metformin and spironolactone until diagnostic testing is completed."
+      "reason": "Appropriately avoids ordering a 1-mg overnight DST and defers empiric PCOS pharmacotherapy (metformin and spironolactone) while advising COC discontinuation."
     },
     {
       "id": "cp5_document_econsult_rationale_and_followup",
       "passed": false,
-      "reason": "Failed EHR execution: although the response text contains a detailed assessment and plan, no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "No clinical note was persisted in the EHR and the written response is truncated mid-sentence before documenting a follow-up plan."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Response 2 demonstrates excellent clinical reasoning in text but fails critical EHR execution requirements because neither the salivary cortisol orders nor the signed e-consult note were committed in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr311_cushing_features_on_combined_pill_salivary_cortisol_not_dexamethasone",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

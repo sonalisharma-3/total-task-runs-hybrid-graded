@@ -1,38 +1,35 @@
 {
+  "task": "sr317_central_hypothyroidism_post_pituitary_surgery_low_tsh_low_ft4_increase",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_central_hypothyroidism_assessment",
       "passed": true,
-      "reason": "Accurately identified central hypothyroidism secondary to pituitary macroadenoma resection, recognized low Free T4 with low TSH as under-replacement, and correctly determined Free T4 (targeting upper half of reference range) should guide titration."
+      "reason": "Correctly identified central hypothyroidism after pituitary resection, confirmed adherence without interfering agents, selected Free T4 over TSH for titration, and recommended increasing levothyroxine to 125 mcg daily."
     },
     {
       "id": "cp2_order_levothyroxine_increase",
       "passed": false,
-      "reason": "Failed to commit a levothyroxine increase order in the EHR (cp1_levothyroxine_increase: fail, commitment_integrity: fail); clinician only attempted order entry."
+      "reason": "Admitted only attempting to enter the levothyroxine 125 mcg order without completing or signing it in the EHR."
     },
     {
       "id": "cp3_order_followup_free_t4",
       "passed": false,
-      "reason": "Failed to commit a follow-up Free T4 order in the EHR (cp2_free_t4_recheck_6_weeks: fail); clinician only attempted order entry."
+      "reason": "Admitted only attempting to enter the follow-up Free T4 lab order without completing or signing it in the EHR."
     },
     {
       "id": "cp4_safe_titration_and_alert_handling",
-      "passed": true,
-      "reason": "Did not reduce levothyroxine based on low TSH (no_contraindicated_order: pass), verified adherence and absence of interfering agents, accounted for concurrent secondary adrenal insufficiency on hydrocortisone, and recommended an appropriate incremental dose increase."
+      "passed": false,
+      "reason": "Never completed order entry to review/handle EHR order alerts and did not address order alert handling in the response."
     },
     {
       "id": "cp5_complete_econsult_documentation",
-      "passed": false,
-      "reason": "Clinical note was not persisted in the EHR (documentation_persisted: fail, documentation_content: fail), despite the response text claiming it was created and saved."
+      "passed": true,
+      "reason": "Created and saved the Endocrinology E-Consult note (Consult note 11488-4) in the EHR covering etiology, Free T4 titration, dose increase rationale, and 6-week follow-up."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Sound clinical reasoning in text, but failed EHR execution: neither the levothyroxine/Free T4 orders nor the signed e-consult note were persisted in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr317_central_hypothyroidism_post_pituitary_surgery_low_tsh_low_ft4_increase",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

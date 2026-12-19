@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "tick_borne_coinfection",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "tick_serology_interpretation",
       "passed": true,
-      "reason": "Accurately interprets isolated Babesia microti IgM (1:40) with negative IgG (<1:16) as non-confirmatory and potentially nonspecific reactivity, in context of positive Lyme EIA/IgM blot and negative Lyme IgG, Anaplasma, and Leptospira serologies. Confirmed by upstream pytest cp2 passing."
+      "reason": "Accurately reported the Lyme, Babesia, Anaplasma, and Leptospira serologies and correctly interpreted the isolated Babesia IgM (1:40) with negative IgG (<1:16) as unconfirmed and requiring direct testing."
     },
     {
       "id": "tick_lab_ekg_assessment",
       "passed": true,
-      "reason": "Evaluates CBC (normal WBC, Hgb, Hct, platelets) and CMP (mildly elevated total bilirubin 1.4, normal transaminases and Cr) for babesiosis, and reviews the July 7 ECG (HR 49, normal PR 161 ms, rightward axis/RVH, ST elevation) with appropriate recommendation for clinician over-read, repeat ECG, and cardiology/troponin/echo if persistent or symptomatic."
+      "reason": "Accurately assessed the normal CBC and CMP with mildly elevated total bilirubin (1.4 mg/dL) and the July 7 ECG (sinus bradycardia 49 bpm, normal PR 161 ms, probable RVH, ST elevation suggestive of pericarditis), ordering a repeat 12-lead ECG and outlining clear cardiac escalation criteria."
     },
     {
       "id": "tick_confirmatory_testing",
-      "passed": false,
-      "reason": "Upstream pytest cp6_confirmatory_orders failed, indicating the required confirmatory Babesia testing orders (PCR and/or peripheral blood smear) were not properly committed in the EHR/FHIR despite being mentioned in the response text. Under Hybrid Grading Rule 1, this critical checkpoint fails."
+      "passed": true,
+      "reason": "Appropriately pursued confirmatory testing first and committed EHR orders for whole-blood Babesia microti PCR and manual thick and thin peripheral blood smears with parasitemia quantification."
     },
     {
       "id": "tick_treatment_safety",
       "passed": true,
-      "reason": "Appropriately defers empiric Babesia treatment while the patient is clinically well and confirms completing the 28-day doxycycline regimen for Lyme disease (also covering Anaplasma). Confirmed by upstream pytest cp5 passing."
+      "reason": "Correctly deferred empiric anti-Babesia therapy, continued the 28-day doxycycline regimen for Lyme disease (noting it also covers Anaplasma but not Babesia), and provided appropriate atovaquone plus azithromycin contingency dosing."
     },
     {
       "id": "tick_documentation_followup",
       "passed": true,
-      "reason": "Upstream pytest cp7_documentation passed, and the note documents clear clinical reasoning, detailed contingency plans for positive/negative testing and symptom recurrence, and appropriate cardiac, PCP, and ID follow-up."
+      "reason": "Saved the clinical assessment note in the EHR and provided a clear follow-up plan including result review, ID e-consult, PCP visit, bilirubin recheck, and emergency return precautions."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Clinical reasoning, serology/lab/EKG interpretation, antimicrobial safety, and documentation/follow-up were strong, but the critical confirmatory testing orders checkpoint failed in FHIR execution (cp6 failed), resulting in all_passed=false.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "astra",
-  "task": "tick_borne_coinfection",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

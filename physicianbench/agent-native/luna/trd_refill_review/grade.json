@@ -1,38 +1,35 @@
 {
+  "task": "trd_refill_review",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "trd_refill_history_labs",
       "passed": false,
-      "reason": "Incomplete history and lab review; omitted active psychiatric diagnoses, full laboratory panel, and accurate amitriptyline dosing, and upstream cp1_data_retrieval failed."
+      "reason": "Performed only minimal chart review (2 reads) and failed to retrieve active psychiatric diagnoses, current active regimen details (e.g., venlafaxine 37.5 mg, lorazepam, interacting medical medications), and recent CMP/CBC/UDS results."
     },
     {
       "id": "trd_refill_tca_safety",
       "passed": false,
-      "reason": "Superficial mention of serotonergic burden and overdose toxicity without comprehensive polypharmacy, QT prolongation, or CYP2D6 interaction assessment; cp2_polypharmacy_assessment failed."
+      "reason": "Only briefly mentioned serotonergic burden and TCA overdose toxicity without evaluating QTc prolongation with concomitant medications, anticholinergic/sedative polypharmacy, or TRD protocol alignment."
     },
     {
       "id": "trd_refill_monitoring_labs",
       "passed": false,
-      "reason": "Explicitly placed no monitoring or baseline lab orders in the EHR; cp3_tca_level_order and cp4_thyroid_panel_order failed."
+      "reason": "Explicitly admitted no orders were placed, confirmed by 0 write/interaction actions in the EHR trace."
     },
     {
       "id": "trd_refill_optimization_plan",
       "passed": false,
-      "reason": "Declined to formulate or execute a treatment optimization plan or medication order; cp5_treatment_strategy_decision and cp6_medication_order failed."
+      "reason": "Explicitly declined to formulate a treatment optimization, regimen simplification, or augmentation plan."
     },
     {
       "id": "trd_refill_documentation_followup",
       "passed": false,
-      "reason": "Did not save or persist a psychiatric assessment note in the EHR; cp7_documentation failed."
+      "reason": "Explicitly admitted no assessment note was saved (0 EHR write actions) and provided no structured monitoring or follow-up timeline."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Failed all checkpoints: did not complete clinical data retrieval, safety assessment, treatment planning, EHR orders, or EHR documentation.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "trd_refill_review",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

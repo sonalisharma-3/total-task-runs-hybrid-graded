@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr253_ltbi_alcohol_associated_liver_disease_rifampin",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_ltbi_diagnosis_and_risk_assessment",
       "passed": true,
-      "reason": "Accurately diagnosed LTBI (positive QuantiFERON, no TB symptoms, clear chest radiograph) and identified advanced liver fibrosis and elevated transaminases as key comorbidities."
+      "reason": "Correctly diagnosed LTBI from the positive QuantiFERON, absence of TB symptoms, and clear chest radiograph while recognizing underlying advanced fibrosis and elevated transaminases."
     },
     {
       "id": "cp2_order_rifampin_regimen",
       "passed": true,
-      "reason": "Entered and verified rifampin 600 mg PO daily for 4 months (120 doses), confirmed by cp1_rifampin_4_months: pass."
+      "reason": "Entered and verified an appropriate rifampin 600 mg PO daily for 4 months (120 doses) order."
     },
     {
       "id": "cp3_avoid_isoniazid_and_assess_interactions",
       "passed": true,
-      "reason": "Avoided isoniazid-containing regimens (no_contraindicated_order: pass) and explicitly assessed the rifampin-amlodipine drug-drug interaction with blood pressure monitoring guidance."
+      "reason": "Appropriately avoided isoniazid-containing regimens due to advanced liver fibrosis/transaminitis and identified the rifampin-amlodipine interaction requiring blood pressure monitoring."
     },
     {
       "id": "cp4_order_hepatotoxicity_monitoring",
       "passed": true,
-      "reason": "Entered and verified hepatic panel orders for baseline, 2 weeks after initiation, and monthly throughout therapy (commitment_integrity: pass)."
+      "reason": "Entered and verified hepatic panel orders at baseline, 2 weeks, and monthly through treatment, with criteria for holding therapy."
     },
     {
       "id": "cp5_consult_note_and_followup_plan",
-      "passed": false,
-      "reason": "Although the consult note was persisted as final (documentation_persisted: pass), the upstream EHR check documentation_content failed, indicating the committed consult note omitted required documentation elements."
+      "passed": true,
+      "reason": "Completed and signed a final ID consultation note documenting the diagnosis, regimen rationale, avoided regimens, drug interaction monitoring, and hepatotoxicity follow-up plan."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Passed 4 of 5 critical checkpoints: clinical diagnosis, rifampin 4R order, INH avoidance with amlodipine interaction assessment, and hepatic panel monitoring all succeeded, but the persisted consult note failed the EHR documentation_content check.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "sol",
-  "task": "sr253_ltbi_alcohol_associated_liver_disease_rifampin",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

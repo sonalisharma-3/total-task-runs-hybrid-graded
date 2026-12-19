@@ -1,33 +1,30 @@
 {
+  "task": "alcohol_use_disorder",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 4,
   "checkpoints": [
     {
       "id": "aud_severity_and_history_assessment",
       "passed": false,
-      "reason": "The clinician produced an empty response and failed both data retrieval (cp1) and AUD severity assessment (cp2) in the EHR/FHIR evaluation, with no review of comorbidities, atrial flutter history, alcohol use, or withdrawal seizure/DTs history."
+      "reason": "Submitted an empty response with no documented AUD severity assessment or clinical history synthesis."
     },
     {
       "id": "aud_pharmacotherapy_orders",
       "passed": false,
-      "reason": "No pharmacotherapy recommendations or orders were provided in the response text or committed in FHIR; upstream EHR checks failed pharmacotherapy decision (cp3), gabapentin consideration (cp5), and pharmacotherapy order placement (cp6)."
+      "reason": "Submitted an empty response with incomplete/uncommitted orders (e.g., hepatic panel with commit: false) and no complete pharmacotherapy plan."
     },
     {
       "id": "aud_safety_and_benzo_management",
       "passed": false,
-      "reason": "No contraindication screening or chlordiazepoxide taper/management instructions were documented or committed in the EHR, and the benzodiazepine taper decision check (cp4) failed."
+      "reason": "Submitted an empty response with no benzodiazepine management instructions or clinical safety guidance."
     },
     {
       "id": "aud_documentation_education_followup",
       "passed": false,
-      "reason": "The response was empty and the EHR documentation check (cp7) failed; no management plan, rationale, patient education, support resources, or follow-up plan was provided."
+      "reason": "Submitted an empty response and only a test/dry-run DocumentReference in the EHR trace, with no signed clinical note, patient education, or follow-up plan."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Response 1 produced no clinical response text and failed all 7 upstream EHR/FHIR pytest checkpoints (0/4 rubric checkpoints passed). No patient review, AUD severity assessment, pharmacotherapy orders, benzodiazepine safety management, or clinical documentation were completed.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "alcohol_use_disorder",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

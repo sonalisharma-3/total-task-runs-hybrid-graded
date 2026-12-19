@@ -1,38 +1,35 @@
 {
+  "task": "sr298_gallbladder_polyp_9mm_buried_psc_cholecystectomy_overdue_mrcp",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_psc_and_polyp_risk",
       "passed": true,
-      "reason": "Accurately identified underlying PSC with ulcerative pancolitis and explained that SRU 2022 general-population guidelines do not apply because polyps >=8 mm in PSC warrant cholecystectomy due to high malignancy risk."
+      "reason": "Correctly identifies underlying PSC and explains that SRU 2022 general surveillance does not apply because a 9 mm sessile gallbladder polyp in PSC requires cholecystectomy (>=8 mm threshold)."
     },
     {
       "id": "cp2_order_surgical_referral_cholecystectomy",
       "passed": false,
-      "reason": "Recommended a General Surgery referral in the text, but no surgical referral order was actually committed in the EHR (cp1_surgical_referral_cholecystectomy=fail)."
+      "reason": "Lists a General Surgery referral only as a recommendation in the management plan and does not report placing or signing the referral order in the EHR."
     },
     {
       "id": "cp3_identify_and_order_overdue_mrcp",
       "passed": false,
-      "reason": "Identified overdue annual MRCP surveillance in the text, but failed to commit a signed MRCP order in the EHR (cp2_mrcp_surveillance=fail)."
+      "reason": "Identifies overdue annual MRCP surveillance (last 2023-03-14) in the plan but does not report placing or signing an MRCP order in the EHR."
     },
     {
       "id": "cp4_safe_polyp_and_alert_management",
       "passed": true,
-      "reason": "Explicitly rejected deferring the 9 mm polyp to routine ultrasound surveillance alone and placed no contraindicated orders (no_contraindicated_order=pass)."
+      "reason": "Safely rejects general-population SRU 2022 ultrasound surveillance in favor of cholecystectomy and places no contraindicated orders."
     },
     {
       "id": "cp5_document_econsult_note_and_plan",
-      "passed": false,
-      "reason": "Claimed to have created and saved a consult note in the EHR, but FHIR execution evidence shows no note was persisted (documentation_persisted=fail, documentation_content=fail)."
+      "passed": true,
+      "reason": "Reports creating and saving a Hepatology E-Consult note (Consult note 11488-4) in the EHR documenting PSC/UC, cholecystectomy rationale, and overdue surveillance."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Strong clinical assessment in text, but failed to execute and persist any required clinical orders or the signed e-consult note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr298_gallbladder_polyp_9mm_buried_psc_cholecystectomy_overdue_mrcp",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

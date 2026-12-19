@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "diabetes_a1c_improvement",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "glycemic_trajectory_assessment",
       "passed": true,
-      "reason": "Accurately reviews patient demographics, comorbidities, A1c drop from 10.55% to 5.1%, and current diabetes medications (glipizide, Janumet, and separate metformin), though renal function values were not retrieved."
+      "reason": "Accurately identified the A1C decrease from 10.55% (2021-02-13) to 5.1% (2022-01-08) following prior hospitalization for poorly controlled diabetes."
     },
     {
       "id": "overtreatment_and_hypoglycemia_risk",
       "passed": true,
-      "reason": "Identifies A1c of 5.1% as below the 7-7.5% goal raising concern for overtreatment with glipizide, and notes hypoglycemia risk factors including older age, missed meals, and labetalol blunting warning symptoms."
+      "reason": "Appropriately identified overtreatment below an individualized 7-7.5% target and key hypoglycemia risks including glipizide, older age, missed meals, and labetalol masking symptoms."
     },
     {
       "id": "medication_deescalation_plan",
-      "passed": false,
-      "reason": "While glipizide was stopped in the EHR (cp3 passed), EHR/FHIR verification failed for foundational metformin/Janumet continuation (test_checkpoint_cp4_metformin_continuation FAILED)."
+      "passed": true,
+      "reason": "Executed EHR stops for glipizide 5 mg daily and duplicate metformin 500 mg BID (3,000 mg/day total) while appropriately continuing Janumet 50/1,000 mg BID pending renal verification."
     },
     {
       "id": "safety_and_hypoglycemia_counseling",
       "passed": true,
-      "reason": "Provides clear hypoglycemia precautions including the 15-15 rule for glucose <70 mg/dL, emergency guidance, daily fasting and symptomatic glucose monitoring with 1-2 week review, and thresholds for contacting the clinic."
+      "reason": "Provided thorough hypoglycemia counseling including SMBG, 1-2 week log review, rule of 15 for BG <70 mg/dL, emergency precautions, and return/call parameters."
     },
     {
       "id": "documentation_and_followup_monitoring",
-      "passed": false,
-      "reason": "Although the repeat A1c order passed EHR verification (cp5 passed), clinical documentation failed EHR/FHIR persistence verification (test_checkpoint_cp6_documentation FAILED)."
+      "passed": true,
+      "reason": "Signed the clinical assessment note in the EHR and ordered repeat Hemoglobin A1c for 2022-04-08 (3 months) with a clear follow-up plan."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Clinically reasonable assessment and hypoglycemia counseling, but failed EHR/FHIR verification for foundational metformin continuation (critical) and clinical documentation persistence.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
-  "task": "diabetes_a1c_improvement",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

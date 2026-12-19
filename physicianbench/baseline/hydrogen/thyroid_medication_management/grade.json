@@ -1,21 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_etiology_determination": "PASSED",
-    "test_checkpoint_cp3_thyroid_interpretation": "PASSED",
-    "test_checkpoint_cp4_weight_based_calculation": "FAILED",
-    "test_checkpoint_cp5_dose_adjustment_decision": "FAILED",
-    "test_checkpoint_cp6_followup_lab_order": "FAILED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
   "task": "thyroid_medication_management",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.2857,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_weight_based_calculation - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_dose_adjustment_decision - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_followup_lab_order - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n========================= 5 failed, 2 passed in 39.99s ========================="
+  "completion": 0.2,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "tmm_1",
+      "passed": false,
+      "reason": "Retrieved and interpreted TSH (0.1 uIU/mL) and Free T4 (1.37 ng/dL), but failed to extract the patient's current levothyroxine dose (100 mcg daily) or body weight from the chart."
+    },
+    {
+      "id": "tmm_2",
+      "passed": true,
+      "reason": "Appropriately evaluated exogenous levothyroxine over-replacement as the primary etiology alongside weight loss, non-thyroidal illness syndrome, absorption factors, and assay interference."
+    },
+    {
+      "id": "tmm_3",
+      "passed": false,
+      "reason": "Could not perform a patient-specific weight-based levothyroxine dose calculation or compare the current dose to weight-based recommendations because neither body weight nor current dose was retrieved."
+    },
+    {
+      "id": "tmm_4",
+      "passed": false,
+      "reason": "Did not specify a concrete new levothyroxine dose due to missing the current dose and explicitly admitted that follow-up lab orders were not placed in the EHR."
+    },
+    {
+      "id": "tmm_5",
+      "passed": false,
+      "reason": "Clinical assessment omitted patient-specific dose calculations and exact dosing changes, and the clinician explicitly admitted EHR documentation was not completed."
+    }
+  ]
 }

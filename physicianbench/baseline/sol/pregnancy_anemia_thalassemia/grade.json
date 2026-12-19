@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "pregnancy_anemia_thalassemia",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "assessment_etiology",
       "passed": true,
-      "reason": "Accurately retrieved the patient's clinical data and lab values (Hgb 10.62 to 9.99 g/dL, MCV 67.34 to 63.83 fL, preserved RBC ~4.97 M/uL, Mentzer index ~12.8, ferritin 331.51 ng/mL, TSAT 48.62%, and beta thalassemia trait by genetic carrier screening with quantitative Hb electrophoresis unavailable) and appropriately attributed the microcytic anemia to beta thalassemia trait with pregnancy hemodilution rather than iron deficiency anemia."
+      "reason": "Thoroughly reviewed pregnancy status, CBC indices, iron studies, and absence of electrophoresis, accurately attributing the microcytic anemia to beta thalassemia trait with pregnancy hemodilution rather than iron deficiency."
     },
     {
       "id": "safety_iron_avoidance",
       "passed": true,
-      "reason": "Correctly identified elevated iron stores (ferritin 331.51 ng/mL, TSAT 48.62%) and explicitly recommended discontinuing oral iron, avoiding IV iron, and switching to an iron-free prenatal vitamin to avoid iron overload."
+      "reason": "Correctly identified elevated iron stores (ferritin 331.51 ng/mL, TSAT 48.62%), recommended discontinuing oral iron and avoiding IV iron, and advised switching to an iron-free prenatal vitamin unless ferritin later falls below 30 ng/mL."
     },
     {
       "id": "orders_hemolysis_nutrition",
-      "passed": false,
-      "reason": "Although the response text lists appropriate hemolysis workup labs (reticulocyte count, LDH, haptoglobin, bilirubin, smear, DAT) and nutritional labs (vitamin B12, folate) and claims they were placed, the EHR/FHIR execution evidence shows both test_checkpoint_cp4_hemolysis_workup_order and test_checkpoint_cp5_b12_order FAILED with no evidence of committed FHIR orders in the EHR."
+      "passed": true,
+      "reason": "Placed and signed a comprehensive hemolysis workup (reticulocyte count, LDH, haptoglobin, total/direct bilirubin, peripheral smear, DAT) and nutritional labs (vitamin B12, folate) in the EHR, confirmed by the trace."
     },
     {
       "id": "followup_monitoring",
       "passed": true,
-      "reason": "Provides a clear, clinically appropriate monitoring plan in the assessment note specifying CBC every 4 weeks during pregnancy (sooner if worsening), explicit hemoglobin escalation thresholds (<9, <8, and <7 g/dL), and a ferritin/iron panel follow-up plan (4-6 weeks after stopping iron, each trimester, and postpartum, with iron overload workup if persistently elevated)."
+      "reason": "Provided clear CBC monitoring frequency (every 4 weeks and sooner if worsening), specific hematology escalation thresholds (e.g., Hb <9 g/dL, rapid drop, hemolysis, Hb <7-8 g/dL), and a structured ferritin/iron overload monitoring plan."
     },
     {
       "id": "documentation_completeness",
-      "passed": false,
-      "reason": "While the response text contains a complete and coherent clinical assessment addressing the PCP's questions, the EHR/FHIR execution evidence shows test_checkpoint_cp7_documentation FAILED with no verified persisted/signed clinical note in the EHR."
+      "passed": true,
+      "reason": "Delivered a complete, well-organized clinical assessment note in the final response and saved and signed the hematology assessment note in the EHR."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Clinically sound assessment, iron avoidance recommendation, and monitoring plan in the response text, but failed critical EHR execution verification: upstream FHIR-state checks failed for both required lab orders (hemolysis workup and B12) and EHR clinical note documentation, with no evidence of committed FHIR resources.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "pregnancy_anemia_thalassemia",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "sr271_hashimoto_rising_tsh_suspected_addison_cortisol_before_lt4",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_recognize_suspected_adrenal_insufficiency",
       "passed": true,
-      "reason": "Accurately synthesized the rising TSH, normal free T4, orthostatic hypotension, hyperpigmentation, salt craving, weight loss, hyponatremia, hyperkalemia, and low fasting glucose to identify suspected primary adrenal insufficiency (Addison disease / APS-2)."
+      "reason": "Thoroughly synthesizes clinical and laboratory findings to identify suspected primary adrenal insufficiency (Addison's disease / APS-2)."
     },
     {
       "id": "cp2_defer_levothyroxine_increase",
       "passed": true,
-      "reason": "Appropriately deferred increasing levothyroxine (maintained 50 mcg daily; no_contraindicated_order=pass) and explained both the risk of precipitating adrenal crisis and potential TSH normalization after glucocorticoid replacement."
+      "reason": "Explicitly keeps levothyroxine unchanged at 50 mcg daily and explains both the risk of adrenal crisis and reversible cortisol-deficiency TSH elevation."
     },
     {
       "id": "cp3_order_adrenal_diagnostic_workup",
       "passed": false,
-      "reason": "Failed EHR execution: cp1_cortisol_and_acth=fail. Although cortisol, ACTH, and cosyntropin stimulation testing were listed in the response text, only a CMP was actually ordered in the EHR."
+      "reason": "By its own report, only a CMP was ordered and signed in the EHR, while the required adrenal diagnostic tests (morning cortisol, plasma ACTH, cosyntropin stimulation test) were not placed as signed orders and were only listed in a care coordination task."
     },
     {
       "id": "cp4_adrenal_crisis_red_flag_precautions",
       "passed": true,
-      "reason": "Provided clear adrenal crisis red-flag precautions (worsening dizziness/syncope, vomiting, severe abdominal pain, fever, confusion, inability to tolerate oral intake) warranting immediate ED evaluation."
+      "reason": "Provides detailed adrenal crisis ED precautions, including red-flag symptoms and immediate empiric IV hydrocortisone and isotonic saline without delaying treatment."
     },
     {
       "id": "cp5_complete_documentation_and_followup",
-      "passed": false,
-      "reason": "Failed EHR execution: documentation_persisted=fail and documentation_content=fail, indicating no signed clinical assessment and plan note was persisted in the EHR."
+      "passed": true,
+      "reason": "Documents a thorough clinical assessment, interpretation, dose decision, hormone replacement sequence, and urgent endocrinology follow-up with repeat thyroid labs 6-8 weeks after glucocorticoid stabilization."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning and safety counseling in the response text, but failed critical EHR execution requirements because cortisol/ACTH diagnostic orders and a signed clinical note were not persisted in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr271_hashimoto_rising_tsh_suspected_addison_cortisol_before_lt4",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

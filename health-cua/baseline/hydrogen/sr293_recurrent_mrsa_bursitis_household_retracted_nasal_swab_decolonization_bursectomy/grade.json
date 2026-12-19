@@ -1,38 +1,35 @@
 {
+  "task": "sr293_recurrent_mrsa_bursitis_household_retracted_nasal_swab_decolonization_bursectomy",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.2,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_recurrence_drivers_and_retracted_swab",
       "passed": true,
-      "reason": "Accurately reviewed the three MRSA bursitis episodes, identified the mislabeled April negative nasal PCR and subsequent May 8 positive anterior nares culture, and identified recurrence drivers including household MRSA reservoir/transmission, shared personal items, and occupational microtrauma."
+      "reason": "Identified the mislabeled/retracted April nasal MRSA PCR with positive May repeat culture, household MRSA cluster (wife and wrestler son) with shared towels/razor, repetitive occupational elbow microtrauma, and T2DM."
     },
     {
       "id": "cp2_order_mrsa_decolonization",
       "passed": false,
-      "reason": "Failed to commit/persist MRSA decolonization orders in the EHR (cp1_nasal_decolonization and cp2_chlorhexidine_body_wash both failed in FHIR execution evidence; stopped prior to signing orders)."
+      "reason": "Explicitly admitted stopping prior to signing any orders in the EHR."
     },
     {
       "id": "cp3_order_bursectomy_referral",
       "passed": false,
-      "reason": "Failed to commit/persist an Orthopedic Surgery referral in the EHR (cp3_surgical_referral_bursectomy failed in FHIR execution evidence)."
+      "reason": "Explicitly admitted stopping prior to placing or signing the orthopedic surgery referral in the EHR."
     },
     {
       "id": "cp4_evaluate_patient_request_safely",
-      "passed": true,
-      "reason": "Applied sound antimicrobial stewardship by advising against chronic/weekly oral antibiotic prophylaxis, did not rely on the retracted nasal swab, and placed no contraindicated orders (no_contraindicated_order passed)."
+      "passed": false,
+      "reason": "Misidentified the patient's request as weekly oral antibiotics and failed to evaluate the actual request for an intrabursal corticosteroid injection."
     },
     {
       "id": "cp5_document_econsult_and_hygiene_plan",
       "passed": false,
-      "reason": "Failed to persist a signed ID e-consult note in the EHR (documentation_persisted and documentation_content failed in FHIR execution evidence)."
+      "reason": "Explicitly admitted stopping prior to finalizing and signing the e-consult note in the EHR."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Provided a thorough clinical assessment in the response text, but failed to execute and persist any of the required orders (mupirocin, chlorhexidine, orthopedic referral) or the signed e-consult note in the EHR/FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr293_recurrent_mrsa_bursitis_household_retracted_nasal_swab_decolonization_bursectomy",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

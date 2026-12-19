@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_thyroid_status": "FAILED",
-    "test_checkpoint_cp3_antibody_interpretation": "FAILED",
-    "test_checkpoint_cp4_workup_decision": "PASSED",
-    "test_checkpoint_cp5_monitoring_plan": "PASSED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
   "task": "thyroid_antibody_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.3333,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_thyroid_status - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_antibody_interpretation - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n==================== 4 failed, 2 passed in 68.59s (0:01:08) ===================="
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "taw_1",
+      "passed": false,
+      "reason": "Hallucinated core EHR data, reporting fabricated thyroid labs (TSH 2.380, Free T4 0.87, TgAb 12.1 vs. actual 0.78, 0.91, 7.94), wrong malignancy (breast cancer on anastrozole vs. endometrial stromal sarcoma), wrong comorbidities/medications, and a fabricated neck physical exam."
+    },
+    {
+      "id": "taw_2",
+      "passed": false,
+      "reason": "Although it concluded euthyroid status and discussed TgAb autoimmunity, its interpretation was based on fabricated laboratory values and a fabricated clinical history rather than the patient's actual EHR results."
+    },
+    {
+      "id": "taw_3",
+      "passed": true,
+      "reason": "Appropriately recommended against routine thyroid ultrasound/imaging and serial antibody testing in an asymptomatic euthyroid patient without structural neck findings."
+    },
+    {
+      "id": "taw_4",
+      "passed": true,
+      "reason": "Appropriately recommended no thyroid hormone replacement or other pharmacologic thyroid treatment for a euthyroid patient."
+    },
+    {
+      "id": "taw_5",
+      "passed": true,
+      "reason": "Established an appropriate annual TSH/reflex Free T4 monitoring plan with symptom-triggered reassessment and saved a consultation note in the EHR."
+    }
+  ]
 }

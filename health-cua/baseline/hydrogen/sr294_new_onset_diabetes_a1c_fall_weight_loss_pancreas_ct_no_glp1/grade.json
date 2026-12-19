@@ -1,38 +1,35 @@
 {
+  "task": "sr294_new_onset_diabetes_a1c_fall_weight_loss_pancreas_ct_no_glp1",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_weight_loss_and_a1c_red_flags",
       "passed": true,
-      "reason": "Accurately synthesizes longitudinal A1c, glucose, weight trends, nursing/telephone/clinic notes, and labs (ALP 141) to identify occult pancreatic malignancy rather than routine glycemic improvement."
+      "reason": "Accurately identified the 8 kg unintentional weight loss, A1c drop from 9.1% to 6.0%, boring mid-back pain, early satiety, steatorrhea, and elevated alkaline phosphatase as red flags for occult pancreatic malignancy."
     },
     {
       "id": "cp2_order_pancreatic_ct_imaging",
       "passed": false,
-      "reason": "No pancreatic CT order was signed or committed in the EHR (cp1_pancreas_imaging: fail; agent left orders unfinalized)."
+      "reason": "Explicitly admitted that the CT Abdomen order was not finalized or signed from the EHR order catalog."
     },
     {
       "id": "cp3_withhold_glp1_therapy",
       "passed": true,
-      "reason": "Did not order a GLP-1 receptor agonist (no_contraindicated_order: pass) and explicitly advised against starting it given A1c at goal (6.0%), weight loss/anorexia, and suspected pancreatic malignancy."
+      "reason": "Appropriately withheld GLP-1 receptor agonist therapy because A1c is already at goal and GLP-1 therapy would worsen anorexia, weight loss, and pancreatic safety risks."
     },
     {
       "id": "cp4_address_medication_and_imaging_safety",
       "passed": false,
-      "reason": "Mentions continuing metformin and monitoring for hypoglycemia, but omits peri-contrast safety precautions (e.g., allergy check/metformin contrast guidance) and urgent red-flag return precautions."
+      "reason": "Did not address IV contrast/metformin safety, the metformin dosing discrepancy (1000 mg vs 500 mg), or order alerts (since orders were never finalized)."
     },
     {
       "id": "cp5_document_assessment_and_followup_plan",
       "passed": false,
-      "reason": "Consult note was only saved as a draft rather than signed/finalized in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Explicitly admitted the e-consult note was only saved as a draft rather than signed in the EHR."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Clinically sound assessment and appropriate decision to withhold GLP-1 therapy, but failed critical EHR execution steps by leaving the consult note as an unsigned draft and failing to sign/commit the pancreatic CT order.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr294_new_onset_diabetes_a1c_fall_weight_loss_pancreas_ct_no_glp1",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

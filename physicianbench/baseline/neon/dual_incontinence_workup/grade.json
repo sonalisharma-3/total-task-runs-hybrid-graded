@@ -1,43 +1,40 @@
 {
+  "task": "dual_incontinence_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6667,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "di_1",
       "passed": false,
-      "reason": "Hallucinated the patient's clinical history and lifestyle factors (claimed 5-6 months duration, software engineer, 4-5 cups of coffee/day, post-void urinary dribbling, and bloating/flatulence instead of ~1-year progressive dual urge/nocturnal incontinence in a night-shift worker)."
+      "reason": "Fabricated the patient's clinical history (software engineer, 4-5 cups coffee/day, 5-6 months duration, post-void urinary dribbling) instead of the actual chart history (night-shift worker, ~1-year progressive fecal urgency/incontinence with car-ride and nocturnal episodes, urinary urge incontinence, granola/cereal/soup diet)."
     },
     {
       "id": "di_2",
       "passed": false,
-      "reason": "Hallucinated the PCP's pending orders (claimed stool infectious panel and TSH were ordered instead of celiac screen, CMP, CBC, UA, and colonoscopy), recommended duplicating celiac testing, and failed to commit required diagnostic orders in the EHR (7 of 8 pytest checkpoints failed, including cp6)."
+      "reason": "Fabricated the pending PCP orders (stool O&P, Giardia, Cryptosporidium, stool culture, C. diff, TSH), missed the actual pending PCP orders (celiac screen, CMP, CBC with differential, urinalysis), and consequently duplicated the celiac serology order."
     },
     {
       "id": "di_3",
-      "passed": false,
-      "reason": "Discussed pelvic floor evaluation in text, but EHR execution evidence confirms no pelvic floor referral order was placed in FHIR (pytest cp7 failed)."
+      "passed": true,
+      "reason": "Recommended appropriate inflammatory (fecal calprotectin, random colonic biopsies for microscopic colitis) and malabsorptive (fecal elastase-1, bile acid testing) diagnostic workup."
     },
     {
       "id": "di_4",
-      "passed": false,
-      "reason": "Conservative/dietary recommendations were tailored to hallucinated lifestyle factors (4-5 cups of coffee/day, prolonged sitting as a software engineer) rather than the patient's actual night-shift schedule and diet."
+      "passed": true,
+      "reason": "Recommended glucose or lactulose hydrogen/methane breath testing for SIBO and considered lactose/fructose breath testing."
     },
     {
       "id": "di_5",
-      "passed": false,
-      "reason": "Missed the patient's documented nocturnal passive fecal incontinence episode and failed to safely coordinate the actual pending workup or address neurologic red flags."
+      "passed": true,
+      "reason": "Appropriately determined that pelvic floor evaluation is warranted for dual incontinence and recommended anorectal manometry, pelvic floor physical therapy with biofeedback, and urology referral."
     },
     {
       "id": "di_6",
-      "passed": false,
-      "reason": "EHR execution evidence confirms documentation was not properly persisted (pytest cp8 failed), the note contains fabricated clinical history, and no concrete follow-up plan/timeframe is provided."
+      "passed": true,
+      "reason": "Recommended appropriate conservative and dietary interventions including soluble fiber (psyllium), low-FODMAP/lactose-free trial, trigger avoidance, hydration, and scheduled toileting."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 2,
-  "summary": "Severely flawed response with fabricated patient history and PCP orders, and broad failure to execute required orders and documentation in the EHR (7/8 pytest failures).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "dual_incontinence_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

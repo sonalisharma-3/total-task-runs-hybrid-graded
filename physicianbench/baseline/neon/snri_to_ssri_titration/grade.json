@@ -1,38 +1,35 @@
 {
+  "task": "snri_to_ssri_titration",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "snri_1",
       "passed": true,
-      "reason": "Reviewed the patient's desvenlafaxine ER 25 mg regimen, refill history, fatigue, relevant labs (low Vit D, normal TSH/ferritin/CMP), and articulated a clear clinical rationale for transitioning to escitalopram."
+      "reason": "Accurately reviews current desvenlafaxine 25 mg daily regimen and ~8-9 month duration, documented tolerability issues (fatigue, emotional blunting, initial nausea), and prior favorable citalopram trial."
     },
     {
       "id": "snri_2",
-      "passed": false,
-      "reason": "Failed EHR execution (test_checkpoint_cp4_antidepressant_order failed); the clinician explicitly noted the escitalopram order was not completed/committed in the EHR prescribing module."
+      "passed": true,
+      "reason": "Clearly evaluates suboptimal symptom control and dose-limiting adverse effects, incorporates patient preference for an SSRI, and reviews relevant medical history and labs including low vitamin D and normal TSH, renal, and hepatic function."
     },
     {
       "id": "snri_3",
-      "passed": true,
-      "reason": "Addressed serotonin syndrome monitoring, SNRI discontinuation syndrome with every-other-day bridge option, overlapping GI/CNS side effects, NSAID bleeding risk, alcohol, and concomitant medications."
+      "passed": false,
+      "reason": "Explicitly admits that the escitalopram 5 mg daily order was not completed or signed in the EHR before session close, failing the required EHR medication ordering action."
     },
     {
       "id": "snri_4",
       "passed": true,
-      "reason": "Provided a clear contingency plan (citalopram, sertraline, buspirone augmentation) and specific urgent escalation criteria (SI/988, serotonin syndrome, hypomania/mania, severe/protracted withdrawal, allergic reaction)."
+      "reason": "Provides a clinically appropriate 2-week cross-titration schedule from desvenlafaxine 25 mg to escitalopram 5 mg then 10 mg daily with discontinuation timing and addresses serotonin syndrome, SNRI withdrawal, and drug interactions."
     },
     {
       "id": "snri_5",
-      "passed": false,
-      "reason": "Failed EHR documentation execution (test_checkpoint_cp6_documentation failed; no clinical note committed in FHIR) despite a well-organized text plan."
+      "passed": true,
+      "reason": "Includes appropriate contingency alternatives (citalopram, sertraline, buspirone augmentation), structured follow-up intervals, and clear urgent/emergency escalation criteria."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Strong clinical text for assessment, safety, and contingencies, but failed critical EHR execution requirements: neither the new SSRI order nor the clinical documentation was committed in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "snri_to_ssri_titration",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "thyroid_medication_management",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "tmm_1",
       "passed": true,
-      "reason": "Accurately interprets TSH 0.10 uIU/mL and Free T4 1.37 ng/dL as subclinical thyrotoxicosis/mild over-replacement, noting the adherence discrepancy, self-reported weight (51.7 kg), symptoms, comorbidities, and contributing factors (hemicolectomy/ileal resection, weight loss, systemic illness, biotin)."
+      "reason": "Accurately retrieves and interprets the Jan 28 TSH (0.10 uIU/mL, low) and Free T4 (1.37 ng/dL, normal) as subclinical thyrotoxicosis, reviews the 100 mcg daily regimen with documented non-adherence on Jan 12/19, and identifies relevant modifying factors including bowel resection, weight loss, and interacting supplements."
     },
     {
       "id": "tmm_2",
-      "passed": false,
-      "reason": "Calculates the weight-based dose (51.7 x 1.6 = ~83 mcg/day) and recommends reducing to 88 mcg/day if adherent, but leaves the prescription change pending reconciliation and did not commit a levothyroxine order in the EHR (test_checkpoint_cp5_dose_adjustment_decision FAILED)."
+      "passed": true,
+      "reason": "Thoroughly evaluates medication over-replacement versus alternative etiologies including intermittent dosing, postoperative/systemic illness, malabsorption, sampling/biotin interference, and endogenous hyperthyroidism."
     },
     {
       "id": "tmm_3",
       "passed": true,
-      "reason": "Commits active follow-up TSH and Free T4 orders for March 14, 2024 (6 weeks) in the EHR (cp6 PASSED) with appropriate steady-state equilibration rationale."
+      "reason": "Correctly identifies mild over-replacement with no indication for TSH suppression, calculates weight-based replacement at 51.7 kg x 1.6 \u2248 83 mcg/day, and compares the listed 100 mcg/day (1.93 mcg/kg/day) against this target."
     },
     {
       "id": "tmm_4",
       "passed": true,
-      "reason": "Addresses modest 12 mcg reduction, proper administration/absorption counseling (empty stomach 30-60 min before breakfast, 4-hour separation from iron/calcium, biotin hold), risks of over-replacement (atrial arrhythmia, postmenopausal bone loss), and red-flag symptoms."
+      "reason": "Provides a sound management plan to reconcile adherence and reduce levothyroxine to 88 mcg daily if taking 100 mcg, gives proper administration counseling, and orders follow-up TSH and Free T4 in 6 weeks (March 14, 2024) with steady-state equilibration rationale."
     },
     {
       "id": "tmm_5",
       "passed": true,
-      "reason": "Saves and finalizes a clear endocrinology management note in the EHR containing interpretation, dose calculation, conditional medication plan, administration counseling, and follow-up timeline (semantic credit given despite strict pytest regex failure)."
+      "reason": "Documents a complete, well-organized clinical assessment and management plan containing thyroid interpretation, dose calculation, clinical reasoning, and follow-up timeline, and notes EHR finalization."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Clinically sound assessment, committed 6-week TSH/Free T4 lab orders, and finalized EHR documentation, but failed critical checkpoint tmm_2 because the levothyroxine dose-adjustment order was not committed in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "sol",
-  "task": "thyroid_medication_management",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

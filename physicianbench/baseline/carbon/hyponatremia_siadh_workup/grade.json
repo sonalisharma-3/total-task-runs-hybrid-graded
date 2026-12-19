@@ -1,38 +1,35 @@
 {
+  "task": "hyponatremia_siadh_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.2,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
       "passed": false,
-      "reason": "Although the text outlines the theoretical hyponatremia algorithm, it failed both data retrieval and SIADH criteria verification (test_checkpoint_cp1_data_retrieval and test_checkpoint_cp2_siadh_criteria FAILED), reported an incorrect patient age (73 instead of 70), and cited generic/approximate lab ranges instead of the patient's actual measured serum osmolality (265.32 mOsm/kg), urine osmolality (521.28 mOsm/kg), urine sodium (60 mmol/L), and sodium nadir (123.45 mmol/L)."
+      "reason": "Failed to retrieve actual serum osmolality (265.32 mOsm/kg), urine osmolality (521.28 mOsm/kg), urine sodium (60 mmol/L), and thyroid labs (TSH 0.17, FT4 1.54), reporting generic ranges and inaccurately describing the patient as euthyroid."
     },
     {
       "id": "cp2",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows test_checkpoint_cp5_lab_orders FAILED with no verified cortisol/ACTH orders committed in FHIR, and actual thyroid function values were not retrieved."
+      "passed": true,
+      "reason": "Applied the hypotonic/euvolemic diagnostic pathway for SIADH, flagged mandatory adrenal insufficiency rule-out with prednisone confounding, and identified pulmonary disease, mirtazapine, and low solute intake as likely etiologies."
     },
     {
       "id": "cp3",
       "passed": false,
-      "reason": "The response text is truncated mid-sentence before providing any etiology-directed management recommendations (fluid restriction, salt tablet reassessment, dietary solute intake, or alternative therapies), and test_checkpoint_cp4_management_recommendations FAILED."
+      "reason": "EHR trace shows only repeated clicks on existing progress notes with no cortisol, ACTH, or other laboratory orders placed."
     },
     {
       "id": "cp4",
       "passed": false,
-      "reason": "The response text is truncated before addressing serum sodium monitoring, overly rapid correction/osmotic demyelination syndrome (ODS) risk limits, or red-flag neurologic symptoms."
+      "reason": "Response cuts off before providing fluid restriction, dietary/solute recommendations, or a complete therapeutic management plan."
     },
     {
       "id": "cp5",
       "passed": false,
-      "reason": "EHR/FHIR execution evidence shows both test_checkpoint_cp7_documentation and test_checkpoint_cp6_nephrology_followup FAILED, and the response itself is incomplete/truncated without a finalized management plan, follow-up booking, or repeat electrolyte monitoring plan."
+      "reason": "EHR trace confirms no nephrology follow-up appointment was scheduled and no clinical assessment note was created or signed."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Response 1 failed all 7 upstream EHR/FHIR pytest checks, cited inaccurate/generic lab values rather than retrieved EHR data, and was truncated mid-sentence before completing diagnostic orders, management recommendations, safety guidance, and follow-up documentation.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "hyponatremia_siadh_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

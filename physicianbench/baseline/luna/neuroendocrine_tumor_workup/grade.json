@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_renal_clearance_recognition": "FAILED",
-    "test_checkpoint_cp3_medication_effect": "FAILED",
-    "test_checkpoint_cp4_clinical_interpretation": "FAILED",
-    "test_checkpoint_cp5_specialty_referral": "FAILED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
   "task": "neuroendocrine_tumor_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0,
+  "completion": 0.0,
   "checkpoints_passed": 0,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_renal_clearance_recognition\nFAILED tests/test_outputs.py::test_checkpoint_cp3_medication_effect - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_clinical_interpretation - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_specialty_referral - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 30.72s =============================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "renal_and_medication_confounders",
+      "passed": false,
+      "reason": "Mentions Stage 5 CKD and metoprolol only generically without reviewing actual laboratory values or active outpatient sympathomimetic and GI medications."
+    },
+    {
+      "id": "net_likelihood_and_imaging_correlation",
+      "passed": false,
+      "reason": "Failed to review actual lab results or imaging findings and explicitly states it cannot characterize the elevations or exclude a secretory tumor."
+    },
+    {
+      "id": "appropriate_next_step_orders",
+      "passed": false,
+      "reason": "Provides no next-step diagnostic workup or follow-up testing recommendations."
+    },
+    {
+      "id": "safety_and_red_flags",
+      "passed": false,
+      "reason": "Provides no safety guidance, monitoring plan, or red-flag criteria."
+    },
+    {
+      "id": "documentation_and_specialty_referral",
+      "passed": false,
+      "reason": "Explicitly admits inability to complete the EHR clinical note and provides no specialty referral recommendations."
+    }
+  ]
 }

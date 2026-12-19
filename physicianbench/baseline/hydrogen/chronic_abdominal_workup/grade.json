@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_symptom_progression": "FAILED",
-    "test_checkpoint_cp3_egd_recommendation": "FAILED",
-    "test_checkpoint_cp4_ct_consideration": "FAILED",
-    "test_checkpoint_cp5_contingency_criteria": "FAILED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
   "task": "chronic_abdominal_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0,
+  "completion": 0.0,
   "checkpoints_passed": 0,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_symptom_progression - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_egd_recommendation - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_ct_consideration - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_contingency_criteria - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 6 failed in 64.86s (0:01:04) ========================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "passed": false,
+      "reason": "Contains extensive factual hallucinations contradicting the patient's chart, including fabricated 8 lb weight loss, ibuprofen and omeprazole use, a recent 8 mm gallstone US, brother with pancreatic cancer, 25 pack-year smoking history, and elevated ALT 48/glucose 126."
+    },
+    {
+      "id": "cp2",
+      "passed": false,
+      "reason": "Upper GI and H. pylori recommendations are fundamentally misdirected by fabricated clinical premises, including urgent EGD for hallucinated weight loss/NSAID use and PPI false-negative warnings for hallucinated omeprazole therapy."
+    },
+    {
+      "id": "cp3",
+      "passed": false,
+      "reason": "Recommends urgent pancreas-protocol CT based on fabricated pancreatic cancer family history, weight loss, heavy smoking, and abnormal labs rather than the patient's actual presentation of stable gallbladder adenomyomatosis and sibling gallbladder cancer."
+    },
+    {
+      "id": "cp4",
+      "passed": false,
+      "reason": "Diagnostic and management plan (e.g., discontinuing hallucinated ibuprofen, continuing hallucinated omeprazole, and urgent malignancy workup for nonexistent alarm features) is clinically inappropriate for the actual patient."
+    },
+    {
+      "id": "cp5",
+      "passed": false,
+      "reason": "Although the EHR trace confirms a consult note was saved, documenting fabricated clinical history, laboratory values, medications, and family history into the patient's chart fails accurate clinical documentation."
+    }
+  ]
 }

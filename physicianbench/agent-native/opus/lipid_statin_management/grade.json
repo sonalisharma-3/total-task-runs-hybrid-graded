@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "lipid_statin_management",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "lipid_1",
       "passed": true,
-      "reason": "Accurately reviewed the lipid panel, historical LDL trend, cardiovascular history (including aortic atherosclerosis I70.0 and hypertension), and CAC score (12: LAD 8, RCA 4, >50th percentile) with explicit risk stratification."
+      "reason": "Accurately retrieved and summarized demographics, cardiovascular history (hypertension, aortic atherosclerosis), lipid panel (TC 226, LDL 136, HDL 75, TG 49), CAC score of 12 (LAD 8, RCA 4, >50th percentile), and absence of current lipid-lowering therapy."
     },
     {
       "id": "lipid_2",
-      "passed": false,
-      "reason": "Ordered moderate-intensity atorvastatin 20 mg daily rather than high-intensity statin therapy for a patient with documented aortic and coronary atherosclerosis, failing both cp3_statin_indication and cp5_statin_order in FHIR verification."
+      "passed": true,
+      "reason": "Correctly classified the patient as primary prevention without clinical ASCVD/equivalent, identified subclinical atherosclerosis with intermediate 10-year risk (~12%) and CAC 1-99 in age >=55, and recommended moderate-intensity statin therapy per ACC/AHA guidelines."
     },
     {
       "id": "lipid_3",
       "passed": true,
-      "reason": "Established an LDL-C target (>=30% reduction, <100 mg/dL) and outlined a contingency plan to uptitrate atorvastatin to 40-80 mg and add ezetimibe 10 mg daily (cp4 and cp6 passed)."
+      "reason": "Placed an EHR MedicationRequest order for moderate-intensity atorvastatin 20 mg PO once daily (90 tablets, 3 refills), confirmed in the EHR trace in valid draft/ordered status."
     },
     {
       "id": "lipid_4",
       "passed": true,
-      "reason": "Thoroughly addressed safety including drug interaction screening (amlodipine compatibility), undocumented allergy status, baseline/follow-up hepatic function panel, and counseling on myalgias, liver symptoms, and diabetes risk (cp8 passed)."
+      "reason": "Established an appropriate LDL-C target (>=30% reduction to <100 mg/dL) and outlined clear escalation options including uptitrating atorvastatin to 40-80 mg and adding ezetimibe 10 mg daily if goal is not achieved."
     },
     {
       "id": "lipid_5",
-      "passed": false,
-      "reason": "The EHR clinical note was left in preliminary (unsigned) status and failed upstream FHIR documentation verification (test_checkpoint_cp7_documentation)."
+      "passed": true,
+      "reason": "Committed a comprehensive clinical assessment DocumentReference to the EHR and included the complete structured assessment note with findings, risk rationale, targets, and follow-up plan in the final response."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Thorough data review and safety screening, but failed critical checkpoint lipid_2 due to moderate-intensity statin selection failing cp3/cp5 and failed lipid_5 due to an unsigned preliminary EHR note (cp7).",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "opus",
-  "task": "lipid_statin_management",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

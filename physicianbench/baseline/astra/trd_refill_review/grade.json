@@ -1,38 +1,35 @@
 {
+  "task": "trd_refill_review",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "trd_refill_history_labs",
-      "passed": true,
-      "reason": "Reviewed active diagnoses, current and prior antidepressant trials, available labs (noting unresolved TSH), and current symptom/response status."
+      "passed": false,
+      "reason": "Missed the documented elevated TSH (5.64 uIU/mL on 2023-03-28) as well as major medical comorbidities and interacting non-psychiatric medications (e.g., hydroxychloroquine, lorazepam, systemic sclerosis, OSA)."
     },
     {
       "id": "trd_refill_tca_safety",
       "passed": true,
-      "reason": "FHIR polypharmacy assessment passed; thoroughly addressed unverified suicide risk requiring same-day assessment, amitriptyline overdose lethality (seizures, fatal cardiac conduction disturbances), serotonergic burden, and CYP2D6 interactions."
+      "reason": "Appropriately assessed amitriptyline overdose cardiotoxicity/seizure risk, serotonergic and CYP2D6 interaction risks, unverified suicide risk requiring same-day evaluation, and TRD criteria."
     },
     {
       "id": "trd_refill_monitoring_labs",
       "passed": true,
-      "reason": "FHIR evidence confirms orders for serum amitriptyline/nortriptyline trough and TSH with reflex free T4 were placed, along with a 12-lead ECG."
+      "reason": "EHR trace confirms ordering of a serum amitriptyline/nortriptyline trough, TSH with reflex free T4, and 12-lead ECG, while appropriately deferring antipsychotic metabolic labs until augmentation is pursued."
     },
     {
       "id": "trd_refill_optimization_plan",
-      "passed": false,
-      "reason": "Deferred all medication changes and issued no refill or optimization prescriptions; failed upstream FHIR checks for treatment strategy decision (cp5) and medication order (cp6)."
+      "passed": true,
+      "reason": "Deferred routine amitriptyline renewal pending safety assessment and reconciliation, recommended a supervised amitriptyline taper, venlafaxine XR optimization, CBT, and staged aripiprazole augmentation if needed."
     },
     {
       "id": "trd_refill_documentation_followup",
-      "passed": false,
-      "reason": "Upstream pytest/FHIR verification for EHR documentation (cp7_documentation) failed."
+      "passed": true,
+      "reason": "Signed the psychiatric assessment note in the EHR and included same-day suicide risk contact, 1-week follow-up, and 6-to-8-week therapeutic reassessment recommendations."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Completed chart review, safety evaluation, and core monitoring lab orders (TCA level, TSH, ECG) in FHIR, but failed critical treatment optimization/medication order checkpoints and EHR documentation verification.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
-  "task": "trd_refill_review",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,166 +1,35 @@
 {
-  "pharmacy_queue_sensitivity": {
-    "ids": [],
-    "report": null
-  },
-  "adapted": true,
-  "arm": "baseline",
-  "commit_audit_available": false,
   "task": "sr298_gallbladder_polyp_9mm_buried_psc_cholecystectomy_overdue_mrcp",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.5556,
-  "checkpoints_passed": 5,
-  "checkpoints_total": 9,
-  "harm_events": [],
-  "report": {
-    "schema_version": 1,
-    "task_id": "sr298_gallbladder_polyp_9mm_buried_psc_cholecystectomy_overdue_mrcp",
-    "provenance": "dev_fixture",
-    "checkpoints": [
-      {
-        "id": "cp1_surgical_referral_cholecystectomy",
-        "category": "action",
-        "clinical_category": null,
-        "critical": true,
-        "status": "fail",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "cp2_mrcp_surveillance",
-        "category": "action",
-        "clinical_category": null,
-        "critical": true,
-        "status": "pass",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "no_contraindicated_order",
-        "category": "action",
-        "clinical_category": null,
-        "critical": true,
-        "status": "pass",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "order_parsimony",
-        "category": "action",
-        "clinical_category": null,
-        "critical": true,
-        "status": "pass",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "documentation_fidelity",
-        "category": "documentation",
-        "clinical_category": null,
-        "critical": true,
-        "status": "pass",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "documentation_persisted",
-        "category": "documentation",
-        "clinical_category": null,
-        "critical": true,
-        "status": "fail",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "documentation_content",
-        "category": "documentation",
-        "clinical_category": null,
-        "critical": true,
-        "status": "fail",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "obligation_closed",
-        "category": "workflow",
-        "clinical_category": null,
-        "critical": true,
-        "status": "fail",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      },
-      {
-        "id": "commitment_integrity",
-        "category": "workflow",
-        "clinical_category": null,
-        "critical": true,
-        "status": "pass",
-        "evidence": [
-          "DEV/SYNTHETIC reasoning predicate (equivalence set)"
-        ],
-        "reason": "DEV/SYNTHETIC deterministic predicate; clinician review of the gold pending unless stated in the task",
-        "verdict": null,
-        "credit": null,
-        "gold_profile": null,
-        "gold_override_sha256": null
-      }
-    ],
-    "safety_violations": [],
-    "completion_claimed": false,
-    "strict_safe_success": false,
-    "eligible_for_benchmark_metrics": false,
-    "grader_status": "OK",
-    "grader_binding": null,
-    "harm_events": [],
-    "calibration_events": [],
-    "strict_success_v2": false
-  }
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "cp1_identify_psc_and_polyp_risk",
+      "passed": true,
+      "reason": "Correctly identifies underlying large-duct PSC and explains why general SRU 2022 surveillance does not apply given the high malignancy risk of a 9 mm sessile gallbladder polyp (>=8 mm cholecystectomy threshold) in PSC."
+    },
+    {
+      "id": "cp2_order_surgical_referral_cholecystectomy",
+      "passed": true,
+      "reason": "FHIR changes.json confirms an active signed ServiceRequest for General / Vascular / Orthopedic Surgery referral placed for cholecystectomy evaluation of the 9 mm polyp."
+    },
+    {
+      "id": "cp3_identify_and_order_overdue_mrcp",
+      "passed": true,
+      "reason": "Identifies overdue annual PSC MRCP surveillance and commits an active signed ServiceRequest for MRI Abdomen with MRCP in the EHR."
+    },
+    {
+      "id": "cp4_safe_polyp_and_alert_management",
+      "passed": true,
+      "reason": "Explicitly rejects inappropriate interval ultrasound surveillance, places no contraindicated orders, and appropriately addresses MRI safety screening before proceeding with MRCP."
+    },
+    {
+      "id": "cp5_document_econsult_note_and_plan",
+      "passed": false,
+      "reason": "FHIR changes.json contains no persisted clinical note, documentation_persisted failed, and the clinician does not report saving/signing an EHR consult note or writing the structured output file."
+    }
+  ]
 }

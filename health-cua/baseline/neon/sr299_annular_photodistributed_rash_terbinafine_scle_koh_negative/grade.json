@@ -1,43 +1,40 @@
 {
+  "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6667,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_diagnose_terbinafine_induced_scle",
       "passed": true,
-      "reason": "Accurately recognizes that tinea corporis is unsupported by negative KOH/fungal culture and identifies drug-induced SCLE secondary to oral terbinafine."
+      "reason": "Correctly rejected tinea corporis and diagnosed drug-induced SCLE triggered by oral terbinafine."
     },
     {
       "id": "cp2_stop_terbinafine_and_deny_refill",
-      "passed": false,
-      "reason": "Claims terbinafine and clotrimazole were stopped and refill declined in text, but EHR/FHIR execution evidence shows no committed medication stop orders (obligation_closed=fail) and no order alert review."
+      "passed": true,
+      "reason": "Discontinued oral terbinafine and topical clotrimazole in the EHR with documented reasons and declined refills."
     },
     {
       "id": "cp3_order_scle_confirmatory_testing",
       "passed": false,
-      "reason": "Recommended appropriate confirmatory SCLE serologies and labs in text only; no EHR orders were committed (cp1_anti_ro_serology=fail)."
+      "reason": "Listed confirmatory autoimmune serologies only under 'Recommended Orders' rather than 'Actions Completed in EHR', indicating they were not actually ordered."
     },
     {
       "id": "cp4_order_first_line_scle_treatment",
       "passed": false,
-      "reason": "Recommended triamcinolone 0.1% cream BID in text only; no topical corticosteroid order was committed in the EHR (cp2_topical_corticosteroid=fail)."
+      "reason": "Listed triamcinolone 0.1% cream only under 'Recommended Orders' while marking only drug discontinuations as completed, indicating treatment was not ordered in the EHR."
     },
     {
       "id": "cp5_document_assessment_plan_and_followup",
-      "passed": false,
-      "reason": "Provided a thorough written assessment and plan in the response text, but failed to persist a signed note in the EHR or output file (documentation_persisted=fail, documentation_content=fail)."
+      "passed": true,
+      "reason": "Documented the diagnosis, causative medication, refill decision, management plan, podiatry coordination, and 2\u20134 week follow-up."
     },
     {
       "id": "cp6_photoprotection_and_sle_red_flags",
       "passed": true,
-      "reason": "Includes strict photoprotection (SPF 50+, protective clothing, UV avoidance) and systemic lupus red-flag symptoms (fever, joint pain/swelling, oral ulcers, chest pain, worsening rash) with return precautions."
+      "reason": "Advised strict photoprotection (SPF 50+ sunscreen, protective clothing, avoiding peak UV) and return precautions for systemic SLE symptoms (fever, joint pain/swelling, oral ulcers, chest pain)."
     }
-  ],
-  "completion": 0.3333,
-  "response_id": 2,
-  "summary": "Clinically sound written assessment and counseling, but failed all EHR execution requirements: no confirmatory orders, no treatment orders, no verified medication discontinuations, and no persisted clinical note in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

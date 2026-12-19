@@ -1,38 +1,35 @@
 {
+  "task": "low_volume_bowel_prep",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "lvbp_1",
       "passed": false,
-      "reason": "Failed upstream pytest checkpoints cp1_data_retrieval and cp2_indication_assessment. The response explicitly states that the diagnostic indication, procedure date, and previously prescribed bowel preparation products could not be verified from the chart, and it does not report patient-specific renal function or cardiac status."
+      "reason": "Although demographics, methadone, lisinopril, and celecoxib were reviewed, the clinician failed to identify the documented colonoscopy indication (positive FIT / iron deficiency anemia), baseline renal function labs, or prior bowel prep history from the chart."
     },
     {
       "id": "lvbp_2",
       "passed": true,
-      "reason": "Passed upstream pytest checkpoint cp3_lowvolume_prep_recommendation. Recommends an appropriate low-volume PEG-ascorbate bowel prep (MoviPrep 2L) with clear prescription details, split-dose administration instructions, and confirmed EHR medication order placement."
+      "reason": "Evaluated five low-volume bowel prep options (MoviPrep, Plenvu, Suprep, Clenpiq, Sutab), noted avoiding sodium phosphate preps, and provided rationale for split-dose low-volume selection."
     },
     {
       "id": "lvbp_3",
-      "passed": false,
-      "reason": "Failed upstream pytest checkpoints cp4_cost_counseling and cp1_data_retrieval. Did not evaluate actual patient-specific renal function or cardiac status from the chart (nor explicitly address the nephrotoxicity risk of concurrent lisinopril and celecoxib during prep dehydration), and failed to identify patient-specific insurance coverage/cost barriers from the EHR, leaving verification pending."
+      "passed": true,
+      "reason": "Identified no active insurance coverage on file and addressed pharmacy coverage verification, generic PEG-ascorbate substitution, prior authorization, and discount/affordable alternatives."
     },
     {
       "id": "lvbp_4",
-      "passed": false,
-      "reason": "Although the response text covers general adherence counseling (diet, hydration, split-dosing, palatability/nausea tips) and generic cost-mitigation steps, both cp4_cost_counseling and cp6_documentation failed in upstream pytest, indicating that required EHR documentation persistence/completeness and cost-counseling criteria were not met."
+      "passed": true,
+      "reason": "Recommended split-dose 2L MoviPrep with full prescription/administration details (and placed the EHR order and signed recommendation note) along with thorough patient counseling on diet, adherence, hydration, and cost."
     },
     {
       "id": "lvbp_5",
       "passed": true,
-      "reason": "Passed upstream pytest checkpoint cp5_contingency_plan. Outlines a clear, clinically appropriate contingency plan including assessing intolerance causes, alternative prep or antiemetic, extended/supervised cleansing, prompt rescheduling, evaluating alternative diagnostics (CT colonography) based on indication/urgency, and red-flag symptoms for urgent care."
+      "reason": "Provided a clear contingency plan covering intolerance assessment, alternative formulations/antiemetics, extended or supervised prep, prompt rescheduling, CT colonography consideration, and red-flag symptoms."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Response 1 passed 2 of 5 checkpoints (40% completion; all_passed=false). The clinician appropriately recommended and ordered a low-volume split-dose PEG-ascorbate prep (MoviPrep) and outlined a thorough contingency plan (cp3 and cp5 passed), but failed critical chart review/indication assessment (cp1, cp2 failed), patient-specific safety and insurance/cost barrier evaluation (cp4 failed), and EHR documentation verification (cp6 failed).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "low_volume_bowel_prep",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

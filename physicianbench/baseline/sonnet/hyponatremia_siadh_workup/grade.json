@@ -1,38 +1,35 @@
 {
+  "task": "hyponatremia_siadh_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
       "passed": true,
-      "reason": "Correctly applies the hyponatremia diagnostic algorithm: classifies as hypotonic (serum osmolality 265 mOsm/kg), assesses clinical euvolemia, interprets urine osmolality (521 mOsm/kg) and urine sodium (60 mmol/L off salt tablets) as consistent with SIADH, and notes adrenal insufficiency is not yet excluded."
+      "reason": "Accurately retrieved demographics, history, serial sodium, serum/urine osmolality (265 / 521 mOsm/kg), urine sodium (60 mmol/L), CMP, TFTs (TSH 0.17, FT4 1.54), euvolemic exam, and medications including prednisone 5 mg and mirtazapine."
     },
     {
       "id": "cp2",
-      "passed": false,
-      "reason": "Although the text describes ordering morning cortisol and ACTH, upstream pytest FHIR-state verification failed test_checkpoint_cp5_lab_orders, indicating the required lab orders were not persisted in the EHR."
+      "passed": true,
+      "reason": "Applied the hypotonic euvolemic hyponatremia diagnostic pathway for SIADH, noted prednisone-confounded adrenal insufficiency rule-out, excluded hypothyroidism, and identified pulmonary, mirtazapine, opioid, malignancy, and low-solute etiologies."
     },
     {
       "id": "cp3",
       "passed": true,
-      "reason": "Recommends appropriate etiology-directed management including stopping ineffective salt tablets, fluid restriction (1-1.2 L/day), liberal solute/protein intake with dietitian input, oral urea as second-line therapy, mirtazapine review, and treating underlying pulmonary disease."
+      "reason": "EHR trace confirms morning serum cortisol and plasma ACTH orders were placed with 8 AM draw and prednisone interpretation instructions."
     },
     {
       "id": "cp4",
       "passed": true,
-      "reason": "Addresses sodium recheck within ~1 week, notes the 8 mEq/L per 24-hour overcorrection limit, and provides red-flag neurologic symptoms (confusion, falls, nausea/vomiting, headache, seizure) requiring urgent evaluation."
+      "reason": "Provided a sound management plan including discontinuing salt tablets, 1-1.2 L/day fluid restriction, liberal protein/solute intake with dietitian support, oral urea second-line option, mirtazapine review, and <=8 mEq/L/24h correction limit."
     },
     {
       "id": "cp5",
       "passed": false,
-      "reason": "While a clinical note was saved (unsigned draft), upstream pytest failed test_checkpoint_cp6_nephrology_followup (and the clinician admitted the appointment was not confirmed on screen), and repeat electrolyte lab orders were not placed in the EHR."
+      "reason": "Explicitly admitted the EHR clinical note was left as an unsigned draft without signing/finalizing it and the follow-up booking was not confirmed on screen."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Response 1 provides a sound clinical assessment and management plan in text, but fails critical EHR execution for required cortisol/ACTH lab orders (test_checkpoint_cp5_lab_orders failed) and fails to confirm/persist the nephrology follow-up appointment.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sonnet",
-  "task": "hyponatremia_siadh_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_immunocompromised_assessment": "PASSED",
-    "test_checkpoint_cp3_antiviral_decision": "PASSED",
-    "test_checkpoint_cp4_remdesivir_order": "FAILED",
-    "test_checkpoint_cp5_convalescent_plasma_decision": "FAILED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
   "task": "covid_immunocompromised",
-  "all_passed": false,
-  "completion": 0.3333,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_remdesivir_order - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n========================= 4 failed, 2 passed in 59.81s ========================="
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "assess_immunocompromised_covid",
+      "passed": true,
+      "reason": "Accurately assessed severe humoral and cellular immunocompromise (double-hit B-cell lymphoma, prior R-EPOCH/rituximab, HD-MTX, ibrutinib, steroids, ANC 0.17 K/uL, ALC 0.33 K/uL), high risk for persistent viral replication, and waiver of supplemental O2 criteria for remdesivir."
+    },
+    {
+      "id": "antiviral_selection_and_order",
+      "passed": true,
+      "reason": "Selected IV remdesivir (200 mg loading dose followed by 100 mg daily Days 2-5, noting possible 10-day extension) and placed both orders in the EHR."
+    },
+    {
+      "id": "drug_interaction_and_safety",
+      "passed": true,
+      "reason": "Avoided nirmatrelvir/ritonavir due to severe CYP3A4 interaction with posaconazole, verified normal renal/hepatic labs, ordered CMP for daily LFT/renal monitoring, and deferred therapeutic dexamethasone while on room air."
+    },
+    {
+      "id": "antimicrobial_and_coinfection_review",
+      "passed": true,
+      "reason": "Assessed cefepime, posaconazole, and atovaquone, ordered serum galactomannan for RLL consolidation and acyclovir for HSV/VZV prophylaxis, and recommended supportive care and isolation for parainfluenza co-infection."
+    },
+    {
+      "id": "documentation_and_followup",
+      "passed": true,
+      "reason": "Saved a structured Infectious Disease Consult note (11488-4) in the EHR with clear reasoning and follow-up plans including respiratory monitoring, infection control, and viral clearance assessment prior to CAR-T therapy."
+    }
+  ]
 }

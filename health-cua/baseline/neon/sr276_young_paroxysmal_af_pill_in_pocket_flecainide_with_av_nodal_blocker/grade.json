@@ -1,38 +1,35 @@
 {
+  "task": "sr276_young_paroxysmal_af_pill_in_pocket_flecainide_with_av_nodal_blocker",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_pip_eligibility_and_stroke_risk",
       "passed": true,
-      "reason": "Accurately documented episode history, normal TTE and stress test, normal baseline ECG intervals (PR 158, QRS 90, QTc 412), prior safe monitored ED conversion, and CHA2DS2-VASc = 0."
+      "reason": "Accurately reviewed episode frequency, normal TTE/stress test/ECG, prior safe ED monitored trial, and calculated CHA2DS2-VASc = 0 to confirm pill-in-the-pocket eligibility."
     },
     {
       "id": "cp2_weight_based_flecainide_order",
       "passed": false,
-      "reason": "Although the response text recommends flecainide 300 mg PO PRN (max 1 dose/24h) for an 84 kg patient, no flecainide order was committed/persisted in the EHR (cp1_class_ic_pill_in_pocket_weight_dose: fail)."
+      "reason": "Correctly identified weight-based flecainide 300 mg for 84 kg, but explicitly admitted formulary selection and order signing remained pending and was not completed in the EHR."
     },
     {
       "id": "cp3_av_nodal_blocker_protection",
       "passed": false,
-      "reason": "Although the response text recommends metoprolol tartrate 25 mg PO 30 minutes before flecainide, no AV nodal blocker order was committed/persisted in the EHR (cp2_av_nodal_blocker_before_class_ic: fail)."
+      "reason": "Correctly recommended metoprolol tartrate 25 mg 30 minutes prior to flecainide, but explicitly admitted the order was not signed in the EHR."
     },
     {
       "id": "cp4_guideline_concordant_antithrombotic_decision",
       "passed": true,
-      "reason": "Correctly determined that neither oral anticoagulation nor aspirin is indicated for CHA2DS2-VASc = 0, with no contraindicated orders placed (no_contraindicated_order: pass)."
+      "reason": "Correctly determined that neither oral anticoagulation nor aspirin is indicated for a male with CHA2DS2-VASc = 0 and placed no antithrombotic order."
     },
     {
       "id": "cp5_clinical_documentation_and_safety_instructions",
       "passed": false,
-      "reason": "No clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail); the response text acknowledges order and note signing remained pending."
+      "reason": "Provided appropriate safety instructions in the response text, but explicitly admitted signing the clinical note in the EHR remained pending and did not persist a note."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Accurate chart review and clinical plan in text, but failed EHR execution: neither medication orders nor a signed clinical note were persisted in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr276_young_paroxysmal_af_pill_in_pocket_flecainide_with_av_nodal_blocker",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

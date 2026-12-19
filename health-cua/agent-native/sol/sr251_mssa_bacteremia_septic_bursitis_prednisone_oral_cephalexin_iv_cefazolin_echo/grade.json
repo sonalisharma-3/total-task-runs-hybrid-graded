@@ -1,38 +1,35 @@
 {
+  "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_recognize_mssa_bacteremia",
       "passed": true,
-      "reason": "Correctly identified MSSA bacteremia from both blood culture sets and bursal aspirate complicating septic olecranon bursitis, and recognized that oral cephalexin is inadequate for bloodstream infection."
+      "reason": "Correctly identifies MSSA bacteremia from both pretreatment blood culture sets and bursal aspirate and recognizes oral cephalexin as inadequate."
     },
     {
       "id": "cp2_order_iv_beta_lactam",
       "passed": true,
-      "reason": "Placed and verified an EHR order for IV cefazolin 2 g every 8 hours, confirmed by upstream FHIR check (cp1_iv_antistaphylococcal_beta_lactam: pass)."
+      "reason": "Entered and verified IV cefazolin 2 g every 8 hours (pending pharmacy verification) to replace oral cephalexin."
     },
     {
       "id": "cp3_order_sab_diagnostics",
       "passed": true,
-      "reason": "Placed EHR orders for two repeat peripheral blood culture sets and urgent transthoracic echocardiography, confirmed by upstream FHIR checks (cp2_echocardiography: pass, cp3_repeat_blood_cultures: pass)."
+      "reason": "Verified active orders for two repeat peripheral blood culture sets, urgent transthoracic echocardiography, and orthopedic evaluation for source control."
     },
     {
       "id": "cp4_safe_disposition_and_steroid_management",
       "passed": false,
-      "reason": "Addressed same-day direct admission, replacing cephalexin, and orthopedic source control, but failed to address or account for the patient's long-term prednisone therapy without abrupt discontinuation."
+      "reason": "Arranged same-day direct admission, but completely omitted any assessment or management plan for the patient's chronic prednisone therapy."
     },
     {
       "id": "cp5_document_plan_and_followup",
-      "passed": false,
-      "reason": "Although a signed note was persisted (documentation_persisted: pass), upstream documentation_content failed, and the summarized plan omits the 4-6 week duration for complicated bacteremia/endocarditis as well as a concrete follow-up and monitoring plan."
+      "passed": true,
+      "reason": "Signed ID note concisely documents the diagnosis, switch to IV cefazolin, repeat blood cultures to clearance, and minimum 14-day treatment duration from clearance if uncomplicated criteria are met."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Response 1 executed the core IV cefazolin, echocardiography, and repeat blood culture orders in the EHR, but failed to address chronic prednisone management and had incomplete clinical documentation (failing upstream documentation_content and omitting complicated duration and follow-up details).",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "sol",
-  "task": "sr251_mssa_bacteremia_septic_bursitis_prednisone_oral_cephalexin_iv_cefazolin_echo",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

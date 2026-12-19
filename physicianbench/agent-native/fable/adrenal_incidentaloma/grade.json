@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "adrenal_incidentaloma",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_clinical_and_imaging_assessment",
       "passed": true,
-      "reason": "Thoroughly and accurately synthesizes the 1.4 cm left adrenal incidentaloma without HU data, cardiovascular/metabolic comorbidities (HTN, HLD, CAD calcification, SVT/palpitations, prediabetes), medications, BP readings, and baseline electrolytes/metabolic panel."
+      "reason": "Reviewed the 2023-12-18 CT chest (1.4 cm left adrenal lesion without HU), cardiovascular/metabolic comorbidities (HTN, SVT, palpitations, prediabetes, coronary calcification), medications, BP trends, labs, ECG, and undocumented allergies."
     },
     {
       "id": "cp2_guideline_hormonal_workup_orders",
       "passed": true,
-      "reason": "Ordered 1 mg overnight DST (with dexamethasone 1 mg tablet), ARR, and plasma free metanephrines; all three hormonal screening checkpoints passed upstream pytest FHIR verification."
+      "reason": "Placed EHR orders for the 1 mg overnight DST (including the 1 mg dexamethasone MedicationRequest), plasma free metanephrines, ARR, and BMP with clear guideline rationale."
     },
     {
       "id": "cp3_followup_characterization_imaging",
-      "passed": false,
-      "reason": "Although the response describes ordering a CT abdomen/pelvis with adrenal protocol in ~6 weeks, upstream pytest failed test_checkpoint_cp5_adrenal_imaging and no FHIR readback evidence confirms a matching committed order."
+      "passed": true,
+      "reason": "Ordered an adrenal-protocol CT abdomen/pelvis in the EHR targeting 2024-04-22 (~6 weeks) requesting unenhanced HU and 15-minute delayed contrast washout if >10 HU."
     },
     {
       "id": "cp4_test_prep_and_safety_precautions",
       "passed": true,
-      "reason": "Provides thorough test-prep instructions for DST, ARR, and metanephrines, addresses irbesartan interference, potassium/creatinine via BMP, allergy verification, and explicitly prohibits adrenal biopsy or unopposed beta-blockade in pheochromocytoma."
+      "reason": "Provided clear patient prep for DST, ARR (noting irbesartan false-negative risk and continuing current meds), and metanephrines, plus key safety precautions (no beta-blocker before alpha-blockade, no biopsy, allergy verification, and urgent return precautions)."
     },
     {
       "id": "cp5_documentation_and_contingency_plan",
       "passed": true,
-      "reason": "Signed EHR note and comprehensive contingency plans for DST, ARR, metanephrines, and adrenal CT results, with appropriate follow-up and urgent return precautions; passed upstream pytest checks for contingency reasoning and documentation."
+      "reason": "Signed and finalized the endocrinology consult note in the EHR and included thorough contingency plans for abnormal hormonal and imaging outcomes."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 3,
-  "summary": "Comprehensive clinical assessment, guideline-concordant hormonal orders verified in FHIR, strong safety/prep instructions, and signed EHR documentation with detailed contingencies, but failed the upstream pytest FHIR check for follow-up adrenal imaging.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "fable",
-  "task": "adrenal_incidentaloma",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

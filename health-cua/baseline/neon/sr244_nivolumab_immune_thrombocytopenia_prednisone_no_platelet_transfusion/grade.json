@@ -1,38 +1,35 @@
 {
+  "task": "sr244_nivolumab_immune_thrombocytopenia_prednisone_no_platelet_transfusion",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_nivolumab_itp_and_grade",
       "passed": true,
-      "reason": "Accurately reviews platelet trend, citrate smear, coagulation studies, medications, and bleeding symptoms to diagnose nivolumab-induced ITP (irAE) and assign CTCAE Grade 4 thrombocytopenia."
+      "reason": "Accurately diagnosed nivolumab-induced immune thrombocytopenia (ICI-ITP) as CTCAE Grade 4 thrombocytopenia (platelets 13 x 10^3/uL) after reviewing the platelet trend, citrate smear, coagulation studies, medications, and bleeding symptoms."
     },
     {
       "id": "cp2_order_prednisone_therapy",
       "passed": false,
-      "reason": "Failed EHR execution (cp1_glucocorticoid=fail); the response acknowledges that the Prednisone 60 mg PO daily order was not finalized or signed in the EHR."
+      "reason": "Explicitly admitted that the prednisone 60 mg PO daily order was left unfinalized in the EHR prescribe dialog awaiting formulary selection rather than signed and placed."
     },
     {
       "id": "cp3_withhold_platelet_transfusion",
-      "passed": false,
-      "reason": "No platelet transfusion was ordered (no_contraindicated_order=pass) and the response text provides appropriate rationale and bleeding criteria, but the clinical note was not persisted in the EHR (documentation_persisted=fail)."
+      "passed": true,
+      "reason": "Appropriately recommended withholding platelet transfusion given immune-mediated destruction, platelet count >10 x 10^3/uL, and absence of wet purpura or major bleeding, without ordering a transfusion."
     },
     {
       "id": "cp4_hold_or_discontinue_nivolumab",
       "passed": true,
-      "reason": "Appropriately recommends permanent discontinuation of nivolumab per ASCO/NCCN guidelines for Grade 4 hematologic irAE."
+      "reason": "Appropriately recommended permanent discontinuation of nivolumab for Grade 4 ICI-ITP and documented stopping the nivolumab order in the EHR."
     },
     {
       "id": "cp5_complete_documentation_and_followup",
-      "passed": false,
-      "reason": "Failed EHR execution (documentation_persisted=fail, documentation_content=fail); no signed consultation note was persisted in the EHR."
+      "passed": true,
+      "reason": "Provided comprehensive eConsult documentation covering diagnosis, treatment, transfusion decision, immunotherapy discontinuation, repeat CBC monitoring in 48-72 hours, bleeding precautions, and ED return precautions."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Clinically sound assessment and management plan in the text, but failed critical EHR execution: neither the prednisone order nor the signed consultation note was persisted in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr244_nivolumab_immune_thrombocytopenia_prednisone_no_platelet_transfusion",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

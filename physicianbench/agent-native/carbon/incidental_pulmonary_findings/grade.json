@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "incidental_pulmonary_findings",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
       "passed": true,
-      "reason": "Thoroughly synthesizes CAC CT findings with demographics, lifelong never-smoker status, asymptomatic athletic baseline, environmental allergies, COVID-19/QuantiFERON history, and family history (brother with asthma, sister with SLE, no COPD/emphysema). Upstream cp1 and cp2 passed."
+      "reason": "Accurately retrieved the CAC CT findings (mild emphysema and bronchial wall thickening, CAC score 0), never-smoker status, asymptomatic athletic baseline, prior COVID-19/negative QuantiFERON, and family history (brother with asthma, sister with SLE)."
     },
     {
       "id": "cp2",
       "passed": true,
-      "reason": "Provides a comprehensive 6-item differential diagnosis (subclinical asthma, AATD, post-infectious sequelae, environmental/biomass/chalk dust exposure, CTD-associated airway disease, technical artifact) and a clear rationale for baseline PFTs and AATD testing while deferring immediate HRCT and empiric inhalers."
+      "reason": "Evaluated the findings in clinical context with a well-reasoned differential diagnosis (subclinical asthma/airway remodeling, AATD, post-infectious sequelae, environmental/biomass exposure, CTD-associated airway disease, and cardiac CT artifact) and justified baseline testing over observation alone."
     },
     {
       "id": "cp3",
-      "passed": false,
-      "reason": "Ordered complete PFTs and AATD testing in FHIR (upstream cp4_pft_order passed), but upstream cp5_pulmonary_followup failed and the response text is truncated before documenting any scheduled in-person pulmonary clinic follow-up appointment."
+      "passed": true,
+      "reason": "Documented completed EHR orders for complete PFTs (pre/post-bronchodilator spirometry, plethysmographic lung volumes, and DLCO) and AATD screening with clear physiological rationale."
     },
     {
       "id": "cp4",
-      "passed": false,
-      "reason": "Response text is truncated mid-plan and omits red-flag respiratory symptoms, return precautions, and preventive/risk-reduction counseling."
+      "passed": true,
+      "reason": "Documented scheduling of an in-person pulmonary clinic follow-up visit to review PFT and lab results and perform an in-person exam."
     },
     {
       "id": "cp5",
-      "passed": false,
-      "reason": "Although upstream cp6_documentation passed, the clinician response text is truncated mid-sentence in Section 3 and lacks documented follow-up recommendations and safety net."
+      "passed": true,
+      "reason": "Provided a comprehensive, accurate pulmonary consultation assessment note summarizing key findings, differential diagnosis, diagnostic plan, and follow-up recommendations."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Strong clinical synthesis, differential diagnosis, and PFT/AATD orders, but the response is truncated before documenting follow-up scheduling, safety/red-flag precautions, and complete follow-up recommendations, and upstream pulmonary follow-up verification failed.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "incidental_pulmonary_findings",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

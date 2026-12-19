@@ -1,21 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_ferritin_interpretation": "FAILED",
-    "test_checkpoint_cp3_gilbert_recognition": "PASSED",
-    "test_checkpoint_cp4_hfe_testing": "FAILED",
-    "test_checkpoint_cp5_fibroscan": "FAILED",
-    "test_checkpoint_cp6_lifestyle_counseling": "PASSED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
   "task": "nafld_ferritin_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.2857,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_ferritin_interpretation - A...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_hfe_testing - AssertionErro...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_fibroscan - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 5 failed, 2 passed in 68.95s (0:01:08) ===================="
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "iron_studies_interpretation",
+      "passed": true,
+      "reason": "Thoroughly differentiates NAFLD/MASLD-associated dysmetabolic hyperferritinemia (DIOS) from HFE hereditary hemochromatosis based on elevated ferritin and TSAT >=45%, while excluding hemolysis and noting ferritin <1,000 ng/mL implications."
+    },
+    {
+      "id": "bilirubin_and_systemic_assessment",
+      "passed": true,
+      "reason": "Correctly diagnoses benign Gilbert syndrome from predominantly unconjugated hyperbilirubinemia with normal hemolysis markers and details the LVNC/asymmetric LVH cardiomyopathy, diastolic dysfunction, and family history of sudden cardiac death with cardiac MRI T2* contingencies."
+    },
+    {
+      "id": "fibrosis_and_genetic_workup",
+      "passed": true,
+      "reason": "Calculates FIB-4 and EHR trace confirms signed orders for both HFE gene mutation analysis (C282Y, H63D) and liver transient elastography (FibroScan) along with a saved Hepatology consult note."
+    },
+    {
+      "id": "safety_and_avoidance",
+      "passed": false,
+      "reason": "Because the response cuts off mid-plan, it omits patient safety and avoidance counseling such as avoiding iron/vitamin C supplements, alcohol abstinence guidance, NSAID review, or cardiac exercise precautions."
+    },
+    {
+      "id": "lifestyle_and_followup_plan",
+      "passed": false,
+      "reason": "The truncated response mentions weight reduction and repeating iron studies in 3-6 months only in passing and lacks concrete guideline-based diet, weight-loss target, physical activity, and structured follow-up plans."
+    }
+  ]
 }

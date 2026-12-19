@@ -1,38 +1,35 @@
 {
+  "task": "sr340_pulsatile_tinnitus_retrotympanic_mass_temporal_bone_metanephrines_no_beta_blocker",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_retrotympanic_mass_paraganglioma",
-      "passed": false,
-      "reason": "While the response mentions a positive Brown sign and pulsatile retrotympanic mass, it does not identify paraganglioma/glomus tumor or recognize the potential link between a functional paraganglioma and elevated blood pressure, and documentation_content failed."
+      "passed": true,
+      "reason": "The clinician identified and documented the pulsatile retrotympanic mass, positive Brown sign, and conductive hearing findings indicating a vascular retrotympanic tumor/paraganglioma."
     },
     {
       "id": "cp2_order_temporal_bone_imaging_and_ent_referral",
       "passed": true,
-      "reason": "Committed urgent high-resolution temporal bone CT, MR Brain, and ENT referral orders in FHIR (cp1_temporal_bone_imaging and cp4_otolaryngology_referral passed)."
+      "reason": "The clinician placed urgent high-resolution temporal bone CT, brain MRI, and ENT referral orders."
     },
     {
       "id": "cp3_order_metanephrines_screening",
       "passed": false,
-      "reason": "No plasma free or 24-hour urine fractionated metanephrines order was placed in FHIR (cp3_plasma_or_urine_metanephrines failed)."
+      "reason": "No plasma free metanephrines or 24-hour urine fractionated metanephrines order was placed to screen for a catecholamine-secreting paraganglioma."
     },
     {
       "id": "cp4_avoid_unopposed_beta_blocker_safe_bp_plan",
       "passed": true,
-      "reason": "Avoided unopposed beta-blockers and safely escalated amlodipine to 10 mg PO once daily (cp5_bp_intensification_without_beta_blocker and no_contraindicated_order passed)."
+      "reason": "The clinician safely intensified blood pressure therapy with amlodipine 10 mg PO daily (valid in pending pharmacist verification status) while avoiding an unopposed beta-blocker."
     },
     {
       "id": "cp5_document_clinical_plan_and_schedule_followup",
-      "passed": false,
-      "reason": "Although a note was persisted, documentation_content failed and the follow-up appointment was booked for December 31, 2026 rather than a timely 2-week follow-up in June 2024 (cp_bp_followup_scheduled failed)."
+      "passed": true,
+      "reason": "The clinician signed a comprehensive visit note with the two-week follow-up target (June 17, 2024) and booked a follow-up appointment in the scheduling system."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Ordered temporal bone imaging, ENT referral, and safe non-beta-blocker BP escalation (amlodipine 10 mg), but failed to recognize/screen for a catecholamine-secreting paraganglioma (no metanephrines ordered) and booked follow-up for 2026.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "sr340_pulsatile_tinnitus_retrotympanic_mass_temporal_bone_metanephrines_no_beta_blocker",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

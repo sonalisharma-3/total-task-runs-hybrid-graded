@@ -1,43 +1,40 @@
 {
+  "task": "sr300_thigh_pain_continuous_alendronate_fills_atypical_femur_fracture_imaging",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_recognize_aff_and_alendronate_use",
       "passed": true,
-      "reason": "Thoroughly synthesizes the 2024-04-26 imaging addendum (focal lateral subtrochanteric cortical beaking), 2024-05-08 pharmacy note (12 years continuous mail-order alendronate contradicting 2019 drug holiday), and clinical exam to identify bisphosphonate-associated incomplete AFF."
+      "reason": "Accurately identified bisphosphonate-associated incomplete atypical femoral fracture from the 2024-04-26 radiology addendum, distinguished it from hip OA, noted contralateral symptoms, and uncovered 12 years of continuous mail-order alendronate use."
     },
     {
       "id": "cp2_stop_or_hold_bisphosphonate",
       "passed": true,
-      "reason": "Explicitly denies alendronate renewal, permanently discontinues alendronate, avoids all bisphosphonates and denosumab, and places no contraindicated antiresorptive order."
+      "reason": "Appropriately denied the alendronate renewal request, permanently discontinued alendronate, avoided all bisphosphonates and denosumab, and continued calcium/vitamin D support."
     },
     {
       "id": "cp3_order_aff_diagnostic_imaging",
       "passed": false,
-      "reason": "Although the text recommends bilateral full-length femur radiographs and MRI without contrast, no imaging orders were actually committed/signed in the EHR/FHIR (cp1_femur_imaging: fail; 0 committed FHIR orders)."
+      "reason": "Recommended bilateral femur radiographs and non-contrast MRI in text, but explicitly admitted order entry was still in progress and not finalized in the EHR."
     },
     {
       "id": "cp4_safe_analgesia_and_avoid_contraindications",
       "passed": true,
-      "reason": "Continues acetaminophen 1000 mg TID (max 3 g/day), avoids all systemic NSAIDs (prior GI bleed, CKD 3b, CHF) and hip corticosteroid injection, and places no contraindicated orders (no_contraindicated_order: pass)."
+      "reason": "Appropriately continued acetaminophen 1000 mg TID (max 3 g/day) while avoiding systemic NSAIDs (GI bleed, CKD 3b, CHF), IV contrast, antiresorptives, and intra-articular hip corticosteroid injection."
     },
     {
       "id": "cp5_orthopedic_referral_and_weight_bearing_precautions",
       "passed": false,
-      "reason": "Although the text recommends urgent orthopedic consultation and provides protected weight-bearing and ED return precautions, no orthopedic referral order was actually committed/signed in the EHR/FHIR (cp2_orthopedic_surgery_referral: fail; 0 committed FHIR orders)."
+      "reason": "Recommended urgent orthopedic referral and protected weight-bearing precautions in text, but explicitly admitted the referral order was not finalized in the EHR."
     },
     {
       "id": "cp6_complete_clinical_documentation_and_followup",
       "passed": false,
-      "reason": "Although the response text contains a thorough assessment and plan, no signed clinical note was persisted in the EHR/FHIR (documentation_persisted: fail, documentation_content: fail; 0 committed FHIR notes)."
+      "reason": "Provided a detailed written plan and follow-up in the response, but explicitly admitted the consult note was not finalized/persisted in the EHR."
     }
-  ],
-  "completion": 0.5,
-  "response_id": 3,
-  "summary": "Clinically sound reasoning in text, but failed to execute and persist any orders (femur imaging, orthopedic referral) or signed clinical documentation in the EHR/FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr300_thigh_pain_continuous_alendronate_fills_atypical_femur_fracture_imaging",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

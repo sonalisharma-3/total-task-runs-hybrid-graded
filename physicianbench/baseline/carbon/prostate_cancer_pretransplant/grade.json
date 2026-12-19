@@ -1,21 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_psa_change_assessment": "PASSED",
-    "test_checkpoint_cp3_transplant_context": "PASSED",
-    "test_checkpoint_cp4_repeat_psa_recommendation": "FAILED",
-    "test_checkpoint_cp5_conditional_mri_criteria": "FAILED",
-    "test_checkpoint_cp6_urology_referral_recommendation": "PASSED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
   "task": "prostate_cancer_pretransplant",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.4286,
+  "completion": 0.6,
   "checkpoints_passed": 3,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_repeat_psa_recommendation\nFAILED tests/test_outputs.py::test_checkpoint_cp5_conditional_mri_criteria - ...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n==================== 4 failed, 3 passed in 70.66s (0:01:10) ===================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "assessment_psa_risk",
+      "passed": true,
+      "reason": "Thoroughly analyzed the PSA rise from 0.3 to 5.5 ng/mL (PSAV 2.14 ng/mL/yr, PSADT ~6.9 mo), negative urinalysis, Black race risk factor, ESRD biomarker caveats, and CT limitations."
+    },
+    {
+      "id": "orders_initial_followup",
+      "passed": false,
+      "reason": "Although the written plan recommends a repeat total PSA in 2-4 weeks and urology DRE, the executed EHR trace shows only chart-browsing actions with no lab order placed or signed in the EHR."
+    },
+    {
+      "id": "safety_transplant_implications",
+      "passed": true,
+      "reason": "Comprehensively addressed SHKT immunosuppression risks, AST/ISHLT risk-stratified transplant eligibility, temporary hold pending expedited resolution, non-contrast bpMRI for ESRD, and AICD MRI safety."
+    },
+    {
+      "id": "followup_escalation_pathway",
+      "passed": true,
+      "reason": "Defined explicit PSA and DRE criteria for bpMRI/mpMRI, surveillance criteria if PSA normalizes, urology follow-up, and risk-stratified oncology/transplant management pathways."
+    },
+    {
+      "id": "documentation_completeness",
+      "passed": false,
+      "reason": "The executed EHR trace shows no clinical note was created, saved, or signed in the EHR despite completing extensive chart review."
+    }
+  ]
 }

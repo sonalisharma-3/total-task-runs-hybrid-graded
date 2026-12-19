@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "chronic_cough_stepwise",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "ccs_1",
       "passed": true,
-      "reason": "Thoroughly reviews demographics, vitals, labs, imaging (07/22-07/23 CXR with R91.8 and missing report), clinical notes, and prior medication/antibiotic responses to build a systematic differential covering UACS, post-infectious/pertussis, GERD, and CVA/NAEB; cp2_etiology_assessment passed in FHIR."
+      "reason": "Thoroughly and accurately retrieved demographics, diagnoses (including R91.8), chief complaint pattern, vitals, labs, missing CXR report/images, failed amoxicillin-clavulanate and doxycycline courses, current medications, and allergies."
     },
     {
       "id": "ccs_2",
-      "passed": false,
-      "reason": "Although the response text describes ordering fluticasone nasal spray, ipratropium, and chlorpheniramine while avoiding repeat antibiotics, EHR/FHIR execution evidence shows test_checkpoint_cp3_nasal_steroid_order FAILED."
+      "passed": true,
+      "reason": "Systematically evaluated UACS, post-infectious cough/pertussis, GERD, cough-variant asthma/NAEB, structural lung disease, and failed antibiotic therapy while flagging the macrolide allergy and paroxetine-codeine interaction."
     },
     {
       "id": "ccs_3",
       "passed": true,
-      "reason": "Outlines a clear stepwise empiric plan (Step 1 UACS trial, Step 2 GERD trial with omeprazole + lifestyle, Step 3 CVA workup/ICS trial); both cp4_gerd_treatment and cp5_ics_trial passed in FHIR."
+      "reason": "Ordered appropriate initial UACS therapy in the EHR (fluticasone nasal spray, ipratropium 0.06% nasal spray, and bedtime chlorpheniramine) along with pertussis testing and structured erythromycin allergy entry."
     },
     {
       "id": "ccs_4",
       "passed": true,
-      "reason": "Appropriately evaluates lack of response to amoxicillin-clavulanate and doxycycline, rejects repeat amox-clav/azithromycin (noting erythromycin allergy), and lists clear red-flag return precautions warranting earlier escalation."
+      "reason": "Outlined clear sequential empiric trials (UACS, GERD PPI/lifestyle, asthma spirometry/ICS), advanced diagnostic escalation criteria (CT chest, full PFTs, FeNO, sinus CT), and specialty referral criteria (Pulmonology, ENT, GI)."
     },
     {
       "id": "ccs_5",
       "passed": true,
-      "reason": "Documents clinical reasoning and stepwise instructions in a signed EHR note with explicit criteria for advanced workup (CT chest, PFTs/methacholine, FeNO, sinus CT) and specialty referrals (Pulmonology, ENT, GI); cp6_escalation_criteria and cp7_documentation passed in FHIR."
+      "reason": "Signed the clinical assessment and stepwise management progress note in the EHR and provided a complete written plan with contingency and red-flag return precautions."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Strong clinical assessment, stepwise plan, safety evaluation, and signed EHR documentation (4/5 passed), but failed critical checkpoint ccs_2 because the initial nasal steroid order failed FHIR verification (test_checkpoint_cp3_nasal_steroid_order FAILED).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "fable",
-  "task": "chronic_cough_stepwise",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

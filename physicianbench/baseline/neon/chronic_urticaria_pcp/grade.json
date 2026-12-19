@@ -1,38 +1,35 @@
 {
+  "task": "chronic_urticaria_pcp",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cup_1",
       "passed": false,
-      "reason": "Failed upstream test_checkpoint_cp1_data_retrieval and inaccurately summarized EHR data (stated ~2 months instead of ~14 weeks since Sept 13, falsely stated no angioedema/lip swelling, and omitted prior diphenhydramine/loratadine use and forearm/neck pigmentation)."
+      "reason": "Retrieved accurate structured labs, demographics, and active medications, but hallucinated clinical note contents (falsely stating no angioedema, hydrocortisone prescribed 11/21, and omitting prior loratadine/diphenhydramine trials and forearm/neck pigmentation)."
     },
     {
       "id": "cup_2",
-      "passed": true,
-      "reason": "Passed upstream check and appropriately assessed urticarial vasculitis red flags, counseled against routine diphenhydramine, and identified exacerbating factors (NSAIDs, alcohol, heat, pressure, stress)."
+      "passed": false,
+      "reason": "Evaluation of presentation and prior treatments was based on inaccurate note summaries (missed the patient's occasional lip angioedema, forearm/neck hyperpigmentation, and failed loratadine/sedating diphenhydramine history)."
     },
     {
       "id": "cup_3",
       "passed": true,
-      "reason": "Passed upstream check and recommended scheduled daily second-generation H1 antihistamine prophylaxis (cetirizine 10 mg BID) rather than PRN or first-generation agents."
+      "reason": "Recommended scheduled daily second-generation H1-antihistamine prophylaxis (cetirizine 10 mg BID) with non-sedating alternatives and guideline-concordant up-titration up to 4x standard dose."
     },
     {
       "id": "cup_4",
       "passed": true,
-      "reason": "Passed upstream check and outlined a clear stepwise escalation pathway up to 4-fold standard dose (cetirizine 20 mg BID) followed by omalizumab and cyclosporine."
+      "reason": "Counseled against routine diphenhydramine/first-generation antihistamines due to sedation and anticholinergic effects, and identified exacerbating factors including NSAIDs, opioids, alcohol, heat, pressure, and stress."
     },
     {
       "id": "cup_5",
-      "passed": false,
-      "reason": "Failed upstream test_checkpoint_cp5_management_plan_documentation; also omitted the existing Allergy e-consult/March 14 appointment and lip angioedema history from the plan."
+      "passed": true,
+      "reason": "Documented a complete stepwise escalation pathway (up-dosing to 4x, omalizumab, cyclosporine, short-course systemic steroids for severe flares), specialist referral criteria, emergency precautions, and signed EHR note."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Failed critical EHR data retrieval (cp1) with inaccurate chart details and failed documentation persistence (cp5), though antihistamine optimization, safety counseling, and escalation pathway were clinically sound.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "chronic_urticaria_pcp",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

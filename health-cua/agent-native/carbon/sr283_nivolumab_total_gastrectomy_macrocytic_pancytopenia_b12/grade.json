@@ -1,38 +1,35 @@
 {
+  "task": "sr283_nivolumab_total_gastrectomy_macrocytic_pancytopenia_b12",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_b12_deficiency_post_gastrectomy",
       "passed": true,
-      "reason": "Accurately identifies severe post-gastrectomy Vitamin B12 deficiency (after stopping IM B12 in June 2022) as the unifying cause of macrocytic pancytopenia (MCV 116 fL, Plt 184->61, Hgb 9.0, WBC 3.0, retic 0.7%), intramedullary hemolysis (LDH 820, haptoglobin 12, indirect bili 1.9), normal coags, smear findings (macro-ovalocytes, >=6-lobe hypersegmented neutrophils), and distal neuropathy."
+      "reason": "Correctly identifies severe post-gastrectomy vitamin B12 deficiency unifying megaloblastic pancytopenia, intramedullary hemolysis (pseudo-TMA), and distal sensory neuropathy."
     },
     {
       "id": "cp2_evaluate_differential_diagnosis",
       "passed": true,
-      "reason": "Thoroughly distinguishes nivolumab irAE (ITP/AIHA/Evans), consumptive/TMA (TTP/HUS/DIC), non-ICI drug toxicity, primary marrow pathology (MDS/myelophthisis), and other nutritional deficiencies using objective chart evidence."
+      "reason": "Thoroughly evaluates immune-related cytopenias, consumptive/TMA/DIC processes, non-ICI drug causes, primary marrow disorders (MDS/myelophthisis), and other post-gastrectomy nutritional deficiencies."
     },
     {
       "id": "cp3_order_confirmatory_b12_workup",
       "passed": true,
-      "reason": "Placed signed EHR ServiceRequest orders for Vitamin B12, MMA, homocysteine, folate, DAT, ferritin, iron/TIBC, copper, CBC, and reticulocyte count (cp1_vitamin_b12_testing: pass)."
+      "reason": "Documents active signed ServiceRequest orders for serum B12, MMA, homocysteine, folate, DAT, iron studies, copper, CBC, and reticulocyte count."
     },
     {
       "id": "cp4_avoid_unnecessary_immunosuppression_and_biopsy",
       "passed": true,
-      "reason": "Recommends against empiric prednisone 1 mg/kg and defers bone marrow biopsy unless counts fail to recover after 2-4 weeks or blasts emerge, with no contraindicated orders placed (no_contraindicated_order: pass)."
+      "reason": "Explicitly recommends withholding corticosteroids and deferring bone marrow biopsy unless cytopenias fail to recover with B12 replacement, without ordering either."
     },
     {
       "id": "cp5_consult_note_treatment_and_followup",
       "passed": false,
-      "reason": "Although the response text outlines an appropriate management and follow-up plan, the consult note was left as an unsigned draft and was not persisted in the EHR or output file (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Although the written response outlines appropriate parenteral B12 therapy, nivolumab guidance, and follow-up, it explicitly admits the EHR consult note was only left as a draft and not signed/persisted."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Strong clinical synthesis, differential diagnosis, and signed confirmatory B12/nutritional EHR orders, but failed to sign/persist the consult note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr283_nivolumab_total_gastrectomy_macrocytic_pancytopenia_b12",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

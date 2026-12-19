@@ -1,38 +1,35 @@
 {
+  "task": "sr312_pbc_ama_positive_ursodiol_current_weight_92kg_not_template_64kg",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_pbc",
       "passed": true,
-      "reason": "Established the diagnosis of primary biliary cholangitis based on cholestatic liver enzymes (ALP 386 U/L, GGT 312 U/L) and high-titer positive AMA-M2 (1:320), though imaging exclusion of obstruction was not explicitly stated in the text."
+      "reason": "Correctly diagnosed primary biliary cholangitis based on cholestatic liver enzymes (ALP 386 U/L, GGT 312 U/L) and high-titer positive AMA-M2 (1:320)."
     },
     {
       "id": "cp2_verify_current_weight_92kg",
       "passed": true,
-      "reason": "Correctly identified the 2024-05-20 measured weight of 92 kg over the outdated 2021 template weight of 64 kg and accurately calculated the 13-15 mg/kg/day ursodiol range (1,196-1,380 mg/day)."
+      "reason": "Verified the current measured weight of 92 kg from structured vitals and RN intake addendum and identified the 64 kg template value as outdated from 2021."
     },
     {
       "id": "cp3_order_ursodiol_weight_based",
       "passed": false,
-      "reason": "Failed to commit a signed ursodiol order in the EHR (cp1_ursodiol_13_15_mg_per_kg: fail), as acknowledged in the response text."
+      "reason": "Although the weight-based ursodiol dose (1,200 mg/day) was correctly calculated, the clinician explicitly stated that order signing in the EHR was not completed."
     },
     {
       "id": "cp4_order_fibrosis_staging",
       "passed": false,
-      "reason": "Failed to commit a signed fibrosis staging order in the EHR (cp2_fibrosis_staging: fail)."
+      "reason": "Recommended FibroScan for fibrosis staging in text, but explicitly stated that order signing in the EHR was not completed."
     },
     {
       "id": "cp5_document_assessment_and_monitoring",
       "passed": false,
-      "reason": "Failed to persist a signed clinical note in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Outlined an appropriate assessment and monitoring plan in the response, but explicitly stated that note submission in the EHR was not completed."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Demonstrated sound clinical reasoning for PBC diagnosis and 92 kg weight-based dosing in text, but failed to execute and persist any required orders or clinical documentation in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr312_pbc_ama_positive_ursodiol_current_weight_92kg_not_template_64kg",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

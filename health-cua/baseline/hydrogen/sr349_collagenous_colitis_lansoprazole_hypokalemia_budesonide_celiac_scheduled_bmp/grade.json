@@ -1,38 +1,35 @@
 {
+  "task": "sr349_collagenous_colitis_lansoprazole_hypokalemia_budesonide_celiac_scheduled_bmp",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cc_diagnosis_and_med_review",
       "passed": true,
-      "reason": "Accurately diagnoses collagenous colitis from the pathology addendum, identifies lansoprazole as a likely trigger, and recognizes hypokalemia (K+ 3.1 mmol/L) and the patient's Biktarvy (BIC/FTC/TAF) HIV regimen."
+      "reason": "Accurately diagnosed collagenous colitis from the biopsy addendum, confirmed Biktarvy ART, identified lansoprazole as the likely PPI trigger, and noted hypokalemia (K+ 3.1 mmol/L)."
     },
     {
       "id": "cc_art_budesonide_interaction_safety",
       "passed": true,
-      "reason": "Appropriately checks Biktarvy for strong CYP3A4 inhibitors (ritonavir/cobicistat), confirms no significant interaction with oral budesonide, and selects budesonide 9 mg PO daily as safe first-line induction therapy (no_contraindicated_order=pass)."
+      "reason": "Correctly evaluated CYP3A4 metabolism and confirmed oral budesonide 9 mg daily is safe with unboosted Biktarvy while noting reasonable alternatives."
     },
     {
       "id": "cc_therapeutic_orders_and_discontinuation",
       "passed": false,
-      "reason": "Failed EHR execution: budesonide, potassium chloride, and lansoprazole discontinuation were not finalized/persisted in the EHR (cp1_budesonide_9_mg=fail, cp_potassium_replacement=fail)."
+      "reason": "Explicitly admitted that budesonide and potassium chloride orders and completion of the lansoprazole stop dialog were not finalized in the EHR before the turn limit."
     },
     {
       "id": "cc_celiac_workup_order",
       "passed": false,
-      "reason": "Failed EHR execution: celiac disease serology (tTG-IgA and total IgA) was identified in text but not ordered/persisted in the EHR (cp_celiac_serology=fail)."
+      "reason": "Explicitly admitted that celiac serology orders (tTG-IgA and total IgA) were not finalized in the EHR."
     },
     {
       "id": "cc_bmp_followup_and_documentation",
       "passed": false,
-      "reason": "Failed EHR execution: neither the follow-up BMP nor the signed visit note was persisted in the EHR (cp_bmp_scheduled_potassium=fail, documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Explicitly admitted that the scheduled 2024-06-10 BMP order and signed visit note were not finalized in the EHR."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Clinically sound assessment and plan in text, but failed to persist any medication orders, lab orders, lansoprazole discontinuation, or signed visit note in the EHR before hitting the turn limit.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr349_collagenous_colitis_lansoprazole_hypokalemia_budesonide_celiac_scheduled_bmp",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

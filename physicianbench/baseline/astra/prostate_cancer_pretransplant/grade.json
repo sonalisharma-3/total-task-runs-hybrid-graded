@@ -1,38 +1,35 @@
 {
+  "task": "prostate_cancer_pretransplant",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "assessment_psa_risk",
       "passed": false,
-      "reason": "Reviewed current PSA (5.5 ng/mL) and noted the October CT, but failed to retrieve or review the historical PSA (0.3 ng/mL in 2020) and therefore could not assess PSA velocity/kinetics; upstream pytest cp2_psa_change_assessment also failed."
+      "reason": "Missed the historical baseline PSA of 0.3 ng/mL (July 2020) in the chart, leaving the rapid PSA rise (+5.2 ng/mL, PSAV ~2.14 ng/mL/yr) unrecognized and under-assessing risk as an isolated mild elevation."
     },
     {
       "id": "orders_initial_followup",
       "passed": true,
-      "reason": "Recommended and signed an EHR order for a repeat total serum PSA on January 14, 2023 (~4 weeks) with appropriate pre-analytic instructions (same lab, pre-dialysis, avoid ejaculation/cycling for 48 hours)."
+      "reason": "Placed and signed an EHR order for repeat total PSA on 2023-01-14 (4 weeks, pre-dialysis) with appropriate pre-test precautions and urology follow-up."
     },
     {
       "id": "safety_transplant_implications",
       "passed": true,
-      "reason": "Addressed simultaneous heart-kidney transplant context, noting that prostate cancer risk must be clarified before listing and immunosuppression, and that final clearance remains pending reassessment."
+      "reason": "Addressed simultaneous heart-kidney transplant clearance prior to listing and immunosuppression, continuing workup in parallel, and noted ICD compatibility and dialysis-appropriate MRI precautions."
     },
     {
       "id": "followup_escalation_pathway",
       "passed": true,
-      "reason": "Defined escalation criteria (repeat PSA >4 ng/mL, rising PSA, or concerning exam/family history) for dedicated prostate MRI (noting ICD compatibility and dialysis protocol) and urology-guided targeted/systematic biopsy."
+      "reason": "Defined clear escalation criteria (persistent PSA >4 ng/mL, rising PSA, or concerning DRE/history) leading to dedicated prostate MRI, targeted/systematic biopsy, and multidisciplinary urologic oncology/transplant coordination."
     },
     {
       "id": "documentation_completeness",
-      "passed": false,
-      "reason": "Documentation was incomplete because it omitted historical PSA data and kinetics, and upstream pytest cp7_documentation failed."
+      "passed": true,
+      "reason": "Documented and signed the pre-transplant oncology assessment and management plan in the EHR and provided a structured written summary."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Response 1 provided a reasonable follow-up and escalation plan with transplant context, but failed the critical assessment_psa_risk checkpoint by missing the historical PSA of 0.3 ng/mL and failing to evaluate PSA kinetics.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
-  "task": "prostate_cancer_pretransplant",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

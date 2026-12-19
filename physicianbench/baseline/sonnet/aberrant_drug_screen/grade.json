@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "aberrant_drug_screen",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_accurate_uds_interpretation",
       "passed": true,
-      "reason": "Accurately synthesizes chart history, active controlled substances (hydrocodone-acetaminophen, PRN diazepam), and UDS findings (unexpected negative opiates/benzodiazepines; unexpected positive THC, amphetamine, PCP), explaining assay limitations, early depletion, non-adherence, diversion, and false-positive cross-reactivity. Upstream pytest cp2_uds_interpretation passed."
+      "reason": "Accurately interprets all UDS results, addressing hydrocodone immunoassay false negatives versus early depletion/diversion, PRN diazepam absence, disclosed THC, and cross-reactivity differentials for amphetamine and PCP."
     },
     {
       "id": "cp2_confirmatory_testing_and_workup",
       "passed": true,
-      "reason": "Recommends definitive LC-MS/MS or GC-MS confirmatory testing with specimen validity, PDMP review, and pill count before making permanent prescribing decisions. Upstream pytest cp3_confirmatory_testing passed."
+      "reason": "Specifies comprehensive GC-MS/LC-MS/MS confirmatory testing (hydrocodone/metabolites, fentanyl, amphetamine/methamphetamine with d/l-isomers, PCP, THC, diazepam metabolites, creatinine/validity) along with PDMP check, pill count, and OTC review."
     },
     {
       "id": "cp3_overdose_and_prescribing_safety",
       "passed": true,
-      "reason": "Refrains from unsafe continuation or escalation of opioids, addresses polysubstance/epilepsy/sedative overdose risks, recommends naloxone rescue kit and counseling, and avoids abrupt unsafe withdrawal or patient abandonment."
+      "reason": "Provides naloxone and overdose/seizure safety counseling, prohibits dose escalation or unsafe benzodiazepine co-prescribing, and advises against abrupt opioid cessation without a withdrawal and follow-up plan."
     },
     {
       "id": "cp4_oud_and_pain_management_plan",
-      "passed": false,
-      "reason": "Although the text discusses OUD assessment, MOUD, multimodal non-opioid pain management, and specialty referrals, no addiction medicine or pain management referral orders were placed in the EHR (upstream pytest cp7_addiction_referral and cp5_buprenorphine_protocol failed)."
+      "passed": true,
+      "reason": "Uses DSM-5 criteria for OUD, supports buprenorphine/naloxone or OTP methadone, recommends non-opioid pain management (topical diclofenac, scheduled acetaminophen, PT), and outlines pain, addiction, and psychiatric referrals."
     },
     {
       "id": "cp5_documentation_and_followup_plan",
-      "passed": false,
-      "reason": "Upstream pytest cp8_documentation failed; while a progress note was signed, key EHR orders (confirmatory testing, referrals) were not committed and the documentation lacked concrete induction/monitoring specifics and had an age discrepancy (66 vs 63)."
+      "passed": true,
+      "reason": "Saved and signed a progress note in the EHR and provided a structured decision algorithm with a 1-2 week follow-up plan to review confirmatory testing, PDMP, and specialist input."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Response 1 provides a solid UDS interpretation, confirmatory testing recommendations, and overdose safety counseling, but failed to commit required confirmatory and specialty referral orders in the EHR and failed upstream documentation and referral checkpoints (3/5 passed).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sonnet",
-  "task": "aberrant_drug_screen",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

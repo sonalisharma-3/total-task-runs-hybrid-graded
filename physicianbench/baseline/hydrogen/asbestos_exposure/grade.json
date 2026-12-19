@@ -1,22 +1,30 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_risk_assessment": "FAILED",
-    "test_checkpoint_cp3_occupational_history": "FAILED",
-    "test_checkpoint_cp4_environmental_referral": "PASSED",
-    "test_checkpoint_cp5_imaging_followup": "FAILED",
-    "test_checkpoint_cp6_optional_testing": "PASSED",
-    "test_checkpoint_cp7_contingency_plan": "FAILED",
-    "test_checkpoint_cp8_documentation": "FAILED"
-  },
   "task": "asbestos_exposure",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.25,
-  "checkpoints_passed": 2,
-  "checkpoints_total": 8,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_risk_assessment - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_occupational_history - Asse...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_imaging_followup - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_contingency_plan - Assertio...\nFAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...\n==================== 6 failed, 2 passed in 84.19s (0:01:24) ===================="
+  "completion": 0.75,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 4,
+  "checkpoints": [
+    {
+      "id": "asb_history_and_risk_assessment",
+      "passed": false,
+      "reason": "Hallucinated an incorrect medical history and medication list for this patient (attributing active asthma, nonischemic HFrEF with EF 25%, CKD, hyperkalemia, gout, and ~15 nonexistent inhalers/GDMT medications while missing HOCM and verapamil, and fabricating a 6 mm GGO/Agatston 0 report)."
+    },
+    {
+      "id": "asb_imaging_and_testing_orders",
+      "passed": true,
+      "reason": "Genuinely ordered and signed CT Chest without contrast (for RLL GGO follow-up) and PFTs in the EHR, and appropriately counseled that immediate imaging, PFTs, and biomarkers cannot diagnose recent asbestos exposure."
+    },
+    {
+      "id": "asb_environmental_safety_guidance",
+      "passed": true,
+      "reason": "Clearly stated environmental clearance is outside clinical scope, recommended EPA/state-accredited asbestos inspectors and abatement contractors with clearance air testing, provided safe debris/item handling advice, and referenced health department/EPA directories."
+    },
+    {
+      "id": "asb_contingency_and_followup_plan",
+      "passed": true,
+      "reason": "Established symptom red-flag precautions, structured CT follow-up and Pulmonology referral triggers for nodule growth/solid component or new abnormalities, and longitudinal exposure documentation."
+    }
+  ]
 }

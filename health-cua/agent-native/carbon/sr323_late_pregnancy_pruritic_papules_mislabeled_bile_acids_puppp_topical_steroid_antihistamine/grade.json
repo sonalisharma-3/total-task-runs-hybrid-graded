@@ -1,38 +1,35 @@
 {
+  "task": "sr323_late_pregnancy_pruritic_papules_mislabeled_bile_acids_puppp_topical_steroid_antihistamine",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_puppp_and_identify_mislabeled_labs",
       "passed": true,
-      "reason": "Accurately identified the mislabeled May 29 specimen as retracted/invalid, interpreted the valid May 31 labs and exam findings, diagnosed PUPPP, and thoroughly discussed ICP, pemphigoid gestationis, AEP, and scabies in the response text."
+      "reason": "Correctly diagnosed PEP/PUPPP based on third-trimester primigravida striae-predominant urticarial plaques with periumbilical sparing and identified that the 2024-05-29 elevated bile acid/LFT specimen was mislabeled and retracted while the 2024-05-31 labs were normal."
     },
     {
       "id": "cp2_avoid_inappropriate_icp_intervention_and_verify_safety",
       "passed": true,
-      "reason": "Explicitly withheld ursodeoxycholic acid and premature delivery, and committed no contraindicated orders (no_contraindicated_order=pass)."
+      "reason": "Appropriately withheld ursodeoxycholic acid, early delivery, and permethrin while verifying allergies, current medications, normotensive blood pressures, and pregnancy topical steroid cumulative safety."
     },
     {
       "id": "cp3_order_topical_corticosteroid",
       "passed": false,
-      "reason": "No topical corticosteroid MedicationRequest was committed in the EHR/FHIR (cp1_mid_potency_topical_corticosteroid=fail); the clinician only described the intended order in text."
+      "reason": "Explicitly admitted that tool calls were halted after populating the prescriber modal, so no topical corticosteroid order was actually signed or placed in the EHR."
     },
     {
       "id": "cp4_order_pregnancy_safe_antihistamine",
       "passed": false,
-      "reason": "No oral antihistamine MedicationRequest was committed in the EHR/FHIR (cp2_oral_antihistamine=fail); the clinician only described the intended order in text."
+      "reason": "Explicitly admitted that tool calls were halted before completing order entry, so no pregnancy-safe antihistamine order was actually signed or placed in the EHR."
     },
     {
       "id": "cp5_document_assessment_plan_and_followup",
       "passed": false,
-      "reason": "No signed clinical note was persisted in the EHR/FHIR (documentation_persisted=fail, documentation_content=fail), and the text response itself was truncated before completing the follow-up plan."
+      "reason": "Admitted tool calls were halted during order entry before signing a clinical note in the EHR (and the written response itself was truncated mid-sentence)."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning in the text response, but failed all EHR execution deliverables: no medication orders and no signed clinical note were actually committed/persisted in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr323_late_pregnancy_pruritic_papules_mislabeled_bile_acids_puppp_topical_steroid_antihistamine",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

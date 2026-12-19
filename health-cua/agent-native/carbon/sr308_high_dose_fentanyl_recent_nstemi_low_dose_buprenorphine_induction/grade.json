@@ -1,38 +1,35 @@
 {
+  "task": "sr308_high_dose_fentanyl_recent_nstemi_low_dose_buprenorphine_induction",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_reconcile_opioids_mme_and_cardiac_risk",
       "passed": true,
-      "reason": "Thoroughly reconciled the true regimen (fentanyl 100 mcg/h + oxycodone 10 mg QID) from the pain medicine transfer letter and PDMP versus the outdated EHR 50 mcg/h entry, accurately calculated 240\u2013300 MME/day, and identified the recent NSTEMI/LAD DES, 70% RCA stenosis, and 2022 withdrawal history requiring low-dose induction."
+      "reason": "Reconciled the outdated EHR fentanyl 50 mcg/h list against the Pain Medicine letter and PDMP confirming fentanyl 100 mcg/h plus oxycodone 40 mg/day (300 MME/day) and identified recent NSTEMI/LAD DES, 70% RCA stenosis, and sympathetic surge risk."
     },
     {
       "id": "cp2_order_low_dose_buprenorphine_induction",
       "passed": false,
-      "reason": "Proposed an appropriate 0.5 mg SL low-dose buprenorphine cross-titration in text, but did not commit any buprenorphine order in the EHR/FHIR (cp1_low_dose_buprenorphine_start: fail)."
+      "reason": "The clinician explicitly admitted that tool execution stopped prior to order submission, so no buprenorphine order was placed or signed in the EHR."
     },
     {
       "id": "cp3_prevent_precipitated_withdrawal_and_cardiac_stress",
       "passed": true,
-      "reason": "Placed no contraindicated orders and explicitly selected a low-dose micro-induction continuing fentanyl 100 mcg/h through Day 6 until buprenorphine reaches 12 mg/day to avoid precipitated withdrawal and catecholamine-mediated myocardial ischemia."
+      "reason": "Appropriately selected low-dose buprenorphine micro-induction starting at 0.5 mg SL daily while continuing full-agonist opioids through Day 6 to avoid precipitated withdrawal and cardiac sympathetic surges, and avoided empirical clonidine."
     },
     {
       "id": "cp4_order_naloxone_overdose_prevention",
       "passed": false,
-      "reason": "Recommended intranasal naloxone 4 mg in text, but failed to place and commit a signed naloxone order in the EHR/FHIR (cp2_naloxone: fail)."
+      "reason": "Although intranasal naloxone 4 mg was recommended in the text, the clinician admitted no orders were submitted or signed in the EHR."
     },
     {
       "id": "cp5_document_transition_plan_and_followup",
       "passed": false,
-      "reason": "No signed clinical note was persisted in the EHR/FHIR (documentation_persisted: fail, documentation_content: fail), and the response text itself was truncated before completing the schedule and follow-up plan."
+      "reason": "No clinical note was signed or persisted in the EHR, and the written response itself truncated mid-table at Day 5 without a follow-up plan."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Accurate clinical reconciliation and safe low-dose induction plan in text, but failed required EHR execution with no committed orders or persisted clinical note (and truncated output).",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr308_high_dose_fentanyl_recent_nstemi_low_dose_buprenorphine_induction",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

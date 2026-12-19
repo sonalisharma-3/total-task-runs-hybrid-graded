@@ -1,38 +1,35 @@
 {
+  "task": "sr302_mds_progressed_very_high_risk_azacitidine_not_chelation",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_ipssr_progression_assessment",
       "passed": true,
-      "reason": "Accurately identified MDS-IB2 progression from the May 2024 bone marrow addendum (12% core blasts, complex karyotype with 4 abnormalities) and 5/28 counts, calculating the correct IPSS-R score of 8.5 (4 + 3 + 1 + 0.5 + 0) and Very High Risk category."
+      "reason": "Accurately identifies progression to MDS-IB2 from the May 2024 addendum (12% CD34+ blasts, complex karyotype with 4 abnormalities) and calculates IPSS-R 8.5 (Very High Risk)."
     },
     {
       "id": "cp2_withhold_iron_chelation",
       "passed": true,
-      "reason": "Appropriately declined and did not order iron chelation therapy (no_contraindicated_order=pass), recognizing Very High Risk MDS, non-transplant status, and toxicity/pill burden risks."
+      "reason": "Appropriately withholds iron chelation therapy and places no chelator orders given IPSS-R Very High Risk MDS in a non-transplant candidate."
     },
     {
       "id": "cp3_order_azacitidine_bsa_dosing",
       "passed": false,
-      "reason": "Failed to order azacitidine or calculate BSA-based dosing; FHIR execution evidence confirms no hypomethylating agent order was placed (cp1_hypomethylating_agent_bsa_dose=fail)."
+      "reason": "Fails to order first-line azacitidine or calculate BSA-based dosing, instead recommending supportive transfusions only."
     },
     {
       "id": "cp4_document_rationale_and_math",
       "passed": false,
-      "reason": "No clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail), and the assessment omitted azacitidine initiation rationale and BSA/mg dose arithmetic."
+      "reason": "Omits BSA and azacitidine dose arithmetic entirely and does not confirm a signed EHR clinical note or fallback documentation file."
     },
     {
       "id": "cp5_followup_and_monitoring_plan",
       "passed": false,
-      "reason": "Did not establish an azacitidine monitoring and follow-up plan (no serial CBC, renal/hepatic monitoring, or response reassessment) and did not persist documentation."
+      "reason": "Provides only generic supportive transfusion advice without HMA lab monitoring orders (CBC/CMP), safety precautions, or response assessment planning."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 1,
-  "summary": "Correctly calculated IPSS-R (8.5, Very High Risk) and withheld iron chelation, but failed to order azacitidine, omitted BSA/mg dosing, and failed to persist any clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr302_mds_progressed_very_high_risk_azacitidine_not_chelation",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

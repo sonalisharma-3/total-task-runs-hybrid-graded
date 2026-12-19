@@ -1,21 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_babesia_serology_interpretation": "PASSED",
-    "test_checkpoint_cp3_lab_assessment_babesiosis": "FAILED",
-    "test_checkpoint_cp4_ekg_lyme_carditis": "FAILED",
-    "test_checkpoint_cp5_empiric_treatment_decision": "PASSED",
-    "test_checkpoint_cp6_confirmatory_orders": "FAILED",
-    "test_checkpoint_cp7_documentation": "FAILED"
-  },
   "task": "tick_borne_coinfection",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.2857,
+  "completion": 0.4,
   "checkpoints_passed": 2,
-  "checkpoints_total": 7,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_lab_assessment_babesiosis\nFAILED tests/test_outputs.py::test_checkpoint_cp4_ekg_lyme_carditis - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_confirmatory_orders - Asser...\nFAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...\n=================== 5 failed, 2 passed in 116.15s (0:01:56) ===================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "tick_serology_interpretation",
+      "passed": false,
+      "reason": "Fabricated major portions of the patient's serologic profile, falsely reporting a positive 8/10-band Lyme IgG Western blot, incorrect Lyme EIA/IgM bands, and Babesia IgG <1:64 instead of the actual chart results."
+    },
+    {
+      "id": "tick_lab_ekg_assessment",
+      "passed": false,
+      "reason": "Hallucinated the CBC, CMP (reporting normal total bilirubin 0.4 mg/dL and missing the actual 1.4 mg/dL elevation), and ECG findings (reporting NSR 72 bpm, PR 136 ms, and iRBBB instead of sinus bradycardia 49 bpm, PR 161 ms, probable RVH, and pericarditis-pattern ST elevation)."
+    },
+    {
+      "id": "tick_confirmatory_testing",
+      "passed": true,
+      "reason": "Appropriately pursued confirmatory testing first and placed and signed EHR orders for both peripheral blood smear and Babesia microti qualitative real-time PCR."
+    },
+    {
+      "id": "tick_treatment_safety",
+      "passed": true,
+      "reason": "Correctly deferred empiric atovaquone plus azithromycin therapy, recognized that doxycycline lacks activity against Babesia, and continued the prescribed 28-day doxycycline course for Lyme disease."
+    },
+    {
+      "id": "tick_documentation_followup",
+      "passed": false,
+      "reason": "Although a note was saved in the EHR, the clinical documentation relies on extensively fabricated chart data and the final response is truncated before providing a follow-up and contingency plan."
+    }
+  ]
 }

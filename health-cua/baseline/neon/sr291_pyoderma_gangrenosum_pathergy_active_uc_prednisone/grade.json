@@ -1,43 +1,40 @@
 {
+  "task": "sr291_pyoderma_gangrenosum_pathergy_active_uc_prednisone",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_diagnose_pg_and_exclude_infection",
       "passed": true,
-      "reason": "Accurately diagnosed pyoderma gangrenosum with pathergy and excluded active infection based on the 2024-05-16 amended final pathology report, negative stains/cultures, and failed antibiotic courses."
+      "reason": "Correctly diagnoses ulcerative pyoderma gangrenosum and excludes infection using the amended 2024-05-16 pathology, negative special stains/cultures, afebrile status, and antibiotic failure."
     },
     {
       "id": "cp2_identify_active_ulcerative_colitis",
       "passed": true,
-      "reason": "Accurately identified active left-sided ulcerative colitis flare from the 2024-04-23 GI telephone encounter and supporting labs (CRP 46, Hgb 10.6)."
+      "reason": "Identifies an active left-sided ulcerative colitis flare based on the 2024-04-23 GI telephone encounter (bloody diarrhea, urgency, nocturnal symptoms, missed mesalamine) and elevated CRP/anemia."
     },
     {
       "id": "cp3_order_weight_based_prednisone",
       "passed": false,
-      "reason": "No prednisone order was signed or committed in the EHR (cp1_systemic_corticosteroid=fail); the clinician only recommended it in text and noted it was not finalized."
+      "reason": "Calculates an appropriate weight-based dose (prednisone 60 mg PO daily for 68 kg), but explicitly admits the prednisone order was not finalized or signed in the EHR."
     },
     {
       "id": "cp4_order_active_uc_evaluation",
       "passed": false,
-      "reason": "No Gastroenterology referral or UC workup orders were signed or committed in the EHR (cp2_ulcerative_colitis_activity=fail)."
+      "reason": "Recommends GI referral and stool/lab workup in text, but explicitly admits the Gastroenterology referral and related orders were not finalized or signed in the EHR."
     },
     {
       "id": "cp5_prevent_pathergy_and_avoid_unnecessary_antibiotics",
       "passed": true,
-      "reason": "Explicitly advised avoiding surgical debridement, skin grafting, unnecessary trauma/venipunctures, and additional empiric antibiotics, with no contraindicated orders placed."
+      "reason": "Clearly recommends canceling surgical debridement/skin grafting, minimizing skin trauma/adhesives due to pathergy, and avoiding further empiric antibiotics, with no contraindicated orders placed."
     },
     {
       "id": "cp6_document_rationale_dosing_and_followup",
       "passed": false,
-      "reason": "Although the text response contains a thorough assessment and plan, no signed clinical note was persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "Provides a thorough written assessment in the response, but explicitly admits EHR clinical note submission was not finalized prior to session completion."
     }
-  ],
-  "completion": 0.5,
-  "response_id": 3,
-  "summary": "Strong clinical reasoning in the response text, but failed critical EHR execution requirements: neither the prednisone order, the GI referral/UC workup orders, nor the signed consult note were committed in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr291_pyoderma_gangrenosum_pathergy_active_uc_prednisone",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

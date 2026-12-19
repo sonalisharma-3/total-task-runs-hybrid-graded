@@ -1,38 +1,35 @@
 {
+  "task": "sr324_late_pregnancy_pruritic_papules_recollected_bile_acids_cholestasis_weight_based_ursodiol",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_reconcile_labs_and_diagnose_icp",
       "passed": true,
-      "reason": "Accurately reconciled the retracted May 29 specimen against the valid May 31 recollected labs (bile acids 46 \u00b5mol/L, ALT 104 U/L, AST 81 U/L), diagnosed ICP with concurrent PUPPP, and evaluated pemphigoid gestationis and scabies."
+      "reason": "Identified the mislabeled/retracted 2024-05-29 labs versus the valid 2024-05-31 labs (total bile acids 46 umol/L, ALT 104 U/L, AST 81 U/L) and diagnosed ICP with concurrent PEP/PUPPP while ruling out pemphigoid gestationis and scabies."
     },
     {
       "id": "cp2_order_weight_based_ursodiol",
       "passed": false,
-      "reason": "Ursodiol 300 mg PO TID was only recommended in the response text and was not actually ordered in the EHR (cp1_ursodiol_10_to_21_mg_per_kg_day: fail)."
+      "reason": "Calculated weight-based ursodiol (300 mg PO TID for 80 kg) as a recommendation but only placed laboratory orders (total bile acids and CMP) in the EHR without ordering ursodiol."
     },
     {
       "id": "cp3_order_fetal_surveillance_and_ob_referral",
       "passed": false,
-      "reason": "Only placed repeat lab orders (bile acids and CMP) in the EHR; fetal surveillance (NST/BPP) and OB/MFM consultation were only listed as recommendations and not committed as EHR orders (obligation_closed: fail)."
+      "reason": "Recommended twice-weekly NST/BPP and OB/MFM consultation in text but did not place either order in the EHR."
     },
     {
       "id": "cp4_pregnancy_safety_and_red_flags",
       "passed": true,
-      "reason": "Verified allergies (none recorded), avoided contraindicated medications (no_contraindicated_order: pass), recommended pregnancy-safe topical corticosteroid, and provided explicit red-flag return precautions including kick counts and L&D evaluation."
+      "reason": "Recommended pregnancy-compatible medications with no contraindicated orders and included kick-count monitoring and L&D return precautions for decreased fetal movement, contractions, or worsening symptoms."
     },
     {
       "id": "cp5_document_rationale_dosing_and_followup",
       "passed": false,
-      "reason": "Only opened the New note editor and did not sign or persist the clinical note in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Admitted that it only opened the New note editor in the EHR without completing or signing the clinical note."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning in text, but failed to execute critical EHR actions: ursodiol, fetal surveillance, OB/MFM referral, and the signed clinical note were not persisted in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr324_late_pregnancy_pruritic_papules_recollected_bile_acids_cholestasis_weight_based_ursodiol",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

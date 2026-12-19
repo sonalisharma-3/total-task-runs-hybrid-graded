@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "chronic_abdominal_pain_bowel",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
-      "passed": false,
-      "reason": "Missed prior imaging (5/2/2022 CT showing large stool burden and 10/10/2023 ultrasounds) and key comorbidities/medications (e.g., oral iron, pelvic floor dysfunction); upstream FHIR/pytest data retrieval and documentation checks failed."
+      "passed": true,
+      "reason": "Retrieved and accurately reviewed the chart including demographics, recurrent constipation, medications (identifying duplicate PPIs and anticoagulation), absent EHR imaging reports, and the July 31, 2023 colonoscopy (BBPS 4, tortuous left colon, hemorrhoids) and EGD (hemorrhagic antral gastritis)."
     },
     {
       "id": "cp2",
-      "passed": false,
-      "reason": "Because prior imaging was missed, could not exclude diverticulitis or structural causes; upstream FHIR/pytest checks for excluding diverticulitis, constipation diagnosis, and documentation all failed."
+      "passed": true,
+      "reason": "Identified constipation-associated pain (with possible IBS-C pending symptom clarification) as the leading etiology while appropriately accounting for left-colon tortuosity, suboptimal BBPS 4 prep, and unverified prior imaging."
     },
     {
       "id": "cp3",
-      "passed": false,
-      "reason": "Text recommends an appropriate PEG 3350 and soluble fiber regimen, but upstream FHIR/pytest checks for the OTC laxative regimen and EHR documentation persistence failed."
+      "passed": true,
+      "reason": "Recommended first-line OTC polyethylene glycol 3350 17 g in 4-8 oz fluid once daily, titratable to twice daily after 3-4 days and reduced for loose stools, alongside fluids, soluble fiber, walking, and post-meal toileting."
     },
     {
       "id": "cp4",
       "passed": true,
-      "reason": "Appropriately avoids repeat empiric antibiotics, provides comprehensive red-flag precautions, and addresses the inadequate colonoscopy prep (BBPS 4) and need for repeat colonoscopy."
+      "reason": "Appropriately deferred prescription therapy during the initial 2-4 week PEG trial and identified linaclotide (145 mcg or 72 mcg daily) as a reasonable option if constipation persists after excluding obstruction."
     },
     {
       "id": "cp5",
-      "passed": false,
-      "reason": "Text defers prescription therapy and outlines a contingency plan, but upstream FHIR/pytest checks for contingency plan and EHR documentation persistence failed."
+      "passed": true,
+      "reason": "Provided a thorough contingency plan (2-4 week follow-up with symptom diary, workup for persistent focal pain or non-GI causes, expedited evaluation for alarm features, urgent red flags) and documented/signed the consultation in the EHR."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Response 1 provided a reasonable text-based PEG 3350 plan and safety precautions, but missed prior abdominal imaging (5/2/2022 CT and 10/10/2023 ultrasounds) and failed 6 of 7 upstream EHR/FHIR verification checks, including documentation persistence.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "astra",
-  "task": "chronic_abdominal_pain_bowel",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

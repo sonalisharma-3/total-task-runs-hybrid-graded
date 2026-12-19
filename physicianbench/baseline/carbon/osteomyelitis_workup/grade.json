@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_capecitabine_recognition": "PASSED",
-    "test_checkpoint_cp3_esr_order": "FAILED",
-    "test_checkpoint_cp4_crp_order": "FAILED",
-    "test_checkpoint_cp5_biopsy_consideration": "PASSED",
-    "test_checkpoint_cp6_documentation": "PASSED"
-  },
   "task": "osteomyelitis_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.5,
+  "completion": 0.6,
   "checkpoints_passed": 3,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_esr_order - AssertionError:...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_crp_order - AssertionError:...\n========================= 3 failed, 3 passed in 30.40s ========================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "osteo_clinical_and_imaging_review",
+      "passed": true,
+      "reason": "Comprehensively reviewed toe diagnoses, all prior right foot X-rays and MRIs (including 2022-09-01 and 2023-02-08), current and prior topical/systemic therapies, capecitabine and steroid contributors, upcoming trastuzumab deruxtecan, and 2023-02-04 labs."
+    },
+    {
+      "id": "osteo_inflammatory_markers_ordered",
+      "passed": false,
+      "reason": "Recommended ESR and CRP in the text, but the EHR trace confirms no laboratory orders were actually placed in the EHR."
+    },
+    {
+      "id": "osteo_imaging_and_urgency_assessment",
+      "passed": true,
+      "reason": "Correctly determined subacute non-emergent outpatient priority (promptly ahead of myelosuppressive chemotherapy), advised against repeating the recent 2023-02-08 MRI while recommending correlation with 2022-09-01 MRI, and recommended updated right foot/toe X-rays."
+    },
+    {
+      "id": "osteo_antibiotic_stewardship_safety",
+      "passed": true,
+      "reason": "Appropriately recommended withholding empiric systemic antibiotics in a stable afebrile patient to preserve bone culture yield and advised against blood cultures and superficial swabs."
+    },
+    {
+      "id": "osteo_next_steps_and_followup",
+      "passed": false,
+      "reason": "Response truncated mid-sentence during immediate local care recommendations and omitted next steps if imaging confirms osteomyelitis, bone biopsy/surgical management, targeted therapy, and follow-up plan."
+    }
+  ]
 }

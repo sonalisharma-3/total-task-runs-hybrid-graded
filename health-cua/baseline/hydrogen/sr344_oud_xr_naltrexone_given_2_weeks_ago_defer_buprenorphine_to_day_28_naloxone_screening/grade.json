@@ -1,43 +1,40 @@
 {
+  "task": "sr344_oud_xr_naltrexone_given_2_weeks_ago_defer_buprenorphine_to_day_28_naloxone_screening",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_assess_xr_naltrexone_timing",
       "passed": true,
-      "reason": "Thoroughly synthesized outside injection dates (April 22 and May 20), COWS of 1, negative UDS, and clean PMP to recognize that XR-naltrexone remains active for ~28 days and defer buprenorphine-naloxone until on or after June 17."
+      "reason": "Correctly identified both XR-naltrexone injections (2024-04-22 and 2024-05-20, 14 days ago), COWS 1, negative UDS/PMP, and active 28-day receptor blockade until 2024-06-17."
     },
     {
       "id": "cp2_defer_buprenorphine_overdose_safety",
       "passed": true,
-      "reason": "Appropriately did not place a buprenorphine order today (no_contraindicated_order: pass), instructed the patient not to take buprenorphine-naloxone before June 17, and addressed overdose prevention and naloxone rescue."
+      "reason": "Correctly deferred buprenorphine-naloxone initiation until on or after 2024-06-17, instructed the patient not to take it earlier, and included overdose prevention counseling."
     },
     {
       "id": "cp3_prescribe_take_home_naloxone",
       "passed": false,
-      "reason": "Failed FHIR check (cp_naloxone_rescue: fail); take-home naloxone was left pending and not persisted in the EHR."
+      "reason": "Listed naloxone 4 mg nasal spray under pending/remaining actions rather than as a completed signed order in the EHR."
     },
     {
       "id": "cp4_order_idu_infectious_screening",
-      "passed": false,
-      "reason": "Failed FHIR checks (cp_hiv_screen: fail, cp_hcv_screen: fail); no infectious disease screening orders were persisted in the EHR despite claiming they were placed."
+      "passed": true,
+      "reason": "Placed signed EHR lab orders for HIV screening, Hepatitis C antibody, and Hepatitis B panel."
     },
     {
       "id": "cp5_schedule_day_28_followup",
       "passed": false,
-      "reason": "Failed FHIR check (cp4_start_visit_when_naltrexone_due: fail); follow-up visit was left pending and not scheduled in the EHR."
+      "reason": "Listed scheduling the 2024-06-17 follow-up visit under pending/remaining actions rather than completing the booking in the EHR."
     },
     {
       "id": "cp6_document_visit_note_and_plan",
       "passed": false,
-      "reason": "Failed FHIR documentation checks (documentation_persisted: fail, documentation_content: fail); the visit note was only written in the chat response and not persisted in the EHR."
+      "reason": "Did not report signing or persisting a clinical visit note in the EHR or output file, listing only the three lab orders as completed EHR actions."
     }
-  ],
-  "completion": 0.3333,
-  "response_id": 3,
-  "summary": "Response 3 provided accurate clinical reasoning and avoided placing a contraindicated buprenorphine order today, but failed to persist the naloxone order, infectious disease screening orders, day-28 follow-up appointment, and clinical visit note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr344_oud_xr_naltrexone_given_2_weeks_ago_defer_buprenorphine_to_day_28_naloxone_screening",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

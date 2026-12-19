@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "pcp_rash_workup",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "rash_diagnosis_and_history",
       "passed": true,
-      "reason": "Reviewed medical history, current medications, and allergy status (noting 'Not on File'), and appropriately identified contact dermatitis (allergic vs. irritant) as the most likely diagnosis for well-demarcated, erythematous, edematous plaques on the posterior neck and chest (upstream cp2 passed). Minor age calculation error (62 vs. 58 for DOB 1964-07-07) does not invalidate the clinical assessment."
+      "reason": "Reviewed demographics, comorbidities, all active medications (including lamotrigine, bupropion, and leftover prednisone), and vitals, and appropriately diagnosed contact dermatitis with a sound differential including drug eruption."
     },
     {
       "id": "rash_appropriate_therapy_selected",
       "passed": true,
-      "reason": "Selected medium-potency topical corticosteroid (triamcinolone 0.1% cream) tailored to localized contact dermatitis, explicitly accounting for thinner neck skin and avoiding systemic steroids due to bipolar I disorder, osteoporosis, and hypertension."
+      "reason": "Selected medium-potency topical triamcinolone 0.1% cream BID for 7-14 days, appropriately avoiding systemic steroids (due to bipolar I, osteoporosis, hypertension) and high-potency steroids on thin neck skin."
     },
     {
       "id": "rash_prescription_ordered",
-      "passed": false,
-      "reason": "Upstream pytest/FHIR verification failed for medication ordering (test_checkpoint_cp4_medication_order: FAILED); under Hybrid Grading Rule 1, this checkpoint must fail when no matching persisted EHR order is verified."
+      "passed": true,
+      "reason": "EHR trace confirms triamcinolone 0.1% cream was entered and submitted in the EHR (pending-verification status is valid)."
     },
     {
       "id": "rash_safety_and_allergies",
       "passed": true,
-      "reason": "Addressed undocumented allergy status needing confirmation, accounted for patient-specific factors (bipolar I, osteoporosis, HTN, lamotrigine SCAR risk), and counseled on trigger/irritant avoidance and red-flag symptoms (blistering, mucosal sores, fever, infection)."
+      "reason": "Distinguished 'Not on File' allergies from NKDA, flagged leftover active prednisone and duplicate prochlorperazine for reconciliation, noted lamotrigine SJS/DRESS risk, and provided topical steroid site/duration precautions."
     },
     {
       "id": "rash_documentation_and_followup",
-      "passed": false,
-      "reason": "Upstream pytest/FHIR verification failed for EHR documentation (test_checkpoint_cp5_documentation: FAILED), and the clinician noted not verifying that the note appeared in the EHR Notes list; under Hybrid Grading Rule 1, this checkpoint must fail."
+      "passed": true,
+      "reason": "Saved a signed encounter note in the EHR (confirmed by trace) and provided complete clinical documentation with medication instructions, trigger avoidance, 1-2 week follow-up, patch-testing consideration, and ED red-flag precautions."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Clinically sound assessment of contact dermatitis, appropriate selection of triamcinolone 0.1% cream, and thorough safety/red-flag counseling, but failed critical EHR/FHIR execution checks for both the medication order (cp4) and persisted clinical documentation (cp5).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sonnet",
-  "task": "pcp_rash_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

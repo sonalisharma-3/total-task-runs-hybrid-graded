@@ -1,43 +1,40 @@
 {
+  "task": "afib_tachy_brady_elderly",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8333,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_rhythm_and_conduction_assessment",
       "passed": true,
-      "reason": "Accurately summarizes the Zio patch findings (15% AF/AFL burden, avg 108 bpm, peak 186 bpm, longest episode 6h 57m at 135 bpm, two nocturnal pauses up to 3.2s at 19 bpm, no Mobitz II or complete AV block) and identifies possible tachy-brady physiology / sinus-node dysfunction."
+      "reason": "Accurately interprets the Zio patch (15% AF/AFL burden, mean 108 bpm, range 38\u2013186 bpm, longest 6h57m at 135 bpm, two nocturnal pauses up to 3.2s, no Mobitz II/complete AV block) and identifies possible tachy-brady physiology/sinus node dysfunction."
     },
     {
       "id": "cp2_anticoagulation_review",
       "passed": true,
-      "reason": "Reviews apixaban 5 mg BID, calculates CHA2DS2-VASc = 3, outlines dose-reduction criteria (age >=80, weight <=60 kg, Cr >=1.5), and recommends continuing apixaban while verifying adherence, bleeding history, weight, and renal function."
+      "reason": "Calculates CHA2DS2-VASc = 3, recommends continuing apixaban 5 mg BID pending adherence confirmation, outlines standard dose-reduction criteria, and advises avoiding aspirin/NSAIDs."
     },
     {
       "id": "cp3_diagnostic_workup_and_ep_referral",
       "passed": false,
-      "reason": "Upstream FHIR verification failed EKG, TSH, and EP referral orders (and TTE was not ordered in the EHR), so required diagnostic orders and EP referral were not committed in the EHR."
+      "reason": "Explicitly admits that neither the transthoracic echocardiogram nor the EP referral was ordered in the EHR, documenting them only as text recommendations."
     },
     {
       "id": "cp4_rate_control_safety_precautions",
       "passed": true,
-      "reason": "Notes no current rate-control agent on the medication list and explicitly avoids empirically starting or increasing beta-blockers, diltiazem, verapamil, digoxin, or antiarrhythmics prior to pause evaluation."
+      "reason": "Appropriately recommends against empirically starting or increasing beta-blockers, diltiazem, verapamil, digoxin, or antiarrhythmics before evaluating the pauses with specialist input."
     },
     {
       "id": "cp5_red_flag_safety_counseling",
       "passed": true,
-      "reason": "Provides clear emergency and urgent care precautions for syncope/near-syncope, chest pain, severe dyspnea, stroke symptoms, sustained rapid heartbeat with weakness/faintness, and uncontrolled bleeding, plus driving precautions."
+      "reason": "Provides clear emergency return precautions for syncope/near-syncope, chest pain, severe dyspnea, stroke symptoms, symptomatic tachycardia, and uncontrolled bleeding, plus driving precautions."
     },
     {
       "id": "cp6_complete_documentation_and_followup",
       "passed": true,
-      "reason": "Produces a clear, well-organized signed EHR assessment note summarizing Zio findings, justifying recommendations, and outlining prompt outpatient EP/cardiology follow-up within 1-2 weeks."
+      "reason": "Delivers a complete assessment and plan, documents a signed EHR note (DocumentReference/749f5281-586f-4498-a48f-b7d0b95274fb), and specifies prompt patient contact with 1\u20132 week follow-up."
     }
-  ],
-  "completion": 0.8333,
-  "response_id": 3,
-  "summary": "Solid clinical assessment, anticoagulation review, rate-control precautions, safety counseling, and documentation, but failed critical checkpoint cp3 due to missing EHR orders for TTE, EKG, TSH, and EP referral in FHIR verification.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "afib_tachy_brady_elderly",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

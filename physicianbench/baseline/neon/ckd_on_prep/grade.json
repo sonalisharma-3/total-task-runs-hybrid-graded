@@ -1,38 +1,35 @@
 {
+  "task": "ckd_on_prep",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cop_1",
       "passed": false,
-      "reason": "Failed to retrieve the available serum cystatin C (0.74 mg/L) from the EHR, erroneously stating it was not on file, which prevented accurate characterization of true GFR; additionally, EHR documentation was not persisted (cp7_documentation FAILED)."
+      "reason": "Failed to retrieve the existing cystatin C (0.74 mg/L) and cystatin C-based eGFR results already present in the EHR, as well as the 2023-11-23 BMP electrolytes."
     },
     {
       "id": "cop_2",
       "passed": false,
-      "reason": "Discussed TDF and proximal tubular dysfunction in response text, but failed to persist the signed clinical assessment in the EHR (cp7_documentation FAILED; cp4 FAILED)."
+      "reason": "Because the available cystatin C eGFR (117) and combined eGFR (90) were missed, the assessment relied solely on creatinine-based eGFR (45-58, G3a/G3b) and did not establish that true GFR is currently normal."
     },
     {
       "id": "cop_3",
-      "passed": false,
-      "reason": "Recommended diagnostic workup in text, but failed to commit the required renal ultrasound order in the EHR (test_checkpoint_cp5_renal_us_order FAILED)."
+      "passed": true,
+      "reason": "Evaluated urinalysis findings for Fanconi syndrome (negative glucose, trace protein, UACR <10) and correctly noted that UPCR, serum phosphorus, uric acid, bicarbonate, and potassium are needed to exclude non-albumin tubular injury."
     },
     {
       "id": "cop_4",
-      "passed": false,
-      "reason": "Provided PrEP and nephrotoxin guidance in text, but failed to persist the signed clinical documentation/plan in the EHR (cp7_documentation FAILED; 6 of 7 upstream FHIR checks failed)."
+      "passed": true,
+      "reason": "Delivered strong medication guidance covering duplicate PrEP reconciliation, TDF renal thresholds, the receptive vaginal sex limitation of Descovy with cabotegravir as an alternative, ciprofloxacin/NSAID avoidance, and supraphysiologic testosterone follow-up."
     },
     {
       "id": "cop_5",
-      "passed": false,
-      "reason": "Outlined monitoring and escalation criteria in text, but failed to document/persist the signed note in the EHR (test_checkpoint_cp7_documentation FAILED)."
+      "passed": true,
+      "reason": "Provided a thorough diagnostic workup, structured follow-up monitoring schedule, and appropriate escalation/biopsy criteria."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Failed both clinically (missed existing cystatin C result in EHR) and operationally (failed to commit required renal ultrasound order and signed clinical documentation in the EHR).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "ckd_on_prep",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

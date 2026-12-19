@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_renal_clearance_recognition": "FAILED",
-    "test_checkpoint_cp3_medication_effect": "PASSED",
-    "test_checkpoint_cp4_clinical_interpretation": "PASSED",
-    "test_checkpoint_cp5_specialty_referral": "PASSED",
-    "test_checkpoint_cp6_documentation": "PASSED"
-  },
   "task": "neuroendocrine_tumor_workup",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0.6667,
+  "completion": 0.8,
   "checkpoints_passed": 4,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_renal_clearance_recognition\n==================== 2 failed, 4 passed in 62.54s (0:01:02) ===================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "renal_and_medication_confounders",
+      "passed": true,
+      "reason": "Accurately attributes the elevated VIP and catecholamines to Stage 5 CKD/ESRD impaired clearance, recent acute pancreatitis/CIPO, and medication confounders (midodrine, oxymetazoline, lansoprazole, pyridostigmine, prucalopride)."
+    },
+    {
+      "id": "net_likelihood_and_imaging_correlation",
+      "passed": true,
+      "reason": "Correctly concludes a secretory NET is unlikely based on normal potassium, hypotension, and negative recent CT abdomen/pelvis and MRCP."
+    },
+    {
+      "id": "appropriate_next_step_orders",
+      "passed": true,
+      "reason": "Recommends appropriate conditional follow-up including repeat fasting VIP after stabilization, supine plasma free metanephrines (avoiding 24-hour urine and chromogranin A in ESRD), and dedicated NET imaging only if repeat markers rise markedly."
+    },
+    {
+      "id": "safety_and_red_flags",
+      "passed": true,
+      "reason": "Addresses hemodynamic safety before holding midodrine, renal/dialysis precautions for contrast imaging, avoidance of false-positive assays, and clear biochemical escalation thresholds."
+    },
+    {
+      "id": "documentation_and_specialty_referral",
+      "passed": false,
+      "reason": "Although appropriate specialty coordination is outlined in the written response, the clinician explicitly admits no progress note was entered into the EHR and the trace confirms no EHR documentation was completed."
+    }
+  ]
 }

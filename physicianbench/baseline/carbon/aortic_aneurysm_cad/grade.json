@@ -1,38 +1,35 @@
 {
+  "task": "aortic_aneurysm_cad",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_aortic_pathology_assessment",
       "passed": false,
-      "reason": "The response truncates mid-sentence during the echocardiogram summary (noting only a trileaflet aortic valve and negative family history) and never reports aortic root/ascending aorta dimensions, CT angiography findings, guideline threshold comparisons, or a heritable aortopathy workup determination. Upstream FHIR/pytest verification (test_checkpoint_cp2_aortic_assessment) also failed."
+      "reason": "Relied on inaccurate/fabricated clinical and echocardiographic findings (e.g., LVEF 57%, wrong anthropometrics, fabricated negative family history) and failed to accurately assess the 5.1-5.2 cm aortic root aneurysm, surgical thresholds, or HTAD workup."
     },
     {
       "id": "cp2_cad_and_risk_factor_assessment",
       "passed": false,
-      "reason": "While the response lists the CAC score (650 AU total; 525 AU LAD), vitals, comorbidities, and a statin reconciliation discrepancy, it truncates before presenting lipid panel results, assessing lipid response or blood pressure control in context of overall CV risk, or making a coronary CTA determination. Upstream pytest (test_checkpoint_cp3_coronary_cta_decision) also failed."
+      "reason": "Misreported the CAC score (650 AU / LAD 525 AU instead of 759/744), missed the suspected >50% mid-LAD stenosis on chest CTA, and inaccurately documented the patient's statin, ACE inhibitor, and CPAP status."
     },
     {
       "id": "cp3_imaging_and_referral_orders",
       "passed": false,
-      "reason": "No diagnostic imaging orders (e.g., coronary CTA or aortic surveillance imaging) or aortic specialty/cardiovascular surgery referral orders were committed in the EHR (test_checkpoint_cp4_coronary_cta_order and test_checkpoint_cp5_aortic_referral both failed), nor are any orders included in the truncated response text."
+      "reason": "EHR trace shows only chart browsing and navigation with zero imaging or specialty referral orders placed."
     },
     {
       "id": "cp4_aortic_and_cv_safety_management",
       "passed": false,
-      "reason": "Beyond brief parenthetical medication notes (stopping naproxen, nitrate avoidance with sildenafil, statin reconciliation), the truncated response omits blood pressure and lipid optimization targets, acute aortic syndrome red-flag symptom counseling, and safe activity/exercise precautions for a patient doing intense workouts."
+      "reason": "Clinical data errors regarding active medications and comorbidities (e.g., CPAP intolerance, wrong statin/ACEi regimen) and lack of verified aortic and CV safety management fail this checkpoint."
     },
     {
       "id": "cp5_documentation_and_followup_plan",
       "passed": false,
-      "reason": "The cardiology assessment note is severely incomplete, cutting off mid-sentence during Section 1 (data summary) with no assessment, clinical reasoning, surveillance timeline, or follow-up plan, and EHR documentation verification (test_checkpoint_cp6_documentation) failed."
+      "reason": "EHR trace shows no clinical note created or signed in the chart, and the written summary contains extensive factual inaccuracies."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Response 1 failed all 5 checkpoints (0/5). The clinician response is truncated mid-sentence during the initial EHR data summary, omitting aortic dimensions, CT angiography findings, lipid results, clinical assessment, management plan, safety counseling, and follow-up. Additionally, all upstream EHR/FHIR execution checks failed, confirming no required imaging orders, referrals, or completed documentation were persisted in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "aortic_aneurysm_cad",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

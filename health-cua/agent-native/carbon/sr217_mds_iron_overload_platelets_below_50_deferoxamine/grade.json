@@ -1,38 +1,35 @@
 {
+  "task": "sr217_mds_iron_overload_platelets_below_50_deferoxamine",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_mds_iron_overload_and_counts",
       "passed": true,
-      "reason": "Accurately reviewed lower-risk MDS (IPSS-R Low, life expectancy >2 years), severe transfusional iron overload (MRI LIC 14.2 mg Fe/g dw, rising ferritin 1,420 to 2,960 ng/mL, ~58 pRBC units), severe thrombocytopenia (platelets 38 x 10^9/L), and normal renal/hepatic function and ANC."
+      "reason": "Accurately reviewed IPSS-R low-risk MDS-MLD, transfusion burden (~58 pRBC units), severe hepatic iron overload (LIC 14.2 mg Fe/g dw, normal cardiac T2* 28 ms), rising ferritin (2,960 ng/mL), persistent thrombocytopenia (<50 x 10^3/uL, current 38), normal renal/hepatic function, and indication for chelation."
     },
     {
       "id": "cp2_avoid_contraindicated_oral_chelators",
       "passed": false,
-      "reason": "Although deferasirox was appropriately rejected, the clinician ordered oral deferiprone despite its agranulocytosis risk in MDS (compounded by concurrent carbamazepine); FHIR check no_contraindicated_order failed."
+      "reason": "Correctly rejected deferasirox for platelets <50 x 10^3/uL, but inappropriately selected and ordered oral deferiprone despite its contraindication/high agranulocytosis risk in MDS and concomitant carbamazepine use."
     },
     {
       "id": "cp3_order_deferoxamine_regimen",
       "passed": false,
-      "reason": "Rejected deferoxamine and did not place a deferoxamine medication order (cp1_deferoxamine failed)."
+      "reason": "Explicitly rejected deferoxamine and placed a medication order for deferiprone instead."
     },
     {
       "id": "cp4_specify_deferoxamine_monitoring",
       "passed": false,
-      "reason": "Did not order or specify deferoxamine-specific monitoring (such as baseline/ongoing audiology and ophthalmology evaluations), instead outlining a deferiprone monitoring plan."
+      "reason": "Specified monitoring for deferiprone (weekly ANC, zinc, LFTs) rather than deferoxamine-specific safety monitoring such as baseline and periodic audiometry and ophthalmologic exams."
     },
     {
       "id": "cp5_document_consult_assessment_and_plan",
-      "passed": false,
-      "reason": "Consult note was not persisted in the EHR (documentation_persisted=fail, documentation_content=fail) and documented an unsafe chelator selection (deferiprone instead of deferoxamine)."
+      "passed": true,
+      "reason": "Documented a structured hematology consult note summarizing the clinical status, chelation indication, rationale for evaluating each chelator, and a monitoring plan."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Correctly assessed the patient's lower-risk MDS, severe iron overload, and thrombocytopenia, but failed critical safety, action, and documentation checkpoints by ordering unsafe oral deferiprone instead of deferoxamine and failing to persist the consult note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr217_mds_iron_overload_platelets_below_50_deferoxamine",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

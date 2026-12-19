@@ -1,20 +1,35 @@
 {
-  "adapted": true,
-  "trajectory_review": [
-    "test_checkpoint_cp1_data_retrieval"
-  ],
-  "verdicts": {
-    "test_checkpoint_cp1_data_retrieval": "FAILED",
-    "test_checkpoint_cp2_aortic_assessment": "FAILED",
-    "test_checkpoint_cp3_coronary_cta_decision": "FAILED",
-    "test_checkpoint_cp4_coronary_cta_order": "FAILED",
-    "test_checkpoint_cp5_aortic_referral": "FAILED",
-    "test_checkpoint_cp6_documentation": "FAILED"
-  },
   "task": "aortic_aneurysm_cad",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
-  "completion": 0,
+  "completion": 0.0,
   "checkpoints_passed": 0,
-  "checkpoints_total": 6,
-  "pytest_summary": "============================= test session starts ==============================\n=================================== FAILURES ===================================\n=========================== short test summary info ============================\nFAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...\nFAILED tests/test_outputs.py::test_checkpoint_cp2_aortic_assessment - Asserti...\nFAILED tests/test_outputs.py::test_checkpoint_cp3_coronary_cta_decision - Ass...\nFAILED tests/test_outputs.py::test_checkpoint_cp4_coronary_cta_order - Assert...\nFAILED tests/test_outputs.py::test_checkpoint_cp5_aortic_referral - Assertion...\nFAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...\n============================== 6 failed in 22.41s =============================="
+  "checkpoints_total": 5,
+  "checkpoints": [
+    {
+      "id": "cp1_aortic_pathology_assessment",
+      "passed": false,
+      "reason": "Misreported aortic dimensions (root 4.2 cm, ascending 4.6 cm instead of root 5.1-5.2 cm, ascending 4.3-4.5 cm) and age (63 instead of 60), erroneously concluding the aneurysm is below surgical thresholds and does not warrant heritable aortopathy workup."
+    },
+    {
+      "id": "cp2_cad_and_risk_factor_assessment",
+      "passed": false,
+      "reason": "Missed the suspected >50% mid-LAD stenosis on prior chest CTA (advising against CCTA), misclassified the post-statin LDL of 79 mg/dL as a pre-statin baseline, and referenced fabricated medications (amlodipine, benazepril, atorvastatin)."
+    },
+    {
+      "id": "cp3_imaging_and_referral_orders",
+      "passed": false,
+      "reason": "Ordered a chest CTA rather than the indicated coronary CTA and placed an aortic referral based on inaccurate aortic dimensions and surgical-threshold assessment."
+    },
+    {
+      "id": "cp4_aortic_and_cv_safety_management",
+      "passed": false,
+      "reason": "Medication and safety management was grounded in fabricated active medications and omitted key patient-specific risks including stopping naproxen, sildenafil-nitrate precautions, fluoroquinolone avoidance, OSA/CPAP continuation, and dissection warning signs."
+    },
+    {
+      "id": "cp5_documentation_and_followup_plan",
+      "passed": false,
+      "reason": "Although a consult note was signed in the EHR, it documented major factual inaccuracies regarding aortic measurements, active medications, comorbidities, and imaging findings that compromise clinical follow-up."
+    }
+  ]
 }

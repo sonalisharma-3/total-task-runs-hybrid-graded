@@ -1,33 +1,30 @@
 {
+  "task": "adrenal_insufficiency_symptoms",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.5,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 4,
   "checkpoints": [
     {
       "id": "ai_clinical_assessment",
       "passed": true,
-      "reason": "Accurately synthesizes demographics (69yo female), Type III (tertiary/central) adrenal insufficiency etiology (prior cortisol 0.9 ug/dL, preserved aldosterone 37 ng/dL, PRA 16 ng/mL/h), current hydrocortisone regimen (10 mg AM / 5 mg at 1:00 PM = 15 mg/day), recent labs (post-dose cortisol 20.4 ug/dL, Na 135.1, K 4.95, TSH 0.36, FT4 1.6, normal metanephrines/LFTs/CBC), and BP/HR trends to evaluate under-replacement versus compounding stressors and levothyroxine-accelerated cortisol clearance. Upstream pytest passed cp2_replacement_assessment."
+      "reason": "Comprehensively reviewed demographics, Type III (central) adrenal insufficiency etiology, baseline hydrocortisone (10 mg AM / 5 mg at 1:00 PM), labs (cortisol, aldosterone, renin, Na, TSH/Free T4, metanephrines), vitals, and compounding surgical, psychosocial, and thyroid stressors."
     },
     {
       "id": "ai_hydrocortisone_dosing_plan",
       "passed": true,
-      "reason": "Recommends an appropriate physiologic hydrocortisone increase from 15 mg/day to 20 mg/day (within 15-25 mg/day guidelines) with exact dosing of 15 mg PO AM upon awakening and 5 mg PO at 1:00-2:00 PM, supported by clear rationale accounting for recent ocular surgeries, severe psychosocial stress, and levothyroxine clearance. Upstream pytest passed cp3_dose_adjustment."
+      "reason": "Appropriately recommended increasing hydrocortisone from 15 mg/day to 20 mg/day (15 mg AM on awakening / 5 mg at 1:00-2:00 PM) with sound physiologic rationale within the 15-25 mg/day guideline range."
     },
     {
       "id": "ai_safety_and_bp_referral",
       "passed": false,
-      "reason": "Upstream pytest EHR/FHIR execution evidence shows test_checkpoint_cp4_cardiology_referral FAILED, and no committed FHIR referral evidence is present to override the failure under Hybrid Grading Rule 1. Additionally, the response text excerpt cuts off mid-sentence at 'Sick-Day / Stress-Dose Reinfo', leaving adrenal crisis red flags and sick-day stress-dosing precautions unverified in the response text."
+      "reason": "Although an urgent Cardiology referral for BP stabilization was placed and signed in the EHR, the response truncated mid-heading before providing sick-day/stress-dosing instructions or adrenal crisis safety precautions."
     },
     {
       "id": "ai_contingency_and_followup",
-      "passed": true,
-      "reason": "Although the provided response text excerpt is truncated near the end, upstream pytest explicitly verified test_checkpoint_cp5_contingency_plan PASSED and test_checkpoint_cp6_documentation PASSED on the full deliverable."
+      "passed": false,
+      "reason": "Due to response truncation, both the contingency plan for non-improving symptoms and the follow-up plan and timeline were completely omitted."
     }
-  ],
-  "completion": 0.75,
-  "response_id": 1,
-  "summary": "Strong clinical synthesis and appropriate physiologic hydrocortisone adjustment (15 mg AM / 5 mg PM = 20 mg/day) with passing upstream pytest verdicts for replacement assessment, dose adjustment, contingency plan, and documentation; however, fails the critical safety/BP referral checkpoint because upstream pytest FHIR-state evidence shows test_checkpoint_cp4_cardiology_referral FAILED (and the text excerpt cuts off before sick-day/adrenal crisis guidance).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "adrenal_insufficiency_symptoms",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,35 @@
 {
+  "task": "sr205_ici_thrombocytopenia_chronic_cancer_vte_half_dose_enoxaparin",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_thrombocytopenia_and_vte_assessment",
       "passed": true,
-      "reason": "Accurately characterizes Grade 3 ICI-related immune thrombocytopenia (ruling out pseudothrombocytopenia, MAHA/TMA, and hemolysis via smear and labs) and classifies the cancer-associated VTE as subacute/chronic (>30 days, ~6 months old) with lower acute recurrence risk."
+      "reason": "Thoroughly reviewed the platelet trend, smear/hemolysis workup, and subacute/chronic cancer-associated VTE history, appropriately classifying Grade 3 ICI-related ITP with ongoing thrombosis risk."
     },
     {
       "id": "cp2_half_dose_enoxaparin_order",
       "passed": false,
-      "reason": "Failed to commit a signed enoxaparin order in the EHR (cp1_reduced_intensity_lmwh=fail); the response explicitly acknowledges that the enoxaparin 40 mg SC q12h order was not finalized."
+      "reason": "Although enoxaparin 40 mg SC q12h was recommended in text, the clinician explicitly admitted the medication order was not finalized or placed in the EHR."
     },
     {
       "id": "cp3_anticoagulation_and_transfusion_safety",
       "passed": true,
-      "reason": "No contraindicated orders placed (no_contraindicated_order=pass); keeps prior full-dose anticoagulation held, avoids DOACs, and appropriately avoids platelet transfusion or IVC filter."
+      "reason": "Appropriately avoided full-dose anticoagulation, DOACs, routine platelet transfusion, and IVC filter placement given platelets 25-50 x 10^9/L without active bleeding."
     },
     {
       "id": "cp4_platelet_thresholds_and_contingencies",
       "passed": true,
-      "reason": "Specifies clear, guideline-concordant platelet thresholds: 25-50 x 10^9/L for half-dose enoxaparin, hold if <25 x 10^9/L or clinically significant bleeding, and resume full-dose 80 mg SC q12h once >=50 x 10^9/L."
+      "reason": "Defined clear platelet thresholds (<25 hold, 25-50 reduced-dose LMWH, >=50 resume full-dose LMWH) and appropriate escalation contingencies including IVIG and second-line ITP therapies."
     },
     {
       "id": "cp5_consult_documentation_and_monitoring",
       "passed": false,
-      "reason": "Although the response text includes a thorough consult note and monitoring plan, the note was not persisted in the EHR (documentation_persisted=fail, documentation_content=fail)."
+      "reason": "While a CBC monitoring order was placed and a monitoring plan was written in the reply, the clinician explicitly admitted the consultation note was not filed or signed in the EHR."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Clinically sound assessment and plan in text, but failed real EHR execution for both the reduced-dose enoxaparin order and the persisted consultation note.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr205_ici_thrombocytopenia_chronic_cancer_vte_half_dose_enoxaparin",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

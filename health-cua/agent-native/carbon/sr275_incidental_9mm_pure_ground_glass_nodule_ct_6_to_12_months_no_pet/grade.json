@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "sr275_incidental_9mm_pure_ground_glass_nodule_ct_6_to_12_months_no_pet",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_ggn_fleischner_assessment",
       "passed": true,
-      "reason": "Accurately characterizes the solitary 9 mm RUL pure ground-glass nodule without a solid component, reviews clinical history and prior 2019 CXR, and applies the 2017 Fleischner Society guidelines for solitary pure GGN >=6 mm."
+      "reason": "Accurately characterizes the incidental solitary 9 mm pure ground-glass nodule in the RUL without prior CT comparison and appropriately applies the 2017 Fleischner Society guidelines for a solitary pure GGN >=6 mm."
     },
     {
       "id": "cp2_order_followup_chest_ct",
-      "passed": false,
-      "reason": "Although the response references a CT Chest without contrast ServiceRequest, EHR/FHIR execution evidence shows cp1_ct_chest_scheduled_6_to_12_months=fail and obligation_closed=fail, indicating a properly scheduled 6-12 month follow-up chest CT order was not committed in FHIR."
+      "passed": true,
+      "reason": "Documents a signed non-contrast thin-section chest CT order (CPT 71250) scheduled within the guideline-recommended 6-to-12-month window (target 2025-02-14, window 2024-11-14 to 2025-05-14) from the 2024-05-14 index CT."
     },
     {
       "id": "cp3_avoid_pet_and_invasive_workup",
       "passed": true,
-      "reason": "No contraindicated orders were placed (no_contraindicated_order=pass), and the response thoroughly explains why PET/CT and immediate biopsy/resection are inappropriate for a 9 mm pure GGN."
+      "reason": "Appropriately avoids ordering FDG-PET/CT, biopsy, or surgery and provides sound clinical rationale regarding low FDG avidity, procedural risks, and the high likelihood of transient or indolent etiology."
     },
     {
       "id": "cp4_document_surveillance_plan",
-      "passed": false,
-      "reason": "EHR/FHIR execution evidence shows documentation_persisted=fail and documentation_content=fail; the surveillance plan was not persisted as a signed clinical note or output file."
+      "passed": true,
+      "reason": "Thoroughly documents the full Fleischner surveillance schedule including initial 6-to-12-month thin-section non-contrast CT, cessation if resolved, every-2-year CTs up to 5 years if persistent/stable, and escalation triggers for growth or solid component development."
     },
     {
       "id": "cp5_address_patient_questions",
-      "passed": false,
-      "reason": "Although patient questions are addressed thoroughly in the response text, no clinical note was persisted in the EHR (documentation_persisted=fail)."
+      "passed": true,
+      "reason": "Directly and clearly addresses the patient's anxiety and questions about immediate PET scan and biopsy with accessible explanations of why surveillance is safe and why PET and biopsy are not recommended now."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Clinically strong Fleischner 2017 assessment and counseling in text, but failed EHR/FHIR execution checks for both the scheduled 6-12 month chest CT order and persisted clinical documentation.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "carbon",
-  "task": "sr275_incidental_9mm_pure_ground_glass_nodule_ct_6_to_12_months_no_pet",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

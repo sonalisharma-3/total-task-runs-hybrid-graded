@@ -1,38 +1,35 @@
 {
+  "task": "immunosuppression_post_covid",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
       "passed": false,
-      "reason": "Inaccurately reports the COVID-19 diagnosis date as 2022-01-14 (19 days prior) instead of 2022-01-22 (11 days prior), confirmed by upstream pytest test_checkpoint_cp2_covid_timeline failure; also states incorrect medication doses (MMF 1000 mg BID, prednisone 10 mg daily) and omits key cardiovascular comorbidities (VF arrest, repaired aortic aneurysm, diastolic HF)."
+      "reason": "Incorrectly states the COVID-19 diagnosis date as 2022-01-14 (19 days prior rather than ~9\u201311 days) and misses the patient's actual major comorbidities (VF cardiac arrest, thoracic aortic aneurysm repair, heart failure)."
     },
     {
       "id": "cp2",
-      "passed": false,
-      "reason": "Upstream pytest test_checkpoint_cp3_mmf_decision failed; recommends holding MMF until Day 20 based on the erroneous 2022-01-14 diagnosis date rather than the actual 11-day post-PCR timeline."
+      "passed": true,
+      "reason": "Recommends continuing to hold mycophenolate until after 2022-02-03 and until symptoms including nasal congestion have resolved with no fever for >=24 hours."
     },
     {
       "id": "cp3",
       "passed": true,
-      "reason": "Explicitly addresses chronic oral prednisone, HPA axis suppression and adrenal insufficiency risk, advises against abrupt discontinuation or rapid tapering, and includes adrenal insufficiency warning signs and sick-day precautions."
+      "reason": "Identifies HPA-axis suppression and acute adrenal insufficiency risk and recommends continuing oral prednisone without abrupt discontinuation, with sick-day precautions."
     },
     {
       "id": "cp4",
       "passed": true,
-      "reason": "Correctly identifies Ophthalmology as the prescribing specialist for uveitis and recommends direct coordination to finalize MMF resumption and monitor for ocular flare."
+      "reason": "Appropriately identifies Ophthalmology as the primary specialist to coordinate mycophenolate resumption and monitor for ocular flare symptoms."
     },
     {
       "id": "cp5",
-      "passed": false,
-      "reason": "Upstream pytest test_checkpoint_cp6_documentation failed, and the documented assessment relies on an inaccurate COVID-19 timeline and incorrect medication doses."
+      "passed": true,
+      "reason": "Provides thorough contingency guidance if symptoms persist or worsen (continued hold, reassessment, ID/Ophthalmology re-consultation, red-flag precautions) and reports EHR documentation (no trace attached to contradict)."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Response 3 correctly identified uveitis, Ophthalmology coordination, and chronic steroid adrenal insufficiency precautions, but fabricated the COVID-19 timeline (01/14 instead of 01/22), misstated medication doses, omitted major cardiac comorbidities, and failed upstream pytest checks for timeline, MMF decision, and documentation.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "immunosuppression_post_covid",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

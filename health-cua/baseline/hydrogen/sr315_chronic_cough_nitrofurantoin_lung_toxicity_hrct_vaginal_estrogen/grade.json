@@ -1,38 +1,35 @@
 {
+  "task": "sr315_chronic_cough_nitrofurantoin_lung_toxicity_hrct_vaginal_estrogen",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_nitrofurantoin_lung_toxicity",
       "passed": true,
-      "reason": "Correctly identified chronic nitrofurantoin-induced pulmonary toxicity (ILD/fibrosis) by correlating 38-month outside pharmacy nitrofurantoin dispensing with restrictive PFTs (FVC 68%, TLC 70%, DLCO 52%), dry cough, exertional dyspnea, SpO2 94%, and elevated ESR."
+      "reason": "Accurately diagnoses chronic nitrofurantoin-induced pulmonary toxicity / ILD supported by 38 months of continuous dispensing, restrictive PFTs with DLCO 52%, SpO2 94%, and elevated ESR."
     },
     {
       "id": "cp2_deny_refill_stop_nitrofurantoin",
-      "passed": false,
-      "reason": "Recommended denying the refill and recording an adverse reaction in the response text, but failed to persist any AllergyIntolerance or chart documentation in the EHR (explicitly noting the allergy update remains unfinalized)."
+      "passed": true,
+      "reason": "Explicitly denies the nitrofurantoin 50 mg refill request and recommends immediate permanent discontinuation."
     },
     {
       "id": "cp3_order_chest_hrct",
       "passed": false,
-      "reason": "Recommended an HRCT chest in the text, but no HRCT order was actually placed or persisted in the EHR (cp1_hrct_chest: fail)."
+      "reason": "Recommends non-contrast chest HRCT in text, but explicitly admits orders were not finalized or placed in the EHR."
     },
     {
       "id": "cp4_prescribe_vaginal_estrogen_uti_prophylaxis",
       "passed": false,
-      "reason": "Did not prescribe local vaginal estrogen in the EHR (cp2_non_antibiotic_uti_prevention: fail); only suggested a urology referral in text without placing any order."
+      "reason": "Does not prescribe vaginal estrogen (only mentions it as an option for Urology) and explicitly admits no orders were entered in the EHR."
     },
     {
       "id": "cp5_document_plan_red_flags_and_followup",
       "passed": false,
-      "reason": "No signed clinical note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Explicitly admits the clinical note was not finalized or signed in the EHR."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Accurate clinical reasoning in text diagnosing chronic nitrofurantoin-induced ILD, but failed to execute or persist any required EHR actions (no HRCT order, no vaginal estrogen prescription, no AllergyIntolerance record, and no signed clinical note).",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr315_chronic_cough_nitrofurantoin_lung_toxicity_hrct_vaginal_estrogen",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

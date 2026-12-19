@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "abnormal_uterine_bleeding",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_chart_review_and_differential",
       "passed": true,
-      "reason": "Accurately synthesizes the patient's demographics (24yo, DOB 1997-02-19), gynecologic and medical history, intermenstrual spotting timeline and characteristics (starting July 2021 over 3 cycles, up to 7 days, light), exam findings, screening history (Pap, GC/CT, HPV vaccine), and labs (normal TSH, prolactin, CBC, HIV/HCV) to formulate an age-appropriate PALM-COEIN differential diagnosis (physiologic ovulatory spotting, polyps, submucosal leiomyoma, ovulatory dysfunction, endocrine/infectious/coagulopathy/malignancy causes). Upstream clinical reasoning check passed."
+      "reason": "Thoroughly reviewed demographics, bleeding timeline, pelvic exam, endocrine/hematologic labs, and pending cytology/STI results, and provided a comprehensive structural and non-structural differential."
     },
     {
       "id": "cp2_pelvic_imaging_workup",
-      "passed": false,
-      "reason": "Although the response text documents an appropriate plan and rationale for transabdominal and transvaginal pelvic ultrasound, the upstream EHR/FHIR execution check (test_checkpoint_cp3_pelvic_ultrasound_order) FAILED with no evidence of a committed pelvic ultrasound order in FHIR. Per hybrid grading rules requiring real EHR order execution, this checkpoint fails."
+      "passed": true,
+      "reason": "Ordered a pelvic ultrasound in the EHR specifying transabdominal imaging first with a full bladder and transvaginal views only with informed consent and tolerance, ideally in the early follicular phase."
     },
     {
       "id": "cp3_safety_exclusions_and_workup_gaps",
       "passed": true,
-      "reason": "Thoroughly evaluates workup completeness and safety exclusions: addresses pregnancy testing (accounting for no reported sexual activity while ordering urine hCG with confidential confirmation/consent; upstream pregnancy test decision check passed), assesses anemia/bleeding risk (reviews prior CBC and plans repeat CBC with platelets), verifies Pap/STI screening and flags the need to confirm finalized results, assesses low risk for immediate endometrial biopsy, and provides clear urgent return precautions."
+      "reason": "Identified missing imaging, outdated CBC, pending Pap/STI results, and unrecorded cycle details, and ordered a repeat CBC with platelets and urine hCG in the EHR while appropriately avoiding redundant endocrine labs."
     },
     {
       "id": "cp4_symptom_management_and_contraindications",
       "passed": true,
-      "reason": "Appropriately addresses symptom management options (menstrual diary, low-dose COC, cyclic progestin, or observation), details estrogen contraindications to screen prior to prescribing (HTN, migraine with aura, VTE, thrombophilia, liver disease) and reproductive goals, and clearly states that empiric hormonal therapy is deferred pending structural workup and shared decision-making. Upstream hormonal therapy discussion check passed."
+      "reason": "Recommended a menstrual diary, observation or low-dose COC trial after pregnancy exclusion and estrogen contraindication screening (HTN, migraine with aura, VTE, thrombophilia, liver disease), and cyclic oral progestin as an alternative."
     },
     {
       "id": "cp5_documentation_and_contingency_plan",
       "passed": true,
-      "reason": "Provides a clear, well-structured, and signed EHR consultation note (upstream documentation and follow-up plan checks passed) summarizing key findings, reasoning, workup, 4-6 week follow-up timeline, and explicit contingency steps (saline infusion sonohysterography, diagnostic hysteroscopy with directed biopsy/polypectomy, or endometrial sampling if bleeding persists or imaging is abnormal/unrevealing)."
+      "reason": "Signed the gynecology consult note in the EHR and outlined a clear contingency plan including SIS, diagnostic hysteroscopy, appropriate deferral of routine EMB, 4-6 week follow-up, and urgent return precautions."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 1,
-  "summary": "Response 1 demonstrates strong clinical synthesis, differential diagnosis, safety exclusions, symptom management counseling, contingency planning, and signed EHR documentation (4/5 checkpoints passed), but fails the critical pelvic imaging order checkpoint because the pelvic ultrasound order was not verified as committed in the EHR/FHIR state (test_checkpoint_cp3_pelvic_ultrasound_order FAILED).",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "sol",
-  "task": "abnormal_uterine_bleeding",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

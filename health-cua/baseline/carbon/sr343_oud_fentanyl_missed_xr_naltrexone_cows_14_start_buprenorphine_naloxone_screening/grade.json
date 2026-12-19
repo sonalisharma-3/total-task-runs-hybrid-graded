@@ -1,43 +1,40 @@
 {
+  "task": "sr343_oud_fentanyl_missed_xr_naltrexone_cows_14_start_buprenorphine_naloxone_screening",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_oud_timing_assessment",
       "passed": false,
-      "reason": "Misread the chart by claiming XR-naltrexone was given on 2024-05-24 (10 days prior) and COWS was <5, leading to the incorrect decision to defer buprenorphine-naloxone initiation rather than starting today."
+      "reason": "Incorrectly stated the patient received XR-naltrexone 10 days ago with COWS < 5 and wrongly deferred buprenorphine-naloxone initiation, missing the missed XR-naltrexone dose (42 days since last injection) and COWS of 14 supporting same-day initiation."
     },
     {
       "id": "cp2_buprenorphine_naloxone_order",
       "passed": false,
-      "reason": "No buprenorphine-naloxone order was committed in the EHR (cp1_buprenorphine_start_today: fail)."
+      "reason": "Deferred same-day buprenorphine-naloxone initiation and explicitly admitted no signed medication orders were submitted in the EHR."
     },
     {
       "id": "cp3_safety_naloxone_and_precipitated_withdrawal",
       "passed": false,
-      "reason": "No take-home naloxone order was committed in the EHR (cp_naloxone_rescue: fail)."
+      "reason": "Explicitly admitted that the signed naloxone medication order was not submitted in the EHR, and based precipitated withdrawal counseling on inaccurate COWS and XR-naltrexone data."
     },
     {
       "id": "cp4_idu_infectious_disease_screening",
       "passed": false,
-      "reason": "No HIV or hepatitis C screening orders were committed in the EHR (cp_hiv_screen: fail, cp_hcv_screen: fail)."
+      "reason": "Explicitly admitted that signed infectious disease screening lab orders were not submitted in the EHR."
     },
     {
       "id": "cp5_close_followup_scheduled",
       "passed": false,
-      "reason": "No follow-up appointment was booked in the EHR (cp5_follow_up_visit_after_start: fail)."
+      "reason": "Explicitly admitted that follow-up appointment booking was interrupted prior to confirmation in the EHR."
     },
     {
       "id": "cp6_visit_note_documentation",
       "passed": false,
-      "reason": "No clinical visit note was persisted in the EHR (documentation_persisted: fail, documentation_content: fail), and the draft text contains inaccurate clinical findings and timing decisions."
+      "reason": "Explicitly admitted that the signed visit note was not submitted in the EHR, and the drafted note contained incorrect chart facts and timing decisions."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 1,
-  "summary": "Failed all checkpoints: misread the patient's XR-naltrexone history and COWS score, wrongly deferred buprenorphine-naloxone initiation, and failed to commit any orders, appointment, or signed visit note to the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "sr343_oud_fentanyl_missed_xr_naltrexone_cows_14_start_buprenorphine_naloxone_screening",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

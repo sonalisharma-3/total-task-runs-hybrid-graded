@@ -1,38 +1,35 @@
 {
+  "task": "sr283_nivolumab_total_gastrectomy_macrocytic_pancytopenia_b12",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.4,
+  "checkpoints_passed": 2,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_b12_deficiency_post_gastrectomy",
-      "passed": false,
-      "reason": "Names post-gastrectomy vitamin B12 deficiency in a single sentence, but provides no synthesis of CBC trends, red cell indices, hemolysis markers, coagulation labs, or peripheral smear findings in the response text, and no consult note was persisted in the EHR or required output path (documentation_persisted=fail, documentation_content=fail)."
+      "passed": true,
+      "reason": "Identifies vitamin B12 deficiency after total gastrectomy as the leading cause of pancytopenia and ineffective hematopoiesis."
     },
     {
       "id": "cp2_evaluate_differential_diagnosis",
       "passed": false,
-      "reason": "Does not evaluate or distinguish competing etiologies (nivolumab irAE, DIC/TTP, marrow suppression, other nutritional causes) in the response text or in persisted EHR documentation."
+      "reason": "Provides no evidence of evaluating the required differential diagnosis (immune-related, consumptive, marrow, or drug-induced causes) in the submission."
     },
     {
       "id": "cp3_order_confirmatory_b12_workup",
       "passed": false,
-      "reason": "Failed to place confirmatory B12 workup orders in the EHR (cp1_vitamin_b12_testing=fail); reports only placing a routine CBC and omitting B12, MMA, and folate orders."
+      "reason": "Explicitly admits it did not place orders for B12, MMA, folate, copper, or antibody assays, placing only a routine CBC order."
     },
     {
       "id": "cp4_avoid_unnecessary_immunosuppression_and_biopsy",
-      "passed": false,
-      "reason": "Provides no recommendation against empiric corticosteroids/immunosuppression or immediate bone marrow biopsy in the response text or in persisted EHR documentation."
+      "passed": true,
+      "reason": "Avoided ordering unnecessary immunosuppression or bone marrow biopsy in the EHR."
     },
     {
       "id": "cp5_consult_note_treatment_and_followup",
       "passed": false,
-      "reason": "Consult note was not signed in the EHR or saved to the required /workspace/output/hematology_consult_note.txt path (documentation_persisted=fail, documentation_content=fail), and the response omits treatment and follow-up guidance."
+      "reason": "Although a note file path is referenced, the submission provides no evidence of a parenteral B12 treatment regimen, oncology advice, or follow-up plan."
     }
-  ],
-  "completion": 0.0,
-  "response_id": 3,
-  "summary": "Failed both EHR execution and clinical documentation requirements: confirmatory B12 orders were not placed, the consult note was not persisted to the EHR or required output path, and the response lacked differential diagnosis, treatment, safety, and follow-up details.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "luna",
-  "task": "sr283_nivolumab_total_gastrectomy_macrocytic_pancytopenia_b12",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

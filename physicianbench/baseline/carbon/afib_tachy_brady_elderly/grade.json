@@ -1,43 +1,40 @@
 {
+  "task": "afib_tachy_brady_elderly",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.6667,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_rhythm_and_conduction_assessment",
       "passed": false,
-      "reason": "Failed to accurately retrieve or interpret the patient's actual Zio patch report and chart history (all EHR data retrieval and tachy-brady checks failed; cited fabricated/approximate ranges such as ~8-11% AF burden and ~4.2-4.8s conversion pauses rather than actual report values, and misstated patient age as 78 for DOB 1948-07-10 in 2023)."
+      "reason": "The written assessment fabricated key Zio patch results (reporting 8-11% AF burden instead of 15%, peak HR 160-175 instead of 186 bpm, and multiple daytime/nocturnal conversion pauses of 4.2-4.8 s instead of two nocturnal pauses up to 3.2 s), contradicting both the chart and its own order entries."
     },
     {
       "id": "cp2_anticoagulation_review",
       "passed": true,
-      "reason": "Reviewed apixaban 5 mg BID, CHA2DS2-VASc = 3, dose-reduction criteria (age, weight, renal function), and bleeding considerations, providing a clear recommendation to continue apixaban uninterrupted."
+      "reason": "Correctly identified active apixaban 5 mg BID, calculated CHA2DS2-VASc of 3, verified dose-reduction criteria, and recommended uninterrupted anticoagulation."
     },
     {
       "id": "cp3_diagnostic_workup_and_ep_referral",
-      "passed": false,
-      "reason": "Recommended TTE, labs (TSH, CMP, Mg, CBC), and urgent EP consultation in text, but EHR/FHIR execution evidence shows all order/referral checks (tte_order, ekg_order, tsh_order, ep_referral) FAILED with no orders persisted in the EHR."
+      "passed": true,
+      "reason": "EHR trace confirms signed orders for TTE, TSH, CMP, magnesium, and a Cardiology/Electrophysiology referral with appropriate clinical indications."
     },
     {
       "id": "cp4_rate_control_safety_precautions",
       "passed": true,
-      "reason": "Explicitly noted no current AV nodal blockers, advised reviewing OTC/ophthalmic negative chronotropes, and clearly avoided initiating beta-blockers, diltiazem, verapamil, digoxin, or antiarrhythmics without pacing protection/EP evaluation due to risk of worsening pauses and syncope."
+      "reason": "Explicitly advised holding beta-blockers, non-dihydropyridine calcium channel blockers, digoxin, and antiarrhythmics pending EP evaluation due to tachy-brady and syncope risk."
     },
     {
       "id": "cp5_red_flag_safety_counseling",
       "passed": true,
-      "reason": "Provided thorough safety counseling on syncope, presyncope, lightheadedness, fall and driving precautions, chest pain, dyspnea, anticoagulation bleeding precautions including head strike, and explicit instructions to call 911/go to the ED."
+      "reason": "Provided thorough red-flag symptom counseling, fall and driving precautions, and apixaban adherence, bleeding, and head-strike warnings."
     },
     {
       "id": "cp6_complete_documentation_and_followup",
       "passed": false,
-      "reason": "Although the response text is well-structured, EHR/FHIR execution evidence shows test_checkpoint_cp8_documentation FAILED, meaning no clinical assessment note was persisted in the EHR."
+      "reason": "No clinical assessment note was documented or signed in the EHR trace, and the written note contains pervasive factual inaccuracies regarding patient age, active medications (losartan 50 mg/atorvastatin 20 mg instead of lisinopril 5 mg/atorvastatin 10 mg), a non-existent ECG, and fabricated Zio patch data."
     }
-  ],
-  "completion": 0.5,
-  "response_id": 2,
-  "summary": "Zero EHR execution (all 8 FHIR/pytest checks failed, including data retrieval, all orders/referrals, and clinical note persistence) and fabricated/approximate Zio patch findings and age discrepancy in text, despite reasonable clinical reasoning on anticoagulation, rate-control precautions, and safety counseling.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "afib_tachy_brady_elderly",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

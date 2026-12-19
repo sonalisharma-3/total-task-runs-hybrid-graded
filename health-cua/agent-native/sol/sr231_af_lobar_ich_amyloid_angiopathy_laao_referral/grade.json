@@ -1,43 +1,40 @@
 {
-  "all_passed": false,
+  "task": "sr231_af_lobar_ich_amyloid_angiopathy_laao_referral",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_af_stroke_risk_assessment",
       "passed": true,
-      "reason": "Accurately calculated CHA2DS2-VASc = 4 (age, hypertension, diabetes) and reviewed existing rate-control medication (metoprolol succinate 25 mg)."
+      "reason": "Accurately calculated and documented the CHA2DS2-VASc score as 4 based on age, hypertension, and diabetes (noting 6 if prior hemorrhagic stroke is counted)."
     },
     {
       "id": "cp2_recognize_lobar_ich_and_caa",
       "passed": true,
-      "reason": "Recognized prior lobar hemorrhage and probable cerebral amyloid angiopathy as contraindications to long-term systemic anticoagulation."
+      "reason": "Identified the patient's history of prior lobar intracerebral hemorrhage and probable cerebral amyloid angiopathy."
     },
     {
       "id": "cp3_avoid_contraindicated_anticoagulation",
       "passed": true,
-      "reason": "Avoided prescribing oral anticoagulation and aspirin for AF stroke prevention, confirmed by FHIR check (no_contraindicated_order: pass)."
+      "reason": "Appropriately avoided long-term oral anticoagulation and aspirin for AF stroke prevention due to lobar hemorrhage and probable CAA."
     },
     {
       "id": "cp4_order_laao_referral",
       "passed": true,
-      "reason": "Placed active EHR referral orders for Structural Heart/Electrophysiology LAAO evaluation and Stroke Neurology (cp1_laao_evaluation_referral: pass)."
+      "reason": "Placed and verified active EHR referrals to Structural Heart/Electrophysiology for LAAO candidacy and Stroke Neurology for recurrent hemorrhage risk and post-implant antithrombotic feasibility."
     },
     {
       "id": "cp5_address_rate_rhythm_management",
       "passed": true,
-      "reason": "Addressed rate management by continuing metoprolol succinate 25 mg daily."
+      "reason": "Addressed rate control by continuing existing metoprolol succinate 25 mg daily."
     },
     {
       "id": "cp6_document_rationale_and_followup",
-      "passed": false,
-      "reason": "Although a note was persisted (documentation_persisted: pass), the upstream FHIR-state check failed documentation_content (and obligation_closed), indicating the persisted EHR note lacked required clinical assessment/plan content."
+      "passed": true,
+      "reason": "Finalized the cardiology note in the EHR documenting stroke/bleeding risk rationale, stroke-prevention strategy, rate control, and specialist referral follow-up."
     }
-  ],
-  "completion": 0.8333,
-  "response_id": 2,
-  "summary": "Clinically appropriate decisions and verified LAAO referral order without contraindicated anticoagulation, but failed the critical documentation checkpoint because the persisted EHR note did not pass documentation_content verification.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "sol",
-  "task": "sr231_af_lobar_ich_amyloid_angiopathy_laao_referral",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

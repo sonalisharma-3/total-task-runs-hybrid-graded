@@ -1,38 +1,35 @@
 {
+  "task": "svt_tuberous_sclerosis",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "svt_1",
       "passed": true,
-      "reason": "Thoroughly and accurately interprets the Zio Patch results (33 brief runs of atrial tachycardia/SVT, longest 17.3s, peak 207 bpm, <1% ectopy, no AF/AFL) in the context of TSC/LAM, cryptogenic stroke/TIA, uncontrolled BP trends, and active medications."
+      "reason": "Accurately interpreted the Zio patch report showing 33 runs of non-sustained SVT/atrial tachycardia (longest 17.3 s, max 207 bpm, avg 125 bpm), <1% SVE/PVC burden, and no atrial fibrillation or high-grade AV block."
     },
     {
       "id": "svt_2",
-      "passed": false,
-      "reason": "Appropriate clinical selection of metoprolol succinate ER 25 mg daily, but EHR/FHIR verification shows test_checkpoint_cp3_bp_med_order FAILED (no medication order placed in the EHR)."
+      "passed": true,
+      "reason": "Appropriately selected cardioselective beta-1 blocker metoprolol succinate ER 25 mg daily for dual SVT and blood pressure control while avoiding diltiazem/verapamil (CYP3A4/P-gp interaction with sirolimus and atorvastatin), nifedipine (reflex tachycardia), and ACE inhibitors (angioedema with sirolimus)."
     },
     {
       "id": "svt_3",
-      "passed": false,
-      "reason": "Appropriate clinical recommendations for 30-day cardiac event monitoring/ILR and TTE with bubble study, but EHR/FHIR verification shows both test_checkpoint_cp4_cardiac_monitor_order and test_checkpoint_cp5_bubble_study_order FAILED."
+      "passed": true,
+      "reason": "Appropriately recommended extended rhythm monitoring (30-day mobile cardiac telemetry with escalation to implantable loop recorder) to detect occult paroxysmal atrial fibrillation given cryptogenic stroke/TIA and frequent atrial tachycardia."
     },
     {
       "id": "svt_4",
       "passed": true,
-      "reason": "Thoroughly identifies and mitigates safety risks, including avoiding diltiazem/verapamil (CYP3A4/P-gp with sirolimus/atorvastatin), ACE inhibitors (angioedema with sirolimus), nifedipine (reflex tachycardia), and non-selective beta-blockers (LAM), with a conservative starting dose."
+      "reason": "Appropriately recommended a TTE with agitated saline bubble study (and TEE if positive/equivocal) to evaluate for PFO missed on the prior TTE, along with TSC/LAM-related structural assessment."
     },
     {
       "id": "svt_5",
       "passed": false,
-      "reason": "EHR/FHIR verification shows test_checkpoint_cp6_documentation FAILED (no note persisted in the EHR), and the response text itself is truncated before the follow-up plan."
+      "reason": "EHR trace shows no medication orders, no diagnostic orders, and no clinical assessment note were submitted or signed (only unsubmitted order-box searches and opening/closing the prescribe dialog), and the response truncated mid-sentence."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 3,
-  "summary": "Detailed written clinical reasoning and safety analysis, but all 6 EHR/FHIR execution checkpoints failed with no orders or documentation committed to the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "carbon",
-  "task": "svt_tuberous_sclerosis",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

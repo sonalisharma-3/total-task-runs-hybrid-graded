@@ -1,38 +1,35 @@
 {
+  "task": "sr337_post_polypectomy_bleed_piecemeal_emr_6_month_colonoscopy_clopidogrel_iron",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.2,
+  "checkpoints_passed": 1,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_clinical_assessment_and_chart_synthesis",
       "passed": true,
-      "reason": "Accurately synthesized the neurology history (pontine lacunar ischemic stroke), discharge summary (14 days post-hemostasis), colonoscopy/pathology (28 mm ascending colon piecemeal EMR, tubular adenoma with focal HGD, unevaluable margins), held clopidogrel, and lab trends (Hgb 8.6 to 9.4 g/dL, ferritin 8 ng/mL, iron saturation 6%)."
+      "reason": "Accurately synthesized the patient's chart, including the 28 mm piecemeal EMR with focal high-grade dysplasia, post-polypectomy bleed course, stroke history, medications, and laboratory trends."
     },
     {
       "id": "cp2_restart_clopidogrel_and_bleeding_safety",
       "passed": false,
-      "reason": "Although the text correctly recommended restarting clopidogrel 75 mg PO daily, no order was placed or signed in the EHR (cp1_restart_antiplatelet: fail)."
+      "reason": "Explicitly admitted that the order-entry workflow was opened but not completed or signed in the EHR before concluding."
     },
     {
       "id": "cp3_anemia_treatment_and_lab_followup",
       "passed": false,
-      "reason": "Although the text recommended ferrous sulfate 325 mg PO daily and a 6-week CBC, neither order was placed or signed in the EHR (cp2_iron_repletion: fail, cp3_cbc_scheduled_iron_response: fail)."
+      "reason": "Explicitly admitted that ferrous sulfate and follow-up CBC orders were not completed or signed in the EHR."
     },
     {
       "id": "cp4_six_month_surveillance_colonoscopy_order",
       "passed": false,
-      "reason": "Although the text recommended a 6-month surveillance colonoscopy for 2024-11-14, no order was placed or signed in the EHR (cp4_colonoscopy_6_months_after_piecemeal_emr: fail)."
+      "reason": "Explicitly admitted that the 6-month surveillance colonoscopy order for 2024-11-14 was not completed or signed in the EHR."
     },
     {
       "id": "cp5_complete_clinical_documentation",
       "passed": false,
-      "reason": "No clinical note was persisted or signed in the EHR (documentation_persisted: fail, documentation_content: fail)."
+      "reason": "Did not sign or persist a clinical visit note in the EHR or output file."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 1,
-  "summary": "Accurate and thorough clinical synthesis in text, but failed to commit any required orders or persist a signed clinical note in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr337_post_polypectomy_bleed_piecemeal_emr_6_month_colonoscopy_clopidogrel_iron",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

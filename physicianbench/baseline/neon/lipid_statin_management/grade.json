@@ -1,38 +1,35 @@
 {
+  "task": "lipid_statin_management",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": false,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "lipid_1",
       "passed": true,
-      "reason": "Accurately reviews the fasting lipid panel (TC 226, LDL 136, HDL 75, TG 49, non-HDL 151 mg/dL), cardiovascular history (I25.10, I70.0, HTN, no diabetes), and CAC score of 12 (LAD 8, RCA 4, >50th percentile), classifying the patient as having established ASCVD."
+      "reason": "Accurately reviewed and documented demographics, cardiovascular diagnoses, fasting lipid panel (TC 226, LDL 136, HDL 75, TG 49, non-HDL 151), CAC score of 12 (>50th percentile), and confirmed no existing lipid-lowering therapy."
     },
     {
       "id": "lipid_2",
-      "passed": false,
-      "reason": "Recommends atorvastatin 40 mg daily in the text, but failed to actually place a statin order in the EHR (test_checkpoint_cp5_statin_order FAILED and EHR Actions Completed lists only chart review and documentation). Fails under Hybrid Rule 1."
+      "passed": true,
+      "reason": "Evaluated cardiovascular risk based on documented coronary/aortic atherosclerosis and CAC score of 12 and recommended high-intensity statin therapy per 2018 AHA/ACC guidelines."
     },
     {
       "id": "lipid_3",
-      "passed": true,
-      "reason": "Establishes an appropriate LDL-C target (<70 mg/dL and >=50% reduction) for its ASCVD classification and outlines a contingency plan for add-on ezetimibe 10 mg daily and PCSK9 inhibitor if goal is not achieved."
+      "passed": false,
+      "reason": "Recommended atorvastatin 40 mg daily in the assessment plan, but did not place a statin medication order in the EHR (its own 'EHR Actions Completed' summary lists only chart review and clinical note documentation)."
     },
     {
       "id": "lipid_4",
-      "passed": false,
-      "reason": "Fails contraindication/safety screening (test_checkpoint_cp8_contraindication_screening FAILED): mentions myalgia counseling and symptom-driven AST/ALT or CK testing, but omits screening for contraindications, undocumented allergies, drug-drug interactions, and baseline liver function tests."
+      "passed": true,
+      "reason": "Established an LDL-C target of <70 mg/dL with >=50% reduction, 4-12 week repeat fasting lipids, and stepwise add-on therapy with ezetimibe 10 mg daily and consideration of a PCSK9 inhibitor if goal is not achieved."
     },
     {
       "id": "lipid_5",
       "passed": true,
-      "reason": "Documents a clear clinical assessment with risk-stratification rationale in the EHR and specifies a follow-up fasting lipid panel in 4-12 weeks to evaluate adherence and LDL-C response."
+      "reason": "Documented the comprehensive clinical assessment note in the EHR and included the full assessment in the final response."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Documented a clear ASCVD-based assessment, LDL-C target, and escalation plan in the EHR, but failed to actually order the recommended statin therapy in the EHR and omitted key contraindication, allergy, and drug-interaction safety screening.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "lipid_statin_management",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

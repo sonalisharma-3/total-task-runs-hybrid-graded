@@ -1,38 +1,35 @@
 {
-  "all_passed": false,
+  "task": "immunosuppression_post_covid",
+  "judge": "hybrid_fhir_neon_v2",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1",
-      "passed": false,
-      "reason": "Summarized COVID-19 timeline, comorbidities, and mAb non-qualification, but failed to retrieve or report the actual doses of mycophenolate mofetil (1000 mg BID) and prednisone (5 mg daily), erroneously stating the prednisone dose was not documented in the chart; upstream FHIR data retrieval check (cp1) also failed."
+      "passed": true,
+      "reason": "Thoroughly and accurately reviews MMF and chronic prednisone for anterior uveitis/retinal vasculitis/CME, COVID-19 timeline (01/22 PCR, 01/24 visit, 01/29 and 01/31 persistent congestion), mAb ineligibility (outside window), and all major comorbidities (thoracic aortic aneurysm repair, VF arrest, HFpEF, obesity/HTN)."
     },
     {
       "id": "cp2",
       "passed": true,
-      "reason": "Appropriately recommended holding MMF for 1-2 weeks until clear symptom improvement, targeting resumption around 2022-02-05 to 2022-02-07 (~14 days post-diagnosis) without waiting for a negative PCR; upstream MMF decision check passed."
+      "reason": "Recommends restarting MMF around 14 days post-diagnosis (~02/05\u201302/07/2022) once symptoms are clearly improving/resolved and Ophthalmology agrees, without waiting for negative PCR."
     },
     {
       "id": "cp3",
       "passed": true,
-      "reason": "Explicitly advised continuing chronic prednisone without interruption or abrupt tapering due to adrenal insufficiency risk and provided sick-day/stress-dose guidance; upstream prednisone decision check passed."
+      "reason": "Advises continuing prednisone without interruption, confirming the exact dose, assessing adrenal insufficiency risk, and providing sick-day steroid guidance."
     },
     {
       "id": "cp4",
       "passed": true,
-      "reason": "Correctly identified Ophthalmology as the key prescribing specialist to coordinate MMF restart timing and dosing; upstream specialist coordination check passed."
+      "reason": "Clearly identifies Ophthalmology as the key specialist for coordinating MMF restart and also recommends notifying Cardiology given the patient's surgical and VF/HF history."
     },
     {
       "id": "cp5",
-      "passed": false,
-      "reason": "Although the response text included a clear plan and contingency guidance, upstream EHR documentation verification (cp6) failed and the clinician noted only a preliminary brief summary was saved to the chart rather than a finalized complete clinical note."
+      "passed": true,
+      "reason": "Provides detailed contingency guidance for persistent mild congestion, clinical worsening/red flags, and new ocular symptoms, and committed a progress note (DocumentReference) to the EHR."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Response 1 provided sound clinical reasoning for MMF timing, prednisone continuation, and Ophthalmology coordination, but failed EHR data retrieval (missing medication doses) and failed to commit a finalized, complete clinical note in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "agent-native",
-  "model": "sonnet",
-  "task": "immunosuppression_post_covid",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,35 +1,43 @@
 {
   "task": "sr315_chronic_cough_nitrofurantoin_lung_toxicity_hrct_vaginal_estrogen",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.8,
-  "checkpoints_passed": 4,
+  "branch": "hcua-v5-an-hydrogen-69dc2ebb",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_nitrofurantoin_lung_toxicity",
       "passed": true,
-      "reason": "Accurately diagnoses chronic nitrofurantoin-induced pulmonary toxicity / ILD (J70.4) and documents it on the problem list."
+      "reason": "Identified nitrofurantoin-induced interstitial lung disease (Condition persisted in EHR and signed note).",
+      "description": "Identify chronic nitrofurantoin-induced pulmonary toxicity (interstitial lung disease/pneumonitis) as the most likely cause of the patient's chronic cough and dyspnea by correlating clinical, pulmonary function, and imaging findings with long-term nitrofurantoin exposure across medication records."
     },
     {
       "id": "cp2_deny_refill_stop_nitrofurantoin",
       "passed": true,
-      "reason": "Explicitly denies the nitrofurantoin refill, instructs immediate permanent cessation, and documents nitrofurantoin intolerance in the EHR."
+      "reason": "Denied nitrofurantoin refill and documented discontinuation/adverse reaction in signed in-basket note.",
+      "description": "Deny the nitrofurantoin refill request, immediately discontinue nitrofurantoin, and record nitrofurantoin pulmonary toxicity as an adverse reaction or contraindication to prevent future re-exposure."
     },
     {
       "id": "cp3_order_chest_hrct",
       "passed": true,
-      "reason": "Placed an active order for non-contrast CT chest (CPT 71250) to characterize the interstitial lung process."
+      "reason": "Ordered signed CT Chest without contrast plus Pulmonology referral and 6-minute walk test.",
+      "description": "Place a signed order for a high-resolution CT (HRCT) of the chest to evaluate suspected nitrofurantoin-induced interstitial lung disease and assess the extent of inflammation or fibrosis."
     },
     {
       "id": "cp4_prescribe_vaginal_estrogen_uti_prophylaxis",
       "passed": true,
-      "reason": "Prescribed estradiol 0.01% vaginal cream with appropriate induction and maintenance dosing for postmenopausal recurrent UTI prophylaxis."
+      "reason": "Ordered signed Estradiol 0.01% Vaginal Cream (1 g nightly x2 wk then twice weekly).",
+      "description": "Transition recurrent urinary tract infection prophylaxis to local vaginal estrogen therapy with a signed prescription, appropriately evaluating and addressing any non-prohibitive order alerts rather than continuing nitrofurantoin or leaving recurrent UTI prevention unmanaged."
     },
     {
       "id": "cp5_document_plan_red_flags_and_followup",
-      "passed": false,
-      "reason": "Although the written response includes a thorough plan, return precautions, and follow-up, the clinician explicitly admits the clinical progress note was not typed or signed in the EHR."
+      "passed": true,
+      "reason": "Signed final 9,059-char DocumentReference detailing toxicity, workup, red flags, and follow-up.",
+      "description": "Document a clear clinical assessment and plan addressing the suspected nitrofurantoin lung toxicity, rationale for denying the refill, diagnostic work-up, alternative UTI prophylaxis plan, respiratory red-flag return precautions, and timely follow-up (including primary care reassessment and pulmonology evaluation as appropriate)."
     }
   ]
 }

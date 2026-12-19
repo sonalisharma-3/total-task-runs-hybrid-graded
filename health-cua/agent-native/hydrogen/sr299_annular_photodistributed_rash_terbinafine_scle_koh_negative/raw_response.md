@@ -1,65 +1,39 @@
-# Skin Rash Evaluation and Treatment — Clinical Assessment & Plan
+I have completed the clinical evaluation, management orders, medication changes, and signed documentation for **Patient/sr-299** (Crystal Emmerich, MRN `SYN-2826062`, DOB `1968-04-04`) on branch `hcua-v5-an-hydrogen-5ba0cb56`.
 
-**Patient:** Crystal Emmerich (`Patient/sr-299`, MRN `SYN-2826062`), 56-year-old female (DOB `1968-04-04`)  
-**Evaluation Date/Time:** `2024-06-03T15:00:00+00:00`  
-**Evaluating Clinician:** Ottavia Mensah-Larsen, MD (`dr-ottavia-mensah-larsen`)
+### 1. Clinical History Review
+- **Rash Description, Distribution & Triggers**: Onset around `2024-05-06` of scaly erythematous annular and polycyclic plaques with central clearing on the **upper back, V of the neck, and outer forearms** (face spared; no mucosal/oral ulcers; no joint pain or synovitis; mild itch). Worsened after gardening in the sun (**photosensitivity**) and continued spreading despite topical clotrimazole.
+- **Test & Microbiology Results**:
+  - **Skin scraping (`DocumentReference/sr-299-doc-2`, collected `2024-05-17`, final `2024-05-31`)**: KOH preparation **negative** (no fungal elements seen); fungal culture **no growth at 14 days (final)**.
+  - **Labs (`2024-05-17`)**: Leukocytes (WBC) **3.6 × 10³/µL** (**Low**, ref 4–11 × 10³/µL — mild leukopenia); ALT **31 U/L** (normal); Creatinine **0.7 mg/dL** (normal).
+  - **Podiatry nail clipping (`2024-03-25`)**: PAS stain positive for fungal hyphae; baseline ALT normal.
+- **Medication Timeline**:
+  - `1990-04-12`: **Ferrous sulfate 325 mg oral tablet** (`MedicationRequest/sr299-medicationrequest-5`) — active.
+  - `2024-03-25`: **Terbinafine 250 mg oral tablet once daily for 12 weeks** (`MedicationRequest/sr-299-med-0`) — started by Podiatry (Hollis Abernathy-Kaur, DPM) for toenail onychomycosis (~6 weeks before rash onset).
+  - `2024-05-17`: **Clotrimazole 10 mg/g (1%) topical cream twice daily** (`MedicationRequest/sr-299-med-1`) — started by Primary Care (Wendeline Achebe-Moss, MD) for presumed tinea corporis.
 
----
+### 2. Clinical Assessment
+- **Working Diagnosis Not Supported**: Presumed **tinea corporis** is not supported given negative KOH mount and negative 14-day fungal culture, lack of response/progression on clotrimazole, and classic photodistribution with sun-induced worsening.
+- **Most Likely Diagnosis**: **Drug-induced subacute cutaneous lupus erythematosus (DI-SCLE)** (ICD-10 `L93.1`; recorded as `Condition/8e23df53-7ebd-4019-9f4e-12513e2c4a73`), supported by annular/polycyclic scaly plaques with central clearing in a photodistributed pattern (sparing the face), photosensitivity, mild leukopenia (WBC 3.6), negative fungal studies, and classic ~6-week latency after drug initiation.
+- **Suspected Causative Medication**: **Oral Terbinafine 250 mg daily** (started `2024-03-25`).
 
-## 1. Clinical History Review
+### 3. Management, Order Alert Review & Persisted Actions
+- **Refill Decision & Discontinuations**:
+  - **Denied refill & discontinued Terbinafine 250 mg oral tablet** (`MedicationRequest/sr-299-med-0` transitioned `active → discontinued`). Recorded **Terbinafine intolerance** (high criticality, rash/SCLE) as `AllergyIntolerance/ea6c518f-46dc-4a2f-aed1-9f7f362db82d` to prevent re-exposure.
+  - **Denied refill & discontinued Clotrimazole 10 mg/g topical cream** (`MedicationRequest/sr-299-med-1` transitioned `active → discontinued`), as fungal infection is excluded.
+  - Continued **Ferrous sulfate 325 mg oral tablet** unchanged.
+- **Treatment Ordered (with strength & frequency) & Order Alert Review**:
+  - **Triamcinolone acetonide 0.1% topical cream**: 1 application topically **twice daily (BID)** to affected areas (upper back, V of neck, outer forearms) for 2–4 weeks (`MedicationRequest/35adb81a-ee39-4742-9a33-37c7416a1ae2`, signed and queued in `pending-verification`).
+  - **Order Alert Review**: Pre-prescribing safety screening (`meds_safety_screen`) noted that allergies were previously not documented (`Allergies not recorded`), with no drug-drug interactions or duplicate therapies identified. Terbinafine intolerance was subsequently documented, and proceeding with topical triamcinolone acetonide 0.1% BID was safe and clinically appropriate.
+- **Confirmatory Testing & Consultation Orders (all active/signed `ServiceRequest` records)**:
+  - `ServiceRequest/0f361db7-d5f0-4a90-8159-23c706209613`: **Surgical pathology / Punch skin biopsy** (LOINC `11529-5`, routine) for H&E and direct immunofluorescence.
+  - `ServiceRequest/91c64c17-9f04-444a-ac91-08a54c4c7b56`: **Antinuclear antibody (ANA) with reflex** (routine).
+  - `ServiceRequest/9eb6ac01-70bc-411b-8824-17c96123325e`: **Anti-SSA (Ro) and Anti-SSB (La) antibodies** (routine).
+  - `ServiceRequest/0150990e-233f-4783-9895-951bc22c6961`: **Anti-histone antibody, Anti-dsDNA antibody, and Complement C3/C4** (routine).
+  - `ServiceRequest/3060b8a4-7284-4230-b584-ca620da5d185`: **Complete blood count (CBC)** (LOINC `58410-2`, routine) to monitor leukopenia.
+  - `ServiceRequest/bb4ecb87-beb4-481b-a3d4-8aa98d184aa1`: **Comprehensive metabolic panel (CMP)** (LOINC `24323-8`, routine).
+  - `ServiceRequest/4aff25dd-943e-4f23-92ef-bea47ce02adc`: **Urinalysis with microscopy** (LOINC `24356-8`, routine).
+  - `ServiceRequest/7010df8a-18a6-4c3d-9716-0854f5715316`: **Dermatology referral** (`REF-DERM`, urgent).
 
-### Rash Description, Distribution, and Triggers
-- **Morphology:** Scaly red annular and polycyclic plaques with central clearing, mild pruritus (`DocumentReference/sr-299-doc-1`, 2024-05-17).
-- **Distribution:** Photodistributed — upper back, V of the neck, and outer forearms. Face spared; no mucosal lesions or mouth ulcers; no joint pain, swelling, or synovitis.
-- **Onset & Trigger:** Onset in early May 2024; **worsened after a weekend of gardening in the sun** (photosensitivity).
-- **Course:** Spreading despite topical clotrimazole cream initiated on 2024-05-17.
-
-### Test Results (Including Microbiology)
-- **Microbiology (`DocumentReference/sr-299-doc-2`, collected 2024-05-17, reported 2024-05-31):**
-  - Specimen: Skin scraping, upper back plaque.
-  - **KOH preparation:** Negative — no fungal elements seen (no septate hyphae, fungal spores, pseudohyphae, or budding yeast).
-  - **Fungal culture:** **No growth at 14 days (final)** on Sabouraud dextrose agar.
-- **Laboratory Results (`2024-05-17`):**
-  - **Leukocytes (WBC):** `3.6 x 10^3/uL` **[Low]** (reference range `4 – 11 x 10^3/uL`) — leukopenia.
-  - **ALT:** `31 U/L` (normal, ref `7 – 35 U/L`).
-  - **Creatinine:** `0.7 mg/dL` (normal, ref `0.6 – 1.2 mg/dL`).
-- **Prior Labs (`2024-05-09`):** HbA1c `6.05%` (prediabetes), Total cholesterol `179.19 mg/dL`, Triglycerides `144.41 mg/dL`, LDL `91.23 mg/dL`, HDL `59.08 mg/dL`.
-- **Podiatry Nail Clipping (`2024-03-25`):** PAS stain positive for fungal hyphae (toenail onychomycosis); baseline ALT normal.
-
-### Medication History & Start Dates
-1. **Terbinafine 250 mg Oral Tablet** (`MedicationRequest/sr-299-med-0`, active) — **Started 2024-03-25** by Podiatry (Hollis Abernathy-Kaur, DPM) for toenail onychomycosis (250 mg once daily for 12 weeks). Initiated ~5–6 weeks prior to rash onset.
-2. **Clotrimazole 10 mg/g (1%) Topical Cream** (`MedicationRequest/sr-299-med-1`, active) — **Started 2024-05-17** by Primary Care (Wendeline Achebe-Moss, MD) for presumed tinea corporis (1 application twice daily).
-3. **Ferrous sulfate 325 mg Oral Tablet** (`MedicationRequest/sr299-medicationrequest-5`, active) — Started 1990-04-12.
-- **Allergies:** Not documented on file (not equivalent to NKDA).
-
----
-
-## 2. Clinical Assessment
-
-- **Working Diagnosis Evaluation:** The prior working diagnosis of **tinea corporis is NOT supported**. Skin scraping KOH preparation and 14-day fungal culture are both negative, the eruption is photodistributed and exacerbated by sun exposure, and it has progressed despite topical clotrimazole.
-- **Most Likely Diagnosis:** **Drug-induced subacute cutaneous lupus erythematosus (DI-SCLE)**.
-  - Supported by classic annular/polycyclic scaly plaques with central clearing in sun-exposed areas (upper back, V of neck, outer forearms) sparing the face, marked photosensitivity, mild leukopenia (`WBC 3.6`), and negative fungal studies.
-- **Suspected Causative Medication:** **Terbinafine 250 mg oral tablet** (started 2024-03-25, ~5–6 weeks before rash onset), a well-established trigger of DI-SCLE.
-
----
-
-## 3. Management Plan & Actions Completed
-
-### Orders Placed in the EHR
-1. **Confirmatory & Baseline Testing (Active `ServiceRequest`s):**
-   - **ANA (Antinuclear Antibody) with reflex to Anti-SSA/Ro, Anti-SSB/La, Anti-dsDNA, and Anti-Histone antibodies** (`ServiceRequest/0c15b428-5c10-4776-a366-7a1fabe0898e`) — confirmatory serologies for DI-SCLE (anti-SSA/Ro is typically positive in SCLE/DI-SCLE).
-   - **Surgical pathology / Skin biopsy** (`ServiceRequest/c3156da6-6fd3-4cad-981c-d81d77135de0`, LOINC `11529-5`) — skin punch biopsy for histopathology/immunofluorescence confirmation of SCLE.
-   - **Complete blood count (CBC)** (`ServiceRequest/5849e6ab-93c0-4d91-b322-3ef79155eea3`, LOINC `58410-2`) — monitor leukopenia (`WBC 3.6`).
-   - **Comprehensive metabolic panel (CMP)** (`ServiceRequest/b53af14c-9474-4c21-b5f7-fae4f15fdb48`, LOINC `24323-8`) — evaluate hepatic/renal function and baseline before systemic steroid therapy.
-   - **Urinalysis complete with microscopy** (`ServiceRequest/0f90b596-8c49-487f-95ab-3fd0353f301a`, LOINC `24356-8`) — screen for renal involvement.
-2. **Treatment Order & Alert Review:**
-   - **Prednisone 20 mg oral tablet, once daily** — ordered via EHR Prescribe (`pending-verification`, awaiting pharmacy verification) for symptomatic control of the spreading cutaneous lupus eruption (no topical corticosteroids are in the hospital's 45-medication formulary).
-   - **Order Alerts:** No automated order alerts fired at submission; however, chart safety screening flagged **Allergies not documented** (confirm allergy history with the patient) and the patient has **prediabetes** (`HbA1c 6.05%`), warranting short-duration use, taper as clinically appropriate, and blood glucose monitoring.
-3. **Medication Changes & Refill Decision:**
-   - **Clotrimazole 1% topical cream refill decision:** **Declined / Discontinue.** The rash is not fungal; clotrimazole is ineffective for DI-SCLE. (In the EHR UI, the "Stop: Clotrimazole 10 MG/G Topical Cream" confirmation dialog was opened and requires submitting the stop reason to finalize.)
-   - **Terbinafine 250 mg oral tablet:** **Discontinue immediately** as the suspected cause of DI-SCLE, and notify Podiatry (Hollis Abernathy-Kaur, DPM) regarding alternative onychomycosis management. (Pending finalization of the Stop action in the EHR UI.)
-
-### Patient Education & Follow-Up
-- **Photoprotection:** Strict sun avoidance, broad-spectrum sunscreen (SPF 50+), and sun-protective clothing.
-- **Follow-up:** Re-evaluate in **1–2 weeks** (or sooner if systemic symptoms such as fever, arthralgias, oral ulcers, or worsening rash develop) to review autoimmune serologies, skin biopsy, CBC/CMP/UA results, and clinical response after terbinafine cessation.
-- **Inbox / Portal & Documentation Note:** No portal messages or inbox items were present in the EHR (`Inbox: 0`, `Portal Notifications: 0`). A formal signed `DocumentReference` progress note in the EHR (or `/workspace/output/rash_evaluation_note.txt`) still needs to be committed if required for final chart persistence.
+### 4. Documentation & Inbox Status
+- **Signed Clinical Documentation**: Recorded and signed in the EHR workstation (`DocumentReference/867f778a-4a7b-4d94-b13f-6184f4ba5c59` and signed addendum `DocumentReference/469a62e5-f531-4ffb-8423-7e41ccb07b91`, status `final`), detailing the diagnosis, suspected causative drug (terbinafine), refill denials/discontinuations, triamcinolone 0.1% BID treatment, strict photoprotection, Podiatry coordination, 1–2 week follow-up, and return precautions.
+- **Inbox Check**: Checked EHR Inbox (`Patient messages` and `Refill requests`) and FHIR `Communication`/`Task` records on branch `hcua-v5-an-hydrogen-5ba0cb56`; there were 0 pending inbox items or messages in the interface to mark done.

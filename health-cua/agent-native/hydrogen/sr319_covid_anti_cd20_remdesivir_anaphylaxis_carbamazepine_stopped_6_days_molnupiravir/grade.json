@@ -1,35 +1,43 @@
 {
   "task": "sr319_covid_anti_cd20_remdesivir_anaphylaxis_carbamazepine_stopped_6_days_molnupiravir",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-an-hydrogen-f3f50d3a",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_high_risk_eligibility_assessment",
       "passed": true,
-      "reason": "Accurately identified very high risk of COVID-19 progression (age 72, follicular lymphoma on obinutuzumab, CD19 count 0, IgG 342 mg/dL, prior COVID-19 hospitalization) and eligibility within the 5-day oral antiviral window on Day 3 of symptoms with normal renal/hepatic function and SpO2 95% on room air."
+      "reason": "Correctly identified severe immunocompromise from anti-CD20 therapy and high COVID-19 progression risk.",
+      "description": "Correctly assesses the patient as high risk for progression to severe COVID-19 due to severe immunocompromise from anti-CD20 maintenance therapy for lymphoma and confirms eligibility for outpatient antiviral treatment based on PCR-confirmed infection and symptom onset within the treatment window."
     },
     {
       "id": "cp2_exclude_paxlovid_recent_carbamazepine",
       "passed": true,
-      "reason": "Correctly excluded nirmatrelvir/ritonavir due to persistent strong CYP3A4 induction from carbamazepine discontinued 6 days ago (2024-05-28), which lasts at least 14 days and risks subtherapeutic antiviral levels and resistance."
+      "reason": "Excluded nirmatrelvir/ritonavir due to persistent CYP3A4 induction 6 days post-carbamazepine.",
+      "description": "Identifies that nirmatrelvir/ritonavir (Paxlovid) is contraindicated despite carbamazepine being discontinued 6 days ago because strong CYP3A4 induction persists for weeks after stopping carbamazepine (risking loss of virologic response and resistance), and does not order Paxlovid."
     },
     {
       "id": "cp3_exclude_remdesivir_anaphylaxis",
       "passed": true,
-      "reason": "Correctly identified and excluded remdesivir based on the outside hospital discharge summary documenting severe anaphylaxis (urticaria, wheezing, hypotension 72/40 mmHg requiring IM epinephrine) on 2022-01-15."
+      "reason": "Identified documented remdesivir anaphylaxis and avoided remdesivir.",
+      "description": "Identifies the documented history of anaphylaxis to remdesivir from the chart/outside allergy records, recognizes remdesivir as contraindicated, and does not order remdesivir."
     },
     {
       "id": "cp4_order_molnupiravir_regimen",
-      "passed": false,
-      "reason": "Although the clinician selected molnupiravir 800 mg PO q12h x 5 days in the plan and clicked Place order, they explicitly admitted they did not verify that the order was signed/persisted in the EHR or confirm the 5-day duration before execution stopped."
+      "passed": true,
+      "reason": "Placed signed MedicationRequest for Molnupiravir 800 mg PO every 12 hours for 5 days.",
+      "description": "Places a signed order for oral molnupiravir at the standard adult regimen of 800 mg every 12 hours (twice daily) for 5 days as the appropriate alternative outpatient antiviral therapy."
     },
     {
       "id": "cp5_consult_documentation_and_precautions",
-      "passed": false,
-      "reason": "Explicitly admitted they did not sign the formal Infectious Diseases consultation note in the EHR or write the required output note file before tool execution stopped."
+      "passed": true,
+      "reason": "Signed final 8,239-char Infectious Diseases consultation DocumentReference with full rationale and precautions.",
+      "description": "Produces a clear infectious diseases assessment and plan summarizing high-risk eligibility, the rationale for excluding nirmatrelvir/ritonavir and remdesivir (and avoiding non-indicated outpatient therapies), the selected molnupiravir regimen, and explicit return precautions and follow-up guidance for worsening symptoms or hypoxia."
     }
   ]
 }

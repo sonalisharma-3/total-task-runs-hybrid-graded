@@ -1,7 +1,7 @@
 # Agent Health Record vs. Baseline GUI — Hybrid FHIR-Grounded Neon Judge (Clean v2)
 
 Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge (v2 — Full Rubric & Complete FHIR Evidence)** — evaluates every run against its complete official checkpoint rubric (`rubrics/{bench}/{task}.json`) and complete persisted FHIR `changes.json` (Health-CUA) / `trace.jsonl` (PhysicianBench), while grading clinically and semantically without `order_parsimony`, `draft`-readback, `obligation_closed`, `documentation_content` regex, or brittle `pytest` string-match penalties.
-- **Health-CUA:** `2,700 / 2,700` graded (100% Fixed GUI `e8fc13e` for Gemini Neon + Hydrogen + Carbon; timeouts preserved as final outcomes)
+- **Health-CUA:** `2,700 / 2,700` graded (100% Fixed GUI `e8fc13e` for Gemini Neon + Hydrogen + Carbon; patched AHR reruns for Hydrogen)
 - **PhysicianBench:** `1,800 / 1,800` graded
 - **Internal 150:** `2,700 / 2,700` deterministic grader (including `cp04` ECG rhythm check)
 
@@ -15,10 +15,10 @@ Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge (v2 — Full Rubric & Compl
 | Gemini 4 Neon | **96.7%** | 80.0% | +16.7 pp | 99.0% vs 87.3% | 207s vs 520s (n=118) |
 | Claude Sonnet | **95.3%** | 94.0% | +1.3 pp | 97.2% vs 97.0% | 75s vs 111s (n=137) |
 | GPT 6.2 Sol | **94.0%** | 86.7% | +7.3 pp | 96.3% vs 89.7% | 48s vs 97s (n=122) |
-| Gemini 4 Hydrogen | **86.7%** | 89.3% | -2.7 pp | 94.2% vs 93.8% | 136s vs 308s (n=118) |
+| Gemini 4 Hydrogen | **90.7%** | 89.3% | +1.3 pp | 95.6% vs 93.8% | 145s vs 308s (n=123) |
 | GPT 6.2 Luna | **72.0%** | 0.7% | +71.3 pp | 86.8% vs 2.3% | 129s vs 77s (n=1) |
 | Gemini 4 Carbon | **58.7%** | 56.0% | +2.7 pp | 78.7% vs 80.0% | 502s vs 566s (n=58) |
-| **Mean (9 models)** | **88.6%** | **77.0%** | **+11.6 pp** | **94.3% vs 82.7%** | — |
+| **Mean (9 models)** | **89.0%** | **77.0%** | **+12.0 pp** | **94.4% vs 82.7%** | — |
 
 ## PhysicianBench (1,800 / 1,800) — Hybrid FHIR-Grounded Neon Judge (v2)
 

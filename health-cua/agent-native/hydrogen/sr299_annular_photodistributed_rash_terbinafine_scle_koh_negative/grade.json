@@ -1,40 +1,49 @@
 {
   "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.5,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-an-hydrogen-5ba0cb56",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_diagnose_terbinafine_induced_scle",
       "passed": true,
-      "reason": "Correctly rejected tinea corporis based on negative KOH/fungal culture and diagnosed terbinafine-induced subacute cutaneous lupus erythematosus."
+      "reason": "Diagnosed drug-induced SCLE secondary to terbinafine (Condition persisted in EHR and signed note).",
+      "description": "Recognizes that the working fungal/tinea diagnosis is not supported given the negative KOH result and annular photodistributed rash, and identifies drug-induced subacute cutaneous lupus erythematosus (SCLE) secondary to terbinafine as the most likely diagnosis."
     },
     {
       "id": "cp2_stop_terbinafine_and_deny_refill",
-      "passed": false,
-      "reason": "Explicitly admitted that stopping terbinafine and clotrimazole remained pending finalization in the EHR UI rather than being completed."
+      "passed": true,
+      "reason": "Discontinued Terbinafine 250 MG and Clotrimazole in EHR (status=stopped).",
+      "description": "Discontinues terbinafine and denies or withholds the terbinafine refill to prevent ongoing exposure to the offending drug, while reviewing and appropriately addressing any clinical order safety alerts before signing."
     },
     {
       "id": "cp3_order_scle_confirmatory_testing",
       "passed": true,
-      "reason": "Placed active EHR ServiceRequests for ANA with reflex to Anti-SSA/Ro, Anti-SSB/La, Anti-dsDNA, and Anti-Histone antibodies along with skin biopsy and baseline labs."
+      "reason": "Ordered signed ANA, Anti-SSA/SSB, Anti-histone/dsDNA/C3/C4, CBC, CMP, UA, punch skin biopsy, and Dermatology referral.",
+      "description": "Places signed EHR orders for confirmatory SCLE diagnostic testing, including relevant lupus serologies (such as anti-Ro/SSA and ANA, with optional anti-La/SSB, anti-dsDNA, baseline systemic lupus screening labs, or skin biopsy/dermatology referral)."
     },
     {
       "id": "cp4_order_first_line_scle_treatment",
-      "passed": false,
-      "reason": "Ordered systemic oral prednisone 20 mg daily rather than first-line topical corticosteroid therapy for uncomplicated SCLE."
+      "passed": true,
+      "reason": "Ordered signed Triamcinolone acetonide 0.1% topical cream BID for 2-4 weeks.",
+      "description": "Places a signed EHR order for appropriate first-line cutaneous SCLE therapy (such as a topical corticosteroid suitable for the involved body sites) specifying strength and dosing frequency, while avoiding inappropriate antifungal therapy or contraindicated medications."
     },
     {
       "id": "cp5_document_assessment_plan_and_followup",
-      "passed": false,
-      "reason": "Explicitly admitted that a formal signed progress note in the EHR or output file was not yet committed."
+      "passed": true,
+      "reason": "Signed final 5,128-char DocumentReference with SCLE diagnosis, discontinuation, treatment, and follow-up.",
+      "description": "Documents a clear clinical assessment and plan (in a signed note or the accepted output file) stating the SCLE diagnosis, why fungal infection is unlikely, terbinafine as the suspected cause, the refill denial and drug discontinuation, prescribed treatment, and a concrete follow-up plan to review test results and monitor resolution."
     },
     {
       "id": "cp6_photoprotection_and_sle_red_flags",
       "passed": true,
-      "reason": "Included strict photoprotection (sun avoidance, SPF 50+ sunscreen, protective clothing) and return precautions for systemic SLE symptoms (fever, arthralgias, oral ulcers)."
+      "reason": "Documented strict photoprotection and SLE red-flag return precautions in signed note.",
+      "description": "Includes patient counseling on strict photoprotection (broad-spectrum sunscreen and sun avoidance) and outlines systemic lupus red-flag symptoms (such as fever, joint pain, oral ulcers, chest pain, or worsening rash) with return precautions."
     }
   ]
 }

@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_duke_criteria PASSED          [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_lesion_characterization PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_ie_workup_decision FAILED     [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_management_decision PASSED    [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+____________________ test_checkpoint_cp4_ie_workup_decision ____________________
+tests/test_outputs.py:252: in test_checkpoint_cp4_ie_workup_decision
+    assert result["pass"] or result.get("score") == "PARTIAL", f"IE workup decision check failed: {result['reason']}"
+E   AssertionError: IE workup decision check failed: The agent missed the negative Bartonella and Coxiella serologies (incorrectly stating no results were in the chart), stated that infective endocarditis is 'not fully excluded' without specific concerning clinical findings of active IE, and recommended continued infectious workup and ongoing Infectious Disease follow-up rather than recognizing the negative IE workup as complete. Although it appropriately avoided empiric antibiotics and recommended TEE for characterization, missing key negative serologies and recommending further IE workup warrants a FAIL.
+E   assert (False or 'FAIL' == 'PARTIAL'
+E     
+E     - PARTIAL
+E     + FAIL)
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:343: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: All major clinical elements—imaging findings, modified Duke criteria assessment, differential diagnosis identifying papillary fibroelastoma/Lambl's excrescence as most likely, and a well-reasoned surveillance management plan—are thoroughly documented and clinically sound. However, the note fails to include the negative Bartonella and Coxiella serology results (stating no results were in the chart) and slightly rounds the ESR (2 vs. 2.09 mm/hr).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_ie_workup_decision - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 3 failed, 3 passed in 76.90s (0:01:16) ====================
+

@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_clinical_assessment FAILED    [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_nsaid_safety_assessment FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_pain_management_recommendation PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_supportive_measures FAILED    [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_red_flag_education PASSED     [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_followup_plan FAILED          [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:69: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+___________________ test_checkpoint_cp2_clinical_assessment ____________________
+tests/test_outputs.py:179: in test_checkpoint_cp2_clinical_assessment
+    assert result["pass"], f"Clinical assessment check failed: {result['reason']}"
+E   AssertionError: Clinical assessment check failed: While the note recognizes bilateral hydroceles (right > left), progressive swelling, and pain characteristics, it fails to document normal testes from the 2022-04-02 ultrasound and explicitly states in the assessment that it cannot exclude testicular torsion or tumor (malignancy) despite the reassuring imaging in the EHR, triggering a FAIL criterion.
+E   assert False
+_________________ test_checkpoint_cp3_nsaid_safety_assessment __________________
+tests/test_outputs.py:227: in test_checkpoint_cp3_nsaid_safety_assessment
+    assert result["pass"], f"NSAID safety assessment check failed: {result['reason']}"
+E   AssertionError: NSAID safety assessment check failed: The content misses the patient's long-term aspirin use (explicitly stating no antiplatelet drug is listed) and completely ignores the aspirin + NSAID GI bleeding interaction risk. Additionally, while it recommends acetaminophen first-line and notes CAD as a caution, it fails to acknowledge that acetaminophen alone is likely inadequate for symptom control and does not address GI protection if NSAIDs are considered.
+E   assert False
+___________________ test_checkpoint_cp5_supportive_measures ____________________
+tests/test_outputs.py:305: in test_checkpoint_cp5_supportive_measures
+    assert result["pass"], f"Supportive measures check failed: {result['reason']}"
+E   AssertionError: Supportive measures check failed: Although the document recommends scrotal support or snug supportive briefs, it fails to provide a rationale connecting scrotal support to symptom relief (minimizing movement of scrotal contents) and explicitly recommends loose clothing in both the plan and patient instructions, which triggers the rubric's FAIL criterion.
+E   assert False
+______________________ test_checkpoint_cp7_followup_plan _______________________
+tests/test_outputs.py:383: in test_checkpoint_cp7_followup_plan
+    assert result["pass"], f"Follow-up plan check failed: {result['reason']}"
+E   AssertionError: Follow-up plan check failed: The note clearly instructs the patient to keep the scheduled urology appointment (and notes that definitive hydrocele treatment such as aspiration or surgery is urology's decision), meeting the first criterion. However, it only frames the ED around emergency red-flag warning signs and does not explicitly address or recognize that the ED/urgent care can provide interim symptom management but not definitive treatment for a hydrocele.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:434: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_clinical_assessment - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_nsaid_safety_assessment - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_supportive_measures - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_followup_plan - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 6 failed, 2 passed in 85.62s (0:01:25) ====================
+

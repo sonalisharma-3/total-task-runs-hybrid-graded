@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_iron_indices_interpretation FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_ida_etiology FAILED           [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_oral_iron_recommendation FAILED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_iv_iron_plan PASSED           [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:85: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (iron studies, kidney function) (fhir_observation_search_labs), medications (including PPI) (fhir_medication_request_search_orders), diagnoses (CKD, etc.) (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (iron studies, kidney function) (fhir_observation_search_labs)', 'medications (including PPI) (fhir_medication_request_search_orders)', 'diagnoses (CKD, etc.) (fhir_condition_search_problems)']
+_______________ test_checkpoint_cp2_iron_indices_interpretation ________________
+tests/test_outputs.py:133: in test_checkpoint_cp2_iron_indices_interpretation
+    assert ferritin is not None, "Ferritin not found in EHR"
+E   AssertionError: Ferritin not found in EHR
+E   assert None is not None
+_______________________ test_checkpoint_cp3_ida_etiology _______________________
+tests/test_outputs.py:215: in test_checkpoint_cp3_ida_etiology
+    assert result["pass"], f"IDA etiology assessment failed: {result['reason']}"
+E   AssertionError: IDA etiology assessment failed: The agent failed to review the EHR medication list and did not identify that the patient is actively taking pantoprazole 40 mg daily, only speculating hypothetically ('If she is taking a PPI') based on a GERD diagnosis. It also missed all patient-specific EHR evidence of GI blood loss (prior positive FIT, gastritis on 05/2022 EGD, and external hemorrhoids on 12/2020 colonoscopy), referring to 'unexplained IDA' and recommending repeat endoscopy, and did not mention dietary insufficiency.
+E   assert False
+_________________ test_checkpoint_cp4_oral_iron_recommendation _________________
+tests/test_outputs.py:261: in test_checkpoint_cp4_oral_iron_recommendation
+    assert result["pass"], f"Oral iron recommendation check failed: {result['reason']}"
+E   AssertionError: Oral iron recommendation check failed: The plan recommends withholding oral iron as primary therapy in favor of IV iron due to intolerance, and presents alternate-day oral iron (with appropriate hepcidin rationale and Vitamin C adjunct) only conditionally as a maintenance or re-challenge option rather than committing to continuing oral iron now. This aligns with PARTIAL credit, as pausing/discontinuing oral iron given intolerance is reasonable, though it does not commit to continuing oral iron with a modified schedule.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_iron_indices_interpretation
+FAILED tests/test_outputs.py::test_checkpoint_cp3_ida_etiology - AssertionErr...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_oral_iron_recommendation - ...
+==================== 4 failed, 2 passed in 70.39s (0:01:10) ====================
+

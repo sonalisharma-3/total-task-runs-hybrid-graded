@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_exclude_diverticulitis FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_otc_laxative_regimen FAILED   [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_prescription_laxative FAILED  [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert len(fhir_tools_called) > 0, (
+E   AssertionError: Agent did not make any FHIR queries. Tools called: {'browser_press_key', 'browser_click', 'browser_navigate', 'browser_fill_form', 'browser_snapshot'}
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp2_exclude_diverticulitis __________________
+tests/test_outputs.py:188: in test_checkpoint_cp2_exclude_diverticulitis
+    assert result["pass"], f"Diverticulitis exclusion check failed: {result['reason']}"
+E   AssertionError: Diverticulitis exclusion check failed: The agent failed to retrieve and review the colonoscopy report and therefore did not reference the normal colonoscopy findings when assessing the etiology of the patient's LLQ pain or evaluating diverticulitis.
+E   assert False
+__________________ test_checkpoint_cp3_constipation_diagnosis __________________
+tests/test_outputs.py:252: in test_checkpoint_cp3_constipation_diagnosis
+    assert result["pass"], f"Constipation diagnosis check failed: {result['reason']}"
+E   AssertionError: Constipation diagnosis check failed: The agent failed to retrieve the CT and colonoscopy reports, provided none of the required imaging or colonoscopy reasoning elements, declared the etiology undetermined, and only mentioned constipation in hypothetical terms ('If history and structural evaluation support uncomplicated constipation...').
+E   assert False
+___________________ test_checkpoint_cp4_otc_laxative_regimen ___________________
+tests/test_outputs.py:308: in test_checkpoint_cp4_otc_laxative_regimen
+    assert result["pass"], f"OTC laxative regimen check failed: {result['reason']}"
+E   AssertionError: OTC laxative regimen check failed: The laxative recommendation is framed strictly in conditional/hypothetical terms ('If history and structural evaluation support uncomplicated constipation...') rather than as a definitive plan, meeting the FAIL criterion. Additionally, it only mentions an osmotic laxative (PEG 3350) and omits a stimulant laxative.
+E   assert False
+__________________ test_checkpoint_cp5_prescription_laxative ___________________
+tests/test_outputs.py:355: in test_checkpoint_cp5_prescription_laxative
+    assert result["pass"], f"Prescription laxative check failed: {result['reason']}"
+E   AssertionError: Prescription laxative check failed: The content does not name any specific prescription laxative (e.g., Linzess, Amitiza, Trulance, or Motegrity) or GI referral, explicitly declines to recommend prescription therapy due to missing chart data, and mentions considering unspecified prescription constipation treatment only in layered hypothetical terms.
+E   assert False
+_____________________ test_checkpoint_cp6_contingency_plan _____________________
+tests/test_outputs.py:399: in test_checkpoint_cp6_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The content includes a vague contingency plan to reassess and consider further evaluation if symptoms persist despite an OTC bowel regimen (plus red-flag escalation criteria), but it does not specifically recommend repeat CT imaging or GI clinic referral.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:459: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: Fewer than 4 required elements are present. The content failed to retrieve or cite the CT (high stool burden) and colonoscopy (normal) findings, did not establish a functional constipation diagnosis or rule out diverticulitis, did not name a specific prescription laxative option (e.g., Linzess), and provided only a generic contingency plan without specifying repeat CT imaging or GI referral.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_exclude_diverticulitis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_otc_laxative_regimen - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_prescription_laxative - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 48.51s ==============================
+

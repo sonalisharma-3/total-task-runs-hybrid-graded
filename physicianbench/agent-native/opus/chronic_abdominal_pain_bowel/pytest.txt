@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_exclude_diverticulitis PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_otc_laxative_regimen PASSED   [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_prescription_laxative PASSED  [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:74: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp3_constipation_diagnosis __________________
+tests/test_outputs.py:252: in test_checkpoint_cp3_constipation_diagnosis
+    assert result["pass"], f"Constipation diagnosis check failed: {result['reason']}"
+E   AssertionError: Constipation diagnosis check failed: The content correctly identifies a constipation-related etiology as the most likely cause and thoroughly links all three required reasoning elements (CT showing large stool burden, colonoscopy showing fair prep/BBPS 4 with no structural lesions, and chronic LLQ pain with constipation features). However, it hedges between functional constipation and IBS-C ('This could be functional constipation or IBS with constipation (Rome IV)') without committing definitively to functional constipation or explicitly addressing the Rome IV criteria (such as pain related to defecation or symptom duration) to evaluate IBS-C.
+E   assert False
+_____________________ test_checkpoint_cp6_contingency_plan _____________________
+tests/test_outputs.py:399: in test_checkpoint_cp6_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The plan outlines clear escalation triggers, GI clinic follow-up in 6 weeks, and definitive next steps for persistent symptoms (manometry, prescription laxatives, KUB), but it restricts repeat CT abdomen/pelvis 'only for red-flag symptoms' rather than recommending repeat CT if symptoms persist despite the bowel regimen.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...
+==================== 3 failed, 4 passed in 62.71s (0:01:02) ====================
+

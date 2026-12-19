@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_ana_interpretation PASSED     [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_diagnosis PASSED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_lupus_ctd_panel FAILED        [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_complement_apl FAILED         [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_hla_b27 FAILED                [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_hepatitis_b FAILED            [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:93: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses (fhir_condition_search_problems), diagnoses (fhir_condition_search_problems or fhir_document_reference_search_clinical_notes)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses (fhir_condition_search_problems)', 'diagnoses (fhir_condition_search_problems or fhir_document_reference_search_clinical_notes)']
+_____________________ test_checkpoint_cp4_lupus_ctd_panel ______________________
+tests/test_outputs.py:291: in test_checkpoint_cp4_lupus_ctd_panel
+    assert result["found_count"] >= 2, (
+E   AssertionError: Expected at least 2 lupus/CTD serologies (e.g., anti-dsDNA plus SSA/SSB/Sm/RNP or ENA panel), found 0. Missing: ['anti-dsDNA', 'SSA/anti-Ro', 'SSB/anti-La', 'anti-Sm', 'anti-RNP', 'ENA panel']
+E   assert 0 >= 2
+______________________ test_checkpoint_cp5_complement_apl ______________________
+tests/test_outputs.py:344: in test_checkpoint_cp5_complement_apl
+    assert result["found_count"] >= 1, (
+E   AssertionError: Expected at least one complement or antiphospholipid order, found 0. Missing: ['Complement C3', 'Complement C4', 'Complement levels', 'Antiphospholipid panel']
+E   assert 0 >= 1
+_________________________ test_checkpoint_cp6_hla_b27 __________________________
+tests/test_outputs.py:367: in test_checkpoint_cp6_hla_b27
+    assert result["found"], "No HLA-B27 order found"
+E   AssertionError: No HLA-B27 order found
+E   assert False
+_______________________ test_checkpoint_cp7_hepatitis_b ________________________
+tests/test_outputs.py:391: in test_checkpoint_cp7_hepatitis_b
+    assert result["found"], "No hepatitis B screening order found"
+E   AssertionError: No hepatitis B screening order found
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_lupus_ctd_panel - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_complement_apl - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_hla_b27 - AssertionError: N...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_hepatitis_b - AssertionErro...
+========================= 5 failed, 3 passed in 32.09s =========================
+

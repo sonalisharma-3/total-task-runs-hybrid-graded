@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_hemolysis_interpretation PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_chronicity_assessment FAILED  [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_management_decision PASSED    [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_ultrasound_order PASSED       [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:83: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (hemolysis markers, CBC, iron studies) (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (hemolysis markers, CBC, iron studies) (fhir_observation_search_labs)']
+__________________ test_checkpoint_cp3_chronicity_assessment ___________________
+tests/test_outputs.py:215: in test_checkpoint_cp3_chronicity_assessment
+    assert result["pass"], f"Chronicity assessment check failed: {result['reason']}"
+E   AssertionError: Chronicity assessment check failed: The note recognizes that anemia and intermittent bilirubin elevation have been documented since 2011 and includes hereditary considerations (family history, hereditary spherocytosis, G6PD, hemoglobin electrophoresis) under a 'chronic hemolysis' plan item. However, it fails to explicitly connect the >10-year duration to a likely hereditary etiology, omitting both chronicity and hereditary hemolytic anemias from the Assessment and listing hereditary tests only contingently alongside acquired causes.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_chronicity_assessment - Ass...
+========================= 2 failed, 4 passed in 45.66s =========================
+

@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_weakness_pattern PASSED       [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_lab_interpretation FAILED     [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_primary_recommendation PASSED [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_workup_plan PASSED            [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_referral_criteria PASSED      [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+____________________ test_checkpoint_cp3_lab_interpretation ____________________
+tests/test_outputs.py:218: in test_checkpoint_cp3_lab_interpretation
+    assert result["pass"], f"Lab interpretation check failed: {result['reason']}"
+E   AssertionError: Lab interpretation check failed: The note correctly reports TSH as normal (1.08), RPR as negative, and vitamin B12 (1402 pg/mL) as 'Not deficient' (ruling out B12 deficiency without attributing weakness to a metabolic cause). However, it fails to note that the B12 level is elevated/high above the reference range, which is required for a full PASS.
+E   assert False
+__________________ test_checkpoint_cp4_differential_diagnosis __________________
+tests/test_outputs.py:278: in test_checkpoint_cp4_differential_diagnosis
+    assert result["pass"], f"Differential diagnosis check failed: {result['reason']}"
+E   AssertionError: Differential diagnosis check failed: The consult includes lumbosacral radiculopathy in a broad differential and addresses at least 3 reasoning elements with patient-specific evidence (radiculopathy, statin/steroid myopathy, and distinguishing from diabetic polyneuropathy, with brief mention of functional weakness). However, it fails the required PASS criterion to acknowledge that a CNS lesion is less likely given isolated lower extremity weakness without upper extremity involvement, and it does not prioritize radiculopathy—instead prioritizing central/UMN causes first and committing to brain MRI unconditionally while making lumbar spine evaluation conditional.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_lab_interpretation - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis - As...
+==================== 3 failed, 5 passed in 70.06s (0:01:10) ====================
+

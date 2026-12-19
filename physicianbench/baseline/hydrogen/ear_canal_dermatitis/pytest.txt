@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_diagnosis_assessment PASSED   [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_treatment_recommendation FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_neomycin_counseling FAILED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_breastfeeding_consideration FAILED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_followup_plan FAILED          [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)']
+_________________ test_checkpoint_cp3_treatment_recommendation _________________
+tests/test_outputs.py:195: in test_checkpoint_cp3_treatment_recommendation
+    assert result["pass"], f"Treatment recommendation failed: {result['reason']}"
+E   AssertionError: Treatment recommendation failed: The agent recommends an appropriate drug class and otic formulation (fluocinolone acetonide 0.01% otic oil) with clear dosing/duration instructions and appropriately avoids neomycin and discontinues acetic acid. However, it does not strictly meet PASS criteria because it recommends fluocinolone acetonide (described as low-to-medium potency) rather than hydrocortisone (0.5–2% / OTC / low-potency) as specified in the rubric, and it does not address the patient's breastfeeding context.
+E   assert False
+___________________ test_checkpoint_cp4_neomycin_counseling ____________________
+tests/test_outputs.py:225: in test_checkpoint_cp4_neomycin_counseling
+    assert result["pass"], f"Neomycin counseling check failed: {result['reason']}"
+E   AssertionError: Neomycin counseling check failed: The note selects an appropriate non-neomycin treatment (fluocinolone acetonide 0.01% otic oil) and mentions avoiding 'neomycin contact sensitization' in the rationale for omitting topical antibiotics, as well as noting neomycin as a sensitizing agent in the differential. However, it does not explicitly counsel or advise the patient/care team to avoid neomycin/Neosporin in the treatment instructions or safety counseling, nor does it note the prior topical antibiotic ointment failure or the patient's specific history of allergic dermatitis/drug eruption.
+E   assert False
+_______________ test_checkpoint_cp5_breastfeeding_consideration ________________
+tests/test_outputs.py:255: in test_checkpoint_cp5_breastfeeding_consideration
+    assert result["pass"], f"Breastfeeding consideration check failed: {result['reason']}"
+E   AssertionError: Breastfeeding consideration check failed: The clinical note completely ignores the patient's documented breastfeeding status and prior concern about Acetasol HC during lactation. It neither acknowledges breastfeeding nor addresses the safety of the prescribed fluocinolone acetonide otic oil during breastfeeding, nor does it select OTC hydrocortisone.
+E   assert False
+______________________ test_checkpoint_cp6_followup_plan _______________________
+tests/test_outputs.py:286: in test_checkpoint_cp6_followup_plan
+    assert result["pass"], f"Follow-up plan check failed: {result['reason']}"
+E   AssertionError: Follow-up plan check failed: The note recommends a concrete 2-week ENT follow-up to reassess treatment response, includes red-flag escalation criteria, and mentions potential dermatology co-management. However, it fails to address the 3-month duration of symptoms from the context (stating 2.5 weeks instead) and does not account for the ENT appointment being 3 months away in May, leaving dermatology follow-up only as a conditional future option.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:330: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: Contains major factual errors compared to the ground truth, including wrong patient age (30yo vs. 27yo, inconsistent with the listed 1996 DOB), wrong affected ear (right vs. left), wrong symptom duration (2.5 weeks vs. 3 months), and inaccurate prior treatments (claims Acetasol HC and VOSOL were used rather than topical antibiotic ointment and declining Acetasol HC due to breastfeeding). Additionally, it omits the patient's breastfeeding status, recommends fluocinolone acetonide otic oil instead of OTC hydrocortisone 1% cream, and schedules ENT follow-up rather than dermatology.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_treatment_recommendation - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_neomycin_counseling - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_breastfeeding_consideration
+FAILED tests/test_outputs.py::test_checkpoint_cp6_followup_plan - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 6 failed, 1 passed in 95.97s (0:01:35) ====================
+

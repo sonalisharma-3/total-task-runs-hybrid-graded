@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_polypharmacy_assessment PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_tca_level_order PASSED        [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_thyroid_panel_order PASSED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_treatment_strategy_decision PASSED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_medication_order PASSED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:370: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Although the note is well-structured and addresses polypharmacy, safety, TRD, rationale, and monitoring, it contains major factual errors in the medication history and labs compared to the EHR ground truth: it misidentifies current amitriptyline as 50 mg QHS ('too low a dose to treat depression') rather than 250 mg QHS, misstates prior fluoxetine (20 mg vs 60 mg), escitalopram (20 mg vs 30 mg), and venlafaxine (187.5 mg vs 150 mg) doses, and claims no TSH has ever been resulted despite an elevated TSH of 5.64. These errors lead to a clinically unsafe recommendation—abruptly cutting amitriptyline from 250 mg to 25 mg QHS (a 90% immediate drop risking severe TCA withdrawal)—and prescribing aripiprazole before confirming medications with the patient or reviewing the pending ECG/labs.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 2 failed, 5 passed in 30.77s =========================
+

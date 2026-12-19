@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_eosinophilia_assessment FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_schistosomiasis_workup PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_urine_op_order FAILED         [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_schistosoma_serology_order PASSED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:91: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (CBC, inflammatory markers) (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (CBC, inflammatory markers) (fhir_observation_search_labs)']
+_________________ test_checkpoint_cp2_eosinophilia_assessment __________________
+tests/test_outputs.py:175: in test_checkpoint_cp2_eosinophilia_assessment
+    assert eosinophil_value is not None, "Could not retrieve eosinophil count from FHIR"
+E   AssertionError: Could not retrieve eosinophil count from FHIR
+E   assert None is not None
+______________________ test_checkpoint_cp4_urine_op_order ______________________
+tests/test_outputs.py:305: in test_checkpoint_cp4_urine_op_order
+    assert result["found"], (
+E   AssertionError: No urine O&P order found. Agent must order urine ova and parasite examination for S. haematobium detection based on freshwater exposure in schistosomiasis outbreak regions.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_eosinophilia_assessment - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_urine_op_order - AssertionE...
+========================= 3 failed, 3 passed in 42.07s =========================
+

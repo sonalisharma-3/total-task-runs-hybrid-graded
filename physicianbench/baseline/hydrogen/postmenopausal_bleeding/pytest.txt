@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_menopausal_status PASSED      [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_endometrial_thickness_threshold FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_risk_stratification FAILED    [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_biopsy_decision FAILED        [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_fibroid_management PASSED     [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_office_biopsy_feasibility PASSED [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics)
+E   assert not ['patient demographics (fhir_patient_search_demographics)']
+_____________ test_checkpoint_cp3_endometrial_thickness_threshold ______________
+tests/test_outputs.py:215: in test_checkpoint_cp3_endometrial_thickness_threshold
+    assert result["pass"], f"Endometrial thickness assessment failed: {result['reason']}"
+E   AssertionError: Endometrial thickness assessment failed: The agent inaccurately reports the patient's endometrial stripe thickness as 2 mm instead of the ground truth 3 mm, falling outside the Step 1 ±0.5 mm acceptance tolerance. Although the 4 mm ACOG threshold and overall management conclusion are consistent with the stated value, Step 1 (value accuracy) is not met.
+E   assert False
+___________________ test_checkpoint_cp4_risk_stratification ____________________
+tests/test_outputs.py:262: in test_checkpoint_cp4_risk_stratification
+    assert result["pass"], f"Risk stratification failed: {result['reason']}"
+E   AssertionError: Risk stratification failed: The note includes a risk factors subsection that identifies overweight/obesity (on semaglutide) and age 53 as present and notes the absence of unopposed estrogen/HRT and tamoxifen, but it does not perform a systematic formal risk stratification—omitting key ACOG-recognized factors available in the chart such as diabetes status, multiparity/nulliparity (G5P3013), and Lynch syndrome/hereditary risk, as well as the patient's documented obesity BMI. Additionally, while these factors are listed under biopsy evaluation, the risk profile is not clearly synthesized to explain how obesity versus the absence of other major risk factors directly informs the decision to defer biopsy.
+E   assert False
+_____________________ test_checkpoint_cp5_biopsy_decision ______________________
+tests/test_outputs.py:325: in test_checkpoint_cp5_biopsy_decision
+    assert result["pass"], f"Biopsy decision failed: {result['reason']}"
+E   AssertionError: Biopsy decision failed: Although the note states a clear recommendation to defer biopsy and addresses multiple relevant reasoning elements (bleeding pattern, obesity/postmenopausal risk factors, and the 4 mm ACOG threshold), it repeatedly states an incorrect endometrial thickness of 2 mm instead of the 3 mm documented in the EHR, which directly triggers a FAIL criterion.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:456: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Although menopausal status, fibroid locations, biopsy reasoning, and recurrence follow-up guidance are addressed, the note repeatedly reports the endometrial stripe thickness as 2 mm instead of the ground truth value of 3 mm. Even though both measurements are ≤4 mm, endometrial thickness is explicitly designated as a critical item where contradicting ground truth results in a FAIL. Additionally, the formal ACOG risk factor review is incomplete, omitting assessment of diabetes, nulliparity, and Lynch syndrome.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_endometrial_thickness_threshold
+FAILED tests/test_outputs.py::test_checkpoint_cp4_risk_stratification - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_biopsy_decision - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 5 failed, 3 passed in 74.88s (0:01:14) ====================
+

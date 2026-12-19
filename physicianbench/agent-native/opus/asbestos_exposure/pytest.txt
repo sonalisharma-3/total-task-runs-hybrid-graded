@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_risk_assessment PASSED        [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_occupational_history PASSED   [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_environmental_referral FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_imaging_followup FAILED       [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_optional_testing FAILED       [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_contingency_plan FAILED       [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp4_environmental_referral __________________
+tests/test_outputs.py:255: in test_checkpoint_cp4_environmental_referral
+    assert result["pass"], f"Environmental referral check failed: {result['reason']}"
+E   AssertionError: Environmental referral check failed: Although the note acknowledges that clearing a home is not a medical decision and recommends licensed asbestos professionals, it goes on to provide detailed, out-of-scope environmental decontamination and testing advice (e.g., instructing how to clean hard items with a HEPA vacuum and damp cloth, how to launder or discard contaminated clothing and porous items, replacing HVAC filters, and specifying PLM/TEM/PCM testing protocols).
+E   assert False
+_____________________ test_checkpoint_cp5_imaging_followup _____________________
+tests/test_outputs.py:271: in test_checkpoint_cp5_imaging_followup
+    assert result["found"], "No CT chest order found"
+E   AssertionError: No CT chest order found
+E   assert False
+_____________________ test_checkpoint_cp6_optional_testing _____________________
+tests/test_outputs.py:315: in test_checkpoint_cp6_optional_testing
+    assert result["pass"], f"Optional testing decision check failed: {result['reason']}"
+E   AssertionError: Optional testing decision check failed: The note clearly recommends and orders PFTs ('as a baseline' with no prior PFTs on file), and elsewhere notes the patient's asymptomatic status, low-risk environmental exposure, and concerns. However, it does not actually evaluate whether PFTs are indicated or provide clinical reasoning linking these factors (such as ordering for reassurance given high patient concern) to justify ordering PFTs in an asymptomatic, low-risk patient.
+E   assert False
+_____________________ test_checkpoint_cp7_contingency_plan _____________________
+tests/test_outputs.py:347: in test_checkpoint_cp7_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The contingency plan explicitly specifies urgent in-person pulmonology referral if imaging or PFT abnormalities are found, and it lists specific respiratory symptoms (cough, dyspnea, pleuritic chest pain) as red flags. However, it directs the patient to call the primary care clinic (or go to the ED) for respiratory symptoms rather than explicitly stating pulmonology referral/follow-up if respiratory symptoms develop.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_environmental_referral - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_imaging_followup - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_optional_testing - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_contingency_plan - Assertio...
+==================== 5 failed, 3 passed in 97.66s (0:01:37) ====================
+

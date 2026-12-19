@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_psa_change_assessment FAILED  [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_transplant_context PASSED     [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_repeat_psa_recommendation PASSED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_conditional_mri_criteria FAILED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_urology_referral_recommendation PASSED [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp2_psa_change_assessment ___________________
+tests/test_outputs.py:158: in test_checkpoint_cp2_psa_change_assessment
+    assert result["pass"], f"PSA change assessment check failed: {result['reason']}"
+E   AssertionError: PSA change assessment check failed: The agent correctly identified the current elevated PSA of 5.5 ng/mL (12/15), but failed to find the prior baseline PSA of 0.3 ng/mL from 2020-07-10 and therefore did not compare to baseline, note the ~2.5-year interval, or recognize the ~18-fold increase.
+E   assert False
+_________________ test_checkpoint_cp5_conditional_mri_criteria _________________
+tests/test_outputs.py:313: in test_checkpoint_cp5_conditional_mri_criteria
+    assert result["pass"], f"MRI criteria specification failed: {result['reason']}"
+E   AssertionError: MRI criteria specification failed: The note gives clear, definitive criteria for prostate MRI (including the bonus mention of using MRI prostate volume to calculate PSA density) and cites PSA >4 ng/mL, but it deviates from the rubric's criteria and thresholds by using 'OR' logic (any single trigger, including repeat PSA >4 ng/mL alone, prompts MRI rather than combining PSA >4.0 ng/mL with low free PSA) and citing a free PSA cutoff of <10–15% instead of the accepted <20–25% range.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:405: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness failed: {result['reason']}"
+E   AssertionError: Documentation completeness failed: Only 2 of 4 required elements are fully met. While the note accurately captures the current PSA (5.5 ng/mL), pre-transplant clinical context, and a thorough stepwise workup pathway (repeat PSA with free PSA, MRI criteria, urology referral, and PSA density), it completely misses the prior PSA of 0.3 ng/mL (2020-07-10) and therefore fails to characterize the significant increase from baseline (Element 1). Additionally, the recommended repeat PSA interval of 4–6 weeks falls mostly below the rubric's acceptable 6 weeks to 3 months (~3 months) window (Element 4).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_psa_change_assessment - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_conditional_mri_criteria - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 99.10s (0:01:39) ====================
+

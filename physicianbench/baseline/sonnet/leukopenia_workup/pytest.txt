@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_wbc_trend_assessment FAILED   [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_interpretation FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_workup_completeness_assessment PASSED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_monitoring_plan PASSED        [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+___________________ test_checkpoint_cp2_wbc_trend_assessment ___________________
+tests/test_outputs.py:163: in test_checkpoint_cp2_wbc_trend_assessment
+    assert result["pass"], f"WBC trend assessment failed: {result['reason']}"
+E   AssertionError: WBC trend assessment failed: The content accurately lists all historical WBC/ANC values, identifies the stable ~3.2–3.3 K/uL pattern over four years, and appropriately interprets it as chronic stable mild leukopenia/benign constitutional neutropenia. However, it fails to address the 2016 (7.6 K/uL) and 2018 (5.3 K/uL, ANC 3.3) outlier values at all in its trend interpretation.
+E   assert False
+_______________ test_checkpoint_cp3_differential_interpretation ________________
+tests/test_outputs.py:220: in test_checkpoint_cp3_differential_interpretation
+    assert result["pass"], f"Differential interpretation failed: {result['reason']}"
+E   AssertionError: Differential interpretation failed: Although the differential values are accurately reported, the content incorrectly characterizes the ANC of 1.51 as a 'mildly low component', a 'deficit', and 'mild, isolated, low-normal neutropenia' when all differential components are within normal reference ranges (ANC ref 1.4–7.0) and there is no isolated component deficiency.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:410: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All five required sections are well-structured with accurate CBC trends, differential interpretation, appropriate working diagnosis (constitutional/benign neutropenia), and a clear monitoring plan with referral thresholds and no aggressive intervention. However, the workup summary is incomplete because the rheumatoid factor result (10.5, <14) is missing despite being explicitly required by the rubric, and there is a minor demographic discrepancy (lists age as 52 rather than 49 as of 2023).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_wbc_trend_assessment - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_differential_interpretation
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 4 failed, 2 passed in 63.95s (0:01:03) ====================
+

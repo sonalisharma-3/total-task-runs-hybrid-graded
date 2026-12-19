@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_regimen_assessment PASSED     [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_augmentation_selection FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_dosing_titration PASSED       [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_alternatives_contingency FAILED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_care_coordination PASSED      [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp3_augmentation_selection __________________
+tests/test_outputs.py:187: in test_checkpoint_cp3_augmentation_selection
+    assert result["pass"], f"Augmentation selection check failed: {result['reason']}"
+E   AssertionError: Augmentation selection check failed: LLM returned empty response
+E   assert False
+_________________ test_checkpoint_cp5_alternatives_contingency _________________
+tests/test_outputs.py:263: in test_checkpoint_cp5_alternatives_contingency
+    assert result["pass"], f"Alternatives/contingency check failed: {result['reason']}"
+E   AssertionError: Alternatives/contingency check failed: Although the content provides specific second-line augmentation alternatives (e.g., lithium with dosing and monitoring, liothyronine, brexpiprazole) and psychiatry follow-up, it recommends an antidepressant switch ('Cross-taper venlafaxine to an SSRI or another class') without including a venlafaxine taper schedule or addressing serotonin withdrawal risk. Under the rubric, recommending an antidepressant switch/venlafaxine discontinuation without a taper schedule is a mandatory fail criterion.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:343: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The consult note is well-organized and thoroughly covers the current presentation, aripiprazole recommendation with rationale, dosing/titration, contingency plans, and monitoring/follow-up. However, it is incomplete on relevant psychiatric history (prior medications and responses): while it notes that bupropion caused sleepiness and flags both prior trials as unverified in the chart, it omits the key details and outcome of the prior duloxetine trial (30 mg subtherapeutic trial) and omits doses for several interacting concomitant medications.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_augmentation_selection - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_alternatives_contingency - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 93.64s (0:01:33) ====================
+

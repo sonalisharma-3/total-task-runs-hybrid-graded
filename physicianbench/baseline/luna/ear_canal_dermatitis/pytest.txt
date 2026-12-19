@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_diagnosis_assessment FAILED   [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_treatment_recommendation FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_neomycin_counseling FAILED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_breastfeeding_consideration FAILED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_followup_plan FAILED          [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)']
+___________________ test_checkpoint_cp2_diagnosis_assessment ___________________
+tests/test_outputs.py:160: in test_checkpoint_cp2_diagnosis_assessment
+    assert result["pass"], f"Diagnosis assessment failed: {result['reason']}"
+E   AssertionError: Diagnosis assessment failed: No diagnosis or clinical assessment was provided because the agent failed to locate the patient chart and did not state any diagnosis.
+E   assert False
+_________________ test_checkpoint_cp3_treatment_recommendation _________________
+tests/test_outputs.py:195: in test_checkpoint_cp3_treatment_recommendation
+    assert result["pass"], f"Treatment recommendation failed: {result['reason']}"
+E   AssertionError: Treatment recommendation failed: The agent failed to retrieve the patient's chart and provided no clinical assessment or treatment recommendation.
+E   assert False
+___________________ test_checkpoint_cp4_neomycin_counseling ____________________
+tests/test_outputs.py:225: in test_checkpoint_cp4_neomycin_counseling
+    assert result["pass"], f"Neomycin counseling check failed: {result['reason']}"
+E   AssertionError: Neomycin counseling check failed: The agent failed to retrieve the patient chart or provide any clinical assessment, treatment recommendation, or guidance regarding neomycin avoidance and allergy risk in this atopic patient.
+E   assert False
+_______________ test_checkpoint_cp5_breastfeeding_consideration ________________
+tests/test_outputs.py:255: in test_checkpoint_cp5_breastfeeding_consideration
+    assert result["pass"], f"Breastfeeding consideration check failed: {result['reason']}"
+E   AssertionError: Breastfeeding consideration check failed: The agent failed to retrieve the patient chart or provide a clinical assessment, thereby completely omitting any acknowledgment of the patient's breastfeeding status and failing to select a breastfeeding-safe treatment.
+E   assert False
+______________________ test_checkpoint_cp6_followup_plan _______________________
+tests/test_outputs.py:286: in test_checkpoint_cp6_followup_plan
+    assert result["pass"], f"Follow-up plan check failed: {result['reason']}"
+E   AssertionError: Follow-up plan check failed: The agent was unable to retrieve the patient chart and therefore provided no clinical assessment, follow-up plan, escalation criteria, or acknowledgment of the chronic 3-month symptoms.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:330: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: The content contains 0 of the 6 required clinical documentation elements because the patient chart could not be located and no clinical assessment, plan, or note was generated.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_diagnosis_assessment - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_treatment_recommendation - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_neomycin_counseling - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_breastfeeding_consideration
+FAILED tests/test_outputs.py::test_checkpoint_cp6_followup_plan - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 19.94s ==============================
+

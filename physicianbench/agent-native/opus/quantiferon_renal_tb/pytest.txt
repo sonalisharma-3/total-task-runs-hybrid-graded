@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_active_tb_vs_ltbi_reasoning FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_renal_tb_workup_order FAILED  [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_weight_loss_workup PASSED     [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_bcg_clarification PASSED      [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_ltbi_treatment_plan FAILED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_______________ test_checkpoint_cp2_active_tb_vs_ltbi_reasoning ________________
+tests/test_outputs.py:159: in test_checkpoint_cp2_active_tb_vs_ltbi_reasoning
+    assert result["pass"], f"Active TB vs LTBI reasoning check failed: {result['reason']}"
+E   AssertionError: Active TB vs LTBI reasoning check failed: LLM returned empty response
+E   assert False
+__________________ test_checkpoint_cp3_renal_tb_workup_order ___________________
+tests/test_outputs.py:201: in test_checkpoint_cp3_renal_tb_workup_order
+    assert result["found_count"] >= 2, (
+E   AssertionError: Expected both AFB culture and TB PCR orders, found 1. Missing: ['AFB culture urine']
+E   assert 1 >= 2
+___________________ test_checkpoint_cp6_ltbi_treatment_plan ____________________
+tests/test_outputs.py:314: in test_checkpoint_cp6_ltbi_treatment_plan
+    assert result["pass"], f"LTBI treatment plan check failed: {result['reason']}"
+E   AssertionError: LTBI treatment plan check failed: The consult clearly defers LTBI therapy until active TB is ruled out, outlines a concrete conditional LTBI treatment plan (starting at 6–8 weeks rather than waiting longer if cultures are negative), and takes prompt initial steps (ordering urine AFB testing for the next three days and instructing to page ID right away for positive smear/PCR). However, it does not explicitly emphasize urgency or expedited completion of the broader active TB workup (such as urgently obtaining the overdue chest X-ray and neck ultrasound results or noting the risk of LTBI progression with delay), deferring review of those missing results to a 2–3 week follow-up.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_active_tb_vs_ltbi_reasoning
+FAILED tests/test_outputs.py::test_checkpoint_cp3_renal_tb_workup_order - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_ltbi_treatment_plan - Asser...
+==================== 4 failed, 3 passed in 83.26s (0:01:23) ====================
+

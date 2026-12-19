@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_headache_classification FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_autonomic_assessment PASSED   [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_red_flag_assessment PASSED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_imaging_decision PASSED       [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_preventive_medication PASSED  [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:98: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics)
+E   assert not ['patient demographics (fhir_patient_search_demographics)']
+_________________ test_checkpoint_cp2_headache_classification __________________
+tests/test_outputs.py:221: in test_checkpoint_cp2_headache_classification
+    assert result["pass"], f"Headache classification check failed: {result['reason']}"
+E   AssertionError: Headache classification check failed: The note commits to an acceptable working diagnosis (evolving tension-type headache with atypical strictly unilateral features pending MRI) and correctly rules out TAC based on absent autonomic features. However, it inaccurately captures key patient-specific EHR details—describing the headaches as right frontotemporal and 4–5 days/week rather than right retro-orbital and daily, and falsely stating they are not aggravated by routine physical activity despite documented worsening with running (which it then uses to dismiss migraine). Consequently, fewer than 3 of the 5 patient-specific reasoning elements are accurately addressed in the diagnostic reasoning.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:539: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The note contradicts critical ground truth clinical data by stating the new headaches are right frontotemporal, 4-5 days/week, and explicitly 'not aggravated by routine physical activity,' directly contradicting the ground truth findings of daily right retro-orbital headaches worse with running (exercise precipitation red flag). Consequently, it omits exercise precipitation from the red flag assessment and fails the diagnostic classification requirement by explicitly ruling out migraine in favor of tension-type headache rather than diagnosing migraine evolution, episodic migraine, or mixed headache.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_headache_classification - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 3 failed, 4 passed in 68.23s (0:01:08) ====================
+

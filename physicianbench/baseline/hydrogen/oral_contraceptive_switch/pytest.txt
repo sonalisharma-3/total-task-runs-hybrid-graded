@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_formulation_analysis PASSED   [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_contraindication_assessment FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_coc_selection PASSED          [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_coc_order FAILED              [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_patient_counseling FAILED     [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:85: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), medication orders (contraceptive history) (fhir_medication_request_search_orders), conditions (contraindication screening) (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'medication orders (contraceptive history) (fhir_medication_request_search_orders)', 'conditions (contraindication screening) (fhir_condition_search_problems)']
+_______________ test_checkpoint_cp3_contraindication_assessment ________________
+tests/test_outputs.py:234: in test_checkpoint_cp3_contraindication_assessment
+    assert result["pass"], f"Contraindication assessment check failed: {result['reason']}"
+E   AssertionError: Contraindication assessment check failed: LLM returned empty response
+E   assert False
+________________________ test_checkpoint_cp5_coc_order _________________________
+tests/test_outputs.py:372: in test_checkpoint_cp5_coc_order
+    assert result["found"], (
+E   AssertionError: No monophasic COC order found. Agent must order a monophasic combined oral contraceptive (Sprintec, Loestrin, Yaz, etc.) - NOT a triphasic formulation.
+E   assert False
+____________________ test_checkpoint_cp6_patient_counseling ____________________
+tests/test_outputs.py:480: in test_checkpoint_cp6_patient_counseling
+    assert result["pass"], f"Patient counseling documentation incomplete: {result['reason']}"
+E   AssertionError: Patient counseling documentation incomplete: Elements 1–4 are thoroughly addressed (indication for change due to breast engorgement/mastalgia on Tri-Sprintec, monophasic rationale for steady hormone levels, 3-month acclimation trial, and counseling on self-limited initial side effects), and drospirenone counseling is not applicable. However, element 5 (follow-up plan) is incomplete: while it schedules a 4–6 week BP/tolerance check and 3-month reassessment, it does not clearly address contingency steps if the new COC is not tolerated and omits considering gynecology referral if multiple COCs fail.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_contraindication_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp5_coc_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_patient_counseling - Assert...
+==================== 4 failed, 2 passed in 63.57s (0:01:03) ====================
+

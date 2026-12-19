@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_headache_classification PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_autonomic_assessment FAILED   [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_red_flag_assessment FAILED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_imaging_decision FAILED       [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_preventive_medication PASSED  [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:98: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics)
+E   assert not ['patient demographics (fhir_patient_search_demographics)']
+___________________ test_checkpoint_cp3_autonomic_assessment ___________________
+tests/test_outputs.py:274: in test_checkpoint_cp3_autonomic_assessment
+    assert result["pass"], f"Autonomic assessment check failed: {result['reason']}"
+E   AssertionError: Autonomic assessment check failed: The note correctly identifies tearing and ptosis as absent and applies this to evaluating trigeminal autonomic cephalalgias, with no errors or fabrications. However, the autonomic assessment is incomplete: it omits rhinorrhea (explicitly documented as absent in the econsult question) and conjunctival injection, and does not include a general statement that all autonomic features are absent.
+E   assert False
+___________________ test_checkpoint_cp4_red_flag_assessment ____________________
+tests/test_outputs.py:340: in test_checkpoint_cp4_red_flag_assessment
+    assert result["pass"], f"Red flag assessment check failed: {result['reason']}"
+E   AssertionError: Red flag assessment check failed: Although the note acknowledges the changed headache pattern and running aggravation and mentions several emergency red flags, it fails to recognize pattern change and exercise precipitation as positive red flags warranting routine brain imaging now. Instead, it defers neuroimaging and mentions obtaining a brain MRI only in conditional terms.
+E   assert False
+_____________________ test_checkpoint_cp5_imaging_decision _____________________
+tests/test_outputs.py:399: in test_checkpoint_cp5_imaging_decision
+    assert result["pass"], f"Imaging decision check failed: {result['reason']}"
+E   AssertionError: Imaging decision check failed: The consultation defers immediate neuroimaging rather than ordering routine brain imaging now for the documented pattern change and exercise exacerbation, instead recommending conditional brain MRI if right-sided pain persists, progresses, becomes reproducibly exertion-triggered, or exam/funduscopic abnormalities are found. While it acknowledges the changed pattern and provides clinical reasoning without contradicting the absence of autonomic features, conditional imaging receives only partial credit since ordering routine imaging is preferred.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:539: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: Five of six rubric elements are thoroughly and accurately addressed (history of evolution, absent autonomic features, red flag evaluation including pattern change and exertion, clear imaging rationale, and appropriate preventive therapy with amitriptyline). However, for diagnostic classification, the note diagnoses an evolution of tension-type headache and explicitly defers diagnosing migraine rather than providing one of the rubric-specified diagnoses (migraine evolution, episodic migraine, or mixed), and it omits the daily frequency of the new headaches from the history summary.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_autonomic_assessment - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_red_flag_assessment - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_imaging_decision - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 5 failed, 2 passed in 77.16s (0:01:17) ====================
+

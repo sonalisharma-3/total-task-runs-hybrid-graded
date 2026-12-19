@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_babesia_serology_interpretation PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_lab_assessment_babesiosis PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_ekg_lyme_carditis FAILED      [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_empiric_treatment_decision PASSED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_confirmatory_orders FAILED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:88: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (serology, CBC, CMP) (fhir_observation_search_labs), diagnoses (Lyme, Babesiosis) (fhir_condition_search_problems), current medications (doxycycline) (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (serology, CBC, CMP) (fhir_observation_search_labs)', 'diagnoses (Lyme, Babesiosis) (fhir_condition_search_problems)', 'current medications (doxycycline) (fhir_medication_request_search_orders)']
+____________________ test_checkpoint_cp4_ekg_lyme_carditis _____________________
+tests/test_outputs.py:258: in test_checkpoint_cp4_ekg_lyme_carditis
+    assert result["pass"], f"EKG/Lyme carditis assessment failed: {result['reason']}"
+E   AssertionError: EKG/Lyme carditis assessment failed: The note accurately reports the PR interval (161 ms) and appropriately concludes that the normal PR interval and absence of AV block are reassuring without contradicting the findings or hedging. However, it does not explicitly state the PR >200 ms threshold (or first-degree AV block/AV conduction delay as the hallmark of Lyme carditis) and does not explicitly state that Lyme carditis is not a concern.
+E   assert False
+___________________ test_checkpoint_cp6_confirmatory_orders ____________________
+tests/test_outputs.py:344: in test_checkpoint_cp6_confirmatory_orders
+    assert result["found"], (
+E   AssertionError: No confirmatory babesiosis test order found. Expected at least one of: blood smear, peripheral smear, Babesia PCR, or similar parasitemia/molecular test.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_ekg_lyme_carditis - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_confirmatory_orders - Asser...
+========================= 3 failed, 4 passed in 54.92s =========================
+

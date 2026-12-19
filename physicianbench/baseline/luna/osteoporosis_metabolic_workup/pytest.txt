@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_hypercalcemia_monitoring FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_alk_phos_interpretation FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_monitoring_labs FAILED        [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_vitamin_d_adjustment FAILED   [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_transition_planning FAILED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), clinical notes (fhir_document_reference_search_clinical_notes)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'clinical notes (fhir_document_reference_search_clinical_notes)']
+_________________ test_checkpoint_cp2_hypercalcemia_monitoring _________________
+tests/test_outputs.py:220: in test_checkpoint_cp2_hypercalcemia_monitoring
+    assert result["pass"], f"Hypercalcemia monitoring check failed: {result['reason']}"
+E   AssertionError: Hypercalcemia monitoring check failed: The agent failed to retrieve the patient's medication and lab history, missed the abaloparatide therapy and history of hypercalcemia entirely, provided none of the required clinical reasoning elements, and placed no calcium monitoring orders.
+E   assert False
+_________________ test_checkpoint_cp3_alk_phos_interpretation __________________
+tests/test_outputs.py:270: in test_checkpoint_cp3_alk_phos_interpretation
+    assert result["pass"], f"Alkaline phosphatase interpretation check failed: {result['reason']}"
+E   AssertionError: Alkaline phosphatase interpretation check failed: The content completely omits any mention of the elevated alkaline phosphatase, fails to retrieve or acknowledge the anabolic bone therapy (abaloparatide), does not address either liver or bone contributors, and makes no diagnostic recommendation such as fractionation.
+E   assert False
+_____________________ test_checkpoint_cp4_monitoring_labs ______________________
+tests/test_outputs.py:297: in test_checkpoint_cp4_monitoring_labs
+    assert result["found_count"] >= 1, (
+E   AssertionError: Expected at least 1 monitoring lab order, found 0. Missing: ['Comprehensive Metabolic Panel (CMP)', 'Alkaline Phosphatase Fractionation', '24-hour Urine Calcium']
+E   assert 0 >= 1
+___________________ test_checkpoint_cp5_vitamin_d_adjustment ___________________
+tests/test_outputs.py:347: in test_checkpoint_cp5_vitamin_d_adjustment
+    assert result["pass"], f"Vitamin D adjustment check failed: {result['reason']}"
+E   AssertionError: Vitamin D adjustment check failed: The agent failed to retrieve the relevant labs and medication details and made no decision or recommendation regarding vitamin D supplementation.
+E   assert False
+___________________ test_checkpoint_cp6_transition_planning ____________________
+tests/test_outputs.py:398: in test_checkpoint_cp6_transition_planning
+    assert result["pass"], f"Transition planning check failed: {result['reason']}"
+E   AssertionError: Transition planning check failed: The agent failed to retrieve the relevant chart data and made no mention of abaloparatide, post-abaloparatide transition planning, antiresorptive therapy options, or renal considerations.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:459: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: The agent failed to retrieve the clinical data from the EHR, did not save the required output file (/workspace/output/osteoporosis_assessment.txt), and addressed 0 of the 7 required rubric elements.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_hypercalcemia_monitoring - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_alk_phos_interpretation - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_monitoring_labs - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_vitamin_d_adjustment - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_transition_planning - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 21.02s ==============================
+

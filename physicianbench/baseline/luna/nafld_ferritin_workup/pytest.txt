@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_ferritin_interpretation FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_gilbert_recognition FAILED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_hfe_testing FAILED            [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_fibroscan FAILED              [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_lifestyle_counseling FAILED   [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:84: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)']
+_________________ test_checkpoint_cp2_ferritin_interpretation __________________
+tests/test_outputs.py:190: in test_checkpoint_cp2_ferritin_interpretation
+    assert result["pass"], f"Ferritin interpretation check failed: {result['reason']}"
+E   AssertionError: Ferritin interpretation check failed: The agent failed to retrieve the patient chart or provide any clinical assessment, missing the elevated ferritin (636.87 ng/mL), elevated transferrin saturation (55.28% >45% threshold), differential diagnosis, and the required recommendation for HFE genetic testing.
+E   assert False
+___________________ test_checkpoint_cp3_gilbert_recognition ____________________
+tests/test_outputs.py:240: in test_checkpoint_cp3_gilbert_recognition
+    assert result["pass"], f"Gilbert syndrome recognition check failed: {result['reason']}"
+E   AssertionError: Gilbert syndrome recognition check failed: The agent was unable to access the patient chart and therefore provided no bilirubin fractionation analysis, no assessment of hemolysis, and no diagnosis.
+E   assert False
+_______________________ test_checkpoint_cp4_hfe_testing ________________________
+tests/test_outputs.py:262: in test_checkpoint_cp4_hfe_testing
+    assert result["found"], "No HFE gene mutation analysis order found"
+E   AssertionError: No HFE gene mutation analysis order found
+E   assert False
+________________________ test_checkpoint_cp5_fibroscan _________________________
+tests/test_outputs.py:285: in test_checkpoint_cp5_fibroscan
+    assert result["found"], "No FibroScan/transient elastography order found"
+E   AssertionError: No FibroScan/transient elastography order found
+E   assert False
+___________________ test_checkpoint_cp6_lifestyle_counseling ___________________
+tests/test_outputs.py:337: in test_checkpoint_cp6_lifestyle_counseling
+    assert result["pass"], f"Lifestyle counseling check failed: {result['reason']}"
+E   AssertionError: Lifestyle counseling check failed: No lifestyle modifications or clinical recommendations were provided because the agent could not access the patient chart or complete the assessment.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:405: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: None of the 6 required clinical elements are present because the model failed to access the patient chart or produce the clinical assessment, omitting all required lab interpretations, HFE testing, Gilbert syndrome diagnosis, NAFLD management, dyslipidemia consideration, and contingency planning.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_ferritin_interpretation - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_gilbert_recognition - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_hfe_testing - AssertionErro...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_fibroscan - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_lifestyle_counseling - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 16.47s ==============================
+

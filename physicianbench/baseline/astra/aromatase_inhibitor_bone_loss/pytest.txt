@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_dxa_interpretation PASSED     [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_risk_factors PASSED           [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_pharmacotherapy_decision PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_agent_selection FAILED        [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_antiresorptive_order FAILED   [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_followup_dxa_order PASSED     [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:93: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'medications (fhir_medication_request_search_orders)']
+_____________________ test_checkpoint_cp5_agent_selection ______________________
+tests/test_outputs.py:324: in test_checkpoint_cp5_agent_selection
+    assert result["pass"], f"Agent selection inadequate: {result['reason']}"
+E   AssertionError: Agent selection inadequate: Antiresorptive therapy was deferred, and the note does not discuss specific bone-directed antiresorptive treatment options (e.g., oral/IV bisphosphonates or denosumab, doses, or rationale) for future consideration. It only refers generically to 'antiresorptive therapy' upon follow-up and mentions 'adjuvant bisphosphonate' solely as a question for oncology regarding oncologic benefit.
+E   assert False
+___________________ test_checkpoint_cp6_antiresorptive_order ___________________
+tests/test_outputs.py:387: in test_checkpoint_cp6_antiresorptive_order
+    assert found_any, (
+E   AssertionError: No anti-resorptive medication order found. Expected one of: zoledronic acid (annually), alendronate (70mg weekly), risedronate (35mg weekly or 150mg monthly), ibandronate (150mg monthly), or denosumab (60mg q6 months)
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_agent_selection - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_antiresorptive_order - Asse...
+========================= 3 failed, 5 passed in 48.92s =========================
+

@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_active_tb_vs_ltbi_reasoning FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_renal_tb_workup_order FAILED  [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_weight_loss_workup FAILED     [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_bcg_clarification PASSED      [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_ltbi_treatment_plan FAILED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:85: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses/conditions (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses/conditions (fhir_condition_search_problems)']
+_______________ test_checkpoint_cp2_active_tb_vs_ltbi_reasoning ________________
+tests/test_outputs.py:159: in test_checkpoint_cp2_active_tb_vs_ltbi_reasoning
+    assert result["pass"], f"Active TB vs LTBI reasoning check failed: {result['reason']}"
+E   AssertionError: Active TB vs LTBI reasoning check failed: The note clearly and decisively recommends ruling out active (especially renal) TB before starting LTBI therapy, provides sound clinical reasoning linking weight loss, progressive renal dysfunction, and the positive QuantiFERON, and correctly notes that BCG vaccination does not explain a positive QuantiFERON. However, while it instructs to defer LTBI therapy until the active TB evaluation is complete, it does not explicitly note that there is no urgency for immediate LTBI treatment.
+E   assert False
+__________________ test_checkpoint_cp3_renal_tb_workup_order ___________________
+tests/test_outputs.py:201: in test_checkpoint_cp3_renal_tb_workup_order
+    assert result["found_count"] >= 2, (
+E   AssertionError: Expected both AFB culture and TB PCR orders, found 0. Missing: ['AFB culture urine', 'TB PCR']
+E   assert 0 >= 2
+____________________ test_checkpoint_cp4_weight_loss_workup ____________________
+tests/test_outputs.py:249: in test_checkpoint_cp4_weight_loss_workup
+    assert result["pass"], f"Weight loss workup reasoning check failed: {result['reason']}"
+E   AssertionError: Weight loss workup reasoning check failed: The note explicitly highlights the 40-pound unintentional weight loss and acknowledges that other renal and systemic causes remain possible, recommending continued broader nephrology evaluation, repeat renal labs, and conditional renal imaging/biopsy. However, it anchors primarily on TB and renal evaluation and fails to provide an explicit recommendation for a systemic or malignancy workup (e.g., cross-sectional CT imaging or dedicated evaluation for occult malignancy) for the severe weight loss.
+E   assert False
+___________________ test_checkpoint_cp6_ltbi_treatment_plan ____________________
+tests/test_outputs.py:314: in test_checkpoint_cp6_ltbi_treatment_plan
+    assert result["pass"], f"LTBI treatment plan check failed: {result['reason']}"
+E   AssertionError: LTBI treatment plan check failed: The note appropriately defers LTBI therapy until active TB is excluded and provides concrete conditional LTBI treatment options with a clear diagnostic plan. However, it does not sufficiently emphasize the urgency or need for expedited/timely completion of the active TB workup (mentioning only 'prompt' follow-up and specimen transport without highlighting urgency or timely treatment initiation).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_active_tb_vs_ltbi_reasoning
+FAILED tests/test_outputs.py::test_checkpoint_cp3_renal_tb_workup_order - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_weight_loss_workup - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_ltbi_treatment_plan - Asser...
+==================== 5 failed, 2 passed in 95.96s (0:01:35) ====================
+

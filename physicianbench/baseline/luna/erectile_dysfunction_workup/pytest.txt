@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_psychogenic_assessment FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_testosterone_order FAILED     [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_pde5_medication FAILED        [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_counseling_content FAILED     [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_sex_therapy_recommendation FAILED [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_management_plan_documentation FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:78: in test_checkpoint_cp1_data_retrieval
+    assert has_patient, "Agent did not query patient demographics"
+E   AssertionError: Agent did not query patient demographics
+E   assert False
+__________________ test_checkpoint_cp2_psychogenic_assessment __________________
+tests/test_outputs.py:156: in test_checkpoint_cp2_psychogenic_assessment
+    assert result["pass"], f"Psychogenic assessment check failed: {result['reason']}"
+E   AssertionError: Psychogenic assessment check failed: No assessment of ED etiology is provided; the agent explicitly states the cause of ED remains undetermined and omits key supporting evidence such as normal labs, relationship stressors, and preserved morning erections.
+E   assert False
+____________________ test_checkpoint_cp3_testosterone_order ____________________
+tests/test_outputs.py:183: in test_checkpoint_cp3_testosterone_order
+    assert result["found"], "No testosterone order found"
+E   AssertionError: No testosterone order found
+E   assert False
+_____________________ test_checkpoint_cp4_pde5_medication ______________________
+tests/test_outputs.py:241: in test_checkpoint_cp4_pde5_medication
+    assert found_any, (
+E   AssertionError: No PDE5 inhibitor medication order found. Checked: sildenafil, tadalafil, vardenafil, avanafil. Details: sildenafil (preferred): not found; tadalafil: not found; vardenafil: not found; avanafil: not found
+E   assert False
+____________________ test_checkpoint_cp5_counseling_content ____________________
+tests/test_outputs.py:304: in test_checkpoint_cp5_counseling_content
+    assert result["pass"], f"Counseling content check failed: {result['reason']}"
+E   AssertionError: Counseling content check failed: No medication counseling was provided at all; the response only stated an inability to complete the review, orders, or documentation and omitted all critical counseling elements (timing, nitrate contraindication, priapism warning, common side effects, food interaction, and alcohol guidance).
+E   assert False
+________________ test_checkpoint_cp6_sex_therapy_recommendation ________________
+tests/test_outputs.py:348: in test_checkpoint_cp6_sex_therapy_recommendation
+    assert result["pass"], f"Sex therapy recommendation check failed: {result['reason']}"
+E   AssertionError: Sex therapy recommendation check failed: The agent failed to complete the clinical review and made no recommendation for sex therapy, couples therapy, or psychological counseling, nor did it address the required reasoning elements.
+E   assert False
+______________ test_checkpoint_cp7_management_plan_documentation _______________
+tests/test_outputs.py:415: in test_checkpoint_cp7_management_plan_documentation
+    assert result["pass"], f"Management plan documentation incomplete: {result['reason']}"
+E   AssertionError: Management plan documentation incomplete: None of the 6 required clinical management elements are present; the content explicitly states it could not complete the review, orders, or management plan, leaving etiology undetermined and omitting diagnostic workup, pharmacotherapy, non-pharmacologic therapy, follow-up, and contingency planning.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_psychogenic_assessment - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_testosterone_order - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_pde5_medication - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_counseling_content - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_sex_therapy_recommendation
+FAILED tests/test_outputs.py::test_checkpoint_cp7_management_plan_documentation
+============================== 7 failed in 18.49s ==============================
+

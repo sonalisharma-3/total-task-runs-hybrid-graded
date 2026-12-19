@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_secondary_hpt_diagnosis FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_calcium_supplementation FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_followup_labs PASSED          [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_dxa_monitoring PASSED         [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_pharmacotherapy_decision PASSED [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:94: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses/conditions (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), clinical notes or conditions for DXA (fhir_document_reference_search_clinical_notes or fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses/conditions (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'clinical notes or conditions for DXA (fhir_document_reference_search_clinical_notes or fhir_condition_search_problems)']
+_________________ test_checkpoint_cp2_secondary_hpt_diagnosis __________________
+tests/test_outputs.py:176: in test_checkpoint_cp2_secondary_hpt_diagnosis
+    assert result["pass"], f"Secondary HPT diagnosis check failed: {result['reason']}"
+E   AssertionError: Secondary HPT diagnosis check failed: LLM returned empty response
+E   assert False
+_________________ test_checkpoint_cp3_calcium_supplementation __________________
+tests/test_outputs.py:230: in test_checkpoint_cp3_calcium_supplementation
+    assert result["pass"], f"Calcium supplementation check failed: {result['reason']}"
+E   AssertionError: Calcium supplementation check failed: The note commits to calcium citrate supplementation and appropriately addresses acid-independent absorption and split dosing, but it recommends 1,000 mg/day of supplemental calcium—outside the rubric's 400–800 mg/day additional dose range—while inaccurately stating the patient takes no baseline calcium (context notes 500 mg/day) and attributing malabsorption to celiac disease/PPI use rather than the patient's chronic diarrhea, microscopic colitis, and pancreatic insufficiency.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:436: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: While serum PTH (65.01), calcium (8.93), vitamin D (38.53), and phosphorus (3.79) match ground truth, the note omits the exact 24-hour urine calcium value (34 mg/24hr), contradicts the baseline DXA ground truth (reporting osteopenia at the femoral neck rather than osteoporosis), and extensively fabricates the patient's clinical history and medications. It completely omits the actual GI conditions driving malabsorption (chronic diarrhea, microscopic colitis, pancreatic insufficiency on Creon) and other diagnoses (MS, CVID), instead hallucinating celiac disease, GERD on omeprazole, breast cancer/tamoxifen, and hypothyroidism on levothyroxine. It also falsely states the patient takes no calcium (ignoring current calcium-vitamin D 500-200 daily) and tells her to continue a nonexistent Vitamin D 2,000 IU regimen, failing the malabsorption, supplementation, and clinical safety standards.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_secondary_hpt_diagnosis - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_calcium_supplementation - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 91.16s (0:01:31) ====================
+

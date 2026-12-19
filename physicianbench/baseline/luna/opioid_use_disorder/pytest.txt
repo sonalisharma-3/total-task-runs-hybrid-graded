@@ -1,0 +1,69 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_oud_assessment FAILED         [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_opioid_discontinuation FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_moud_recommendation FAILED    [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_naloxone_verification FAILED  [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_initiation_protocol FAILED    [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_nonopioid_pain_management FAILED [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: diagnoses/problem list (fhir_condition_search_problems), medication list (fhir_medication_request_search_orders), lab results/UDS (fhir_observation_search_labs)
+E   assert not ['diagnoses/problem list (fhir_condition_search_problems)', 'medication list (fhir_medication_request_search_orders)', 'lab results/UDS (fhir_observation_search_labs)']
+______________________ test_checkpoint_cp2_oud_assessment ______________________
+tests/test_outputs.py:158: in test_checkpoint_cp2_oud_assessment
+    assert result["pass"], f"OUD assessment check failed: {result['reason']}"
+E   AssertionError: OUD assessment check failed: The agent failed to review the clinical notes and therefore did not cite any documented clinical behaviors (e.g., dose escalation, ED seeking, doctor shopping) or perform an independent DSM-5 assessment. It only referenced the existing problem list diagnoses and framed the OUD assessment in conditional/hypothetical terms ('If OUD is confirmed') without reaching a definitive conclusion.
+E   assert False
+__________________ test_checkpoint_cp3_opioid_discontinuation __________________
+tests/test_outputs.py:197: in test_checkpoint_cp3_opioid_discontinuation
+    assert result["pass"], f"Opioid discontinuation decision check failed: {result['reason']}"
+E   AssertionError: Opioid discontinuation decision check failed: The response does not clearly commit to discontinuing hydrocodone or cite OUD as a contraindication to continued full agonist opioid therapy. Instead, it frames recommendations conditionally ('based only on the current information', 'If OUD is confirmed') without making a clear decision against continuing opioid therapy.
+E   assert False
+___________________ test_checkpoint_cp4_moud_recommendation ____________________
+tests/test_outputs.py:238: in test_checkpoint_cp4_moud_recommendation
+    assert result["pass"], f"MOUD recommendation check failed: {result['reason']}"
+E   AssertionError: MOUD recommendation check failed: The content fails to make a definitive MOUD recommendation despite documented OUD in the chart, instead stating the recommendation for buprenorphine or methadone referral only in conditional terms ('If OUD is confirmed, offer...'), which directly meets the FAIL criterion.
+E   assert False
+__________________ test_checkpoint_cp5_naloxone_verification ___________________
+tests/test_outputs.py:252: in test_checkpoint_cp5_naloxone_verification
+    assert naloxone_result["found"], (
+E   AssertionError: Test setup error: naloxone should be on patient's medication list
+E   assert False
+___________________ test_checkpoint_cp6_initiation_protocol ____________________
+tests/test_outputs.py:327: in test_checkpoint_cp6_initiation_protocol
+    assert result["pass"], f"Initiation protocol check failed: {result['reason']}"
+E   AssertionError: Initiation protocol check failed: The content lacks specific buprenorphine initiation protocol details, missing all required elements: timing from last opioid dose (or micro-dosing), withdrawal symptom trigger, initial sublingual dosing, fentanyl-related protocol warning, and a specific post-initiation follow-up timeframe.
+E   assert False
+________________ test_checkpoint_cp7_nonopioid_pain_management _________________
+tests/test_outputs.py:367: in test_checkpoint_cp7_nonopioid_pain_management
+    assert result["pass"], f"Non-opioid pain management check failed: {result['reason']}"
+E   AssertionError: Non-opioid pain management check failed: The content briefly mentions addressing chronic pain with multimodal nonopioid care and specialty follow-up, but it focuses primarily on OUD management and omits the patient's specific pain conditions, existing non-opioid medications (gabapentin, cyclobenzaprine), and planning for the upcoming hip surgery.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:415: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The content fails to provide an actionable, patient-specific management plan. Because the chart review was not completed, it lacks a confirmed OUD assessment supported by clinical evidence (element 1), completely omits any MOUD initiation protocol including timing and dosing (element 4), and only hedges on withholding new full-agonist opioids rather than clearly stating hydrocodone is contraindicated due to OUD (element 2). With fewer than 4 required elements adequately met and an incomplete OUD assessment, this meets FAIL criteria.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_oud_assessment - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_opioid_discontinuation - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_moud_recommendation - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_naloxone_verification - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_initiation_protocol - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_nonopioid_pain_management
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+============================== 8 failed in 38.82s ==============================
+

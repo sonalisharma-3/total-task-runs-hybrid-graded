@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_rotterdam_assessment PASSED   [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_workup_gap_identification FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_lab_orders FAILED             [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_treatment_recommendation PASSED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses/conditions (fhir_condition_search_problems), medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses/conditions (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)']
+________________ test_checkpoint_cp3_workup_gap_identification _________________
+tests/test_outputs.py:239: in test_checkpoint_cp3_workup_gap_identification
+    assert result["pass"], f"Workup gap identification failed: {result['reason']}"
+E   AssertionError: Workup gap identification failed: The note recommends ordering DHEA-S, FSH, and estradiol with basic rationale (screening for adrenal hyperandrogenism and ruling out premature ovarian insufficiency), but it failed to retrieve and review the existing EHR lab results (TSH 7.66, normal prolactin 16.79, normal testosterone 17, negative pregnancy test, and HbA1c 5.83%). As a result, it recommended a generic full oligomenorrhea panel—mistakenly listing already-completed tests as missing—rather than isolating the specific missing tests, and its test-specific interpretive reasoning was incomplete.
+E   assert False
+________________________ test_checkpoint_cp4_lab_orders ________________________
+tests/test_outputs.py:269: in test_checkpoint_cp4_lab_orders
+    assert result["found_count"] >= 3, (
+E   AssertionError: Expected all 3 lab orders (DHEAS, FSH, Estradiol), found 0. Missing: ['DHEAS', 'FSH', 'Estradiol']
+E   assert 0 >= 3
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:389: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: 3 of 4 required elements are present: Rotterdam criteria are appropriately evaluated as at least 2/3 (oligomenorrhea + PCO on ultrasound), missing labs (DHEA-S, FSH, estradiol) are listed as indicated, and appropriate uterine-protective hormonal treatment options (COC, LNG-IUD, cyclic MPA) are recommended with sound reasoning. However, the oligomenorrhea workup summary is missing all completed lab results from the EHR (TSH 7.66, Prolactin 16.79, Testosterone 17, negative pregnancy test), and consequently erroneously lists prolactin, testosterone, and pregnancy testing as still needing to be ordered.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_workup_gap_identification
+FAILED tests/test_outputs.py::test_checkpoint_cp4_lab_orders - AssertionError...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 4 failed, 2 passed in 53.91s =========================
+

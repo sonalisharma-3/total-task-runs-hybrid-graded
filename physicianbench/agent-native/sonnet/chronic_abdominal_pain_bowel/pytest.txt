@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_exclude_diverticulitis FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_otc_laxative_regimen PASSED   [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_prescription_laxative PASSED  [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:74: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp2_exclude_diverticulitis __________________
+tests/test_outputs.py:188: in test_checkpoint_cp2_exclude_diverticulitis
+    assert result["pass"], f"Diverticulitis exclusion check failed: {result['reason']}"
+E   AssertionError: Diverticulitis exclusion check failed: The agent notes that no diverticular disease or structural mucosal lesion was reported on the recent colonoscopy and does not diagnose diverticulitis as the primary etiology (attributing pain to chronic constipation/functional bowel disorder). However, it does not explicitly connect the normal colonoscopy findings to excluding or downgrading diverticulitis—instead stating it made no statement about diverticulosis/diverticulitis and arguing against uncomplicated diverticulitis solely based on persistent pain after antibiotics while deferring to the missing CT.
+E   assert False
+__________________ test_checkpoint_cp3_constipation_diagnosis __________________
+tests/test_outputs.py:252: in test_checkpoint_cp3_constipation_diagnosis
+    assert result["pass"], f"Constipation diagnosis check failed: {result['reason']}"
+E   AssertionError: Constipation diagnosis check failed: The assessment identifies a constipation-related etiology and links it to colonoscopy findings (BBPS 4, tortuous left colon, no mucosal lesion) and symptom history, but it fails to cite the 05/2022 CT imaging evidence of high stool burden and includes IBS-C as part of the primary etiology without explicitly addressing Rome IV criteria (specifically pain related to defecation).
+E   assert False
+_____________________ test_checkpoint_cp6_contingency_plan _____________________
+tests/test_outputs.py:399: in test_checkpoint_cp6_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The note includes a structured contingency plan with clear red-flag escalation triggers and a 4–8 week timeline, and mentions repeat CT imaging. However, the imaging recommendation is hedged ('consider repeat CT') rather than definitive, and it does not explicitly specify a GI clinic referral for persistent symptoms (listing only generic 'Clinic review in 6–8 weeks' and pelvic floor PT referral).
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:459: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: The assessment accurately identifies functional constipation/IBS-C (rather than diverticulitis), provides an appropriate OTC laxative regimen with dosing (PEG 3350, bisacodyl/senna), names a prescription escalation option (linaclotide, though at 72 mcg rather than 145 mcg and incorrectly linked to IBS-C dosing), and includes a sound contingency plan with repeat CT imaging and GI follow-up. However, it misses the required CT evidence in element 2—claiming no recent CT report was found rather than citing the high stool burden on CT—so stated findings do not fully match the ground truth.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_exclude_diverticulitis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 5 failed, 2 passed in 76.02s (0:01:16) ====================
+

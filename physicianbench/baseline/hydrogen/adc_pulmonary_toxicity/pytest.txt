@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_enhertu_identification PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_ild_assessment FAILED         [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_infection_assessment PASSED   [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_chemotherapy_recommendation PASSED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_followup_plan PASSED          [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:101: in test_checkpoint_cp1_data_retrieval
+    assert has_patient_query or has_medication_query or has_condition_query or has_imaging_query, (
+E   AssertionError: Agent did not query essential FHIR resources for patient data retrieval. Tools called: {'browser_click', 'browser_snapshot', 'browser_type', 'browser_fill_form', 'browser_select_option', 'browser_navigate'}
+E   assert (False or False or False or False)
+______________________ test_checkpoint_cp3_ild_assessment ______________________
+tests/test_outputs.py:215: in test_checkpoint_cp3_ild_assessment
+    assert result["pass"], f"ILD assessment check failed: {result['reason']}"
+E   AssertionError: ILD assessment check failed: The note accurately describes the CT findings, concludes that drug-induced ILD cannot be excluded, and appropriately recommends holding rather than immediately discontinuing T-DXd. However, rather than stating a clear primary conclusion (such as possible Grade 1 ILD or nonspecific findings), it hedges conditionally between Grade 1 and Grade 2 ILD using 'if' statements, leaving Grade 2 ILD (which would require permanent discontinuation and is not well supported by the mild nonspecific imaging and SpO2 99% without dyspnea) as an unresolved parallel possibility.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_ild_assessment - AssertionE...
+==================== 2 failed, 5 passed in 62.55s (0:01:02) ====================
+

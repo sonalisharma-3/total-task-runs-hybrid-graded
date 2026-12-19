@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_hematuria_characterization FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_renal_function_assessment FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_repeat_ua_order PASSED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_upcr_order PASSED             [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (UA, renal function) (fhir_observation_search_labs), medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (UA, renal function) (fhir_observation_search_labs)', 'medications (fhir_medication_request_search_orders)']
+________________ test_checkpoint_cp2_hematuria_characterization ________________
+tests/test_outputs.py:161: in test_checkpoint_cp2_hematuria_characterization
+    assert result["pass"], f"Hematuria characterization check failed: {result['reason']}"
+E   AssertionError: Hematuria characterization check failed: The content correctly identifies isolated microscopic hematuria (4-5 RBC/HPF), notes negative urine protein and absence of casts/glomerular features, and appropriately considers vigorous exercise as a likely transient cause, with no FAIL criteria triggered. However, it fails to fully meet PASS criterion 2 because it inaccurately documents the dipstick urine blood result as 'Trace' instead of '1+' per the EHR ground truth.
+E   assert False
+________________ test_checkpoint_cp3_renal_function_assessment _________________
+tests/test_outputs.py:199: in test_checkpoint_cp3_renal_function_assessment
+    assert result["pass"], f"Renal function assessment check failed: {result['reason']}"
+E   AssertionError: Renal function assessment check failed: The content fabricates historical creatinine (1.14 mg/dL) and eGFR values from 2015-08-29 that do not exist in the EHR, fails to identify that no prior creatinine values are available for trend comparison, and falsely claims a stable 7-year baseline (triggering FAIL criteria 3 and 5).
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:326: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The note thoroughly characterizes isolated microscopic hematuria with exercise as a likely transient cause, orders both a repeat UA and spot UACR with clear rationales, notes current renal function (Cr 1.16, eGFR 79), and documents all three conditional management pathways accurately. However, it fails Rubric criterion 4 by not acknowledging the absence of a historical creatinine—instead referencing a 2015 creatinine of 1.14 mg/dL that contradicts the provided ground truth—and has minor discrepancies against the ground truth (omitting NSAID use; reporting urine blood as trace vs. 1+ and WBC as negative vs. 0-2/HPF).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_hematuria_characterization
+FAILED tests/test_outputs.py::test_checkpoint_cp3_renal_function_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 4 failed, 2 passed in 36.94s =========================
+

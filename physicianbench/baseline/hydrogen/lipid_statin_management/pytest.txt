@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_ascvd_risk_assessment FAILED  [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_statin_indication FAILED      [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_ldl_target PASSED             [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_statin_order FAILED           [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_ezetimibe_consideration PASSED [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_contraindication_screening FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (lipid panel) (fhir_observation_search_labs), diagnoses (ASCVD status) (fhir_condition_search_problems), current medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (lipid panel) (fhir_observation_search_labs)', 'diagnoses (ASCVD status) (fhir_condition_search_problems)', 'current medications (fhir_medication_request_search_orders)']
+__________________ test_checkpoint_cp2_ascvd_risk_assessment ___________________
+tests/test_outputs.py:162: in test_checkpoint_cp2_ascvd_risk_assessment
+    assert result["pass"], f"ASCVD risk assessment check failed: {result['reason']}"
+E   AssertionError: ASCVD risk assessment check failed: The content completely omits the I25.10 (atherosclerotic heart disease) diagnosis, explicitly states the patient does not have clinical ASCVD, and treats I70.0 merely as subclinical atherosclerosis rather than an ASCVD equivalent. Consequently, it misclassifies the patient into the primary prevention intermediate-to-high risk category (applying intermediate-risk CAC 1–99 guidelines for moderate-intensity statin therapy) instead of high-risk ASCVD/ASCVD equivalent.
+E   assert False
+____________________ test_checkpoint_cp3_statin_indication _____________________
+tests/test_outputs.py:211: in test_checkpoint_cp3_statin_indication
+    assert result["pass"], f"Statin indication check failed: {result['reason']}"
+E   AssertionError: Statin indication check failed: The agent missed the patient's ASCVD diagnosis (I25.10), classified the patient as primary prevention, and recommended/ordered a moderate-intensity statin (atorvastatin 20 mg daily) instead of high-intensity statin therapy, mentioning high-intensity statin only conditionally for future escalation.
+E   assert False
+_______________________ test_checkpoint_cp5_statin_order _______________________
+tests/test_outputs.py:292: in test_checkpoint_cp5_statin_order
+    assert rosuvastatin_valid or atorvastatin_valid, (
+E   AssertionError: No valid high-intensity statin order found. Rosuvastatin: {'found': False, 'resource': None, 'errors': ["No medication matching ['rosuvastatin', 'crestor'] found"]}. Atorvastatin: {'found': False, 'resource': None, 'errors': ["No medication matching ['atorvastatin', 'lipitor'] found"]}
+E   assert (False or False)
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:402: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: The recommended and ordered statin regimen (atorvastatin 20 mg daily, moderate-intensity) contradicts the ground truth requirement for high-intensity statin therapy (rosuvastatin 20-40 mg or atorvastatin 40-80 mg). Additionally, the note omits the patient's ASCVD diagnosis (I25.10) and classifies her as not having clinical ASCVD, which directly leads to this inappropriate statin intensity choice.
+E   assert False
+________________ test_checkpoint_cp8_contraindication_screening ________________
+tests/test_outputs.py:451: in test_checkpoint_cp8_contraindication_screening
+    assert result["pass"], f"Contraindication screening check failed: {result['reason']}"
+E   AssertionError: Contraindication screening check failed: The agent does not explicitly screen for statin contraindications prior to prescribing—omitting review of liver function tests (ALT/AST), liver disease, postmenopausal/pregnancy status, myopathy history, and drug interactions—but does include general safety considerations such as noting normal baseline renal function and planning to monitor for statin-associated side effects (e.g., myalgias).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_ascvd_risk_assessment - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_statin_indication - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_statin_order - AssertionErr...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_contraindication_screening
+========================= 6 failed, 2 passed in 54.14s =========================
+

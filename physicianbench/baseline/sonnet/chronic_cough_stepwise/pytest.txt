@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_etiology_assessment PASSED    [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_nasal_steroid_order PASSED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_gerd_treatment FAILED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_ics_trial FAILED              [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_escalation_criteria PASSED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+______________________ test_checkpoint_cp4_gerd_treatment ______________________
+tests/test_outputs.py:294: in test_checkpoint_cp4_gerd_treatment
+    assert result["pass"], f"GERD treatment recommendation failed: {result['reason']}"
+E   AssertionError: GERD treatment recommendation failed: The plan includes a definitive GERD treatment step with valid acid suppression (PPI twice daily) and lifestyle modifications (reducing alcohol, avoiding late eating), but it places GERD as Step 3 after an asthma evaluation/trial (Step 2) rather than as Step 2 directly following unsuccessful Step 1 nasal therapy, and it does not explicitly state the trigger condition for initiating Step 3.
+E   assert False
+________________________ test_checkpoint_cp5_ics_trial _________________________
+tests/test_outputs.py:339: in test_checkpoint_cp5_ics_trial
+    assert result["pass"], f"ICS trial recommendation failed: {result['reason']}"
+E   AssertionError: ICS trial recommendation failed: The plan includes a specific ICS trial (budesonide-formoterol or low-dose ICS for 2–4 weeks), so it avoids a fail. However, it places the ICS trial at Step 2 (following only Step 1 upper airway therapy and before Step 3 reflux therapy) rather than as Step 3 following unsuccessful Steps 1–2, and frames it as an alternative to spirometry/methacholine testing rather than a definitive recommendation.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:441: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All six required clinical elements are addressed in a clear stepwise framework, including prior antibiotic failure, UACS therapy (fluticasone plus saline irrigation for 2–4 weeks), ICS/ICS-LABA trial, GERD therapy with lifestyle modifications, and escalation/referral criteria. However, there is a factual error in patient demographics (incorrectly calculating the patient's age as 66 on 2022-07-24 despite DOB 1960-07-17 making her 62, and erroneously flagging the chart's accurate age as a discrepancy), minor omissions in medication specifics (no specific PPI drug or dose named; no dose for the ICS/ICS-LABA trial), and the sequencing of GERD and ICS steps is reversed relative to the rubric with the ICS trial framed as an alternative rather than a definitive step.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_gerd_treatment - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_ics_trial - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 72.00s (0:01:12) ====================
+

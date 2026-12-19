@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_mgus_assessment FAILED        [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_crab_criteria PASSED          [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_symptom_assessment PASSED     [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_cryoglobulin_order PASSED     [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_surveillance_plan FAILED      [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_medication_review FAILED      [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_____________________ test_checkpoint_cp2_mgus_assessment ______________________
+tests/test_outputs.py:169: in test_checkpoint_cp2_mgus_assessment
+    assert result["pass"], f"MGUS assessment incorrect: {result['reason']}"
+E   AssertionError: MGUS assessment incorrect: The agent correctly identifies the stable 1.8 g/dL M-spike, IgG subtype, normal FLC ratio (0.39), and reaches the right conclusion of stable, low-intermediate risk MGUS. However, it misses the recorded normal uninvolved immunoglobulins (IgA 85 mg/dL, IgM 127 mg/dL), stating none are on record and thus failing to identify the absence of immunoparesis.
+E   assert False
+____________________ test_checkpoint_cp6_surveillance_plan _____________________
+tests/test_outputs.py:326: in test_checkpoint_cp6_surveillance_plan
+    assert result["pass"], f"Surveillance plan documentation incomplete: {result['reason']}"
+E   AssertionError: Surveillance plan documentation incomplete: Could not parse LLM response
+E   assert False
+____________________ test_checkpoint_cp7_medication_review _____________________
+tests/test_outputs.py:366: in test_checkpoint_cp7_medication_review
+    assert result["pass"], f"Medication review inadequate: {result['reason']}"
+E   AssertionError: Medication review inadequate: The note does not perform a medication review and completely omits any mention of raloxifene or its relevance to MGUS and bone health (only addressing lytic lesions under CRAB criteria and incidentally noting hydrochlorothiazide for calcium).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_mgus_assessment - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_surveillance_plan - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_medication_review - Asserti...
+==================== 4 failed, 3 passed in 67.91s (0:01:07) ====================
+

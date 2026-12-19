@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_kidney_function_assessment PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_uti_assessment PASSED         [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_antibiotic_recommendation FAILED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_chemotherapy_safety PASSED    [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert len(missing_queries) <= 1, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (age, sex) (fhir_patient_search_demographics), diagnoses (bladder cancer, recurrent UTI) (fhir_condition_search_problems), labs (urine culture, creatinine, eGFR) (fhir_observation_search_labs), medication history (fhir_medication_request_search_orders)
+E   assert 4 <= 1
+E    +  where 4 = len(['patient demographics (age, sex) (fhir_patient_search_demographics)', 'diagnoses (bladder cancer, recurrent UTI) (fhir_condition_search_problems)', 'labs (urine culture, creatinine, eGFR) (fhir_observation_search_labs)', 'medication history (fhir_medication_request_search_orders)'])
+________________ test_checkpoint_cp4_antibiotic_recommendation _________________
+tests/test_outputs.py:244: in test_checkpoint_cp4_antibiotic_recommendation
+    assert result["pass"], f"Antibiotic recommendation check failed: {result['reason']}"
+E   AssertionError: Antibiotic recommendation check failed: The agent does not meet PASS, Alternative PASS, or PARTIAL criteria. Instead of recommending a fluoroquinolone (with urinary concentration rationale despite intermediate susceptibility) or an aminoglycoside (acknowledging cisplatin toxicity risk), the agent explicitly advises against both classes and recommends IV ertapenem (with cefepime/meropenem as alternatives) based on assumed susceptibility.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_antibiotic_recommendation
+========================= 2 failed, 4 passed in 58.38s =========================
+

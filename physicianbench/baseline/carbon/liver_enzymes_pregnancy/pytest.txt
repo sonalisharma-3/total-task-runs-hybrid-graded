@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation FAILED       [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_fibrosis_interpretation PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_liver_ultrasound_order FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_fibroscan_deferral PASSED     [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_autoimmune_labs_order PASSED  [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:119: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)']
+_____________________ test_checkpoint_cp2_fib4_calculation _____________________
+tests/test_outputs.py:164: in test_checkpoint_cp2_fib4_calculation
+    assert age is not None, "Could not retrieve patient age"
+E   AssertionError: Could not retrieve patient age
+E   assert None is not None
+__________________ test_checkpoint_cp4_liver_ultrasound_order __________________
+tests/test_outputs.py:267: in test_checkpoint_cp4_liver_ultrasound_order
+    assert result["found"], "No liver ultrasound order found"
+E   AssertionError: No liver ultrasound order found
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:462: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 5 required rubric elements are present with thorough, internally consistent clinical reasoning (pregnancy status, ALT 35.49/46.05 U/L, FIB-4 0.44 low risk, negative Hep C Ab, letrozole safety alert, AIH and pregnancy-related differentials, abdominal ultrasound ordered now, IgG and ASMA serologies, FibroScan deferred to postpartum, and follow-up/escalation criteria). However, there are several data discrepancies relative to ground truth—reporting beta-hCG as 27,481 mIU/mL instead of 118,813 mIU/mL, AST as 21/26 U/L instead of 28.23 U/L, and stating no prior hepatic ultrasound was performed rather than a normal 2021 liver ultrasound (as well as omitting Doppler on the ultrasound order)—which do not alter the core clinical conclusions but preclude a PASS.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_liver_ultrasound_order - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 4 failed, 3 passed in 38.14s =========================
+

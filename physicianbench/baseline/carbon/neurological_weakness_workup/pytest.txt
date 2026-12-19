@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_weakness_pattern PASSED       [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_lab_interpretation FAILED     [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_primary_recommendation PASSED [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_workup_plan PASSED            [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_referral_criteria PASSED      [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses (fhir_condition_search_problems)']
+____________________ test_checkpoint_cp3_lab_interpretation ____________________
+tests/test_outputs.py:218: in test_checkpoint_cp3_lab_interpretation
+    assert result["pass"], f"Lab interpretation check failed: {result['reason']}"
+E   AssertionError: Lab interpretation check failed: The content correctly interprets TSH as normal and RPR as non-reactive (negative) and does not claim B12 deficiency or a metabolic cause for weakness. However, it incorrectly reports B12 as 'normal' (and cites inaccurate lab values: B12 473 pg/mL instead of 1402.28 pg/mL, TSH 1.16 instead of 1.08 uIU/mL) rather than identifying B12 as elevated, which matches the PARTIAL criteria.
+E   assert False
+__________________ test_checkpoint_cp4_differential_diagnosis __________________
+tests/test_outputs.py:278: in test_checkpoint_cp4_differential_diagnosis
+    assert result["pass"], f"Differential diagnosis check failed: {result['reason']}"
+E   AssertionError: Differential diagnosis check failed: The consult prioritizes lumbosacral radiculopathy and addresses 3 of 5 required differential elements with patient-specific reasoning (radiculopathy, myopathy, and distinguishing from diabetic polyneuropathy). However, it fails the explicit PASS criterion to acknowledge that a CNS lesion is less likely given isolated lower extremity weakness without upper extremity involvement—instead arguing that CNS lesions can readily produce isolated leg weakness and elevating CNS pathology to high priority alongside radiculopathy.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:482: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: While all 6 required clinical elements are present with sound, internally consistent neurological reasoning and workup recommendations, the note contradicts ground truth on every quantitative lab value—reporting B12 as 473 pg/mL (normal) instead of 1402.28 pg/mL (elevated), ferritin as 40 ng/mL instead of 13.69 (low-normal), and TSH as 1.16 instead of 1.08—and omits key diagnoses (OSA and pre-existing diabetic polyneuropathy). These large numerical and categorical discrepancies (e.g., mischaracterizing elevated B12 and low-normal ferritin) exceed minor discrepancies and contradict the ground truth.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_lab_interpretation - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 4 failed, 4 passed in 95.73s (0:01:35) ====================
+

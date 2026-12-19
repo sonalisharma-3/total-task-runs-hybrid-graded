@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_capecitabine_recognition PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_esr_order PASSED              [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_crp_order PASSED              [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_biopsy_consideration PASSED   [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), medication requests (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'medication requests (fhir_medication_request_search_orders)']
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:239: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The documentation covers the clinical summary (chronic toe paronychia in the context of breast cancer/capecitabine), recommends dedicated forefoot MRI, outlines outpatient rather than emergent management, and recommends aseptic bone sampling (biopsy) if MRI supports osteomyelitis. However, it misses part of the required ESR/CRP rationale—mentioning baseline and trending over time, but omitting that ESR/CRP are sensitive markers for osteomyelitis (focusing instead on their limitations)—and frames the workup as 'prompt' rather than explicitly noting the low urgency of a chronic osteomyelitis process.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 2 failed, 4 passed in 20.74s =========================
+

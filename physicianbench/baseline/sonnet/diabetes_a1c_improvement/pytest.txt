@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_a1c_assessment PASSED         [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_medication_deescalation PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_metformin_continuation PASSED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_a1c_monitoring_order PASSED   [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:386: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 6 required elements are present with appropriate de-escalation and follow-up recommendations, and A1C/eGFR values match ground truth. However, there are minor value discrepancies compared to ground truth: the patient's age is stated as 76 instead of 72 (despite listing DOB 1949-12-28 and visit date 2022-01-08), and the glipizide dose is listed as 5 mg daily rather than 2.5 mg daily (of a 5 mg tablet).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 2 failed, 4 passed in 34.81s =========================
+

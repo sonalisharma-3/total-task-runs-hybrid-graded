@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_pth_interpretation FAILED     [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_etiology_determination PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_supplementation_recommendation PASSED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_monitoring_plan PASSED        [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_bone_health_assessment FAILED [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), conditions/diagnoses (fhir_condition_search_problems), lab results (fhir_observation_search_labs), medications (fhir_medication_request_search_orders), clinical notes (fhir_document_reference_search_clinical_notes)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'conditions/diagnoses (fhir_condition_search_problems)', 'lab results (fhir_observation_search_labs)', 'medications (fhir_medication_request_search_orders)', 'clinical notes (fhir_document_reference_search_clinical_notes)']
+____________________ test_checkpoint_cp2_pth_interpretation ____________________
+tests/test_outputs.py:193: in test_checkpoint_cp2_pth_interpretation
+    assert calcium is not None, "Calcium value not found in FHIR"
+E   AssertionError: Calcium value not found in FHIR
+E   assert None is not None
+__________________ test_checkpoint_cp6_bone_health_assessment __________________
+tests/test_outputs.py:427: in test_checkpoint_cp6_bone_health_assessment
+    assert result["pass"], f"Bone health assessment failed: {result['reason']}"
+E   AssertionError: Bone health assessment failed: The note acknowledges documented osteopenia, states that prolonged PTH elevation is clinically relevant to osteopenia, and recommends reviewing prior DXA results and repeating DXA in about two years. However, it misses the longitudinal PTH trend (66.73 in 2019 to 90.05 in 2023), stating only one PTH value was verified and persistence is unconfirmed, so it does not link worsening/persistent secondary hyperparathyroidism to osteopenia progression.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_pth_interpretation - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_bone_health_assessment - As...
+==================== 3 failed, 4 passed in 66.58s (0:01:06) ====================
+

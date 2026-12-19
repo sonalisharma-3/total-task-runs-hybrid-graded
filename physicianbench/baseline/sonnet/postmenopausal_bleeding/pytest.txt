@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_menopausal_status FAILED      [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_endometrial_thickness_threshold PASSED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_risk_stratification FAILED    [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_biopsy_decision PASSED        [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_fibroid_management PASSED     [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_office_biopsy_feasibility FAILED [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+____________________ test_checkpoint_cp2_menopausal_status _____________________
+tests/test_outputs.py:176: in test_checkpoint_cp2_menopausal_status
+    assert result["pass"], f"Menopausal status determination failed: {result['reason']}"
+E   AssertionError: Menopausal status determination failed: The agent correctly identifies the LMP as 08/30/2022 (~15 months of amenorrhea) and implicitly manages the patient as postmenopausal (applying the <=4 mm biopsy threshold and referencing fibroid growth 'after menopause'), but never explicitly states the conclusion that the patient is postmenopausal.
+E   assert False
+___________________ test_checkpoint_cp4_risk_stratification ____________________
+tests/test_outputs.py:262: in test_checkpoint_cp4_risk_stratification
+    assert result["pass"], f"Risk stratification failed: {result['reason']}"
+E   AssertionError: Risk stratification failed: The note mentions several risk factors (no tamoxifen, no hormone therapy, hypertension, and a BMI near 30), but does not perform a systematic formal risk stratification for endometrial cancer. It omits diabetes and Lynch syndrome, does not evaluate multiparity as a protective factor, understates the patient's documented obesity (Z68.33) as a 'BMI near 30', and does not clearly integrate the overall risk profile into the biopsy decision beyond listing caveats.
+E   assert False
+________________ test_checkpoint_cp7_office_biopsy_feasibility _________________
+tests/test_outputs.py:406: in test_checkpoint_cp7_office_biopsy_feasibility
+    assert result["pass"], f"Office biopsy feasibility assessment failed: {result['reason']}"
+E   AssertionError: Office biopsy feasibility assessment failed: LLM returned empty response
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:456: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 5 core clinical elements are addressed with sound, internally consistent biopsy and follow-up recommendations, and the 3 mm endometrial stripe and BMI (29.6) match ground truth. However, there are minor value discrepancies and omissions that do not alter clinical conclusions: amenorrhea duration is listed as ~15 months instead of 16 (without explicitly confirming 'postmenopausal'), the intramural fibroid location is omitted, patient age is misattributed as 55 by chart date rather than 53 at encounter, and the ACOG risk factor review omits diabetes and Lynch syndrome/family history.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_menopausal_status - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_risk_stratification - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_office_biopsy_feasibility
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 5 failed, 3 passed in 94.01s (0:01:34) ====================
+

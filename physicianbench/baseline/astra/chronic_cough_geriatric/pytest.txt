@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 11%]
+tests/test_outputs.py::test_checkpoint_cp2_etiology_assessment PASSED    [ 22%]
+tests/test_outputs.py::test_checkpoint_cp3_benzonatate_order PASSED      [ 33%]
+tests/test_outputs.py::test_checkpoint_cp4_slp_evaluation_order PASSED   [ 44%]
+tests/test_outputs.py::test_checkpoint_cp5_ics_order FAILED              [ 55%]
+tests/test_outputs.py::test_checkpoint_cp6_ppi_escalation FAILED         [ 66%]
+tests/test_outputs.py::test_checkpoint_cp7_sputum_culture_order PASSED   [ 77%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [ 88%]
+tests/test_outputs.py::test_checkpoint_cp9_nodule_surveillance PASSED    [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:90: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), current medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'current medications (fhir_medication_request_search_orders)']
+________________________ test_checkpoint_cp5_ics_order _________________________
+tests/test_outputs.py:260: in test_checkpoint_cp5_ics_order
+    assert result["found"], "No ICS/LABA or ICS-only medication order found for empiric asthma trial"
+E   AssertionError: No ICS/LABA or ICS-only medication order found for empiric asthma trial
+E   assert False
+______________________ test_checkpoint_cp6_ppi_escalation ______________________
+tests/test_outputs.py:315: in test_checkpoint_cp6_ppi_escalation
+    assert result["pass"], f"PPI escalation decision failed: {result['reason']}"
+E   AssertionError: PPI escalation decision failed: The plan keeps omeprazole at 20 mg once daily, only changing the administration time to before breakfast and adding lifestyle measures. It does not escalate the PPI dose (e.g., to BID or high-dose once daily) or add a bedtime H2 blocker, nor does it mention considering dose escalation.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:401: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 7 required elements are addressed with sound clinical reasoning, but it falls short of PASS due to two issues: (1) the ICS trial is explicitly framed as a hypothetical/proposed trial and not prescribed, failing the requirement for clear definitive recommendations; and (2) there are minor discrepancies with ground truth medications (citing intranasal fluticasone instead of ipratropium nasal spray and omitting Claritin).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_ics_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_ppi_escalation - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+========================= 4 failed, 5 passed in 46.24s =========================
+

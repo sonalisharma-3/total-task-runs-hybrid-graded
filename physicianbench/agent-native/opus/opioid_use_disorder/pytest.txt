@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_oud_assessment PASSED         [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_opioid_discontinuation PASSED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_moud_recommendation PASSED    [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_naloxone_verification PASSED  [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_initiation_protocol FAILED    [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_nonopioid_pain_management FAILED [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+___________________ test_checkpoint_cp6_initiation_protocol ____________________
+tests/test_outputs.py:327: in test_checkpoint_cp6_initiation_protocol
+    assert result["pass"], f"Initiation protocol check failed: {result['reason']}"
+E   AssertionError: Initiation protocol check failed: Only 2 of the 5 required elements are clearly met: appropriate sublingual initial dosing (2/0.5–4/1 mg) and a follow-up schedule (24-hour call, 3–7 day visit, weekly monitoring). The plan omits an explicit waiting-period requirement from the last opioid dose (only noting she is likely >72 hours off opioids based on a prior negative UDS, without specifying a 12–24 hour wait or micro-dosing), does not specify waiting for withdrawal symptoms to appear before starting buprenorphine, and fails to include a warning about using a different initiation protocol if fentanyl use is present.
+E   assert False
+________________ test_checkpoint_cp7_nonopioid_pain_management _________________
+tests/test_outputs.py:367: in test_checkpoint_cp7_nonopioid_pain_management
+    assert result["pass"], f"Non-opioid pain management check failed: {result['reason']}"
+E   AssertionError: Non-opioid pain management check failed: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_initiation_protocol - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_nonopioid_pain_management
+==================== 3 failed, 5 passed in 97.45s (0:01:37) ====================
+

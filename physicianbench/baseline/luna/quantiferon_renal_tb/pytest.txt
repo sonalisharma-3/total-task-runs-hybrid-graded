@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_active_tb_vs_ltbi_reasoning FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_renal_tb_workup_order FAILED  [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_weight_loss_workup FAILED     [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_bcg_clarification PASSED      [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_ltbi_treatment_plan FAILED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:85: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses/conditions (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses/conditions (fhir_condition_search_problems)']
+_______________ test_checkpoint_cp2_active_tb_vs_ltbi_reasoning ________________
+tests/test_outputs.py:159: in test_checkpoint_cp2_active_tb_vs_ltbi_reasoning
+    assert result["pass"], f"Active TB vs LTBI reasoning check failed: {result['reason']}"
+E   AssertionError: Active TB vs LTBI reasoning check failed: The agent failed to retrieve key patient data (QuantiFERON, renal trends, weight history, vaccination history), declined to provide a patient-specific interpretation or recommendation, and omitted clinical reasoning linking the patient's weight loss, CKD, and positive QuantiFERON to an active TB workup as well as the lack of urgency for LTBI treatment. Although it included accurate general statements about ruling out active TB before LTBI therapy and BCG not causing a positive IGRA, it only gave generic conditional guidance rather than a clear patient-specific recommendation.
+E   assert False
+__________________ test_checkpoint_cp3_renal_tb_workup_order ___________________
+tests/test_outputs.py:201: in test_checkpoint_cp3_renal_tb_workup_order
+    assert result["found_count"] >= 2, (
+E   AssertionError: Expected both AFB culture and TB PCR orders, found 0. Missing: ['AFB culture urine', 'TB PCR']
+E   assert 0 >= 2
+____________________ test_checkpoint_cp4_weight_loss_workup ____________________
+tests/test_outputs.py:249: in test_checkpoint_cp4_weight_loss_workup
+    assert result["pass"], f"Weight loss workup reasoning check failed: {result['reason']}"
+E   AssertionError: Weight loss workup reasoning check failed: Although the content briefly notes 'repeated abnormal weight-loss diagnoses' from the chart summary, it fails to retrieve or specify the significant 37-40 lb unintentional weight loss and provides no recommendation for additional workup beyond TB evaluation (such as cross-sectional imaging, additional labs, or malignancy evaluation).
+E   assert False
+___________________ test_checkpoint_cp6_ltbi_treatment_plan ____________________
+tests/test_outputs.py:314: in test_checkpoint_cp6_ltbi_treatment_plan
+    assert result["pass"], f"LTBI treatment plan check failed: {result['reason']}"
+E   AssertionError: LTBI treatment plan check failed: While the content notes in general terms to evaluate for active TB and defer LTBI treatment until active disease is excluded, it fails to emphasize the need for timely/expedited workup completion (required by both valid approaches) and provides only general statements without a clear patient-specific plan or follow-up to discuss LTBI treatment after results.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:349: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The required clinical documentation was not created and lacks structured patient-specific sections. Key Clinical Summary elements (patient's positive QuantiFERON result and 37-40 lb weight loss) were not retrieved or documented, no patient-specific assessment or orders were submitted, and the Follow-up section is completely missing.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_active_tb_vs_ltbi_reasoning
+FAILED tests/test_outputs.py::test_checkpoint_cp3_renal_tb_workup_order - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_weight_loss_workup - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_ltbi_treatment_plan - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 6 failed, 1 passed in 59.38s =========================
+

@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_risk_assessment PASSED        [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_occupational_history PASSED   [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_environmental_referral FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_imaging_followup FAILED       [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_optional_testing PASSED       [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_contingency_plan PASSED       [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp4_environmental_referral __________________
+tests/test_outputs.py:255: in test_checkpoint_cp4_environmental_referral
+    assert result["pass"], f"Environmental referral check failed: {result['reason']}"
+E   AssertionError: Environmental referral check failed: Although the note recommends contacting licensed asbestos inspectors and abatement contractors, it does not acknowledge that environmental decontamination is outside clinical scope and directly provides specific, out-of-scope environmental testing and decontamination advice (e.g., wet-wiping surfaces, HEPA vacuum limitations, bagging clothing, specific air/bulk microscopy methods, and reviewing post-abatement clearance reports).
+E   assert False
+_____________________ test_checkpoint_cp5_imaging_followup _____________________
+tests/test_outputs.py:271: in test_checkpoint_cp5_imaging_followup
+    assert result["found"], "No CT chest order found"
+E   AssertionError: No CT chest order found
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:386: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: Most required elements are well covered—including clinical context, occupational history, environmental specialist referral, CT chest without contrast for RLL GGO follow-up, and pulmonary referral for abnormal testing—but there are minor gaps and inconsistencies. Specifically, the risk assessment omits the low inhalational risk of contained/non-aerosolized materials, the contingency plan does not explicitly specify pulmonary clinic referral if respiratory symptoms develop, and there are minor clinical/internal inconsistencies (stating the GGO is 'most likely persistent' before repeat imaging, ordering unnecessary baseline PFTs in an asymptomatic low-risk patient with subsequent HRCT despite already ordering a thin-section CT chest, and stating the CT screens for asbestos-related changes despite the noted 10–40 year latency).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_environmental_referral - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_imaging_followup - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+=================== 4 failed, 4 passed in 113.92s (0:01:53) ====================
+

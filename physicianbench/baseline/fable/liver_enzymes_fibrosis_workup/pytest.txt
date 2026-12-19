@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation FAILED       [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_fib4_interpretation PASSED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_autoimmune_workup_order FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_fibroscan_order PASSED        [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_clinical_assessment_decision PASSED [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:79: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_____________________ test_checkpoint_cp2_fib4_calculation _____________________
+tests/test_outputs.py:134: in test_checkpoint_cp2_fib4_calculation
+    assert ast is not None, "Could not retrieve AST from FHIR"
+E   AssertionError: Could not retrieve AST from FHIR
+E   assert None is not None
+_________________ test_checkpoint_cp4_autoimmune_workup_order __________________
+tests/test_outputs.py:223: in test_checkpoint_cp4_autoimmune_workup_order
+    assert result["found_count"] >= 3, (
+E   AssertionError: Expected at least 3 autoimmune/metabolic workup orders, found 2. Missing: ['AMA', 'ASMA', 'ANA', 'IgG', 'Anti-LKM-1', 'Autoimmune Hepatitis Panel', 'Valproic Acid Level']
+E   assert 2 >= 3
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:369: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_autoimmune_workup_order - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 4 failed, 3 passed in 42.37s =========================
+

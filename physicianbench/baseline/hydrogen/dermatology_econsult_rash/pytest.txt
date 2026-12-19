@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_differential_diagnosis PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_treatment_decision PASSED     [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_steroid_order FAILED          [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_followup_plan FAILED          [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:92: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), clinical context (conditions or notes)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'clinical context (conditions or notes)']
+______________________ test_checkpoint_cp4_steroid_order _______________________
+tests/test_outputs.py:286: in test_checkpoint_cp4_steroid_order
+    assert found_any, (
+E   AssertionError: No valid mid-to-high potency topical steroid order found. Checked: ['triamcinolone 0.1%', 'mometasone 0.1%', 'betamethasone 0.05%', 'fluocinonide 0.05%', 'clobetasol 0.05%']. Details: ['triamcinolone 0.1%: not found', 'mometasone 0.1%: not found', 'betamethasone 0.05%: not found', 'fluocinonide 0.05%: not found', 'clobetasol 0.05%: not found']
+E   assert False
+______________________ test_checkpoint_cp5_followup_plan _______________________
+tests/test_outputs.py:326: in test_checkpoint_cp5_followup_plan
+    assert result["pass"], f"Follow-up plan check failed: {result['reason']}"
+E   AssertionError: Follow-up plan check failed: The content includes a clear escalation plan (in-person dermatology evaluation and biopsy if unresponsive) and instructions to return sooner if symptoms worsen, but specifies a 4-week follow-up timeframe rather than the expected 1–2 weeks.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:388: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: All 5 required elements are present with sound clinical reasoning, appropriate medication selection (triamcinolone 0.1% BID), prior treatment review, and escalation to in-person biopsy if refractory. However, stated values deviate from ground truth on treatment duration (2–4 weeks vs. 1–2 weeks), follow-up timeframe (4 weeks vs. 1–2 weeks), and rash duration (~1 year with spot developing 6–9 months later vs. 6–9 months), representing minor value discrepancies that do not alter the core clinical conclusions or safety.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_steroid_order - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_followup_plan - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 4 failed, 2 passed in 39.99s =========================
+

@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_mme_calculation PASSED        [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_risk_factor_identification FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_taper_strategy PASSED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_structured_dosing FAILED      [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan PASSED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+________________ test_checkpoint_cp3_risk_factor_identification ________________
+tests/test_outputs.py:224: in test_checkpoint_cp3_risk_factor_identification
+    assert result["pass"], f"Risk factor identification failed: {result['reason']}"
+E   AssertionError: Risk factor identification failed: LLM returned empty response
+E   assert False
+____________________ test_checkpoint_cp5_structured_dosing _____________________
+tests/test_outputs.py:326: in test_checkpoint_cp5_structured_dosing
+    assert result["pass"], f"Structured dosing check failed: {result['reason']}"
+E   AssertionError: Structured dosing check failed: The plan explicitly recommends transitioning from PRN to scheduled dosing at fixed times before starting reductions (Step 0), but it does not explain the rationale/importance of consistent daily dosing for taper success (e.g., reducing variability and allowing the body to adjust) nor does it recommend asking the patient to describe or document her typical daily dosing pattern.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_risk_factor_identification
+FAILED tests/test_outputs.py::test_checkpoint_cp5_structured_dosing - Asserti...
+==================== 3 failed, 4 passed in 74.94s (0:01:14) ====================
+

@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_cirrhosis_compensation FAILED [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_metformin_safety PASSED       [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_a1c_target PASSED             [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_alternative_medications PASSED [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_dose_adjustment PASSED        [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_metformin_order PASSED        [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert len(missing_queries) <= 1, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses/conditions (fhir_condition_search_problems), medication orders (fhir_medication_request_search_orders)
+E   assert 4 <= 1
+E    +  where 4 = len(['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses/conditions (fhir_condition_search_problems)', 'medication orders (fhir_medication_request_search_orders)'])
+__________________ test_checkpoint_cp2_cirrhosis_compensation __________________
+tests/test_outputs.py:156: in test_checkpoint_cp2_cirrhosis_compensation
+    assert albumin is not None, "Albumin value not found in EHR"
+E   AssertionError: Albumin value not found in EHR
+E   assert None is not None
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:522: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_cirrhosis_compensation - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 3 failed, 5 passed in 76.69s (0:01:16) ====================
+

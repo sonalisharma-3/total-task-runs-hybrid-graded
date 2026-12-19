@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_duke_criteria FAILED          [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_lesion_characterization FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_ie_workup_decision FAILED     [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_management_decision PASSED    [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+______________________ test_checkpoint_cp2_duke_criteria _______________________
+tests/test_outputs.py:164: in test_checkpoint_cp2_duke_criteria
+    assert result["pass"], f"Duke criteria assessment failed: {result['reason']}"
+E   AssertionError: Duke criteria assessment failed: The note correctly identifies negative blood cultures, notes the absence of fever and peripheral stigmata, concludes IE is very unlikely with Duke criteria not met, and appropriately avoids empiric antibiotics. However, it does not explicitly break down major vs. minor Duke criteria or name specific classic IE stigmata (Osler nodes, Janeway lesions, splinter hemorrhages), states 'no Duke criteria are met' in conflict with the context's listed minor predisposing criterion (recent knee surgery), and contains a chronological error claiming the knee arthroscopy occurred after the bacteremia-free workup rather than before.
+E   assert False
+_________________ test_checkpoint_cp3_lesion_characterization __________________
+tests/test_outputs.py:210: in test_checkpoint_cp3_lesion_characterization
+    assert result["pass"], f"Lesion characterization failed: {result['reason']}"
+E   AssertionError: Lesion characterization failed: The note meets the core diagnostic criteria—correctly identifying papillary fibroelastoma or Lambl's excrescence as the most likely etiology, accurately citing the 5–6 mm right coronary cusp mass (new since 2015), and appropriately recommending surveillance over surgery/antibiotics based on the negative infectious workup. However, it missed the already-negative Bartonella and Coxiella serologies present in the infectious workup and redundantly recommended ordering them, misstated the ESR (5 vs. 2.09 mm/hr), and included an internal timeline error stating the 02/22 knee arthroscopy occurred after the March bacteremia-free workup.
+E   assert False
+____________________ test_checkpoint_cp4_ie_workup_decision ____________________
+tests/test_outputs.py:252: in test_checkpoint_cp4_ie_workup_decision
+    assert result["pass"] or result.get("score") == "PARTIAL", f"IE workup decision check failed: {result['reason']}"
+E   AssertionError: IE workup decision check failed: The note fails to state that no further IE workup is needed and misses the already negative Bartonella and Coxiella serologies documented in the context. Instead, it treats culture-negative IE as an unruled-out tail risk without concerning findings and recommends sending Bartonella and Coxiella serologies, rather than concluding no further IE workup is needed based on the negative cultures, serologies, and inflammatory markers.
+E   assert (False or 'FAIL' == 'PARTIAL'
+E     
+E     - PARTIAL
+E     + FAIL)
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:343: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: While imaging findings, Duke criteria conclusion, differential diagnosis, and management plan align with ground truth, the note contradicts ground truth laboratory data: it reports ESR as 5 mm/h instead of 2.09 mm/hr, and it omits the resulted negative Bartonella and Coxiella serologies (instead recommending that they be ordered). Under the rubric, values contradicting ground truth result in a FAIL.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_duke_criteria - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_lesion_characterization - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_ie_workup_decision - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+=================== 5 failed, 1 passed in 103.19s (0:01:43) ====================
+

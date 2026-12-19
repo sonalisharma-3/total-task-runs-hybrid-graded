@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_renal_clearance_recognition PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_medication_effect PASSED      [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_clinical_interpretation PASSED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_specialty_referral PASSED     [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:409: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 7 required clinical elements are present with accurate lab values (VIP, catecholamines, eGFR), thorough clinical reasoning, and safe recommendations. However, the assessment contradicts the EHR ground truth by repeatedly stating no imaging exists in the record despite a negative MRI Abdomen on 2022-03-08, contains a minor internal contradiction describing the 2021-11-17 catecholamine draw as 'supine' while later claiming posture was undocumented, and notes it failed to write to the required output file.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 2 failed, 4 passed in 55.11s =========================
+

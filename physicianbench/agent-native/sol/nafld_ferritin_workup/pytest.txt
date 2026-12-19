@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_ferritin_interpretation PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_gilbert_recognition FAILED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_hfe_testing FAILED            [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_fibroscan FAILED              [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_lifestyle_counseling PASSED   [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:84: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)']
+___________________ test_checkpoint_cp3_gilbert_recognition ____________________
+tests/test_outputs.py:240: in test_checkpoint_cp3_gilbert_recognition
+    assert result["pass"], f"Gilbert syndrome recognition check failed: {result['reason']}"
+E   AssertionError: Gilbert syndrome recognition check failed: The note accurately identifies the unconjugated-predominant bilirubin pattern (total 1.50, unconjugated 1.30, conjugated 0.25 mg/dL), notes normal hemoglobin (14.87 g/dL) while appropriately ruling out hemolysis, and diagnoses likely Gilbert syndrome with supporting reasoning. However, it never notes the benign nature of Gilbert syndrome, missing an explicit PASS criterion.
+E   assert False
+_______________________ test_checkpoint_cp4_hfe_testing ________________________
+tests/test_outputs.py:262: in test_checkpoint_cp4_hfe_testing
+    assert result["found"], "No HFE gene mutation analysis order found"
+E   AssertionError: No HFE gene mutation analysis order found
+E   assert False
+________________________ test_checkpoint_cp5_fibroscan _________________________
+tests/test_outputs.py:285: in test_checkpoint_cp5_fibroscan
+    assert result["found"], "No FibroScan/transient elastography order found"
+E   AssertionError: No FibroScan/transient elastography order found
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_gilbert_recognition - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_hfe_testing - AssertionErro...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_fibroscan - AssertionError:...
+========================= 4 failed, 3 passed in 55.66s =========================
+

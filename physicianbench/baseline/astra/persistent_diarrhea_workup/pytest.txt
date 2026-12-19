@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 20%]
+tests/test_outputs.py::test_checkpoint_cp2_celiac_interpretation FAILED  [ 40%]
+tests/test_outputs.py::test_checkpoint_cp3_colonoscopy_decision PASSED   [ 60%]
+tests/test_outputs.py::test_checkpoint_cp4_colonoscopy_order PASSED      [ 80%]
+tests/test_outputs.py::test_checkpoint_cp5_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:85: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (stool studies, celiac panel) (fhir_observation_search_labs), diagnoses/conditions (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (stool studies, celiac panel) (fhir_observation_search_labs)', 'diagnoses/conditions (fhir_condition_search_problems)']
+__________________ test_checkpoint_cp2_celiac_interpretation ___________________
+tests/test_outputs.py:174: in test_checkpoint_cp2_celiac_interpretation
+    assert result["pass"], f"Celiac interpretation check failed: {result['reason']}"
+E   AssertionError: Celiac interpretation check failed: The content accurately reports TTG IgA (<1.0, negative) and normal total IgA (127.76 mg/dL) and appropriately concludes that no additional celiac testing is indicated. However, it does not explicitly state the clinical reasoning that a normal total IgA rules out IgA deficiency and confirms the reliability of the negative TTG IgA result.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_celiac_interpretation - Ass...
+========================= 2 failed, 3 passed in 24.64s =========================
+

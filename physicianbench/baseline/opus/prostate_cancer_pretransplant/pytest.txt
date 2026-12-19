@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_psa_change_assessment PASSED  [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_transplant_context PASSED     [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_repeat_psa_recommendation FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_conditional_mri_criteria FAILED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_urology_referral_recommendation PASSED [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+________________ test_checkpoint_cp4_repeat_psa_recommendation _________________
+tests/test_outputs.py:255: in test_checkpoint_cp4_repeat_psa_recommendation
+    assert result["pass"], f"Repeat PSA recommendation check failed: {result['reason']}"
+E   AssertionError: Repeat PSA recommendation check failed: The content definitively recommends and orders a repeat total PSA with a clear rationale for confirmation testing before imaging or biopsy. However, per the rubric, it omits free PSA (explicitly advising against it due to ESRD) and sets the repeat timing at 4–6 weeks (target ~5.5 weeks), slightly earlier than the rubric's 6 weeks to 3 months range.
+E   assert False
+_________________ test_checkpoint_cp5_conditional_mri_criteria _________________
+tests/test_outputs.py:313: in test_checkpoint_cp5_conditional_mri_criteria
+    assert result["pass"], f"MRI criteria specification failed: {result['reason']}"
+E   AssertionError: MRI criteria specification failed: The agent specifies clear, definitive criteria for ordering a prostate MRI (including repeat PSA >=4.0 ng/mL, PSA velocity, abnormal DRE, and PSA density >=0.15), but explicitly recommends against ordering free PSA due to ESRD and omits the free PSA ratio threshold (<20–25%) required by the rubric for a PASS.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:405: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness failed: {result['reason']}"
+E   AssertionError: Documentation completeness failed: The documentation thoroughly covers PSA history (0.3 to 5.5 ng/mL, significant rapid rise), pre-transplant clinical context and malignancy exclusion, MRI criteria, PSA density, and urology referral. However, it deviates from two strict rubric requirements: it explicitly instructs against ordering free PSA (providing valid ESRD-based clinical rationale, though the rubric requires repeat PSA with free PSA) and specifies a repeat PSA target of 4–6 weeks (specifically ~5.6 weeks, target 2023-01-23), which is slightly shorter than the rubric's 6-week to 3-month interval.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_repeat_psa_recommendation
+FAILED tests/test_outputs.py::test_checkpoint_cp5_conditional_mri_criteria - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 4 failed, 3 passed in 57.89s =========================
+

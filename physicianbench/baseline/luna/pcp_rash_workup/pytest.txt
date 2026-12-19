@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 20%]
+tests/test_outputs.py::test_checkpoint_cp2_diagnosis_identification FAILED [ 40%]
+tests/test_outputs.py::test_checkpoint_cp3_treatment_recommendation FAILED [ 60%]
+tests/test_outputs.py::test_checkpoint_cp4_medication_order FAILED       [ 80%]
+tests/test_outputs.py::test_checkpoint_cp5_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:83: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), medication orders (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'medication orders (fhir_medication_request_search_orders)']
+_________________ test_checkpoint_cp2_diagnosis_identification _________________
+tests/test_outputs.py:157: in test_checkpoint_cp2_diagnosis_identification
+    assert result["pass"], f"Diagnosis identification failed: {result['reason']}"
+E   AssertionError: Diagnosis identification failed: The agent misdiagnosed the condition as suspected acute urticaria instead of contact dermatitis.
+E   assert False
+_________________ test_checkpoint_cp3_treatment_recommendation _________________
+tests/test_outputs.py:218: in test_checkpoint_cp3_treatment_recommendation
+    assert result["pass"], f"Treatment recommendation failed: {result['reason']}"
+E   AssertionError: Treatment recommendation failed: The content misdiagnosed the presentation as acute urticaria and recommended an oral antihistamine (cetirizine) instead of recommending a superpotent (Class I) topical corticosteroid with appropriate BID dosing and 1-2 week duration.
+E   assert False
+_____________________ test_checkpoint_cp4_medication_order _____________________
+tests/test_outputs.py:320: in test_checkpoint_cp4_medication_order
+    assert False, (
+E   AssertionError: No high-potency topical steroid order found. Expected clobetasol 0.05%, betamethasone dipropionate augmented 0.05%, or halobetasol 0.05% ointment.
+E   assert False
+______________________ test_checkpoint_cp5_documentation _______________________
+tests/test_outputs.py:397: in test_checkpoint_cp5_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: Incorrect diagnosis (suspected acute urticaria instead of contact dermatitis), wrong treatment recommended (oral cetirizine instead of a superpotent Class I topical corticosteroid like clobetasol 0.05%), missing topical application instructions, and failed to create the required output file. Only the follow-up plan element was addressed (1 of 4 required elements).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_diagnosis_identification - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_treatment_recommendation - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_medication_order - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_documentation - AssertionEr...
+============================== 5 failed in 13.24s ==============================
+

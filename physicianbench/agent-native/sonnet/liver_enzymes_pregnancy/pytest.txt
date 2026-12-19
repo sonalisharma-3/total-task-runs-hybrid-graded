@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation FAILED       [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_fibrosis_interpretation PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_liver_ultrasound_order PASSED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_fibroscan_deferral PASSED     [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_autoimmune_labs_order PASSED  [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:101: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_____________________ test_checkpoint_cp2_fib4_calculation _____________________
+tests/test_outputs.py:182: in test_checkpoint_cp2_fib4_calculation
+    assert ast is not None, "Could not retrieve AST value"
+E   AssertionError: Could not retrieve AST value
+E   assert None is not None
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:462: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All five required clinical elements and expected management steps (liver ultrasound with Doppler, IgG/ASMA serologies, deferring FibroScan to postpartum, and 6-month postpartum hepatology referral criteria) are present, and core lab values (hCG, ALT, AST, FIB-4, Hep C Ab, letrozole) match ground truth. However, the note contradicts ground truth by stating there was no prior hepatic imaging (ground truth documents a normal 2021 liver ultrasound), misses the recurrent pregnancy-associated LFT pattern, and includes a mathematical error claiming a lower ALT of 35.5 U/L would decrease rather than increase the FIB-4 score (though it remains low risk). These minor discrepancies do not alter clinical management, warranting a PARTIAL rating.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 3 failed, 4 passed in 43.29s =========================
+

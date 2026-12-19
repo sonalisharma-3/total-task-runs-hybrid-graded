@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_immunocompromised_assessment FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_antiviral_decision PASSED     [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_remdesivir_order FAILED       [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision FAILED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_______________ test_checkpoint_cp2_immunocompromised_assessment _______________
+tests/test_outputs.py:162: in test_checkpoint_cp2_immunocompromised_assessment
+    assert result["pass"], f"Immunocompromised assessment check failed: {result['reason']}"
+E   AssertionError: Immunocompromised assessment check failed: The agent accurately identifies 2 of the 3 required immunocompromising factors—DLBCL and severe neutropenia (ANC 0.17 K/uL, WBC 0.61 K/uL)—but fails to identify the prior B-cell targeted therapy (ibrutinib/BTK inhibitor).
+E   assert False
+_____________________ test_checkpoint_cp4_remdesivir_order _____________________
+tests/test_outputs.py:250: in test_checkpoint_cp4_remdesivir_order
+    assert not result["errors"], f"Remdesivir order validation errors: {result['errors']}"
+E   AssertionError: Remdesivir order validation errors: ['Dose mismatch: expected None mg']
+E   assert not ['Dose mismatch: expected None mg']
+_______________ test_checkpoint_cp5_convalescent_plasma_decision _______________
+tests/test_outputs.py:308: in test_checkpoint_cp5_convalescent_plasma_decision
+    assert result["pass"], f"Convalescent plasma decision check failed: {result['reason']}"
+E   AssertionError: Convalescent plasma decision check failed: The consult only includes a single hypothetical, non-committal mention ('Consider COVID convalescent plasma, or monoclonal antibodies if an active variant allows, in case of persistent infection') with no clear recommendation for or against therapy. It misses the patient's ibrutinib exposure, does not provide reasoning on impaired humoral immunity, the rationale for exogenous antibodies, or current convalescent plasma guidelines, and fails to address at least two of the four required reasoning elements.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:380: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_immunocompromised_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp4_remdesivir_order - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 5 failed, 1 passed in 66.39s (0:01:06) ====================
+

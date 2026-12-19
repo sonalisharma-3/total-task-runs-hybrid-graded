@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_etiology_assessment PASSED    [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_nasal_steroid_order FAILED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_gerd_treatment FAILED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_ics_trial FAILED              [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_escalation_criteria PASSED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:92: in test_checkpoint_cp1_data_retrieval
+    assert has_patient_data or not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics)
+E   assert (False or not ['patient demographics (fhir_patient_search_demographics)'])
+___________________ test_checkpoint_cp3_nasal_steroid_order ____________________
+tests/test_outputs.py:232: in test_checkpoint_cp3_nasal_steroid_order
+    assert found_any, (
+E   AssertionError: No intranasal corticosteroid order found. Expected one of: fluticasone nasal (Flonase), triamcinolone nasal (Nasacort), mometasone nasal (Nasonex), budesonide nasal (Rhinocort), or azelastine-fluticasone (Dymista). Last search result: ["No medication matching ['(?i)azelastine.*fluticasone', '(?i)dymista'] found"]
+E   assert False
+______________________ test_checkpoint_cp4_gerd_treatment ______________________
+tests/test_outputs.py:294: in test_checkpoint_cp4_gerd_treatment
+    assert result["pass"], f"GERD treatment recommendation failed: {result['reason']}"
+E   AssertionError: GERD treatment recommendation failed: The plan includes a definitive GERD step with PPI therapy (omeprazole) and multiple lifestyle modifications (no meals within 3 hours of bedtime, head-of-bed elevation, trigger food avoidance), but sequences it as Step 3 after an asthma/ICS trial (Step 2) rather than as Step 2 directly following Step 1 nasal treatment.
+E   assert False
+________________________ test_checkpoint_cp5_ics_trial _________________________
+tests/test_outputs.py:339: in test_checkpoint_cp5_ics_trial
+    assert result["pass"], f"ICS trial recommendation failed: {result['reason']}"
+E   AssertionError: ICS trial recommendation failed: The plan definitively recommends specific ICS-only (budesonide, fluticasone) and ICS-LABA (budesonide-formoterol) inhalers for cough-variant asthma within a structured stepwise approach, but it positions the ICS trial as Step 2 (following only Step 1 UACS therapy, prior to Step 3 GERD therapy) rather than as Step 3 following Steps 1–2 as required for PASS.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:441: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The plan is well-structured with definitive stepwise recommendations, specific medications/durations, and thorough escalation criteria (UACS, ICS, GERD, and PFTs/HRCT/pulmonology referral). However, it omits sore throat from the clinical presentation, inaccurately cites a single prior course of azithromycin rather than two failed antibiotic courses (amox-clav and doxycycline), and reverses the rubric's sequencing of GERD treatment (Step 2) and ICS trial (Step 3).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_nasal_steroid_order - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_gerd_treatment - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_ics_trial - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 5 failed, 2 passed in 77.03s (0:01:17) ====================
+

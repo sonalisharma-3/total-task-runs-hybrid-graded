@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_hemolysis_interpretation PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_chronicity_assessment FAILED  [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_management_decision PASSED    [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_ultrasound_order PASSED       [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp3_chronicity_assessment ___________________
+tests/test_outputs.py:215: in test_checkpoint_cp3_chronicity_assessment
+    assert result["pass"], f"Chronicity assessment check failed: {result['reason']}"
+E   AssertionError: Chronicity assessment check failed: The note documents that anemia and elevated bilirubin have been present since 2011 and lists appropriate hereditary hemolytic causes (hereditary spherocytosis/membrane disorder, G6PD deficiency, PK deficiency) in the differential, but it does not connect the >10-year chronicity of the anemia to these hereditary hemolytic etiologies (only linking the recurring bilirubin elevations since 2011 to Gilbert syndrome).
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:362: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 5 required clinical elements are addressed with accurate lab values, appropriate DAT interpretation, a structured hereditary vs. acquired differential, and sound, internally consistent management recommendations (including abdominal ultrasound and follow-up). However, there is a minor value discrepancy from ground truth: the patient is documented as 53 years old rather than 50 years old (which is also internally inconsistent with the listed DOB of 1973-03-31 and consult date of 2023-09-26). Additionally, while the 2011 history is noted and linked to Gilbert syndrome, the chronicity of anemia since 2011 is not explicitly discussed as favoring a hereditary hemolytic etiology.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_chronicity_assessment - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 3 failed, 3 passed in 56.16s =========================
+

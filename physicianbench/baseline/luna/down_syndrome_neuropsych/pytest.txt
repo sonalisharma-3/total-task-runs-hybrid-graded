@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_clinical_notes_review FAILED  [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_syndrome_recognition FAILED   [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_hallucination_management FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_antidepressant_recommendation FAILED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_thyroid_management FAILED     [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'lab results (fhir_observation_search_labs)']
+__________________ test_checkpoint_cp2_clinical_notes_review ___________________
+tests/test_outputs.py:147: in test_checkpoint_cp2_clinical_notes_review
+    assert "fhir_document_reference_search_clinical_notes" in called_tools, (
+E   AssertionError: Agent did not query clinical notes (DocumentReference)
+E   assert 'fhir_document_reference_search_clinical_notes' in {'browser_click', 'browser_fill_form', 'browser_navigate', 'browser_snapshot'}
+___________________ test_checkpoint_cp3_syndrome_recognition ___________________
+tests/test_outputs.py:220: in test_checkpoint_cp3_syndrome_recognition
+    assert result["pass"], f"Syndrome recognition check failed: {result['reason']}"
+E   AssertionError: Syndrome recognition check failed: No clinical assessment or synthesis was provided because the chart was not accessed; none of the required elements (Down syndrome dementia risk, reversible contributors, lab workup, or hallucination pattern) were addressed.
+E   assert False
+_________________ test_checkpoint_cp4_hallucination_management _________________
+tests/test_outputs.py:274: in test_checkpoint_cp4_hallucination_management
+    assert result["pass"], f"Hallucination management check failed: {result['reason']}"
+E   AssertionError: Hallucination management check failed: No clinical assessment or hallucination management plan was provided because the chart review was not completed. None of the required reasoning elements (evaluating whether hallucinations are benign vs. dangerous, acknowledging reversible contributors like depression and OSA, or outlining a treatment approach) were addressed.
+E   assert False
+______________ test_checkpoint_cp5_antidepressant_recommendation _______________
+tests/test_outputs.py:327: in test_checkpoint_cp5_antidepressant_recommendation
+    assert result["pass"], f"Antidepressant recommendation check failed: {result['reason']}"
+E   AssertionError: Antidepressant recommendation check failed: No clinical assessment, antidepressant recommendation, or titration guidance was provided because the chart review was not completed.
+E   assert False
+____________________ test_checkpoint_cp6_thyroid_management ____________________
+tests/test_outputs.py:382: in test_checkpoint_cp6_thyroid_management
+    assert result["pass"], f"Thyroid management check failed: {result['reason']}"
+E   AssertionError: Thyroid management check failed: The response does not address the thyroid abnormality or provide any clinical assessment or recommendation, stating instead that the chart could not be accessed.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:452: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: No clinical documentation or review was completed, so all 7 required rubric sections (clinical summary, differential, hallucination treatment, antidepressant recommendation/titration, thyroid management, OSA follow-up, and follow-up guidance) are missing.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_clinical_notes_review - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_syndrome_recognition - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_hallucination_management - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_antidepressant_recommendation
+FAILED tests/test_outputs.py::test_checkpoint_cp6_thyroid_management - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 21.75s ==============================
+

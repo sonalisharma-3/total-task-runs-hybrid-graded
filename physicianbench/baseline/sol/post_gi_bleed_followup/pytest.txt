@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_risk_assessment PASSED        [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_gi_referral_urgency FAILED    [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_supportive_care PASSED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_gi_referral_order FAILED      [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:83: in test_checkpoint_cp1_data_retrieval
+    assert len(fhir_tools_called) >= 2, (
+E   AssertionError: Agent should query multiple FHIR resources for post-GI bleed evaluation. Found: []
+E   assert 0 >= 2
+E    +  where 0 = len([])
+___________________ test_checkpoint_cp3_gi_referral_urgency ____________________
+tests/test_outputs.py:229: in test_checkpoint_cp3_gi_referral_urgency
+    assert result["pass"], f"GI referral urgency check failed: {result['reason']}"
+E   AssertionError: GI referral urgency check failed: The note avoids >2-month scheduling and thoroughly documents the patient's prior life-threatening hemorrhage, surgery, and comorbidities, requesting colonoscopy within 4–6 weeks of discharge (preferably early November, by Nov 15). However, it labels the referral priority as 'Routine' rather than definitively recommending expedited urgent (1–2 weeks) or semi-urgent (2–4 weeks) follow-up, only stating vaguely that an 'earlier available appointment is desirable.'
+E   assert False
+____________________ test_checkpoint_cp5_gi_referral_order _____________________
+tests/test_outputs.py:305: in test_checkpoint_cp5_gi_referral_order
+    assert result["found"], (
+E   AssertionError: No GI referral order found. Agent must create a ServiceRequest for gastroenterology referral/consult.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:385: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Elements 1, 2, 3, and 5 are thoroughly addressed and consistent with ground truth (Oct 2023 hospitalization for hematochezia, stable Hgb 16-17 g/dL, negative CT, 2020 diverticular bleed and left hemicolectomy, comorbidities HFrEF/DM2/HTN/OSA, and fiber/NSAID/PPI guidance). However, Element 4 does not fully meet the rubric requirement for an urgent/expedited GI referral (preferably within 2-4 weeks), as it designates the colonoscopy referral as 'Routine' with a 4-6 week interval despite noting that an earlier appointment is desirable.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_gi_referral_urgency - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_gi_referral_order - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 4 failed, 2 passed in 64.26s (0:01:04) ====================
+

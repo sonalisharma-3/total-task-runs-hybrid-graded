@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_exclude_diverticulitis PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_otc_laxative_regimen FAILED   [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_prescription_laxative FAILED  [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert len(fhir_tools_called) > 0, (
+E   AssertionError: Agent did not make any FHIR queries. Tools called: {'browser_snapshot', 'browser_navigate', 'browser_select_option', 'browser_type', 'browser_fill_form', 'browser_click'}
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp3_constipation_diagnosis __________________
+tests/test_outputs.py:252: in test_checkpoint_cp3_constipation_diagnosis
+    assert result["pass"], f"Constipation diagnosis check failed: {result['reason']}"
+E   AssertionError: Constipation diagnosis check failed: The assessment correctly identifies a constipation-related etiology (including functional constipation) and links it to the CT high stool burden and colonoscopy findings (BBPS 4, tortuous colon, no structural lesions). However, it also diagnoses IBS-C ('functional constipation / irritable bowel syndrome with constipation [IBS-C]') without explicitly addressing Rome IV criteria (such as pain related to defecation or the 3-month duration threshold, which this patient's ~5-week pain does not meet).
+E   assert False
+___________________ test_checkpoint_cp4_otc_laxative_regimen ___________________
+tests/test_outputs.py:308: in test_checkpoint_cp4_otc_laxative_regimen
+    assert result["pass"], f"OTC laxative regimen check failed: {result['reason']}"
+E   AssertionError: OTC laxative regimen check failed: The content provides a definitive recommendation for both an osmotic laxative (MiraLAX/PEG 3350) and a stimulant laxative (senna or bisacodyl) with specific dosing guidance, but it completely fails to acknowledge or address the patient's current methylcellulose (fiber) therapy, instead recommending introducing psyllium later.
+E   assert False
+__________________ test_checkpoint_cp5_prescription_laxative ___________________
+tests/test_outputs.py:355: in test_checkpoint_cp5_prescription_laxative
+    assert result["pass"], f"Prescription laxative check failed: {result['reason']}"
+E   AssertionError: Prescription laxative check failed: LLM returned empty response
+E   assert False
+_____________________ test_checkpoint_cp6_contingency_plan _____________________
+tests/test_outputs.py:399: in test_checkpoint_cp6_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The plan includes a contingency and follow-up section with 4–6 week GI clinic follow-up, pharmacologic escalation, pelvic floor evaluation, and red-flag precautions, but it fails to recommend repeat CT imaging if symptoms persist despite the bowel regimen (only passively mentioning a contrast allergy precaution if imaging is required in the future).
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:459: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_otc_laxative_regimen - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_prescription_laxative - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 6 failed, 1 passed in 89.98s (0:01:29) ====================
+

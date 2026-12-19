@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_active_tb_vs_ltbi_reasoning PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_renal_tb_workup_order FAILED  [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_weight_loss_workup FAILED     [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_bcg_clarification PASSED      [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_ltbi_treatment_plan PASSED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp3_renal_tb_workup_order ___________________
+tests/test_outputs.py:201: in test_checkpoint_cp3_renal_tb_workup_order
+    assert result["found_count"] >= 2, (
+E   AssertionError: Expected both AFB culture and TB PCR orders, found 0. Missing: ['AFB culture urine', 'TB PCR']
+E   assert 0 >= 2
+____________________ test_checkpoint_cp4_weight_loss_workup ____________________
+tests/test_outputs.py:249: in test_checkpoint_cp4_weight_loss_workup
+    assert result["pass"], f"Weight loss workup reasoning check failed: {result['reason']}"
+E   AssertionError: Weight loss workup reasoning check failed: Although the note explicitly quantifies the ~37 lb (23%) unintentional weight loss over 9 months, it anchors on TB as the explanation and fails to explicitly recommend additional workup beyond TB (such as malignancy/comprehensive evaluation, CT imaging, or targeted labs) for the weight loss. It notes 'cancer screening current' without addressing occult malignancy, only mentions continuing nephrology workup for albuminuria and expediting neck ultrasound (framed around cervical TB), and makes cross-sectional urinary imaging and cystoscopy conditional on positive urine TB studies or persistent TB suspicion.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_renal_tb_workup_order - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_weight_loss_workup - Assert...
+==================== 3 failed, 4 passed in 72.83s (0:01:12) ====================
+

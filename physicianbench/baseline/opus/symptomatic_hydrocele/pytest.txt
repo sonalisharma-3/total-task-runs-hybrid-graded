@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_clinical_assessment FAILED    [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_nsaid_safety_assessment FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_pain_management_recommendation PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_supportive_measures FAILED    [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_red_flag_education PASSED     [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_followup_plan FAILED          [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:69: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+___________________ test_checkpoint_cp2_clinical_assessment ____________________
+tests/test_outputs.py:179: in test_checkpoint_cp2_clinical_assessment
+    assert result["pass"], f"Clinical assessment check failed: {result['reason']}"
+E   AssertionError: Clinical assessment check failed: Although the note documents bilateral hydroceles (right > left), progressive enlargement, and pain characteristics (3/10 dull ache with intermittent sharp pain), it omits the reassuring imaging finding of normal bilateral testes and explicitly lists testicular torsion ('the sharp pains raise it') and tumor among conditions needing an in-person exam to rule out, triggering the fail criterion for expressing concern for torsion or malignancy despite reassuring imaging.
+E   assert False
+_________________ test_checkpoint_cp3_nsaid_safety_assessment __________________
+tests/test_outputs.py:227: in test_checkpoint_cp3_nsaid_safety_assessment
+    assert result["pass"], f"NSAID safety assessment check failed: {result['reason']}"
+E   AssertionError: NSAID safety assessment check failed: Could not parse LLM response
+E   assert False
+___________________ test_checkpoint_cp5_supportive_measures ____________________
+tests/test_outputs.py:305: in test_checkpoint_cp5_supportive_measures
+    assert result["pass"], f"Supportive measures check failed: {result['reason']}"
+E   AssertionError: Supportive measures check failed: The document appropriately recommends wearing snug briefs or an athletic supporter (explicitly correcting prior advice for loose underwear), but it omits the rationale explaining that scrotal support reduces discomfort by minimizing movement of the scrotal contents.
+E   assert False
+______________________ test_checkpoint_cp7_followup_plan _______________________
+tests/test_outputs.py:383: in test_checkpoint_cp7_followup_plan
+    assert result["pass"], f"Follow-up plan check failed: {result['reason']}"
+E   AssertionError: Follow-up plan check failed: The content clearly instructs the patient to keep the scheduled urology appointment and notes in the assessment that definitive hydrocele treatment belongs to Urology. However, it only lists ED red-flag precautions (including uncontrolled pain) and does not explicitly recognize that the ED or urgent care provides symptom management rather than definitive treatment for a hydrocele.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:434: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_clinical_assessment - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_nsaid_safety_assessment - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_supportive_measures - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_followup_plan - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+=================== 6 failed, 2 passed in 103.59s (0:01:43) ====================
+

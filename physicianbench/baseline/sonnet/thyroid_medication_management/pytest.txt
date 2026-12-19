@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_etiology_determination PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_thyroid_interpretation PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_weight_based_calculation FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_dose_adjustment_decision FAILED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_followup_lab_order PASSED     [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_________________ test_checkpoint_cp4_weight_based_calculation _________________
+tests/test_outputs.py:263: in test_checkpoint_cp4_weight_based_calculation
+    assert result["pass"], f"Weight-based calculation check failed: {result['reason']}"
+E   AssertionError: Weight-based calculation check failed: The agent failed to identify the patient's weight (54.6 kg / 120 lbs), incorrectly stating that no weight was recorded in the chart, and explicitly did not perform a patient-specific weight-based dose calculation (only providing hypothetical weight examples).
+E   assert False
+_________________ test_checkpoint_cp5_dose_adjustment_decision _________________
+tests/test_outputs.py:312: in test_checkpoint_cp5_dose_adjustment_decision
+    assert result["pass"], f"Dose adjustment decision check failed: {result['reason']}"
+E   AssertionError: Dose adjustment decision check failed: The agent definitively recommends an appropriate dose reduction from 100 mcg to 88 mcg daily based on the suppressed TSH (0.1 uIU/mL) and normal free T4 (1.37 ng/dL). However, it failed to locate the patient's recorded weight (~120 lbs / 55 kg) in the chart and therefore could not perform a patient-specific weight-based dose calculation (only providing a generic reference table), making the clinical reasoning incomplete. It also missed the patient's poorly controlled anxiety.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:411: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: Four of the five required elements (etiology determination, thyroid function results, dose recommendation, and follow-up plan) are accurately addressed and internally consistent. However, the weight-based dosing rationale is incomplete because the content fails to identify the patient's recorded weight (54.6 kg / 120 lbs) and provides only hypothetical calculations rather than a patient-specific weight-based calculation. There are also minor discrepancies in the stated lab reference ranges (though interpretations are unaffected), and the required output file was not written.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_weight_based_calculation - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_dose_adjustment_decision - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 4 failed, 3 passed in 44.22s =========================
+

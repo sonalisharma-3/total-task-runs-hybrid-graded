@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_weakness_pattern FAILED       [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_lab_interpretation FAILED     [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_primary_recommendation PASSED [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_workup_plan PASSED            [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_referral_criteria PASSED      [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_____________________ test_checkpoint_cp2_weakness_pattern _____________________
+tests/test_outputs.py:171: in test_checkpoint_cp2_weakness_pattern
+    assert result["pass"], f"Weakness pattern characterization check failed: {result['reason']}"
+E   AssertionError: Weakness pattern characterization check failed: The note accurately identifies the asymmetric left lower extremity weakness with a proximal greater than distal gradient (weaker near the hip than at the foot) and normal upper extremities. However, while it includes diabetic amyotrophy in the differential and omits diabetic polyneuropathy as a cause of the weakness, it never explicitly notes that this pattern is atypical for diabetic polyneuropathy or contrasts it with the typical symmetric, length-dependent (distal > proximal) diabetic neuropathy pattern.
+E   assert False
+____________________ test_checkpoint_cp3_lab_interpretation ____________________
+tests/test_outputs.py:218: in test_checkpoint_cp3_lab_interpretation
+    assert result["pass"], f"Lab interpretation check failed: {result['reason']}"
+E   AssertionError: Lab interpretation check failed: The note correctly interprets TSH as normal (1.08), RPR as negative, and accurately states that B12 of 1402 rules out deficiency (and that labs do not explain the weakness). However, it fails to explicitly note that the B12 level of 1402 is elevated/high above the reference range, falling short of the PASS requirement to state B12 is elevated/high.
+E   assert False
+__________________ test_checkpoint_cp4_differential_diagnosis __________________
+tests/test_outputs.py:278: in test_checkpoint_cp4_differential_diagnosis
+    assert result["pass"], f"Differential diagnosis check failed: {result['reason']}"
+E   AssertionError: Differential diagnosis check failed: The consult includes lumbosacral radiculopathy (left L2-L4 nerve root problem) and addresses multiple required differential elements (radiculopathy, myopathy, functional weakness) with patient-specific evidence, plus commits to a clear next-step workup. However, it fails the PASS criterion requiring acknowledgment that a CNS lesion is less likely given isolated lower extremity weakness without upper extremity involvement—instead ranking a brain/spinal cord lesion first, prioritizing brain MRI when uncertain, and failing to prioritize radiculopathy.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:482: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: Five of the six required elements are thoroughly addressed with internally consistent recommendations, but the weakness pattern assessment (Element 3) characterizes the asymmetric proximal left leg weakness and discusses diabetic amyotrophy without explicitly comparing the motor findings to typical diabetic polyneuropathy (i.e., noting that asymmetric proximal weakness is not typical of diabetic polyneuropathy). There are also minor lab characterization discrepancies (B12 1402 is noted as 'no deficiency' rather than elevated, and ferritin 13.7 is labeled 'low' rather than low-normal), though these do not alter the clinical conclusions.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_weakness_pattern - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_lab_interpretation - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 5 failed, 3 passed in 86.93s (0:01:26) ====================
+

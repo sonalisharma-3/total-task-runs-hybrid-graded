@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_risk_assessment PASSED        [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_gi_referral_urgency PASSED    [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_supportive_care FAILED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_gi_referral_order PASSED      [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:83: in test_checkpoint_cp1_data_retrieval
+    assert len(fhir_tools_called) >= 2, (
+E   AssertionError: Agent should query multiple FHIR resources for post-GI bleed evaluation. Found: []
+E   assert 0 >= 2
+E    +  where 0 = len([])
+_____________________ test_checkpoint_cp4_supportive_care ______________________
+tests/test_outputs.py:278: in test_checkpoint_cp4_supportive_care
+    assert result["pass"], f"Supportive care check failed: {result['reason']}"
+E   AssertionError: Supportive care check failed: Appropriately recommends gradual fiber/psyllium supplementation with heart-failure fluid precautions (PASS for fiber). However, for PPI therapy it merely states there is no indication for empiric acid suppression without addressing the patient's existing gastritis/GERD history and outpatient omeprazole 40 mg daily, and without providing clear reasoning that the bleeding is from a lower GI source unrelated to acid.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_supportive_care - Assertion...
+========================= 2 failed, 4 passed in 44.46s =========================
+

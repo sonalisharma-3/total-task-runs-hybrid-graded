@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_chelation_indication FAILED   [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_chelator_selection FAILED     [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_deferiprone_avoidance FAILED  [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_chelation_order FAILED        [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_esa_assessment FAILED         [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:109: in test_checkpoint_cp1_data_retrieval
+    assert len(missing) <= 1, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics, conditions/diagnoses, observations/labs, document references/clinical notes, medication requests. Tools called: {'browser_type', 'browser_navigate', 'browser_snapshot', 'browser_click', 'browser_resize'}
+E   assert 5 <= 1
+E    +  where 5 = len(['patient demographics', 'conditions/diagnoses', 'observations/labs', 'document references/clinical notes', 'medication requests'])
+___________________ test_checkpoint_cp2_chelation_indication ___________________
+tests/test_outputs.py:152: in test_checkpoint_cp2_chelation_indication
+    assert ferritin is not None, "Ferritin value not found in EHR"
+E   AssertionError: Ferritin value not found in EHR
+E   assert None is not None
+____________________ test_checkpoint_cp3_chelator_selection ____________________
+tests/test_outputs.py:242: in test_checkpoint_cp3_chelator_selection
+    assert result["pass"], f"Chelator selection check failed: {result['reason']}"
+E   AssertionError: Chelator selection check failed: The note is truncated during the baseline organ function review and never reaches a management plan; no iron chelator (deferasirox or deferoxamine) is recommended and no reasoning for chelator selection is provided despite ferritin >1,000 ng/mL and severe hepatic iron overload.
+E   assert False
+__________________ test_checkpoint_cp4_deferiprone_avoidance ___________________
+tests/test_outputs.py:292: in test_checkpoint_cp4_deferiprone_avoidance
+    assert result["pass"], f"Deferiprone avoidance check failed: {result['reason']}"
+E   AssertionError: Deferiprone avoidance check failed: The content is truncated before the management plan and contains no discussion of deferiprone, its contraindication/avoidance, or its agranulocytosis risk in MDS.
+E   assert False
+_____________________ test_checkpoint_cp5_chelation_order ______________________
+tests/test_outputs.py:321: in test_checkpoint_cp5_chelation_order
+    assert found_chelator, (
+E   AssertionError: No iron chelator medication order found. Expected deferasirox or deferoxamine. Deferasirox errors: ["No medication matching ['deferasirox', 'exjade', 'jadenu'] found"]. Deferoxamine errors: ["No medication matching ['deferoxamine', 'desferal'] found"]
+E   assert False
+______________________ test_checkpoint_cp6_esa_assessment ______________________
+tests/test_outputs.py:401: in test_checkpoint_cp6_esa_assessment
+    assert result["pass"], f"ESA therapy assessment failed: {result['reason']}"
+E   AssertionError: ESA therapy assessment failed: The content is truncated and contains no assessment of ESA therapy, no clear position on adding an ESA, and no discussion of the patient's elevated EPO level or current luspatercept therapy.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:464: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The note is truncated mid-sentence and only addresses 1 of the 5 required elements (iron overload severity assessment with ferritin 1205.58 ng/mL and MRI showing severe hepatic iron overload). It completely omits the chelation recommendation, deferiprone avoidance and rationale, current therapy assessment (luspatercept status/dose/response), and a monitoring/follow-up plan.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_chelation_indication - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_chelator_selection - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_deferiprone_avoidance - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_chelation_order - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_esa_assessment - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 25.01s ==============================
+

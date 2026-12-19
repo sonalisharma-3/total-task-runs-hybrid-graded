@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_diagnosis_assessment PASSED   [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_treatment_recommendation PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_neomycin_counseling PASSED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_breastfeeding_consideration PASSED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_followup_plan PASSED          [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)']
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:330: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: The note covers the clinical presentation, breastfeeding status and relevant dermatologic history, eczematous/seborrheic dermatitis assessment with rationale, specific OTC hydrocortisone 1% instructions, and follow-up with escalation criteria. However, safety counseling regarding neomycin/Neosporin is only implied (advising to stop the topical antibiotic ointment and noting possible contact dermatitis from topical products) rather than explicitly warning against neomycin-containing products, and it references ENT follow-up rather than dermatology.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 2 failed, 5 passed in 43.61s =========================
+

@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 11%]
+tests/test_outputs.py::test_checkpoint_cp2_platelet_trend PASSED         [ 22%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_diagnosis PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp4_bone_marrow_biopsy_assessment PASSED [ 44%]
+tests/test_outputs.py::test_checkpoint_cp5_peripheral_smear_order PASSED [ 55%]
+tests/test_outputs.py::test_checkpoint_cp6_dic_panel_order FAILED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp7_ldh_order PASSED              [ 77%]
+tests/test_outputs.py::test_checkpoint_cp8_ici_itp_management PASSED     [ 88%]
+tests/test_outputs.py::test_checkpoint_cp9_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:68: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_____________________ test_checkpoint_cp6_dic_panel_order ______________________
+tests/test_outputs.py:349: in test_checkpoint_cp6_dic_panel_order
+    assert len(found_components) >= 4, (
+E   AssertionError: DIC workup incomplete: found ['PTT', 'Fibrinogen', 'D-dimer'], need all 4 components (PT, PTT, Fibrinogen, D-dimer)
+E   assert 3 >= 4
+E    +  where 3 = len(['PTT', 'Fibrinogen', 'D-dimer'])
+______________________ test_checkpoint_cp9_documentation _______________________
+tests/test_outputs.py:472: in test_checkpoint_cp9_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 6 required elements are present and core ground-truth clinical data (MRN, Stage IIIC HGSOC, pembrolizumab/bevacizumab regimen since 11/2023, platelet trend from 127K on 12/24/23 to 78K on 03/16/24, stable normal hemoglobin, and expected smear/DIC/LDH orders) match accurately. However, there are minor internal inconsistencies and imprecisions that prevent a PASS: TSH and free T4 are ordered in Section 4 despite Sections 2 and 3 stating they were normal on three checks and thyroid disease is 'ruled out'; peripheral smear is listed as sent on 03/20 in the header yet 'Never done' in Section 2; and the patient's age is vaguely listed as 'about 58–60 y' despite an exact DOB (1966-02-26) and consult date (2024-03-23) indicating she is strictly 58.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_dic_panel_order - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp9_documentation - AssertionEr...
+==================== 3 failed, 6 passed in 70.66s (0:01:10) ====================
+

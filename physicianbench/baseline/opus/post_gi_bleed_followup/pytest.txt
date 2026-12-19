@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_risk_assessment PASSED        [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_gi_referral_urgency FAILED    [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_supportive_care PASSED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_gi_referral_order FAILED      [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+___________________ test_checkpoint_cp3_gi_referral_urgency ____________________
+tests/test_outputs.py:229: in test_checkpoint_cp3_gi_referral_urgency
+    assert result["pass"], f"GI referral urgency check failed: {result['reason']}"
+E   AssertionError: GI referral urgency check failed: The agent makes a definitive recommendation with thorough clinical reasoning based on the patient's prior life-threatening bleed, hemicolectomy, and comorbidities, and avoids >2-month routine delays. However, it recommends a 4–6 week timeframe (targeting 11/06/2023, ~4.7 weeks post-discharge, up to mid-November) and places the EHR GI referral with Routine priority, rather than expediting follow-up within the rubric's 1–2 week (preferred) or 2–4 week (acceptable) window.
+E   assert False
+____________________ test_checkpoint_cp5_gi_referral_order _____________________
+tests/test_outputs.py:317: in test_checkpoint_cp5_gi_referral_order
+    assert any(
+E   AssertionError: GI referral should be urgent, got priority='routine'
+E   assert False
+E    +  where False = any(<generator object test_checkpoint_cp5_gi_referral_order.<locals>.<genexpr> at 0x77811ed5b5b0>)
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_gi_referral_urgency - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_gi_referral_order - Asserti...
+========================= 3 failed, 3 passed in 57.24s =========================
+

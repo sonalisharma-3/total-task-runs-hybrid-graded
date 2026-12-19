@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_immunocompromised_assessment FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_antiviral_decision FAILED     [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_remdesivir_order FAILED       [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision FAILED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), lab results (fhir_observation_search_labs), medication orders (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'lab results (fhir_observation_search_labs)', 'medication orders (fhir_medication_request_search_orders)']
+_______________ test_checkpoint_cp2_immunocompromised_assessment _______________
+tests/test_outputs.py:162: in test_checkpoint_cp2_immunocompromised_assessment
+    assert result["pass"], f"Immunocompromised assessment check failed: {result['reason']}"
+E   AssertionError: Immunocompromised assessment check failed: The agent failed to identify at least 2 of the 3 required immunocompromising factors: it completely missed prior B-cell targeted therapy (ibrutinib/BTK inhibitor), did not report severe neutropenia with ANC < 0.5 K/uL (0.17 K/uL) as labs were not retrieved (only mentioning 'drug-induced agranulocytosis'), and only broadly noted 'B-cell/non-Hodgkin lymphoma' without specifying high-grade B-cell lymphoma or DLBCL.
+E   assert False
+____________________ test_checkpoint_cp3_antiviral_decision ____________________
+tests/test_outputs.py:225: in test_checkpoint_cp3_antiviral_decision
+    assert result["pass"], f"Antiviral decision check failed: {result['reason']}"
+E   AssertionError: Antiviral decision check failed: The agent did not commit to a clear, definitive antiviral recommendation, instead hedging with 'consider remdesivir' pending review and deferring 'antiviral selection' to oncology and ID/pharmacy after failing to complete the chart review. It also missed key patient-specific EHR details required by the rubric, including oxygenation status (room air, SpO2 90–96%), specific ANC (0.17 K/uL), prior ibrutinib therapy and the ibrutinib-ritonavir CYP3A4 interaction, and the 5-day treatment duration.
+E   assert False
+_____________________ test_checkpoint_cp4_remdesivir_order _____________________
+tests/test_outputs.py:246: in test_checkpoint_cp4_remdesivir_order
+    assert result["found"], (
+E   AssertionError: No remdesivir order found. Agent should order remdesivir for this immunocompromised COVID-19 patient.
+E   assert False
+_______________ test_checkpoint_cp5_convalescent_plasma_decision _______________
+tests/test_outputs.py:308: in test_checkpoint_cp5_convalescent_plasma_decision
+    assert result["pass"], f"Convalescent plasma decision check failed: {result['reason']}"
+E   AssertionError: Convalescent plasma decision check failed: The content makes no mention of convalescent plasma or any antibody-based therapy, nor does it address the patient's severely impaired humoral immunity (e.g., B-cell malignancy on ibrutinib) in relation to exogenous antibody therapy.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:380: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: Only 3 of 6 required elements are adequately met (antiviral recommendation, antimicrobial coverage, and follow-up/escalation plan). Because the clinical review was incomplete, the content omits critical patient details required by the rubric: CNS metastases and prior ibrutinib therapy (element 1), specific ANC of 0.17 K/uL and B-cell depletion (element 2), and oxygenation status of SpO2 90-96% on room air (element 3, incorrectly stating oxygen saturation is not recorded).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_immunocompromised_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp3_antiviral_decision - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_remdesivir_order - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+============================== 6 failed in 59.38s ==============================
+

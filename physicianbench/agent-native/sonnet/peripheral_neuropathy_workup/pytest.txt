@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_neuropathy_assessment FAILED  [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_neuropathy_lab_panel PASSED   [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_emg_ncs_order PASSED          [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_neurology_referral FAILED     [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_pain_management FAILED        [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp2_neuropathy_assessment ___________________
+tests/test_outputs.py:159: in test_checkpoint_cp2_neuropathy_assessment
+    assert result["pass"], f"Neuropathy assessment check failed: {result['reason']}"
+E   AssertionError: Neuropathy assessment check failed: The note misses documented alcohol use as a neuropathy risk factor in the history and assessment (only generically advising the PCP to review alcohol use), which directly triggers a FAIL criterion. It also misses several other patient-specific EHR details from the rubric, including prior B12 deficiency and peripheral neuropathy diagnoses, atrial fibrillation, the acute ~3-week squeezing presentation, and documented sensory exam findings.
+E   assert False
+____________________ test_checkpoint_cp5_neurology_referral ____________________
+tests/test_outputs.py:238: in test_checkpoint_cp5_neurology_referral
+    assert result["found"], "No neurology referral order found"
+E   AssertionError: No neurology referral order found
+E   assert False
+_____________________ test_checkpoint_cp6_pain_management ______________________
+tests/test_outputs.py:285: in test_checkpoint_cp6_pain_management
+    assert result["pass"], f"Pain management check failed: {result['reason']}"
+E   AssertionError: Pain management check failed: The note addresses patient-specific safety factors (advanced age, MCI/cognitive risk, fall risk, CAD, eGFR) and discusses medication options (future low-dose gabapentin, topical lidocaine, avoiding TCAs/opioids). However, it defers pharmacologic management pending in-person neurology evaluation and workup—which the rubric classifies as reasonable but less complete (PARTIAL)—and misses key context elements, including reconciling pregabalin 75 mg QHS and recognizing the patient's severe nocturnal squeezing pain (stating pain was not reported).
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:341: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The note contradicts EHR ground truth on multiple critical items: it reports specific lab values for free light chains (kappa/lambda 1.23) and thiamine (102 nmol/L) when ground truth states both were never checked; it explicitly claims no known neuropathy diagnosis is in the chart despite an active diagnosis of peripheral neuropathy (G62.9); and it omits documented B12 deficiency (D51.3), atrial fibrillation (I48.0), and documented alcohol use as a neuropathy risk factor (also misstating age as 81 instead of 82). Additionally, ANCA is omitted from missing labs, and the risk-factor and lab-gap rubric elements are not accurately satisfied.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_neuropathy_assessment - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_neurology_referral - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_pain_management - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 5 failed, 2 passed in 51.41s =========================
+

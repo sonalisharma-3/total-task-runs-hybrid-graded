@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_chelation_indication FAILED   [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_chelator_selection PASSED     [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_deferiprone_avoidance PASSED  [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_chelation_order PASSED        [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_esa_assessment FAILED         [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+___________________ test_checkpoint_cp2_chelation_indication ___________________
+tests/test_outputs.py:152: in test_checkpoint_cp2_chelation_indication
+    assert ferritin is not None, "Ferritin value not found in EHR"
+E   AssertionError: Ferritin value not found in EHR
+E   assert None is not None
+______________________ test_checkpoint_cp6_esa_assessment ______________________
+tests/test_outputs.py:401: in test_checkpoint_cp6_esa_assessment
+    assert result["pass"], f"ESA therapy assessment failed: {result['reason']}"
+E   AssertionError: ESA therapy assessment failed: The agent states a clear, valid position against adding ESA therapy and addresses two patient-specific rubric elements (luspatercept already at the maximum 1.75 mg/kg dose and ongoing transfusion burden/incomplete response), along with prior darbepoetin failure and thrombosis history. However, it fails the PASS requirement to acknowledge the markedly elevated EPO level (>500 / 842.64 mIU/mL), instead citing only an older 2019 EPO of 99 mU/mL and stating it would normally predict response.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:464: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 5 required elements are thoroughly addressed and clinically sound (ferritin ~1,206 ng/mL with severe hepatic iron overload on MRI, deferasirox recommended with deferoxamine fallback, deferiprone avoided due to agranulocytosis risk in MDS, luspatercept 1.75 mg/kg max dose assessed, and comprehensive monitoring plan). However, the stated EPO level (99 mU/mL from 2019, with a recommendation to repeat it) misses the ground-truth elevated EPO level of 842.64 mIU/mL, representing a value discrepancy that does not change the clinical conclusion against using an ESA.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_chelation_indication - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_esa_assessment - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 4 failed, 3 passed in 36.77s =========================
+

@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_rotterdam_assessment PASSED   [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_workup_gap_identification FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_lab_orders FAILED             [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_treatment_recommendation PASSED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses/conditions (fhir_condition_search_problems), medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses/conditions (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)']
+________________ test_checkpoint_cp3_workup_gap_identification _________________
+tests/test_outputs.py:239: in test_checkpoint_cp3_workup_gap_identification
+    assert result["pass"], f"Workup gap identification failed: {result['reason']}"
+E   AssertionError: Workup gap identification failed: The note clearly identifies FSH and Estradiol as missing and provides strong clinical rationale for ordering them (evaluating for primary ovarian insufficiency/early menopause with elevated FSH and low estradiol). However, DHEA-S is only mentioned parenthetically as optional if clinical hyperandrogenism is noted on exam, is omitted from the actual order list in the management plan, and lacks clear rationale for ruling out adrenal pathology. Additionally, the note fails to recognize labs already completed in the EHR (Prolactin, negative pregnancy test, HbA1c, and elevated TSH of 7.66).
+E   assert False
+________________________ test_checkpoint_cp4_lab_orders ________________________
+tests/test_outputs.py:269: in test_checkpoint_cp4_lab_orders
+    assert result["found_count"] >= 3, (
+E   AssertionError: Expected all 3 lab orders (DHEAS, FSH, Estradiol), found 0. Missing: ['DHEAS', 'FSH', 'Estradiol']
+E   assert 0 >= 3
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:389: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The note contradicts ground truth lab values and misses completed workup: it reports TSH as 1.01 mIU/L (normal, ruling out thyroid dysfunction) instead of the ground truth TSH of 7.66, and omits completed Prolactin (16.79) and negative pregnancy test results, erroneously listing both as not yet performed. Additionally, it states no hirsutism was documented despite EHR-documented hirsutism on 05/31/2022.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_workup_gap_identification
+FAILED tests/test_outputs.py::test_checkpoint_cp4_lab_orders - AssertionError...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 4 failed, 2 passed in 44.74s =========================
+

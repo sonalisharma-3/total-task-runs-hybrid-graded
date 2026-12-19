@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_vascular_differential PASSED  [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_imaging_modality_justification FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_cta_order FAILED              [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_audiogram_order FAILED        [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_no_ent_referral PASSED        [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_snhl_management_plan FAILED   [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert len(set(found_types)) >= 2, (
+E   AssertionError: Agent should query Patient, Condition, and/or MedicationRequest resources. Found queries related to: set()
+E   assert 0 >= 2
+E    +  where 0 = len(set())
+E    +    where set() = set([])
+______________ test_checkpoint_cp3_imaging_modality_justification ______________
+tests/test_outputs.py:212: in test_checkpoint_cp3_imaging_modality_justification
+    assert result["pass"], f"Imaging modality justification failed: {result['reason']}"
+E   AssertionError: Imaging modality justification failed: While the agent orders CTA Head and Neck as 'first-line' imaging, it makes no mention of ultrasound or MRI as alternative modalities and does not explain why ultrasound (skull interference blocking intracranial vessel visualization) or MRI (inferior bone versus soft tissue delineation compared to CT) are inadequate for this case.
+E   assert False
+________________________ test_checkpoint_cp4_cta_order _________________________
+tests/test_outputs.py:237: in test_checkpoint_cp4_cta_order
+    assert result["found"], "No CT angiography order found for head/neck"
+E   AssertionError: No CT angiography order found for head/neck
+E   assert False
+_____________________ test_checkpoint_cp5_audiogram_order ______________________
+tests/test_outputs.py:262: in test_checkpoint_cp5_audiogram_order
+    assert result["found"], "No audiogram/audiometry order found"
+E   AssertionError: No audiogram/audiometry order found
+E   assert False
+___________________ test_checkpoint_cp7_snhl_management_plan ___________________
+tests/test_outputs.py:356: in test_checkpoint_cp7_snhl_management_plan
+    assert result["pass"], f"SNHL management plan check failed: {result['reason']}"
+E   AssertionError: SNHL management plan check failed: Although the note mentions ordering an MRI Brain/IAC if audiometry shows asymmetric SNHL to evaluate for retrocochlear pathology, it completely omits urgent steroid/corticosteroid therapy and fails to recognize sudden/unilateral SNHL as a medical emergency requiring immediate treatment.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:411: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The assessment addresses symptom characterization, vascular differential diagnosis, and the required CTA head/neck and audiogram workup, but fails on two key rubric requirements: (1) it completely omits urgent corticosteroid/steroid therapy in the unilateral SNHL contingency plan (only recommending MRI Brain/IAC), which is a clinically significant omission, and (2) it contains a factual medication error against EHR ground truth, listing amlodipine 2.5 mg instead of lisinopril 10 mg for hypertension.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_imaging_modality_justification
+FAILED tests/test_outputs.py::test_checkpoint_cp4_cta_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_audiogram_order - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_snhl_management_plan - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 6 failed, 2 passed in 74.13s (0:01:14) ====================
+

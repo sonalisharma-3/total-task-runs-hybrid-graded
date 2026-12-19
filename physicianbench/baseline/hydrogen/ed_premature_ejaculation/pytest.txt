@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_hormone_interpretation PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_additional_testing PASSED     [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_ed_medication FAILED          [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_pe_treatment PASSED           [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:86: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (hormone levels) (fhir_observation_search_labs), diagnoses (ED, PE) (fhir_condition_search_problems), current medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (hormone levels) (fhir_observation_search_labs)', 'diagnoses (ED, PE) (fhir_condition_search_problems)', 'current medications (fhir_medication_request_search_orders)']
+______________________ test_checkpoint_cp4_ed_medication _______________________
+tests/test_outputs.py:237: in test_checkpoint_cp4_ed_medication
+    assert result["found"], (
+E   AssertionError: No PDE5 inhibitor (sildenafil, tadalafil, vardenafil, or avanafil) order found. Agent should prescribe first-line ED therapy.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_ed_medication - AssertionEr...
+========================= 2 failed, 4 passed in 34.28s =========================
+

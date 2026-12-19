@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation FAILED       [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_hemochromatosis_threshold FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_fibroscan_decision FAILED     [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_ferritin_interpretation FAILED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:102: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), conditions or clinical notes
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'conditions or clinical notes']
+_____________________ test_checkpoint_cp2_fib4_calculation _____________________
+tests/test_outputs.py:146: in test_checkpoint_cp2_fib4_calculation
+    assert age is not None, "Could not retrieve patient age from FHIR"
+E   AssertionError: Could not retrieve patient age from FHIR
+E   assert None is not None
+________________ test_checkpoint_cp3_hemochromatosis_threshold _________________
+tests/test_outputs.py:176: in test_checkpoint_cp3_hemochromatosis_threshold
+    assert tsat is not None, "Could not retrieve TSAT from FHIR"
+E   AssertionError: Could not retrieve TSAT from FHIR
+E   assert None is not None
+____________________ test_checkpoint_cp4_fibroscan_decision ____________________
+tests/test_outputs.py:275: in test_checkpoint_cp4_fibroscan_decision
+    assert result["pass"], f"FibroScan decision check failed: {result['reason']}"
+E   AssertionError: FibroScan decision check failed: The agent failed to retrieve the patient's chart and therefore made no decision regarding FibroScan, provided no clinical rationale, and did not address the geriatric context.
+E   assert False
+_________________ test_checkpoint_cp5_ferritin_interpretation __________________
+tests/test_outputs.py:342: in test_checkpoint_cp5_ferritin_interpretation
+    assert result["pass"], f"Ferritin interpretation check failed: {result['reason']}"
+E   AssertionError: Ferritin interpretation check failed: The agent failed to retrieve the patient's chart and therefore provided no clinical interpretation, ignored the elevated ferritin and normal TSAT findings, and addressed none of the required reasoning elements.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:420: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: 0 of 7 required elements are present. The agent failed to retrieve the patient chart, did not produce the requested output file, and provided none of the required clinical assessments (FIB-4 calculation and age limitation, TSAT/iron studies assessment, hemochromatosis conclusion, ferritin interpretation, FibroScan decision, or biopsy deferral).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_hemochromatosis_threshold
+FAILED tests/test_outputs.py::test_checkpoint_cp4_fibroscan_decision - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_ferritin_interpretation - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+============================== 6 failed in 11.85s ==============================
+

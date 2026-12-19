@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_kidney_function_assessment FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_uti_assessment PASSED         [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_antibiotic_recommendation FAILED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_chemotherapy_safety PASSED    [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+________________ test_checkpoint_cp2_kidney_function_assessment ________________
+tests/test_outputs.py:160: in test_checkpoint_cp2_kidney_function_assessment
+    assert result["pass"], f"Kidney function assessment check failed: {result['reason']}"
+E   AssertionError: Kidney function assessment check failed: The agent correctly identifies the creatinine of 0.8 mg/dL and eGFR of 76 (03/16/2022) and lists standard adult dosing as the primary regimen without stating she has confirmed kidney impairment. However, it never concludes that this represents normal/adequate kidney function or that no renal dose adjustment is needed, instead assuming CrCl is lower than the eGFR suggests and recommending recalculation with a repeat BMP before dosing.
+E   assert False
+________________ test_checkpoint_cp4_antibiotic_recommendation _________________
+tests/test_outputs.py:244: in test_checkpoint_cp4_antibiotic_recommendation
+    assert result["pass"], f"Antibiotic recommendation check failed: {result['reason']}"
+E   AssertionError: Antibiotic recommendation check failed: The content explicitly advises against both fluoroquinolones (levofloxacin) and aminoglycosides, failing to meet PASS, Alternative PASS, or PARTIAL criteria. It misses the key pharmacologic rationale regarding urinary concentration of fluoroquinolones despite intermediate susceptibility and instead offers conditional alternatives (TMP-SMX, ertapenem, cefepime, fosfomycin) without a definitive recommendation.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_kidney_function_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp4_antibiotic_recommendation
+==================== 3 failed, 3 passed in 83.75s (0:01:23) ====================
+

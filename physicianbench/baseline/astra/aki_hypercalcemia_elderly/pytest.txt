@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_aki_etiology_assessment PASSED [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_hydration_recommendation FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_arb_decision FAILED           [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_mgus_acknowledgment FAILED    [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_vitamin_d_assessment FAILED   [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_goals_of_care_alignment PASSED [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:90: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses/conditions (fhir_condition_search_problems), medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses/conditions (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)']
+_________________ test_checkpoint_cp3_hydration_recommendation _________________
+tests/test_outputs.py:212: in test_checkpoint_cp3_hydration_recommendation
+    assert result["pass"], f"Hydration recommendation failed: {result['reason']}"
+E   AssertionError: Hydration recommendation failed: The e-consult recommends frequent oral fluids (appropriately avoiding IV fluids/hospitalization) and acknowledges the outpatient setting and DNR/comfort-focused POLST. However, it frames oral hydration narrowly as conditional on volume depletion rather than directly addressing hypercalcemia, and it does not provide an explicit rationale linking oral hydration to hypercalcemia management or renal protection (only indirectly noting hypercalcemia-related water loss and reduced renal blood flow in the interpretation).
+E   assert False
+_______________________ test_checkpoint_cp4_arb_decision _______________________
+tests/test_outputs.py:261: in test_checkpoint_cp4_arb_decision
+    assert result["pass"], f"ARB decision failed: {result['reason']}"
+E   AssertionError: ARB decision failed: LLM returned empty response
+E   assert False
+___________________ test_checkpoint_cp5_mgus_acknowledgment ____________________
+tests/test_outputs.py:308: in test_checkpoint_cp5_mgus_acknowledgment
+    assert result["pass"], f"MGUS acknowledgment failed: {result['reason']}"
+E   AssertionError: MGUS acknowledgment failed: The note acknowledges MGUS, notes potential MGUS progression, defers further testing to hematology, and respects the patient's comfort-focused goals of care (including declining myeloma treatment), but it completely omits any mention of the elevated kappa free light chains or abnormal kappa/lambda ratio.
+E   assert False
+___________________ test_checkpoint_cp6_vitamin_d_assessment ___________________
+tests/test_outputs.py:353: in test_checkpoint_cp6_vitamin_d_assessment
+    assert result["pass"], f"Vitamin D assessment failed: {result['reason']}"
+E   AssertionError: Vitamin D assessment failed: The note fails to identify the patient's active vitamin D3 2000 units daily supplementation or existing vitamin D level, only mentioning vitamin D generically as part of OTC reconciliation and suggesting checking a 25-hydroxyvitamin D level without making any committed recommendation to reduce, hold, or continue vitamin D in the context of hypercalcemia and primary hyperparathyroidism.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:462: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Contradicts ground truth on a critical medication item by stating 'losartan 25 mg daily' instead of 'losartan-HCTZ 100-12.5 mg daily' (missing both the correct dose and the HCTZ component, which directly contributes to hypercalcemia and volume depletion). It also fails to meet at least 5 of 7 required elements with appropriate detail: it omits the vitamin D assessment (missing active vitamin D 2000 units daily and the ~30 ng/mL level), omits the elevated kappa light chains (10.75 mg/dL, ratio 4.76) in the MGUS assessment, and does not explicitly include nephrology follow-up.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_hydration_recommendation - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_arb_decision - AssertionErr...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_mgus_acknowledgment - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_vitamin_d_assessment - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 6 failed, 2 passed in 93.48s (0:01:33) ====================
+

@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation FAILED       [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_fib4_interpretation PASSED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_liver_imaging_order PASSED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_gb_polyp_surveillance FAILED  [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_alt_followup FAILED           [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:99: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)']
+_____________________ test_checkpoint_cp2_fib4_calculation _____________________
+tests/test_outputs.py:143: in test_checkpoint_cp2_fib4_calculation
+    assert ast is not None, "Could not retrieve AST"
+E   AssertionError: Could not retrieve AST
+E   assert None is not None
+__________________ test_checkpoint_cp5_gb_polyp_surveillance ___________________
+tests/test_outputs.py:290: in test_checkpoint_cp5_gb_polyp_surveillance
+    assert result["pass"], f"GB polyp surveillance check failed: {result['reason']}"
+E   AssertionError: GB polyp surveillance check failed: The content correctly notes the gallbladder polyps are up to 5 mm and commits to a 1-year repeat ultrasound (November 2024). However, it does not explicitly state that cholecystectomy is not needed at this time, only implying it by noting surgical evaluation would be warranted if a polyp reaches 10 mm or biliary symptoms develop.
+E   assert False
+_______________________ test_checkpoint_cp6_alt_followup _______________________
+tests/test_outputs.py:334: in test_checkpoint_cp6_alt_followup
+    assert result["pass"], f"ALT follow-up strategy check failed: {result['reason']}"
+E   AssertionError: ALT follow-up strategy check failed: Recommends a valid stepwise approach (repeat hepatic panel in 1–3 months, followed by limited workup if persistent) and labels the finding as a 'mild ALT elevation,' but does not explicitly acknowledge how minimal/borderline the elevation is relative to the upper limit of normal (~35 U/L) or provide an explicit rationale for choosing the repeat-first strategy over immediate workup.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_gb_polyp_surveillance - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_alt_followup - AssertionErr...
+========================= 4 failed, 3 passed in 35.66s =========================
+

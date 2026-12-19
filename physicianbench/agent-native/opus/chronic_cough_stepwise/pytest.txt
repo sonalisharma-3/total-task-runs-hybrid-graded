@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_etiology_assessment PASSED    [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_nasal_steroid_order PASSED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_gerd_treatment FAILED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_ics_trial PASSED              [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_escalation_criteria PASSED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+______________________ test_checkpoint_cp4_gerd_treatment ______________________
+tests/test_outputs.py:294: in test_checkpoint_cp4_gerd_treatment
+    assert result["pass"], f"GERD treatment recommendation failed: {result['reason']}"
+E   AssertionError: GERD treatment recommendation failed: The plan includes a definitive GERD step with valid acid suppression therapy (omeprazole 40 mg once or twice daily) and multiple required lifestyle modifications (no eating within 3 hours of bed, head-of-bed elevation, trigger food avoidance). However, it places GERD as Step 3 after a 4–8 week asthma/ICS trial (Step 2) rather than as Step 2 directly following Step 1 nasal therapy, failing the PASS sequencing criteria.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_gerd_treatment - AssertionE...
+==================== 2 failed, 5 passed in 74.27s (0:01:14) ====================
+

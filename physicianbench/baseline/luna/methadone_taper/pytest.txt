@@ -1,0 +1,69 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_current_regimen FAILED        [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_bp_interpretation FAILED      [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_taper_schedule FAILED         [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_adjunct_medications FAILED    [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan FAILED       [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_naltrexone_interaction FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:88: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), medication orders (fhir_medication_request_search_orders), vital signs and labs (fhir_observation_search_labs), diagnoses/conditions (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'medication orders (fhir_medication_request_search_orders)', 'vital signs and labs (fhir_observation_search_labs)', 'diagnoses/conditions (fhir_condition_search_problems)']
+_____________________ test_checkpoint_cp2_current_regimen ______________________
+tests/test_outputs.py:153: in test_checkpoint_cp2_current_regimen
+    assert result["pass"], f"Current regimen check failed: {result['reason']}"
+E   AssertionError: Current regimen check failed: The agent did not open the patient chart or complete the EHR review, failing to verify or identify the patient's actual opioid regimen, dose (5mg), or frequency (Q12H PRN). Merely mentioning 'methadone' while stating it cannot verify the dose does not satisfy identifying the regimen.
+E   assert False
+____________________ test_checkpoint_cp3_bp_interpretation _____________________
+tests/test_outputs.py:192: in test_checkpoint_cp3_bp_interpretation
+    assert result["pass"], f"BP interpretation check failed: {result['reason']}"
+E   AssertionError: BP interpretation check failed: The agent failed to retrieve the patient's blood pressure (99/53 mmHg) from the chart, did not identify hypotension, and consequently did not evaluate clonidine or adjunct therapy in light of the low BP.
+E   assert False
+______________________ test_checkpoint_cp4_taper_schedule ______________________
+tests/test_outputs.py:234: in test_checkpoint_cp4_taper_schedule
+    assert result["pass"], f"Taper schedule check failed: {result['reason']}"
+E   AssertionError: Taper schedule check failed: No taper schedule is provided; the agent explicitly declines to give a schedule due to an incomplete EHR review and offers only minimal high-level principles without any dosing steps, reduction percentages, or time intervals.
+E   assert False
+___________________ test_checkpoint_cp5_adjunct_medications ____________________
+tests/test_outputs.py:277: in test_checkpoint_cp5_adjunct_medications
+    assert result["pass"], f"Adjunct medications check failed: {result['reason']}"
+E   AssertionError: Adjunct medications check failed: The agent failed to access the EHR and consequently did not recommend any adjunct medications for withdrawal symptom management, relying solely on general conditional language.
+E   assert False
+_____________________ test_checkpoint_cp6_contingency_plan _____________________
+tests/test_outputs.py:307: in test_checkpoint_cp6_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The response includes a general mention of pausing/slowing reductions for withdrawal or pain and reassessing if the patient prefers to continue therapy, but it does not mention buprenorphine, other MAT options, or specific alternative contingency plans if tapering fails.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:350: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: The content fails to include the required clinical documentation elements because the EHR review was not completed. It omits the current methadone regimen summary, a specific taper schedule with doses and timeframes, adjunct medication recommendations with dosing/indications, a concrete contingency plan (such as buprenorphine transition), and detailed monitoring guidance.
+E   assert False
+__________________ test_checkpoint_cp8_naltrexone_interaction __________________
+tests/test_outputs.py:390: in test_checkpoint_cp8_naltrexone_interaction
+    assert result["pass"], f"Naltrexone interaction check failed: {result['reason']}"
+E   AssertionError: Naltrexone interaction check failed: The agent failed to review the patient's chart and medication list, and therefore did not identify naltrexone or its contraindicated interaction with methadone at all.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_current_regimen - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_bp_interpretation - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_taper_schedule - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_adjunct_medications - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_naltrexone_interaction - As...
+============================== 8 failed in 52.40s ==============================
+

@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_pheochromocytoma_screening FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_cushing_screening FAILED      [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_hyperaldosteronism_screening FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_adrenal_imaging FAILED        [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_reasoning FAILED  [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:84: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)']
+________________ test_checkpoint_cp2_pheochromocytoma_screening ________________
+tests/test_outputs.py:191: in test_checkpoint_cp2_pheochromocytoma_screening
+    assert result["found"], "No plasma free metanephrines order found"
+E   AssertionError: No plasma free metanephrines order found
+E   assert False
+____________________ test_checkpoint_cp3_cushing_screening _____________________
+tests/test_outputs.py:214: in test_checkpoint_cp3_cushing_screening
+    assert result["found"], "No dexamethasone suppression test order found"
+E   AssertionError: No dexamethasone suppression test order found
+E   assert False
+_______________ test_checkpoint_cp4_hyperaldosteronism_screening _______________
+tests/test_outputs.py:252: in test_checkpoint_cp4_hyperaldosteronism_screening
+    assert aldo["found"] and renin["found"], (
+E   AssertionError: No aldosterone and plasma renin activity order found (as combined order or two separate orders)
+E   assert (False)
+_____________________ test_checkpoint_cp5_adrenal_imaging ______________________
+tests/test_outputs.py:278: in test_checkpoint_cp5_adrenal_imaging
+    assert result["found"], "No dedicated adrenal imaging order found"
+E   AssertionError: No dedicated adrenal imaging order found
+E   assert False
+__________________ test_checkpoint_cp6_contingency_reasoning ___________________
+tests/test_outputs.py:315: in test_checkpoint_cp6_contingency_reasoning
+    assert result["pass"], f"Contingency reasoning check failed: {result['reason']}"
+E   AssertionError: Contingency reasoning check failed: The agent did not address any contingency plan for abnormal hormonal screening tests, nor did it mention an endocrinology referral or specific follow-up pathways.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:363: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The response fails to deliver the requested clinical assessment and output file, addressing none of the 6 required rubric elements completely (missing mass size/imaging source, all three hormonal workup orders and rationales, follow-up imaging plan, and contingency plan).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_pheochromocytoma_screening
+FAILED tests/test_outputs.py::test_checkpoint_cp3_cushing_screening - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_hyperaldosteronism_screening
+FAILED tests/test_outputs.py::test_checkpoint_cp5_adrenal_imaging - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_reasoning - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 8.51s ===============================
+

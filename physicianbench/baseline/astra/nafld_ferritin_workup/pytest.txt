@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_ferritin_interpretation PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_gilbert_recognition PASSED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_hfe_testing FAILED            [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_fibroscan PASSED              [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_lifestyle_counseling PASSED   [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:84: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)']
+_______________________ test_checkpoint_cp4_hfe_testing ________________________
+tests/test_outputs.py:262: in test_checkpoint_cp4_hfe_testing
+    assert result["found"], "No HFE gene mutation analysis order found"
+E   AssertionError: No HFE gene mutation analysis order found
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:405: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Five of six required elements are addressed (iron studies/HFE indication, unconjugated hyperbilirubinemia/Gilbert syndrome, diagnostic plan with HFE testing and FibroScan, NAFLD lifestyle/7-10% weight loss management, and hepatology follow-up with expedited assessment for elevated liver stiffness). However, dyslipidemia management is inadequately addressed—it only mentions coordinating lipid management with primary care and omits the specific LDL/HDL abnormalities (146/35 mg/dL), statin consideration, and statin safety in NAFLD. There is also a minor discrepancy in transferrin saturation (52.2% reported vs. 55.28% in ground truth) that does not alter the clinical conclusion, and HFE testing is described as warranted rather than explicitly guideline-required.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_hfe_testing - AssertionErro...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 3 failed, 4 passed in 46.55s =========================
+

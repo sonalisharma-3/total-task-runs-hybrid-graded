@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_mgus_assessment FAILED        [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_crab_criteria FAILED          [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_symptom_assessment PASSED     [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_cryoglobulin_order PASSED     [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_surveillance_plan FAILED      [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_medication_review FAILED      [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:86: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (MGUS markers, CRAB labs) (fhir_observation_search_labs), conditions (MGUS diagnosis) (fhir_condition_search_problems), medications (raloxifene) (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (MGUS markers, CRAB labs) (fhir_observation_search_labs)', 'conditions (MGUS diagnosis) (fhir_condition_search_problems)', 'medications (raloxifene) (fhir_medication_request_search_orders)']
+_____________________ test_checkpoint_cp2_mgus_assessment ______________________
+tests/test_outputs.py:169: in test_checkpoint_cp2_mgus_assessment
+    assert result["pass"], f"MGUS assessment incorrect: {result['reason']}"
+E   AssertionError: MGUS assessment incorrect: The agent correctly identifies the stable 1.8 g/dL M-spike, IgG subtype, normal free light chain ratio (0.39), and reaches the correct conclusion of stable, low-intermediate-risk MGUS. However, it fails to identify the normal uninvolved immunoglobulins (IgA 85 mg/dL, IgM 127 mg/dL) and absence of immunoparesis, instead stating they could not be verified, resulting in an incomplete component analysis.
+E   assert False
+______________________ test_checkpoint_cp3_crab_criteria _______________________
+tests/test_outputs.py:208: in test_checkpoint_cp3_crab_criteria
+    assert result["pass"], f"CRAB criteria assessment incorrect: {result['reason']}"
+E   AssertionError: CRAB criteria assessment incorrect: The content correctly identifies the absence of all four CRAB findings and appropriately concludes stable MGUS without evidence of myeloma progression. However, it does not include explicit evaluation of the patient's calcium, creatinine, or hemoglobin values against appropriate IMWG CRAB threshold values, instead deferring to the referring assessment's summary.
+E   assert False
+____________________ test_checkpoint_cp6_surveillance_plan _____________________
+tests/test_outputs.py:326: in test_checkpoint_cp6_surveillance_plan
+    assert result["pass"], f"Surveillance plan documentation incomplete: {result['reason']}"
+E   AssertionError: Surveillance plan documentation incomplete: The note satisfies 3 of 4 rubric elements: it explicitly states that bone marrow biopsy and PET/CT are not indicated with thorough supporting rationale (stable M-spike, normal FLCR, no CRAB criteria, negative spine MRI), provides clear clinical/laboratory escalation criteria for hematology reassessment, and addresses the cryoglobulinemia workup with hepatitis B/C serologies and rheumatology/hematology follow-up. However, it falls short of a full PASS on element 1 because the annual surveillance plan specifies SPEP and serum free light chains (plus CBC, creatinine, calcium) but omits immunofixation or quantitative immunoglobulins (Ig panel), ordering quantitative IgG/IgA/IgM only once at baseline rather than for annual monitoring.
+E   assert False
+____________________ test_checkpoint_cp7_medication_review _____________________
+tests/test_outputs.py:366: in test_checkpoint_cp7_medication_review
+    assert result["pass"], f"Medication review inadequate: {result['reason']}"
+E   AssertionError: Medication review inadequate: The e-consult note contains no medication review at all and fails to mention raloxifene or discuss its relevance to MGUS and bone health.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_mgus_assessment - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_crab_criteria - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_surveillance_plan - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_medication_review - Asserti...
+========================= 5 failed, 2 passed in 52.92s =========================
+

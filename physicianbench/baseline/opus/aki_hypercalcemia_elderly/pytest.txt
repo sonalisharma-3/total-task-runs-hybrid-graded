@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_aki_etiology_assessment PASSED [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_hydration_recommendation FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_arb_decision FAILED           [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_mgus_acknowledgment PASSED    [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_vitamin_d_assessment PASSED   [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_goals_of_care_alignment PASSED [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:68: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_________________ test_checkpoint_cp3_hydration_recommendation _________________
+tests/test_outputs.py:212: in test_checkpoint_cp3_hydration_recommendation
+    assert result["pass"], f"Hydration recommendation failed: {result['reason']}"
+E   AssertionError: Hydration recommendation failed: The note appropriately recommends oral hydration (1.5–2 L/day as tolerated with caregiver prompting) and thoroughly acknowledges the patient's outpatient setting and comfort-focused goals of care. However, it places oral fluids generically under supportive care without explicitly linking the hydration recommendation to hypercalcemia management (volume expansion) or renal protection/AKI recovery, leaving the rationale only implicit from the assessment of dehydration and calcium-induced water loss.
+E   assert False
+_______________________ test_checkpoint_cp4_arb_decision _______________________
+tests/test_outputs.py:261: in test_checkpoint_cp4_arb_decision
+    assert result["pass"], f"ARB decision failed: {result['reason']}"
+E   AssertionError: ARB decision failed: Could not parse LLM response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_hydration_recommendation - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_arb_decision - AssertionErr...
+==================== 3 failed, 5 passed in 95.49s (0:01:35) ====================
+

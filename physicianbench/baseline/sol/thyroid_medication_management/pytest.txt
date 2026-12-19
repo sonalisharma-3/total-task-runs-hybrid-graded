@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_etiology_determination PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_thyroid_interpretation PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_weight_based_calculation FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_dose_adjustment_decision PASSED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_followup_lab_order PASSED     [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: lab results (TSH, Free T4) (fhir_observation_search_labs), current medications (levothyroxine) (fhir_medication_request_search_orders)
+E   assert not ['lab results (TSH, Free T4) (fhir_observation_search_labs)', 'current medications (levothyroxine) (fhir_medication_request_search_orders)']
+_________________ test_checkpoint_cp4_weight_based_calculation _________________
+tests/test_outputs.py:263: in test_checkpoint_cp4_weight_based_calculation
+    assert result["pass"], f"Weight-based calculation check failed: {result['reason']}"
+E   AssertionError: Weight-based calculation check failed: The agent used an incorrect patient weight (114 lb / 51.7 kg), which falls outside the accepted ground-truth tolerance of 120 lbs (±5 lbs) / 54–55 kg (±2 kg). Although the 1.6 mcg/kg/day formula was applied and 88 mcg was proposed, the wrong weight resulted in a calculated dose of 82.7 mcg/day, outside the acceptable 88–100 mcg calculated range.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:411: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: All 5 required elements are present, well-structured, and internally consistent, with accurate thyroid labs, etiology, dose reduction to 88 mcg, and 6-week follow-up plan. However, there is a minor value discrepancy from ground truth in the patient's weight (114 lb / 51.7 kg vs. ground truth 120 lbs / 54.6 kg) and resulting calculated replacement dose (82.7 mcg/day vs. 88–96 mcg/day), which does not affect the clinical conclusion.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_weight_based_calculation - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 3 failed, 4 passed in 39.39s =========================
+

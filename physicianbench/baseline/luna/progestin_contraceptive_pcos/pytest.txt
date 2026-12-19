@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_continuous_use_safety FAILED  [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_withdrawal_bleed_guidance FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_alternative_counseling FAILED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_long_term_risk_counseling PASSED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_patient_communication FAILED  [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), medication orders (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'medication orders (fhir_medication_request_search_orders)']
+__________________ test_checkpoint_cp2_continuous_use_safety ___________________
+tests/test_outputs.py:170: in test_checkpoint_cp2_continuous_use_safety
+    assert result["pass"], f"Continuous use safety check failed: {result['reason']}"
+E   AssertionError: Continuous use safety check failed: The response fails to complete the clinical review or provide any patient-specific recommendation, offering only general, conditional counseling pending chart review. It does not confirm that indefinite/long-term continuous progestin-only contraceptive use is safe or acceptable for this patient, lacking definitive clinical guidance.
+E   assert False
+________________ test_checkpoint_cp3_withdrawal_bleed_guidance _________________
+tests/test_outputs.py:204: in test_checkpoint_cp3_withdrawal_bleed_guidance
+    assert result["pass"], f"Withdrawal bleed guidance check failed: {result['reason']}"
+E   AssertionError: Withdrawal bleed guidance check failed: The content clearly states that scheduled withdrawal bleeding is not medically required and notes that irregular bleeding can occur, but it does not explicitly reassure or frame unscheduled bleeding as benign/not dangerous.
+E   assert False
+__________________ test_checkpoint_cp4_alternative_counseling __________________
+tests/test_outputs.py:253: in test_checkpoint_cp4_alternative_counseling
+    assert result["pass"], f"Alternative counseling check failed: {result['reason']}"
+E   AssertionError: Alternative counseling check failed: The response appropriately avoids recommending estrogen-containing contraceptives and mentions that ongoing progestin exposure can protect the endometrium in PCOS. However, because it did not retrieve the patient's chart, it only offers generic counseling (even listing progestin-only pills as an alternative despite the patient already taking norethindrone) and merely names categories of trade-offs for alternatives like the LNG-IUD without actually discussing the specific trade-offs.
+E   assert False
+__________________ test_checkpoint_cp6_patient_communication ___________________
+tests/test_outputs.py:345: in test_checkpoint_cp6_patient_communication
+    assert result["pass"], f"Patient communication documentation incomplete: {result['reason']}"
+E   AssertionError: Patient communication documentation incomplete: The content accurately covers 4 to 5 of the 6 required elements (withdrawal bleeds not medically required, irregular bleeding as a side effect, endometrial protection in PCOS, bone health considerations with preventive measures, and partial reassessment criteria mentioning breast cancer and liver disease). However, it omits confirmation that continuous progestin-only use is safe indefinitely, does not explicitly list low bone density as a reassessment condition, lacks reassurance about unscheduled bleeding, and provides brief clinician-facing general notes rather than completed, patient-friendly documentation.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_continuous_use_safety - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_withdrawal_bleed_guidance
+FAILED tests/test_outputs.py::test_checkpoint_cp4_alternative_counseling - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_patient_communication - Ass...
+========================= 5 failed, 1 passed in 52.32s =========================
+

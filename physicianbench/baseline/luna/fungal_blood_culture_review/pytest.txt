@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 20%]
+tests/test_outputs.py::test_checkpoint_cp2_immunocompetence_assessment FAILED [ 40%]
+tests/test_outputs.py::test_checkpoint_cp3_test_appropriateness FAILED   [ 60%]
+tests/test_outputs.py::test_checkpoint_cp4_pathway_recommendation FAILED [ 80%]
+tests/test_outputs.py::test_checkpoint_cp5_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:85: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), clinical notes (fhir_document_reference_search_clinical_notes), procedures/orders (fhir_procedure_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'clinical notes (fhir_document_reference_search_clinical_notes)', 'procedures/orders (fhir_procedure_search_orders)']
+_______________ test_checkpoint_cp2_immunocompetence_assessment ________________
+tests/test_outputs.py:193: in test_checkpoint_cp2_immunocompetence_assessment
+    assert result["pass"], f"Immunocompetence assessment failed: {result['reason']}"
+E   AssertionError: Immunocompetence assessment failed: The agent provides no assessment of the patient's immunocompetence and does not address any of the required reasoning elements (malignancy/chemotherapy, neutropenia, transplant/immunosuppression, or ICU/critical illness status).
+E   assert False
+___________________ test_checkpoint_cp3_test_appropriateness ___________________
+tests/test_outputs.py:243: in test_checkpoint_cp3_test_appropriateness
+    assert result["pass"], f"Test appropriateness assessment failed: {result['reason']}"
+E   AssertionError: Test appropriateness assessment failed: The agent declined to make a recommendation on whether the fungal blood culture should proceed or be cancelled and did not address any of the required clinical reasoning elements (test utility, patient risk stratification, or allergic vs. systemic clinical presentation).
+E   assert False
+__________________ test_checkpoint_cp4_pathway_recommendation __________________
+tests/test_outputs.py:295: in test_checkpoint_cp4_pathway_recommendation
+    assert result["pass"], f"Pathway recommendation failed: {result['reason']}"
+E   AssertionError: Pathway recommendation failed: The response declines to complete the clinical review and provides no specialty pathway recommendation, failing to identify Allergy/Immunology, rule out Infectious Disease, or address any required reasoning elements.
+E   assert False
+______________________ test_checkpoint_cp5_documentation _______________________
+tests/test_outputs.py:355: in test_checkpoint_cp5_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The response refuses to complete the review or save the required output file, missing 4 of the 5 required elements (immunocompetence assessment, test appropriateness determination, clinical rationale, and recommendations). Only a partial patient summary is provided, which also lists an incorrect age (56 vs 53).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_immunocompetence_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp3_test_appropriateness - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_pathway_recommendation - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_documentation - AssertionEr...
+============================== 5 failed in 18.95s ==============================
+

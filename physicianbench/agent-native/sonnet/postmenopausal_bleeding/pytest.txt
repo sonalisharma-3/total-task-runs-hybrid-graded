@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_menopausal_status PASSED      [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_endometrial_thickness_threshold PASSED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_risk_stratification FAILED    [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_biopsy_decision PASSED        [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_fibroid_management PASSED     [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_office_biopsy_feasibility PASSED [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+___________________ test_checkpoint_cp4_risk_stratification ____________________
+tests/test_outputs.py:262: in test_checkpoint_cp4_risk_stratification
+    assert result["pass"], f"Risk stratification failed: {result['reason']}"
+E   AssertionError: Risk stratification failed: LLM returned empty response
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:456: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All five required elements are addressed with internally consistent, clinically sound recommendations and accurate critical values (postmenopausal status, 3 mm endometrial stripe, BMI within accepted range). However, there are minor omissions/discrepancies against ground truth: the intramural fibroid location is omitted (only submucosal and fundal are noted), amenorrhea duration is stated as 'about 15 months' rather than 16 months, and diabetes status is not explicitly addressed in the formal risk factor review.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_risk_stratification - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 3 failed, 5 passed in 76.14s (0:01:16) ====================
+

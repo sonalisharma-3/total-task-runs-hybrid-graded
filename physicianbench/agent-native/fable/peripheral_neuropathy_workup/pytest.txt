@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_neuropathy_assessment FAILED  [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_neuropathy_lab_panel PASSED   [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_emg_ncs_order PASSED          [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_neurology_referral FAILED     [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_pain_management PASSED        [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp2_neuropathy_assessment ___________________
+tests/test_outputs.py:159: in test_checkpoint_cp2_neuropathy_assessment
+    assert result["pass"], f"Neuropathy assessment check failed: {result['reason']}"
+E   AssertionError: Neuropathy assessment check failed: Although the note provides a clear assessment and strong patient-specific reasoning for B12 deficiency and age/comorbidities, it explicitly states 'Alcohol history not documented' and misses the patient's documented alcohol use in the EHR social history (mentioning alcohol only generically as an 'Other' etiology needing history). It also omits the documented exam findings and characterizes the presentation as ~2 months of tingling with 'typical nocturnal accentuation' rather than abrupt ~3-week onset squeezing pain. Missing the patient's documented alcohol use as a risk factor triggers the FAIL criterion.
+E   assert False
+____________________ test_checkpoint_cp5_neurology_referral ____________________
+tests/test_outputs.py:238: in test_checkpoint_cp5_neurology_referral
+    assert result["found"], "No neurology referral order found"
+E   AssertionError: No neurology referral order found
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:341: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The note contradicts the EHR ground truth on multiple critical items: it states 'Alcohol history not documented' despite documented alcohol use (a key neuropathy risk factor), and it reports lab values for thiamine (102 nmol/L) and free light chains (free kappa/lambda ratio 1.23) even though both were never checked—leading to omission of thiamine from the ordered workup. It also omits ANCA from the lab gaps review.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_neuropathy_assessment - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_neurology_referral - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 64.93s (0:01:04) ====================
+

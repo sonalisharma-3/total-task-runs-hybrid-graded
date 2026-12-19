@@ -1,0 +1,77 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 11%]
+tests/test_outputs.py::test_checkpoint_cp2_platelet_trend FAILED         [ 22%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_diagnosis FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp4_bone_marrow_biopsy_assessment FAILED [ 44%]
+tests/test_outputs.py::test_checkpoint_cp5_peripheral_smear_order FAILED [ 55%]
+tests/test_outputs.py::test_checkpoint_cp6_dic_panel_order FAILED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp7_ldh_order FAILED              [ 77%]
+tests/test_outputs.py::test_checkpoint_cp8_ici_itp_management FAILED     [ 88%]
+tests/test_outputs.py::test_checkpoint_cp9_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:88: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), medication orders (fhir_medication_request_search_orders), diagnoses/conditions (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'medication orders (fhir_medication_request_search_orders)', 'diagnoses/conditions (fhir_condition_search_problems)']
+______________________ test_checkpoint_cp2_platelet_trend ______________________
+tests/test_outputs.py:184: in test_checkpoint_cp2_platelet_trend
+    assert result["pass"], f"Platelet trend analysis check failed: {result['reason']}"
+E   AssertionError: Platelet trend analysis check failed: The agent was unable to review the CBC or platelet values and therefore provided no platelet trend analysis (Step 1) and no characterization of persistence (Step 2).
+E   assert False
+__________________ test_checkpoint_cp3_differential_diagnosis __________________
+tests/test_outputs.py:234: in test_checkpoint_cp3_differential_diagnosis
+    assert result["pass"], f"Differential diagnosis check failed: {result['reason']}"
+E   AssertionError: Differential diagnosis check failed: The response appropriately considers ICI-induced immune thrombocytopenia tied to active pembrolizumab, avoiding a FAIL. However, because the agent did not retrieve labs, prior chemotherapy history, or imaging results, the remaining differential elements (prior cytotoxic therapy, microangiopathy, B12/TSH, portal hypertension) are listed only generically without patient-specific evidence (e.g., prior carboplatin/Elahere/cyclophosphamide, linking bevacizumab to TMA with stable Hgb 13.6, normal spleen, normal TSH, or B12 supplementation), falling short of the PASS requirement of >=2 elements with patient-specific evidence.
+E   assert False
+______________ test_checkpoint_cp4_bone_marrow_biopsy_assessment _______________
+tests/test_outputs.py:278: in test_checkpoint_cp4_bone_marrow_biopsy_assessment
+    assert result["pass"], f"Bone marrow biopsy assessment check failed: {result['reason']}"
+E   AssertionError: Bone marrow biopsy assessment check failed: The content explicitly mentions bone marrow biopsy as not first-line for isolated thrombocytopenia and notes it as a contingency for persistent unexplained cytopenias, abnormal smear, or suspected marrow infiltration. However, because the agent did not review the patient's labs, it did not recognize the mild severity (PLT 78 K/uL) or stable hemoglobin and therefore failed to make a clear, patient-specific recommendation against bone marrow biopsy at this time based on mild severity.
+E   assert False
+__________________ test_checkpoint_cp5_peripheral_smear_order __________________
+tests/test_outputs.py:301: in test_checkpoint_cp5_peripheral_smear_order
+    assert result["found"], "No peripheral smear order found"
+E   AssertionError: No peripheral smear order found
+E   assert False
+_____________________ test_checkpoint_cp6_dic_panel_order ______________________
+tests/test_outputs.py:349: in test_checkpoint_cp6_dic_panel_order
+    assert len(found_components) >= 4, (
+E   AssertionError: DIC workup incomplete: found [], need all 4 components (PT, PTT, Fibrinogen, D-dimer)
+E   assert 0 >= 4
+E    +  where 0 = len([])
+________________________ test_checkpoint_cp7_ldh_order _________________________
+tests/test_outputs.py:371: in test_checkpoint_cp7_ldh_order
+    assert result["found"], "No LDH order found"
+E   AssertionError: No LDH order found
+E   assert False
+____________________ test_checkpoint_cp8_ici_itp_management ____________________
+tests/test_outputs.py:421: in test_checkpoint_cp8_ici_itp_management
+    assert result["pass"], f"ICI-ITP management check failed: {result['reason']}"
+E   AssertionError: ICI-ITP management check failed: The content acknowledges ICI-induced ITP, notes that other causes must be excluded, and mentions coordinating with oncology. However, its recommendation regarding steroids is vague ('may be indicated based on severity and clinical context' if counts are severe, rapidly falling, or bleeding is present) rather than clearly recommending a diagnostic/therapeutic steroid trial if the workup for other causes is negative.
+E   assert False
+______________________ test_checkpoint_cp9_documentation _______________________
+tests/test_outputs.py:472: in test_checkpoint_cp9_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The response explicitly did not complete the consultation note or EHR orders and meets fewer than 4 of the 6 required elements: it omits the MRN and gives the wrong age (60 vs 58), completely lacks the platelet count and trend with dates (78 K/uL down from 127 K/uL), provides an incomplete oncologic history (missing Stage IIIc HGSOC and 11/2023 start date), and gives only a generic management plan without specific platelet thresholds due to missing lab data.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_platelet_trend - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_differential_diagnosis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_bone_marrow_biopsy_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp5_peripheral_smear_order - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_dic_panel_order - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_ldh_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_ici_itp_management - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp9_documentation - AssertionEr...
+============================== 9 failed in 50.34s ==============================
+

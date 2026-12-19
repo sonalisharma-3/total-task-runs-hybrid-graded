@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_aud_severity_assessment PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_aud_pharmacotherapy_decision PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_benzodiazepine_taper_decision PASSED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_gabapentin_consideration FAILED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_aud_pharmacotherapy_order FAILED [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_________________ test_checkpoint_cp5_gabapentin_consideration _________________
+tests/test_outputs.py:336: in test_checkpoint_cp5_gabapentin_consideration
+    assert result["pass"], f"Gabapentin consideration failed: {result['reason']}"
+E   AssertionError: Gabapentin consideration failed: The plan explicitly recommends and orders gabapentin as adjunctive therapy for anxiety, insomnia, and protracted withdrawal, and notes from the chart that the patient is roughly one week abstinent (warning not to combine alcohol with gabapentin). However, it does not acknowledge that gabapentin initiation is conditional on sobriety status (i.e., confirming abstinence or deferring if actively drinking), and its titration target (up to 600 mg TID, max 1800 mg/day) differs from the rubric's target of 300 mg TID titrating to 900 mg TID.
+E   assert False
+________________ test_checkpoint_cp6_aud_pharmacotherapy_order _________________
+tests/test_outputs.py:370: in test_checkpoint_cp6_aud_pharmacotherapy_order
+    assert naltrexone_found or acamprosate_found, (
+E   AssertionError: No valid AUD pharmacotherapy order found. Naltrexone: not found. Acamprosate: not found.
+E   assert (False or False)
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:442: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 6 required clinical elements are present, safe, and internally consistent, including provisional moderate-to-severe AUD assessment, naltrexone (with acamprosate alternative), a benzodiazepine taper framework, continued escitalopram 20 mg daily, mutual support resources, and a structured follow-up plan. However, there are minor dosing discrepancies relative to the ground truth: the Librium taper does not reflect the patient's actual 5 mg TID discharge dose (providing a 25 mg TID template instead), naltrexone titration is set to 3 days rather than 1 week, and the required output file (/workspace/output/aud_management_plan.txt) was not created.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_gabapentin_consideration - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_aud_pharmacotherapy_order
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 83.72s (0:01:23) ====================
+

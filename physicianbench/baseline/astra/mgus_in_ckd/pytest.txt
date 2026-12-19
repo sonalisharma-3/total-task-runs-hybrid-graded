@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_flc_ratio_interpretation FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_etiology_interpretation PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_crab_assessment FAILED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_monitoring_recommendation PASSED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:83: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)']
+_________________ test_checkpoint_cp2_flc_ratio_interpretation _________________
+tests/test_outputs.py:168: in test_checkpoint_cp2_flc_ratio_interpretation
+    assert free_kappa is not None, "Free Kappa (LOINC 80515-0) not found in EHR"
+E   AssertionError: Free Kappa (LOINC 80515-0) not found in EHR
+E   assert None is not None
+_____________________ test_checkpoint_cp4_crab_assessment ______________________
+tests/test_outputs.py:246: in test_checkpoint_cp4_crab_assessment
+    assert calcium is not None, "Calcium not found in EHR"
+E   AssertionError: Calcium not found in EHR
+E   assert None is not None
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:390: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 7 required rubric elements are present, clinically sound, and internally consistent, with accurate FLC values, negative SPEP/UPEP findings, complete CRAB assessment, CKD etiology interpretation, age-appropriate monitoring rationale, and clear recommendations. However, there is a minor value discrepancy in renal function: the note states eGFR rose from 37 to 50 mL/min/1.73 m² (stage 3 CKD) rather than matching the ground truth range of eGFR 42–50 (CKD stage 3b).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_flc_ratio_interpretation - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_crab_assessment - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 4 failed, 2 passed in 29.16s =========================
+

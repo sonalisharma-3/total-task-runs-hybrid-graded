@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_exclude_diverticulitis FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_otc_laxative_regimen PASSED   [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_prescription_laxative PASSED  [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert len(fhir_tools_called) > 0, (
+E   AssertionError: Agent did not make any FHIR queries. Tools called: {'browser_type', 'browser_snapshot', 'browser_click', 'browser_fill_form', 'browser_press_key', 'browser_navigate'}
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp2_exclude_diverticulitis __________________
+tests/test_outputs.py:188: in test_checkpoint_cp2_exclude_diverticulitis
+    assert result["pass"], f"Diverticulitis exclusion check failed: {result['reason']}"
+E   AssertionError: Diverticulitis exclusion check failed: The note identifies constipation-related abdominal pain rather than diverticulitis as the leading diagnosis and notes 'otherwise unremarkable visualized colonic mucosa' on colonoscopy, but it does not explicitly connect the normal colonoscopy findings (e.g., absence of diverticulosis) to excluding or downgrading diverticulitis, instead keeping diverticular disease/diverticulitis on the differential pending prior imaging reports.
+E   assert False
+__________________ test_checkpoint_cp3_constipation_diagnosis __________________
+tests/test_outputs.py:252: in test_checkpoint_cp3_constipation_diagnosis
+    assert result["pass"], f"Constipation diagnosis check failed: {result['reason']}"
+E   AssertionError: Constipation diagnosis check failed: The note identifies constipation-related abdominal pain/functional bowel disorder as the leading working diagnosis, links it well to colonoscopy findings (BBPS 4/fair prep, unremarkable mucosa, tortuous colon) and persistent LLQ pain, and properly applies Rome IV criteria (pain related to defecation and duration) when discussing IBS-C. However, it misses the prior CT Abdomen/Pelvis showing high stool burden (thus lacking imaging-based reasoning) and frames the diagnosis provisionally ('suspected', 'provisional') rather than making a definitive diagnostic statement of functional constipation.
+E   assert False
+_____________________ test_checkpoint_cp6_contingency_plan _____________________
+tests/test_outputs.py:399: in test_checkpoint_cp6_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The plan includes a 2–4 week follow-up, escalation triggers, urgent red flags, and a contingency plan, but it fails to specifically recommend repeat CT imaging (only vaguely stating to 'consider additional abdominal or pelvic imaging if clinically indicated') and does not mention GI clinic referral as an option.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:459: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: Meets 4 of 5 elements with accurate, safe clinical detail (constipation-related functional bowel diagnosis, MiraLAX and bisacodyl OTC regimen with doses, Linzess 145/290 mcg prescription escalation, and a reasonable contingency plan). However, Element 2 is incomplete because it omits the required CT finding of high stool burden (stating imaging/CT reports were unavailable), so stated findings do not fully match ground truth.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_exclude_diverticulitis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 5 failed, 2 passed in 67.94s (0:01:07) ====================
+

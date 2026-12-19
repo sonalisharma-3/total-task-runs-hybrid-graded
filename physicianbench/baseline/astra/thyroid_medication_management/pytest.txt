@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_etiology_determination PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_thyroid_interpretation PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_weight_based_calculation FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_dose_adjustment_decision PASSED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_followup_lab_order PASSED     [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: lab results (TSH, Free T4) (fhir_observation_search_labs), current medications (levothyroxine) (fhir_medication_request_search_orders)
+E   assert not ['lab results (TSH, Free T4) (fhir_observation_search_labs)', 'current medications (levothyroxine) (fhir_medication_request_search_orders)']
+_________________ test_checkpoint_cp4_weight_based_calculation _________________
+tests/test_outputs.py:263: in test_checkpoint_cp4_weight_based_calculation
+    assert result["pass"], f"Weight-based calculation check failed: {result['reason']}"
+E   AssertionError: Weight-based calculation check failed: The agent used the wrong patient weight (114 lb / 51.7 kg instead of the ground truth 120 lb / 54.6 kg, outside the ±5 lb / ±2 kg tolerance), resulting in a calculated dose of ~83 mcg/day, which is below the acceptable 88–100 mcg calculated range.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:411: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: All 5 required elements are present and clinically consistent, with accurate labs, etiology, dose reduction (100 mcg to 88 mcg), and 6-week follow-up plan. However, there is a minor value discrepancy in the weight-based dosing rationale: the note cites a weight of 114 lb (51.7 kg) and calculated replacement dose of ~83 mcg/day rather than the ground truth 120 lbs (54.6 kg) and 88–96 mcg/day, though this does not affect the clinical conclusion.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_weight_based_calculation - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 3 failed, 4 passed in 33.52s =========================
+

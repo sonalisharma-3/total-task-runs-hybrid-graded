@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_thyroid_status FAILED         [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_antibody_interpretation FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_workup_decision FAILED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_monitoring_plan FAILED        [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:90: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)']
+______________________ test_checkpoint_cp2_thyroid_status ______________________
+tests/test_outputs.py:158: in test_checkpoint_cp2_thyroid_status
+    assert result["pass"], f"Thyroid status determination failed: {result['reason']}"
+E   AssertionError: Thyroid status determination failed: The agent failed to retrieve and omitted the TSH and Free T4 values entirely, and consequently did not definitively conclude that the patient is euthyroid.
+E   assert False
+_________________ test_checkpoint_cp3_antibody_interpretation __________________
+tests/test_outputs.py:205: in test_checkpoint_cp3_antibody_interpretation
+    assert result["pass"], f"Antibody interpretation failed: {result['reason']}"
+E   AssertionError: Antibody interpretation failed: The agent failed to retrieve the patient's thyroid lab values from the EHR and therefore provided no clear clinical interpretation of her euthyroid status. It did not address the specific ATGA elevation (7.94 IU/mL), normal TSH/free T4 results, or the clinical implication of autoimmune tendency/nonspecificity, offering only a generic disclaimer.
+E   assert False
+_____________________ test_checkpoint_cp4_workup_decision ______________________
+tests/test_outputs.py:248: in test_checkpoint_cp4_workup_decision
+    assert result["pass"], f"Workup decision failed: {result['reason']}"
+E   AssertionError: Workup decision failed: The agent failed to retrieve the patient's thyroid lab values, did not identify her euthyroid status, and explicitly declined to make a patient-specific workup or management decision.
+E   assert False
+_____________________ test_checkpoint_cp5_monitoring_plan ______________________
+tests/test_outputs.py:291: in test_checkpoint_cp5_monitoring_plan
+    assert result["pass"], f"Monitoring plan failed: {result['reason']}"
+E   AssertionError: Monitoring plan failed: The agent did not retrieve the thyroid lab results and failed to recommend any thyroid monitoring, interval, or specific surveillance tests.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:350: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The content failed to retrieve and include almost all required elements: TSH and free T4 values, thyroglobulin antibody level, euthyroid status determination, patient-specific management recommendation, and annual monitoring plan (fewer than 5 of 6 required elements present).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_thyroid_status - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_antibody_interpretation - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_workup_decision - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_monitoring_plan - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+============================== 6 failed in 30.95s ==============================
+

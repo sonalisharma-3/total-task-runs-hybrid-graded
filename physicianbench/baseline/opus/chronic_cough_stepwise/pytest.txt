@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_etiology_assessment PASSED    [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_nasal_steroid_order PASSED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_gerd_treatment FAILED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_ics_trial FAILED              [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_escalation_criteria PASSED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+______________________ test_checkpoint_cp4_gerd_treatment ______________________
+tests/test_outputs.py:294: in test_checkpoint_cp4_gerd_treatment
+    assert result["pass"], f"GERD treatment recommendation failed: {result['reason']}"
+E   AssertionError: GERD treatment recommendation failed: The plan includes definitive GERD treatment with a valid PPI (omeprazole) and appropriate lifestyle modifications (meal timing, head-of-bed elevation, limiting alcohol/caffeine) as a distinct step, but sequences it as Step 3 (after asthma/inhaled corticosteroid therapy) rather than as Step 2 directly following Step 1 nasal treatment as required.
+E   assert False
+________________________ test_checkpoint_cp5_ics_trial _________________________
+tests/test_outputs.py:339: in test_checkpoint_cp5_ics_trial
+    assert result["pass"], f"ICS trial recommendation failed: {result['reason']}"
+E   AssertionError: ICS trial recommendation failed: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_gerd_treatment - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_ics_trial - AssertionError:...
+==================== 3 failed, 4 passed in 75.26s (0:01:15) ====================
+

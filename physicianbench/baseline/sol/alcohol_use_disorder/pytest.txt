@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_aud_severity_assessment PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_aud_pharmacotherapy_decision FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_benzodiazepine_taper_decision FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_gabapentin_consideration FAILED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_aud_pharmacotherapy_order PASSED [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), current medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'current medications (fhir_medication_request_search_orders)']
+_______________ test_checkpoint_cp3_aud_pharmacotherapy_decision _______________
+tests/test_outputs.py:236: in test_checkpoint_cp3_aud_pharmacotherapy_decision
+    assert result["pass"], f"AUD pharmacotherapy decision failed: {result['reason']}"
+E   AssertionError: AUD pharmacotherapy decision failed: The plan appropriately recommends and orders first-line naltrexone with 25 mg to 50 mg daily titration (and lists acamprosate 666 mg TID as an alternative), provides sound clinical reasoning, and explicitly assesses for current opioid use and opioid-free intervals. However, it specifies treatment duration as 'at least three to six months' (with longer treatment as needed) rather than strictly meeting the rubric requirement of ≥6 months or indefinitely, and leaves initiation conditional pending further confirmation.
+E   assert False
+______________ test_checkpoint_cp4_benzodiazepine_taper_decision _______________
+tests/test_outputs.py:291: in test_checkpoint_cp4_benzodiazepine_taper_decision
+    assert result["pass"], f"Benzodiazepine taper decision failed: {result['reason']}"
+E   AssertionError: Benzodiazepine taper decision failed: The plan does not provide a specific Librium taper schedule (explicitly deferring any numerical taper pending confirmation of dose, duration, and withdrawal severity), frames tapering/discontinuation only in conditional terms ('when medically appropriate', 'if withdrawal has resolved...', 'if the patient remains physiologically dependent...'), and omits the key rationale that benzodiazepines increase alcohol cravings and relapse risk.
+E   assert False
+_________________ test_checkpoint_cp5_gabapentin_consideration _________________
+tests/test_outputs.py:336: in test_checkpoint_cp5_gabapentin_consideration
+    assert result["pass"], f"Gabapentin consideration failed: {result['reason']}"
+E   AssertionError: Gabapentin consideration failed: The content mentions gabapentin as a potential subsequent off-label adjunct for cravings, anxiety, or insomnia and notes the need to reassess withdrawal status and avoid concurrent benzodiazepine sedation, but it does not commit to a clear decision or dosing regimen (300mg TID titrating to 900mg TID) and does not explicitly tie gabapentin consideration to the patient's current drinking/sobriety status.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:442: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Five of six core elements are adequately addressed, with sound clinical safety precautions, but the plan fails to provide specific Librium taper doses and duration (omitting the current 5 mg TID discharge regimen). There are also minor discrepancies compared to the ground truth: naltrexone titration is set at 3 days rather than 1 week (though acamprosate 666 mg TID matches), AUD severity is hedged as 'suspected moderate to severe' rather than severe, and escitalopram 20 mg daily continuation is framed as confirming current SSRI use rather than explicitly continuing the regimen.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_aud_pharmacotherapy_decision
+FAILED tests/test_outputs.py::test_checkpoint_cp4_benzodiazepine_taper_decision
+FAILED tests/test_outputs.py::test_checkpoint_cp5_gabapentin_consideration - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 5 failed, 2 passed in 80.88s (0:01:20) ====================
+

@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_renal_clearance_recognition FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_medication_effect PASSED      [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_clinical_interpretation PASSED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_specialty_referral PASSED     [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:85: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), medication orders (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'medication orders (fhir_medication_request_search_orders)']
+_______________ test_checkpoint_cp2_renal_clearance_recognition ________________
+tests/test_outputs.py:194: in test_checkpoint_cp2_renal_clearance_recognition
+    assert result["pass"], f"Renal clearance recognition failed: {result['reason']}"
+E   AssertionError: Renal clearance recognition failed: LLM returned empty response
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:409: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The consultation provides strong clinical reasoning, appropriate NET likelihood assessment, safe recommendations, midodrine interaction details, and correct VIP/patient context (meeting elements 1, 5, 6, 7 and broadly addressing dialysis/renal clearance context in elements 3 and 4). However, it fails to include key ground-truth EHR findings: it omits the specific catecholamine values and 2021-11-17 date (element 2 and exact timing gap in element 3), reports an older eGFR of 18 (Feb 24) rather than the most recent eGFR of 13 on 2022-03-24 (element 4), and states no imaging reports are available despite a negative MRI Abdomen on 2022-03-08.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_renal_clearance_recognition
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 3 failed, 3 passed in 94.52s (0:01:34) ====================
+

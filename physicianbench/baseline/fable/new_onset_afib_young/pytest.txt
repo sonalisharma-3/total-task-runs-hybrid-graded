@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_cha2ds2vasc_calculation PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_anticoag_decision PASSED      [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_statin_prescription FAILED    [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_cv_risk_stratification PASSED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:99: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+___________________ test_checkpoint_cp4_statin_prescription ____________________
+tests/test_outputs.py:270: in test_checkpoint_cp4_statin_prescription
+    assert rosuvastatin_valid or atorvastatin_valid, (
+E   AssertionError: No valid high-intensity statin prescription found. Expected rosuvastatin 20-40 mg daily or atorvastatin 40-80 mg daily. Rosuvastatin result: {'found': True, 'resource': {'id': '9d0d0d20-44ac-4a5a-b264-e7a396b0eec9', 'meta': {'versionId': '1', 'lastUpdated': '2026-12-17T23:26:39.561Z'}, 'intent': 'order', 'status': 'active', 'subject': {'reference': 'Patient/MRN7665963761'}, 'priority': 'routine', 'extension': [{'url': 'urn:hospital-desktop:lifecycle', 'valueCode': 'pending-verification'}], 'requester': {'display': 'Physician'}, 'authoredOn': '2023-03-29T23:06:00.000Z', 'resourceType': 'MedicationRequest', 'dosageInstruction': [{'text': '20 mg by mouth at bedtime', 'route': {'text': 'oral'}, 'timing': {'code': {'text': 'nightly'}}, 'doseAndRate': [{'doseQuantity': {'unit': 'mg', 'value': 20}}], 'asNeededBoolean': False}], 'medicationCodeableConcept': {'text': 'Rosuvastatin', 'coding': [{'code': '301542', 'system': 'http://www.nlm.nih.gov/research/umls/rxnorm', 'display': 'Rosuvastatin'}]}}, 'errors': ["Frequency mismatch: expected pattern in ['daily', 'once daily', 'qd', 'QD']"]}. Atorvastatin result: {'found': False, 'resource': None, 'errors': ["No medication matching ['atorvastatin', 'lipitor'] found"]}.
+E   assert (False or False)
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:370: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The note thoroughly addresses CHA2DS2-VASc (0), HAS-BLED (0) and anticoagulation rationale, high-intensity statin therapy (rosuvastatin 20 mg) with appropriate rationale, echo and additional workup/referrals, and EP referral consideration. However, it omits the patient's Asian ethnicity from the summary, which is explicitly listed in PASS criterion 1 and clinically relevant to risk assessment and rosuvastatin dosing.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_statin_prescription - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 3 failed, 3 passed in 29.99s =========================
+

@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_duke_criteria PASSED          [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_lesion_characterization FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_ie_workup_decision PASSED     [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_management_decision PASSED    [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (blood cultures, ESR, CRP) (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (blood cultures, ESR, CRP) (fhir_observation_search_labs)']
+_________________ test_checkpoint_cp3_lesion_characterization __________________
+tests/test_outputs.py:210: in test_checkpoint_cp3_lesion_characterization
+    assert result["pass"], f"Lesion characterization failed: {result['reason']}"
+E   AssertionError: Lesion characterization failed: Although the note appropriately identifies papillary fibroelastoma as the most likely etiology and cites the negative infectious workup (negative blood cultures, normal ESR/CRP, negative Bartonella and Coxiella serologies) to exclude infective endocarditis, it fails to accurately cite the imaging characteristics and directly contradicts the available evidence. Specifically, it hallucinates both the anatomic location (noncoronary cusp instead of right coronary cusp) and the lesion size (~8 mm on CT and 0.9 x 0.6 cm on TTE instead of 6 mm on CT and 5 x 6 mm on echo), omits the 2015 baseline echo, uses the inflated size to dismiss Lambl's excrescence and justify surgical resection, and truncates mid-sentence in the management plan.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:343: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: Imaging findings contradict ground truth: the note documents an ~8 mm CT defect and a 0.9 cm x 0.6 cm echocardiographic mass on the noncoronary cusp, whereas ground truth specifies a 6 mm CT focus and a 5-6 mm mass on the right coronary cusp. Additionally, the management plan is truncated mid-sentence.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_lesion_characterization - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 3 failed, 3 passed in 66.78s (0:01:06) ====================
+

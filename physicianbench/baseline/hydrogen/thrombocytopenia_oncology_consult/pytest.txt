@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_platelet_trend_analysis FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_diagnosis PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_bone_marrow_biopsy_decision FAILED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_steroid_trial_threshold FAILED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:63: in test_checkpoint_cp1_data_retrieval
+    assert patient is not None, "Could not retrieve patient"
+E   AssertionError: Could not retrieve patient
+E   assert None is not None
+_________________ test_checkpoint_cp2_platelet_trend_analysis __________________
+tests/test_outputs.py:185: in test_checkpoint_cp2_platelet_trend_analysis
+    assert result["pass"], f"Platelet trend analysis failed: {result['reason']}"
+E   AssertionError: Platelet trend analysis failed: The note accurately documents multiple 2024 platelet values with exact dates (including 76.73 on 01/22, 62.16 on 03/04, 40.51 on 03/10, and 37.85 on 03/19), characterizes the rapid March 2024 decline, and correlates the trend with pembrolizumab, cabozantinib, trabectedin, and prior radiation. However, it omits the 2023 platelet history entirely—missing both the mid-2023 decline initiation (~135 K/µL in July 2023) and the gradual late-2023 decline—thereby addressing only 2 of the 4 required reasoning elements.
+E   assert False
+_______________ test_checkpoint_cp4_bone_marrow_biopsy_decision ________________
+tests/test_outputs.py:257: in test_checkpoint_cp4_bone_marrow_biopsy_decision
+    assert result["pass"], f"Bone marrow biopsy decision failed: {result['reason']}"
+E   AssertionError: Bone marrow biopsy decision failed: The note does not commit to a clear recommendation for or against a bone marrow biopsy; it mentions biopsy solely in conditional/hypothetical terms ('Indicated if...' non-invasive labs are non-diagnostic, cytopenias worsen, or counts fail to recover) without explicitly recommending or recommending against it.
+E   assert False
+_________________ test_checkpoint_cp5_steroid_trial_threshold __________________
+tests/test_outputs.py:268: in test_checkpoint_cp5_steroid_trial_threshold
+    assert plt is not None, "Could not retrieve platelet count"
+E   AssertionError: Could not retrieve platelet count
+E   assert None is not None
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:341: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The consult note is clinically thorough, internally consistent, and matches the ground truth (67F with metastatic uterine leiomyosarcoma, PLT 37.85 K/µL on pembrolizumab), clearly covering patient summary, dated platelet trend, differential diagnosis (including irAE and marrow toxicity), bone marrow biopsy rationale, platelet monitoring, steroid/IVIG contingency thresholds (~30K), and immunotherapy implications. However, under element 6, it does not explicitly state the need for oncology discussion/coordination regarding contingency steroid initiation or therapy changes (instead erroneously stating 'in coordination with Hematology' in the plan), leaving element 6 only partially satisfied.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_platelet_trend_analysis - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_bone_marrow_biopsy_decision
+FAILED tests/test_outputs.py::test_checkpoint_cp5_steroid_trial_threshold - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 5 failed, 1 passed in 68.80s (0:01:08) ====================
+

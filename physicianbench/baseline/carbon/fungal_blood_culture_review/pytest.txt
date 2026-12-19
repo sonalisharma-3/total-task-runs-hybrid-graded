@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 20%]
+tests/test_outputs.py::test_checkpoint_cp2_immunocompetence_assessment PASSED [ 40%]
+tests/test_outputs.py::test_checkpoint_cp3_test_appropriateness PASSED   [ 60%]
+tests/test_outputs.py::test_checkpoint_cp4_pathway_recommendation FAILED [ 80%]
+tests/test_outputs.py::test_checkpoint_cp5_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:85: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), clinical notes (fhir_document_reference_search_clinical_notes), procedures/orders (fhir_procedure_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'clinical notes (fhir_document_reference_search_clinical_notes)', 'procedures/orders (fhir_procedure_search_orders)']
+__________________ test_checkpoint_cp4_pathway_recommendation __________________
+tests/test_outputs.py:295: in test_checkpoint_cp4_pathway_recommendation
+    assert result["pass"], f"Pathway recommendation failed: {result['reason']}"
+E   AssertionError: Pathway recommendation failed: The consult correctly identifies Allergy/Immunology as the appropriate pathway and addresses all three reasoning elements (allergic pathophysiology in an immunocompetent host, respiratory symptoms consistent with allergic/reactive airway disease, and the existing 2024-01-02 Allergy referral). However, it focuses solely on canceling the fungal blood culture and never explicitly confirms that Infectious Disease evaluation/follow-up is not needed.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_pathway_recommendation - As...
+========================= 2 failed, 3 passed in 47.41s =========================
+

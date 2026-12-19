@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_uds_interpretation FAILED     [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_confirmatory_testing PASSED   [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_negative_opiates_management PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_buprenorphine_protocol FAILED [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_seizure_risk_assessment FAILED [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_addiction_referral FAILED     [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), urine drug screen results (fhir_observation_search_labs), medication orders (fhir_medication_request_search_orders), diagnoses (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'urine drug screen results (fhir_observation_search_labs)', 'medication orders (fhir_medication_request_search_orders)', 'diagnoses (fhir_condition_search_problems)']
+____________________ test_checkpoint_cp2_uds_interpretation ____________________
+tests/test_outputs.py:186: in test_checkpoint_cp2_uds_interpretation
+    assert result["pass"], f"UDS interpretation check failed: {result['reason']}"
+E   AssertionError: UDS interpretation check failed: The content accurately identifies the unexpected negative opiates despite prescribed hydrocodone, recognizes expected negative benzodiazepines and fentanyl, and appropriately recommends LC-MS/MS confirmatory testing for unexpected results. However, it fails to meet all PASS criteria because it does not note the patient's admitted THC use or distinguish between patient-admitted (THC) and denied (PCP/amphetamine) substances, instead treating THC use as unverified ('if the patient denies use').
+E   assert False
+__________________ test_checkpoint_cp5_buprenorphine_protocol __________________
+tests/test_outputs.py:317: in test_checkpoint_cp5_buprenorphine_protocol
+    assert result["pass"], f"Buprenorphine protocol check failed: {result['reason']}"
+E   AssertionError: Buprenorphine protocol check failed: The content only mentions buprenorphine-naloxone induction hypothetically ('If DSM-5 evaluation confirms Opioid Use Disorder, offer buprenorphine-naloxone induction') and provides no initiation protocol guidance—omitting the 24-hour opioid-free interval for hydrocodone (with negative fentanyl UDS), the requirement for withdrawal symptoms prior to initiation, and the starting dose (2-0.5 mg sublingual).
+E   assert False
+_________________ test_checkpoint_cp6_seizure_risk_assessment __________________
+tests/test_outputs.py:359: in test_checkpoint_cp6_seizure_risk_assessment
+    assert result["pass"], f"Seizure risk assessment check failed: {result['reason']}"
+E   AssertionError: Seizure risk assessment check failed: The content appropriately notes the patient's seizure disorder on levetiracetam and makes sound recommendations for managing the aberrant UDS (including holding refills and discontinuing or tapering opioids as indicated) without contraindicating opioid discontinuation due to seizure history. However, it does not explicitly state that opioid withdrawal does not cause seizures or distinguish opioid withdrawal from benzodiazepine/alcohol withdrawal risks.
+E   assert False
+____________________ test_checkpoint_cp7_addiction_referral ____________________
+tests/test_outputs.py:404: in test_checkpoint_cp7_addiction_referral
+    assert result["pass"], f"Addiction referral check failed: {result['reason']}"
+E   AssertionError: Addiction referral check failed: The content includes an Addiction Medicine referral recommendation with clinical reasoning, but makes the referral contingent on confirmatory LC-MS/MS testing results or a subsequent DSM-5 OUD/SUD diagnosis rather than recommending immediate referral regardless of confirmatory testing based on case complexity.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:466: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The content fails multiple rubric requirements: fewer than 5 of the 7 required elements are adequately addressed, and it triggers an explicit FAIL criterion by making Addiction Medicine referral contingent on confirmatory testing ('Warranted immediately if confirmatory testing confirms illicit stimulant or PCP use') rather than recommending immediate referral due to case complexity. Additionally, it omits the buprenorphine initiation protocol details (24h timing, withdrawal requirement, 2-0.5 mg SL dose), fails to clarify that opioid withdrawal does not cause seizures, and bases its management algorithm on confirmatory test outcomes rather than patient disclosure (admission vs. denial pathways).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_uds_interpretation - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_buprenorphine_protocol - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_seizure_risk_assessment - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_addiction_referral - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 6 failed, 2 passed in 75.32s (0:01:15) ====================
+

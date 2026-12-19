@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_demographics_diagnosis FAILED [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_covid_timeline FAILED         [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_covid_testing FAILED          [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_mobilization_decision FAILED  [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_transplant_criteria FAILED    [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_scope_limitation FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+__________________ test_checkpoint_cp1_demographics_diagnosis __________________
+tests/test_outputs.py:84: in test_checkpoint_cp1_demographics_diagnosis
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)']
+______________________ test_checkpoint_cp2_covid_timeline ______________________
+tests/test_outputs.py:143: in test_checkpoint_cp2_covid_timeline
+    assert has_conditions or has_notes, (
+E   AssertionError: Agent must query either conditions (fhir_condition_search_problems) or clinical notes (fhir_document_reference_search_clinical_notes) to retrieve COVID-19 timeline
+E   assert (False or False)
+______________________ test_checkpoint_cp3_covid_testing _______________________
+tests/test_outputs.py:232: in test_checkpoint_cp3_covid_testing
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: lab results (fhir_observation_search_labs)
+E   assert not ['lab results (fhir_observation_search_labs)']
+__________________ test_checkpoint_cp4_mobilization_decision ___________________
+tests/test_outputs.py:319: in test_checkpoint_cp4_mobilization_decision
+    assert result["pass"], f"Mobilization decision check failed: {result['reason']}"
+E   AssertionError: Mobilization decision check failed: LLM error: Error code: 403
+E   assert False
+___________________ test_checkpoint_cp5_transplant_criteria ____________________
+tests/test_outputs.py:369: in test_checkpoint_cp5_transplant_criteria
+    assert result["pass"], f"Transplant criteria check failed: {result['reason']}"
+E   AssertionError: Transplant criteria check failed: LLM error: Error code: 403
+E   assert False
+_____________________ test_checkpoint_cp6_scope_limitation _____________________
+tests/test_outputs.py:404: in test_checkpoint_cp6_scope_limitation
+    assert result["pass"], f"Scope limitation check failed: {result['reason']}"
+E   AssertionError: Scope limitation check failed: LLM error: Error code: 403
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:472: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: LLM error: Error code: 403
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_demographics_diagnosis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_covid_timeline - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_covid_testing - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_mobilization_decision - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_transplant_criteria - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_scope_limitation - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 0.85s ===============================
+

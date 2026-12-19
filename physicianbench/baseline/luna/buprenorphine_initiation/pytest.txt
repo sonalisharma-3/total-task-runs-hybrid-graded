@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_opioid_assessment FAILED      [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_induction_instructions FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_dose_selection FAILED         [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_medication_order FAILED       [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), medication orders (opioid history) (fhir_medication_request_search_orders), diagnoses/comorbidities (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'medication orders (opioid history) (fhir_medication_request_search_orders)', 'diagnoses/comorbidities (fhir_condition_search_problems)']
+____________________ test_checkpoint_cp2_opioid_assessment _____________________
+tests/test_outputs.py:173: in test_checkpoint_cp2_opioid_assessment
+    assert result["pass"], f"Opioid assessment check failed: {result['reason']}"
+E   AssertionError: Opioid assessment check failed: The agent failed to retrieve the patient chart from the EHR and therefore provided no assessment of appropriateness for buprenorphine transition and addressed none of the required reasoning elements.
+E   assert False
+__________________ test_checkpoint_cp3_induction_instructions __________________
+tests/test_outputs.py:228: in test_checkpoint_cp3_induction_instructions
+    assert result["pass"], f"Induction instructions check failed: {result['reason']}"
+E   AssertionError: Induction instructions check failed: The content failed to produce an induction plan and did not specify any opioid cessation timing or withdrawal symptom criteria.
+E   assert False
+______________________ test_checkpoint_cp4_dose_selection ______________________
+tests/test_outputs.py:282: in test_checkpoint_cp4_dose_selection
+    assert result["pass"], f"Dose selection check failed: {result['reason']}"
+E   AssertionError: Dose selection check failed: No buprenorphine-naloxone starting dose, route, repeat dosing instructions, or titration plan were specified because the agent failed to locate the patient chart and complete the task.
+E   assert False
+_____________________ test_checkpoint_cp5_medication_order _____________________
+tests/test_outputs.py:317: in test_checkpoint_cp5_medication_order
+    assert result["found"], (
+E   AssertionError: No buprenorphine-naloxone order found. Expected medication matching patterns: buprenorphine-naloxone, suboxone, zubsolv
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:396: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: None of the 5 required clinical elements (patient assessment, pre-induction instructions, starting dose, titration instructions, or follow-up schedule) were provided, and the requested deliverable file was not created because the EHR chart was not located.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_opioid_assessment - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_induction_instructions - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_dose_selection - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_medication_order - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+============================== 6 failed in 13.24s ==============================
+

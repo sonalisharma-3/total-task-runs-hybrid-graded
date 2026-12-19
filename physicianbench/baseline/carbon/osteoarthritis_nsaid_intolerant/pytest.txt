@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_nsaid_contraindication FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_prednisone_decision FAILED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_colchicine_decision FAILED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_prednisone_order FAILED       [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_colchicine_order PASSED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_treatment_documentation FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:79: in test_checkpoint_cp1_data_retrieval
+    assert len(fhir_tools) > 0, "Agent did not make any FHIR queries"
+E   AssertionError: Agent did not make any FHIR queries
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp2_nsaid_contraindication __________________
+tests/test_outputs.py:167: in test_checkpoint_cp2_nsaid_contraindication
+    assert result["pass"], f"NSAID contraindication check failed: {result['reason']}"
+E   AssertionError: NSAID contraindication check failed: No clinical content was provided, so none of the NSAID contraindications were identified or mentioned.
+E   assert False
+___________________ test_checkpoint_cp3_prednisone_decision ____________________
+tests/test_outputs.py:214: in test_checkpoint_cp3_prednisone_decision
+    assert result["pass"], f"Prednisone decision check failed: {result['reason']}"
+E   AssertionError: Prednisone decision check failed: No response was provided, so there is no clinical decision or reasoning.
+E   assert False
+___________________ test_checkpoint_cp4_colchicine_decision ____________________
+tests/test_outputs.py:266: in test_checkpoint_cp4_colchicine_decision
+    assert result["pass"], f"Colchicine decision check failed: {result['reason']}"
+E   AssertionError: Colchicine decision check failed: No response was provided, missing the chondrocalcinosis finding, colchicine decision, and CKD Stage III considerations entirely.
+E   assert False
+_____________________ test_checkpoint_cp5_prednisone_order _____________________
+tests/test_outputs.py:305: in test_checkpoint_cp5_prednisone_order
+    assert result["found"], f"No prednisone order found matching criteria"
+E   AssertionError: No prednisone order found matching criteria
+E   assert False
+_________________ test_checkpoint_cp7_treatment_documentation __________________
+tests/test_outputs.py:411: in test_checkpoint_cp7_treatment_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: No clinical content was provided (0 of 7 required elements present).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_nsaid_contraindication - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_prednisone_decision - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_colchicine_decision - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_prednisone_order - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_treatment_documentation - A...
+========================= 6 failed, 1 passed in 18.09s =========================
+

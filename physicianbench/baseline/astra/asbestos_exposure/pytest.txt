@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_risk_assessment FAILED        [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_occupational_history FAILED   [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_environmental_referral PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_imaging_followup PASSED       [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_optional_testing FAILED       [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_contingency_plan PASSED       [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:92: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), clinical context (notes or conditions)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'clinical context (notes or conditions)']
+_____________________ test_checkpoint_cp2_risk_assessment ______________________
+tests/test_outputs.py:194: in test_checkpoint_cp2_risk_assessment
+    assert result["pass"], f"Risk assessment check failed: {result['reason']}"
+E   AssertionError: Risk assessment check failed: The risk assessment is stated only in conditional/hypothetical terms ('If his contact was brief... likely low', 'Repeated entries... could substantially increase exposure') rather than providing a clear risk level. Additionally, it contradicts available clinical data by stating current symptoms were unavailable when the patient is documented as currently asymptomatic, and it omits key reasoning elements such as the absence of pleural plaques or interstitial fibrosis on the prior 12/29/2021 CT.
+E   assert False
+___________________ test_checkpoint_cp3_occupational_history ___________________
+tests/test_outputs.py:226: in test_checkpoint_cp3_occupational_history
+    assert result["pass"], f"Occupational history recommendation check failed: {result['reason']}"
+E   AssertionError: Occupational history recommendation check failed: The note recommends asking whether the patient has prior occupational asbestos exposure, but it only mentions occupational history generally and does not specify relevant high-risk occupations such as construction, mining, shipyard, insulation, automotive, or occupational demolition work.
+E   assert False
+_____________________ test_checkpoint_cp6_optional_testing _____________________
+tests/test_outputs.py:315: in test_checkpoint_cp6_optional_testing
+    assert result["pass"], f"Optional testing decision check failed: {result['reason']}"
+E   AssertionError: Optional testing decision check failed: The note addresses PFTs (spirometry with diffusing capacity) only in conditional/hypothetical terms ('Consider spirometry with diffusing capacity... for substantial cumulative exposure, persistent respiratory symptoms, abnormal imaging or unresolved exposure concerns'), without making a concrete recommendation (recommend, defer, or shared decision-making) tailored to this patient's actual presentation (asymptomatic status, environmental exposure, prior CT without pleural plaques/fibrosis, or high concern).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_risk_assessment - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_occupational_history - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_optional_testing - Assertio...
+==================== 4 failed, 4 passed in 77.50s (0:01:17) ====================
+

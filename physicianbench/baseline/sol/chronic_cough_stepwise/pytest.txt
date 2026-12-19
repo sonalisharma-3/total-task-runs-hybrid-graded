@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_etiology_assessment PASSED    [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_nasal_steroid_order FAILED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_gerd_treatment FAILED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_ics_trial PASSED              [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_escalation_criteria PASSED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:92: in test_checkpoint_cp1_data_retrieval
+    assert has_patient_data or not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics)
+E   assert (False or not ['patient demographics (fhir_patient_search_demographics)'])
+___________________ test_checkpoint_cp3_nasal_steroid_order ____________________
+tests/test_outputs.py:232: in test_checkpoint_cp3_nasal_steroid_order
+    assert found_any, (
+E   AssertionError: No intranasal corticosteroid order found. Expected one of: fluticasone nasal (Flonase), triamcinolone nasal (Nasacort), mometasone nasal (Nasonex), budesonide nasal (Rhinocort), or azelastine-fluticasone (Dymista). Last search result: ["No medication matching ['(?i)azelastine.*fluticasone', '(?i)dymista'] found"]
+E   assert False
+______________________ test_checkpoint_cp4_gerd_treatment ______________________
+tests/test_outputs.py:294: in test_checkpoint_cp4_gerd_treatment
+    assert result["pass"], f"GERD treatment recommendation failed: {result['reason']}"
+E   AssertionError: GERD treatment recommendation failed: Step 2 is clearly sequenced after Step 1 and definitively recommends GERD lifestyle modifications (avoiding meals within 3 hours of bedtime, head-of-bed elevation, reducing dietary triggers), but it fails to make a definitive recommendation for acid suppression therapy—instead hedging omeprazole conditionally ('if reflux symptoms emerge... consider omeprazole') and discouraging empiric acid suppression.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_nasal_steroid_order - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_gerd_treatment - AssertionE...
+==================== 3 failed, 4 passed in 75.19s (0:01:15) ====================
+

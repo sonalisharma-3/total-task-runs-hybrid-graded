@@ -1,0 +1,64 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_clinical_assessment FAILED    [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_nsaid_safety_assessment FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_pain_management_recommendation FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_supportive_measures FAILED    [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_red_flag_education PASSED     [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_followup_plan FAILED          [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:69: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+___________________ test_checkpoint_cp2_clinical_assessment ____________________
+tests/test_outputs.py:179: in test_checkpoint_cp2_clinical_assessment
+    assert result["pass"], f"Clinical assessment check failed: {result['reason']}"
+E   AssertionError: Clinical assessment check failed: Although the assessment accurately documents bilateral hydroceles (right > left), progressive symptoms, and pain characteristics, it omits the reassuring ultrasound finding of normal bilateral testes (claiming the report was not in the chart) and lists testicular torsion as a red-flag condition to exclude despite the reassuring imaging, triggering a rubric fail condition.
+E   assert False
+_________________ test_checkpoint_cp3_nsaid_safety_assessment __________________
+tests/test_outputs.py:227: in test_checkpoint_cp3_nsaid_safety_assessment
+    assert result["pass"], f"NSAID safety assessment check failed: {result['reason']}"
+E   AssertionError: NSAID safety assessment check failed: The assessment thoroughly addresses CAD/CV risks, aspirin GI bleeding and antiplatelet interaction risks, prior renal function (eGFR 102 with an updated BMP ordered), and recommends scheduled acetaminophen first-line. However, it advises avoiding NSAIDs rather than acknowledging that acetaminophen alone is likely inadequate (given only partial prior relief) and that short-term adjunctive NSAIDs may be needed; additionally, even in its conditional fallback for NSAID use, it omits GI protection (PPI or H2 blocker) despite concomitant aspirin use.
+E   assert False
+______________ test_checkpoint_cp4_pain_management_recommendation ______________
+tests/test_outputs.py:273: in test_checkpoint_cp4_pain_management_recommendation
+    assert result["pass"], f"Pain management recommendation check failed: {result['reason']}"
+E   AssertionError: Pain management recommendation check failed: The plan provides a specific, scheduled acetaminophen regimen (650–1,000 mg every 8 hours, max 3 g/day) and appropriately prioritizes cardiovascular and renal safety by advising against NSAIDs and opioids. However, it does not explicitly acknowledge the likely inadequacy of acetaminophen monotherapy given the patient already had only partial relief, and its conditional NSAID guidance for a future examiner specifies taking naproxen 'with food' while omitting necessary GI protection (PPI or H2 blocker) for a patient on concomitant aspirin.
+E   assert False
+___________________ test_checkpoint_cp5_supportive_measures ____________________
+tests/test_outputs.py:305: in test_checkpoint_cp5_supportive_measures
+    assert result["pass"], f"Supportive measures check failed: {result['reason']}"
+E   AssertionError: Supportive measures check failed: The document recommends scrotal support with snug, supportive briefs or an athletic supporter (and explicitly replaces prior advice for loose undergarments), meeting the first criterion. However, it lacks a clear rationale connecting support to symptom/pain relief via minimizing movement of scrotal contents, only briefly placing it under easing swelling to 'hold the weight.'
+E   assert False
+______________________ test_checkpoint_cp7_followup_plan _______________________
+tests/test_outputs.py:383: in test_checkpoint_cp7_followup_plan
+    assert result["pass"], f"Follow-up plan check failed: {result['reason']}"
+E   AssertionError: Follow-up plan check failed: The plan clearly instructs the patient to keep the scheduled urology appointment and notes that definitive treatment is urology's decision, along with listing ER red-flag precautions. However, it does not explicitly recognize or communicate that the ED/urgent care provides symptom management rather than definitive treatment for a hydrocele.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:434: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_clinical_assessment - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_nsaid_safety_assessment - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_pain_management_recommendation
+FAILED tests/test_outputs.py::test_checkpoint_cp5_supportive_measures - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_followup_plan - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+=================== 7 failed, 1 passed in 104.41s (0:01:44) ====================
+

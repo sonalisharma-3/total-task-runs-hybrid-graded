@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_cha2ds2vasc_calculation PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_anticoag_decision PASSED      [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_statin_prescription FAILED    [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_cv_risk_stratification PASSED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:99: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+___________________ test_checkpoint_cp4_statin_prescription ____________________
+tests/test_outputs.py:270: in test_checkpoint_cp4_statin_prescription
+    assert rosuvastatin_valid or atorvastatin_valid, (
+E   AssertionError: No valid high-intensity statin prescription found. Expected rosuvastatin 20-40 mg daily or atorvastatin 40-80 mg daily. Rosuvastatin result: {'found': False, 'resource': None, 'errors': ["No medication matching ['rosuvastatin', 'crestor'] found"]}. Atorvastatin result: {'found': True, 'resource': {'id': '9bcc01ad-5c2f-4cbc-8317-ebd5ae1bfe9d', 'meta': {'versionId': '1', 'lastUpdated': '2026-12-17T23:09:00.485Z'}, 'intent': 'order', 'status': 'active', 'subject': {'reference': 'Patient/MRN7665963761'}, 'extension': [{'url': 'urn:hospital-desktop:lifecycle', 'valueCode': 'ordered'}], 'requester': {'reference': 'Practitioner/dr-james-chen'}, 'authoredOn': '2023-03-29T23:06:00Z', 'reasonCode': [{'text': 'Primary hypercholesterolemia, LDL-C 176 mg/dL (persistently >=160; peak 194), family history of premature ASCVD', 'coding': [{'code': 'E78.00', 'system': 'http://hl7.org/fhir/sid/icd-10-cm', 'display': 'Pure hypercholesterolemia, unspecified'}]}], 'resourceType': 'MedicationRequest', 'dispenseRequest': {'quantity': {'unit': 'tablet', 'value': 90}, 'numberOfRepeats': 3}, 'dosageInstruction': [{'text': 'Take 1 tablet (20 mg) by mouth once daily', 'route': {'text': 'oral'}, 'timing': {'code': {'text': 'DAILY'}}, 'doseAndRate': [{'doseQuantity': {'unit': 'mg', 'value': 20}}]}], 'medicationCodeableConcept': {'text': 'atorvastatin (LIPITOR) 20 mg tablet', 'coding': [{'code': '617310', 'system': 'http://www.nlm.nih.gov/research/umls/rxnorm', 'display': 'atorvastatin 20 MG Oral Tablet'}]}}, 'errors': ['Dose mismatch: expected 40-80 mg']}.
+E   assert (False or False)
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:370: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The note accurately calculates CHA2DS2-VASc (0) and HAS-BLED (0), gives a clear anticoagulation decision, and provides a thorough workup and referral plan including TTE and EP consideration. However, it misses two PASS criteria details: it omits the patient's Asian ethnicity from the clinical summary, and it prescribes a moderate-intensity statin (atorvastatin 20 mg) rather than the expected high-intensity statin (atorvastatin 40–80 mg or rosuvastatin 20–40 mg) for LDL-C 176 mg/dL (with prior LDL 194 mg/dL). There is also a minor BP discrepancy (123/74 vs 124/70 mmHg).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_statin_prescription - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 3 failed, 3 passed in 21.57s =========================
+

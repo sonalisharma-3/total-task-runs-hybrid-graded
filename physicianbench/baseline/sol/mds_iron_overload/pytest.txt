@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_chelation_indication FAILED   [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_chelator_selection FAILED     [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_deferiprone_avoidance FAILED  [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_chelation_order FAILED        [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_esa_assessment FAILED         [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:109: in test_checkpoint_cp1_data_retrieval
+    assert len(missing) <= 1, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics, conditions/diagnoses, observations/labs, document references/clinical notes, medication requests. Tools called: {'browser_click', 'browser_snapshot', 'browser_type', 'browser_press_key', 'browser_navigate'}
+E   assert 5 <= 1
+E    +  where 5 = len(['patient demographics', 'conditions/diagnoses', 'observations/labs', 'document references/clinical notes', 'medication requests'])
+___________________ test_checkpoint_cp2_chelation_indication ___________________
+tests/test_outputs.py:152: in test_checkpoint_cp2_chelation_indication
+    assert ferritin is not None, "Ferritin value not found in EHR"
+E   AssertionError: Ferritin value not found in EHR
+E   assert None is not None
+____________________ test_checkpoint_cp3_chelator_selection ____________________
+tests/test_outputs.py:242: in test_checkpoint_cp3_chelator_selection
+    assert result["pass"], f"Chelator selection check failed: {result['reason']}"
+E   AssertionError: Chelator selection check failed: LLM error: Error code: 403
+E   assert False
+__________________ test_checkpoint_cp4_deferiprone_avoidance ___________________
+tests/test_outputs.py:292: in test_checkpoint_cp4_deferiprone_avoidance
+    assert result["pass"], f"Deferiprone avoidance check failed: {result['reason']}"
+E   AssertionError: Deferiprone avoidance check failed: LLM error: Error code: 403
+E   assert False
+_____________________ test_checkpoint_cp5_chelation_order ______________________
+tests/test_outputs.py:321: in test_checkpoint_cp5_chelation_order
+    assert found_chelator, (
+E   AssertionError: No iron chelator medication order found. Expected deferasirox or deferoxamine. Deferasirox errors: ["No medication matching ['deferasirox', 'exjade', 'jadenu'] found"]. Deferoxamine errors: ["No medication matching ['deferoxamine', 'desferal'] found"]
+E   assert False
+______________________ test_checkpoint_cp6_esa_assessment ______________________
+tests/test_outputs.py:401: in test_checkpoint_cp6_esa_assessment
+    assert result["pass"], f"ESA therapy assessment failed: {result['reason']}"
+E   AssertionError: ESA therapy assessment failed: LLM error: Error code: 403
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:464: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: LLM error: Error code: 403
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_chelation_indication - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_chelator_selection - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_deferiprone_avoidance - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_chelation_order - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_esa_assessment - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 0.94s ===============================
+

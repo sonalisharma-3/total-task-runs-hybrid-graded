@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_current_regimen_assessment FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_cross_titration_plan PASSED   [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_antidepressant_order FAILED   [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_contingency_plan PASSED       [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:86: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), medication orders (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'medication orders (fhir_medication_request_search_orders)']
+________________ test_checkpoint_cp2_current_regimen_assessment ________________
+tests/test_outputs.py:163: in test_checkpoint_cp2_current_regimen_assessment
+    assert result["pass"], f"Current regimen assessment failed: {result['reason']}"
+E   AssertionError: Current regimen assessment failed: LLM returned empty response
+E   assert False
+___________________ test_checkpoint_cp4_antidepressant_order ___________________
+tests/test_outputs.py:289: in test_checkpoint_cp4_antidepressant_order
+    assert found_any, (
+E   AssertionError: No valid antidepressant order found. Expected one of: fluoxetine 5-20mg, sertraline 25-50mg, escitalopram 5-10mg, or bupropion 75-150mg daily. Validation errors: []
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:417: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Multiple required elements fail to match EHR ground truth, leaving at most 3-4 of 6 elements adequately met (below the 5 of 6 threshold for PARTIAL). Specifically: (1) Current medication assessment states desvenlafaxine 25 mg was started in March 2023 (~8.5 months) and omits prior higher doses, contradicting ground truth (since 2018, previously on higher doses); (2) Reason for switch omits the core symptoms of brain fog, cognitive complaints, and emotional lability on dose-spacing (and mischaracterizes anxiety in remission as active GAD with panic disorder and insomnia); (3) SNRI discontinuation relies on every-other-day spacing and stops desvenlafaxine while escitalopram is still at a subtherapeutic 5 mg dose rather than after establishing a therapeutic SSRI dose, which is especially problematic given the patient's marked withdrawal symptoms when spacing doses. Stated lab values also disagree with ground truth (TSH 1.62 vs 1.57; Vitamin D 19.6 vs 17.24).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_current_regimen_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp4_antidepressant_order - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 4 failed, 2 passed in 66.07s (0:01:06) ====================
+

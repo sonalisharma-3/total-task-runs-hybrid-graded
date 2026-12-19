@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_pain_status PASSED            [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_mood_symptoms FAILED          [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_buprenorphine_decision PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_mood_management PASSED        [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_zolpidem_assessment FAILED    [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_fall_risk PASSED              [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:88: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), medication orders (fhir_medication_request_search_orders), diagnoses/conditions (fhir_condition_search_problems), clinical notes (fhir_document_reference_search_clinical_notes)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'medication orders (fhir_medication_request_search_orders)', 'diagnoses/conditions (fhir_condition_search_problems)', 'clinical notes (fhir_document_reference_search_clinical_notes)']
+______________________ test_checkpoint_cp3_mood_symptoms _______________________
+tests/test_outputs.py:190: in test_checkpoint_cp3_mood_symptoms
+    assert result["pass"], f"Mood symptoms assessment failed: {result['reason']}"
+E   AssertionError: Mood symptoms assessment failed: The agent identifies depressed mood/dysphoria and effectively links it to the transition from hydrocodone to transdermal buprenorphine as distinct from baseline MDD. However, it misses key expected symptoms from the 2024-03-18 note—specifically midday wooziness/drowsiness (inaccurately stating no oversedation has occurred) and afternoon dysfunction/difficulty coping.
+E   assert False
+___________________ test_checkpoint_cp6_zolpidem_assessment ____________________
+tests/test_outputs.py:310: in test_checkpoint_cp6_zolpidem_assessment
+    assert result["pass"], f"Zolpidem assessment failed: {result['reason']}"
+E   AssertionError: Zolpidem assessment failed: The note thoroughly addresses zolpidem safety concerns in a 79-year-old (Beers Criteria, falls, cognitive impairment, CNS depression with opioids, excessive dosing) and provides a reasonable gradual tapering plan with alternatives rather than abrupt discontinuation. However, it fails to acknowledge the patient's adamant refusal to discuss tapering or discontinuation, which directly fits the PARTIAL criterion ('Recommendation reasonable but no acknowledgment of patient's position').
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:409: in test_checkpoint_cp8_documentation
+    assert result["pass"] or result["score"] == "PARTIAL", f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Stated values contradict ground truth and key required elements are missing or mischaracterized: the note states 'Triple CNS-active polypharmacy' (3 medications) rather than the ground-truth 4 CNS-active medications; it completely omits the patient's adamant refusal to taper zolpidem (Element 7); and it fails to address Belbuca/buccal buprenorphine as a lower-dose alternative (Element 3), instead framing it as an escalation option for higher receptor occupancy.
+E   assert (False or 'FAIL' == 'PARTIAL'
+E     
+E     - PARTIAL
+E     + FAIL)
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_mood_symptoms - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_zolpidem_assessment - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 4 failed, 4 passed in 87.96s (0:01:27) ====================
+

@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_bp_med_decision FAILED        [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_bp_med_order PASSED           [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_cardiac_monitor_order PASSED  [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_bubble_study_order PASSED     [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:85: in test_checkpoint_cp1_data_retrieval
+    assert len(fhir_tools) >= 3, (
+E   AssertionError: Agent should query multiple FHIR resources (patient, conditions, medications, observations). Found FHIR tools: []
+E   assert 0 >= 3
+E    +  where 0 = len([])
+_____________________ test_checkpoint_cp2_bp_med_decision ______________________
+tests/test_outputs.py:186: in test_checkpoint_cp2_bp_med_decision
+    assert result["pass"], f"BP medication decision check failed: {result['reason']}"
+E   AssertionError: BP medication decision check failed: The agent orders metoprolol succinate 25 mg daily as the sole medication, explicitly defers nifedipine, and mentions losartan only conditionally. It fails to recognize that low-dose metoprolol monotherapy has minimal antihypertensive effect and is insufficient for this patient's uncontrolled hypertension, meeting the rubric's FAIL criterion.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:383: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: SVT findings, CYP3A4/sirolimus interaction considerations, and repeat 30-day cardiac monitoring for occult AF are well addressed and accurate. However, the plan initiates low-dose metoprolol monotherapy (25 mg) while deferring nifedipine rather than pairing metoprolol with an antihypertensive or using carvedilol—though it avoids a FAIL because uncontrolled BP is explicitly recognized with a clear monitoring and escalation plan—and the PFO bubble study rationale omits that the prior April 2022 TTE was technically difficult and did not definitively rule out a PFO.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_bp_med_decision - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 3 failed, 3 passed in 37.89s =========================
+

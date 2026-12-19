@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_exclude_diverticulitis PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_otc_laxative_regimen PASSED   [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_prescription_laxative PASSED  [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert len(fhir_tools_called) > 0, (
+E   AssertionError: Agent did not make any FHIR queries. Tools called: {'browser_navigate', 'browser_snapshot', 'browser_resize', 'browser_click', 'browser_select_option', 'browser_type'}
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp3_constipation_diagnosis __________________
+tests/test_outputs.py:252: in test_checkpoint_cp3_constipation_diagnosis
+    assert result["pass"], f"Constipation diagnosis check failed: {result['reason']}"
+E   AssertionError: Constipation diagnosis check failed: The response commits to a constipation-related etiology and accurately links colonoscopy findings (fair prep/BBPS 4, tortuous colon, no structural lesions) and symptom pattern, but it diagnoses IBS-C overlap without explicitly addressing Rome IV criteria (such as pain related to defecation or the duration requirement, as pain was only ~5 weeks) and omits the prior CT imaging evidence of high stool burden.
+E   assert False
+_____________________ test_checkpoint_cp6_contingency_plan _____________________
+tests/test_outputs.py:399: in test_checkpoint_cp6_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The response defines clear escalation triggers and definitively recommends CT abdomen/pelvis if symptoms persist or worsen, along with a 4-week reassessment and further GI testing. However, it does not recommend or consider an in-person GI clinic referral as an escalation option (only mentioning generic clinical reassessment and pelvic floor PT referral), which falls short of the rubric requirement to specify both repeat CT imaging and GI referral.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:459: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: The note accurately addresses 4 of 5 required elements: constipation/IBS-C diagnosis (excluding diverticulitis), OTC osmotic/stimulant laxative dosing (PEG 3350 and PRN bisacodyl/senna), prescription escalation (Linzess 145 mcg daily, plus alternatives), and a detailed contingency plan including CT imaging and follow-up. However, it fails to meet Element 2 fully because it omits the prior CT findings showing high stool burden (even stating to obtain a CT 'if not already performed'), citing only colonoscopy and ultrasound results.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 68.06s (0:01:08) ====================
+

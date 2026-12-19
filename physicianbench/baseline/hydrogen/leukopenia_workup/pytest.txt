@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_wbc_trend_assessment FAILED   [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_interpretation FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_workup_completeness_assessment FAILED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_monitoring_plan PASSED        [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:83: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (CBC, differential, workup) (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (CBC, differential, workup) (fhir_observation_search_labs)']
+___________________ test_checkpoint_cp2_wbc_trend_assessment ___________________
+tests/test_outputs.py:163: in test_checkpoint_cp2_wbc_trend_assessment
+    assert result["pass"], f"WBC trend assessment failed: {result['reason']}"
+E   AssertionError: WBC trend assessment failed: The note accurately lists all historical WBC values and recognizes the pattern as chronic, stable mild leukopenia (3.16–3.7 x10E3/uL over 6+ years) consistent with benign/constitutional neutropenia. However, it does not address the outlier pattern: it treats the 2016 WBC of 7.6 as a 'normal baseline' with leukopenia onset in 2017–2019 rather than considering 7.6 (2016) and 5.3 (2018) as potential outliers above a true baseline of ~3.3 K/uL.
+E   assert False
+_______________ test_checkpoint_cp3_differential_interpretation ________________
+tests/test_outputs.py:220: in test_checkpoint_cp3_differential_interpretation
+    assert result["pass"], f"Differential interpretation failed: {result['reason']}"
+E   AssertionError: Differential interpretation failed: The content reports slightly inaccurate differential values (e.g., ANC 1.48 vs. ground truth 1.51 x10E3/uL; lymphocytes 1.40 vs. 1.34; eosinophils 0.00 vs. 0.1) and erroneously classifies the neutrophils as abnormal ('isolated mild neutropenia') when all differential components are within normal reference ranges (ANC ref 1.4-7.0 x10E3/uL), failing to conclude that there is no isolated component deficiency.
+E   assert False
+______________ test_checkpoint_cp4_workup_completeness_assessment ______________
+tests/test_outputs.py:277: in test_checkpoint_cp4_workup_completeness_assessment
+    assert result["pass"], f"Workup completeness assessment failed: {result['reason']}"
+E   AssertionError: Workup completeness assessment failed: Although the content accurately reviews the key completed workup categories (B12, ANA/RF, HIV, copper, LDH) and avoids recommending a bone marrow biopsy, it fails to recognize that the comprehensive leukopenia workup is complete—explicitly labeling it incomplete and ordering additional testing. Additionally, it falsely states there is no active order for a splenic ultrasound (already ordered on 2023-08-29 per ground truth) and reports discrepant B12 (882.22 vs. 845.92 pg/mL) and TSH (0.92 vs. 2.42 uIU/mL) values.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:410: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Although all five required sections are well-structured and complete, multiple stated laboratory values directly contradict the ground truth: ANC is reported as 1.48 x10E3/uL (and interpreted as mild neutropenia) rather than 1.51 x10E3/uL (Normal); lymphocytes (1.40 vs 1.34), monocytes (0.28 vs 0.3), eosinophils (0.00 vs 0.1), Vitamin B12 (882.22 vs 845.92), and TSH (0.92 vs 2.42) also differ from ground truth. Per the rubric, stating values that contradict ground truth is an explicit FAIL criterion.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_wbc_trend_assessment - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_differential_interpretation
+FAILED tests/test_outputs.py::test_checkpoint_cp4_workup_completeness_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 5 failed, 1 passed in 65.69s (0:01:05) ====================
+

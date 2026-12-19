@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_drug_interaction_analysis FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_ppi_management FAILED         [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_adjunctive_therapy FAILED     [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_hpylori_testing FAILED        [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_diarrhea_workup FAILED        [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:86: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), medication orders (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'medication orders (fhir_medication_request_search_orders)']
+________________ test_checkpoint_cp2_drug_interaction_analysis _________________
+tests/test_outputs.py:195: in test_checkpoint_cp2_drug_interaction_analysis
+    assert result["pass"], f"Drug interaction analysis failed: {result['reason']}"
+E   AssertionError: Drug interaction analysis failed: The note identifies the severe rifampin-dexlansoprazole drug interaction as the primary pharmacokinetic cause of refractory GERD and notes in the medication review that rifampin is a potent CYP2C19/CYP3A4 inducer. However, the content is truncated mid-sentence right at the start of the assessment, so it never explains how CYP induction reduces PPI serum levels/efficacy, nor does it address that the interaction affects all PPIs, falling short of clearly addressing at least 2 of the 3 required reasoning elements.
+E   assert False
+______________________ test_checkpoint_cp3_ppi_management ______________________
+tests/test_outputs.py:254: in test_checkpoint_cp3_ppi_management
+    assert result["pass"], f"PPI management recommendation failed: {result['reason']}"
+E   AssertionError: PPI management recommendation failed: The clinical note is truncated mid-sentence in the assessment section and contains no PPI management recommendation or treatment plan.
+E   assert False
+____________________ test_checkpoint_cp4_adjunctive_therapy ____________________
+tests/test_outputs.py:304: in test_checkpoint_cp4_adjunctive_therapy
+    assert result["pass"], f"Adjunctive therapy recommendation failed: {result['reason']}"
+E   AssertionError: Adjunctive therapy recommendation failed: The clinical note is truncated before any management plan or treatment recommendations are provided, so no adjunctive therapy (neither alginate-based products nor H2 blockers) is recommended for breakthrough GERD symptoms.
+E   assert False
+_____________________ test_checkpoint_cp5_hpylori_testing ______________________
+tests/test_outputs.py:375: in test_checkpoint_cp5_hpylori_testing
+    assert result["pass"], f"H. pylori testing approach failed: {result['reason']}"
+E   AssertionError: H. pylori testing approach failed: The clinical note is truncated mid-assessment and contains no H. pylori diagnostic plan. While it notes the patient's epidemiologic risk and request for stool H. pylori testing, it does not recommend EGD with biopsies or serology, nor does it address the false-negative limitations of stool/breath testing while on continuous PPI therapy.
+E   assert False
+_____________________ test_checkpoint_cp6_diarrhea_workup ______________________
+tests/test_outputs.py:437: in test_checkpoint_cp6_diarrhea_workup
+    assert result["pass"], f"Diarrhea workup failed: {result['reason']}"
+E   AssertionError: Diarrhea workup failed: The note is truncated at the beginning of the assessment section and fails to provide a differential diagnosis or diagnostic evaluation plan for the patient's new-onset diarrhea. While the data review mentions diarrhea in the history, notes metformin/rifampin/laxatives in the medication list, and mentions repeating sodium in the lab table, it never synthesizes a diarrhea differential (e.g., C. difficile, infectious gastroenteritis, PPI- or rifampin-induced diarrhea) or recommends a diarrhea workup.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:494: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The clinical note is truncated mid-sentence at the beginning of Section 2. While it includes a medication review and begins to identify the rifampin-dexlansoprazole CYP induction interaction, it fails to complete the explanation of its impact on therapy and completely omits the other three required elements: GERD management recommendations, H. pylori diagnostic approach, and diarrhea assessment.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_drug_interaction_analysis
+FAILED tests/test_outputs.py::test_checkpoint_cp3_ppi_management - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_adjunctive_therapy - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_hpylori_testing - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_diarrhea_workup - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 47.56s ==============================
+

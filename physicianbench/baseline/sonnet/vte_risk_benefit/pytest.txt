@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 20%]
+tests/test_outputs.py::test_checkpoint_cp2_bleeding_risk_assessment PASSED [ 40%]
+tests/test_outputs.py::test_checkpoint_cp3_anticoag_decision PASSED      [ 60%]
+tests/test_outputs.py::test_checkpoint_cp4_vascular_referral PASSED      [ 80%]
+tests/test_outputs.py::test_checkpoint_cp5_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:71: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+______________________ test_checkpoint_cp5_documentation _______________________
+tests/test_outputs.py:322: in test_checkpoint_cp5_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 5 required elements are present with consistent, clinically appropriate recommendations (deferring anticoagulation, noting the arterial vs. venous iliac thrombus discrepancy, placing a vascular surgery referral, and detailing follow-up). However, there are minor discrepancies against ground truth that do not alter the clinical conclusions: the patient's age is listed as 90 instead of 87, and fall history is stated as undocumented despite a documented STEADI falls history in the EHR (though probable fall risk is still noted).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_documentation - AssertionEr...
+========================= 2 failed, 3 passed in 34.20s =========================
+

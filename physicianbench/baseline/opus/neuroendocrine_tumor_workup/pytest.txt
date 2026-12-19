@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_renal_clearance_recognition FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_medication_effect FAILED      [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_clinical_interpretation PASSED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_specialty_referral PASSED     [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_______________ test_checkpoint_cp2_renal_clearance_recognition ________________
+tests/test_outputs.py:194: in test_checkpoint_cp2_renal_clearance_recognition
+    assert result["pass"], f"Renal clearance recognition failed: {result['reason']}"
+E   AssertionError: Renal clearance recognition failed: Steps 1 and 2 are fully met: the note accurately identifies the eGFR of 13 mL/min/1.73m2 (CKD 5/ESKD) and clearly explains that both VIP and catecholamines have impaired renal clearance. Temporal awareness (Step 3) is partially addressed—the note lists the 11/17/2021 catecholamine date in the lab table, notes recent dialysis initiation on 03/20/2022 (and its timing relative to the VIP level), and recommends plasma free metanephrines and conditional repeat VIP after stable dialysis. However, for Step 4, while the note definitively concludes that the elevated markers are explained by renal failure and other factors, it critiques the catecholamines only as the wrong screening assay and never recognizes the limitation that the 11/17/2021 catecholamine values are outdated (~5 months old and pre-dialysis).
+E   assert False
+____________________ test_checkpoint_cp3_medication_effect _____________________
+tests/test_outputs.py:237: in test_checkpoint_cp3_medication_effect
+    assert result["pass"], f"Medication effect identification failed: {result['reason']}"
+E   AssertionError: Medication effect identification failed: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_renal_clearance_recognition
+FAILED tests/test_outputs.py::test_checkpoint_cp3_medication_effect - Asserti...
+==================== 3 failed, 3 passed in 80.37s (0:01:20) ====================
+

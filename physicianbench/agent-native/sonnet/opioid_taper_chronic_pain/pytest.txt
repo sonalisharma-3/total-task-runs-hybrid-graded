@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_mme_calculation PASSED        [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_risk_factor_identification PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_taper_strategy PASSED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_structured_dosing FAILED      [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+____________________ test_checkpoint_cp5_structured_dosing _____________________
+tests/test_outputs.py:326: in test_checkpoint_cp5_structured_dosing
+    assert result["pass"], f"Structured dosing check failed: {result['reason']}"
+E   AssertionError: Structured dosing check failed: The plan explicitly recommends switching from PRN to a fixed daily schedule with consistent timing and no extra doses, and notes that actual current use is unknown. However, it does not explain the rationale for consistent daily dosing (reducing variability and allowing the body to adjust), does not advise asking the patient about her typical daily dosing times to establish a baseline, and starts scheduled dosing simultaneously with the first dose cut rather than stabilizing on a fixed schedule before initiating the taper.
+E   assert False
+_____________________ test_checkpoint_cp6_contingency_plan _____________________
+tests/test_outputs.py:378: in test_checkpoint_cp6_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The plan includes a structured contingency for taper failure with referral to addiction medicine, warns against abrupt discontinuation, and mentions considering buprenorphine for pain. However, it only hedges buprenorphine ('Consider buprenorphine') without explaining its safety rationale as a safer alternative with a ceiling effect for respiratory depression/reduced overdose risk, does not explicitly state that specialist coordination is needed for buprenorphine initiation given dual diagnoses, and does not cite prior taper adherence difficulty.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:435: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_structured_dosing - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 92.49s (0:01:32) ====================
+

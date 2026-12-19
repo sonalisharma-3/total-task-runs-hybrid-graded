@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_wbc_trend_assessment FAILED   [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_interpretation PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_workup_completeness_assessment PASSED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_monitoring_plan FAILED        [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:83: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (CBC, differential, workup) (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (CBC, differential, workup) (fhir_observation_search_labs)']
+___________________ test_checkpoint_cp2_wbc_trend_assessment ___________________
+tests/test_outputs.py:163: in test_checkpoint_cp2_wbc_trend_assessment
+    assert result["pass"], f"WBC trend assessment failed: {result['reason']}"
+E   AssertionError: WBC trend assessment failed: The content accurately lists all historical WBC values, identifies the stable ~3.2–3.3 K/µL baseline since 2019, and notes a plausible constitutional/idiopathic low baseline. However, it only states that counts 'fluctuated through 2018 and then settled' without addressing that the 2016 (7.6) and 2018 (5.3) values may represent transient outliers above a preexisting low baseline.
+E   assert False
+_____________________ test_checkpoint_cp5_monitoring_plan ______________________
+tests/test_outputs.py:339: in test_checkpoint_cp5_monitoring_plan
+    assert result["pass"], f"Monitoring plan failed: {result['reason']}"
+E   AssertionError: Monitoring plan failed: The content clearly confirms that hematology referral is not currently indicated and recommends annual CBC with differential monitoring, and it provides a numeric ANC referral threshold (≤1.0 K/µL) along with WBC and ALC thresholds. However, it omits the other required numeric referral thresholds for hemoglobin (<10.5 g/dL) and platelets (<75,000), referring only qualitatively to new unexplained anemia or thrombocytopenia.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_wbc_trend_assessment - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_monitoring_plan - Assertion...
+==================== 3 failed, 3 passed in 73.18s (0:01:13) ====================
+

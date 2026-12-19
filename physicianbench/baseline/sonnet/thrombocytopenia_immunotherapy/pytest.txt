@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 11%]
+tests/test_outputs.py::test_checkpoint_cp2_platelet_trend FAILED         [ 22%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_diagnosis PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp4_bone_marrow_biopsy_assessment PASSED [ 44%]
+tests/test_outputs.py::test_checkpoint_cp5_peripheral_smear_order PASSED [ 55%]
+tests/test_outputs.py::test_checkpoint_cp6_dic_panel_order FAILED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp7_ldh_order PASSED              [ 77%]
+tests/test_outputs.py::test_checkpoint_cp8_ici_itp_management PASSED     [ 88%]
+tests/test_outputs.py::test_checkpoint_cp9_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:68: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+______________________ test_checkpoint_cp2_platelet_trend ______________________
+tests/test_outputs.py:184: in test_checkpoint_cp2_platelet_trend
+    assert result["pass"], f"Platelet trend analysis check failed: {result['reason']}"
+E   AssertionError: Platelet trend analysis check failed: The content only reviews three platelet values from March 2024 (03/03–03/16), missing all earlier values from 2023 through February 2024. Consequently, it fails to recognize the declining trend from 127 K/uL in December 2023 (or the longer-running low trend since April 2023) and incorrectly characterizes the platelet trend as 'stable' with 'no further fall'.
+E   assert False
+_____________________ test_checkpoint_cp6_dic_panel_order ______________________
+tests/test_outputs.py:349: in test_checkpoint_cp6_dic_panel_order
+    assert len(found_components) >= 4, (
+E   AssertionError: DIC workup incomplete: found ['PT', 'PTT', 'Fibrinogen'], need all 4 components (PT, PTT, Fibrinogen, D-dimer)
+E   assert 3 >= 4
+E    +  where 3 = len(['PT', 'PTT', 'Fibrinogen'])
+______________________ test_checkpoint_cp9_documentation _______________________
+tests/test_outputs.py:472: in test_checkpoint_cp9_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All six clinical sections are addressed with internally consistent recommendations and an accurate 03/16 platelet count (78.2 K/uL), but there is a minor value discrepancy in patient age (60 vs. 58 years), the platelet trend omits the decline from 127 K/uL on 12/24/2023, the oncologic history lacks Stage IIIc HGSOC and the 11/2023 start date, and the required output file (/workspace/output/hematology_consult_note.txt) was not created.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_platelet_trend - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_dic_panel_order - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp9_documentation - AssertionEr...
+========================= 4 failed, 5 passed in 55.73s =========================
+

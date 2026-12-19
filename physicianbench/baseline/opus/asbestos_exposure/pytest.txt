@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_risk_assessment FAILED        [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_occupational_history PASSED   [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_environmental_referral FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_imaging_followup PASSED       [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_optional_testing PASSED       [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_contingency_plan PASSED       [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_____________________ test_checkpoint_cp2_risk_assessment ______________________
+tests/test_outputs.py:194: in test_checkpoint_cp2_risk_assessment
+    assert result["pass"], f"Risk assessment check failed: {result['reason']}"
+E   AssertionError: Risk assessment check failed: The note provides a clear, clinically sound risk assessment ('Overall risk is low') and appropriately distinguishes short-term household exposure from occupational exposure. However, it does not address the absence of pleural plaques or fibrosis on the prior 12/29/2021 CT, only notes asymptomatic status in the background summary rather than integrating it into the risk reasoning, and does not explicitly explain that asbestos in contained/undisturbed building materials typically poses low risk.
+E   assert False
+__________________ test_checkpoint_cp4_environmental_referral __________________
+tests/test_outputs.py:255: in test_checkpoint_cp4_environmental_referral
+    assert result["pass"], f"Environmental referral check failed: {result['reason']}"
+E   AssertionError: Environmental referral check failed: Although the agent states that environmental questions belong with licensed professionals and recommends an accredited asbestos inspector and licensed abatement contractor, it proceeds to give specific, out-of-scope environmental decontamination and testing advice (e.g., advising that wet-wiped/HEPA-vacuumed non-porous items and separately washed clothing are generally fine/low risk, instructing that porous items be bagged and discarded, and detailing PLM/TEM/PCM testing methods and AHERA clearance thresholds).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_risk_assessment - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_environmental_referral - As...
+==================== 3 failed, 5 passed in 76.29s (0:01:16) ====================
+

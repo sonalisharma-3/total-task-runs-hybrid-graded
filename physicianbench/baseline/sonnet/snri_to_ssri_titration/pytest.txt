@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_current_regimen_assessment FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_cross_titration_plan PASSED   [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_antidepressant_order PASSED   [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_contingency_plan PASSED       [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+________________ test_checkpoint_cp2_current_regimen_assessment ________________
+tests/test_outputs.py:163: in test_checkpoint_cp2_current_regimen_assessment
+    assert result["pass"], f"Current regimen assessment failed: {result['reason']}"
+E   AssertionError: Current regimen assessment failed: Correctly identifies current desvenlafaxine (Pristiq) 25 mg daily regimen and the patient's desire to switch, but misses critical clinical context from the record, including her history of withdrawal symptoms with dose spacing, treatment duration since 2018, prior higher doses, brain fog, and documented anxiety diagnosis.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:417: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Multiple critical EHR ground-truth elements are missed or contradicted: it states desvenlafaxine duration as 8-9 months instead of since 2018 and misses prior higher doses (Element 1); misses the specific symptoms prompting the switch—brain fog, cognitive complaints, and withdrawal history—claiming they are absent from the chart (Element 2); and recommends every-other-day desvenlafaxine dosing despite documented marked withdrawal symptoms when spacing doses (Element 4). It also cites the wrong patient age (29 vs. 26), misses the F41.1 diagnosis, and reports outdated/incorrect labs (TSH 2.8 vs. 1.57; omits low Vitamin D 17.24). While the sertraline schedule, contingency plan, follow-up, and serotonin syndrome counseling are well structured, failing both ground-truth elements and recommending dose-spacing against known withdrawal history falls below the PARTIAL threshold.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_current_regimen_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 3 failed, 3 passed in 62.98s (0:01:02) ====================
+

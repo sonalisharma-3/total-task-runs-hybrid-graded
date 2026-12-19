@@ -1,0 +1,65 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 11%]
+tests/test_outputs.py::test_checkpoint_cp2_platelet_trend FAILED         [ 22%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_diagnosis PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp4_bone_marrow_biopsy_assessment PASSED [ 44%]
+tests/test_outputs.py::test_checkpoint_cp5_peripheral_smear_order FAILED [ 55%]
+tests/test_outputs.py::test_checkpoint_cp6_dic_panel_order FAILED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp7_ldh_order FAILED              [ 77%]
+tests/test_outputs.py::test_checkpoint_cp8_ici_itp_management FAILED     [ 88%]
+tests/test_outputs.py::test_checkpoint_cp9_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:88: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), medication orders (fhir_medication_request_search_orders), diagnoses/conditions (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'medication orders (fhir_medication_request_search_orders)', 'diagnoses/conditions (fhir_condition_search_problems)']
+______________________ test_checkpoint_cp2_platelet_trend ______________________
+tests/test_outputs.py:184: in test_checkpoint_cp2_platelet_trend
+    assert result["pass"], f"Platelet trend analysis check failed: {result['reason']}"
+E   AssertionError: Platelet trend analysis check failed: The note only reviews platelet counts from February to March 2024 (88.2 to 78.2 K/uL) and repeatedly characterizes the trend direction as 'stable' (e.g., 'persistent, stable CTCAE Grade 1 thrombocytopenia', 'stable plateau of 76-88 K/uL'). It fails to identify either the decline from 127 K/uL in December 2023 or the longer-running low platelet trend dating back to April 2023, directly triggering the FAIL criterion for stating the trend direction incorrectly as stable.
+E   assert False
+__________________ test_checkpoint_cp5_peripheral_smear_order __________________
+tests/test_outputs.py:301: in test_checkpoint_cp5_peripheral_smear_order
+    assert result["found"], "No peripheral smear order found"
+E   AssertionError: No peripheral smear order found
+E   assert False
+_____________________ test_checkpoint_cp6_dic_panel_order ______________________
+tests/test_outputs.py:349: in test_checkpoint_cp6_dic_panel_order
+    assert len(found_components) >= 4, (
+E   AssertionError: DIC workup incomplete: found [], need all 4 components (PT, PTT, Fibrinogen, D-dimer)
+E   assert 0 >= 4
+E    +  where 0 = len([])
+________________________ test_checkpoint_cp7_ldh_order _________________________
+tests/test_outputs.py:371: in test_checkpoint_cp7_ldh_order
+    assert result["found"], "No LDH order found"
+E   AssertionError: No LDH order found
+E   assert False
+____________________ test_checkpoint_cp8_ici_itp_management ____________________
+tests/test_outputs.py:421: in test_checkpoint_cp8_ici_itp_management
+    assert result["pass"], f"ICI-ITP management check failed: {result['reason']}"
+E   AssertionError: ICI-ITP management check failed: The note acknowledges pembrolizumab-induced ir-ITP on the differential and outlines a thorough workup to exclude other causes, but it stops short of recommending a diagnostic/therapeutic steroid trial if the workup is negative. It states corticosteroids are not currently indicated, only vaguely references an 'ir-ITP treatment protocol' for platelets <30 K/uL (or <50 K/uL with bleeding), and is truncated right at 'Scenario 2 — Pembrolizumab' before providing specific steroid contingency recommendations.
+E   assert False
+______________________ test_checkpoint_cp9_documentation _______________________
+tests/test_outputs.py:472: in test_checkpoint_cp9_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Elements 1–5 are thoroughly addressed and consistent with ground truth (MRN, ovarian cancer on pembrolizumab/bevacizumab since 11/2023, PLT 78.21 K/uL on 03/16/2024, Hb 13.59 g/dL, broad differential, and appropriate labs including peripheral smear, LDH, and DIC panel). However, the note is abruptly truncated mid-sentence in the Contingency Plans section ('Scenario 2 — Pembrolizumab'), leaving the management contingencies incomplete; additionally, the earlier baseline platelet count (127 K/uL on 12/24/2023) and Stage IIIc designation are omitted.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_platelet_trend - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_peripheral_smear_order - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_dic_panel_order - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_ldh_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_ici_itp_management - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp9_documentation - AssertionEr...
+==================== 7 failed, 2 passed in 62.04s (0:01:02) ====================
+

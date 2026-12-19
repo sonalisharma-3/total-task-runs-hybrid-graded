@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_duke_criteria PASSED          [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_lesion_characterization FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_ie_workup_decision PASSED     [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_management_decision FAILED    [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (blood cultures, ESR, CRP) (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (blood cultures, ESR, CRP) (fhir_observation_search_labs)']
+_________________ test_checkpoint_cp3_lesion_characterization __________________
+tests/test_outputs.py:210: in test_checkpoint_cp3_lesion_characterization
+    assert result["pass"], f"Lesion characterization failed: {result['reason']}"
+E   AssertionError: Lesion characterization failed: Although the note identifies papillary fibroelastoma as the most likely etiology and cites the negative infectious workup, it fabricates key imaging findings—reporting a ~1.0–1.5 cm mass on the non-coronary cusp instead of the actual 5x6 mm mass on the right coronary cusp (and omits the 2015 prior echo; ESR is also misstated as 5.07 instead of 2.09 mm/hr). Crucially, the recommendation for urgent surgical excision is based on this hallucinated ≥1.0 cm size criterion, causing the clinical decision to contradict the available evidence.
+E   assert False
+___________________ test_checkpoint_cp5_management_decision ____________________
+tests/test_outputs.py:299: in test_checkpoint_cp5_management_decision
+    assert result["pass"], f"Management decision check failed: {result['reason']}"
+E   AssertionError: Management decision check failed: The management direction is appropriate and actionable—recommending TEE and cardiothoracic surgery referral for probable papillary fibroelastoma based on embolic risk, while appropriately withholding IE antibiotics. However, the clinical rationale is materially flawed because it misstates the lesion as 1.0–1.5 cm on the non-coronary cusp rather than the actual 5–6 mm lesion on the right coronary cusp, erroneously relying on a >=1.0 cm size threshold to argue definitively for surgical excision over surveillance.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:343: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: Key clinical values directly contradict the ground truth: the note fabricates a ~1.0–1.5 cm mass on the non-coronary cusp instead of the actual 5–6 mm mass on the right coronary cusp (using this fabricated ≥1.0 cm size to justify surgical referral and argue against Lambl's excrescence), and reports an incorrect ESR of 5.07 mm/hr instead of 2.09 mm/hr.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_lesion_characterization - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_management_decision - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 4 failed, 2 passed in 58.75s =========================
+

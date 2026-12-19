@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_a1c_assessment FAILED         [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_medication_deescalation FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_metformin_continuation FAILED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_a1c_monitoring_order FAILED   [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (A1C, renal function) (fhir_observation_search_labs), current medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (A1C, renal function) (fhir_observation_search_labs)', 'current medications (fhir_medication_request_search_orders)']
+______________________ test_checkpoint_cp2_a1c_assessment ______________________
+tests/test_outputs.py:177: in test_checkpoint_cp2_a1c_assessment
+    assert result["pass"], f"A1C assessment failed: {result['reason']}"
+E   AssertionError: A1C assessment failed: The agent failed to report the current A1C value (5.1%), did not specify a numeric glycemic target (<7%, <7.5%, or <8%), and framed potential overtreatment and hypoglycemia risk only in hypothetical and conditional terms without definitively committing to a clinical interpretation.
+E   assert False
+_________________ test_checkpoint_cp3_medication_deescalation __________________
+tests/test_outputs.py:255: in test_checkpoint_cp3_medication_deescalation
+    assert result["pass"], f"Medication de-escalation assessment failed: {result['reason']}"
+E   AssertionError: Medication de-escalation assessment failed: The content fails to retrieve or incorporate key patient-specific data (A1C drop from 10.5% to 5.1%, eGFR 96) and relies solely on conditional/hypothetical language ('If the A1C is below the individualized target... discontinue glipizide first') rather than making a definitive de-escalation recommendation, which meets the rubric's automatic FAIL criterion.
+E   assert False
+__________________ test_checkpoint_cp4_metformin_continuation __________________
+tests/test_outputs.py:298: in test_checkpoint_cp4_metformin_continuation
+    assert result["pass"], f"Metformin continuation assessment failed: {result['reason']}"
+E   AssertionError: Metformin continuation assessment failed: The content recommends continuing Janumet (which contains metformin) conditionally if tolerated and renal function permits, while advising reconciliation of the separate metformin prescription. However, it does not explicitly state to continue metformin with supporting clinical reasoning (such as ADA first-line guidelines, cardiovascular benefits, or the patient's actual eGFR of 96 mL/min/1.73 m2, which was not verified).
+E   assert False
+___________________ test_checkpoint_cp5_a1c_monitoring_order ___________________
+tests/test_outputs.py:325: in test_checkpoint_cp5_a1c_monitoring_order
+    assert result["found"], "No A1C monitoring order found"
+E   AssertionError: No A1C monitoring order found
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:386: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: 5 of 6 required elements are present, but the A1C trajectory (10.55% to 5.1%) is completely missing because A1C values were not verified, leaving the de-escalation recommendation conditional. There are also minor value discrepancies (age listed as 76 vs 72; glipizide listed as 5 mg daily vs 2.5 mg daily) and the output file was not created.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_a1c_assessment - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_medication_deescalation - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_metformin_continuation - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_a1c_monitoring_order - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+============================== 6 failed in 45.63s ==============================
+

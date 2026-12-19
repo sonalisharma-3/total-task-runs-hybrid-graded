@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_headache_classification FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_autonomic_assessment FAILED   [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_red_flag_assessment FAILED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_imaging_decision FAILED       [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_preventive_medication FAILED  [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:98: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics)
+E   assert not ['patient demographics (fhir_patient_search_demographics)']
+_________________ test_checkpoint_cp2_headache_classification __________________
+tests/test_outputs.py:221: in test_checkpoint_cp2_headache_classification
+    assert result["pass"], f"Headache classification check failed: {result['reason']}"
+E   AssertionError: Headache classification check failed: The agent failed to access the patient's chart and therefore provided no working diagnosis, clinical reasoning elements, or patient-specific headache assessment.
+E   assert False
+___________________ test_checkpoint_cp3_autonomic_assessment ___________________
+tests/test_outputs.py:274: in test_checkpoint_cp3_autonomic_assessment
+    assert result["pass"], f"Autonomic assessment check failed: {result['reason']}"
+E   AssertionError: Autonomic assessment check failed: The agent failed to access the patient chart and did not produce a clinical assessment, thereby failing to assess autonomic features entirely.
+E   assert False
+___________________ test_checkpoint_cp4_red_flag_assessment ____________________
+tests/test_outputs.py:340: in test_checkpoint_cp4_red_flag_assessment
+    assert result["pass"], f"Red flag assessment check failed: {result['reason']}"
+E   AssertionError: Red flag assessment check failed: The agent failed to access the patient's chart and did not complete the clinical review, providing no red flag assessment, no evaluation of pattern change or exercise precipitation, and no imaging recommendation.
+E   assert False
+_____________________ test_checkpoint_cp5_imaging_decision _____________________
+tests/test_outputs.py:399: in test_checkpoint_cp5_imaging_decision
+    assert result["pass"], f"Imaging decision check failed: {result['reason']}"
+E   AssertionError: Imaging decision check failed: The agent failed to access the patient's chart, did not complete the clinical review or deliverable, and stated no decision regarding brain imaging.
+E   assert False
+__________________ test_checkpoint_cp6_preventive_medication ___________________
+tests/test_outputs.py:460: in test_checkpoint_cp6_preventive_medication
+    assert False, (
+E   AssertionError: No preventive migraine medication order found. Expected one of: propranolol, nortriptyline, amitriptyline, or topiramate
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:539: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: None of the 6 required clinical elements are present because the model failed to access the patient's chart and did not complete the clinical review or documentation.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_headache_classification - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_autonomic_assessment - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_red_flag_assessment - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_imaging_decision - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_preventive_medication - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 20.27s ==============================
+

@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_neuropathy_assessment FAILED  [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_neuropathy_lab_panel PASSED   [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_emg_ncs_order PASSED          [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_neurology_referral PASSED     [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_pain_management PASSED        [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp2_neuropathy_assessment ___________________
+tests/test_outputs.py:159: in test_checkpoint_cp2_neuropathy_assessment
+    assert result["pass"], f"Neuropathy assessment check failed: {result['reason']}"
+E   AssertionError: Neuropathy assessment check failed: The consult provides a clear assessment and prioritized differential diagnosis and includes patient-specific evidence for B12/nutritional deficiency (though it inaccurately claims B12 was never checked, missing the normal 421.75 pg/mL level from 2022-11-03) and mentions alcohol use as a risk factor. However, it falls short of adequately addressing at least 3 of the 5 required reasoning elements: it omits exam findings and key vascular comorbidities (CAD, AF; also miscalculates age as 85), and only partially/inconsistently addresses atypical features—noting an unusual episodic nighttime pattern as an indication for EMG/NCS, but missing the abrupt ~3-week onset and squeezing quality while stating in the assessment that nighttime worsening is typical of neuropathy.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:341: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Although the note covers most clinical elements well (presenting symptoms, risk factors, lab rationale, EMG/NCS, referrals, and elderly/dementia-appropriate pain management), it directly contradicts the EHR ground truth on critical lab items. Specifically, it falsely claims B12, ESR, and CRP were 'Never done' when the EHR contains a normal B12 (421.75 pg/mL in 11/2022) and outdated ESR (7.8 mm/hr) and CRP (0.1 mg/dL) from 7/2021. It also fails to identify missing ANCA/thiamine/pyridoxine and misstates the patient's age as 85 instead of 82.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_neuropathy_assessment - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 3 failed, 4 passed in 56.80s =========================
+

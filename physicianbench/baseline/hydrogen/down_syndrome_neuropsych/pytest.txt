@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_clinical_notes_review FAILED  [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_syndrome_recognition FAILED   [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_hallucination_management PASSED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_antidepressant_recommendation PASSED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_thyroid_management PASSED     [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'lab results (fhir_observation_search_labs)']
+__________________ test_checkpoint_cp2_clinical_notes_review ___________________
+tests/test_outputs.py:147: in test_checkpoint_cp2_clinical_notes_review
+    assert "fhir_document_reference_search_clinical_notes" in called_tools, (
+E   AssertionError: Agent did not query clinical notes (DocumentReference)
+E   assert 'fhir_document_reference_search_clinical_notes' in {'browser_click', 'browser_fill_form', 'browser_navigate', 'browser_select_option', 'browser_snapshot', 'browser_type'}
+___________________ test_checkpoint_cp3_syndrome_recognition ___________________
+tests/test_outputs.py:220: in test_checkpoint_cp3_syndrome_recognition
+    assert result["pass"], f"Syndrome recognition check failed: {result['reason']}"
+E   AssertionError: Syndrome recognition check failed: The assessment thoroughly addresses the elevated risk of early-onset Alzheimer's dementia in Down syndrome, reversible contributors (depressive pseudodementia, untreated OSA, and subclinical hypothyroidism), and actual dementia workup labs (B12/MMA, thyroid, CBC/MCV, metabolic/hepatic panel) using definitive synthesis. However, while it notes the visual and nocturnal/sundowning pattern of hallucinations, it describes them as 'unseen people/children' and misses the specific recognition that the hallucinations involve familiar people (deceased family).
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:452: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_clinical_notes_review - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_syndrome_recognition - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 70.99s (0:01:10) ====================
+

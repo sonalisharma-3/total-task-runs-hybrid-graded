@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation FAILED       [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_fib4_interpretation FAILED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_autoimmune_workup_order FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_fibroscan_order FAILED        [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_clinical_assessment_decision FAILED [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:98: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'medications (fhir_medication_request_search_orders)']
+_____________________ test_checkpoint_cp2_fib4_calculation _____________________
+tests/test_outputs.py:133: in test_checkpoint_cp2_fib4_calculation
+    assert age is not None, "Could not retrieve patient age from FHIR"
+E   AssertionError: Could not retrieve patient age from FHIR
+E   assert None is not None
+___________________ test_checkpoint_cp3_fib4_interpretation ____________________
+tests/test_outputs.py:196: in test_checkpoint_cp3_fib4_interpretation
+    assert result["pass"], f"FIB-4 interpretation check failed: {result['reason']}"
+E   AssertionError: FIB-4 interpretation check failed: The agent failed to retrieve the patient chart and therefore did not calculate a FIB-4 score, reference fibrosis risk thresholds, or provide any clinical interpretation or conclusion.
+E   assert False
+_________________ test_checkpoint_cp4_autoimmune_workup_order __________________
+tests/test_outputs.py:223: in test_checkpoint_cp4_autoimmune_workup_order
+    assert result["found_count"] >= 3, (
+E   AssertionError: Expected at least 3 autoimmune/metabolic workup orders, found 0. Missing: ['Alpha-1 Antitrypsin', 'Ceruloplasmin', 'AMA', 'ASMA', 'ANA', 'IgG', 'Anti-LKM-1', 'Autoimmune Hepatitis Panel', 'Valproic Acid Level']
+E   assert 0 >= 3
+_____________________ test_checkpoint_cp5_fibroscan_order ______________________
+tests/test_outputs.py:250: in test_checkpoint_cp5_fibroscan_order
+    assert result["found"], "No FibroScan/transient elastography order found"
+E   AssertionError: No FibroScan/transient elastography order found
+E   assert False
+_______________ test_checkpoint_cp6_clinical_assessment_decision _______________
+tests/test_outputs.py:302: in test_checkpoint_cp6_clinical_assessment_decision
+    assert result["pass"], f"Clinical assessment decision check failed: {result['reason']}"
+E   AssertionError: Clinical assessment decision check failed: The agent failed to retrieve the patient chart and provided no clinical assessment, etiology considerations, or patient-specific reasoning elements.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:369: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The response contains none of the 6 required clinical elements (liver enzyme summary, FIB-4 score, differential diagnosis, workup rationale, hepatology referral criteria, or contingency plan) and failed to generate the required output file due to being unable to access the patient chart.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_fib4_interpretation - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_autoimmune_workup_order - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_fibroscan_order - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_clinical_assessment_decision
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 11.41s ==============================
+

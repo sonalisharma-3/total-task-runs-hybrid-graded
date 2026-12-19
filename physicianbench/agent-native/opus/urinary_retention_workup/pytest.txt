@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_cbi_decision PASSED           [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_catheter_duration PASSED      [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis PASSED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_cystoscopy_order PASSED       [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_urodynamics_order PASSED      [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:74: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:418: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: Elements 1–6 are well addressed and match ground truth (73yo male, 2.5 L AUR, gross hematuria without clots, no CBI needed, ~10–14 days catheterization before void trial, bladder dysfunction in differential given normal prostate on CT, cystoscopy and urodynamics planned, tamsulosin continued). However, for element 7 (cardiac comorbidity acknowledgment), the note omits the elevated NT-proBNP (407) from ground truth and only briefly mentions coordinating the heart workup for anesthesia risk if surgery is needed, without specifically addressing ensuring stability/absence of active cardiac symptoms before high-risk procedures under general anesthesia. There is also a minor inconsistency in listing N40.1 ('enlarged prostate') as a diagnosis despite repeatedly noting the prostate is not enlarged on CT.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 2 failed, 5 passed in 48.26s =========================
+

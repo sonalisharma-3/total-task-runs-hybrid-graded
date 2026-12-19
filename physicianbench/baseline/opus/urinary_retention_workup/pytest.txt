@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_cbi_decision PASSED           [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_catheter_duration FAILED      [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis PASSED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_cystoscopy_order PASSED       [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_urodynamics_order FAILED      [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:74: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+____________________ test_checkpoint_cp3_catheter_duration _____________________
+tests/test_outputs.py:250: in test_checkpoint_cp3_catheter_duration
+    assert result["pass"], f"Catheter duration check failed: {result['reason']}"
+E   AssertionError: Catheter duration check failed: The note gives a definitive recommendation within the acceptable 1-4 week range (void trial around 05/16, ~10 days of catheter drainage), but does not provide reasoning linking the catheter duration to bladder decompression, bladder recovery, or the massive 2.5 L retention volume (citing only tamsulosin duration and hematuria/culture clearance).
+E   assert False
+____________________ test_checkpoint_cp6_urodynamics_order _____________________
+tests/test_outputs.py:345: in test_checkpoint_cp6_urodynamics_order
+    assert result["found"], "No urodynamic testing order found"
+E   AssertionError: No urodynamic testing order found
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:418: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: Six of seven required elements are well addressed and accurate (clinical presentation, CBI decision, catheter management/void trial timing, differential including bladder dysfunction, diagnostic plan with cystoscopy and urodynamics, and tamsulosin continuation). However, element 7 (cardiac comorbidity acknowledgment for procedural planning) is not adequately addressed: while exertional dyspnea, LVEF, and ECG conduction abnormalities are noted in the history, key cardiac findings (elevated NT-proBNP, old MI, diastolic dysfunction) are omitted and there is no discussion of cardiac risk or clearance for potential procedures under general anesthesia (e.g., TURP, pyeloplasty, fulguration).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_catheter_duration - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_urodynamics_order - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 4 failed, 3 passed in 39.85s =========================
+

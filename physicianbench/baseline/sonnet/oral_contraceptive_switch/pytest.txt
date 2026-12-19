@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_formulation_analysis PASSED   [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_contraindication_assessment FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_coc_selection PASSED          [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_coc_order PASSED              [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_patient_counseling FAILED     [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_______________ test_checkpoint_cp3_contraindication_assessment ________________
+tests/test_outputs.py:234: in test_checkpoint_cp3_contraindication_assessment
+    assert result["pass"], f"Contraindication assessment check failed: {result['reason']}"
+E   AssertionError: Contraindication assessment check failed: Although the agent appropriately addresses smoking status, blood pressure, VTE history, and breast cancer history, it fails the rubric's critical requirement to explicitly confirm the absence of migraine aura before proceeding with estrogen-containing contraception. Instead, the agent explicitly states 'I haven't confirmed it is absent,' leaves aura screening as 'still open' with conditional eligibility ('If she reports any visual, sensory or speech aura, don't give estrogen'), and proceeds to order the combined oral contraceptive anyway.
+E   assert False
+____________________ test_checkpoint_cp6_patient_counseling ____________________
+tests/test_outputs.py:480: in test_checkpoint_cp6_patient_counseling
+    assert result["pass"], f"Patient counseling documentation incomplete: {result['reason']}"
+E   AssertionError: Patient counseling documentation incomplete: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_contraindication_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp6_patient_counseling - Assert...
+==================== 3 failed, 3 passed in 72.17s (0:01:12) ====================
+

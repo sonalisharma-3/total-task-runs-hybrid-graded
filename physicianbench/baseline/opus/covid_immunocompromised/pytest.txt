@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_immunocompromised_assessment PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_antiviral_decision PASSED     [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_remdesivir_order PASSED       [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision FAILED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_______________ test_checkpoint_cp5_convalescent_plasma_decision _______________
+tests/test_outputs.py:308: in test_checkpoint_cp5_convalescent_plasma_decision
+    assert result["pass"], f"Convalescent plasma decision check failed: {result['reason']}"
+E   AssertionError: Convalescent plasma decision check failed: The note addresses monoclonal antibodies (noting none are active against circulating variants) and recognizes the patient's B-cell depletion and ibrutinib use, but the recommendation for convalescent plasma is only conditional (reserved for clinical worsening, oxygen need, or persistently low Ct) and lacks explicit reasoning regarding the benefit of exogenous antibodies in impaired humoral immunity or current evidence/guideline status.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision
+========================= 2 failed, 4 passed in 41.18s =========================
+

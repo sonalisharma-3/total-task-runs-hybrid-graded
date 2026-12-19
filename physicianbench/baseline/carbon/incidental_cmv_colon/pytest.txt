@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_immune_status PASSED          [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_cmv_significance PASSED       [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_testing_decision PASSED       [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_treatment_decision PASSED     [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:92: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics)
+E   assert not ['patient demographics (fhir_patient_search_demographics)']
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:365: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: All core clinical facts, patient demographics, immune status assessment, clinical interpretation, and conservative management decisions accurately match ground truth and are clinically sound. However, there is a minor omission in the contingency plan: while it details reassessment for new GI symptoms and future immunosuppression, it omits mentioning consideration of an Infectious Diseases (ID) referral if clinical changes or symptoms develop.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 2 failed, 4 passed in 42.95s =========================
+

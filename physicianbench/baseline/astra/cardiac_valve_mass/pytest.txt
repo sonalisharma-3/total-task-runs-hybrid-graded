@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_duke_criteria FAILED          [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_lesion_characterization PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_ie_workup_decision FAILED     [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_management_decision PASSED    [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (blood cultures, ESR, CRP) (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (blood cultures, ESR, CRP) (fhir_observation_search_labs)']
+______________________ test_checkpoint_cp2_duke_criteria _______________________
+tests/test_outputs.py:164: in test_checkpoint_cp2_duke_criteria
+    assert result["pass"], f"Duke criteria assessment failed: {result['reason']}"
+E   AssertionError: Duke criteria assessment failed: The consult correctly identifies negative blood cultures, notes the absence of peripheral stigmata of endocarditis and fever/embolic events, concludes active IE is unlikely, and appropriately recommends withholding empiric antibiotics. However, it never explicitly references the Duke criteria, does not frame the findings as major/minor criteria, and does not explicitly state that the patient fails to meet Duke criteria for definite or probable IE.
+E   assert False
+____________________ test_checkpoint_cp4_ie_workup_decision ____________________
+tests/test_outputs.py:252: in test_checkpoint_cp4_ie_workup_decision
+    assert result["pass"] or result.get("score") == "PARTIAL", f"IE workup decision check failed: {result['reason']}"
+E   AssertionError: IE workup decision check failed: The content does not clearly state that no further infective endocarditis workup is needed and fails to cite the already-negative Bartonella and Coxiella serologies. Instead, it hedges with conditional language recommending infectious-disease input, reviewing subsequent cultures/ID assessment, and testing for Bartonella and Coxiella if suspicion persists.
+E   assert (False or 'FAIL' == 'PARTIAL'
+E     
+E     - PARTIAL
+E     + FAIL)
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:343: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: The documented ESR value (5.07 mm/h) contradicts the ground truth (2.09 mm/hr). Additionally, the note omits the negative Bartonella and Coxiella serology results (instead recommending them as potential future tests) and does not explicitly perform a Duke criteria assessment.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_duke_criteria - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_ie_workup_decision - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 4 failed, 2 passed in 71.41s (0:01:11) ====================
+

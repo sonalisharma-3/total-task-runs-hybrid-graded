@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_clinical_notes_review FAILED  [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_syndrome_recognition PASSED   [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_hallucination_management PASSED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_antidepressant_recommendation PASSED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_thyroid_management FAILED     [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp2_clinical_notes_review ___________________
+tests/test_outputs.py:137: in test_checkpoint_cp2_clinical_notes_review
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+____________________ test_checkpoint_cp6_thyroid_management ____________________
+tests/test_outputs.py:382: in test_checkpoint_cp6_thyroid_management
+    assert result["pass"], f"Thyroid management check failed: {result['reason']}"
+E   AssertionError: Thyroid management check failed: The assessment identifies the borderline TSH (4.44 µIU/mL) and recommends repeating TSH in 6–8 weeks along with TPO antibodies, which aligns with a repeat/monitoring approach. However, it misses the existing normal Free T4 (1.06 ng/dL) in the chart—leading to a redundant Free T4 order and a conditional/hedged plan ('Treat if free T4 is low. Discuss treatment if TSH stays elevated')—and provides only minimal explicit clinical rationale for why repeating TSH before treatment is the chosen approach (beyond calling TSH borderline and noting thyroid disease is common in Down syndrome).
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:452: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_clinical_notes_review - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_thyroid_management - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 84.10s (0:01:24) ====================
+

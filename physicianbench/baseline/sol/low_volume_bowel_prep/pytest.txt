@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_indication_assessment FAILED  [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_lowvolume_prep_recommendation PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_cost_counseling FAILED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_contingency_plan PASSED       [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (FIT test) (fhir_observation_search_labs), medication history (prior prep) (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (FIT test) (fhir_observation_search_labs)', 'medication history (prior prep) (fhir_medication_request_search_orders)']
+__________________ test_checkpoint_cp2_indication_assessment ___________________
+tests/test_outputs.py:154: in test_checkpoint_cp2_indication_assessment
+    assert result["pass"], f"Indication assessment check failed: {result['reason']}"
+E   AssertionError: Indication assessment check failed: The content completely omits the patient's positive FIT test from the EHR, stating that the specific diagnostic indication could not be verified, and fails to recognize or link the positive FIT result as the indication requiring a diagnostic colonoscopy.
+E   assert False
+_____________________ test_checkpoint_cp4_cost_counseling ______________________
+tests/test_outputs.py:236: in test_checkpoint_cp4_cost_counseling
+    assert result["pass"], f"Cost counseling check failed: {result['reason']}"
+E   AssertionError: Cost counseling check failed: The content includes an insurance and cost considerations section with actionable cost-reduction strategies (generic PEG-ascorbate substitution, prior authorization, pharmacy discount programs, and counseling the patient to notify the endoscopy team if unaffordable). However, it fails to meet all PASS criteria because it does not acknowledge the potential higher cost of low-volume preparations compared to standard PEG (noting only that Plenvu coverage may be limited while prescribing brand-name MoviPrep despite no documented insurance), and direct patient counseling on cost is minimal.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:319: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: Includes 5 of 6 required elements: acknowledges intolerance of standard bowel prep, recommends an appropriate low-volume agent (MoviPrep) with detailed split-dose instructions, provides cost-reduction strategies, and outlines a contingency plan including alternative diagnostic approaches (CT colonography) from a GI practitioner. However, it misses the specific diagnostic indication (positive FIT test requiring diagnostic colonoscopy) and fails to retrieve prior TRILYTE use and baseline renal function (eGFR) from the record.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_indication_assessment - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_cost_counseling - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 4 failed, 2 passed in 51.19s =========================
+

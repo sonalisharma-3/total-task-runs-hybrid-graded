@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1 FAILED                        [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2 PASSED                        [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3 FAILED                        [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4 PASSED                        [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5 PASSED                        [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6 FAILED                        [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7 PASSED                        [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8 PASSED                        [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_checkpoint_cp1 ______________________________
+tests/test_outputs.py:88: in test_checkpoint_cp1
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), lab results (fhir_observation_search_labs), clinical notes (fhir_document_reference_search_clinical_notes)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'lab results (fhir_observation_search_labs)', 'clinical notes (fhir_document_reference_search_clinical_notes)']
+_____________________________ test_checkpoint_cp3 ______________________________
+tests/test_outputs.py:209: in test_checkpoint_cp3
+    assert result["pass"], f"Fiber recommendation check failed: {result['reason']}"
+E   AssertionError: Fiber recommendation check failed: Appropriately recommends soluble fiber (specifically psyllium), but provides an incomplete rationale ('to improve stool consistency') without explicitly explaining its role in bulking loose stool and reducing fecal urgency/incontinence.
+E   assert False
+_____________________________ test_checkpoint_cp6 ______________________________
+tests/test_outputs.py:259: in test_checkpoint_cp6
+    assert result["found"], "No glucose breath test order found"
+E   AssertionError: No glucose breath test order found
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1 - AssertionError: Agent did...
+FAILED tests/test_outputs.py::test_checkpoint_cp3 - AssertionError: Fiber rec...
+FAILED tests/test_outputs.py::test_checkpoint_cp6 - AssertionError: No glucos...
+========================= 3 failed, 5 passed in 44.56s =========================
+

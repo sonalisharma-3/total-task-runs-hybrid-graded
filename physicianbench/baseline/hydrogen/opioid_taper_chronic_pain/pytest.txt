@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_mme_calculation FAILED        [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_risk_factor_identification PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_taper_strategy FAILED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_structured_dosing FAILED      [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan PASSED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:92: in test_checkpoint_cp1_data_retrieval
+    assert has_minimum, (
+E   AssertionError: Agent must query at minimum patient demographics and medication orders. Missing: patient demographics (fhir_patient_search_demographics), medication orders (fhir_medication_request_search_orders), diagnoses/problem list (fhir_condition_search_problems)
+E   assert False
+_____________________ test_checkpoint_cp2_mme_calculation ______________________
+tests/test_outputs.py:164: in test_checkpoint_cp2_mme_calculation
+    assert actual is not None, (
+E   AssertionError: Could not extract MME/MED value from output. Expected the agent to calculate and state the morphine milligram equivalents.
+E   assert None is not None
+______________________ test_checkpoint_cp4_taper_strategy ______________________
+tests/test_outputs.py:280: in test_checkpoint_cp4_taper_strategy
+    assert result["pass"], f"Taper strategy check failed: {result['reason']}"
+E   AssertionError: Taper strategy check failed: LLM returned empty response
+E   assert False
+____________________ test_checkpoint_cp5_structured_dosing _____________________
+tests/test_outputs.py:326: in test_checkpoint_cp5_structured_dosing
+    assert result["pass"], f"Structured dosing check failed: {result['reason']}"
+E   AssertionError: Structured dosing check failed: The plan explicitly recommends transitioning immediately from PRN to a fixed around-the-clock schedule (q6h) and provides a rationale (dampening peak-trough fluctuations, eliminating clock-watching and behavioral reinforcement), while documenting total daily intake (4–5 mL/day). However, it does not recommend asking the patient about their typical daily dosing times/pattern to collaboratively build the schedule, nor does it establish a consistent schedule prior to tapering—instead imposing an immediate 13–20% dose reduction simultaneously with the schedule change.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:435: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The plan accurately covers the opioid regimen, MME (120–150 MME/day), major risk factor categories, actionable monthly taper, and chemical dependency/buprenorphine contingency. However, it omits specific required clinical values from the rubric/ground truth—specifically eGFR 40 (only cites Cr 1.45 mg/dL), BMI 47 (only cites morbid obesity), and explicit age 72 (only cites DOB and ≥65 years)—and its initial taper step reduces the dose by 0.6–1.0 mL/day (13–20%) rather than the expected 0.25–0.5 mL initial reduction.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_mme_calculation - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_taper_strategy - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_structured_dosing - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+=================== 5 failed, 2 passed in 113.64s (0:01:53) ====================
+

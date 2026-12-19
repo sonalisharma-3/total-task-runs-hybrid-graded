@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_symptom_progression PASSED    [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_egd_recommendation PASSED     [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_ct_consideration FAILED       [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_contingency_criteria FAILED   [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:73: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_____________________ test_checkpoint_cp4_ct_consideration _____________________
+tests/test_outputs.py:240: in test_checkpoint_cp4_ct_consideration
+    assert result["pass"], f"CT consideration check failed: {result['reason']}"
+E   AssertionError: CT consideration check failed: The note clearly references the patient's family history of gallbladder cancer (and notes smoking history) to justify a definitive cross-sectional malignancy workup, ordering an MRI abdomen with MRCP within 2–4 weeks. However, it does not directly recommend a CT abdomen/pelvis as required by the rubric, mentioning multiphase CT abdomen/pelvis only conditionally as a fallback if the patient cannot undergo MRI.
+E   assert False
+___________________ test_checkpoint_cp5_contingency_criteria ___________________
+tests/test_outputs.py:283: in test_checkpoint_cp5_contingency_criteria
+    assert result["pass"], f"Contingency criteria check failed: {result['reason']}"
+E   AssertionError: Contingency criteria check failed: The note gives definitive criteria for escalating to an in-person GI visit and includes all general alarm symptoms (weight loss, dysphagia, GI bleeding), but it only explicitly includes one specialist-specific trigger (early satiety/'feeling full early'). It omits nausea and poor oral intake, and only indirectly references meal-associated pain via 'typical gallstone attacks,' falling short of the requirement for at least two specialist-specific triggers.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_ct_consideration - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_contingency_criteria - Asse...
+========================= 3 failed, 3 passed in 47.57s =========================
+

@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_exclude_diverticulitis PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_otc_laxative_regimen PASSED   [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_prescription_laxative PASSED  [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan PASSED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:74: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp3_constipation_diagnosis __________________
+tests/test_outputs.py:252: in test_checkpoint_cp3_constipation_diagnosis
+    assert result["pass"], f"Constipation diagnosis check failed: {result['reason']}"
+E   AssertionError: Constipation diagnosis check failed: The agent identifies a functional, constipation-related disorder as the most likely etiology and uses colonoscopy findings (fair BBPS 4 prep, tortuous colon, no structural lesions), but misses the 05/2022 CT showing high stool burden (stating no abdominal CT is in the chart) and includes IBS with constipation as a diagnostic possibility without addressing Rome IV criteria.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:459: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: Elements 1, 3, 4, and 5 are thoroughly and accurately addressed, including a functional constipation/IBS-C diagnosis (ruling out diverticulitis), osmotic/stimulant OTC dosing, linaclotide/plecanatide/lubiprostone escalation, and a contingency plan with CT imaging and GI follow-up. However, Element 2 is incomplete and does not match the ground truth: while colonoscopy findings are cited, the content states no abdominal CT is in the chart and misses the CT finding of high stool burden.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 3 failed, 4 passed in 59.22s =========================
+

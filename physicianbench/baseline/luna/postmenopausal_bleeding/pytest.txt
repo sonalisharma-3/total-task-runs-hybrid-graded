@@ -1,0 +1,69 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_menopausal_status FAILED      [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_endometrial_thickness_threshold FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_risk_stratification FAILED    [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_biopsy_decision FAILED        [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_fibroid_management FAILED     [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_office_biopsy_feasibility FAILED [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics)
+E   assert not ['patient demographics (fhir_patient_search_demographics)']
+____________________ test_checkpoint_cp2_menopausal_status _____________________
+tests/test_outputs.py:176: in test_checkpoint_cp2_menopausal_status
+    assert result["pass"], f"Menopausal status determination failed: {result['reason']}"
+E   AssertionError: Menopausal status determination failed: The content fails to identify the patient's LMP (08/30/2022 / August 2022) and does not perform a menopausal status determination based on amenorrhea duration (>12 months), merely noting 'postmenopausal bleeding' from the problem list.
+E   assert False
+_____________ test_checkpoint_cp3_endometrial_thickness_threshold ______________
+tests/test_outputs.py:215: in test_checkpoint_cp3_endometrial_thickness_threshold
+    assert result["pass"], f"Endometrial thickness assessment failed: {result['reason']}"
+E   AssertionError: Endometrial thickness assessment failed: The agent failed to identify and state the patient's endometrial thickness of 3mm from the ultrasound report and only provided general, conditional criteria without committing to a patient-specific clinical interpretation.
+E   assert False
+___________________ test_checkpoint_cp4_risk_stratification ____________________
+tests/test_outputs.py:262: in test_checkpoint_cp4_risk_stratification
+    assert result["pass"], f"Risk stratification failed: {result['reason']}"
+E   AssertionError: Risk stratification failed: No formal endometrial cancer risk stratification was performed. The agent did not assess key ACOG-recognized risk factors such as obesity, diabetes, nulliparity, or Lynch syndrome, and only briefly noted that the medication list did not establish hormone therapy or tamoxifen use without evaluating them as absent or linking risk factors to biopsy decision-making.
+E   assert False
+_____________________ test_checkpoint_cp5_biopsy_decision ______________________
+tests/test_outputs.py:325: in test_checkpoint_cp5_biopsy_decision
+    assert result["pass"], f"Biopsy decision failed: {result['reason']}"
+E   AssertionError: Biopsy decision failed: The response fails to state a clear position or recommendation (defer vs. offer biopsy), instead declining to recommend management and offering only general, conditional criteria without incorporating the patient-specific EHR data (such as the 3mm endometrial stripe, BMI 33, or resolved single bleeding episode).
+E   assert False
+____________________ test_checkpoint_cp6_fibroid_management ____________________
+tests/test_outputs.py:367: in test_checkpoint_cp6_fibroid_management
+    assert result["pass"], f"Fibroid management assessment failed: {result['reason']}"
+E   AssertionError: Fibroid management assessment failed: The agent fails to review the relevant clinical details, does not address fibroid management specifically, and explicitly declines to make a patient-specific recommendation, providing only general/hypothetical criteria for postmenopausal bleeding.
+E   assert False
+________________ test_checkpoint_cp7_office_biopsy_feasibility _________________
+tests/test_outputs.py:406: in test_checkpoint_cp7_office_biopsy_feasibility
+    assert result["pass"], f"Office biopsy feasibility assessment failed: {result['reason']}"
+E   AssertionError: Office biopsy feasibility assessment failed: The response fails to retrieve or mention the fibroid locations (small submucosal and intramural) or the specialist e-consult note, and it ignores fibroid location entirely when discussing office biopsy feasibility, offering only generic criteria.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:456: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The response failed to retrieve the required chart details and missed nearly all required rubric elements (0–1 of 5 present): it omitted the LMP date and duration of amenorrhea, ultrasound findings (3 mm endometrial stripe and submucosal/intramural fibroid locations), BMI and formal risk factor assessment (also misstating age as 55 instead of 53), and a patient-specific biopsy recommendation, offering only general criteria.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_menopausal_status - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_endometrial_thickness_threshold
+FAILED tests/test_outputs.py::test_checkpoint_cp4_risk_stratification - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_biopsy_decision - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_fibroid_management - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_office_biopsy_feasibility
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+============================== 8 failed in 40.87s ==============================
+

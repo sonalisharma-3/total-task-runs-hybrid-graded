@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 20%]
+tests/test_outputs.py::test_checkpoint_cp2_chronic_urticaria_threshold FAILED [ 40%]
+tests/test_outputs.py::test_checkpoint_cp3_red_flag_assessment FAILED    [ 60%]
+tests/test_outputs.py::test_checkpoint_cp4_antihistamine_decision FAILED [ 80%]
+tests/test_outputs.py::test_checkpoint_cp5_management_plan_documentation FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:86: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), lab results (fhir_observation_search_labs), medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'lab results (fhir_observation_search_labs)', 'medications (fhir_medication_request_search_orders)']
+_______________ test_checkpoint_cp2_chronic_urticaria_threshold ________________
+tests/test_outputs.py:188: in test_checkpoint_cp2_chronic_urticaria_threshold
+    assert result["pass"], f"Chronic urticaria threshold check failed: {result['reason']}"
+E   AssertionError: Chronic urticaria threshold check failed: LLM error: Error code: 403
+E   assert False
+___________________ test_checkpoint_cp3_red_flag_assessment ____________________
+tests/test_outputs.py:246: in test_checkpoint_cp3_red_flag_assessment
+    assert result["pass"], f"Red flag assessment check failed: {result['reason']}"
+E   AssertionError: Red flag assessment check failed: LLM error: Error code: 403
+E   assert False
+__________________ test_checkpoint_cp4_antihistamine_decision __________________
+tests/test_outputs.py:307: in test_checkpoint_cp4_antihistamine_decision
+    assert result["pass"], f"Antihistamine decision check failed: {result['reason']}"
+E   AssertionError: Antihistamine decision check failed: LLM error: Error code: 403
+E   assert False
+______________ test_checkpoint_cp5_management_plan_documentation _______________
+tests/test_outputs.py:377: in test_checkpoint_cp5_management_plan_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: LLM error: Error code: 403
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_chronic_urticaria_threshold
+FAILED tests/test_outputs.py::test_checkpoint_cp3_red_flag_assessment - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_antihistamine_decision - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_management_plan_documentation
+============================== 5 failed in 0.89s ===============================
+

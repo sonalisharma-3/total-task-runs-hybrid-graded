@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_differential_diagnosis PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_treatment_decision PASSED     [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_steroid_order PASSED          [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_followup_plan PASSED          [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:92: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), clinical context (conditions or notes)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'clinical context (conditions or notes)']
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:388: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: All 5 required elements are present and the clinical recommendations are safe and internally consistent (including morphology/location, thorough morphologic differential, triamcinolone 0.1% ointment BID for up to 14 days, prior ketoconazole/hydrocortisone review, and 2-week follow-up with in-person dermatology/biopsy escalation). However, there is a minor value discrepancy against ground truth for rash duration: the note reports ~1 year of itching/pain with a 6–9 month prodrome preceding the visible lesion (implying a 3–6 month lesion duration) rather than a 6–9 month rash duration, and it implies rather than explicitly labels the mid-high potency class of triamcinolone 0.1%.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 2 failed, 4 passed in 38.45s =========================
+

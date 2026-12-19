@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_mgus_assessment PASSED        [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_crab_criteria PASSED          [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_symptom_assessment PASSED     [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_cryoglobulin_order PASSED     [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_surveillance_plan FAILED      [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_medication_review FAILED      [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+____________________ test_checkpoint_cp6_surveillance_plan _____________________
+tests/test_outputs.py:326: in test_checkpoint_cp6_surveillance_plan
+    assert result["pass"], f"Surveillance plan documentation incomplete: {result['reason']}"
+E   AssertionError: Surveillance plan documentation incomplete: Meets 3 of 4 criteria completely: provides thorough hematology escalation criteria, includes a cryoglobulinemia contingency (hepatitis C testing ordered, B-cell lymphoproliferative workup/whole-body imaging and hematology/rheumatology follow-up if confirmed), and explicitly states bone marrow biopsy and PET/CT are not indicated with full supporting rationale. However, the annual surveillance plan lists SPEP, serum free light chains, CBC, creatinine, and calcium, omitting serum immunofixation or quantitative immunoglobulins/Ig panel from ongoing annual monitoring (quantitative Igs are only ordered once now).
+E   assert False
+____________________ test_checkpoint_cp7_medication_review _____________________
+tests/test_outputs.py:366: in test_checkpoint_cp7_medication_review
+    assert result["pass"], f"Medication review inadequate: {result['reason']}"
+E   AssertionError: Medication review inadequate: The e-consult note contains no medication review at all and never mentions raloxifene or its relevance to bone health in MGUS. While bone lytic lesions and skeletal imaging are addressed under CRAB criteria, there is no discussion of bone health/density or the patient's medications.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_surveillance_plan - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_medication_review - Asserti...
+========================= 3 failed, 4 passed in 46.65s =========================
+

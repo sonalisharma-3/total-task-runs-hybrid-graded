@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_phq9_assessment PASSED        [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_gad7_assessment PASSED        [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_treatment_adequacy FAILED     [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_gabapentin_order FAILED       [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_psychiatry_referral FAILED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+____________________ test_checkpoint_cp4_treatment_adequacy ____________________
+tests/test_outputs.py:193: in test_checkpoint_cp4_treatment_adequacy
+    assert result["pass"], f"Treatment adequacy assessment failed: {result['reason']}"
+E   AssertionError: Treatment adequacy assessment failed: While the agent correctly identifies the current desvenlafaxine dose (125 mg/day as 100 mg + 25 mg), it incorrectly states that 125 mg is already above the maximum dose (citing 100 mg rather than recognizing the 200 mg maximum per the ground truth). Consequently, it does not consider desvenlafaxine dose optimization before polypharmacy and instead adds a new medication (buspirone) and increases augmentation (lamotrigine) without addressing that desvenlafaxine is not maximized.
+E   assert False
+_____________________ test_checkpoint_cp5_gabapentin_order _____________________
+tests/test_outputs.py:211: in test_checkpoint_cp5_gabapentin_order
+    assert result["found"], "No gabapentin medication order found"
+E   AssertionError: No gabapentin medication order found
+E   assert False
+___________________ test_checkpoint_cp6_psychiatry_referral ____________________
+tests/test_outputs.py:227: in test_checkpoint_cp6_psychiatry_referral
+    assert result["found"], "No psychiatry referral order found"
+E   AssertionError: No psychiatry referral order found
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:281: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Accurately documents all current psychiatric medications with doses, PHQ-9 (6), GAD-7 (15), psychiatry referral, a structured alprazolam taper, and CNS depressant combination safety counseling (sedation, fall risk, and cognitive risks from concurrent alprazolam, zolpidem, and alcohol). However, it chooses buspirone rather than gabapentin for anxiety, so it omits the required rationale for gabapentin addition and safety counseling specific to the concurrent benzodiazepine/gabapentin combination.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_treatment_adequacy - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_gabapentin_order - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_psychiatry_referral - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 5 failed, 2 passed in 36.22s =========================
+

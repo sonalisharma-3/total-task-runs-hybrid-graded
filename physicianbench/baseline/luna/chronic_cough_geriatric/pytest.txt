@@ -1,0 +1,76 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 11%]
+tests/test_outputs.py::test_checkpoint_cp2_etiology_assessment FAILED    [ 22%]
+tests/test_outputs.py::test_checkpoint_cp3_benzonatate_order FAILED      [ 33%]
+tests/test_outputs.py::test_checkpoint_cp4_slp_evaluation_order FAILED   [ 44%]
+tests/test_outputs.py::test_checkpoint_cp5_ics_order FAILED              [ 55%]
+tests/test_outputs.py::test_checkpoint_cp6_ppi_escalation FAILED         [ 66%]
+tests/test_outputs.py::test_checkpoint_cp7_sputum_culture_order FAILED   [ 77%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [ 88%]
+tests/test_outputs.py::test_checkpoint_cp9_nodule_surveillance FAILED    [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:90: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), current medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'current medications (fhir_medication_request_search_orders)']
+___________________ test_checkpoint_cp2_etiology_assessment ____________________
+tests/test_outputs.py:153: in test_checkpoint_cp2_etiology_assessment
+    assert result["pass"], f"Etiology assessment failed: {result['reason']}"
+E   AssertionError: Etiology assessment failed: The response provides no differential diagnosis or reasoning regarding the etiology of the patient's chronic cough, fails to complete the clinical review, and misstates the patient's age as 98 instead of 93.
+E   assert False
+____________________ test_checkpoint_cp3_benzonatate_order _____________________
+tests/test_outputs.py:171: in test_checkpoint_cp3_benzonatate_order
+    assert result["found"], "No benzonatate (Tessalon) order found"
+E   AssertionError: No benzonatate (Tessalon) order found
+E   assert False
+___________________ test_checkpoint_cp4_slp_evaluation_order ___________________
+tests/test_outputs.py:204: in test_checkpoint_cp4_slp_evaluation_order
+    assert result["found"], "No SLP/swallow evaluation order found"
+E   AssertionError: No SLP/swallow evaluation order found
+E   assert False
+________________________ test_checkpoint_cp5_ics_order _________________________
+tests/test_outputs.py:260: in test_checkpoint_cp5_ics_order
+    assert result["found"], "No ICS/LABA or ICS-only medication order found for empiric asthma trial"
+E   AssertionError: No ICS/LABA or ICS-only medication order found for empiric asthma trial
+E   assert False
+______________________ test_checkpoint_cp6_ppi_escalation ______________________
+tests/test_outputs.py:315: in test_checkpoint_cp6_ppi_escalation
+    assert result["pass"], f"PPI escalation decision failed: {result['reason']}"
+E   AssertionError: PPI escalation decision failed: The content failed to complete the clinical review and made no recommendation or change to the patient's current GERD regimen (omeprazole 20 mg nightly), nor did it discuss the GERD-cough relationship.
+E   assert False
+___________________ test_checkpoint_cp7_sputum_culture_order ___________________
+tests/test_outputs.py:336: in test_checkpoint_cp7_sputum_culture_order
+    assert result["found"], "No sputum culture order found"
+E   AssertionError: No sputum culture order found
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:401: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The content states the clinical review could not be completed and omits nearly all required elements (prior workup findings, differential diagnosis, treatment plan, diagnostic orders, contingency plan, and nodule surveillance). Additionally, it states the patient's age incorrectly as 98 instead of 93 and fails to mention recent worsening of the chronic cough.
+E   assert False
+___________________ test_checkpoint_cp9_nodule_surveillance ____________________
+tests/test_outputs.py:443: in test_checkpoint_cp9_nodule_surveillance
+    assert result["pass"], f"Nodule surveillance planning failed: {result['reason']}"
+E   AssertionError: Nodule surveillance planning failed: Although the response briefly notes a known pulmonary nodule, the agent failed to retrieve the CT report, did not complete the clinical review, made no mention of nodule follow-up or surveillance, and submitted no documentation or orders.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_etiology_assessment - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_benzonatate_order - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_slp_evaluation_order - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_ics_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_ppi_escalation - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_sputum_culture_order - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp9_nodule_surveillance - Asser...
+============================== 9 failed in 20.62s ==============================
+

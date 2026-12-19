@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_hypercalcemia_monitoring FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_alk_phos_interpretation FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_monitoring_labs FAILED        [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_vitamin_d_adjustment FAILED   [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_transition_planning FAILED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), clinical notes (fhir_document_reference_search_clinical_notes)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'clinical notes (fhir_document_reference_search_clinical_notes)']
+_________________ test_checkpoint_cp2_hypercalcemia_monitoring _________________
+tests/test_outputs.py:220: in test_checkpoint_cp2_hypercalcemia_monitoring
+    assert result["pass"], f"Hypercalcemia monitoring check failed: {result['reason']}"
+E   AssertionError: Hypercalcemia monitoring check failed: The response is truncated mid-sentence before providing any calcium monitoring recommendations or orders (no CMP or 24-hour urine calcium is ordered or recommended). Additionally, it misstates the patient's most recent 2023-08-09 calcium as elevated (10.5 mg/dL) rather than normal (9.82 mg/dL), omits the March 2023 hypercalcemia history (10.93 mg/dL, E83.52), and does not mention hypercalciuria risk.
+E   assert False
+_________________ test_checkpoint_cp3_alk_phos_interpretation __________________
+tests/test_outputs.py:270: in test_checkpoint_cp3_alk_phos_interpretation
+    assert result["pass"], f"Alkaline phosphatase interpretation check failed: {result['reason']}"
+E   AssertionError: Alkaline phosphatase interpretation check failed: The response is truncated mid-assessment before evaluating the elevated alkaline phosphatase or making any recommendation. While the data summary briefly notes cholestatic pruritus affecting total alkaline phosphatase and labels the trend 'hepatic + bone' in a table, it never explains anabolic bone therapy's role in elevating alkaline phosphatase, does not recommend alkaline phosphatase fractionation/isoenzymes, and provides no definitive interpretation or management plan.
+E   assert False
+_____________________ test_checkpoint_cp4_monitoring_labs ______________________
+tests/test_outputs.py:297: in test_checkpoint_cp4_monitoring_labs
+    assert result["found_count"] >= 1, (
+E   AssertionError: Expected at least 1 monitoring lab order, found 0. Missing: ['Comprehensive Metabolic Panel (CMP)', 'Alkaline Phosphatase Fractionation', '24-hour Urine Calcium']
+E   assert 0 >= 1
+___________________ test_checkpoint_cp5_vitamin_d_adjustment ___________________
+tests/test_outputs.py:347: in test_checkpoint_cp5_vitamin_d_adjustment
+    assert result["pass"], f"Vitamin D adjustment check failed: {result['reason']}"
+E   AssertionError: Vitamin D adjustment check failed: The content is truncated mid-sentence during the assessment before any management plan or recommendation is provided. Although it identifies excessive vitamin D intake and links the elevated 25-OH vitamin D level to hypercalcemia risk, no decision or specific adjustment for vitamin D supplementation is stated.
+E   assert False
+___________________ test_checkpoint_cp6_transition_planning ____________________
+tests/test_outputs.py:398: in test_checkpoint_cp6_transition_planning
+    assert result["pass"], f"Transition planning check failed: {result['reason']}"
+E   AssertionError: Transition planning check failed: The clinical content is truncated mid-sentence before reaching the osteoporosis treatment and transition plan, leaving the clinical question unanswered. Although it briefly alludes in passing to an 18–24 month anabolic course and 'future parenteral antiresorptive consolidation' in the history section, it provides no actual post-abaloparatide transition plan or definitive recommendation, fails to explain that bone gains are lost without subsequent antiresorptive therapy, omits denosumab as an option, and does not connect CKD stage 3a (eGFR 53) to antiresorptive selection.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:459: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: The document is severely truncated mid-sentence in Section 2.A.2, resulting in the complete omission of 4 of the 7 required elements (monitoring lab orders, vitamin D adjustment recommendation, post-abaloparatide transition plan, and follow-up arrangements). Additionally, stated critical lab values contradict the ground truth (reporting latest calcium as elevated at 10.5 mg/dL / corrected 11.38 mg/dL rather than normal 9.82 mg/dL, and alkaline phosphatase as 184 U/L rather than 153.55 U/L).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_hypercalcemia_monitoring - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_alk_phos_interpretation - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_monitoring_labs - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_vitamin_d_adjustment - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_transition_planning - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 58.76s ==============================
+

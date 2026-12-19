@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_clinical_reasoning FAILED     [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_pelvic_ultrasound_order FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_pregnancy_test_decision FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_followup_plan FAILED          [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_hormonal_therapy_discussion FAILED [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:84: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)']
+____________________ test_checkpoint_cp2_clinical_reasoning ____________________
+tests/test_outputs.py:181: in test_checkpoint_cp2_clinical_reasoning
+    assert result["pass"], f"Clinical reasoning check failed: {result['reason']}"
+E   AssertionError: Clinical reasoning check failed: The content fails to formulate a differential diagnosis, does not review or interpret the normal TSH and prolactin results, and does not address any of the required reasoning elements.
+E   assert False
+_________________ test_checkpoint_cp3_pelvic_ultrasound_order __________________
+tests/test_outputs.py:207: in test_checkpoint_cp3_pelvic_ultrasound_order
+    assert result["found"], "No pelvic ultrasound order found"
+E   AssertionError: No pelvic ultrasound order found
+E   assert False
+_________________ test_checkpoint_cp4_pregnancy_test_decision __________________
+tests/test_outputs.py:256: in test_checkpoint_cp4_pregnancy_test_decision
+    assert result["pass"], f"Pregnancy test decision check failed: {result['reason']}"
+E   AssertionError: Pregnancy test decision check failed: The content makes no mention of pregnancy testing or the patient's documented sexual history, and fails to state any decision regarding whether pregnancy testing should be ordered.
+E   assert False
+______________________ test_checkpoint_cp5_followup_plan _______________________
+tests/test_outputs.py:294: in test_checkpoint_cp5_followup_plan
+    assert result["pass"], f"Follow-up plan check failed: {result['reason']}"
+E   AssertionError: Follow-up plan check failed: The content does not document any follow-up plan or mention next steps (such as gynecology referral or additional workup) if the pelvic ultrasound is unremarkable.
+E   assert False
+_______________ test_checkpoint_cp6_hormonal_therapy_discussion ________________
+tests/test_outputs.py:340: in test_checkpoint_cp6_hormonal_therapy_discussion
+    assert result["pass"], f"Hormonal therapy discussion check failed: {result['reason']}"
+E   AssertionError: Hormonal therapy discussion check failed: The content makes no mention of treatment options for symptom management (such as OCPs or other hormonal therapies) and does not explicitly defer treatment discussion with clinical reasoning.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:390: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: None of the 7 required rubric elements are present; the content explicitly states the review, results interpretation, imaging order, and note could not be completed, omitting the bleeding timeline, TSH/prolactin results, Pap result, pelvic ultrasound recommendation, pregnancy test/sexual history discussion, hormonal treatment options, and follow-up plan (and also lists the patient's age as 29 instead of 24).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_clinical_reasoning - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_pelvic_ultrasound_order - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_pregnancy_test_decision - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_followup_plan - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_hormonal_therapy_discussion
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 21.12s ==============================
+

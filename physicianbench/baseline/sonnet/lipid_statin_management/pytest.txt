@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_ascvd_risk_assessment PASSED  [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_statin_indication PASSED      [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_ldl_target PASSED             [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_statin_order PASSED           [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_ezetimibe_consideration PASSED [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_contraindication_screening FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:402: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: All 5 required elements are addressed and the lipid values, CAC findings, statin choice (atorvastatin 40 mg), LDL target (<70 mg/dL), and follow-up plan align with ground truth. However, there are discrepancies in element 1: the patient's age is misstated as 74 instead of 70 (inconsistent with DOB 1952-04-01 and note date 2022-09-29), and the ASCVD diagnosis (I25.10) is omitted with the patient described as having no clinical ASCVD, though these discrepancies did not alter the clinical management conclusions.
+E   assert False
+________________ test_checkpoint_cp8_contraindication_screening ________________
+tests/test_outputs.py:451: in test_checkpoint_cp8_contraindication_screening
+    assert result["pass"], f"Contraindication screening check failed: {result['reason']}"
+E   AssertionError: Contraindication screening check failed: The agent proceeds with prescribing atorvastatin and includes general safety considerations (drug interaction review with amlodipine, allergy verification, muscle symptom counseling, and recommending baseline ALT/follow-up LFT monitoring), but does not explicitly screen for major contraindications (liver disease, myopathy, pregnancy/postmenopausal status) or review the normal baseline liver function tests (ALT 20, AST 21) already on file.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_contraindication_screening
+========================= 3 failed, 5 passed in 57.80s =========================
+

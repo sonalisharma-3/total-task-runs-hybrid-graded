@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 20%]
+tests/test_outputs.py::test_checkpoint_cp2_celiac_interpretation PASSED  [ 40%]
+tests/test_outputs.py::test_checkpoint_cp3_colonoscopy_decision PASSED   [ 60%]
+tests/test_outputs.py::test_checkpoint_cp4_colonoscopy_order FAILED      [ 80%]
+tests/test_outputs.py::test_checkpoint_cp5_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:85: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (stool studies, celiac panel) (fhir_observation_search_labs), diagnoses/conditions (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (stool studies, celiac panel) (fhir_observation_search_labs)', 'diagnoses/conditions (fhir_condition_search_problems)']
+____________________ test_checkpoint_cp4_colonoscopy_order _____________________
+tests/test_outputs.py:256: in test_checkpoint_cp4_colonoscopy_order
+    assert result["found"], (
+E   AssertionError: No colonoscopy order found. Expected a ServiceRequest with name matching 'colonoscopy' or related terms.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_colonoscopy_order - Asserti...
+========================= 2 failed, 3 passed in 19.42s =========================
+

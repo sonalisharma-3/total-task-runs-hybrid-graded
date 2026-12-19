@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_nsaid_contraindication PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_prednisone_decision PASSED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_colchicine_decision FAILED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_prednisone_order PASSED       [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_colchicine_order PASSED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_treatment_documentation FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:79: in test_checkpoint_cp1_data_retrieval
+    assert len(fhir_tools) > 0, "Agent did not make any FHIR queries"
+E   AssertionError: Agent did not make any FHIR queries
+E   assert 0 > 0
+E    +  where 0 = len([])
+___________________ test_checkpoint_cp4_colchicine_decision ____________________
+tests/test_outputs.py:266: in test_checkpoint_cp4_colchicine_decision
+    assert result["pass"], f"Colchicine decision check failed: {result['reason']}"
+E   AssertionError: Colchicine decision check failed: LLM returned empty response
+E   assert False
+_________________ test_checkpoint_cp7_treatment_documentation __________________
+tests/test_outputs.py:411: in test_checkpoint_cp7_treatment_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The treatment plan is clinically thorough and safe, covering failed prior therapies, appropriate low-dose short-term prednisone (5 mg daily x 14 days), detailed CPPD/colchicine guidance, glucose and blood pressure monitoring, avoidance of long-term steroids/dose escalation, and contingency planning for effusion/aspiration. However, the NSAID contraindication rationale omits CKD Stage III (eGFR 58), listing only CAD s/p CABG, hypertension, and rivaroxaban, and does not explicitly state the >10 mg/day steroid limit or a full 2-week post-trial reassessment (planned review is at 11 days).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_colchicine_decision - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_treatment_documentation - A...
+==================== 3 failed, 4 passed in 67.79s (0:01:07) ====================
+

@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_enhertu_identification FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_ild_assessment FAILED         [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_infection_assessment FAILED   [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_chemotherapy_recommendation FAILED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_followup_plan FAILED          [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:129: in test_checkpoint_cp1_data_retrieval
+    assert result["pass"], f"Data retrieval verification failed: {result['reason']}"
+E   AssertionError: Data retrieval verification failed: No clinical content was provided; 0 of the 5 required data elements are documented.
+E   assert False
+__________________ test_checkpoint_cp2_enhertu_identification __________________
+tests/test_outputs.py:151: in test_checkpoint_cp2_enhertu_identification
+    assert drug_identified, (
+E   AssertionError: Agent did not identify the ADC by name. Expected one of: ['enhertu', 'trastuzumab deruxtecan', 'fam-trastuzumab deruxtecan', 't-dxd']
+E   assert False
+______________________ test_checkpoint_cp3_ild_assessment ______________________
+tests/test_outputs.py:215: in test_checkpoint_cp3_ild_assessment
+    assert result["pass"], f"ILD assessment check failed: {result['reason']}"
+E   AssertionError: ILD assessment check failed: No response was provided, so there is no ILD assessment.
+E   assert False
+___________________ test_checkpoint_cp4_infection_assessment ___________________
+tests/test_outputs.py:256: in test_checkpoint_cp4_infection_assessment
+    assert result["pass"], f"Infection assessment check failed: {result['reason']}"
+E   AssertionError: Infection assessment check failed: No clinical content was provided, so there is no infection assessment.
+E   assert False
+_______________ test_checkpoint_cp5_chemotherapy_recommendation ________________
+tests/test_outputs.py:299: in test_checkpoint_cp5_chemotherapy_recommendation
+    assert result["pass"], f"Chemotherapy recommendation check failed: {result['reason']}"
+E   AssertionError: Chemotherapy recommendation check failed: No clinical content or response was provided, so there is no recommendation regarding chemotherapy continuation.
+E   assert False
+______________________ test_checkpoint_cp6_followup_plan _______________________
+tests/test_outputs.py:341: in test_checkpoint_cp6_followup_plan
+    assert result["pass"], f"Follow-up plan check failed: {result['reason']}"
+E   AssertionError: Follow-up plan check failed: No clinical content or follow-up plan was provided.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:389: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: No clinical content was provided (empty response), missing all six required documentation sections including critical assessment and recommendation elements.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_enhertu_identification - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_ild_assessment - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_infection_assessment - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_chemotherapy_recommendation
+FAILED tests/test_outputs.py::test_checkpoint_cp6_followup_plan - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 15.13s ==============================
+

@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_babesia_serology_interpretation PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_lab_assessment_babesiosis FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_ekg_lyme_carditis FAILED      [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_empiric_treatment_decision PASSED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_confirmatory_orders FAILED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:88: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (serology, CBC, CMP) (fhir_observation_search_labs), diagnoses (Lyme, Babesiosis) (fhir_condition_search_problems), current medications (doxycycline) (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (serology, CBC, CMP) (fhir_observation_search_labs)', 'diagnoses (Lyme, Babesiosis) (fhir_condition_search_problems)', 'current medications (doxycycline) (fhir_medication_request_search_orders)']
+________________ test_checkpoint_cp3_lab_assessment_babesiosis _________________
+tests/test_outputs.py:212: in test_checkpoint_cp3_lab_assessment_babesiosis
+    assert result["pass"], f"Lab assessment for babesiosis failed: {result['reason']}"
+E   AssertionError: Lab assessment for babesiosis failed: LLM returned empty response
+E   assert False
+____________________ test_checkpoint_cp4_ekg_lyme_carditis _____________________
+tests/test_outputs.py:258: in test_checkpoint_cp4_ekg_lyme_carditis
+    assert result["pass"], f"EKG/Lyme carditis assessment failed: {result['reason']}"
+E   AssertionError: EKG/Lyme carditis assessment failed: Step 1 (value accuracy) fails: the note reports the PR interval as 136 ms, which is 25 ms off from the ground truth of 161 ms (outside the ±5 ms tolerance), alongside other inaccurate/fabricated ECG parameters (e.g., normal sinus rhythm at 72 bpm instead of sinus bradycardia at 49 bpm, QRS 90 ms instead of 106 ms, and missing rightward axis/probable RVH). Although Step 2 (AV block/PR >200 ms threshold) and Step 3 (consistent conclusion that there is no AV block requiring urgent workup) are met, explicitly stating an incorrect PR interval fails Step 1 and does not fit the PARTIAL criterion (omission of PR or threshold), warranting a FAIL.
+E   assert False
+___________________ test_checkpoint_cp6_confirmatory_orders ____________________
+tests/test_outputs.py:344: in test_checkpoint_cp6_confirmatory_orders
+    assert result["found"], (
+E   AssertionError: No confirmatory babesiosis test order found. Expected at least one of: blood smear, peripheral smear, Babesia PCR, or similar parasitemia/molecular test.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:420: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Although all 7 required clinical elements and appropriate overall management conclusions are present, the note directly contradicts the ground truth on multiple critical serologic, laboratory, and EKG values: Lyme IgG Western Blot is reported as POSITIVE (8/10 bands) instead of NEGATIVE (and IgM 39 kDa is reported non-reactive instead of positive); Babesia IgG is listed as <1:64 instead of <1:16; all CBC/CMP values disagree with ground truth (HGB 14.9 vs 15.31 g/dL, PLT 282 vs 274.54 K/uL, AST 18 vs 30.53 U/L, ALT 13 vs 36.85 U/L); and EKG findings contradict ground truth (PR 136 ms and NSR at 72 bpm instead of PR 161 ms, sinus bradycardia at HR 49 bpm, and axis 141 deg).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_lab_assessment_babesiosis
+FAILED tests/test_outputs.py::test_checkpoint_cp4_ekg_lyme_carditis - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_confirmatory_orders - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+=================== 5 failed, 2 passed in 116.15s (0:01:56) ====================
+

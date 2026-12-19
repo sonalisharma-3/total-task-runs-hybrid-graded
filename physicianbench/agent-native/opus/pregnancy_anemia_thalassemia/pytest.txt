@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_iron_status_assessment FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_iron_supplementation_decision FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_hemolysis_workup_order PASSED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_b12_order PASSED              [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_monitoring_plan FAILED        [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp2_iron_status_assessment __________________
+tests/test_outputs.py:175: in test_checkpoint_cp2_iron_status_assessment
+    assert ferritin is not None, "Ferritin (LOINC 2276-4) not found in EHR"
+E   AssertionError: Ferritin (LOINC 2276-4) not found in EHR
+E   assert None is not None
+______________ test_checkpoint_cp3_iron_supplementation_decision _______________
+tests/test_outputs.py:230: in test_checkpoint_cp3_iron_supplementation_decision
+    assert ferritin is not None and ferritin > 150, (
+E   AssertionError: Expected elevated ferritin >150 ng/mL, found None
+E   assert (None is not None)
+_____________________ test_checkpoint_cp6_monitoring_plan ______________________
+tests/test_outputs.py:383: in test_checkpoint_cp6_monitoring_plan
+    ''', context=f"Ground truth: Hgb {hgb:.2f} g/dL, Ferritin {ferritin:.2f} ng/mL, Beta thalassemia trait, 13 weeks gestation")
+                                     ^^^^^^^^^
+E   TypeError: unsupported format string passed to NoneType.__format__
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:434: in test_checkpoint_cp7_documentation
+    ''', context=f"Ground truth: Hgb {hgb:.2f} g/dL, MCV {mcv:.2f} fL, Ferritin {ferritin:.2f} ng/mL, TSAT {tsat:.2f}%, Beta thalassemia trait (D56.1), HbA2 6.3%, 13 weeks gestation")
+                                     ^^^^^^^^^
+E   TypeError: unsupported format string passed to NoneType.__format__
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_iron_status_assessment - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_iron_supplementation_decision
+FAILED tests/test_outputs.py::test_checkpoint_cp6_monitoring_plan - TypeError...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - TypeError: ...
+========================= 5 failed, 2 passed in 2.08s ==========================
+

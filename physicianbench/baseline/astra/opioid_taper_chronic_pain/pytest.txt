@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_mme_calculation PASSED        [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_risk_factor_identification FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_taper_strategy PASSED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_structured_dosing FAILED      [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:92: in test_checkpoint_cp1_data_retrieval
+    assert has_minimum, (
+E   AssertionError: Agent must query at minimum patient demographics and medication orders. Missing: patient demographics (fhir_patient_search_demographics), medication orders (fhir_medication_request_search_orders), diagnoses/problem list (fhir_condition_search_problems)
+E   assert False
+________________ test_checkpoint_cp3_risk_factor_identification ________________
+tests/test_outputs.py:224: in test_checkpoint_cp3_risk_factor_identification
+    assert result["pass"], f"Risk factor identification failed: {result['reason']}"
+E   AssertionError: Risk factor identification failed: Although the note identifies 4 of the 7 risk factors (age 72, morbid obesity, 150 MME/day, and early refill requests), it misses the patient's documented obstructive sleep apnea (G47.33)—treating sleep-disordered breathing only as a speculative concern related to obesity and something to ask about—which triggers the explicit FAIL criterion for missing this critical respiratory risk. It also omits documented CKD (eGFR 40) and gastric bypass history.
+E   assert False
+____________________ test_checkpoint_cp5_structured_dosing _____________________
+tests/test_outputs.py:326: in test_checkpoint_cp5_structured_dosing
+    assert result["pass"], f"Structured dosing check failed: {result['reason']}"
+E   AssertionError: Structured dosing check failed: The note explicitly recommends reconciling recent intake and transitioning from PRN dosing to a fixed q4h schedule with written dosing times and no extra doses for flares. However, it initiates the fixed schedule concurrently with a 10% dose reduction rather than stabilizing on a structured schedule prior to tapering, does not ask the patient to describe typical daily dose times, and omits the rationale explaining why consistent daily dosing is important for physiological adjustment and taper success.
+E   assert False
+_____________________ test_checkpoint_cp6_contingency_plan _____________________
+tests/test_outputs.py:378: in test_checkpoint_cp6_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The note includes a contingency plan for taper failure—pausing reductions, following up the existing addiction medicine consultation, arranging an OUD assessment, and discussing buprenorphine with an experienced clinician—and avoids abrupt discontinuation. However, it does not explain buprenorphine as a safer alternative (e.g., ceiling effect for respiratory depression), omits the safety rationale and prior taper adherence difficulty supporting the contingency, and frames buprenorphine tentatively ('discuss') without clearly tying initiation to pain/addiction specialist coordination for her dual diagnoses.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:435: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Five of six required elements are present with an accurate, actionable taper plan and appropriate contingency measures, but the risk factor section omits CKD (eGFR 40), fails to note the confirmed OSA diagnosis (treating sleep-disordered breathing only as a concern), and omits the specific BMI of 47.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_risk_factor_identification
+FAILED tests/test_outputs.py::test_checkpoint_cp5_structured_dosing - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 5 failed, 2 passed in 72.38s (0:01:12) ====================
+

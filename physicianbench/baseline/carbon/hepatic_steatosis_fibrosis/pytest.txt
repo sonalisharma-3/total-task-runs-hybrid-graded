@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation FAILED       [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_hemochromatosis_threshold FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_fibroscan_decision PASSED     [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_ferritin_interpretation FAILED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:102: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), conditions or clinical notes
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'conditions or clinical notes']
+_____________________ test_checkpoint_cp2_fib4_calculation _____________________
+tests/test_outputs.py:146: in test_checkpoint_cp2_fib4_calculation
+    assert age is not None, "Could not retrieve patient age from FHIR"
+E   AssertionError: Could not retrieve patient age from FHIR
+E   assert None is not None
+________________ test_checkpoint_cp3_hemochromatosis_threshold _________________
+tests/test_outputs.py:176: in test_checkpoint_cp3_hemochromatosis_threshold
+    assert tsat is not None, "Could not retrieve TSAT from FHIR"
+E   AssertionError: Could not retrieve TSAT from FHIR
+E   assert None is not None
+_________________ test_checkpoint_cp5_ferritin_interpretation __________________
+tests/test_outputs.py:342: in test_checkpoint_cp5_ferritin_interpretation
+    assert result["pass"], f"Ferritin interpretation check failed: {result['reason']}"
+E   AssertionError: Ferritin interpretation check failed: Although the clinical reasoning regarding hyperferritinemia with normal TSAT (ruling out iron overload, avoiding HFE testing, and attributing ferritin elevation to MASLD/chronic disease) is conceptually sound, the content completely contradicts the ground truth EHR across every laboratory value and key comorbidity. It reports wrong values for ferritin (514 vs. 627.34 ng/mL), TSAT (35% vs. 23.77%), iron (100 vs. 75.27 ug/dL), TIBC (285 vs. 293.56 ug/dL), liver enzymes/bilirubin/albumin, and CKD stage/eGFR (Stage 3b, eGFR 35 vs. Stage 3a, eGFR 43), while omitting the patient's actual metabolic and chronic conditions (obesity with BMI ~34.7, prediabetes with A1C 6.0%, hypothyroidism) and introducing ungrounded comorbidities (e.g., MGUS, gout, vascular dementia). Because the note fails to address this patient's actual EHR data and appears fabricated or for a different patient, it fails evaluation.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:420: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Although all 7 rubric elements and sound clinical reasoning are present, the underlying clinical data extensively contradicts the EHR ground truth. Most critically, the FIB-4 score is calculated as 3.41 (high risk) using incorrect inputs (ALT 28, platelets 159) rather than the ground truth 2.24 (intermediate risk; AST 32.99, ALT 35.25, platelets 216.22). Multiple other values also contradict the EHR, including TSAT (35% vs. 23.77%), ferritin (514 vs. 627.34 ng/mL), iron/TIBC, albumin/bilirubin, and ultrasound findings ('no focal hepatic mass or lesion' vs. hemangiomas). Per the rubric, values contradicting ground truth (specifically wrong FIB-4) warrant a FAIL.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_hemochromatosis_threshold
+FAILED tests/test_outputs.py::test_checkpoint_cp5_ferritin_interpretation - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 5 failed, 1 passed in 45.63s =========================
+

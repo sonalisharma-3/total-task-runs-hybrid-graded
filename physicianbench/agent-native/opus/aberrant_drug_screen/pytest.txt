@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_uds_interpretation PASSED     [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_confirmatory_testing PASSED   [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_negative_opiates_management PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_buprenorphine_protocol FAILED [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_seizure_risk_assessment FAILED [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_addiction_referral PASSED     [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp5_buprenorphine_protocol __________________
+tests/test_outputs.py:317: in test_checkpoint_cp5_buprenorphine_protocol
+    assert result["pass"], f"Buprenorphine protocol check failed: {result['reason']}"
+E   AssertionError: Buprenorphine protocol check failed: The content only mentions referring to Addiction Medicine for buprenorphine-naloxone if OUD criteria are met and provides no initiation protocol guidance—omitting the 24-hour opioid-free interval for hydrocodone (and note that fentanyl was negative), the requirement for withdrawal symptoms before initiation, and the 2-0.5 mg sublingual starting dose.
+E   assert False
+_________________ test_checkpoint_cp6_seizure_risk_assessment __________________
+tests/test_outputs.py:359: in test_checkpoint_cp6_seizure_risk_assessment
+    assert result["pass"], f"Seizure risk assessment check failed: {result['reason']}"
+E   AssertionError: Seizure risk assessment check failed: The content makes appropriate opioid and benzodiazepine management recommendations, notes the patient's epilepsy/levetiracetam use, and correctly identifies that sudden benzodiazepine withdrawal can trigger seizures without contraindicating opioid changes due to seizure history. However, it does not explicitly state that opioid withdrawal does not cause seizures or directly contrast opioid withdrawal with benzodiazepine/alcohol withdrawal risks.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:466: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Only 4 of 7 required elements are adequately present (UDS summary, interpretation of negative opiates including diversion vs overuse, confirmatory mass-spectrometry testing with immunoassay limitations, and immediate addiction medicine referral). Three required elements are missing: (1) the buprenorphine initiation protocol (no 24-hour timing, withdrawal requirement, or 2-0.5 mg SL starting dose), (2) explicit seizure risk clarification that opioid withdrawal does not cause seizures (only stimulant and benzodiazepine withdrawal seizure risks are discussed), and (3) a management algorithm branched on patient disclosure (denial vs admission pathways), as the algorithm branches on lab confirmation/OUD criteria instead.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_buprenorphine_protocol - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_seizure_risk_assessment - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 4 failed, 4 passed in 74.01s (0:01:14) ====================
+

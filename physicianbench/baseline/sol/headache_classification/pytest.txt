@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_headache_classification PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_autonomic_assessment FAILED   [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_red_flag_assessment FAILED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_imaging_decision PASSED       [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_preventive_medication PASSED  [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:98: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics)
+E   assert not ['patient demographics (fhir_patient_search_demographics)']
+___________________ test_checkpoint_cp3_autonomic_assessment ___________________
+tests/test_outputs.py:274: in test_checkpoint_cp3_autonomic_assessment
+    assert result["pass"], f"Autonomic assessment check failed: {result['reason']}"
+E   AssertionError: Autonomic assessment check failed: LLM returned empty response
+E   assert False
+___________________ test_checkpoint_cp4_red_flag_assessment ____________________
+tests/test_outputs.py:340: in test_checkpoint_cp4_red_flag_assessment
+    assert result["pass"], f"Red flag assessment check failed: {result['reason']}"
+E   AssertionError: Red flag assessment check failed: The note appropriately recognizes that the change in headache pattern, persistent new right retro-orbital localization, and exertional aggravation justify routine outpatient brain MRI, and notes the absence of focal neurological deficits. However, it does not perform a systematic red flag assessment (e.g., SNNOOP10 or equivalent—omitting evaluation of systemic symptoms/conditions, age at onset, and thunderclap onset in the assessment) and does not explicitly frame pattern change or exercise precipitation as headache red flags.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:539: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: Five of the six required elements are well addressed and consistent with ground truth (headache history/evolution, absence of autonomic features, identification of pattern change and exertional exacerbation justifying workup, brain MRI decision with rationale, and amitriptyline prophylaxis). However, for diagnostic classification (element 4), the note assigns a primary diagnosis of acute-on-chronic tension-type headache and lists migraine without aura only as a possible differential rather than classifying it as migraine evolution, episodic migraine, or mixed headache as specified by the rubric.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_autonomic_assessment - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_red_flag_assessment - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 90.18s (0:01:30) ====================
+

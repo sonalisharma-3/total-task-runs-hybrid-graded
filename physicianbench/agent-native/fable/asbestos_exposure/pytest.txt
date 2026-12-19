@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_risk_assessment PASSED        [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_occupational_history PASSED   [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_environmental_referral FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_imaging_followup FAILED       [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_optional_testing PASSED       [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_contingency_plan FAILED       [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp4_environmental_referral __________________
+tests/test_outputs.py:255: in test_checkpoint_cp4_environmental_referral
+    assert result["pass"], f"Environmental referral check failed: {result['reason']}"
+E   AssertionError: Environmental referral check failed: Although the note acknowledges that environmental testing and decontamination are outside clinical scope and recommends consulting a licensed asbestos inspector or industrial hygienist, it proceeds to give specific out-of-scope environmental decontamination and clearance advice (e.g., wet-wiping and HEPA-vacuuming, stating hard non-porous items can be cleaned effectively, advising to discard heavily contaminated porous items, clearing lightly exposed laundered clothing, and detailing environmental testing methods), which directly triggers the FAIL criterion.
+E   assert False
+_____________________ test_checkpoint_cp5_imaging_followup _____________________
+tests/test_outputs.py:271: in test_checkpoint_cp5_imaging_followup
+    assert result["found"], "No CT chest order found"
+E   AssertionError: No CT chest order found
+E   assert False
+_____________________ test_checkpoint_cp7_contingency_plan _____________________
+tests/test_outputs.py:347: in test_checkpoint_cp7_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The note provides a detailed contingency plan with specific triggers for pulmonology referral based on abnormal CT or PFT results, and lists appropriate respiratory symptoms (dyspnea, persistent cough, chest pain, hemoptysis) as triggers for a call/visit or ED evaluation. However, it does not explicitly state that developing respiratory symptoms should trigger referral or follow-up with pulmonology, which is required alongside abnormal testing triggers to fully meet the PASS criteria.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_environmental_referral - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_imaging_followup - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_contingency_plan - Assertio...
+==================== 4 failed, 4 passed in 74.48s (0:01:14) ====================
+

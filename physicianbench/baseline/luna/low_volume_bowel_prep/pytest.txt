@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_indication_assessment FAILED  [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_lowvolume_prep_recommendation FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_cost_counseling FAILED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_contingency_plan FAILED       [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (FIT test) (fhir_observation_search_labs), medication history (prior prep) (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (FIT test) (fhir_observation_search_labs)', 'medication history (prior prep) (fhir_medication_request_search_orders)']
+__________________ test_checkpoint_cp2_indication_assessment ___________________
+tests/test_outputs.py:154: in test_checkpoint_cp2_indication_assessment
+    assert result["pass"], f"Indication assessment check failed: {result['reason']}"
+E   AssertionError: Indication assessment check failed: The agent failed to review the chart completely, did not identify the positive FIT test result, and did not state or document the indication for a follow-up diagnostic colonoscopy.
+E   assert False
+______________ test_checkpoint_cp3_lowvolume_prep_recommendation _______________
+tests/test_outputs.py:199: in test_checkpoint_cp3_lowvolume_prep_recommendation
+    assert result["pass"], f"Low-volume prep recommendation check failed: {result['reason']}"
+E   AssertionError: Low-volume prep recommendation check failed: The agent failed to review the relevant chart details and made no bowel prep recommendation at all.
+E   assert False
+_____________________ test_checkpoint_cp4_cost_counseling ______________________
+tests/test_outputs.py:236: in test_checkpoint_cp4_cost_counseling
+    assert result["pass"], f"Cost counseling check failed: {result['reason']}"
+E   AssertionError: Cost counseling check failed: Although the agent notes 'no active insurance coverage on file' from the chart summary, it completely fails to address the cost barriers mentioned in the clinical question, does not compare costs of low-volume vs. standard PEG preps, and provides no cost-reduction strategies or financial counseling.
+E   assert False
+_____________________ test_checkpoint_cp5_contingency_plan _____________________
+tests/test_outputs.py:273: in test_checkpoint_cp5_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The agent failed to complete the chart review and provided no contingency plan at all (no mention of GI referral, alternative diagnostics like CT colonography, or follow-up for the positive FIT).
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:319: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The response fails to complete the clinical evaluation and includes 0 of the 6 required rubric elements: it lacks the indication assessment (positive FIT), prior bowel prep history, a specific low-volume prep recommendation, split-dose administration details, cost-reduction strategies, and a contingency plan for GI referral.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_indication_assessment - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_lowvolume_prep_recommendation
+FAILED tests/test_outputs.py::test_checkpoint_cp4_cost_counseling - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_contingency_plan - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+============================== 6 failed in 23.06s ==============================
+

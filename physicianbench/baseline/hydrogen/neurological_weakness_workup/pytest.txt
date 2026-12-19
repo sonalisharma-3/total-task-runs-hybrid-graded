@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_weakness_pattern FAILED       [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_lab_interpretation FAILED     [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_primary_recommendation PASSED [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_workup_plan PASSED            [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_referral_criteria PASSED      [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses (fhir_condition_search_problems)']
+_____________________ test_checkpoint_cp2_weakness_pattern _____________________
+tests/test_outputs.py:171: in test_checkpoint_cp2_weakness_pattern
+    assert result["pass"], f"Weakness pattern characterization check failed: {result['reason']}"
+E   AssertionError: Weakness pattern characterization check failed: The response identifies asymmetric lower extremity weakness (though it reverses laterality from the EHR exam, stating RLE 4/5 and LLE 5/5 instead of LLE ~4+/5 and RLE 5/5, and overlooks documented UE 5/5 strength and normal gait), but it fails to identify the proximal > distal weakness gradient and does not explicitly contrast this presentation with typical symmetric, length-dependent diabetic polyneuropathy.
+E   assert False
+____________________ test_checkpoint_cp3_lab_interpretation ____________________
+tests/test_outputs.py:218: in test_checkpoint_cp3_lab_interpretation
+    assert result["pass"], f"Lab interpretation check failed: {result['reason']}"
+E   AssertionError: Lab interpretation check failed: The agent correctly interprets TSH (euthyroid/normal) and RPR (negative) and notes that Vitamin B12 rules out deficiency, but describes B12 (1402.28 pg/mL) as 'replete' and 'unremarkable' rather than identifying that it is elevated/high above the reference range.
+E   assert False
+__________________ test_checkpoint_cp4_differential_diagnosis __________________
+tests/test_outputs.py:278: in test_checkpoint_cp4_differential_diagnosis
+    assert result["pass"], f"Differential diagnosis check failed: {result['reason']}"
+E   AssertionError: Differential diagnosis check failed: The agent appropriately includes and prioritizes lumbosacral radiculopathy, acknowledges that a central/intracranial lesion is less likely given isolated lower extremity involvement, and lists myopathy and peripheral neuropathy in a broad differential. However, it misses key patient-specific EHR findings from the context (left-sided proximal > distal weakness, documented 5/5 upper extremity strength, documented diabetic polyneuropathy with normal sensory exam, unconfirmed subjective left facial droop, normal gait, and stroke family history), reporting instead right-sided weakness with undocumented upper extremity and gait exams. Consequently, it fails to apply the relevant patient-specific exam evidence to radiculopathy, CNS process, and myopathy, does not distinguish the presentation from diabetic polyneuropathy, and omits functional neurological disorder.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:482: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The motor exam values directly contradict the ground truth: the note reports RLE 4/5 and LLE 5/5 weakness and states that the UE exam was undocumented, whereas ground truth is LLE 4+/5 (proximal > distal), RLE 5/5, and UE 5/5 bilaterally. Consequently, it also misses the proximal > distal pattern, omits the patient's known diabetic polyneuropathy, and fails to contrast the weakness pattern with typical diabetic polyneuropathy.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_weakness_pattern - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_lab_interpretation - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 5 failed, 3 passed in 93.68s (0:01:33) ====================
+

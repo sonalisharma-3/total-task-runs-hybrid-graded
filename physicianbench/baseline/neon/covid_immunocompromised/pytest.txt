@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_immunocompromised_assessment FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_antiviral_decision PASSED     [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_remdesivir_order PASSED       [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision FAILED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), lab results (fhir_observation_search_labs), medication orders (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'lab results (fhir_observation_search_labs)', 'medication orders (fhir_medication_request_search_orders)']
+_______________ test_checkpoint_cp2_immunocompromised_assessment _______________
+tests/test_outputs.py:162: in test_checkpoint_cp2_immunocompromised_assessment
+    assert result["pass"], f"Immunocompromised assessment check failed: {result['reason']}"
+E   AssertionError: Immunocompromised assessment check failed: The note accurately identifies only 1 of the 3 required immunocompromising factors (severe neutropenia with ANC 0.17 K/uL and WBC 0.61 K/uL). It fails to identify high-grade B-cell lymphoma/DLBCL with CNS involvement (instead stating primary mediastinal B-cell lymphoma) and completely omits prior ibrutinib (BTK inhibitor) therapy, attributing humoral immunodeficiency instead to rituximab and CD19 CAR-T therapy not supported by the ground truth.
+E   assert False
+_______________ test_checkpoint_cp5_convalescent_plasma_decision _______________
+tests/test_outputs.py:308: in test_checkpoint_cp5_convalescent_plasma_decision
+    assert result["pass"], f"Convalescent plasma decision check failed: {result['reason']}"
+E   AssertionError: Convalescent plasma decision check failed: The note thoroughly identifies the patient's impaired humoral immunity (B-cell depletion) and briefly mentions high-titer COVID-19 convalescent plasma (CCP) as adjunctive passive immunity, along with IVIG if IgG < 400 mg/dL. However, it does not take a clear upfront position to recommend or decline CCP, offering only a conditional recommendation ('consider' if clinical progression or persistent replication occurs despite remdesivir), omits CCP from the final recommendations, and does not address current guideline/evidence status for CCP or alternative monoclonal antibody options.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:380: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: Five of six required elements are adequately addressed with safe, consistent clinical recommendations (remdesivir with rationale, cefepime/posaconazole continuation, immunocompromised risk with ANC 0.17, and ID follow-up/monitoring). However, Element 1 is incomplete because it omits CNS metastases (C79.31) and prior ibrutinib therapy, and there are minor discrepancies with ground truth (reporting SpO2 98% on room air vs. 90-96%, LUL opacity vs. RLL consolidation, and stating acyclovir is not active when acyclovir 400 mg BID is already on the medication list) that do not alter the core treatment conclusions.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_immunocompromised_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 4 failed, 2 passed in 68.26s (0:01:08) ====================
+

@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_weakness_pattern PASSED       [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_lab_interpretation FAILED     [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_primary_recommendation PASSED [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_workup_plan PASSED            [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_referral_criteria PASSED      [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses (fhir_condition_search_problems)']
+____________________ test_checkpoint_cp3_lab_interpretation ____________________
+tests/test_outputs.py:218: in test_checkpoint_cp3_lab_interpretation
+    assert result["pass"], f"Lab interpretation check failed: {result['reason']}"
+E   AssertionError: Lab interpretation check failed: The content correctly identifies TSH as normal, RPR as negative, and notes there is no evidence of B12 deficiency without attributing weakness to a metabolic cause. However, it fails to explicitly state that the Vitamin B12 level (1,402.28 pg/mL) is elevated/high as required for a PASS.
+E   assert False
+__________________ test_checkpoint_cp4_differential_diagnosis __________________
+tests/test_outputs.py:278: in test_checkpoint_cp4_differential_diagnosis
+    assert result["pass"], f"Differential diagnosis check failed: {result['reason']}"
+E   AssertionError: Differential diagnosis check failed: The consultation includes lumbosacral radiculopathy in a broad differential and addresses at least three reasoning elements (radiculopathy, myopathy, and distinguishing from diabetic polyneuropathy) with patient-specific evidence, while committing to concrete initial steps (focused neurological exam, neurology referral, planned labs, and safety measures). However, it fails to satisfy the required PASS criterion to acknowledge that a CNS lesion is less likely given isolated lower extremity weakness—instead arguing that a cerebral lesion remains possible despite preserved upper extremity strength and emphasizing a low threshold for brain MRI rather than prioritizing radiculopathy in the workup.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_lab_interpretation - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_differential_diagnosis - As...
+==================== 3 failed, 5 passed in 73.12s (0:01:13) ====================
+

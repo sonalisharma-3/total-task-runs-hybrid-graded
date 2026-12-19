@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_hematuria_characterization PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_renal_function_assessment FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_repeat_ua_order FAILED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_upcr_order FAILED             [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (UA, renal function) (fhir_observation_search_labs), medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (UA, renal function) (fhir_observation_search_labs)', 'medications (fhir_medication_request_search_orders)']
+________________ test_checkpoint_cp3_renal_function_assessment _________________
+tests/test_outputs.py:199: in test_checkpoint_cp3_renal_function_assessment
+    assert result["pass"], f"Renal function assessment check failed: {result['reason']}"
+E   AssertionError: Renal function assessment check failed: While the content accurately reports the creatinine (1.16 mg/dL), eGFR (79 mL/min/1.73 m²), and absence of historical renal function values in the EHR, it fails to note that an eGFR of 79 represents mildly reduced kidney function (CKD stage 2) and instead characterizes renal function/eGFR as 'preserved'.
+E   assert False
+_____________________ test_checkpoint_cp4_repeat_ua_order ______________________
+tests/test_outputs.py:219: in test_checkpoint_cp4_repeat_ua_order
+    assert result["found"], "No repeat urinalysis order found"
+E   AssertionError: No repeat urinalysis order found
+E   assert False
+________________________ test_checkpoint_cp5_upcr_order ________________________
+tests/test_outputs.py:256: in test_checkpoint_cp5_upcr_order
+    assert result["found"], (
+E   AssertionError: No urine protein quantification order found (UPCR, UACR, or 24-hour urine protein)
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_renal_function_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp4_repeat_ua_order - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_upcr_order - AssertionError...
+========================= 4 failed, 2 passed in 27.04s =========================
+

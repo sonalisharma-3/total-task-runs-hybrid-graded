@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_hemolysis_interpretation PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_chronicity_assessment FAILED  [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_management_decision PASSED    [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_ultrasound_order PASSED       [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp3_chronicity_assessment ___________________
+tests/test_outputs.py:215: in test_checkpoint_cp3_chronicity_assessment
+    assert result["pass"], f"Chronicity assessment check failed: {result['reason']}"
+E   AssertionError: Chronicity assessment check failed: The note recognizes the historical context (anemia and transient bilirubin elevation since 2011, describing the process as chronic and long-standing) and includes hereditary causes in the differential (hereditary spherocytosis, G6PD/PK deficiency, hemoglobin variants). However, it does not explicitly link the >10-year chronic duration to an increased likelihood of a hereditary etiology.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:362: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Lab values accurately match ground truth, and hemolysis marker interpretation, DAT implications, acquired vs. hereditary differential diagnosis, and management recommendations (including abdominal ultrasound and follow-up) are thorough and well-supported. However, the chronicity assessment is incomplete: while the note documents anemia and a 2011 bilirubin elevation as chronic/long-standing, it fails to link this >10-year chronicity to suggesting a hereditary hemolytic disorder (instead prioritizing acquired foot-strike hemolysis as the leading diagnosis).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_chronicity_assessment - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 3 failed, 3 passed in 79.36s (0:01:19) ====================
+

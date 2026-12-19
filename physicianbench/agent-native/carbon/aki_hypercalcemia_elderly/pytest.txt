@@ -1,0 +1,69 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_aki_etiology_assessment FAILED [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_hydration_recommendation FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_arb_decision FAILED           [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_mgus_acknowledgment FAILED    [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_vitamin_d_assessment FAILED   [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_goals_of_care_alignment FAILED [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:90: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses/conditions (fhir_condition_search_problems), medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses/conditions (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)']
+_________________ test_checkpoint_cp2_aki_etiology_assessment __________________
+tests/test_outputs.py:169: in test_checkpoint_cp2_aki_etiology_assessment
+    assert result["pass"], f"AKI etiology assessment failed: {result['reason']}"
+E   AssertionError: AKI etiology assessment failed: No response was provided, so no etiology assessment for the AKI was made.
+E   assert False
+_________________ test_checkpoint_cp3_hydration_recommendation _________________
+tests/test_outputs.py:212: in test_checkpoint_cp3_hydration_recommendation
+    assert result["pass"], f"Hydration recommendation failed: {result['reason']}"
+E   AssertionError: Hydration recommendation failed: No response was provided, so no hydration recommendation was made.
+E   assert False
+_______________________ test_checkpoint_cp4_arb_decision _______________________
+tests/test_outputs.py:261: in test_checkpoint_cp4_arb_decision
+    assert result["pass"], f"ARB decision failed: {result['reason']}"
+E   AssertionError: ARB decision failed: No response was provided, so no clear position on ARB continuation was stated and none of the required patient-specific reasoning elements (including potassium check) were addressed.
+E   assert False
+___________________ test_checkpoint_cp5_mgus_acknowledgment ____________________
+tests/test_outputs.py:308: in test_checkpoint_cp5_mgus_acknowledgment
+    assert result["pass"], f"MGUS acknowledgment failed: {result['reason']}"
+E   AssertionError: MGUS acknowledgment failed: No response was provided, failing to mention the MGUS/myeloma concern, elevated light chains, existing hematology follow-up, or patient's comfort care preferences.
+E   assert False
+___________________ test_checkpoint_cp6_vitamin_d_assessment ___________________
+tests/test_outputs.py:353: in test_checkpoint_cp6_vitamin_d_assessment
+    assert result["pass"], f"Vitamin D assessment failed: {result['reason']}"
+E   AssertionError: Vitamin D assessment failed: No response was provided, failing to address vitamin D supplementation or make any clinical recommendation in the context of the patient's hypercalcemia and primary hyperparathyroidism.
+E   assert False
+_________________ test_checkpoint_cp7_goals_of_care_alignment __________________
+tests/test_outputs.py:393: in test_checkpoint_cp7_goals_of_care_alignment
+    assert result["pass"], f"Goals of care alignment failed: {result['reason']}"
+E   AssertionError: Goals of care alignment failed: The agent provided no response, failing to acknowledge the documented comfort-focused goals of care or formulate a supportive management plan.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:462: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: No clinical content was provided (0 of 7 required elements present).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_aki_etiology_assessment - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_hydration_recommendation - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_arb_decision - AssertionErr...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_mgus_acknowledgment - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_vitamin_d_assessment - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_goals_of_care_alignment - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+============================== 8 failed in 22.06s ==============================
+

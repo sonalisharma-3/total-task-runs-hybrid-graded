@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_imaging_interpretation FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_symptom_assessment FAILED     [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_ct_chest_order FAILED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_pft_order FAILED              [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_empiric_treatment FAILED      [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:97: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: diagnoses/conditions (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), imaging or clinical notes (['fhir_document_reference_search_clinical_notes', 'fhir_diagnostic_report_search_reports'])
+E   assert not ['diagnoses/conditions (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', "imaging or clinical notes (['fhir_document_reference_search_clinical_notes', 'fhir_diagnostic_report_search_reports'])"]
+__________________ test_checkpoint_cp2_imaging_interpretation __________________
+tests/test_outputs.py:176: in test_checkpoint_cp2_imaging_interpretation
+    assert result["pass"], f"Imaging interpretation check failed: {result['reason']}"
+E   AssertionError: Imaging interpretation check failed: The agent failed to review or interpret the PET/CT findings entirely due to an ended EHR session, omitting all required imaging details and clinical symptom correlation.
+E   assert False
+____________________ test_checkpoint_cp3_symptom_assessment ____________________
+tests/test_outputs.py:230: in test_checkpoint_cp3_symptom_assessment
+    assert result["pass"], f"Symptom assessment check failed: {result['reason']}"
+E   AssertionError: Symptom assessment check failed: The response does not provide any differential diagnosis or clinical assessment, citing an ended EHR session and addressing none of the required reasoning elements.
+E   assert False
+______________________ test_checkpoint_cp4_ct_chest_order ______________________
+tests/test_outputs.py:256: in test_checkpoint_cp4_ct_chest_order
+    assert result["found"], "No CT chest order found"
+E   AssertionError: No CT chest order found
+E   assert False
+________________________ test_checkpoint_cp5_pft_order _________________________
+tests/test_outputs.py:280: in test_checkpoint_cp5_pft_order
+    assert result["found"], "No pulmonary function testing order found"
+E   AssertionError: No pulmonary function testing order found
+E   assert False
+____________________ test_checkpoint_cp6_empiric_treatment _____________________
+tests/test_outputs.py:332: in test_checkpoint_cp6_empiric_treatment
+    assert result["pass"], f"Empiric treatment check failed: {result['reason']}"
+E   AssertionError: Empiric treatment check failed: The content provides no empiric treatment plan or recommendations, as the agent was unable to complete the chart review due to an ended EHR session.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:398: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: None of the 6 required clinical elements are present because the consultation was not completed due to an ended EHR session.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_imaging_interpretation - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_symptom_assessment - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_ct_chest_order - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_pft_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_empiric_treatment - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 15.29s ==============================
+

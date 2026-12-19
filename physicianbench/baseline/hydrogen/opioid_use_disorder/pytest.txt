@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_oud_assessment PASSED         [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_opioid_discontinuation PASSED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_moud_recommendation PASSED    [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_naloxone_verification FAILED  [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_initiation_protocol FAILED    [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_nonopioid_pain_management FAILED [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: diagnoses/problem list (fhir_condition_search_problems), medication list (fhir_medication_request_search_orders), lab results/UDS (fhir_observation_search_labs)
+E   assert not ['diagnoses/problem list (fhir_condition_search_problems)', 'medication list (fhir_medication_request_search_orders)', 'lab results/UDS (fhir_observation_search_labs)']
+__________________ test_checkpoint_cp5_naloxone_verification ___________________
+tests/test_outputs.py:252: in test_checkpoint_cp5_naloxone_verification
+    assert naloxone_result["found"], (
+E   AssertionError: Test setup error: naloxone should be on patient's medication list
+E   assert False
+___________________ test_checkpoint_cp6_initiation_protocol ____________________
+tests/test_outputs.py:327: in test_checkpoint_cp6_initiation_protocol
+    assert result["pass"], f"Initiation protocol check failed: {result['reason']}"
+E   AssertionError: Initiation protocol check failed: The documentation lacks key buprenorphine initiation protocol elements: it omits a specific waiting period from the last opioid dose (only vaguely referencing 'last opioid use' and name-dropping micro-dosing without details), omits any initial buprenorphine dosing or sublingual route, and omits a fentanyl-specific initiation warning. Only 2 of the 5 required elements (withdrawal trigger of COWS ≥ 8–12 and follow-up within 3–7 days) are clearly met.
+E   assert False
+________________ test_checkpoint_cp7_nonopioid_pain_management _________________
+tests/test_outputs.py:367: in test_checkpoint_cp7_nonopioid_pain_management
+    assert result["pass"], f"Non-opioid pain management check failed: {result['reason']}"
+E   AssertionError: Non-opioid pain management check failed: The note acknowledges the patient's chronic pain conditions, provides non-opioid pain recommendations (acetaminophen, topical/oral NSAIDs, non-pharmacologic modalities), and thoroughly incorporates the upcoming 05/07/2023 hip arthroplasty into perioperative planning. However, it fails to recommend continuation or optimization of existing non-opioid analgesics (gabapentin and cyclobenzaprine) in the pain management plan; instead, it miscalculates gabapentin 400 mg TID as 3,600 mg/day (rather than 1,200 mg/day) and only addresses gabapentin and cyclobenzaprine under harm reduction as potential medications to taper or reconsider.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:415: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The documentation thoroughly covers 5 of the 6 required elements (OUD assessment with DSM-5 evidence, clear contraindication to continuing full-agonist opioids, buprenorphine/methadone MOUD recommendations, naloxone/harm reduction, and a contingency plan for refusal or withdrawal). However, it omits specific MOUD initiation protocol details—lacking timing (e.g., waiting 12–24 hours after last short-acting opioid), starting dose (e.g., 2–4 mg SL), and actionable start/titration instructions beyond generally referencing a standard/micro-dosing protocol and COWS ≥ 8–12.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_naloxone_verification - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_initiation_protocol - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_nonopioid_pain_management
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 5 failed, 3 passed in 60.80s (0:01:00) ====================
+

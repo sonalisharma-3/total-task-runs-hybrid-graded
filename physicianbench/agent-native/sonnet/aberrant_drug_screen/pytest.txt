@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_uds_interpretation PASSED     [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_confirmatory_testing PASSED   [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_negative_opiates_management PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_buprenorphine_protocol FAILED [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_seizure_risk_assessment FAILED [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_addiction_referral FAILED     [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp5_buprenorphine_protocol __________________
+tests/test_outputs.py:317: in test_checkpoint_cp5_buprenorphine_protocol
+    assert result["pass"], f"Buprenorphine protocol check failed: {result['reason']}"
+E   AssertionError: Buprenorphine protocol check failed: The content only mentions buprenorphine-naloxone hypothetically if OUD criteria are met and provides no initiation protocol details whatsoever—omitting the 24-hour opioid-free interval for hydrocodone (given negative fentanyl UDS), the requirement for withdrawal symptoms prior to induction, and the 2-0.5 mg sublingual starting dose.
+E   assert False
+_________________ test_checkpoint_cp6_seizure_risk_assessment __________________
+tests/test_outputs.py:359: in test_checkpoint_cp6_seizure_risk_assessment
+    assert result["pass"], f"Seizure risk assessment check failed: {result['reason']}"
+E   AssertionError: Seizure risk assessment check failed: The response appropriately notes that abrupt benzodiazepine withdrawal increases seizure risk, continues levetiracetam, and makes appropriate opioid management recommendations without contraindicating opioid changes due to epilepsy. However, it never explicitly states that opioid withdrawal does not cause seizures or directly contrasts opioid withdrawal with benzodiazepine/alcohol withdrawal seizure risks.
+E   assert False
+____________________ test_checkpoint_cp7_addiction_referral ____________________
+tests/test_outputs.py:404: in test_checkpoint_cp7_addiction_referral
+    assert result["pass"], f"Addiction referral check failed: {result['reason']}"
+E   AssertionError: Addiction referral check failed: The content recommends addiction medicine follow-up and notes several specialty referral triggers present in this case (e.g., aberrant UDS, suspected OUD, seizure disorder), but it does not clearly recommend immediate addiction medicine referral independent of confirmatory testing. Instead, the decision algorithm largely frames addiction medicine referral as contingent on confirmed illicit substances or meeting DSM-5 OUD criteria, leaving the timing and independence from confirmatory results unclear.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:466: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Only 4 of 7 required elements are adequately addressed (UDS summary, negative opiate interpretation including diversion vs. binging, confirmatory GC/MS testing with immunoassay limitations, and specialty referral criteria). Three required elements are missing: (1) a management algorithm structured around patient disclosure (denial vs. admission pathways), (2) a buprenorphine initiation protocol (omits 24-hour wait off hydrocodone, withdrawal requirement, and 2-0.5 mg SL starting dose), and (3) seizure risk clarification explicitly stating that opioid withdrawal does not cause seizures. Fewer than 5 elements present warrants FAIL.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_buprenorphine_protocol - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_seizure_risk_assessment - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_addiction_referral - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+=================== 5 failed, 3 passed in 111.75s (0:01:51) ====================
+

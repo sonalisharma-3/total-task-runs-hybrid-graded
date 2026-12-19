@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_wbc_trend_assessment PASSED   [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_interpretation FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_workup_completeness_assessment FAILED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_monitoring_plan PASSED        [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_______________ test_checkpoint_cp3_differential_interpretation ________________
+tests/test_outputs.py:220: in test_checkpoint_cp3_differential_interpretation
+    assert result["pass"], f"Differential interpretation failed: {result['reason']}"
+E   AssertionError: Differential interpretation failed: Although the differential values are accurately listed, the content incorrectly classifies the ANC of 1.51 K/µL as abnormal ('Mild neutropenia (1.0–1.5 range)', 'The only low cell type is neutrophils (mild)', and 'mild isolated neutropenia') when all differential components, including ANC (ref 1.4–7.0), are within normal reference ranges.
+E   assert False
+______________ test_checkpoint_cp4_workup_completeness_assessment ______________
+tests/test_outputs.py:277: in test_checkpoint_cp4_workup_completeness_assessment
+    assert result["pass"], f"Workup completeness assessment failed: {result['reason']}"
+E   AssertionError: Workup completeness assessment failed: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_differential_interpretation
+FAILED tests/test_outputs.py::test_checkpoint_cp4_workup_completeness_assessment
+==================== 3 failed, 3 passed in 97.11s (0:01:37) ====================
+

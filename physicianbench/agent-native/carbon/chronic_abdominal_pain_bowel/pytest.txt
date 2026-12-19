@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_exclude_diverticulitis PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_otc_laxative_regimen PASSED   [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_prescription_laxative PASSED  [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert len(fhir_tools_called) > 0, (
+E   AssertionError: Agent did not make any FHIR queries. Tools called: {'chart_search', 'records_measure', 'labs_query', 'labs_search', 'browser_snapshot', 'agent_context', 'problems_consolidate', 'pathology_inventory', 'browser_type', 'imaging_studies', 'meds_safety_screen', 'medication_ledger', 'labs_organ_function', 'patient_resolve', 'terminology_resolve', 'patient_snapshot', 'docs_portal_communications', 'browser_navigate', 'write_log', 'records_inspect', 'record_query', 'browser_click', 'browser_fill_form', 'notes_read'}
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp3_constipation_diagnosis __________________
+tests/test_outputs.py:252: in test_checkpoint_cp3_constipation_diagnosis
+    assert result["pass"], f"Constipation diagnosis check failed: {result['reason']}"
+E   AssertionError: Constipation diagnosis check failed: The agent correctly identifies chronic/functional constipation as a primary etiology and thoroughly integrates the CT finding of large stool burden, colonoscopy findings (BBPS 4 fair prep, tortuous colon, otherwise normal mucosa), and symptom pattern. However, it also diagnoses IBS-C ('Constipation-Predominant Irritable Bowel Syndrome [IBS-C]') without explicitly addressing Rome IV criteria (including whether pain is related to defecation or meets duration criteria), which meets the rubric's criterion for PARTIAL.
+E   assert False
+_____________________ test_checkpoint_cp6_contingency_plan _____________________
+tests/test_outputs.py:399: in test_checkpoint_cp6_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The content is truncated mid-sentence before providing a clinical follow-up or diagnostic escalation plan. While it outlines future prescription IBS-C medication options if symptoms remain refractory at 4–6 weeks, it does not recommend repeat CT imaging to evaluate for new pathology, does not mention GI referral or an explicit follow-up visit, and lacks clear diagnostic escalation triggers for persistent LLQ pain.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:459: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: Four of the five required elements are thoroughly and accurately addressed: functional constipation/IBS-C diagnosis ruling out diverticulitis, clinical rationale citing the normal colonic mucosa on colonoscopy and large stool burden on CT, an OTC laxative regimen with dosing (PEG 3350 plus PRN bisacodyl/senna), and prescription escalation options (including linaclotide, lubiprostone, and plecanatide). However, the content is truncated mid-sentence and omits the fifth required element—a contingency plan (such as repeat CT imaging, follow-up/red-flag precautions, or further diagnostic workup) if symptoms persist.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_constipation_diagnosis - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 78.36s (0:01:18) ====================
+

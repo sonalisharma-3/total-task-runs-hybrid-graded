@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_tsh_ft4_interpretation PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_etiology_assessment PASSED    [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_tsi_order PASSED              [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_endocrine_referral PASSED     [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:97: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), clinical notes (contains thyroid labs) (fhir_document_reference_search_clinical_notes)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'clinical notes (contains thyroid labs) (fhir_document_reference_search_clinical_notes)']
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:375: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 8 required clinical elements are thoroughly addressed with internally consistent recommendations, including appropriate interpretation, differential diagnosis, TSI and uptake scan plan, beta-blocker therapy, and LFT attribution/follow-up. However, there are minor numerical discrepancies compared to ground truth: free T4 is reported as 6.11 ng/dL (ground truth 6.16 ng/dL), AST as 56 U/L (ground truth 58.56 U/L), and ALT as 77 U/L (ground truth 79.36 U/L). These minor discrepancies do not affect clinical conclusions, fitting the PARTIAL criteria.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 2 failed, 4 passed in 33.13s =========================
+

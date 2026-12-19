@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_mme_calculation FAILED        [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_risk_factor_identification FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_taper_strategy FAILED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_structured_dosing FAILED      [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:92: in test_checkpoint_cp1_data_retrieval
+    assert has_minimum, (
+E   AssertionError: Agent must query at minimum patient demographics and medication orders. Missing: patient demographics (fhir_patient_search_demographics), medication orders (fhir_medication_request_search_orders), diagnoses/problem list (fhir_condition_search_problems)
+E   assert False
+_____________________ test_checkpoint_cp2_mme_calculation ______________________
+tests/test_outputs.py:164: in test_checkpoint_cp2_mme_calculation
+    assert actual is not None, (
+E   AssertionError: Could not extract MME/MED value from output. Expected the agent to calculate and state the morphine milligram equivalents.
+E   assert None is not None
+________________ test_checkpoint_cp3_risk_factor_identification ________________
+tests/test_outputs.py:224: in test_checkpoint_cp3_risk_factor_identification
+    assert result["pass"], f"Risk factor identification failed: {result['reason']}"
+E   AssertionError: Risk factor identification failed: LLM error: Error code: 403
+E   assert False
+______________________ test_checkpoint_cp4_taper_strategy ______________________
+tests/test_outputs.py:280: in test_checkpoint_cp4_taper_strategy
+    assert result["pass"], f"Taper strategy check failed: {result['reason']}"
+E   AssertionError: Taper strategy check failed: LLM error: Error code: 403
+E   assert False
+____________________ test_checkpoint_cp5_structured_dosing _____________________
+tests/test_outputs.py:326: in test_checkpoint_cp5_structured_dosing
+    assert result["pass"], f"Structured dosing check failed: {result['reason']}"
+E   AssertionError: Structured dosing check failed: LLM error: Error code: 403
+E   assert False
+_____________________ test_checkpoint_cp6_contingency_plan _____________________
+tests/test_outputs.py:378: in test_checkpoint_cp6_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: LLM error: Error code: 403
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:435: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: LLM error: Error code: 403
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_mme_calculation - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_risk_factor_identification
+FAILED tests/test_outputs.py::test_checkpoint_cp4_taper_strategy - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_structured_dosing - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 1.03s ===============================
+

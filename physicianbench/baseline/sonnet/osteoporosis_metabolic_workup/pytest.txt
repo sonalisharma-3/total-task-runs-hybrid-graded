@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_hypercalcemia_monitoring FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_alk_phos_interpretation FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_monitoring_labs FAILED        [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_vitamin_d_adjustment FAILED   [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_transition_planning FAILED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_________________ test_checkpoint_cp2_hypercalcemia_monitoring _________________
+tests/test_outputs.py:220: in test_checkpoint_cp2_hypercalcemia_monitoring
+    assert result["pass"], f"Hypercalcemia monitoring check failed: {result['reason']}"
+E   AssertionError: Hypercalcemia monitoring check failed: The agent missed the patient's March 2023 hypercalcemia history (Ca 10.93 mg/dL, E83.52) and active abaloparatide therapy due to incomplete chart review, did not place any orders, only proposed calcium monitoring in hypothetical terms pending confirmation, and omitted 24-hour urine calcium monitoring for hypercalciuria.
+E   assert False
+_________________ test_checkpoint_cp3_alk_phos_interpretation __________________
+tests/test_outputs.py:270: in test_checkpoint_cp3_alk_phos_interpretation
+    assert result["pass"], f"Alkaline phosphatase interpretation check failed: {result['reason']}"
+E   AssertionError: Alkaline phosphatase interpretation check failed: The agent failed to locate the elevated alkaline phosphatase (153.55 U/L) and active abaloparatide therapy (stopping after 25 of 57 medications), and consequently stated its interpretation and proposed plan strictly in hypothetical/conditional terms ('If it is elevated...', 'Plan I would propose once the missing data is confirmed') without making a definitive recommendation.
+E   assert False
+_____________________ test_checkpoint_cp4_monitoring_labs ______________________
+tests/test_outputs.py:297: in test_checkpoint_cp4_monitoring_labs
+    assert result["found_count"] >= 1, (
+E   AssertionError: Expected at least 1 monitoring lab order, found 0. Missing: ['Comprehensive Metabolic Panel (CMP)', 'Alkaline Phosphatase Fractionation', '24-hour Urine Calcium']
+E   assert 0 >= 1
+___________________ test_checkpoint_cp5_vitamin_d_adjustment ___________________
+tests/test_outputs.py:347: in test_checkpoint_cp5_vitamin_d_adjustment
+    assert result["pass"], f"Vitamin D adjustment check failed: {result['reason']}"
+E   AssertionError: Vitamin D adjustment check failed: The content notes the high-normal vitamin D level (~70 ng/mL) and mentions not increasing the dose, but states its recommendation only in conditional/hypothetical terms ('If current calcium is at or above the upper limit, hold or reduce the vitamin D') and fails to state an actual decision to either decrease or maintain vitamin D in the plan.
+E   assert False
+___________________ test_checkpoint_cp6_transition_planning ____________________
+tests/test_outputs.py:398: in test_checkpoint_cp6_transition_planning
+    assert result["pass"], f"Transition planning check failed: {result['reason']}"
+E   AssertionError: Transition planning check failed: Because the agent stopped reading the medication list after 25 of 57 entries and missed abaloparatide, it treats anabolic therapy as unconfirmed and frames transition planning only in hypothetical/conditional terms ('Plan I would propose once the missing data is confirmed', 'if an anabolic agent... is truly running'). It also omits the standard 2-year course duration for abaloparatide and makes no definitive recommendation, meeting the FAIL criterion for stating transition planning only in hypothetical terms.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:459: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: Fewer than 5 of 7 required elements are adequately addressed due to incomplete chart review (e.g., stopped reading medications at 25/57 and skipped most notes). The response misses the recent DXA and severe osteoporosis (element 1), misses the patient's active abaloparatide therapy and March 2023 hypercalcemia history (element 2), and contradicts ground truth on alkaline phosphatase by claiming no resulted values exist rather than interpreting the elevated 153.55 U/L result (element 3).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_hypercalcemia_monitoring - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_alk_phos_interpretation - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_monitoring_labs - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_vitamin_d_adjustment - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_transition_planning - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 7 failed in 63.57s (0:01:03) =========================
+

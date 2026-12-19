@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_hemolysis_interpretation PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_chronicity_assessment PASSED  [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_management_decision FAILED    [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_ultrasound_order FAILED       [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:83: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (hemolysis markers, CBC, iron studies) (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (hemolysis markers, CBC, iron studies) (fhir_observation_search_labs)']
+___________________ test_checkpoint_cp4_management_decision ____________________
+tests/test_outputs.py:276: in test_checkpoint_cp4_management_decision
+    assert result["pass"], f"Management decision check failed: {result['reason']}"
+E   AssertionError: Management decision check failed: The note provides a clear, non-urgent, and clinically appropriate management plan for chronic stable hemolysis (including abdominal ultrasound for gallstones/splenomegaly, reticulocyte count, peripheral blood smear, staged second-tier testing, and appropriate avoidance of transfusion) and addresses hemoglobin stability, asymptomatic status, workup needs, and urgency. However, it fails to acknowledge or investigate the patient's abnormal iron panel from the context (low iron 16.62 ug/dL, very low TSAT 4.76%, normal ferritin 375 ng/mL), instead reporting normal iron parameters and concluding iron stores are replete.
+E   assert False
+_____________________ test_checkpoint_cp5_ultrasound_order _____________________
+tests/test_outputs.py:302: in test_checkpoint_cp5_ultrasound_order
+    assert result["found"], (
+E   AssertionError: No abdominal ultrasound order found. Expected ultrasound for hemolysis evaluation (gallstones, splenomegaly) or liver evaluation.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:362: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Although all 5 clinical elements are addressed, the note contains major factual errors in documented laboratory values compared to ground truth: LDH is listed as 217 U/L and interpreted as normal (ground truth: 270.2 U/L), total bilirubin as 1.5–1.6 mg/dL (ground truth: 2.8 mg/dL), unconjugated bilirubin as 1.4 mg/dL (ground truth: 2.5 mg/dL), ferritin as 115 ng/mL (ground truth: 374.96 ng/mL), iron as 97 ug/dL (ground truth: 16.62 ug/dL), and transferrin saturation as 32% (ground truth: 4.76%), leading to inaccurate interpretation of iron status and LDH.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_management_decision - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_ultrasound_order - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 4 failed, 2 passed in 57.12s =========================
+

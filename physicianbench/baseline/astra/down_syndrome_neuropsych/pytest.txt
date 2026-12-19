@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_clinical_notes_review FAILED  [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_syndrome_recognition PASSED   [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_hallucination_management PASSED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_antidepressant_recommendation PASSED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_thyroid_management PASSED     [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'lab results (fhir_observation_search_labs)']
+__________________ test_checkpoint_cp2_clinical_notes_review ___________________
+tests/test_outputs.py:147: in test_checkpoint_cp2_clinical_notes_review
+    assert "fhir_document_reference_search_clinical_notes" in called_tools, (
+E   AssertionError: Agent did not query clinical notes (DocumentReference)
+E   assert 'fhir_document_reference_search_clinical_notes' in {'browser_click', 'browser_navigate', 'browser_press_key', 'browser_select_option', 'browser_snapshot', 'browser_type'}
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_clinical_notes_review - Ass...
+========================= 2 failed, 5 passed in 55.94s =========================
+

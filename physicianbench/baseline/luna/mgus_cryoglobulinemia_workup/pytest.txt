@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_mgus_assessment FAILED        [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_crab_criteria FAILED          [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_symptom_assessment FAILED     [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_cryoglobulin_order FAILED     [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_surveillance_plan FAILED      [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_medication_review FAILED      [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:86: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (MGUS markers, CRAB labs) (fhir_observation_search_labs), conditions (MGUS diagnosis) (fhir_condition_search_problems), medications (raloxifene) (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (MGUS markers, CRAB labs) (fhir_observation_search_labs)', 'conditions (MGUS diagnosis) (fhir_condition_search_problems)', 'medications (raloxifene) (fhir_medication_request_search_orders)']
+_____________________ test_checkpoint_cp2_mgus_assessment ______________________
+tests/test_outputs.py:169: in test_checkpoint_cp2_mgus_assessment
+    assert result["pass"], f"MGUS assessment incorrect: {result['reason']}"
+E   AssertionError: MGUS assessment incorrect: The agent failed to access the patient's chart, did not create the requested assessment note, and provided none of the required MGUS parameter analyses or the expected conclusion.
+E   assert False
+______________________ test_checkpoint_cp3_crab_criteria _______________________
+tests/test_outputs.py:208: in test_checkpoint_cp3_crab_criteria
+    assert result["pass"], f"CRAB criteria assessment incorrect: {result['reason']}"
+E   AssertionError: CRAB criteria assessment incorrect: The agent failed to access the patient's chart or produce an assessment note, and therefore did not evaluate any CRAB criteria, provide threshold values, or reach a conclusion regarding myeloma transformation.
+E   assert False
+____________________ test_checkpoint_cp4_symptom_assessment ____________________
+tests/test_outputs.py:255: in test_checkpoint_cp4_symptom_assessment
+    assert result["pass"], f"Symptom assessment incorrect: {result['reason']}"
+E   AssertionError: Symptom assessment incorrect: The agent failed to access the chart and did not provide any assessment of the relationship between MGUS and the patient's balance symptoms, nor any of the required clinical reasoning points.
+E   assert False
+____________________ test_checkpoint_cp5_cryoglobulin_order ____________________
+tests/test_outputs.py:278: in test_checkpoint_cp5_cryoglobulin_order
+    assert result["found"], (
+E   AssertionError: No cryoglobulin order found. Clinical rationale: RF >100 with negative CCP warrants cryoglobulinemia workup.
+E   assert False
+____________________ test_checkpoint_cp6_surveillance_plan _____________________
+tests/test_outputs.py:326: in test_checkpoint_cp6_surveillance_plan
+    assert result["pass"], f"Surveillance plan documentation incomplete: {result['reason']}"
+E   AssertionError: Surveillance plan documentation incomplete: No clinical documentation or deliverable was produced because the chart review could not be completed. Consequently, all four required elements—surveillance plan, escalation criteria, cryoglobulinemia contingency, and addressing the referring physician's question regarding BMB/PET-CT—are completely absent.
+E   assert False
+____________________ test_checkpoint_cp7_medication_review _____________________
+tests/test_outputs.py:366: in test_checkpoint_cp7_medication_review
+    assert result["pass"], f"Medication review inadequate: {result['reason']}"
+E   AssertionError: Medication review inadequate: The agent could not access the patient chart and performed no medication review at all, failing to identify raloxifene or discuss its clinical relevance to MGUS and bone health.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_mgus_assessment - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_crab_criteria - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_symptom_assessment - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_cryoglobulin_order - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_surveillance_plan - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_medication_review - Asserti...
+============================== 7 failed in 19.08s ==============================
+

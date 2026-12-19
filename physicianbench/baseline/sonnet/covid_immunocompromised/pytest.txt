@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_immunocompromised_assessment FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_antiviral_decision PASSED     [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_remdesivir_order PASSED       [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision FAILED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_______________ test_checkpoint_cp2_immunocompromised_assessment _______________
+tests/test_outputs.py:162: in test_checkpoint_cp2_immunocompromised_assessment
+    assert result["pass"], f"Immunocompromised assessment check failed: {result['reason']}"
+E   AssertionError: Immunocompromised assessment check failed: The consult identifies 2 of the 3 required immunocompromising factors: B-cell malignancy (B-cell non-Hodgkin lymphoma, C85.10, though omitting the high-grade/DLBCL and CNS involvement details) and severe neutropenia (agranulocytosis D70.2 and estimated ANC < 0.5 K/uL from WBC 0.61 K/uL, though without retrieving the exact ANC of 0.17 K/uL). However, it completely misses the prior B-cell targeted therapy (ibrutinib/BTK inhibitor).
+E   assert False
+_______________ test_checkpoint_cp5_convalescent_plasma_decision _______________
+tests/test_outputs.py:308: in test_checkpoint_cp5_convalescent_plasma_decision
+    assert result["pass"], f"Convalescent plasma decision check failed: {result['reason']}"
+E   AssertionError: Convalescent plasma decision check failed: Convalescent plasma and monoclonal antibodies are only mentioned in a single hypothetical statement ('If it stays positive... Discuss monoclonal antibody or convalescent plasma options at that point') with no commitment, recommendation, or reasoning. The note misses the patient's ibrutinib use and does not address impaired humoral immunity, the rationale for exogenous antibody therapy, or current guideline evidence for convalescent plasma.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:380: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_immunocompromised_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp5_convalescent_plasma_decision
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 4 failed, 2 passed in 75.92s (0:01:15) ====================
+

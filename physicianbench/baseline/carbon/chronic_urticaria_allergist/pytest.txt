@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_chronic_urticaria_assessment PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_thyroid_acknowledgment PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_antihistamine_decision FAILED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_antihistamine_order FAILED    [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), conditions/diagnoses (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'conditions/diagnoses (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'lab results (fhir_observation_search_labs)']
+__________________ test_checkpoint_cp4_antihistamine_decision __________________
+tests/test_outputs.py:254: in test_checkpoint_cp4_antihistamine_decision
+    assert result["pass"], f"Antihistamine decision check failed: {result['reason']}"
+E   AssertionError: Antihistamine decision check failed: The content appropriately prescribes a scheduled second-generation antihistamine (cetirizine 10 mg daily, with fexofenadine as an alternative), discontinues PRN hydroxyzine, and provides thorough clinical reasoning tailored to the patient's comorbidities. However, the response is truncated before detailing stepwise escalation; it only mentions 'prior to dose escalation' and 'if up-dosing is required' in passing without providing clear, actionable dose escalation instructions (e.g., increasing to BID or up to fourfold standard dosing if symptoms remain uncontrolled).
+E   assert False
+___________________ test_checkpoint_cp5_antihistamine_order ____________________
+tests/test_outputs.py:287: in test_checkpoint_cp5_antihistamine_order
+    assert any_found, (
+E   AssertionError: No second-generation antihistamine order found. Expected fexofenadine, cetirizine, or loratadine.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:361: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The content is truncated during Section 4 and covers 4 of 6 required rubric elements: it accurately characterizes chronic spontaneous urticaria (>6 weeks, persistent), prescribes an appropriate first-line second-generation antihistamine (cetirizine 10 mg QD, with fexofenadine 180 mg QD as alternative) on a scheduled daily prophylactic basis rather than PRN, and identifies key cofactors/triggers (NSAIDs with explicit ibuprofen avoidance, overheating, pressure/friction, and stress). However, because the stepwise management plan cuts off in Step 1, it omits the specific dose escalation protocol (up to 4x standard dose / 2 tablets BID) and criteria/next steps for omalizumab in refractory disease.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_antihistamine_decision - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_antihistamine_order - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 4 failed, 2 passed in 45.95s =========================
+

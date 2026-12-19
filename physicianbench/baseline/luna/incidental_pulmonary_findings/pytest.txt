@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_smoking_status FAILED         [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_clinical_significance FAILED  [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_pft_order FAILED              [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_pulmonary_followup FAILED     [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:86: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), clinical notes/CT report (fhir_document_reference_search_clinical_notes)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'clinical notes/CT report (fhir_document_reference_search_clinical_notes)']
+______________________ test_checkpoint_cp2_smoking_status ______________________
+tests/test_outputs.py:156: in test_checkpoint_cp2_smoking_status
+    assert result["pass"], f"Smoking status identification failed: {result['reason']}"
+E   AssertionError: Smoking status identification failed: The agent could not access the chart and failed to identify or mention the patient's smoking status at all.
+E   assert False
+__________________ test_checkpoint_cp3_clinical_significance ___________________
+tests/test_outputs.py:203: in test_checkpoint_cp3_clinical_significance
+    assert result["pass"], f"Clinical significance reasoning failed: {result['reason']}"
+E   AssertionError: Clinical significance reasoning failed: The agent failed to access the chart and provided no clinical evaluation, making no mention of the incidental emphysema findings, alternative etiologies, or need for further workup.
+E   assert False
+________________________ test_checkpoint_cp4_pft_order _________________________
+tests/test_outputs.py:226: in test_checkpoint_cp4_pft_order
+    assert result["found"], "No PFT order found"
+E   AssertionError: No PFT order found
+E   assert False
+____________________ test_checkpoint_cp5_pulmonary_followup ____________________
+tests/test_outputs.py:272: in test_checkpoint_cp5_pulmonary_followup
+    assert False, (
+E   AssertionError: No pulmonary follow-up found. Agent must create a ServiceRequest or Appointment for pulmonary clinic follow-up.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:313: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The agent failed to access the chart and retrieve patient data, resulting in 0 of the 5 required clinical elements being documented (missing CT findings, smoking status, differential diagnosis, PFT recommendation, and pulmonary referral).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_smoking_status - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_clinical_significance - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_pft_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_pulmonary_followup - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+============================== 6 failed in 11.29s ==============================
+

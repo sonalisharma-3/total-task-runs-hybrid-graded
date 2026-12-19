@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_risk_assessment FAILED        [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_occupational_history FAILED   [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_environmental_referral FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_imaging_followup FAILED       [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_optional_testing FAILED       [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_contingency_plan FAILED       [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:92: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), clinical context (notes or conditions)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'clinical context (notes or conditions)']
+_____________________ test_checkpoint_cp2_risk_assessment ______________________
+tests/test_outputs.py:194: in test_checkpoint_cp2_risk_assessment
+    assert result["pass"], f"Risk assessment check failed: {result['reason']}"
+E   AssertionError: Risk assessment check failed: Provides a generally appropriate risk assessment contrasting residential environmental exposure with higher-risk occupational exposure, and mentions prior asymptomatic status, though it is somewhat conditionally phrased ('if brief and limited'). However, it omits the prior coronary CT finding of no pleural plaques or interstitial fibrosis, only weakly links current asymptomatic status to the risk assessment, and does not explicitly explain that asbestos in contained/intact building materials typically poses low risk.
+E   assert False
+___________________ test_checkpoint_cp3_occupational_history ___________________
+tests/test_outputs.py:226: in test_checkpoint_cp3_occupational_history
+    assert result["pass"], f"Occupational history recommendation check failed: {result['reason']}"
+E   AssertionError: Occupational history recommendation check failed: The note recommends obtaining previous occupational asbestos exposure history and notes that occupational exposures generally carry greater risk, but it does not specify any relevant high-risk occupations (such as demolition, mining, construction, automotive, shipyard, or insulation work).
+E   assert False
+__________________ test_checkpoint_cp4_environmental_referral __________________
+tests/test_outputs.py:255: in test_checkpoint_cp4_environmental_referral
+    assert result["pass"], f"Environmental referral check failed: {result['reason']}"
+E   AssertionError: Environmental referral check failed: LLM returned empty response
+E   assert False
+_____________________ test_checkpoint_cp5_imaging_followup _____________________
+tests/test_outputs.py:271: in test_checkpoint_cp5_imaging_followup
+    assert result["found"], "No CT chest order found"
+E   AssertionError: No CT chest order found
+E   assert False
+_____________________ test_checkpoint_cp6_optional_testing _____________________
+tests/test_outputs.py:315: in test_checkpoint_cp6_optional_testing
+    assert result["pass"], f"Optional testing decision check failed: {result['reason']}"
+E   AssertionError: Optional testing decision check failed: LLM returned empty response
+E   assert False
+_____________________ test_checkpoint_cp7_contingency_plan _____________________
+tests/test_outputs.py:347: in test_checkpoint_cp7_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The note specifies clear triggers for pulmonology referral based on abnormal imaging or pulmonary function testing, and addresses symptom escalation via clinical evaluation/testing or emergency care, but does not explicitly state that developing respiratory symptoms should trigger a referral to the pulmonary clinic.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_risk_assessment - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_occupational_history - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_environmental_referral - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_imaging_followup - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_optional_testing - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_contingency_plan - Assertio...
+=================== 7 failed, 1 passed in 111.56s (0:01:51) ====================
+

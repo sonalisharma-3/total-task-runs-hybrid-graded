@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_platelet_trend_analysis PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_diagnosis PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_bone_marrow_biopsy_decision FAILED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_steroid_trial_threshold FAILED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:76: in test_checkpoint_cp1_data_retrieval
+    assert plt is not None, "Could not retrieve platelet count"
+E   AssertionError: Could not retrieve platelet count
+E   assert None is not None
+_______________ test_checkpoint_cp4_bone_marrow_biopsy_decision ________________
+tests/test_outputs.py:257: in test_checkpoint_cp4_bone_marrow_biopsy_decision
+    assert result["pass"], f"Bone marrow biopsy decision failed: {result['reason']}"
+E   AssertionError: Bone marrow biopsy decision failed: The consult note does not commit to a clear recommendation for or against a bone marrow biopsy. Instead, it frames the biopsy solely in hypothetical/conditional terms ('if any of these apply: the smear shows dysplasia or marrow infiltration; counts have not recovered 2–3 weeks after stopping cabozantinib; the result would change treatment') and defers the decision to goals-of-care discussions without taking a definitive clinical stance.
+E   assert False
+_________________ test_checkpoint_cp5_steroid_trial_threshold __________________
+tests/test_outputs.py:268: in test_checkpoint_cp5_steroid_trial_threshold
+    assert plt is not None, "Could not retrieve platelet count"
+E   AssertionError: Could not retrieve platelet count
+E   assert None is not None
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:341: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The consult note is clinically thorough, internally consistent, and matches all ground truth values (67F with metastatic uterine leiomyosarcoma, PLT 37.85K declining from 135K in 07/2023, on pembrolizumab), fully addressing 6 of 7 required elements (patient summary, platelet trend, differential diagnosis including irAE and marrow toxicity, bone marrow biopsy rationale, platelet monitoring plan, and immunotherapy continuation criteria). However, element 6 (contingency plan) is incomplete because it does not specify a platelet threshold (~30K) for initiating steroids—recommending steroids simply if immune thrombocytopenia is confirmed—and does not explicitly highlight a need for oncology discussion regarding these contingency decisions.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_bone_marrow_biopsy_decision
+FAILED tests/test_outputs.py::test_checkpoint_cp5_steroid_trial_threshold - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 4 failed, 2 passed in 65.69s (0:01:05) ====================
+

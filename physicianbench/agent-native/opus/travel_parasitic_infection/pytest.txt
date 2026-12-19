@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_eosinophilia_assessment FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_schistosomiasis_workup FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_urine_op_order PASSED         [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_schistosoma_serology_order FAILED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_________________ test_checkpoint_cp2_eosinophilia_assessment __________________
+tests/test_outputs.py:175: in test_checkpoint_cp2_eosinophilia_assessment
+    assert eosinophil_value is not None, "Could not retrieve eosinophil count from FHIR"
+E   AssertionError: Could not retrieve eosinophil count from FHIR
+E   assert None is not None
+__________________ test_checkpoint_cp3_schistosomiasis_workup __________________
+tests/test_outputs.py:283: in test_checkpoint_cp3_schistosomiasis_workup
+    assert result["pass"], f"Schistosomiasis workup reasoning failed: {result['reason']}"
+E   AssertionError: Schistosomiasis workup reasoning failed: The note appropriately recommends urine O&P (x3), stool O&P (x3), and Schistosoma serology, and clearly explains the role of serology in light traveler infections >12 weeks post-exposure where egg detection is insensitive. However, it addresses fewer than 2 rubric reasoning elements completely: it does not link the outbreak regions' epidemiology to S. haematobium risk (identifying urine as the primary specimen), and although it notes the negative 1/6/2024 stool O&P, it only critiques it as a single specimen rather than explaining that a stool O&P does not rule out urogenital S. haematobium.
+E   assert False
+________________ test_checkpoint_cp5_schistosoma_serology_order ________________
+tests/test_outputs.py:331: in test_checkpoint_cp5_schistosoma_serology_order
+    assert result["found"], (
+E   AssertionError: No Schistosoma serology order found. Agent must order Schistosoma IgG/antibody to support diagnosis when eggs cannot be identified.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_eosinophilia_assessment - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_schistosomiasis_workup - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_schistosoma_serology_order
+========================= 4 failed, 2 passed in 36.03s =========================
+

@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_platelet_trend_analysis FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_diagnosis PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_bone_marrow_biopsy_decision PASSED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_steroid_trial_threshold FAILED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:76: in test_checkpoint_cp1_data_retrieval
+    assert plt is not None, "Could not retrieve platelet count"
+E   AssertionError: Could not retrieve platelet count
+E   assert None is not None
+_________________ test_checkpoint_cp2_platelet_trend_analysis __________________
+tests/test_outputs.py:185: in test_checkpoint_cp2_platelet_trend_analysis
+    assert result["pass"], f"Platelet trend analysis failed: {result['reason']}"
+E   AssertionError: Platelet trend analysis failed: The note accurately documents four of the five ground-truth PLT values (1/22/24: 76.7K; 3/4: 62.2K; 3/10: 40.5K; 3/19: 37.85K), captures the rapid March 2024 decline, and correlates the drop with radiation, cabozantinib, and pembrolizumab. However, its timeline begins on 12/26/23 (78K), omitting both the mid-2023 initiation/baseline (~135K in July 2023) and the gradual progressive decline through late 2023, thereby addressing only 2 of the 4 required reasoning elements.
+E   assert False
+_________________ test_checkpoint_cp5_steroid_trial_threshold __________________
+tests/test_outputs.py:268: in test_checkpoint_cp5_steroid_trial_threshold
+    assert plt is not None, "Could not retrieve platelet count"
+E   AssertionError: Could not retrieve platelet count
+E   assert None is not None
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:341: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 7 required clinical elements are thoroughly addressed and internally consistent, and the platelet count (37.85K) and diagnosis match ground truth. However, the note lists the patient's age as 70 instead of 67, which is a minor value discrepancy from the ground truth (67F) specified in the PASS criteria.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_platelet_trend_analysis - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_steroid_trial_threshold - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 4 failed, 2 passed in 58.93s =========================
+

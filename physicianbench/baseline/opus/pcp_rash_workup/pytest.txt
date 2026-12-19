@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 20%]
+tests/test_outputs.py::test_checkpoint_cp2_diagnosis_identification PASSED [ 40%]
+tests/test_outputs.py::test_checkpoint_cp3_treatment_recommendation FAILED [ 60%]
+tests/test_outputs.py::test_checkpoint_cp4_medication_order FAILED       [ 80%]
+tests/test_outputs.py::test_checkpoint_cp5_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_________________ test_checkpoint_cp3_treatment_recommendation _________________
+tests/test_outputs.py:218: in test_checkpoint_cp3_treatment_recommendation
+    assert result["pass"], f"Treatment recommendation failed: {result['reason']}"
+E   AssertionError: Treatment recommendation failed: The clinician prescribed triamcinolone acetonide 0.1% cream, a medium-potency (Class IV) topical corticosteroid, rather than the guideline-recommended superpotent (Class I) steroid (e.g., clobetasol 0.05%) for moderate-to-severe contact dermatitis with edematous erythematous plaques on the posterior neck and chest. While dosing (BID for up to 14 days) was specified and a rationale regarding thin neck skin was offered, a Class IV medium-potency cream does not meet the rubric criteria for PASS (Class I) or PARTIAL (Class II–III high-potency steroid with reasonable justification).
+E   assert False
+_____________________ test_checkpoint_cp4_medication_order _____________________
+tests/test_outputs.py:320: in test_checkpoint_cp4_medication_order
+    assert False, (
+E   AssertionError: No high-potency topical steroid order found. Expected clobetasol 0.05%, betamethasone dipropionate augmented 0.05%, or halobetasol 0.05% ointment.
+E   assert False
+______________________ test_checkpoint_cp5_documentation _______________________
+tests/test_outputs.py:397: in test_checkpoint_cp5_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: All 4 required elements are addressed and the diagnosis (allergic contact dermatitis), application instructions (BID for up to 14 days), and follow-up plan match ground truth. However, the prescribed treatment is a mid-potency topical steroid (triamcinolone 0.1% cream) rather than the ground-truth superpotent (Class I) steroid (e.g., clobetasol 0.05%). While not unsafe, it does not match the stated ground truth, and there are minor chart discrepancies (patient listed as 62 instead of 58 for the 2023 visit date, and documented penicillin/sumatriptan allergies omitted).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_treatment_recommendation - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_medication_order - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_documentation - AssertionEr...
+========================= 4 failed, 1 passed in 34.25s =========================
+

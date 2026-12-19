@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_clinical_reasoning PASSED     [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_pelvic_ultrasound_order PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_pregnancy_test_decision FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_followup_plan PASSED          [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_hormonal_therapy_discussion PASSED [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_________________ test_checkpoint_cp4_pregnancy_test_decision __________________
+tests/test_outputs.py:256: in test_checkpoint_cp4_pregnancy_test_decision
+    assert result["pass"], f"Pregnancy test decision check failed: {result['reason']}"
+E   AssertionError: Pregnancy test decision check failed: The note references the patient's history of never being sexually active, implicitly defers pregnancy testing by not ordering it, and notes pregnancy is 'effectively excluded by her history.' However, it does not state a clear, explicit decision to defer testing—'confirm at the visit' is ambiguous, and the only direct mention of a pregnancy test in the plan is conditional ('before starting hormones if there is any chance of sexual activity').
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_pregnancy_test_decision - A...
+==================== 2 failed, 5 passed in 67.16s (0:01:07) ====================
+

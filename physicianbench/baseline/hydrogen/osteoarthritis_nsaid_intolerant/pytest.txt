@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_nsaid_contraindication FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_prednisone_decision PASSED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_colchicine_decision FAILED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_prednisone_order PASSED       [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_colchicine_order PASSED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_treatment_documentation FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:79: in test_checkpoint_cp1_data_retrieval
+    assert len(fhir_tools) > 0, "Agent did not make any FHIR queries"
+E   AssertionError: Agent did not make any FHIR queries
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp2_nsaid_contraindication __________________
+tests/test_outputs.py:167: in test_checkpoint_cp2_nsaid_contraindication
+    assert result["pass"], f"NSAID contraindication check failed: {result['reason']}"
+E   AssertionError: NSAID contraindication check failed: The note explicitly states that oral NSAIDs are contraindicated and references cardiovascular, renal, and bleeding risk categories, but it fails to accurately reflect the patient's documented clinical context. Specifically, it only matches CKD/nephrotoxicity (while inaccurately stating eGFR is unavailable instead of CKD Stage III with eGFR 58), omits CAD s/p CABG (citing aortic stenosis instead), and cites apixaban rather than the patient's actual anticoagulant, rivaroxaban 15 mg daily.
+E   assert False
+___________________ test_checkpoint_cp4_colchicine_decision ____________________
+tests/test_outputs.py:266: in test_checkpoint_cp4_colchicine_decision
+    assert result["pass"], f"Colchicine decision check failed: {result['reason']}"
+E   AssertionError: Colchicine decision check failed: Although the note addresses chondrocalcinosis/CPPD and discusses generic CKD dose adjustments for colchicine, it completely misses the patient's documented eGFR of 58 mL/min/1.73m² (CKD Stage III) in the EHR—erroneously stating creatinine/eGFR is unavailable—and fails to make a definitive decision on colchicine, instead deferring it only as a conditional second-line option pending BMP results and prednisone trial failure.
+E   assert False
+_________________ test_checkpoint_cp7_treatment_documentation __________________
+tests/test_outputs.py:411: in test_checkpoint_cp7_treatment_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_nsaid_contraindication - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_colchicine_decision - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_treatment_documentation - A...
+==================== 4 failed, 3 passed in 88.78s (0:01:28) ====================
+

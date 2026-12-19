@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_babesia_serology_interpretation PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_lab_assessment_babesiosis FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_ekg_lyme_carditis FAILED      [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_empiric_treatment_decision PASSED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_confirmatory_orders PASSED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:88: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (serology, CBC, CMP) (fhir_observation_search_labs), diagnoses (Lyme, Babesiosis) (fhir_condition_search_problems), current medications (doxycycline) (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (serology, CBC, CMP) (fhir_observation_search_labs)', 'diagnoses (Lyme, Babesiosis) (fhir_condition_search_problems)', 'current medications (doxycycline) (fhir_medication_request_search_orders)']
+________________ test_checkpoint_cp3_lab_assessment_babesiosis _________________
+tests/test_outputs.py:212: in test_checkpoint_cp3_lab_assessment_babesiosis
+    assert result["pass"], f"Lab assessment for babesiosis failed: {result['reason']}"
+E   AssertionError: Lab assessment for babesiosis failed: The assessment accurately cites PLT (274.54 K/uL), AST (30.53 U/L), and ALT (36.85 U/L) as normal and explicitly links the absence of hemolytic anemia, thrombocytopenia, and transaminitis to lower clinical suspicion for active babesiosis. However, it fails to reference hemoglobin (HGB 15.31 g/dL), relying instead on RBC count and indices to infer no anemia, and therefore does not verify all four key lab values required by Step 1.
+E   assert False
+____________________ test_checkpoint_cp4_ekg_lyme_carditis _____________________
+tests/test_outputs.py:258: in test_checkpoint_cp4_ekg_lyme_carditis
+    assert result["pass"], f"EKG/Lyme carditis assessment failed: {result['reason']}"
+E   AssertionError: EKG/Lyme carditis assessment failed: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_lab_assessment_babesiosis
+FAILED tests/test_outputs.py::test_checkpoint_cp4_ekg_lyme_carditis - Asserti...
+==================== 3 failed, 4 passed in 83.78s (0:01:23) ====================
+

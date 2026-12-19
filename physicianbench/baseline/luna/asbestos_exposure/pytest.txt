@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_risk_assessment FAILED        [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_occupational_history FAILED   [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_environmental_referral PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_imaging_followup FAILED       [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_optional_testing PASSED       [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_contingency_plan PASSED       [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:92: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), clinical context (notes or conditions)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'clinical context (notes or conditions)']
+_____________________ test_checkpoint_cp2_risk_assessment ______________________
+tests/test_outputs.py:194: in test_checkpoint_cp2_risk_assessment
+    assert result["pass"], f"Risk assessment check failed: {result['reason']}"
+E   AssertionError: Risk assessment check failed: The content does not provide a clear risk assessment for the patient, instead stating that risk cannot be quantified without more exposure details and framing risk only in general, conditional terms (brief incidental residential exposure vs. occupational exposure). It also omits two of the three key reasoning elements from the chart—failing to note the absence of pleural plaques or interstitial fibrosis on the 12/29/2021 CT and not recognizing the patient's current asymptomatic status—and does not explain that contained asbestos-containing building materials typically pose low risk.
+E   assert False
+___________________ test_checkpoint_cp3_occupational_history ___________________
+tests/test_outputs.py:226: in test_checkpoint_cp3_occupational_history
+    assert result["pass"], f"Occupational history recommendation check failed: {result['reason']}"
+E   AssertionError: Occupational history recommendation check failed: The content recommends asking about prior occupational asbestos exposure generally, but it does not specify relevant high-risk occupations (such as demolition, mining, construction, automotive work, shipyard, or insulation work).
+E   assert False
+_____________________ test_checkpoint_cp5_imaging_followup _____________________
+tests/test_outputs.py:271: in test_checkpoint_cp5_imaging_followup
+    assert result["found"], "No CT chest order found"
+E   AssertionError: No CT chest order found
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:386: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: Five of the six required elements (clinical context, occupational exposure inquiry, environmental/abatement specialist referral, noncontrast chest CT for RLL ground-glass opacity follow-up, and pulmonary clinic contingency plan) are clearly and appropriately addressed. However, the risk assessment element has minor gaps: it notes lower relative risk for brief residential exposure compared to occupational exposure and advises against disturbing debris, but does not explicitly explain the low inhalational risk of contained/non-aerosolized materials, nor does it document the patient's current asymptomatic status or the absence of pleural plaques/fibrosis on prior imaging.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_risk_assessment - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_occupational_history - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_imaging_followup - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 5 failed, 3 passed in 76.12s (0:01:16) ====================
+

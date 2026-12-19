@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_ana_interpretation FAILED     [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_diagnosis PASSED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_lupus_ctd_panel PASSED        [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_complement_apl PASSED         [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_hla_b27 PASSED                [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_hepatitis_b PASSED            [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+____________________ test_checkpoint_cp2_ana_interpretation ____________________
+tests/test_outputs.py:168: in test_checkpoint_cp2_ana_interpretation
+    assert result["pass"], f"ANA interpretation check failed: {result['reason']}"
+E   AssertionError: ANA interpretation check failed: The note acknowledges the positive ANA, includes early SLE/connective tissue disease on the differential, and appropriately orders anti-dsDNA, C3/C4, and an ENA panel. However, it fails to report the ANA titer (1:320) and homogeneous pattern (stating they are not in the chart), which also leads it to hedge on the clinical significance of the result rather than recognizing a high-titer homogeneous ANA as strongly warranting lupus workup.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:446: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The documentation covers 4-5 of the 6 required elements, including patient presentation, negative RF/anti-CCP, differential diagnosis with SLE/CTD, and required serologic workup (anti-dsDNA, C3/C4, HLA-B27). However, it omits the ANA titer (1:320) and homogeneous pattern (stating they were not in the chart) and does not mention that the synovial fluid culture was negative.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_ana_interpretation - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+========================= 3 failed, 5 passed in 37.58s =========================
+

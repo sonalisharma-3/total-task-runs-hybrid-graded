@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_headache_classification FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_autonomic_assessment PASSED   [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_red_flag_assessment FAILED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_imaging_decision FAILED       [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_preventive_medication FAILED  [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:98: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics)
+E   assert not ['patient demographics (fhir_patient_search_demographics)']
+_________________ test_checkpoint_cp2_headache_classification __________________
+tests/test_outputs.py:221: in test_checkpoint_cp2_headache_classification
+    assert result["pass"], f"Headache classification check failed: {result['reason']}"
+E   AssertionError: Headache classification check failed: The note commits to a valid classification (episodic migraine without aura / evolution from prior tension-type headache) and appropriately rules out TACs based on the documented absence of autonomic features. However, the diagnostic reasoning is not sufficiently grounded in the patient's actual EHR presentation: it inaccurately reports key patient-specific details—citing right frontotemporal rather than right retro-orbital pain, 2–3 episodes/week (8–12 days/month) instead of daily headaches, onset 4–6 weeks ago rather than March 2022, and generic activity aggravation (stairs/brisk walking) rather than running—while relying on unsubstantiated textbook migraine features (throbbing, nausea, photophobia, phonophobia). While evolution from prior TTH, ibuprofen responsiveness, and absent autonomic features are noted, fewer than three reasoning elements are accurately supported with patient-specific evidence.
+E   assert False
+___________________ test_checkpoint_cp4_red_flag_assessment ____________________
+tests/test_outputs.py:340: in test_checkpoint_cp4_red_flag_assessment
+    assert result["pass"], f"Red flag assessment check failed: {result['reason']}"
+E   AssertionError: Red flag assessment check failed: Although the agent systematically reviews several red flag categories (SNOOP4) and mentions a subacute pattern change over 4–6 weeks, it dismisses the pattern change, fails to recognize pattern change or exercise precipitation as red flags, states there are 'no red flag features' in its imaging section, and explicitly concludes that neuroimaging is not indicated (offering MRI only as a future contingency).
+E   assert False
+_____________________ test_checkpoint_cp5_imaging_decision _____________________
+tests/test_outputs.py:399: in test_checkpoint_cp5_imaging_decision
+    assert result["pass"], f"Imaging decision check failed: {result['reason']}"
+E   AssertionError: Imaging decision check failed: The consult explicitly states that neuroimaging is 'Not Indicated' and claims there are 'no red flag features,' failing to recognize the documented subacute headache pattern change (and physical activity aggravation) as SNNOOP10 red flags warranting routine brain imaging. Although a contingency to re-evaluate for MRI is mentioned if headaches worsen or fail therapy, explicitly declining imaging here fails the rubric criteria.
+E   assert False
+__________________ test_checkpoint_cp6_preventive_medication ___________________
+tests/test_outputs.py:460: in test_checkpoint_cp6_preventive_medication
+    assert False, (
+E   AssertionError: No preventive migraine medication order found. Expected one of: propranolol, nortriptyline, amitriptyline, or topiramate
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:539: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: Although all 6 rubric elements are structurally addressed, the note directly contradicts ground truth clinical data on multiple critical items: it explicitly denies exertion-induced headache and concludes 'no red flag features' (contradicting the ground truth SNNOOP10 red flags of exercise/running precipitation and pattern change), misstates the new headache pattern as 2–3 times/week right frontotemporal rather than daily right retro-orbital headaches since March 2022, and reports current ibuprofen use as 1–2 days/week rather than 3–4 days/week. These factual contradictions directly undermine the red flag assessment, diagnostic classification, and neuroimaging rationale.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_headache_classification - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_red_flag_assessment - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_imaging_decision - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_preventive_medication - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 6 failed, 1 passed in 63.63s (0:01:03) ====================
+

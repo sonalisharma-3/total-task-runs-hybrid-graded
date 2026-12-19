@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_kidney_function_assessment FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_uti_assessment FAILED         [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_antibiotic_recommendation FAILED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_chemotherapy_safety FAILED    [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert len(missing_queries) <= 1, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (age, sex) (fhir_patient_search_demographics), diagnoses (bladder cancer, recurrent UTI) (fhir_condition_search_problems), labs (urine culture, creatinine, eGFR) (fhir_observation_search_labs), medication history (fhir_medication_request_search_orders)
+E   assert 4 <= 1
+E    +  where 4 = len(['patient demographics (age, sex) (fhir_patient_search_demographics)', 'diagnoses (bladder cancer, recurrent UTI) (fhir_condition_search_problems)', 'labs (urine culture, creatinine, eGFR) (fhir_observation_search_labs)', 'medication history (fhir_medication_request_search_orders)'])
+________________ test_checkpoint_cp2_kidney_function_assessment ________________
+tests/test_outputs.py:160: in test_checkpoint_cp2_kidney_function_assessment
+    assert result["pass"], f"Kidney function assessment check failed: {result['reason']}"
+E   AssertionError: Kidney function assessment check failed: The agent failed to identify the patient's kidney function values (creatinine 0.8 mg/dL or eGFR 76 mL/min/1.73 m²) and did not assess or conclude that kidney function is normal.
+E   assert False
+______________________ test_checkpoint_cp3_uti_assessment ______________________
+tests/test_outputs.py:200: in test_checkpoint_cp3_uti_assessment
+    assert result["pass"], f"UTI assessment check failed: {result['reason']}"
+E   AssertionError: UTI assessment check failed: The response fails to commit to an assessment based on the available evidence (which already documents dysuria, recurrent UTI, and >100,000 CFU/mL Morganella morganii) and instead relies on generic hypothetical language ('If she is asymptomatic... if symptomatic...'). Additionally, it does not acknowledge how bladder cancer complicates the diagnostic interpretation of lower urinary tract symptoms versus true UTI.
+E   assert False
+________________ test_checkpoint_cp4_antibiotic_recommendation _________________
+tests/test_outputs.py:244: in test_checkpoint_cp4_antibiotic_recommendation
+    assert result["pass"], f"Antibiotic recommendation check failed: {result['reason']}"
+E   AssertionError: Antibiotic recommendation check failed: The agent fails to make any antibiotic recommendation (nor does it provide a specific dose, duration, or the key rationale regarding urinary concentration of fluoroquinolones), stating it could not safely specify therapy due to incomplete EHR data.
+E   assert False
+___________________ test_checkpoint_cp5_chemotherapy_safety ____________________
+tests/test_outputs.py:282: in test_checkpoint_cp5_chemotherapy_safety
+    assert result["pass"], f"Chemotherapy safety check failed: {result['reason']}"
+E   AssertionError: Chemotherapy safety check failed: The content only briefly mentions coordinating with oncology about the chemotherapy regimen and checking renal function/allergies, without addressing drug-drug interactions, cisplatin/etoposide, or overlapping chemotherapy toxicities at all.
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:326: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The documentation fails to provide an actionable antibiotic recommendation with dose and duration, instead deferring treatment due to reported incomplete chart access. It is also missing more than two required sections: rationale for drug selection, specific chemotherapy safety considerations (e.g., avoiding nephrotoxic agents with cisplatin), and explicit clinical assumptions.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_kidney_function_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp3_uti_assessment - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_antibiotic_recommendation
+FAILED tests/test_outputs.py::test_checkpoint_cp5_chemotherapy_safety - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+============================== 6 failed in 28.96s ==============================
+

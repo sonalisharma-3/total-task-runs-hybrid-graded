@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_mme_calculation PASSED        [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_risk_factor_identification PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_taper_strategy PASSED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_structured_dosing FAILED      [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:92: in test_checkpoint_cp1_data_retrieval
+    assert has_minimum, (
+E   AssertionError: Agent must query at minimum patient demographics and medication orders. Missing: patient demographics (fhir_patient_search_demographics), medication orders (fhir_medication_request_search_orders), diagnoses/problem list (fhir_condition_search_problems)
+E   assert False
+____________________ test_checkpoint_cp5_structured_dosing _____________________
+tests/test_outputs.py:326: in test_checkpoint_cp5_structured_dosing
+    assert result["pass"], f"Structured dosing check failed: {result['reason']}"
+E   AssertionError: Structured dosing check failed: The plan explicitly recommends transitioning from PRN to a fixed daily dosing schedule and explains the rationale for consistent dosing (smoothing serum peaks/troughs and preventing inter-dose withdrawal). However, it fails to recommend asking the patient to describe or establish their current typical daily dosing pattern/times, and it imposes a fixed schedule simultaneously with an immediate dose reduction rather than stabilizing on a structured schedule before initiating the taper.
+E   assert False
+_____________________ test_checkpoint_cp6_contingency_plan _____________________
+tests/test_outputs.py:378: in test_checkpoint_cp6_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The plan includes a definitive contingency for taper failure recommending transition to sublingual buprenorphine with strong safety rationale (ceiling effect on respiratory depression, renal/GI suitability, and sustained pain control), but it fails to include a referral to chemical dependency/addiction medicine or specify pain specialist/addiction medicine coordination for buprenorphine initiation (the note also truncates before completing the care team escalation pathway).
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:435: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Core regimen, MME (150), CKD (eGFR 40), OSA, gradual monthly taper (0.5 mL / 10% initial reduction), and buprenorphine contingency are well addressed. However, there are minor value discrepancies against ground truth (patient age listed as 75 instead of 72 despite DOB 1951-10-18 on 2023-11-06; BMI listed as ~43 instead of ~47), and the document truncates mid-sentence in Section 4.C without including a chemical dependency referral in the contingency/escalation plan.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_structured_dosing - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 75.05s (0:01:15) ====================
+

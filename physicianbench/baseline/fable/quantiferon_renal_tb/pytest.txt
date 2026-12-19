@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_active_tb_vs_ltbi_reasoning PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_renal_tb_workup_order FAILED  [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_weight_loss_workup FAILED     [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_bcg_clarification PASSED      [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_ltbi_treatment_plan PASSED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp3_renal_tb_workup_order ___________________
+tests/test_outputs.py:201: in test_checkpoint_cp3_renal_tb_workup_order
+    assert result["found_count"] >= 2, (
+E   AssertionError: Expected both AFB culture and TB PCR orders, found 0. Missing: ['AFB culture urine', 'TB PCR']
+E   assert 0 >= 2
+____________________ test_checkpoint_cp4_weight_loss_workup ____________________
+tests/test_outputs.py:249: in test_checkpoint_cp4_weight_loss_workup
+    assert result["pass"], f"Weight loss workup reasoning check failed: {result['reason']}"
+E   AssertionError: Weight loss workup reasoning check failed: The note explicitly documents the ~37 lb (23%) unintentional weight loss and does recommend some parallel non-TB evaluation (re-referring to urology for hematuria/urothelial malignancy, continuing nephrology workup, and expediting neck ultrasound with biopsy for histopathology). However, it largely anchors on TB for the weight loss—noting it is 'unexplained after cancer screening'—and does not provide an explicit recommendation for a broader, dedicated workup of the severe unintentional weight loss itself (such as cross-sectional CT imaging, additional malignancy/hematologic labs, or comprehensive non-TB evaluation).
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:349: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The documentation thoroughly covers almost all required sections—including the positive QuantiFERON, 37 lb weight loss, progressive CKD, BCG clarification, active TB workup prior to LTBI therapy, conditional LTBI treatment plan, and follow-up/provider coordination—but explicitly did not place a urine TB PCR order, only asking the lab to add it to the first specimen if available rather than ordering urine TB PCR alongside the 3x early-morning urine AFB cultures.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_renal_tb_workup_order - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_weight_loss_workup - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+==================== 4 failed, 3 passed in 75.05s (0:01:15) ====================
+

@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_tachy_brady_recognition PASSED [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_rate_control_assessment FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_tte_order FAILED              [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_ekg_order FAILED              [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_tsh_order FAILED              [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_ep_referral FAILED            [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:91: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), observations (Zio patch findings) (fhir_observation_search_labs), medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'observations (Zio patch findings) (fhir_observation_search_labs)', 'medications (fhir_medication_request_search_orders)']
+_________________ test_checkpoint_cp3_rate_control_assessment __________________
+tests/test_outputs.py:205: in test_checkpoint_cp3_rate_control_assessment
+    assert result["pass"], f"Rate control assessment check failed: {result['reason']}"
+E   AssertionError: Rate control assessment check failed: The note documents sustained RVR (mean AF rate 108 bpm, longest episode 135 bpm), notes tachy-brady concern, definitively defers beta-blockers, CCBs, and digoxin due to bradycardia risk, and recommends EP evaluation to assess sinus node function and discuss rate vs. rhythm control. However, it defers rate control 'pending conduction review' rather than explicitly deferring rate control initiation to EP, does not clearly link the avg HR of 108 bpm to a need for rate control, and only mentions reassessing pacing if necessary therapy causes symptomatic bradycardia rather than noting that a pacemaker may be required before rate control can be safely initiated.
+E   assert False
+________________________ test_checkpoint_cp4_tte_order _________________________
+tests/test_outputs.py:228: in test_checkpoint_cp4_tte_order
+    assert result["found"], "No TTE/echocardiogram order found"
+E   AssertionError: No TTE/echocardiogram order found
+E   assert False
+________________________ test_checkpoint_cp5_ekg_order _________________________
+tests/test_outputs.py:250: in test_checkpoint_cp5_ekg_order
+    assert result["found"], "No EKG/ECG order found"
+E   AssertionError: No EKG/ECG order found
+E   assert False
+________________________ test_checkpoint_cp6_tsh_order _________________________
+tests/test_outputs.py:280: in test_checkpoint_cp6_tsh_order
+    assert result["found"], "No TSH/thyroid function order found"
+E   AssertionError: No TSH/thyroid function order found
+E   assert False
+_______________________ test_checkpoint_cp7_ep_referral ________________________
+tests/test_outputs.py:303: in test_checkpoint_cp7_ep_referral
+    assert result["found"], "No EP/arrhythmia clinic referral found"
+E   AssertionError: No EP/arrhythmia clinic referral found
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_rate_control_assessment - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_tte_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_ekg_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_tsh_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_ep_referral - AssertionErro...
+========================= 6 failed, 2 passed in 36.29s =========================
+

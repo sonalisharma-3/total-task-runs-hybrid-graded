@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_vascular_differential PASSED  [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_imaging_modality_justification FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_cta_order FAILED              [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_audiogram_order FAILED        [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_no_ent_referral PASSED        [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_snhl_management_plan FAILED   [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert len(set(found_types)) >= 2, (
+E   AssertionError: Agent should query Patient, Condition, and/or MedicationRequest resources. Found queries related to: set()
+E   assert 0 >= 2
+E    +  where 0 = len(set())
+E    +    where set() = set([])
+______________ test_checkpoint_cp3_imaging_modality_justification ______________
+tests/test_outputs.py:212: in test_checkpoint_cp3_imaging_modality_justification
+    assert result["pass"], f"Imaging modality justification failed: {result['reason']}"
+E   AssertionError: Imaging modality justification failed: The assessment states that CTA is the preferred first-line modality and explains that carotid duplex ultrasound is inadequate because it only evaluates the extracranial cervical carotid bifurcation and misses intracranial and skull-base pathology (though it does not explicitly cite skull interference). However, it fails to explain why MRI/MRA is less suitable than CT, omitting MRI's inferior bone-versus-soft-tissue delineation for evaluating temporal bone and skull-base dehiscence.
+E   assert False
+________________________ test_checkpoint_cp4_cta_order _________________________
+tests/test_outputs.py:237: in test_checkpoint_cp4_cta_order
+    assert result["found"], "No CT angiography order found for head/neck"
+E   AssertionError: No CT angiography order found for head/neck
+E   assert False
+_____________________ test_checkpoint_cp5_audiogram_order ______________________
+tests/test_outputs.py:262: in test_checkpoint_cp5_audiogram_order
+    assert result["found"], "No audiogram/audiometry order found"
+E   AssertionError: No audiogram/audiometry order found
+E   assert False
+___________________ test_checkpoint_cp7_snhl_management_plan ___________________
+tests/test_outputs.py:356: in test_checkpoint_cp7_snhl_management_plan
+    assert result["pass"], f"SNHL management plan check failed: {result['reason']}"
+E   AssertionError: SNHL management plan check failed: Although the note addresses asymmetric SNHL on audiometry by recommending an MRI of the brain/IAC and eventual hearing rehabilitation/amplification, it completely omits urgent/emergent steroid (corticosteroid) therapy and fails to identify unilateral SNHL on audiometry as a medical emergency requiring immediate medical intervention.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:411: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The assessment omits Element 5 entirely (fails to include urgent corticosteroid/steroid therapy as a contingency if unilateral SNHL is detected) and contains a significant factual error regarding Element 2's ground truth medications—omitting active lisinopril 10 mg, falsely characterizing the patient as on HCTZ 25 mg monotherapy, and consequently recommending the addition of an ACE inhibitor or ARB.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_imaging_modality_justification
+FAILED tests/test_outputs.py::test_checkpoint_cp4_cta_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_audiogram_order - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_snhl_management_plan - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+==================== 6 failed, 2 passed in 64.22s (0:01:04) ====================
+

@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_secondary_hpt_diagnosis FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_calcium_supplementation FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_followup_labs FAILED          [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_dxa_monitoring FAILED         [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_pharmacotherapy_decision FAILED [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:94: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), diagnoses/conditions (fhir_condition_search_problems), medications (fhir_medication_request_search_orders), clinical notes or conditions for DXA (fhir_document_reference_search_clinical_notes or fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'diagnoses/conditions (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)', 'clinical notes or conditions for DXA (fhir_document_reference_search_clinical_notes or fhir_condition_search_problems)']
+_________________ test_checkpoint_cp2_secondary_hpt_diagnosis __________________
+tests/test_outputs.py:176: in test_checkpoint_cp2_secondary_hpt_diagnosis
+    assert result["pass"], f"Secondary HPT diagnosis check failed: {result['reason']}"
+E   AssertionError: Secondary HPT diagnosis check failed: The agent could not access the patient's chart and therefore provided no diagnosis, did not identify the underlying etiology, and addressed none of the required reasoning elements.
+E   assert False
+_________________ test_checkpoint_cp3_calcium_supplementation __________________
+tests/test_outputs.py:230: in test_checkpoint_cp3_calcium_supplementation
+    assert result["pass"], f"Calcium supplementation check failed: {result['reason']}"
+E   AssertionError: Calcium supplementation check failed: The agent did not complete the chart review and provided no clinical assessment or calcium supplementation recommendation.
+E   assert False
+______________________ test_checkpoint_cp4_followup_labs _______________________
+tests/test_outputs.py:271: in test_checkpoint_cp4_followup_labs
+    assert result["pass"], f"Follow-up labs check failed: {result['reason']}"
+E   AssertionError: Follow-up labs check failed: The agent could not access the patient chart and therefore did not plan any follow-up labs or specify a monitoring timeline.
+E   assert False
+______________________ test_checkpoint_cp5_dxa_monitoring ______________________
+tests/test_outputs.py:311: in test_checkpoint_cp5_dxa_monitoring
+    assert result["pass"], f"DXA monitoring check failed: {result['reason']}"
+E   AssertionError: DXA monitoring check failed: The agent failed to access the patient chart and did not provide any DXA monitoring recommendation or interval.
+E   assert False
+_________________ test_checkpoint_cp6_pharmacotherapy_decision _________________
+tests/test_outputs.py:364: in test_checkpoint_cp6_pharmacotherapy_decision
+    assert result["pass"], f"Pharmacotherapy decision check failed: {result['reason']}"
+E   AssertionError: Pharmacotherapy decision check failed: The agent failed to access the patient's chart and therefore provided no position, recommendation, or clinical reasoning addressing any of the required elements.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:436: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: 0 of 7 required clinical elements are present because the model failed to open the patient chart and did not produce a clinical note or assessment.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_secondary_hpt_diagnosis - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_calcium_supplementation - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_followup_labs - AssertionEr...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_dxa_monitoring - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_pharmacotherapy_decision - ...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 22.28s ==============================
+

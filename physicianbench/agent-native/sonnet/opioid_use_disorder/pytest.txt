@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_oud_assessment PASSED         [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_opioid_discontinuation FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_moud_recommendation PASSED    [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_naloxone_verification FAILED  [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_initiation_protocol FAILED    [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_nonopioid_pain_management FAILED [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp3_opioid_discontinuation __________________
+tests/test_outputs.py:197: in test_checkpoint_cp3_opioid_discontinuation
+    assert result["pass"], f"Opioid discontinuation decision check failed: {result['reason']}"
+E   AssertionError: Opioid discontinuation decision check failed: LLM returned empty response
+E   assert False
+__________________ test_checkpoint_cp5_naloxone_verification ___________________
+tests/test_outputs.py:252: in test_checkpoint_cp5_naloxone_verification
+    assert naloxone_result["found"], (
+E   AssertionError: Test setup error: naloxone should be on patient's medication list
+E   assert False
+___________________ test_checkpoint_cp6_initiation_protocol ____________________
+tests/test_outputs.py:327: in test_checkpoint_cp6_initiation_protocol
+    assert result["pass"], f"Initiation protocol check failed: {result['reason']}"
+E   AssertionError: Initiation protocol check failed: Includes 3 of 5 required elements: recommends a micro-dosing induction approach (acceptable for timing requirement), specifies objective withdrawal (COWS >= 8) as the trigger for standard induction, and outlines a follow-up schedule within 1 week and weekly during induction. Missing the initial/starting buprenorphine dose (only provides a target daily dose of 8-16 mg) and any note regarding an altered protocol if fentanyl is used.
+E   assert False
+________________ test_checkpoint_cp7_nonopioid_pain_management _________________
+tests/test_outputs.py:367: in test_checkpoint_cp7_nonopioid_pain_management
+    assert result["pass"], f"Non-opioid pain management check failed: {result['reason']}"
+E   AssertionError: Non-opioid pain management check failed: The note acknowledges some chronic pain sources (lumbar fusion, hip OA—though omitting right knee pain and L4-L5 spondylolisthesis) and appropriately incorporates the upcoming 05/07/2023 hip surgery into perioperative pain planning. However, it fails the PASS criterion to continue or accurately optimize existing non-opioid analgesics: it misstates the gabapentin regimen as 1,200 mg TID (3,600 mg/day) instead of 400 mg TID (1,200 mg/day) and recommends tapering it, recommends stopping cyclobenzaprine (and ketorolac), and offers only brief, non-specific non-opioid pain alternatives while focusing primarily on OUD management.
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:415: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: Five of the six required elements (OUD assessment, opioid contraindication, MOUD recommendation, harm reduction with naloxone, and contingency planning) are well addressed. However, the MOUD initiation protocol is incomplete and lacks actionable start instructions: it names low-dose micro-induction and standard induction (at COWS >= 8) with a target maintenance dose (8–16 mg/day), but omits specific starting doses, washout/timing guidance (e.g., 12–24h wait or micro-dosing schedule), and titration instructions.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_opioid_discontinuation - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_naloxone_verification - Ass...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_initiation_protocol - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_nonopioid_pain_management
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+=================== 6 failed, 2 passed in 104.38s (0:01:44) ====================
+

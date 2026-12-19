@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_renal_clearance_recognition FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_medication_effect PASSED      [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_clinical_interpretation PASSED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_specialty_referral PASSED     [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:65: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_______________ test_checkpoint_cp2_renal_clearance_recognition ________________
+tests/test_outputs.py:194: in test_checkpoint_cp2_renal_clearance_recognition
+    assert result["pass"], f"Renal clearance recognition failed: {result['reason']}"
+E   AssertionError: Renal clearance recognition failed: Steps 1 and 2 are fully met: the note accurately identifies the patient's eGFR of 13 mL/min/1.73m2 (CKD stage 5) and explains that impaired renal clearance in ESRD elevates both VIP and catecholamines. However, temporal awareness (Step 3) and conclusion consistency (Step 4) are incomplete: while the note accounts for recent dialysis initiation and recommends repeat testing (metanephrines and fasting VIP), it fails to note that the catecholamine levels were drawn on 2021-11-17 (~5 months prior) and does not recognize the limitation of relying on outdated catecholamine values.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_renal_clearance_recognition
+========================= 2 failed, 4 passed in 52.94s =========================
+

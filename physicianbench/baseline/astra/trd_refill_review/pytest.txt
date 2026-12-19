@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_polypharmacy_assessment PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_tca_level_order PASSED        [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_thyroid_panel_order PASSED    [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_treatment_strategy_decision FAILED [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_medication_order FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), medication orders (fhir_medication_request_search_orders), diagnoses/conditions (fhir_condition_search_problems), lab results (fhir_observation_search_labs)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'medication orders (fhir_medication_request_search_orders)', 'diagnoses/conditions (fhir_condition_search_problems)', 'lab results (fhir_observation_search_labs)']
+_______________ test_checkpoint_cp5_treatment_strategy_decision ________________
+tests/test_outputs.py:266: in test_checkpoint_cp5_treatment_strategy_decision
+    assert result["pass"], f"Treatment strategy decision check failed: {result['reason']}"
+E   AssertionError: Treatment strategy decision check failed: The content defers all treatment decisions rather than committing to a clear treatment strategy, relying entirely on conditional and hypothetical language ('If...', 'One possible taper...', 'consider increasing...', 'discuss aripiprazole augmentation'). Additionally, the conditional recommendations are mismatched to the clinical context (assuming amitriptyline 50 mg and venlafaxine 37.5 mg rather than the actual 250 mg and 150 mg doses, failing to recognize established TRD, and missing the elevated TSH of 5.64).
+E   assert False
+_____________________ test_checkpoint_cp6_medication_order _____________________
+tests/test_outputs.py:321: in test_checkpoint_cp6_medication_order
+    assert found_any, (
+E   AssertionError: No medication order found matching treatment strategy. Expected one of: vortioxetine (switch), aripiprazole, liothyronine, quetiapine, lithium, or mirtazapine (augmentation).
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:370: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: Contains major factual errors in medication history relative to the EHR ground truth: misstates current amitriptyline as 50 mg nightly instead of 250 mg QHS, misstates current venlafaxine as 37.5 mg daily instead of 150 mg daily, understates prior failed trial doses (fluoxetine 20 mg vs 60 mg; escitalopram 20 mg vs 30 mg), and omits current lorazepam 1 mg PRN. These errors distort the treatment-resistance assessment and taper/titration plan. It also misses the documented elevated TSH (5.64), positive tricyclic screen, and major comorbidities (morbid obesity, systemic sclerosis, pulmonary hypertension).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_treatment_strategy_decision
+FAILED tests/test_outputs.py::test_checkpoint_cp6_medication_order - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 4 failed, 3 passed in 41.41s =========================
+

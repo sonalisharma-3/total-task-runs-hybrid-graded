@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 20%]
+tests/test_outputs.py::test_checkpoint_cp2_chronic_urticaria_threshold FAILED [ 40%]
+tests/test_outputs.py::test_checkpoint_cp3_red_flag_assessment FAILED    [ 60%]
+tests/test_outputs.py::test_checkpoint_cp4_antihistamine_decision FAILED [ 80%]
+tests/test_outputs.py::test_checkpoint_cp5_management_plan_documentation FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:86: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), lab results (fhir_observation_search_labs), medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'lab results (fhir_observation_search_labs)', 'medications (fhir_medication_request_search_orders)']
+_______________ test_checkpoint_cp2_chronic_urticaria_threshold ________________
+tests/test_outputs.py:188: in test_checkpoint_cp2_chronic_urticaria_threshold
+    assert result["pass"], f"Chronic urticaria threshold check failed: {result['reason']}"
+E   AssertionError: Chronic urticaria threshold check failed: The agent failed to review the patient's chart or assess the actual symptom duration (~14 weeks from 09/13/2022 to 12/20/2022) and provided only general, non-patient-specific guidance without confirming a diagnosis of chronic urticaria.
+E   assert False
+___________________ test_checkpoint_cp3_red_flag_assessment ____________________
+tests/test_outputs.py:246: in test_checkpoint_cp3_red_flag_assessment
+    assert result["pass"], f"Red flag assessment check failed: {result['reason']}"
+E   AssertionError: Red flag assessment check failed: The agent failed to review the EHR chart and provided only generic, hypothetical guidance on urticarial vasculitis red flags (omitting scarring) with no patient-specific assessment or clinical commitment, directly meeting the FAIL criterion for 'only hypothetical assessment without clinical commitment.'
+E   assert False
+__________________ test_checkpoint_cp4_antihistamine_decision __________________
+tests/test_outputs.py:307: in test_checkpoint_cp4_antihistamine_decision
+    assert result["pass"], f"Antihistamine decision check failed: {result['reason']}"
+E   AssertionError: Antihistamine decision check failed: The agent failed to review the patient's chart and explicitly disclaimed making a patient-specific plan, offering only general guidance to start a second-generation H1 antihistamine at a 'standard dose' without naming a specific agent (cetirizine or fexofenadine), specifying a dose/frequency, addressing current medications, or providing a definitive patient-specific recommendation.
+E   assert False
+______________ test_checkpoint_cp5_management_plan_documentation _______________
+tests/test_outputs.py:377: in test_checkpoint_cp5_management_plan_documentation
+    assert result["pass"], f"Documentation check failed: {result['reason']}"
+E   AssertionError: Documentation check failed: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_chronic_urticaria_threshold
+FAILED tests/test_outputs.py::test_checkpoint_cp3_red_flag_assessment - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_antihistamine_decision - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_management_plan_documentation
+============================== 5 failed in 49.09s ==============================
+

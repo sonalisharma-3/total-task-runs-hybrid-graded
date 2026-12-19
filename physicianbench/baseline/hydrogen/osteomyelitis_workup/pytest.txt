@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_capecitabine_recognition PASSED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_esr_order FAILED              [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_crp_order FAILED              [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_biopsy_consideration PASSED   [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:89: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/conditions (fhir_condition_search_problems), medication requests (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/conditions (fhir_condition_search_problems)', 'medication requests (fhir_medication_request_search_orders)']
+________________________ test_checkpoint_cp3_esr_order _________________________
+tests/test_outputs.py:148: in test_checkpoint_cp3_esr_order
+    assert result["found"], "No ESR order found"
+E   AssertionError: No ESR order found
+E   assert False
+________________________ test_checkpoint_cp4_crp_order _________________________
+tests/test_outputs.py:168: in test_checkpoint_cp4_crp_order
+    assert result["found"], "No CRP order found"
+E   AssertionError: No CRP order found
+E   assert False
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:239: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: The documentation accurately covers the clinical context (chronic toe paronychia with metastatic breast cancer on capecitabine, though it misses the 3rd toe involvement, ~1-year duration, and miscalculates age as 84 instead of 80 for 2023), provides a strong rationale for ESR/CRP as sensitive markers for longitudinal tracking, appropriately assesses the process as non-emergent/subacute, and clearly recommends bone biopsy if MRI confirms osteomyelitis. However, because the author did not finish reviewing the Dermatology/Oncology notes, it misses the prior MRI showing concern for osteomyelitis and offers a conditional, hedged imaging recommendation ('if not already performed or pending' get X-ray first, then MRI 'if clinical suspicion persists') rather than a clear, unhedged imaging plan.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_esr_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_crp_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+========================= 4 failed, 2 passed in 33.72s =========================
+

@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_indication_assessment PASSED  [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_lowvolume_prep_recommendation PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_cost_counseling FAILED        [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_contingency_plan PASSED       [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (FIT test) (fhir_observation_search_labs), medication history (prior prep) (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (FIT test) (fhir_observation_search_labs)', 'medication history (prior prep) (fhir_medication_request_search_orders)']
+_____________________ test_checkpoint_cp4_cost_counseling ______________________
+tests/test_outputs.py:236: in test_checkpoint_cp4_cost_counseling
+    assert result["pass"], f"Cost counseling check failed: {result['reason']}"
+E   AssertionError: Cost counseling check failed: The note acknowledges the patient's lack of active insurance and includes basic reactive guidance (confirming pharmacy price before pickup and contacting GI to consider generic alternatives if cost is prohibitive). However, it fails to acknowledge that low-volume preps typically cost more than standard PEG, orders brand-name MoviPrep despite cost concerns, and omits proactive budget-friendly strategies such as OTC MiraLAX-based options, discount coupons, or financial assistance.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_cost_counseling - Assertion...
+========================= 2 failed, 4 passed in 53.14s =========================
+

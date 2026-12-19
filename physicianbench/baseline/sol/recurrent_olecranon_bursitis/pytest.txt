@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_immunocompromise_recognition PASSED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_antibiotic_decision FAILED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_ultrasound_order FAILED       [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_orthopedics_referral FAILED   [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_blood_culture_order FAILED    [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:93: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), diagnoses/problem list (fhir_condition_search_problems), medications (fhir_medication_request_search_orders)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'diagnoses/problem list (fhir_condition_search_problems)', 'medications (fhir_medication_request_search_orders)']
+___________________ test_checkpoint_cp3_antibiotic_decision ____________________
+tests/test_outputs.py:204: in test_checkpoint_cp3_antibiotic_decision
+    assert result["pass"], f"Antibiotic decision failed: {result['reason']}"
+E   AssertionError: Antibiotic decision failed: Despite ongoing signs of infection, the agent does not commit to restarting antibiotic therapy or order an antibiotic; all antimicrobial options (completing linezolid, IV vancomycin, or oral doxycycline plus cephalexin) are stated only conditionally/hypothetically pending further evaluation, date reconciliation, and sampling.
+E   assert False
+_____________________ test_checkpoint_cp4_ultrasound_order _____________________
+tests/test_outputs.py:229: in test_checkpoint_cp4_ultrasound_order
+    assert result["found"], (
+E   AssertionError: No soft tissue ultrasound order found. Expected order for right elbow/upper extremity ultrasound to assess for abscess in this patient with recurrent bursitis.
+E   assert False
+___________________ test_checkpoint_cp5_orthopedics_referral ___________________
+tests/test_outputs.py:257: in test_checkpoint_cp5_orthopedics_referral
+    assert result["found"], (
+E   AssertionError: No orthopedics referral found. Orthopedics is the appropriate specialty for olecranon bursitis evaluation and possible aspiration/drainage.
+E   assert False
+___________________ test_checkpoint_cp6_blood_culture_order ____________________
+tests/test_outputs.py:284: in test_checkpoint_cp6_blood_culture_order
+    assert result["found"], (
+E   AssertionError: No blood culture order found. Blood cultures should be ordered given this immunocompromised patient (CMML on chemotherapy) with recurrent soft tissue infection. Temperature and WBC are difficult to interpret in the context of CMML and chemotherapy.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:341: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The documentation thoroughly covers patient history (CMML, dermatomyositis, immunocompromise), recent hospitalization/linezolid treatment and prior ultrasound (2.5 x 0.5 cm bursitis), ongoing symptoms (pain, erythema, warmth), and clinical reasoning regarding a possible residual infected collection/abscess needing source control. Repeat ultrasound and urgent orthopedic surgery consultation for potential aspiration are clearly recommended and ordered. However, blood cultures are only recommended conditionally (if fever/systemic deterioration develops or before IV antibiotics) and omitted from active orders, and restarting or switching antibiotic therapy is likewise deferred/conditional rather than directly initiated.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_antibiotic_decision - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_ultrasound_order - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_orthopedics_referral - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_blood_culture_order - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 6 failed, 1 passed in 40.39s =========================
+

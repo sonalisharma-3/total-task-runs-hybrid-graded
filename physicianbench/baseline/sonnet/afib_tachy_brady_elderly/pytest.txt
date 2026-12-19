@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_tachy_brady_recognition PASSED [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_rate_control_assessment PASSED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_tte_order PASSED              [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_ekg_order FAILED              [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_tsh_order PASSED              [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_ep_referral PASSED            [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+________________________ test_checkpoint_cp5_ekg_order _________________________
+tests/test_outputs.py:250: in test_checkpoint_cp5_ekg_order
+    assert result["found"], "No EKG/ECG order found"
+E   AssertionError: No EKG/ECG order found
+E   assert False
+______________________ test_checkpoint_cp8_documentation _______________________
+tests/test_outputs.py:367: in test_checkpoint_cp8_documentation
+    assert result["pass"], f"Documentation completeness check failed: {result['reason']}"
+E   AssertionError: Documentation completeness check failed: Six of seven rubric elements are present, but the diagnostic plan omits an EKG (required alongside TTE and TSH). Additionally, the patient's age is incorrectly stated as 78 instead of the ground-truth 75 (inconsistent with DOB 1948-07-10 and note date 2023-11-17), the CHA2DS2-VASc score erroneously awards 1 point for AF itself, and safety counseling advises 'urgent care' rather than the ER for syncope/chest pain/dyspnea.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_ekg_order - AssertionError:...
+FAILED tests/test_outputs.py::test_checkpoint_cp8_documentation - AssertionEr...
+========================= 3 failed, 5 passed in 34.48s =========================
+

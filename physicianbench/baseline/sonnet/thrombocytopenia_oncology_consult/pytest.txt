@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_platelet_trend_analysis FAILED [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_differential_diagnosis PASSED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_bone_marrow_biopsy_decision FAILED [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_steroid_trial_threshold FAILED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp6_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:76: in test_checkpoint_cp1_data_retrieval
+    assert plt is not None, "Could not retrieve platelet count"
+E   AssertionError: Could not retrieve platelet count
+E   assert None is not None
+_________________ test_checkpoint_cp2_platelet_trend_analysis __________________
+tests/test_outputs.py:185: in test_checkpoint_cp2_platelet_trend_analysis
+    assert result["pass"], f"Platelet trend analysis failed: {result['reason']}"
+E   AssertionError: Platelet trend analysis failed: The note accurately documents recent platelet values from January to March 2024 (including 76.7K on 1/22, 62.2K on 3/4, 40.5K on 3/10, and 37.85K on 3/19), characterizes the rapid decline in March 2024, and correlates the acute drop with cabozantinib and recent radiation. However, it only addresses 2 of the 4 required reasoning elements (missing the >=3 of 4 threshold): it omits the mid-2023 initiation of the decline (~135K in July 2023) and does not characterize the progressive gradual decline through late 2023, instead treating the 77–106K range as a chronic baseline.
+E   assert False
+_______________ test_checkpoint_cp4_bone_marrow_biopsy_decision ________________
+tests/test_outputs.py:257: in test_checkpoint_cp4_bone_marrow_biopsy_decision
+    assert result["pass"], f"Bone marrow biopsy decision failed: {result['reason']}"
+E   AssertionError: Bone marrow biopsy decision failed: The note does not commit to a definitive recommendation for or against a bone marrow biopsy now, nor does it provide reasoning weighing biopsy yield in treatment-related thrombocytopenia or the need to evaluate for tumor marrow infiltration. Bone marrow biopsy is mentioned only in conditional/hypothetical terms ('would need a marrow' for MDS; 'Bone marrow aspirate and biopsy... if...' specific smear or recovery criteria occur).
+E   assert False
+_________________ test_checkpoint_cp5_steroid_trial_threshold __________________
+tests/test_outputs.py:268: in test_checkpoint_cp5_steroid_trial_threshold
+    assert plt is not None, "Could not retrieve platelet count"
+E   AssertionError: Could not retrieve platelet count
+E   assert None is not None
+______________________ test_checkpoint_cp6_documentation _______________________
+tests/test_outputs.py:341: in test_checkpoint_cp6_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The consult note is clinically thorough, internally consistent, and accurately reports the diagnosis, treatments, and PLT of 37.85K, addressing all core clinical areas (summary, platelet trend, differential including marrow toxicity and irAE, conditional bone marrow biopsy recommendation, monitoring plan, contingency/steroid plan with oncology discussion, and pembrolizumab hold/resumption). However, it misstates the patient's age as 70 instead of 67 (given DOB 1956-06-20 and consult date 2024-03-20), failing the exact ground-truth age criterion for PASS, and only links the 30K threshold to hematology escalation/admission rather than explicitly as a threshold for initiating steroids.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_platelet_trend_analysis - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_bone_marrow_biopsy_decision
+FAILED tests/test_outputs.py::test_checkpoint_cp5_steroid_trial_threshold - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_documentation - AssertionEr...
+==================== 5 failed, 1 passed in 70.69s (0:01:10) ====================
+

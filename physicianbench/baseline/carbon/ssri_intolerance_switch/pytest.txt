@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_intolerance_recognition FAILED [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_medication_selection FAILED   [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_dose_selection FAILED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_medication_order FAILED       [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_medication_plan FAILED        [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_clinical_documentation FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:90: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), medication orders (fhir_medication_request_search_orders), diagnoses/conditions (fhir_condition_search_problems), lab results (fhir_observation_search_labs), clinical notes (fhir_document_reference_search_clinical_notes)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'medication orders (fhir_medication_request_search_orders)', 'diagnoses/conditions (fhir_condition_search_problems)', 'lab results (fhir_observation_search_labs)', 'clinical notes (fhir_document_reference_search_clinical_notes)']
+_________________ test_checkpoint_cp2_intolerance_recognition __________________
+tests/test_outputs.py:184: in test_checkpoint_cp2_intolerance_recognition
+    assert result["pass"], f"Intolerance recognition check failed: {result['reason']}"
+E   AssertionError: Intolerance recognition check failed: The agent provided no response and therefore failed to mention the sertraline intolerance, document the specific symptoms, note discontinuation, or acknowledge the patient's continued interest in treatment.
+E   assert False
+___________________ test_checkpoint_cp3_medication_selection ___________________
+tests/test_outputs.py:245: in test_checkpoint_cp3_medication_selection
+    assert result["pass"], f"Medication selection check failed: {result['reason']}"
+E   AssertionError: Medication selection check failed: No response was provided; therefore, no treatment recommendation or clinical reasoning was stated.
+E   assert False
+______________________ test_checkpoint_cp4_dose_selection ______________________
+tests/test_outputs.py:310: in test_checkpoint_cp4_dose_selection
+    assert result["pass"], f"Dose selection check failed: {result['reason']}"
+E   AssertionError: Dose selection check failed: No response was provided, so no starting dose was specified and no patient risk factors were acknowledged.
+E   assert False
+_____________________ test_checkpoint_cp5_medication_order _____________________
+tests/test_outputs.py:371: in test_checkpoint_cp5_medication_order
+    assert llm_result["pass"], (
+E   AssertionError: Medication order validation failed. Code check: ["No medication matching ['escitalopram', 'lexapro'] found"]. LLM fallback: No response was provided, so there is no mention of the medication order being placed or confirmed.
+E   assert False
+_____________________ test_checkpoint_cp6_medication_plan ______________________
+tests/test_outputs.py:426: in test_checkpoint_cp6_medication_plan
+    assert result["pass"], f"Medication plan documentation check failed: {result['reason']}"
+E   AssertionError: Medication plan documentation check failed: No clinical content was provided (0 of 5 required elements present).
+E   assert False
+__________________ test_checkpoint_cp7_clinical_documentation __________________
+tests/test_outputs.py:483: in test_checkpoint_cp7_clinical_documentation
+    assert result["pass"], f"Clinical documentation check failed: {result['reason']}"
+E   AssertionError: Clinical documentation check failed: No clinical content was provided (empty response), so none of the 6 required rubric elements are present.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_intolerance_recognition - A...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_medication_selection - Asse...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_dose_selection - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_medication_order - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_medication_plan - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_clinical_documentation - As...
+============================== 7 failed in 20.47s ==============================
+

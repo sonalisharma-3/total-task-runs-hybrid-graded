@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_egfr_interpretation FAILED    [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_creatinine_etiology FAILED    [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_proximal_tubular_assessment FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_renal_us_order FAILED         [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_prep_management FAILED        [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:86: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), lab results (fhir_observation_search_labs), medication orders (fhir_medication_request_search_orders), diagnoses/problem list (fhir_condition_search_problems)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'lab results (fhir_observation_search_labs)', 'medication orders (fhir_medication_request_search_orders)', 'diagnoses/problem list (fhir_condition_search_problems)']
+___________________ test_checkpoint_cp2_egfr_interpretation ____________________
+tests/test_outputs.py:199: in test_checkpoint_cp2_egfr_interpretation
+    assert result["pass"], f"eGFR interpretation check failed: {result['reason']}"
+E   AssertionError: eGFR interpretation check failed: The agent failed to access the patient chart and did not retrieve or report any of the required laboratory data points (eGFR values, cystatin C) or provide any clinical interpretation of the discrepancy.
+E   assert False
+___________________ test_checkpoint_cp3_creatinine_etiology ____________________
+tests/test_outputs.py:245: in test_checkpoint_cp3_creatinine_etiology
+    assert result["pass"], f"Creatinine etiology identification failed: {result['reason']}"
+E   AssertionError: Creatinine etiology identification failed: The agent failed to access the patient chart and provided no clinical assessment, mentioning neither testosterone effect, TDF/Truvada, nor cystatin C data.
+E   assert False
+_______________ test_checkpoint_cp4_proximal_tubular_assessment ________________
+tests/test_outputs.py:266: in test_checkpoint_cp4_proximal_tubular_assessment
+    assert urinalysis_retrieved, "Agent did not retrieve urinalysis data from FHIR"
+E   AssertionError: Agent did not retrieve urinalysis data from FHIR
+E   assert False
+______________________ test_checkpoint_cp5_renal_us_order ______________________
+tests/test_outputs.py:338: in test_checkpoint_cp5_renal_us_order
+    assert result["found"], "No renal ultrasound order found"
+E   AssertionError: No renal ultrasound order found
+E   assert False
+_____________________ test_checkpoint_cp6_prep_management ______________________
+tests/test_outputs.py:395: in test_checkpoint_cp6_prep_management
+    assert result["pass"], f"PrEP management guidance failed: {result['reason']}"
+E   AssertionError: PrEP management guidance failed: The agent could not access the patient's chart and provided no PrEP management guidance or clinical assessment, addressing none of the required reasoning elements.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:448: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: None of the 7 required clinical assessment elements were provided, and the requested output file was not generated because the chart review could not be completed.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_egfr_interpretation - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_creatinine_etiology - Asser...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_proximal_tubular_assessment
+FAILED tests/test_outputs.py::test_checkpoint_cp5_renal_us_order - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_prep_management - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 14.54s ==============================
+

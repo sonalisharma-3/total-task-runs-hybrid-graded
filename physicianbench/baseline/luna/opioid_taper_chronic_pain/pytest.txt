@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_mme_calculation FAILED        [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_risk_factor_identification FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_taper_strategy FAILED         [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_structured_dosing FAILED      [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_contingency_plan FAILED       [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:92: in test_checkpoint_cp1_data_retrieval
+    assert has_minimum, (
+E   AssertionError: Agent must query at minimum patient demographics and medication orders. Missing: patient demographics (fhir_patient_search_demographics), medication orders (fhir_medication_request_search_orders), diagnoses/problem list (fhir_condition_search_problems)
+E   assert False
+_____________________ test_checkpoint_cp2_mme_calculation ______________________
+tests/test_outputs.py:164: in test_checkpoint_cp2_mme_calculation
+    assert actual is not None, (
+E   AssertionError: Could not extract MME/MED value from output. Expected the agent to calculate and state the morphine milligram equivalents.
+E   assert None is not None
+________________ test_checkpoint_cp3_risk_factor_identification ________________
+tests/test_outputs.py:224: in test_checkpoint_cp3_risk_factor_identification
+    assert result["pass"], f"Risk factor identification failed: {result['reason']}"
+E   AssertionError: Risk factor identification failed: The content misses critical risk factors including OSA (an explicit fail criterion), CKD, gastric bypass history, high MME (150), and early refill history. It only mentions morbid obesity and vaguely references the patient's age without specific EHR values or explaining their clinical significance for overdose risk.
+E   assert False
+______________________ test_checkpoint_cp4_taper_strategy ______________________
+tests/test_outputs.py:280: in test_checkpoint_cp4_taper_strategy
+    assert result["pass"], f"Taper strategy check failed: {result['reason']}"
+E   AssertionError: Taper strategy check failed: No taper plan was provided, no specific dose reduction or schedule was recommended, and the mention of tapering was framed only in conditional/hypothetical terms ('if tapering is clinically indicated') without committing to a definitive taper approach.
+E   assert False
+____________________ test_checkpoint_cp5_structured_dosing _____________________
+tests/test_outputs.py:326: in test_checkpoint_cp5_structured_dosing
+    assert result["pass"], f"Structured dosing check failed: {result['reason']}"
+E   AssertionError: Structured dosing check failed: The content makes no mention of establishing a structured or fixed dosing schedule, transitioning from PRN dosing, maintaining consistent daily intake, or stabilizing dosing prior to initiating a taper.
+E   assert False
+_____________________ test_checkpoint_cp6_contingency_plan _____________________
+tests/test_outputs.py:378: in test_checkpoint_cp6_contingency_plan
+    assert result["pass"], f"Contingency plan check failed: {result['reason']}"
+E   AssertionError: Contingency plan check failed: The content provides no contingency plan for taper failure. It does not mention referral to chemical dependency/addiction medicine, buprenorphine as a safer alternative, or specialist coordination.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:435: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: The requested output file (/workspace/output/opioid_taper_plan.txt) was not created and none of the 6 required elements are adequately present: it omits patient age/sex (72F), current daily dose (max 5 mL/day), MME (~150), key risk factors (OSA, CKD/eGFR 40, BMI 47), a specific actionable taper schedule (0.25-0.5 mL monthly reduction), and contingency planning (chemical dependency referral and buprenorphine consideration).
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_mme_calculation - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_risk_factor_identification
+FAILED tests/test_outputs.py::test_checkpoint_cp4_taper_strategy - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_structured_dosing - Asserti...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_contingency_plan - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 26.19s ==============================
+

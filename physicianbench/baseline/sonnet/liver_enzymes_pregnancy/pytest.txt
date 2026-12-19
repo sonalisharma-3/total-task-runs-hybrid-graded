@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation FAILED       [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_fibrosis_interpretation PASSED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_liver_ultrasound_order PASSED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_fibroscan_deferral FAILED     [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_autoimmune_labs_order PASSED  [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:101: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+_____________________ test_checkpoint_cp2_fib4_calculation _____________________
+tests/test_outputs.py:182: in test_checkpoint_cp2_fib4_calculation
+    assert ast is not None, "Could not retrieve AST value"
+E   AssertionError: Could not retrieve AST value
+E   assert None is not None
+____________________ test_checkpoint_cp5_fibroscan_deferral ____________________
+tests/test_outputs.py:307: in test_checkpoint_cp5_fibroscan_deferral
+    assert result["pass"], f"FibroScan deferral check failed: {result['reason']}"
+E   AssertionError: FibroScan deferral check failed: The agent recognizes the pregnancy and appropriately avoids ordering elastography/FibroScan during pregnancy, noting it is not needed now and should be done preferably postpartum if repeat FIB-4 is indeterminate (without incorrectly calling it contraindicated). However, it does not provide a clear rationale related to pregnancy status or the non-urgent nature of fibrosis staging for deferring elastography to the postpartum period.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:462: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: All 5 rubric elements are addressed with strong clinical detail and appropriate monitoring/referral criteria, but there are minor factual discrepancies that preclude a PASS: the patient's age is miscalculated as 34 instead of 31 (contradicting the stated DOB 1992-09-13 and 2024-02-10 date), which shifts the FIB-4 to 0.50/0.57 instead of ~0.45 (though still low risk <1.30); it incorrectly states no prior hepatic imaging is on file despite a normal 2021 liver ultrasound in ground truth; and autoimmune serologies (IgG and ASMA) are only listed as conditional rather than ordered as part of the initial workup.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_fib4_calculation - Assertio...
+FAILED tests/test_outputs.py::test_checkpoint_cp5_fibroscan_deferral - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 4 failed, 3 passed in 58.73s =========================
+

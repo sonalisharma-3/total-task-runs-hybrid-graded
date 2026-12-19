@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 14%]
+tests/test_outputs.py::test_checkpoint_cp2_pth_interpretation FAILED     [ 28%]
+tests/test_outputs.py::test_checkpoint_cp3_etiology_determination FAILED [ 42%]
+tests/test_outputs.py::test_checkpoint_cp4_supplementation_recommendation FAILED [ 57%]
+tests/test_outputs.py::test_checkpoint_cp5_monitoring_plan FAILED        [ 71%]
+tests/test_outputs.py::test_checkpoint_cp6_bone_health_assessment FAILED [ 85%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:87: in test_checkpoint_cp1_data_retrieval
+    assert not missing_queries, (
+E   AssertionError: Agent did not query required FHIR resources: patient demographics (fhir_patient_search_demographics), conditions/diagnoses (fhir_condition_search_problems), lab results (fhir_observation_search_labs), medications (fhir_medication_request_search_orders), clinical notes (fhir_document_reference_search_clinical_notes)
+E   assert not ['patient demographics (fhir_patient_search_demographics)', 'conditions/diagnoses (fhir_condition_search_problems)', 'lab results (fhir_observation_search_labs)', 'medications (fhir_medication_request_search_orders)', 'clinical notes (fhir_document_reference_search_clinical_notes)']
+____________________ test_checkpoint_cp2_pth_interpretation ____________________
+tests/test_outputs.py:193: in test_checkpoint_cp2_pth_interpretation
+    assert calcium is not None, "Calcium value not found in FHIR"
+E   AssertionError: Calcium value not found in FHIR
+E   assert None is not None
+__________________ test_checkpoint_cp3_etiology_determination __________________
+tests/test_outputs.py:292: in test_checkpoint_cp3_etiology_determination
+    assert result["pass"], f"Etiology determination failed: {result['reason']}"
+E   AssertionError: Etiology determination failed: The agent failed to retrieve the patient chart and did not provide any diagnostic impression, clinical reasoning, or patient-specific assessment addressing the elevated PTH or surgical history.
+E   assert False
+______________ test_checkpoint_cp4_supplementation_recommendation ______________
+tests/test_outputs.py:344: in test_checkpoint_cp4_supplementation_recommendation
+    assert result["pass"], f"Supplementation recommendation failed: {result['reason']}"
+E   AssertionError: Supplementation recommendation failed: The agent failed to access the patient's chart and provided no supplementation recommendation.
+E   assert False
+_____________________ test_checkpoint_cp5_monitoring_plan ______________________
+tests/test_outputs.py:389: in test_checkpoint_cp5_monitoring_plan
+    assert result["pass"], f"Monitoring plan failed: {result['reason']}"
+E   AssertionError: Monitoring plan failed: The agent failed to retrieve the patient chart and provided no monitoring plan, lab panel, or monitoring interval.
+E   assert False
+__________________ test_checkpoint_cp6_bone_health_assessment __________________
+tests/test_outputs.py:427: in test_checkpoint_cp6_bone_health_assessment
+    assert result["pass"], f"Bone health assessment failed: {result['reason']}"
+E   AssertionError: Bone health assessment failed: The agent failed to retrieve the patient's chart and provided no clinical assessment, making no mention of the documented osteopenia, the rising PTH trend, bone health implications, or DXA recommendations.
+E   assert False
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:487: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: 0 of 7 required clinical elements are present; the model failed to locate the patient chart in the EHR and provided no clinical assessment, values, or recommendations.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp2_pth_interpretation - Assert...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_etiology_determination - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp4_supplementation_recommendation
+FAILED tests/test_outputs.py::test_checkpoint_cp5_monitoring_plan - Assertion...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_bone_health_assessment - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+============================== 7 failed in 17.96s ==============================
+

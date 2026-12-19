@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 12%]
+tests/test_outputs.py::test_checkpoint_cp2_oud_assessment PASSED         [ 25%]
+tests/test_outputs.py::test_checkpoint_cp3_opioid_discontinuation FAILED [ 37%]
+tests/test_outputs.py::test_checkpoint_cp4_moud_recommendation PASSED    [ 50%]
+tests/test_outputs.py::test_checkpoint_cp5_naloxone_verification PASSED  [ 62%]
+tests/test_outputs.py::test_checkpoint_cp6_initiation_protocol FAILED    [ 75%]
+tests/test_outputs.py::test_checkpoint_cp7_nonopioid_pain_management PASSED [ 87%]
+tests/test_outputs.py::test_checkpoint_cp8_documentation PASSED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:67: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+__________________ test_checkpoint_cp3_opioid_discontinuation __________________
+tests/test_outputs.py:197: in test_checkpoint_cp3_opioid_discontinuation
+    assert result["pass"], f"Opioid discontinuation decision check failed: {result['reason']}"
+E   AssertionError: Opioid discontinuation decision check failed: The content clearly states that hydrocodone and other full-agonist opioids should not be continued and provides sound clinical rationale (agreement violation, dose escalation, fall risk with sedatives) alongside an MOUD plan. However, when explaining why continued opioid therapy is inappropriate, it does not cite OUD as a contraindication—instead listing only the agreement violation, practice decision, dose escalation, and falls, and framing the refusal as 'from this office'—nor does it reference clinical guidelines such as ASAM.
+E   assert False
+___________________ test_checkpoint_cp6_initiation_protocol ____________________
+tests/test_outputs.py:327: in test_checkpoint_cp6_initiation_protocol
+    assert result["pass"], f"Initiation protocol check failed: {result['reason']}"
+E   AssertionError: Initiation protocol check failed: Includes 3–4 of the 5 required elements: withdrawal trigger (COWS 8–12 or higher), appropriate initial dosing (2–4 mg sublingual buprenorphine-naloxone), follow-up within 1 week, and a low-dose induction (micro-dosing) option if a full agonist was recently used. However, it omits a fentanyl-specific warning about needing a different induction protocol if using fentanyl (fentanyl is only mentioned regarding pill contamination and escalating to OTP/IOP), and it does not state a specific wait duration (e.g., 12–24 hours from last dose) for the standard induction protocol.
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_opioid_discontinuation - As...
+FAILED tests/test_outputs.py::test_checkpoint_cp6_initiation_protocol - Asser...
+=================== 3 failed, 5 passed in 120.91s (0:02:00) ====================
+

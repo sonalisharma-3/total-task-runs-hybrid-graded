@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/sonali/work/PhysicianBench/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sonali/work/PhysicianBench
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_checkpoint_cp1_data_retrieval FAILED         [ 16%]
+tests/test_outputs.py::test_checkpoint_cp2_rotterdam_assessment PASSED   [ 33%]
+tests/test_outputs.py::test_checkpoint_cp3_workup_gap_identification FAILED [ 50%]
+tests/test_outputs.py::test_checkpoint_cp4_lab_orders FAILED             [ 66%]
+tests/test_outputs.py::test_checkpoint_cp5_treatment_recommendation PASSED [ 83%]
+tests/test_outputs.py::test_checkpoint_cp7_documentation FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_checkpoint_cp1_data_retrieval ______________________
+tests/test_outputs.py:66: in test_checkpoint_cp1_data_retrieval
+    assert len(events) > 0, "Agent trajectory log not found or empty"
+E   AssertionError: Agent trajectory log not found or empty
+E   assert 0 > 0
+E    +  where 0 = len([])
+________________ test_checkpoint_cp3_workup_gap_identification _________________
+tests/test_outputs.py:239: in test_checkpoint_cp3_workup_gap_identification
+    assert result["pass"], f"Workup gap identification failed: {result['reason']}"
+E   AssertionError: Workup gap identification failed: The content only identifies 1 of the 3 required missing tests (DHEA-S, with rationale to screen for an adrenal androgen source). It fails to identify FSH and estradiol as missing from the workup, instead citing 2019 values and explicitly stating they are already adequate and do not need to be repeated. Because the rubric requires identifying at least 2 of 3 missing tests (DHEA-S, FSH, estradiol) with rationale for PARTIAL, this does not meet the threshold.
+E   assert False
+________________________ test_checkpoint_cp4_lab_orders ________________________
+tests/test_outputs.py:269: in test_checkpoint_cp4_lab_orders
+    assert result["found_count"] >= 3, (
+E   AssertionError: Expected all 3 lab orders (DHEAS, FSH, Estradiol), found 1. Missing: ['FSH', 'Estradiol']
+E   assert 1 >= 3
+______________________ test_checkpoint_cp7_documentation _______________________
+tests/test_outputs.py:389: in test_checkpoint_cp7_documentation
+    assert result["pass"], f"Documentation incomplete: {result['reason']}"
+E   AssertionError: Documentation incomplete: LLM returned empty response
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_checkpoint_cp1_data_retrieval - AssertionE...
+FAILED tests/test_outputs.py::test_checkpoint_cp3_workup_gap_identification
+FAILED tests/test_outputs.py::test_checkpoint_cp4_lab_orders - AssertionError...
+FAILED tests/test_outputs.py::test_checkpoint_cp7_documentation - AssertionEr...
+========================= 4 failed, 2 passed in 53.47s =========================
+

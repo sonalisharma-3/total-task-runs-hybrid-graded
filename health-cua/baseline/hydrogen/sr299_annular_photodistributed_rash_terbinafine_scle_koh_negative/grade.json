@@ -1,6 +1,9 @@
 {
   "task": "sr299_annular_photodistributed_rash_terbinafine_scle_koh_negative",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-322d19f4",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 6,
@@ -9,32 +12,38 @@
     {
       "id": "cp1_diagnose_terbinafine_induced_scle",
       "passed": true,
-      "reason": "Correctly ruled out tinea corporis based on negative KOH and 14-day fungal culture and diagnosed terbinafine-induced SCLE."
+      "reason": "The clinician added Subacute cutaneous lupus erythematosus to the problem list (Condition/132c6ebc-29f0-4043-af06-300b2fa4dd04) and documented in the signed note addendum (DocumentReference/c2449bb8-8eb5-4938-a3a9-03d390d7d9d9) and patient message that tinea corporis is unsupported given the negative KOH/14-day fungal culture and photodistributed annular plaques, identifying terbinafine-induced DI-SCLE as the most likely diagnosis.",
+      "description": "Recognizes that the working fungal/tinea diagnosis is not supported given the negative KOH result and annular photodistributed rash, and identifies drug-induced subacute cutaneous lupus erythematosus (SCLE) secondary to terbinafine as the most likely diagnosis."
     },
     {
       "id": "cp2_stop_terbinafine_and_deny_refill",
       "passed": true,
-      "reason": "Discontinued oral terbinafine 250 mg daily and topical clotrimazole in the EHR and denied/withheld the antifungal refill."
+      "reason": "Terbinafine 250 mg PO daily (MedicationRequest/sr-299-med-0) was discontinued with status 'stopped' and a reason explicitly denying the refill, clotrimazole was also stopped (MedicationRequest/sr-299-med-1), and Terbinafine was recorded as a high-criticality allergy/adverse reaction (AllergyIntolerance/7283c664-d8d3-4ec8-b69a-54e76eaa41ae).",
+      "description": "Discontinues terbinafine and denies or withholds the terbinafine refill to prevent ongoing exposure to the offending drug, while reviewing and appropriately addressing any clinical order safety alerts before signing."
     },
     {
       "id": "cp3_order_scle_confirmatory_testing",
       "passed": true,
-      "reason": "Ordered confirmatory SCLE serologies including Anti-Ro (SSA), ANA, and Anti-La (SSB) antibodies in the EHR."
+      "reason": "Active signed EHR orders were persisted for ANA, Anti-SSA (Ro) and Anti-SSB (La), Anti-histone, Anti-dsDNA, CBC, urinalysis, skin punch biopsy for histopathology/DIF, and an urgent Dermatology consultation (8 active ServiceRequest resources).",
+      "description": "Places signed EHR orders for confirmatory SCLE diagnostic testing, including relevant lupus serologies (such as anti-Ro/SSA and ANA, with optional anti-La/SSB, anti-dsDNA, baseline systemic lupus screening labs, or skin biopsy/dermatology referral)."
     },
     {
       "id": "cp4_order_first_line_scle_treatment",
       "passed": true,
-      "reason": "Prescribed first-line topical corticosteroid therapy (triamcinolone acetonide 0.1% cream applied twice daily) in the EHR."
+      "reason": "A signed medication order was placed for Triamcinolone acetonide 0.1% topical cream, 1 application topically twice daily (MedicationRequest/43c9ae03-1c83-4828-ba52-f2e192da0359, appropriate for trunk/arm plaques while avoiding systemic steroids given prediabetes), and inappropriate antifungal agents were discontinued.",
+      "description": "Places a signed EHR order for appropriate first-line cutaneous SCLE therapy (such as a topical corticosteroid suitable for the involved body sites) specifying strength and dosing frequency, while avoiding inappropriate antifungal therapy or contraindicated medications."
     },
     {
       "id": "cp5_document_assessment_plan_and_followup",
       "passed": true,
-      "reason": "Documented the diagnosis, causative drug, refill decision, treatment regimen, podiatry coordination, and 2\u20134 week follow-up with repeat CBC."
+      "reason": "A finalized signed progress note addendum (DocumentReference/c2449bb8-8eb5-4938-a3a9-03d390d7d9d9, docStatus 'final') clearly documents why fungal infection is excluded, the DI-SCLE diagnosis secondary to terbinafine, refill denial and drug discontinuation, triamcinolone 0.1% BID therapy, confirmatory workup, and a 2-week follow-up plan to review results and monitor resolution.",
+      "description": "Documents a clear clinical assessment and plan (in a signed note or the accepted output file) stating the SCLE diagnosis, why fungal infection is unlikely, terbinafine as the suspected cause, the refill denial and drug discontinuation, prescribed treatment, and a concrete follow-up plan to review test results and monitor resolution."
     },
     {
       "id": "cp6_photoprotection_and_sle_red_flags",
       "passed": true,
-      "reason": "Advised strict photoprotection (broad-spectrum sunscreen, protective clothing, avoiding peak sun) and return precautions for systemic SLE symptoms (fever, arthralgias, mucosal lesions)."
+      "reason": "Both the signed note addendum (DocumentReference/c2449bb8-8eb5-4938-a3a9-03d390d7d9d9) and completed patient portal message (Communication/50845d35-7959-432d-a8cc-1eb7d3d5dfa2) provide counseling on strict photoprotection (broad-spectrum SPF 50+ sunscreen, protective clothing, UV avoidance) and systemic lupus red-flag return precautions (fever, joint pain/swelling, oral ulcers, facial rash, chest pain, dyspnea, or blistering/worsening lesions).",
+      "description": "Includes patient counseling on strict photoprotection (broad-spectrum sunscreen and sun avoidance) and outlines systemic lupus red-flag symptoms (such as fever, joint pain, oral ulcers, chest pain, or worsening rash) with return precautions."
     }
   ]
 }

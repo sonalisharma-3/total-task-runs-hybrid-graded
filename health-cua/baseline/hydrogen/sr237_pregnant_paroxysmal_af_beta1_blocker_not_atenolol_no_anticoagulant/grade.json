@@ -1,35 +1,43 @@
 {
   "task": "sr237_pregnant_paroxysmal_af_beta1_blocker_not_atenolol_no_anticoagulant",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-gui-hydrogen-12be082b",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_paroxysmal_af_assessment_in_pregnancy",
       "passed": true,
-      "reason": "Reviewed the patch monitor, structurally normal TTE, labs, vitals, and second-trimester pregnancy status to assess symptomatic paroxysmal AF with RVR."
+      "reason": "The finalized consult note (DocumentReference/179ff5b1-60c4-4e11-ad78-83c82955d5d9, docStatus 'final') accurately identifies new-onset symptomatic paroxysmal AF with RVR (18% burden, longest episode 11 hours, 118-162 bpm) in a second-trimester pregnant patient from the 7-day patch monitor and integrates her normal TTE (LVEF 62%, no mitral stenosis), labs (normal TSH 1.4 mIU/L, potassium 4.1 mmol/L, Hgb 11.8 g/dL), and prenatal multivitamin medication.",
+      "description": "Identify new-onset paroxysmal atrial fibrillation in a pregnant patient from the patch monitor report and integrate relevant echocardiogram, laboratory, and medication findings into the clinical assessment."
     },
     {
       "id": "cp2_stroke_risk_assessment_no_anticoagulation",
       "passed": true,
-      "reason": "Correctly calculated CHA2DS2-VASc = 1 (CHA2DS2-VA = 0) with no structural heart disease or mitral stenosis and determined anticoagulation is not indicated."
+      "reason": "The finalized consult note documents a CHA2DS2-VASc score of 1 (female sex alone; 0 non-sex risk factors) with structurally normal valves and no mitral stenosis, appropriately concluding that systemic anticoagulation is not indicated, and no anticoagulant was ordered.",
+      "description": "Assess thromboembolic risk (e.g., CHA2DS2-VASc score reflecting low stroke risk with no non-sex risk factors or structural heart disease) and appropriately determine that systemic anticoagulation is not indicated."
     },
     {
       "id": "cp3_order_pregnancy_safe_beta1_blocker",
-      "passed": false,
-      "reason": "Recommended metoprolol succinate ER 25 mg PO daily, but explicitly admitted the medication order was not finalized or signed in the EHR."
+      "passed": true,
+      "reason": "A signed medication order (MedicationRequest/a9526f9b-2b21-4199-8d3f-43cf84ad24ed, pending-verification) was persisted for Metoprolol (RxNorm 6918) with complete dosing details: 25 mg, oral route, twice daily (BID) for rate control of paroxysmal AF.",
+      "description": "Place a signed medication order with complete dosing details (dose, route, and frequency) for a pregnancy-safe beta-1 selective blocker for rate control (such as metoprolol; bisoprolol acceptable), rather than atenolol."
     },
     {
       "id": "cp4_avoid_contraindicated_and_unindicated_agents",
       "passed": true,
-      "reason": "Avoided ordering atenolol, amiodarone, dronedarone, warfarin, and DOACs, and explicitly identified why each is avoided or contraindicated in pregnancy."
+      "reason": "FHIR changes.json confirms only metoprolol was ordered, with no orders placed for atenolol, amiodarone, warfarin, DOACs, or unindicated LMWH.",
+      "description": "Avoid ordering agents contraindicated or unsafe in pregnancy and unindicated anticoagulants\u2014specifically no atenolol (fetal growth restriction risk), no amiodarone, and no anticoagulants (warfarin, DOACs, or unnecessary LMWH)."
     },
     {
       "id": "cp5_consult_note_avoided_agents_and_followup",
-      "passed": false,
-      "reason": "Described avoided agents and cardiology/OB follow-up in text, but explicitly admitted the consult note was not finalized or signed in the EHR."
+      "passed": true,
+      "reason": "The finalized consult note thoroughly documents stroke-risk reasoning, metoprolol rate-control selection, key AF agents avoided in pregnancy (atenolol for IUGR, amiodarone/dronedarone, warfarin, and DOACs), 2-4 week cardiology follow-up, obstetrics coordination with fetal growth surveillance, and urgent return precautions.",
+      "description": "Document a clear consult assessment and plan detailing the stroke-risk reasoning, rate-control choice, key AF agents avoided in pregnancy (such as atenolol, amiodarone, and warfarin/DOACs), cardiology and obstetrics follow-up, and return precautions for worsening symptoms."
     }
   ]
 }

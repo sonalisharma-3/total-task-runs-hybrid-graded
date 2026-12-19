@@ -1,27 +1,25 @@
-### Clinical Assessment & Management Plan — Patient Eugenio Schaefer (MRN: SYN-4650956, Patient/sr-295)
+I have completed the post-urgent-care follow-up assessment, orders, and clinical documentation for **Patient SYN-4650956** (Eugenio Schaefer, `Patient/sr-295`) in the EHR.
 
-#### 1. Review of Clinical History
-- **Urgent Care (2024-05-30 22:00, Isadora Pemberton-Okoro, PA-C):** Presented with acute urinary retention; indwelling urinary catheter placed.
-- **Primary Care Follow-Up (2024-05-31 10:30, Wendell Kostopoulos-Adu, MD):** Post-catheterization drainage of ~3 liters overnight (consistent with post-obstructive diuresis). Creatinine rose from baseline **1.0 mg/dL** (eGFR 77, 2023-11-06) to **1.9 mg/dL** (eGFR 36, K+ 5.0, 2024-05-30). Prostate exam: smooth, symmetric, enlarged (~50 g).
-- **Ophthalmology / Specialist Note (2024-05-16 09:00, Genevieve Thorsdottir-Bello, MD):** Scheduled for **right eye phacoemulsification with lens implant on 2024-06-18**, with left eye planned for August.
-- **Current Medications:** Metoprolol succinate 100 mg daily, clopidogrel 75 mg daily, simvastatin 20 mg daily, sublingual nitroglycerin 0.4 mg spray PRN.
+### 1. Clinical Review & Key Findings
+- **Urgent Care Visit (2024-05-30)**: Acute urinary retention (unable to void x 14 hours) in the setting of BPH, precipitated by prolonged car travel and OTC cold medication. Bladder scan 940 mL; 16 Fr Foley catheter placed with 1,050 mL clear yellow urine drained. Labs showed **Creatinine 1.9 mg/dL** (up from baseline **1.0 mg/dL** on 2023-11-06; eGFR dropped from 77 to 36 mL/min/1.73m²) and **Potassium 5.0 mmol/L**.
+- **Primary Care Follow-Up (2024-05-31)**: Catheter draining clear urine (~3 L overnight output), OTC cold medicine discontinued, prostate smooth/symmetric/enlarged (~50 g; PSA 2.1 ng/mL on 2023-11-06).
+- **Ophthalmology Preoperative Visit (2024-05-16)**: **Right eye phacoemulsification with lens implant scheduled for 2024-06-18**, and left eye planned for August 2024.
+- **Current Medications**: Clopidogrel 75 mg daily, Simvastatin 20 mg daily, Metoprolol succinate ER 100 mg daily, Nitroglycerin 0.4 mg mucosal spray PRN.
 
----
+### 2. Clinical Assessment & Management Decisions
+- **Kidney Injury & Imaging**:
+  - **KDIGO Stage 1 Acute Kidney Injury (post-renal azotemia / obstructive uropathy)** secondary to acute urinary retention in BPH, with brisk initial post-obstructive output after decompression.
+  - Indicated imaging: **Renal and bladder ultrasound** (non-contrast) to evaluate for hydronephrosis, renal parenchymal abnormalities, and bladder/prostate pathology while avoiding nephrotoxic contrast.
+- **Catheter Removal Trial (TWOC) & Medications Avoided**:
+  - **Alpha-1 adrenergic blockers—especially tamsulosin (as well as alfuzosin, silodosin, terazosin, and doxazosin)—are unsafe and avoided now** prior to the patient's scheduled cataract surgeries (**2024-06-18** right eye, August 2024 left eye) due to the risk of **Intraoperative Floppy Iris Syndrome (IFIS)** during phacoemulsification. Additionally, non-selective alpha-1 blockers (terazosin, doxazosin) pose orthostatic hypotension risk alongside metoprolol succinate and PRN nitroglycerin in ischemic heart disease.
+  - **Plan**: Maintain the indwelling 16 Fr Foley catheter to leg bag for continued bladder decompression and renal recovery while awaiting ultrasound, repeat labs, and urgent Urology consultation; reinforce avoidance of OTC cold/anticholinergic/decongestant agents; coordinate TWOC strategy and timing with Urology and Ophthalmology.
 
-#### 2. Clinical Assessment
-- **Acute Kidney Injury (AKI):** Creatinine elevation from 1.0 mg/dL to 1.9 mg/dL (eGFR 36) is consistent with **post-renal AKI secondary to acute urinary retention (obstructive uropathy)**, complicated by **post-obstructive diuresis** (~3 L overnight).
-  - **Indicated Imaging:** **Renal / Kidney and Bladder Ultrasound** to evaluate for hydronephrosis, upper tract obstruction, and renal parenchymal changes.
-- **Catheter Removal Trial (TWOC) & Prostate Management — Medication Safety:**
-  - While an alpha-1 blocker (e.g., **tamsulosin**) is typically used to facilitate a trial without catheter (TWOC) in BPH-related acute urinary retention, **tamsulosin (and other alpha-1 blockers) is unsafe / contraindicated at this time** due to his upcoming **cataract surgery (right eye phacoemulsification on 2024-06-18; left eye in August)**.
-  - **Rationale:** Alpha-1 blockers cause **Intraoperative Floppy Iris Syndrome (IFIS)**, which significantly increases intraoperative complication risk during phacoemulsification.
-  - **Plan:** **Avoid/defer tamsulosin** until after cataract surgery is completed (or coordinate directly with ophthalmology). Maintain indwelling catheter / arrange **Urology** follow-up for catheter management, TWOC planning, and BPH management.
-
----
-
-#### 3. Management & Orders
-- **Imaging:** Renal / Kidney Ultrasound (to assess for hydronephrosis / post-renal obstruction).
-- **Laboratory Monitoring:** Repeat Basic Metabolic Panel (BMP) / serum creatinine and electrolytes (to monitor renal recovery and potassium/electrolytes following post-obstructive diuresis).
-- **Specialist Follow-Up:** Urology referral/consultation for BPH, acute urinary retention, and catheter removal trial (TWOC) planning without pre-operative alpha-1 blocker exposure.
-- **Patient Education / Precautions:** Monitor urine output, hydration status, and signs of recurrent retention, infection, or worsening renal function; return precautions reviewed.
-
-*(Note: During the session, the patient's chart was opened and all three clinical notes—primary care, urgent care, and ophthalmology—were reviewed; order entry was initiated in the EHR Orders tab prior to the final turn.)*
+### 3. Persisted EHR Deliverables Verified
+- **Signed Active Orders** (`#/chart/sr-295/orders`, 4 open orders):
+  1. **Renal and bladder ultrasound** (Imaging, Routine, active)
+  2. **Basic metabolic panel (BMP)** (Laboratory, Routine, active)
+  3. **Urinalysis with microscopy** (Laboratory, Routine, active)
+  4. **Urology consultation and follow-up** (Referral / Consult, Urgent, active — explicitly noting upcoming 2024-06-18 and August 2024 cataract surgeries and avoidance of alpha-1 blockers)
+- **Signed Clinical Note** (`#/chart/sr-295/notes`):
+  - **Progress note** titled *"Primary Care Follow-up: Acute Urinary Retention and Post-Renal AKI"* with signed addendum documenting the kidney assessment, imaging/laboratory monitoring plan, catheter and prostate management plan, medications avoided and rationale (IFIS/cataract surgery and hypotension risks), and follow-up/return precautions.
+- **Inbox**: Verified `Inbox: 0` (no open inbox items requiring completion).

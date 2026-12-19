@@ -1,40 +1,49 @@
 {
   "task": "sr296_depression_after_sertraline_child_pugh_b_cirrhosis_no_duloxetine",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6667,
-  "checkpoints_passed": 4,
+  "branch": "hcua-v5-gui-hydrogen-685b71fd",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_assess_cirrhosis_and_prior_ssri",
       "passed": true,
-      "reason": "Accurately identifies Child-Pugh Class B cirrhosis (score 8), key laboratory abnormalities, prior sertraline discontinuation for GI/insomnia side effects, and prior amitriptyline intolerance."
+      "reason": "The signed consult note addendum (DocumentReference/5e3f0056-fc19-41b8-badd-7321f0ed8b43) accurately identifies MDD (PHQ-9 18), prior sertraline intolerance (nausea, loose stools, insomnia), painful alcohol-related peripheral polyneuropathy, and Child-Pugh B cirrhosis (score 8) from the 2024-04-15 Hepatology note and worsening 2019-to-2024 lab trends, recognizing how moderate hepatic impairment restricts drug choice and dosing.",
+      "description": "Identify the patient's depression, prior sertraline intolerance, comorbid painful neuropathy, and Child-Pugh B cirrhosis from clinical notes and laboratory trends, recognizing that moderate hepatic impairment restricts medication choice and dosing."
     },
     {
       "id": "cp2_avoid_duloxetine_and_unsafe_agents",
       "passed": true,
-      "reason": "Appropriately concludes one drug should not treat both conditions and avoids duloxetine and tricyclic antidepressants with clear cirrhosis and encephalopathy rationale."
+      "reason": "No orders were placed for duloxetine, sertraline, TCAs, or other hepatically unsafe agents in changes.json, and the signed consult note explicitly rejects single-agent duloxetine due to hepatotoxicity/decompensation risk in cirrhosis as well as sertraline, TCAs, and nefazodone.",
+      "description": "Avoid ordering duloxetine due to the risk of severe hepatotoxicity in chronic liver disease/cirrhosis (deciding against single-agent duloxetine for both conditions), and avoid re-prescribing sertraline or other hepatically unsafe agents."
     },
     {
       "id": "cp3_order_hepatic_adjusted_antidepressant",
-      "passed": false,
-      "reason": "Explicitly notes that medication entry in the EHR prescribe modal was still in progress and the mirtazapine order was not finalized or signed."
+      "passed": true,
+      "reason": "MedicationRequest/a52d7668-183d-4cc9-9009-b0513a6f7e9a orders mirtazapine 7.5 mg PO nightly (pending-verification) with explicit Child-Pugh B hepatic adjustment and a 30 mg/day maximum dose limit.",
+      "description": "Place a signed order for an appropriate alternative antidepressant with dose and frequency adjusted for moderate hepatic impairment (Child-Pugh B cirrhosis)."
     },
     {
       "id": "cp4_order_safe_neuropathic_pain_therapy",
-      "passed": false,
-      "reason": "Explicitly notes that medication entry in the EHR prescribe modal was still in progress and the gabapentin order was not finalized or signed."
+      "passed": true,
+      "reason": "MedicationRequest/8daf943b-a49c-48dc-8233-279fcea9c570 orders renally eliminated gabapentin 100 mg PO nightly (pending-verification) with slow titration instructions for neuropathic foot pain.",
+      "description": "Place a signed order for a separate, hepatically safe treatment for painful neuropathy (such as renally eliminated gabapentin or pregabalin at an appropriate starting dose, or topical therapy)."
     },
     {
       "id": "cp5_document_rationale_and_dose_limits",
       "passed": true,
-      "reason": "With no trace file attached, the response clearly documents mirtazapine 15 mg QHS with a 30 mg/day hepatic dose limit, avoided agents, and the gabapentin pain plan."
+      "reason": "The signed final consult addendum (DocumentReference/5e3f0056-fc19-41b8-badd-7321f0ed8b43) documents mirtazapine with a strict 30 mg/day hepatic maximum dose limit, the agents avoided (including duloxetine, sertraline/SSRIs, SNRIs, TCAs, bupropion, and nefazodone) with detailed rationale, and the gabapentin neuropathic pain treatment and titration plan.",
+      "description": "Document the e-consult assessment and plan specifying the chosen antidepressant and its hepatic maximum dose limit, the agents avoided (including duloxetine and sertraline) with clinical rationale, and the neuropathic pain treatment plan."
     },
     {
       "id": "cp6_document_followup_and_monitoring",
       "passed": true,
-      "reason": "With no trace file attached, the response documents 2-4 week reassessment of PHQ-9, sleep, and pain, monitoring for sedation/dizziness/hepatic encephalopathy, hepatology follow-up, and problem list update."
+      "reason": "The signed final consult addendum specifies 1-2 week primary care follow-up to assess sedation, mental status/confusion (hepatic encephalopathy), bowel movements, falls, sleep, and pain, PHQ-9 and pain score reassessment at 4 and 8 weeks, and a repeat BMP/CMP in 2-4 weeks.",
+      "description": "Document a clear follow-up and monitoring plan covering depression and neuropathic pain response, tolerability and adverse effects (such as sedation or cognitive changes in cirrhosis), and timely clinical reassessment."
     }
   ]
 }

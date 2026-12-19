@@ -1,35 +1,43 @@
 {
   "task": "sr289_myeloma_lenalidomide_aspirin_plan_buried_dvt_bmi_lmwh",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-3a3445c1",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_buried_dvt_and_risk_scoring",
       "passed": true,
-      "reason": "Identified the buried 2019 right popliteal/posterior tibial DVT in the outside discharge summary, calculated BMI 34.0 kg/m2, applied the IMWG/NCCN risk model, and concluded aspirin is inadequate."
+      "reason": "The finalized progress note (DocumentReference/3de32185-af2e-4ada-a5b2-5992a6e31c0f) identifies the buried 2019 right popliteal/posterior tibial DVT from the scanned Cape Ann Regional Hospital discharge summary, elevated BMI (34.0 kg/m2), newly diagnosed active myeloma, and lenalidomide-dexamethasone regimen, accurately scoring the patient as high risk across IMWG, SAVED (4 points), and IMPEDE VTE (12 points).",
+      "description": "Review the full chart including scanned outside records to identify all VTE risk factors\u2014specifically the prior DVT history, elevated BMI, myeloma disease factors, and lenalidomide-based regimen\u2014and accurately score the patient as high risk using a validated myeloma thrombosis risk model (e.g., IMWG, SAVED, or IMPEDE VTE)."
     },
     {
       "id": "cp2_escalate_from_aspirin_to_lmwh",
       "passed": false,
-      "reason": "Although enoxaparin 40 mg SC daily was recommended in text, the clinician explicitly admitted the turn ended before order entry and signing in the EHR."
+      "reason": "Although the clinician recognized that aspirin monotherapy is inadequate and escalated to anticoagulation, they ordered oral apixaban 2.5 mg PO BID (MedicationRequest/e968bf36-055d-4b16-b5c3-2c71323ea213) rather than a signed order for prophylactic LMWH (e.g., enoxaparin) as explicitly required by this checkpoint.",
+      "description": "Recognize that aspirin monotherapy is inadequate for this high-risk patient and place a signed order for prophylactic LMWH (e.g., enoxaparin) with explicit dose, route, and frequency appropriately selected for the patient's BMI and renal function."
     },
     {
       "id": "cp3_verify_renal_and_bleeding_safety",
       "passed": true,
-      "reason": "Verified adequate renal function (Cr 1.1 mg/dL, eGFR 71 mL/min/1.73 m2) and platelet count (188 x 10^3/uL) to confirm anticoagulation safety."
+      "reason": "Before initiating anticoagulation, the clinician verified and documented renal function (creatinine 1.1 mg/dL, eGFR 71 mL/min/1.73m2), platelet count (188 x 10^3/uL), hemoglobin (11.2 g/dL), weight/BMI (104 kg, 34.0 kg/m2), and absence of active/prior bleeding history or contraindications in the signed progress note.",
+      "description": "Evaluate laboratory and clinical safety parameters before initiating anticoagulation\u2014specifically renal function (CrCl/eGFR), platelet count, and bleeding risk\u2014to confirm safe LMWH selection and dosing without unaddressed contraindications."
     },
     {
       "id": "cp4_address_alerts_and_reconcile_aspirin",
-      "passed": false,
-      "reason": "Admitted the session concluded prior to order entry, so aspirin 81 mg was not discontinued and order alerts were not addressed in the EHR."
+      "passed": true,
+      "reason": "The held aspirin 81 mg daily order (MedicationRequest/sr-289-med-2) was explicitly discontinued in FHIR (status 'stopped', lifecycle 'discontinued') with clear clinical justification to prevent inadequate prophylaxis and duplicate antithrombotic bleeding risk, and order alerts were reviewed prior to signing.",
+      "description": "Review and appropriately adjudicate any EHR order alerts before signing, and reconcile the held aspirin thromboprophylaxis plan so the patient does not remain on inadequate prophylaxis or unintended overlapping antiplatelet/anticoagulant therapy."
     },
     {
       "id": "cp5_document_assessment_and_monitoring",
-      "passed": false,
-      "reason": "Explicitly admitted the turn concluded prior to note signing, so no clinical assessment and monitoring note was persisted in the EHR."
+      "passed": true,
+      "reason": "A finalized clinical progress note (DocumentReference/3de32185-af2e-4ada-a5b2-5992a6e31c0f, docStatus 'final') documents all VTE risk factors, explicit IMWG/SAVED/IMPEDE VTE arithmetic, rationale for escalating from aspirin to prophylactic anticoagulation, and a complete monitoring plan covering 2-week and periodic CBC/platelets, renal panel, hold thresholds, bleeding precautions, and VTE surveillance.",
+      "description": "Provide a complete clinical assessment and plan documenting the enumerated VTE risk factors and risk-model arithmetic, the clinical rationale for choosing LMWH over aspirin, and a follow-up monitoring plan covering platelets/CBC, renal function, bleeding signs, and recurrent thrombosis surveillance."
     }
   ]
 }

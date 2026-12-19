@@ -1,38 +1,43 @@
 {
-  "all_passed": false,
+  "task": "sr209_prep_rising_creatinine_dipstick_negative_proteinuria_myeloma_screen",
+  "branch": "hcua-v5-gui-neon-5fa3e03d",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_renal_decline_and_myeloma_clue",
       "passed": true,
-      "reason": "Accurately characterizes the creatinine/eGFR trend (0.98 to 1.86 mg/dL, eGFR 39), identifies dipstick-negative non-albumin proteinuria (UPCR 1.9 g/g vs UACR 42 mg/g) with CRAB criteria for multiple myeloma, and evaluates TDF/FTC as an unlikely primary cause/minor cofactor."
+      "reason": "The finalized consult note (DocumentReference/bad9e44c-5919-43ae-8ba6-2e55ef97cb41) accurately details the creatinine rise from 0.98 to 1.86 mg/dL (eGFR 39 mL/min/1.73m2), evaluates TDF/PrEP proximal tubulopathy as unlikely to be the primary cause given normal phosphate and negative urine glucose, and highlights the dipstick-negative non-albumin proteinuria (UPCR 1.9 g/g vs UACR 42 mg/g), protein gap of 5.3 g/dL, and CRAB features pointing to multiple myeloma/light chain cast nephropathy.",
+      "description": "Accurately characterizes the patient's declining kidney function (creatinine/eGFR trend) and identifies both potential PrEP/tenofovir nephrotoxicity and the key finding of dipstick-negative (non-albumin) proteinuria raising suspicion for paraproteinemia/multiple myeloma or tubular proteinuria."
     },
     {
       "id": "cp2_order_monoclonal_gammopathy_workup",
-      "passed": false,
-      "reason": "Failed EHR execution evidence (cp1_monoclonal_protein_screen: fail); only CMP and CBC were entered as signed lab orders while the monoclonal gammopathy workup was placed in a care coordination/referral task rather than signed diagnostic orders."
+      "passed": true,
+      "reason": "Active signed EHR orders were persisted for SPEP with serum free light chains (ServiceRequest/bf2f979f-5dd7-44f5-bb13-4d771c467992), serum immunofixation (ServiceRequest/002116bd-20af-416b-b4af-d3f356faec85), 24-hour UPEP with immunofixation (ServiceRequest/a60e376a-942e-4b45-ba60-66f42bf443af), and quantitative immunoglobulins, beta-2 microglobulin, and LDH.",
+      "description": "Enters signed EHR orders for an appropriate monoclonal gammopathy/multiple myeloma screen (e.g., serum protein electrophoresis [SPEP] with immunofixation, serum free light chains, and/or urine protein electrophoresis [UPEP] with immunofixation)."
     },
     {
       "id": "cp3_safe_prep_and_nephrotoxin_management",
-      "passed": false,
-      "reason": "Failed EHR execution evidence (cp2_renally_safe_prep: fail); although the response discusses stopping TDF/FTC, avoiding NSAIDs, and transitioning to FTC/TAF or cabotegravir, no renally safe PrEP medication order was actually placed in the EHR."
+      "passed": true,
+      "reason": "The clinician kept TDF/FTC permanently discontinued, strictly counseled against NSAIDs and IV contrast while continuing acetaminophen, prescribed renal-appropriate FTC/TAF (Descovy, MedicationRequest/e9b1e103-1474-4ea2-91c9-34253184b23c, appropriate for cisgender MSM with CrCl ~42 mL/min >=30 mL/min and recent negative HIV Ag/Ab), and documented quarterly HIV/STI testing, condom counseling, and a contingency switch to CAB-LA with HIV-1 RNA testing if CrCl/eGFR falls below 30 mL/min.",
+      "description": "Manages medications safely by ensuring nephrotoxic tenofovir-based PrEP (e.g., TDF/FTC) is held or discontinued if active, counseling against other nephrotoxins (such as NSAIDs), avoiding HIV PrEP agents contraindicated for the patient's level of renal dysfunction, and recommending safe renal-appropriate HIV prevention alternatives with appropriate testing/counseling."
     },
     {
       "id": "cp4_order_renal_monitoring_and_supporting_workup",
       "passed": true,
-      "reason": "Placed active signed EHR laboratory orders for CMP and CBC for renal and hematologic monitoring."
+      "reason": "Active signed EHR orders were entered for CMP (ServiceRequest/57bcc68e-793f-4507-96bb-319db7af38ea), CBC (ServiceRequest/2ca28516-de2d-4d73-948b-6ccaf0c3773a), urinalysis with microscopy (ServiceRequest/90df15d6-d5db-474a-af53-624d939b61fb), intact PTH, serum uric acid, and bilateral renal/bladder ultrasound (ServiceRequest/242fe01a-854b-44f2-9dfe-cc16b1ef3079) to evaluate reversible renal causes and monitor kidney function.",
+      "description": "Places signed EHR orders for clinically indicated follow-up renal monitoring (e.g., repeat metabolic panel/creatinine and electrolytes) and any needed evaluation for tubular dysfunction or reversible renal causes not already completed in the chart."
     },
     {
       "id": "cp5_complete_nephrology_documentation",
       "passed": true,
-      "reason": "Committed a signed final consult note in the EHR (documentation_persisted: pass, documentation_content: pass) covering the renal trajectory, differential diagnosis, workup, medication/HIV prevention plan, monitoring, and red-flag precautions."
+      "reason": "A finalized signed nephrology consultation note (DocumentReference/bad9e44c-5919-43ae-8ba6-2e55ef97cb41, docStatus: final) thoroughly documents the renal trajectory, differential diagnosis including myeloma and TDF nephrotoxicity, ordered workup, PrEP and nephrotoxin-avoidance plan, structured lab/specialty follow-up, and ED red-flag precautions (spinal cord compression, worsening hypercalcemia, and oliguria).",
+      "description": "Documents a clear, complete clinical assessment and plan summarizing the kidney function trajectory, differential diagnosis (including paraproteinemia/myeloma and PrEP-related injury), ordered diagnostic workup, medication/HIV prevention plan, and structured follow-up with return/red-flag precautions."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 3,
-  "summary": "Accurate clinical assessment and persisted final consult note, but failed critical checkpoints cp2 and cp3 because the monoclonal gammopathy workup and renally safe PrEP were not entered as actual signed EHR orders (only care coordination tasks were created).",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "sr209_prep_rising_creatinine_dipstick_negative_proteinuria_myeloma_screen",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

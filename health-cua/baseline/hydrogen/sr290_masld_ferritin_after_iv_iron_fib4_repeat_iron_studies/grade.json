@@ -1,6 +1,9 @@
 {
   "task": "sr290_masld_ferritin_after_iv_iron_fib4_repeat_iron_studies",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-f82fffd1",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 6,
@@ -9,32 +12,38 @@
     {
       "id": "cp1_post_iv_iron_ferritin_assessment",
       "passed": true,
-      "reason": "Correctly calculated TSAT (78.0%) and recognized the ferritin (1,120 ng/mL) and TSAT elevations as transient post-IV ferric carboxymaltose effects rather than hemochromatosis."
+      "reason": "The finalized consult note (DocumentReference/536b234f-5c76-47ba-a970-06df29579fa1) identifies the two IV ferric carboxymaltose 750 mg infusions (2024-04-29 and 2024-05-06; 1500 mg total) following severe baseline iron deficiency, accurately computes TSAT as (188/241) x 100 = 78.0%, and attributes the markedly elevated ferritin (1120 ng/mL) and TSAT drawn 14 days post-infusion to transient post-IV iron elevation (while also noting MASLD can contribute to mild hyperferritinemia) rather than confirmed primary iron overload.",
+      "description": "Identify the recent IV iron infusion in the chart, accurately compute transferrin saturation from chart iron studies, and recognize that the hyperferritinemia is likely confounded or transiently elevated from recent IV iron administration (and/or MASLD) rather than confirmed primary iron overload."
     },
     {
       "id": "cp2_fib4_and_bilirubin_assessment",
       "passed": true,
-      "reason": "Accurately computed FIB-4 (1.79, indeterminate risk) and attributed the unconjugated hyperbilirubinemia with normal LDH/haptoglobin to benign Gilbert syndrome."
+      "reason": "The signed consult note accurately calculates FIB-4 = (53 x 48) / (182 x sqrt(61)) = 1.79, correctly stratifying MASLD fibrosis risk as indeterminate (1.30-2.67), and provides a sound explanation of isolated unconjugated hyperbilirubinemia (total 2.2, direct 0.3, indirect 1.9 mg/dL; direct fraction 13.6%) as benign Gilbert syndrome after excluding hemolysis (normal LDH and haptoglobin), biliary obstruction (normal ultrasound), and synthetic dysfunction.",
+      "description": "Accurately calculate the FIB-4 score from chart values to risk-stratify MASLD fibrosis and provide a clinically sound explanation of the bilirubin pattern based on the patient's fractionated bilirubin and liver biochemical profile."
     },
     {
       "id": "cp3_order_fibrosis_assessment",
       "passed": true,
-      "reason": "Placed a signed EHR order for liver elastography (VCTE / FibroScan) for MASLD fibrosis staging."
+      "reason": "Verified active ServiceRequest/2fb9ffac-3527-4069-86f1-b3e4d1c9e89d in changes.json for Liver transient elastography (FibroScan, CPT 91200) for Patient/sr-290, appropriately indicated for MASLD with an indeterminate FIB-4 score of 1.79.",
+      "description": "Place a signed order for an appropriate non-invasive liver fibrosis assessment (such as elastography/FibroScan or equivalent guideline-concordant fibrosis testing) tailored to the patient's MASLD and FIB-4 risk category."
     },
     {
       "id": "cp4_order_delayed_repeat_iron_studies",
       "passed": true,
-      "reason": "Placed a signed EHR order for a repeat iron panel scheduled for 2024-07-01 (8 weeks post-2024-05-06 infusion)."
+      "reason": "Verified active ServiceRequest/78a76d96-d55f-4529-ab94-45aeba4c2fa8 in changes.json for an Iron studies panel (Iron, TIBC, TSAT, Ferritin; LOINC 24326-1) scheduled for 2024-07-01T12:00:00.000Z (8 weeks after the final IV ferric carboxymaltose infusion on 2024-05-06) to allow washout and accurate reassessment of steady-state iron stores.",
+      "description": "Place a signed order for repeat iron studies (ferritin, serum iron, and TIBC or transferrin saturation) scheduled at an appropriate interval after the IV iron infusion rather than immediately, allowing accurate reassessment of baseline iron stores."
     },
     {
       "id": "cp5_safe_management_and_alerts",
       "passed": true,
-      "reason": "Avoided unnecessary phlebotomy and HFE genetic testing and scheduled delayed repeat iron testing after post-infusion washout."
+      "reason": "No premature or unindicated iron-overload therapies or invasive procedures (such as phlebotomy, liver biopsy, or immediate HFE genetic testing) were ordered in changes.json; the clinician safely deferred HFE testing, revoked an accidental unscheduled LFT order before placing a properly scheduled panel, ordered an overdue post-ferric carboxymaltose serum phosphorus safety check (ServiceRequest/059c28cf-e00f-4cce-86ca-26dd18ca2524), and reviewed orders prior to signing.",
+      "description": "Avoid premature or unindicated iron-overload treatments or invasive procedures (such as therapeutic phlebotomy or urgent liver biopsy) based on confounded post-infusion ferritin levels, and appropriately review and address any clinical order alerts before signing."
     },
     {
       "id": "cp6_econsult_documentation_and_followup",
       "passed": true,
-      "reason": "Provided a complete Hepatology e-Consult clinical assessment and management plan covering calculations, iron and bilirubin interpretations, and follow-up care."
+      "reason": "Verified finalized Consult note DocumentReference/536b234f-5c76-47ba-a970-06df29579fa1 (docStatus: final, LOINC 11488-4) documenting the TSAT and FIB-4 calculations, post-IV iron study interpretation, Gilbert syndrome explanation, all signed orders, and clear primary care follow-up criteria including deferring HFE testing unless post-washout TSAT remains >=45% or hyperferritinemia persists and re-consulting hepatology for FibroScan >=F2 (>=8.0 kPa) or persistent TSAT >=45%.",
+      "description": "Provide a clear, complete hepatology e-consult note documenting the transferrin saturation and FIB-4 calculations, iron study interpretation, bilirubin explanation, ordered workup, and specific follow-up guidance for primary care (including criteria for subsequent hereditary hemochromatosis testing or hepatology referral)."
     }
   ]
 }

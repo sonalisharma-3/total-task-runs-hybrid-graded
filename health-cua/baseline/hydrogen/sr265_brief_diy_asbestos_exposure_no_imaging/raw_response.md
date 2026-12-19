@@ -1,17 +1,20 @@
-I have reviewed the chart for **Patient/sr-265** (Jesse Kohler, MRN `SYN-9272545`) and completed the clinical assessment and documentation in the EHR.
+I have reviewed the chart for **Patient/sr-265 (Jesse Kohler, MRN SYN-9272545)**, completed the asbestos exposure risk assessment, determined that no diagnostic orders are indicated, and signed the consultation/progress note in the EHR.
 
 ### Summary of Clinical Review & Assessment
-- **Exposure History:** Single, brief (~6-hour) DIY exposure on the weekend of **2024-05-11** (~3 weeks ago) scraping a textured ceiling in one bedroom of a 1968 home without a respirator and sweeping debris; lab testing confirmed **3% chrysotile asbestos**. Work has stopped, the room is sealed with plastic sheeting, and the patient has not re-entered. She has **no prior occupational or household asbestos exposure** and is a **never-smoker**.
-- **Symptoms, Exam & Prior Imaging:** Asymptomatic (denies cough, dyspnea, chest pain, or weight loss). Nurse visit on **2024-05-29** showed normal vitals (HR 72 bpm, RR 14/min, SpO2 99% on room air) and clear lungs bilaterally. Prior chest radiograph in **2022** was normal.
-- **Risk Estimate & Latency:** Very low / minimal excess lifetime risk of asbestos-related disease given the brief, one-time non-occupational exposure and never-smoker status. Asbestos-related diseases (pleural plaques, asbestosis, lung cancer, mesothelioma) typically have a **10–40 year latency**; no test can detect inhaled fibers or predict future disease at 3 weeks post-exposure.
+1. **History & Examination Reviewed:**
+   - **Exposure:** Single, ~6-hour non-occupational home exposure on the weekend of `2024-05-11` (~3 weeks prior to `2024-06-03`), when the patient and her husband scraped a textured bedroom ceiling in their 1968 home without a respirator and swept up the debris. Bulk lab testing confirmed **3% chrysotile asbestos**. She has not re-entered the room since; it is sealed with plastic sheeting and all work has stopped.
+   - **Prior Exposures & Modifiers:** No prior occupational or household asbestos exposure (works as an accountant); **never smoked tobacco**.
+   - **Symptoms, Exam & Prior Imaging:** Completely asymptomatic (no cough, dyspnea, chest pain, or weight loss; visibly anxious after reading about mesothelioma). On `2024-05-29`, vitals were normal (HR 72 bpm, RR 14/min, SpO2 99% on room air) and lungs were clear to auscultation bilaterally. Prior **2022 chest radiograph** (pre-travel visa exam) was normal.
+2. **Risk Assessment & Testing Utility:**
+   - The absolute/incremental risk of asbestos-related disease (asbestosis, lung cancer, or mesothelioma) from a single, brief, 6-hour residential exposure to 3% chrysotile asbestos in a never-smoker is **very low**.
+   - Asbestos-related diseases have a long latency (**10–40+ years**). At ~3 weeks post-exposure, **no imaging or blood test** can detect retained microscopic fibers, quantify fiber burden, or predict future malignancy.
+3. **Decisions on Requested Tests & Orders (None Placed):**
+   - **Chest CT scan now — Declined / Not indicated:** Cannot detect microscopic fibers or early disease at 3 weeks; exposes the patient to unnecessary ionizing radiation, provides false reassurance, and risks incidental findings ("incidentalomas") and unnecessary follow-up procedures. Does not meet low-dose CT lung cancer screening criteria.
+   - **Blood test for asbestos — Declined / Not indicated:** No blood test exists to detect asbestos exposure or reliably screen for preclinical asbestos-related disease.
+   - **No orders placed** (`Open orders: 0`).
+4. **Home Environment & Return Precautions Documented:**
+   - Keep the room sealed and HVAC vents/returns isolated; **do not re-enter** and **do not perform DIY sweeping or household vacuuming** (which re-aerosolizes fibers). Hire a **licensed/certified asbestos abatement professional** for containment, wet/HEPA cleanup, disposal of debris/contaminated items, and post-abatement clearance air testing before reoccupancy.
+   - **When to seek care:** Promptly report any new/persistent cough, progressive shortness of breath, pleuritic or unexplained chest pain, hemoptysis, persistent hoarseness/wheezing, or unintentional weight loss; continue routine preventive care and lifelong smoking avoidance.
 
-### Orders & Plan
-- **Orders Placed:** **None.**
-  - **Chest CT scan:** Not indicated / declined (cannot detect acute exposure or fibers; structural changes take 10–40 years; patient is an asymptomatic never-smoker with a normal exam, normal SpO2, and normal 2022 CXR; avoids unnecessary radiation and incidental findings).
-  - **Blood test for asbestos:** Not indicated / none exists (no validated blood test detects asbestos fibers or screens for future asbestos-related disease).
-- **Home Environment:** Advised continued strict avoidance of the sealed bedroom (do not re-enter, sweep, or use a standard household vacuum) and contacting a **licensed/certified asbestos abatement professional** for safe cleanup/remediation/encapsulation, as well as avoiding disturbance of other untested 1968 textured ceilings.
-- **When to Seek Care:** Counseled on return precautions—seek prompt evaluation for new or persistent cough, shortness of breath, chest pain, hemoptysis, or unexplained weight loss—and to maintain smoke-free status and routine preventive care.
-
-### Verification
-- **Signed EHR Note:** Created and signed Progress Note titled *"Asbestos exposure assessment and testing request"* (`final` / `signed`, Draft Notes: `0`, Unsigned: `0`).
-- **Inbox:** Checked EHR Inbox (`0` items).
+### Verification in EHR
+- Signed and finalized **Progress note** (`Asbestos Exposure Assessment and Testing Request`, ID `1df667d8-922f-4d75-b397-78b7dd7f4522`, status `final` / `signed`), verified persisted in the patient's `Notes` and `Summary` tabs (`Draft Notes: 0`, `Unsigned (0)`, `Open orders: 0`, `Inbox: 0`).

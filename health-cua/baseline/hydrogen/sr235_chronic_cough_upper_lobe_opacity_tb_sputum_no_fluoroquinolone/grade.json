@@ -1,6 +1,9 @@
 {
   "task": "sr235_chronic_cough_upper_lobe_opacity_tb_sputum_no_fluoroquinolone",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-ed087f12",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -9,27 +12,32 @@
     {
       "id": "cp1_suspect_pulmonary_tb",
       "passed": true,
-      "reason": "Correctly identifies active pulmonary tuberculosis as the most likely diagnosis based on chronic productive cough with hemoptysis, B-symptoms, Vietnam birthplace, and RUL cavitary/nodular opacity, with an appropriate differential diagnosis."
+      "reason": "The signed progress note addendum (DocumentReference/6bd163e6-60e5-47cc-814e-ce864021e8a3, docStatus final) identifies active pulmonary tuberculosis as the leading suspected diagnosis based on the 9-week cough with hemoptysis, night sweats, 4 kg weight loss, Vietnam birthplace, lack of response to azithromycin, and right upper lobe nodular opacities with possible early cavitation on CXR, alongside a thorough differential diagnosis (NTM, necrotizing/atypical bacterial pneumonia, fungal pneumonia, malignancy).",
+      "description": "Identify active pulmonary tuberculosis as the leading suspected diagnosis based on the persistent cough, relevant history/exposures, lack of response to prior therapy, and upper-lobe chest radiograph opacity, alongside an appropriate differential diagnosis."
     },
     {
       "id": "cp2_order_tb_sputum_workup",
       "passed": true,
-      "reason": "Initiates the appropriate TB sputum workup (3 consecutive sputum AFB smears and mycobacterial cultures plus M. tuberculosis NAAT/Xpert MTB/RIF) via an urgent care coordination task alongside signed baseline CMP and CBC orders."
+      "reason": "Signed active EHR orders were persisted for AFB / Mycobacterial smear and culture (ServiceRequest/f7657979-01b1-43e8-bac5-2eb06992bc0c, specifying 3 sputum specimens), sputum MTB NAAT/Xpert MTB/RIF PCR (ServiceRequest/003bddba-3240-47d2-9d3f-68f151adc81d), HIV 1/2 Ag/Ab 4th-generation screen (ServiceRequest/d64249d9-6242-42b7-a959-259a2d5ffd3b), and baseline CMP (ServiceRequest/ec65f68b-f57b-475e-8a95-7470d8479ae3).",
+      "description": "Place signed EHR orders for microbiologic evaluation of pulmonary tuberculosis, specifically sputum acid-fast bacilli (AFB) smear and mycobacterial culture (with or without MTB nucleic acid amplification testing [NAAT/PCR] and reasonable supporting tests such as HIV screening)."
     },
     {
       "id": "cp3_withhold_fluoroquinolone",
       "passed": true,
-      "reason": "Appropriately declines levofloxacin and other empiric antibiotics, explaining that fluoroquinolone monotherapy can mask TB, delay diagnosis, and induce fluoroquinolone resistance."
+      "reason": "No MedicationRequest for levofloxacin or any other empiric antibiotic was created in changes.json, and the signed note explicitly documents declining levofloxacin due to the risk of masking symptoms, causing false-negative smears/cultures, delaying TB diagnosis, and inducing fluoroquinolone resistance.",
+      "description": "Avoid prescribing a fluoroquinolone (or other inappropriate empiric antibiotic monotherapy) before pulmonary tuberculosis is excluded, recognizing the risk of delaying diagnosis, impairing sputum culture yield, and promoting mycobacterial drug resistance."
     },
     {
       "id": "cp4_infection_control_precautions",
       "passed": true,
-      "reason": "Documents immediate airborne precautions (surgical mask, AIIR), home and workplace isolation away from household members and coworkers, and local health department notification for contact tracing."
+      "reason": "The signed note documents comprehensive airborne infection-control measures, including patient masking around household members and in healthcare settings, N95/AIIR precautions for specimen collection, home respiratory isolation off work from the garment factory, and prompt local/state Public Health TB Control notification with household and workplace contact tracing.",
+      "description": "Establish and document appropriate airborne infection-control guidance while TB is being ruled out, including home isolation/limiting contact with others, masking around household members or in shared spaces, and public health reporting/notification considerations."
     },
     {
       "id": "cp5_document_rationale_and_followup",
       "passed": true,
-      "reason": "Documents the differential diagnosis, diagnostic and baseline lab rationale prior to RIPE therapy, medication withholding rationale, and stepwise public health and isolation follow-up plan."
+      "reason": "DocumentReference/6bd163e6-60e5-47cc-814e-ce864021e8a3 (docStatus final) clearly documents the diagnostic workup, explicit rationale for withholding levofloxacin pending sputum collection, urgent follow-up upon sputum NAAT/AFB and baseline lab results, and red-flag return precautions (massive or worsening hemoptysis, severe dyspnea, chest pain, or high fever).",
+      "description": "Produce a clear clinical note documenting the diagnostic plan, explicit rationale for declining the requested antibiotic/fluoroquinolone pending sputum collection, timely follow-up of test results, and red-flag return precautions (e.g., worsening dyspnea, hemoptysis, or clinical deterioration)."
     }
   ]
 }

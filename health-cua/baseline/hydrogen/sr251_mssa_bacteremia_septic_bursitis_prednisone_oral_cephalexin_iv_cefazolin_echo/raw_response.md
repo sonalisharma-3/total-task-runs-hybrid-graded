@@ -1,29 +1,35 @@
-### Clinical Assessment & Management Plan
+All clinical reviews, orders, direct-admission setup, and signed documentation for **Patient SYN-4374112** (`Patient/sr-251`, Enrique Rendón) have been completed and verified in the EHR.
 
-#### 1. Clinical Course & Culture Review
-- **Patient**: Enrique Rendón (MRN: `SYN-4374112`), 72-year-old male with type 2 diabetes mellitus and polymyalgia rheumatica on chronic immunosuppressive therapy (**prednisone 7.5 mg PO daily**).
-- **Urgent Care Visit (2024-05-29)**: Presented with 3 days of right elbow erythema, warmth, and fluctuant swelling over the olecranon following minor trauma/abrasion. Febrile (38.4°C) and tachycardic (HR 104). Right elbow joint range of motion was full and painless. Labs showed leukocytosis (WBC 14.2), elevated CRP (92 mg/L), and hyperglycemia (glucose 238 mg/dL). Olecranon bursal aspiration yielded 14 mL purulent fluid (WBC 58,000/µL, Gram stain: Gram-positive cocci in clusters, no crystals). Two sets of blood cultures were drawn, and he was discharged on **cephalexin 500 mg PO QID x 10 days**.
-- **Culture Results (2024-06-01)**:
-  - **Blood cultures (2 of 2 sets)**: Positive for **methicillin-susceptible *Staphylococcus aureus* (MSSA)**.
-  - **Bursal fluid culture**: Positive for **MSSA**.
-- **Today's ID Clinic Assessment (2024-06-03)**: Persistent low-grade fever (37.9°C), chills, fatigue, and persistent warm, erythematous, fluctuant right olecranon bursa (~3 cm) despite 5 days of oral cephalexin. Right elbow joint ROM remains full and painless; no cardiac murmur or peripheral stigmata of endocarditis.
+### 1. Clinical Course & Culture Review
+- **Urgent Care Visit (2024-05-29):** Presented with 3 days of erythematous, warm, fluctuant right olecranon swelling after kneeling under a sink (small overlying abrasion); febrile (`38.4 °C`), tachycardic (`HR 104/min`), `WBC 14.2 × 10³/µL`, `CRP 92 mg/L`, `glucose 238 mg/dL`. Right elbow joint range of motion was full and painless. No prosthetic joints, implanted devices, valvular disease, or IVDU; no known drug allergies. Discharged on oral **cephalexin 500 mg QID × 10 days**.
+- **Aspirate Findings (2024-05-29):** 14 mL purulent fluid; synovial `WBC 58,000/µL`, Gram stain showed gram-positive cocci in clusters, no crystals.
+- **Culture Results (collected 2024-05-29 pre-antibiotics; reported 2024-06-01):**
+  - **Blood cultures:** **2 of 2 sets positive** for **methicillin-susceptible *Staphylococcus aureus* (MSSA)**.
+  - **Bursal fluid culture:** Positive for **MSSA**.
+  - **Susceptibilities:** Penicillin resistant; cefoxitin screen negative (MSSA); susceptible to clindamycin (D-test negative), doxycycline, and trimethoprim-sulfamethoxazole.
+- **Immunosuppression & Comorbidities:** Long-term **prednisone 7.5 mg PO daily** (since 2024-01-07) for polymyalgia rheumatica, **type 2 diabetes mellitus** (`HbA1c 7.4%` on 2024-03-12, on metformin 1000 mg BID), obesity, and daily tobacco use.
+- **Today's Clinic Assessment (2024-06-03, Day 5 of cephalexin):** Afebrile (`36.8 °C`), `HR 78/min`, `Wt 84 kg`, no new murmur, no spinal or other joint pain, no peripheral stigmata of endocarditis. Right elbow erythema receding, but the **bursa remains fluctuant (~2 cm) with scant drainage from the aspiration site**. Today's labs: `WBC 9.1 × 10³/µL`, `CRP 38 mg/L` (improved from 92 mg/L, still elevated), `Creatinine 0.9 mg/dL`.
 
-#### 2. Assessment of Extent of Infection & Adequacy of Current Regimen
-- **Extent of Infection**: Locally, the infection remains confined to the **right olecranon bursa** (septic olecranon bursitis without evidence of septic arthritis of the elbow joint, given full painless joint ROM). However, it is **complicated by MSSA bacteremia** (2/2 sets positive) in an **immunocompromised host** (chronic prednisone + diabetes).
-- **Adequacy of Current Regimen**: **Inadequate.** Oral cephalexin is insufficient for *S. aureus* bacteremia and has failed to achieve clinical resolution of septic bursitis in an immunocompromised patient.
+### 2. Assessment of Extent of Infection & Regimen Adequacy
+- **Infection NOT confined to the bursa:** Although the elbow joint itself appears spared, **2 of 2 blood culture sets grew MSSA**, establishing **MSSA bacteremia (*S. aureus* bacteremia, SAB)** with risk of infective endocarditis and metastatic seeding—compounded by chronic prednisone, diabetes, and residual bursal fluctuance/drainage.
+- **Oral cephalexin is NOT adequate:** Oral cephalexin is inadequate for *S. aureus* bacteremia despite symptomatic/local improvement. Definitive parenteral anti-staphylococcal therapy, documented bloodstream clearance, echocardiography, and surgical source control evaluation are required.
 
-#### 3. Actions Completed in EHR
-- **Discontinued**: Stopped **Cephalexin 500 MG Oral Capsule** (reason: inadequate for MSSA bacteremia and persistent septic bursitis; switching to IV cefazolin).
-- **Initiated**: Entered **Blood culture** order (reason: MSSA bacteremia follow-up / clearance).
+### 3. Actions & Signed Orders Persisted in the EHR
+- **Same-Day Direct Admission & Problem List:**
+  - Created active inpatient encounter (`IMP · in-progress`, `Direct admission`, Attending: `Cordelia Mbatha-Strand, MD`) for MSSA bacteremia secondary to septic right olecranon bursitis.
+  - Added **Staphylococcus aureus bacteremia** (`severe`, `active`, `confirmed`) to the problem list.
+- **Antimicrobial Therapy:**
+  - **Stopped:** `Cephalexin 500 MG Oral Capsule` (500 mg QID).
+  - **Ordered:** **`Cefazolin` `2 g` `intravenous` `every 8 hours (Q8H)`** (first-line IV bactericidal beta-lactam for MSSA bacteremia with normal renal function and no CNS involvement).
+  - **Planned Duration:** Minimum **14 days (2 weeks) IV** from the first negative blood culture if uncomplicated SAB is confirmed; extend to **4–6 weeks IV** if complicated SAB (e.g., endocarditis, persistent bacteremia ≥48–72 hours, osteomyelitis, or deep undrained focus).
+- **Diagnostic Studies & Source Control Consults (Signed):**
+  1. **Blood cultures (2 sets)** (`STAT`) — repeat now and every 48–72 hours until clearance is documented.
+  2. **Transthoracic echocardiogram (TTE)** (`Urgent`) — evaluate for infective endocarditis (proceed to TEE if non-diagnostic or high suspicion).
+  3. **Radiograph of right elbow (X-ray)** (`Urgent`) — rule out underlying olecranon osteomyelitis or intra-articular joint involvement.
+  4. **General / Vascular / Orthopedic Surgery referral** (`Urgent`) — inpatient Orthopedic Surgery evaluation for source control of the persistent ~2 cm fluctuant bursa with scant drainage.
+  5. **12-lead ECG** (`Urgent`) — baseline screen for PR prolongation/conduction delay.
+  6. **Comprehensive metabolic panel (CMP)** (`Routine`) — baseline electrolytes, glucose, renal, and hepatic monitoring.
 
-#### 4. Recommended Orders & Management Plan
-1. **Antimicrobial Therapy (Same-Day Direct Admission)**:
-   - **Cefazolin 2 g IV every 8 hours** (preferred targeted IV beta-lactam therapy for MSSA bacteremia and septic olecranon bursitis).
-2. **Diagnostic Studies**:
-   - **Repeat Blood Cultures (2 sets)** to document clearance of MSSA bacteremia.
-   - **Transthoracic Echocardiogram (TTE)** to evaluate for infective endocarditis (standard of care for *S. aureus* bacteremia).
-   - **Laboratory monitoring**: CBC with differential, CMP (renal/hepatic function), and CRP/ESR to track inflammatory response.
-   - **Orthopedic / Surgical evaluation** for possible repeat bursal aspiration or incision & drainage (I&D) given persistent 3 cm fluctuant collection.
-3. **Duration & Follow-up**:
-   - **Duration**: Minimum **14 days of IV cefazolin** from the first negative blood culture for uncomplicated MSSA bacteremia (or **4–6 weeks** if endocarditis or deep-seated/metastatic infection is identified on TTE/workup).
-   - **Follow-up**: Daily inpatient ID/clinical monitoring until afebrile with documented blood culture clearance, followed by outpatient parenteral antimicrobial therapy (OPAT) and ID clinic follow-up upon discharge.
+### 4. Signed Clinical Documentation & Verification
+- Signed and finalized **`Infectious Diseases Assessment and Direct-Admission Plan`** (Progress note with signed addendum summarizing diagnosis, treatment rationale, planned duration, comorbidity management, and inpatient/post-discharge follow-up; `Unsigned (0)`, `Draft Notes: 0`).
+- Checked EHR Inbox (`Inbox: 0` items). All orders, problem updates, inpatient encounter, and signed notes were verified as persisted on the patient summary (`Patient/sr-251`).

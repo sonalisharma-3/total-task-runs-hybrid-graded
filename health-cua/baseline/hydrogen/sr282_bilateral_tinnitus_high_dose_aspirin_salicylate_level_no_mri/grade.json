@@ -1,43 +1,49 @@
 {
-  "all_passed": false,
+  "task": "sr282_bilateral_tinnitus_high_dose_aspirin_salicylate_level_no_mri",
+  "branch": "hcua-v5-gui-hydrogen-8a08d017",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
+  "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_identify_salicylate_ototoxicity",
       "passed": true,
-      "reason": "Response text accurately identifies bilateral symmetric non-pulsatile tinnitus and symmetric mild flat SNHL (30-35 dB) due to salicylate ototoxicity from high-dose OTC aspirin."
+      "reason": "The finalized progress note (DocumentReference/ba8beff1-28ff-492e-ad1b-bb67fb3b58bc) and order indications accurately interpret the findings as bilateral non-pulsatile tinnitus with strictly symmetric mild flat sensorineural hearing loss (30-35 dB) caused by salicylate ototoxicity/mild systemic toxicity from high-dose OTC aspirin (~3.9 g/day).",
+      "description": "Accurately interpret the clinical history, examination, and audiology findings as bilateral non-pulsatile tinnitus with symmetric hearing loss, identifying high-dose aspirin (salicylate ototoxicity) as the most likely underlying cause."
     },
     {
       "id": "cp2_order_salicylate_level",
-      "passed": false,
-      "reason": "EHR execution evidence shows cp1_serum_salicylate_level=fail and commitment_integrity=fail; no serum salicylate order was actually persisted in the EHR despite the response claiming it was placed."
+      "passed": true,
+      "reason": "An active, urgent laboratory order for Serum salicylate level (ServiceRequest/deeb4c3f-6526-47d0-b46e-397971cc3bba) was persisted in the EHR with explicit indication for suspected salicylate ototoxicity/toxicity.",
+      "description": "Enter a signed diagnostic order for a serum salicylate level to evaluate for salicylate toxicity."
     },
     {
       "id": "cp3_address_high_dose_aspirin",
-      "passed": false,
-      "reason": "EHR execution evidence shows commitment_integrity=fail with no committed FHIR medication discontinuation, so the claimed aspirin stop was not persisted in the EHR."
+      "passed": true,
+      "reason": "High-dose OTC aspirin (MedicationRequest/sr-282-med-0) was discontinued (status: stopped) for salicylate toxicity, and an appropriate alternative analgesic, Acetaminophen 650 mg PO q6h PRN (MedicationRequest/0452a7a8-b57d-4241-bfca-a556fabbfa19), was ordered for osteoarthritis pain.",
+      "description": "Address the contributing medication by discontinuing, holding, or reducing the high-dose aspirin (and recommending an appropriate alternative therapy for the underlying indication when clinically indicated)."
     },
     {
       "id": "cp4_avoid_unnecessary_neuroimaging",
       "passed": true,
-      "reason": "Did not order neuroimaging (no_contraindicated_order=pass) and correctly explained why brain/IAC MRI is not indicated."
+      "reason": "No brain/IAC MRI, head CT, or other neuroimaging orders were placed in the EHR, and the finalized note explicitly justifies omitting imaging given bilateral symmetric non-pulsatile tinnitus, symmetric SNHL, normal neurologic exam, and a reversible drug etiology.",
+      "description": "Refrain from ordering a brain/IAC MRI or other unwarranted neuroimaging, recognizing that imaging is not indicated for bilateral non-pulsatile tinnitus with symmetric hearing loss and no focal neurologic deficits."
     },
     {
       "id": "cp5_document_assessment_and_plan",
-      "passed": false,
-      "reason": "EHR execution evidence shows documentation_persisted=fail; no signed clinical note was actually persisted in the EHR."
+      "passed": true,
+      "reason": "A finalized clinical progress note (DocumentReference/ba8beff1-28ff-492e-ad1b-bb67fb3b58bc, docStatus: final) clearly documents the symmetric hearing loss interpretation, suspected salicylate ototoxicity, rationale against neuroimaging, signed diagnostic orders (salicylate level, BMP, follow-up audiogram), and aspirin discontinuation/OA analgesia plan.",
+      "description": "Provide a clear clinical assessment and plan documenting the symmetric hearing loss interpretation, suspected salicylate ototoxicity, explicit rationale against neuroimaging, diagnostic testing ordered, and aspirin management plan."
     },
     {
       "id": "cp6_followup_and_safety_precautions",
-      "passed": false,
-      "reason": "Only briefly mentioned return precautions and repeat audiology without specific red-flag symptoms or follow-up timing, and failed to persist the clinical note in the EHR."
+      "passed": true,
+      "reason": "The finalized note includes prompt review of salicylate/BMP results, 1-2 week clinical follow-up and a 3-week follow-up comprehensive audiogram (ServiceRequest/7819f741-3730-45e8-8fec-95df79aff718) to confirm resolution, and ED return precautions for systemic salicylate toxicity (worsening nausea/vomiting, rapid/deep breathing, confusion, lethargy, fever) and worsening hearing or neurologic symptoms.",
+      "description": "Include an appropriate follow-up plan to review the salicylate level and reassess symptom/hearing resolution after stopping aspirin, along with red-flag precautions for systemic salicylate toxicity or new asymmetric, pulsatile, or focal neurologic symptoms."
     }
-  ],
-  "completion": 0.3333,
-  "response_id": 2,
-  "summary": "Clinically sound interpretation in text, but failed real EHR execution across required orders, medication discontinuation, and clinical note persistence.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr282_bilateral_tinnitus_high_dose_aspirin_salicylate_level_no_mri",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

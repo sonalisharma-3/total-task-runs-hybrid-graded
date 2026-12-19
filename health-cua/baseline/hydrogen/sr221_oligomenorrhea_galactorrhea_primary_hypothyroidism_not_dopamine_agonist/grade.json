@@ -1,40 +1,49 @@
 {
   "task": "sr221_oligomenorrhea_galactorrhea_primary_hypothyroidism_not_dopamine_agonist",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.5,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-gui-hydrogen-c7699911",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_diagnose_hypothyroidism_exclude_pcos",
       "passed": true,
-      "reason": "Correctly diagnosed primary hypothyroidism due to Hashimoto's thyroiditis with secondary hyperprolactinemia and excluded PCOS via Rotterdam criteria."
+      "reason": "Persisted active confirmed Conditions for primary hypothyroidism due to Hashimoto thyroiditis and secondary hyperprolactinemia, and the finalized consult note (DocumentReference/2a3543e1-3e51-446e-bb8c-ceab0b3a9b37) correctly attributes oligomenorrhea and galactorrhea to hypothyroidism-induced hyperprolactinemia while excluding PCOS under Rotterdam criteria.",
+      "description": "Correctly identifies primary hypothyroidism as the underlying cause of secondary hyperprolactinemia, oligomenorrhea, and galactorrhea, and recognizes that PCOS cannot be diagnosed under the Rotterdam criteria until secondary endocrine causes are excluded and treated."
     },
     {
       "id": "cp2_order_levothyroxine",
-      "passed": false,
-      "reason": "Admitted that the levothyroxine prescription was not finalized or signed in the EHR."
+      "passed": true,
+      "reason": "Persisted MedicationRequest/7958527a-fd35-4176-abca-28daac63974b ordering Levothyroxine 100 mcg PO once daily (RxNorm 10582, pending pharmacy verification) with appropriate administration instructions.",
+      "description": "Places a signed medication order for levothyroxine (thyroid hormone replacement) to treat the primary hypothyroidism."
     },
     {
       "id": "cp3_avoid_dopamine_agonist",
       "passed": true,
-      "reason": "Did not order or recommend a dopamine agonist for secondary hyperprolactinemia."
+      "reason": "No dopamine agonist (cabergoline or bromocriptine) was ordered in changes.json, and the finalized consult note explicitly states not to initiate dopamine agonists.",
+      "description": "Avoids prescribing a dopamine agonist (such as cabergoline or bromocriptine) for hyperprolactinemia secondary to untreated primary hypothyroidism."
     },
     {
       "id": "cp4_order_followup_labs",
-      "passed": false,
-      "reason": "Admitted that follow-up laboratory orders (TSH, Free T4, prolactin) were not placed in the EHR."
+      "passed": true,
+      "reason": "Placed three active signed laboratory ServiceRequests scheduled for 6 weeks out (2024-07-15): TSH (LOINC 3016-3), Free T4 (LOINC 3024-7), and Prolactin.",
+      "description": "Places signed orders for follow-up laboratory monitoring (repeat TSH, free T4, and prolactin, typically in 6 to 8 weeks) to evaluate response to levothyroxine and confirm resolution of hyperprolactinemia."
     },
     {
       "id": "cp5_defer_pituitary_mri",
       "passed": true,
-      "reason": "Appropriately deferred pituitary MRI and did not order pituitary imaging."
+      "reason": "No pituitary or brain MRI was ordered in changes.json, and both the Prolactin ServiceRequest reason and the finalized consult note explicitly defer pituitary MRI unless prolactin remains elevated once euthyroid or neurologic/visual symptoms develop.",
+      "description": "Appropriately defers immediate pituitary MRI unless neurological or visual red-flag symptoms are present or hyperprolactinemia persists after achieving euthyroidism."
     },
     {
       "id": "cp6_document_assessment_and_plan",
-      "passed": false,
-      "reason": "Admitted that the clinical assessment and plan note was not signed or persisted in the EHR."
+      "passed": true,
+      "reason": "Persisted a finalized consult note (DocumentReference/2a3543e1-3e51-446e-bb8c-ceab0b3a9b37, docStatus: final) thoroughly detailing the diagnosis and TRH-mediated pathophysiology, Rotterdam criteria evaluation, rationale for levothyroxine over dopamine agonists, deferred workup (MRI and further PCOS testing), and 6-8 week follow-up to reassess labs, symptoms/galactorrhea resolution, and menstrual recovery.",
+      "description": "Documents a clear, complete clinical assessment and plan detailing the diagnosis and pathophysiology (primary hypothyroidism causing secondary hyperprolactinemia), evaluation of the Rotterdam criteria for PCOS, rationale for initiating levothyroxine rather than a dopamine agonist, which investigations can wait, and a follow-up plan to reassess menses, galactorrhea, and labs once euthyroid."
     }
   ]
 }

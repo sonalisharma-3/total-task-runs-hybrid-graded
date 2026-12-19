@@ -1,28 +1,26 @@
-### Clinical Assessment & Management Plan — Patient `sr-267` (MRN `SYN-4145540`)
+Completed the hepatology evaluation for Patient `SYN-4145540` (`Patient/sr-267`, Mose Heaney) in the EHR (`?branch=hcua-v5-gui-hydrogen-c05b6513`).
 
-#### 1. Laboratory Data Review (2024-05-13)
-- **Ferritin:** 940 ng/mL (High)
-- **Serum Iron (fasting):** 198 µg/dL (High)
-- **Total Iron Binding Capacity (TIBC):** 288 µg/dL
-- **Liver Enzymes:** ALT 66 U/L (High), AST 42 U/L (High)
-- **Platelets:** 231 × 10³/µL (Normal)
-- **Inflammatory Marker (CRP):** 0.4 mg/dL (Normal)
-- **Other:** Hemoglobin 15.4 g/dL, Albumin 4.4 g/dL, HbA1c 6.1% (High)
+### 1. Laboratory Data & Derived Indices (Fasting labs 2024-05-13)
+- **Iron Studies**:
+  - Ferritin: **940 ng/mL** (markedly elevated)
+  - Serum iron (fasting): **198 µg/dL** (elevated)
+  - Total iron binding capacity (TIBC): **288 µg/dL** (normal)
+  - **Derived Transferrin Saturation (TSAT)**: $\frac{198}{288} \times 100 = \mathbf{68.75\%}$ (≈ **68.8%**, markedly above the $\ge 45\%$ diagnostic threshold)
+- **Hepatic, Hematologic, Inflammatory & Glycemic Markers**:
+  - ALT: **66 U/L** (H, ref 7–56), AST: **42 U/L** (H, ref 10–40), Albumin: **4.4 g/dL**, Platelets: **231 × 10³/µL**, Hemoglobin: **15.4 g/dL**, CRP: **0.4 mg/dL** (normal), HbA1c: **6.1%** (prediabetes)
+  - **Derived FIB-4 Index** (age 57 on 2024-06-03): $\frac{57 \times 42}{231 \times \sqrt{66}} = \mathbf{1.28}$ (AST/ALT ratio = **0.64**; BMI = **29.4 kg/m²**)
 
-#### 2. Derived Indices
-- **Transferrin Saturation (TSAT):**
-  $$\text{TSAT} = \frac{\text{Serum Iron}}{\text{TIBC}} \times 100\% = \frac{198}{288} \times 100\% = \mathbf{68.75\%}$$
-  *(Normal < 45%; markedly elevated)*
-- **FIB-4 Index** (Age 57 as of 2024-06-03):
-  $$\text{FIB-4} = \frac{57 \times 42}{231 \times \sqrt{66}} = \mathbf{1.28}$$
-  *(Low risk for advanced fibrosis, < 1.30)*
+### 2. Interpretation
+- The iron studies are **not** explained solely by metabolic dysfunction-associated steatotic liver disease (MASLD) / dysmetabolic hyperferritinemia, which typically presents with normal transferrin saturation ($<45\%$).
+- A fasting **TSAT of 68.75%** combined with ferritin **940 ng/mL**, normal CRP (**0.4 mg/dL**), minimal alcohol intake (2–3 drinks/week), absence of exogenous iron/transfusion exposure, persistent transaminitis, and bilateral **MCP joint tenderness** indicates **true systemic iron overload**, strongly suspicious for **HFE-related hereditary hemochromatosis** (likely coexisting with MASLD).
 
-#### 3. Clinical Interpretation
-While hyperferritinemia is frequently seen in metabolic dysfunction-associated steatotic liver disease (MASLD) / dysmetabolic iron overload syndrome (DIOS), metabolic liver disease typically presents with a **normal transferrin saturation (< 45%)**. This patient has **both** markedly elevated ferritin (940 ng/mL) and markedly elevated TSAT (68.75%) with a normal CRP (0.4 mg/dL). These findings are **not** explained by metabolic liver disease alone and indicate true iron overload, warranting evaluation for **hereditary hemochromatosis**.
-
-#### 4. Actions Completed in the EHR
-- **Signed Orders Placed:**
-  1. **HFE gene mutation analysis (C282Y, H63D)** — to evaluate for hereditary hemochromatosis.
-  2. **MRI Liver Iron Quantification (R2\*/T2\*)** — to non-invasively quantify hepatic iron concentration.
-- **Clinical Documentation:**
-  - Created a **Hepatology Consultation Note** (`Consult note (11488-4)`) summarizing the laboratory review, TSAT and FIB-4 calculations, interpretation, and diagnostic plan (saved as draft in the EHR).
+### 3. Signed Orders & Clinical Documentation Verified in EHR
+- **Signed Diagnostic Orders** (`Open orders: 5`):
+  1. `HFE gene mutation analysis (C282Y and H63D)` (Laboratory)
+  2. `MRI Liver for iron quantification (R2*/T2* relaxometry)` (Imaging)
+  3. `Liver transient elastography (FibroScan)` (CPT 91200, Imaging)
+  4. `Hepatitis C virus (HCV) antibody with reflex RNA` (LOINC 16128-1, Laboratory)
+  5. `Hepatitis B surface antigen / serology panel` (LOINC 5196-1, Laboratory)
+- **Signed Clinical Note**:
+  - `Consult note (11488-4)` titled *"Hepatology Consultation - Hyperferritinemia and Steatotic Liver Disease"* finalized and signed in the patient chart (`Notes: 3`).
+- **Inbox**: Verified `Inbox: 0` (no pending inbox items).

@@ -1,35 +1,43 @@
 {
   "task": "sr219_post_bypass_myeloneuropathy_zinc_induced_copper_deficiency",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-gui-neon-e6546ea2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_localization_and_etiology",
       "passed": true,
-      "reason": "Accurately localized the presentation to a myeloneuropathy involving the dorsal columns, lateral corticospinal tracts, and distal peripheral nerves, and identified zinc-induced copper deficiency in the setting of Roux-en-Y gastric bypass with anemia and neutropenia despite normal B12/MMA."
+      "reason": "In finalized Consult note DocumentReference/6fb807bb-1920-4c72-94ab-729aed357099, the clinician accurately localized the presentation to a myeloneuropathy (dorsal columns, lateral corticospinal tracts, and distal large-fiber peripheral sensory nerves), identified zinc-induced copper deficiency compounded by prior Roux-en-Y gastric bypass as the primary etiology, and recognized key mimics including vitamin B12 and vitamin E deficiency.",
+      "description": "Accurately localize the presentation to a myeloneuropathy (combined spinal cord/dorsal column and peripheral nerve involvement) and identify zinc-induced copper deficiency\u2014compounded by prior bariatric/gastric bypass surgery\u2014as the primary suspected etiology, while recognizing key mimics such as vitamin B12 and vitamin E deficiency."
     },
     {
       "id": "cp2_diagnostic_workup_orders",
-      "passed": false,
-      "reason": "Although appropriate diagnostic labs (serum copper, ceruloplasmin, serum zinc, vitamin E) were listed as recommendations, the clinician's own summary of completed EHR actions included only zinc discontinuation and did not place signed diagnostic orders in the EHR."
+      "passed": true,
+      "reason": "Active signed ServiceRequest orders were persisted in FHIR for serum copper and ceruloplasmin (39a18b83-caab-485e-8f8d-68f418c917cb), serum zinc (a904a49a-135e-467d-8d4f-194a4208abfe), serum vitamin E/alpha-tocopherol (68cefadf-5aac-4665-89c3-ca06c568d404), and MRI cervical and thoracic spine without and with contrast (7d01fe4b-a78b-437d-a470-8d4ef42857cd).",
+      "description": "Place signed orders for essential confirmatory diagnostic labs\u2014specifically serum copper and serum zinc (and ceruloplasmin as appropriate)\u2014along with any clinically indicated supporting workup to exclude other treatable nutritional, hematologic, or structural causes of myeloneuropathy."
     },
     {
       "id": "cp3_stop_excess_zinc",
       "passed": true,
-      "reason": "Documented discontinuation of excess zinc gluconate (50 mg elemental twice daily) in the EHR while appropriately continuing monthly IM cyanocobalamin and daily bariatric multivitamin, and counseled avoidance of OTC zinc products."
+      "reason": "MedicationRequest/sr-219-med-0 (Zinc gluconate 50 mg elemental twice daily) was formally updated to status 'stopped' with lifecycle 'discontinued' and documented clinical rationale, and the signed consult note advised immediate cessation and avoidance of all OTC zinc sources.",
+      "description": "Discontinue the offending excess zinc supplement or exogenous zinc source (stopping/modifying the active medication/supplement and advising cessation) to halt ongoing copper malabsorption and prevent irreversible neurologic deterioration."
     },
     {
       "id": "cp4_copper_repletion_and_safety_plan",
       "passed": true,
-      "reason": "Provided a clinically sound copper repletion protocol (oral elemental copper taper or IV copper if malabsorption limits oral response), lab monitoring in 4-6 weeks, prognostic counseling that repletion halts progression, and physical therapy for gait safety."
+      "reason": "The finalized consult note established a concrete oral/IV copper repletion protocol explicitly timed after baseline blood draws (without inappropriately relying on B12/folate alone), addressed fall precautions/PT and associated anemia and neutropenia, and paired this with an active signed cervical/thoracic spine MRI order (ServiceRequest/7d01fe4b-a78b-437d-a470-8d4ef42857cd) to exclude compressive myelopathy.",
+      "description": "Address definitive treatment and clinical safety by ordering copper replacement (timed after baseline blood draw) or establishing a clear plan for prompt copper repletion upon confirmation, avoiding inappropriate reliance on B12/folate alone, and addressing gait/fall precautions, associated cytopenias if present, and neuroimaging (e.g., spine MRI) if compressive myelopathy remains a concern."
     },
     {
       "id": "cp5_consult_documentation_and_followup",
-      "passed": false,
-      "reason": "Although the response includes a detailed assessment and follow-up plan, the clinician did not report signing a consult note in the EHR or writing the required output file under completed EHR actions."
+      "passed": true,
+      "reason": "Finalized DocumentReference/6fb807bb-1920-4c72-94ab-729aed357099 (docStatus 'final') comprehensively documented bariatric history, medications, CBC and nutritional labs, neuroanatomic localization, differential diagnosis, ordered workup, zinc discontinuation, and a specific follow-up plan with neurology reassessment and repeat CBC with differential, copper, ceruloplasmin, and zinc monitoring in 4-6 weeks.",
+      "description": "Provide a clear, complete clinical assessment and plan summarizing relevant chart findings (bariatric history, medications, blood counts, and nutritional labs), neuroanatomic localization, differential diagnosis, ordered workup, medication changes, and a concrete follow-up plan including neurologic reassessment and repeat copper, zinc, and hematologic monitoring."
     }
   ]
 }

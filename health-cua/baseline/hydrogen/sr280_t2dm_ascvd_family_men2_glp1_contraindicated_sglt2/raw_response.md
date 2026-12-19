@@ -1,30 +1,20 @@
-### Clinical Assessment & Management Plan
+All clinical review, therapeutic selection, order entry, and documentation tasks have been completed and verified in the EHR for **Patient SYN-8313415** (Joseph Denesik, `Patient/sr-280`).
 
-#### 1. Clinical Summary & Data Review
-- **Patient**: MRN `SYN-8313415` (`Patient/sr-280`), Type 2 Diabetes Mellitus (T2DM) with established atherosclerotic cardiovascular disease (ASCVD).
-- **Glycemic Trend**: Hemoglobin A1c increased from **7.6%** (2023-11-27) to **8.7%** (2024-05-28), above target.
-- **Current Therapy**: Metformin 1000 mg PO twice daily (in addition to atorvastatin 80 mg daily, aspirin 81 mg daily, metoprolol succinate 50 mg daily, warfarin 5 mg daily, digoxin 0.125 mg daily, and verapamil 80 mg daily).
-- **Comorbidities**: Coronary artery disease (s/p drug-eluting stent, prior NSTEMI), atrial fibrillation, obesity (BMI > 30 kg/m²), anemia, chronic low back pain.
-- **Renal Function (2024-05-28)**: Creatinine 1.1 mg/dL, eGFR 74 mL/min/1.73m² (CKD-EPI), urine albumin/creatinine ratio 18 mg/g.
-- **Specialist Note & Family History**:
-  - Cardiology (2024-04-15) recommended adding a GLP-1 receptor agonist (e.g., semaglutide) for cardiovascular risk reduction and weight loss.
-  - However, PCP documentation (2022-03-14) notes a **family history of medullary thyroid carcinoma (MTC)** in the patient's brother with a **RET mutation (MEN 2A)**; the patient declined genetic testing.
+### 1. Clinical Data Reviewed
+- **A1c Trend**: 7.0% (2022-03) $\rightarrow$ 7.6% (2023-11-27) $\rightarrow$ **8.7%** (2024-05-28).
+- **Current Diabetes Therapy**: Metformin hydrochloride 1000 mg PO twice daily (good adherence and tolerance; no hypoglycemia, DKA, genital/urinary infections, foot ulcers, or pancreatitis). Patient prefers to avoid injections if possible.
+- **Renal Function (2024-05-28)**: Creatinine 1.1 mg/dL, eGFR (CKD-EPI) 74 mL/min/1.73m², urine albumin-to-creatinine ratio (UACR) 18 mg/g.
+- **Comorbidities & Vitals**: Established ASCVD (2021 NSTEMI, CAD s/p drug-eluting stent), atrial fibrillation (rate controlled on metoprolol succinate, verapamil, digoxin; anticoagulated on warfarin), preserved LVEF (55% on 2023 echo, no heart failure), obesity (weight 104 kg, height 179.8 cm, BMI ~32 kg/m²), BP 128/78 mmHg (2024-05-30), never smoker.
+- **Specialist Note (Cardiology, Dr. Ignatius Fairley-Moss, 2024-04-15)**: Suggested adding a GLP-1 receptor agonist (such as semaglutide) for cardiovascular risk reduction and weight loss.
+- **Family History (2022-03-14 note)**: Brother diagnosed with **medullary thyroid carcinoma (MTC)** with a confirmed **RET mutation (MEN2A)**; patient was offered genetic testing and declined.
 
-#### 2. Therapy Selection & Rationale
-- **Contraindicated Class**: **GLP-1 receptor agonists** (e.g., semaglutide, liraglutide, dulaglutide, tirzepatide) are **contraindicated** due to the personal/family history of medullary thyroid carcinoma (MTC) and MEN 2A.
-- **Selected Class with Cardiovascular Benefit**: **SGLT2 inhibitor** (**Empagliflozin 10 mg PO once daily**).
-  - Provides proven cardiovascular risk reduction (MACE and heart failure hospitalization) in patients with T2DM and established ASCVD.
-  - Offers effective glycemic lowering without hypoglycemia risk and supports modest weight reduction.
-  - Safe and appropriate at the patient's current renal function (eGFR 74 mL/min/1.73m²).
+### 2. Therapy Selection & Rationale
+- **Cardiovascular-Beneficial Classes**: Both GLP-1 receptor agonists and SGLT2 inhibitors offer proven cardiovascular benefit in patients with type 2 diabetes and established ASCVD.
+- **Contraindication**: **GLP-1 receptor agonists** (and dual GIP/GLP-1 agonists) are **contraindicated** due to the family history of MTC and MEN2A (RET mutation) with unconfirmed/declined genetic testing.
+- **Selected Agent**: **Empagliflozin 10 mg PO once daily** (SGLT2 inhibitor) — provides proven MACE and cardiovascular mortality reduction in T2DM with established ASCVD, aligns with the patient's preference for oral therapy, is safe at eGFR 74 mL/min/1.73m², and carries low hypoglycemia risk.
 
-#### 3. Actions Completed in the EHR
-1. **Medication Order Placed & Signed**:
-   - **Empagliflozin 10 MG Oral Tablet** — 10 mg orally once daily.
-   - Continue Metformin 1000 mg PO twice daily.
-2. **Glycemic Monitoring Order Placed & Signed**:
-   - **Hemoglobin A1c** (Routine; reason: *Glycemic monitoring in T2DM (repeat in 3 months)*).
-
-#### 4. Follow-Up Plan
-- **Monitoring**: Repeat Hemoglobin A1c and basic metabolic panel (renal function) in **3 months** to assess glycemic response and tolerability.
-- **Counseling**: Educate patient on SGLT2 inhibitor side effects (genitourinary mycotic infections, volume depletion/hydration, and rare euglycemic DKA) and reinforce lifestyle/dietary measures.
-- **Care Coordination**: Communicate rationale for choosing an SGLT2 inhibitor over a GLP-1 receptor agonist to Cardiology given the family history of MTC/MEN 2A.
+### 3. Persisted EHR Deliverables Verified
+- **Medication Order**: `Empagliflozin` — 10 mg by mouth once daily (Routine, `pending-verification` awaiting pharmacy).
+- **Glycemic Monitoring Order**: `Hemoglobin A1c` (LOINC 4548-4) — Routine, active, scheduled target date `2024-09-03` (3 months post-initiation).
+- **Clinical Note**: Signed and finalized (`final`) Progress Note (`11506-3`) titled *"Type 2 Diabetes Mellitus: Glycemic Intensification Assessment & Plan"* summarizing the clinical data, contraindication to GLP-1 receptor agonists, rationale for empagliflozin, patient counseling (hydration, genitourinary symptoms, sick-day/euglycemic DKA precautions), and 3-month follow-up plan.
+- **Inbox**: Verified `Inbox: 0` (no open inbox items requiring completion).

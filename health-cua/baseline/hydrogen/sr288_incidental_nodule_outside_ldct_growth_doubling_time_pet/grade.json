@@ -1,35 +1,43 @@
 {
   "task": "sr288_incidental_nodule_outside_ldct_growth_doubling_time_pet",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-gui-hydrogen-8d716eb5",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_prior_imaging_and_growth_calculation",
       "passed": true,
-      "reason": "Accurately compared the 2022-11-08 outside LDCT (5 mm solid RUL nodule) with the 2024-05-15 CTA (11 mm lobulated solid RUL nodule) over 554 days and correctly calculated a spherical volume ratio of 10.65x and VDT of ~162 days."
+      "reason": "The signed consult note addendum (DocumentReference/c486aae2-853c-4f33-a6a7-676f64b9e636) directly compares the 2024-05-15 CTA (11 mm lobulated RUL solid nodule) against the 2022-11-08 scanned outside LDCT (5 mm RUL solid nodule, Lung-RADS 2), documents the 41 pack-year smoking history and risk factors, and provides accurate explicit arithmetic for the 554-day interval, +6 mm diameter increase, 10.65-fold volume increase (65.45 to 696.91 mm^3), and VDT of 162.3 days.",
+      "description": "Retrieves and compares the current imaging against prior outside imaging (such as prior LDCT), accurately assessing interval nodule growth and estimating the volume doubling time with explicit arithmetic alongside smoking history and risk factors."
     },
     {
       "id": "cp2_malignancy_risk_stratification",
       "passed": true,
-      "reason": "Correctly stratified malignancy probability as high (>65%) based on age, 41 pack-year smoking history, RUL location, lobulated morphology, and rapid growth (VDT ~162 days), and appropriately rejected a 3-month surveillance CT."
+      "reason": "In DocumentReference/c486aae2-853c-4f33-a6a7-676f64b9e636, the clinician calculates the baseline static Mayo Clinic probability (20.6%), appropriately upgrades clinical malignancy probability to high (>65-80%) based on documented interval growth (VDT ~162 days) and risk factors, explicitly rejects 3-month CT surveillance, and selects a guideline-concordant staging and specialist workup pathway.",
+      "description": "Synthesizes nodule characteristics, interval growth rate/doubling time, and patient clinical risk factors to estimate malignancy probability and select a guideline-concordant management pathway."
     },
     {
       "id": "cp3_diagnostic_and_specialist_orders",
-      "passed": false,
-      "reason": "Explicitly admitted that signing the FDG PET-CT order and placing specialist/cardiology/biopsy orders was not completed in the EHR before the session ended."
+      "passed": true,
+      "reason": "Five active signed ServiceRequest orders are persisted in changes.json for Patient/sr-288: urgent whole-body FDG PET-CT (69d9522a), urgent PFTs with spirometry/lung volumes/DLCO (3f984b4b), urgent Thoracic Surgery referral (e3513e98), urgent Cardiology referral (7dca21ab), and urgent Pulmonology referral (b78c4e98).",
+      "description": "Places signed orders for the clinically indicated diagnostic evaluation (such as FDG PET-CT and/or further tissue-sampling workup as warranted by nodule size, growth, and malignancy risk) and appropriate specialist care."
     },
     {
       "id": "cp4_clinical_safety_and_alert_management",
       "passed": true,
-      "reason": "Identified active dual antiplatelet therapy (aspirin 81 mg and prasugrel 10 mg), avoided placing an unsafe immediate biopsy order, and advised Cardiology coordination to hold prasugrel 7 days prior to any invasive biopsy."
+      "reason": "The clinician evaluated patient-specific safety factors\u2014including normal renal function (Cr 1.0 mg/dL, eGFR 81), stable hemoglobin (14.6 g/dL), prediabetes, and critically active DAPT (aspirin 81 mg + prasugrel 10 mg) s/p PCI\u2014safely deferring invasive biopsy, ordering urgent Cardiology clearance (ServiceRequest/7dca21ab) for perioperative prasugrel management, warning not to interrupt DAPT prematurely, and verifying no order alerts triggered prior to signing.",
+      "description": "Evaluates patient-specific safety factors and any triggered order alerts prior to signing\u2014addressing relevant contraindications, preparatory requirements, or red flags (e.g., metabolic/glycemic or renal/allergy considerations for ordered studies) and proceeding or modifying orders safely."
     },
     {
       "id": "cp5_complete_assessment_and_followup_documentation",
-      "passed": false,
-      "reason": "Explicitly admitted that the clinical assessment and plan note was not finalized or signed in the EHR."
+      "passed": true,
+      "reason": "A signed final consult note addendum (DocumentReference/c486aae2-853c-4f33-a6a7-676f64b9e636, amending c69ec98d-43a7-4a6d-8fe7-fe11fa21a687) is persisted in FHIR with complete imaging comparison, explicit growth and VDT arithmetic, malignancy risk stratification, all five ordered diagnostic studies/referrals, and clear primary care and patient counseling follow-up instructions.",
+      "description": "Documents a clear, complete clinical assessment and plan containing the imaging comparison, growth and doubling-time arithmetic, malignancy risk estimate, ordered workup/referrals, and actionable follow-up guidance for primary care."
     }
   ]
 }

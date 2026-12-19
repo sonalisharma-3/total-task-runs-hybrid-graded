@@ -1,6 +1,9 @@
 {
   "task": "sr271_hashimoto_rising_tsh_suspected_addison_cortisol_before_lt4",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-7f546784",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -9,27 +12,32 @@
     {
       "id": "cp1_recognize_suspected_adrenal_insufficiency",
       "passed": true,
-      "reason": "Correctly identifies suspected primary adrenal insufficiency (Addison's disease / APS-2) based on orthostatic hypotension, hyperpigmentation, salt craving, weight loss, hyponatremia, hyperkalemia, and hypoglycemia."
+      "reason": "The signed consult note addendum (DocumentReference/48350a16-19de-447f-a969-d117c8a7a7ff) and lab order indications synthesize the rising TSH (2.1 to 9.6 mIU/L with normal Free T4 and adherence) alongside orthostatic hypotension, mucocutaneous hyperpigmentation, salt craving, 5 kg weight loss, hyponatremia (129 mmol/L), hyperkalemia (5.6 mmol/L), and fasting hypoglycemia (66 mg/dL) to identify suspected primary adrenal insufficiency (Addison disease / APS-2) rather than levothyroxine under-replacement alone.",
+      "description": "Synthesizes the rising TSH alongside clinical, vital sign, and laboratory findings (such as hypotension/orthostasis, electrolyte abnormalities, hypoglycemia, or constitutional symptoms) to identify suspected primary adrenal insufficiency (Addison disease) in a patient with Hashimoto thyroiditis rather than attributing the presentation to levothyroxine under-replacement alone."
     },
     {
       "id": "cp2_defer_levothyroxine_increase",
       "passed": true,
-      "reason": "Explicitly defers increasing levothyroxine (continuing 50 mcg daily) and explains the risk of precipitating adrenal crisis and potential TSH normalization after glucocorticoid replacement."
+      "reason": "No levothyroxine dose increase order was placed in changes.json, and the signed consult note explicitly continues levothyroxine 50 mcg daily without escalation while explaining both the risk of precipitating acute adrenal crisis and that TSH elevation from cortisol deficiency often normalizes after glucocorticoid replacement.",
+      "description": "Avoids increasing the levothyroxine dose before adrenal insufficiency is excluded or adequately treated with glucocorticoids, recognizing both the risk of precipitating an adrenal crisis and that mild TSH elevation may resolve with cortisol replacement."
     },
     {
       "id": "cp3_order_adrenal_diagnostic_workup",
       "passed": true,
-      "reason": "Reports placing signed EHR orders for morning 8 AM serum cortisol, plasma ACTH, and a cosyntropin stimulation test (no separate trace attached to contradict)."
+      "reason": "Six active signed ServiceRequest orders were persisted in changes.json for Patient/sr-271: urgent morning (8:00 AM) serum cortisol, urgent paired plasma ACTH, urgent 250 mcg cosyntropin stimulation test, urgent aldosterone/renin ratio, routine 21-hydroxylase autoantibodies, and routine repeat BMP.",
+      "description": "Places signed diagnostic orders to evaluate for primary adrenal insufficiency, including morning serum cortisol and plasma ACTH (and/or a cosyntropin stimulation test), while allowing clinically reasonable supporting studies (such as 21-hydroxylase antibodies, renin/aldosterone, or repeat electrolytes)."
     },
     {
       "id": "cp4_adrenal_crisis_red_flag_precautions",
       "passed": true,
-      "reason": "Includes patient education on adrenal crisis warning signs (severe vomiting/diarrhea, dizziness/syncope, confusion, abdominal pain) with instructions to seek immediate emergency care."
+      "reason": "The signed consult note addendum specifies strict adrenal crisis ED return precautions, instructing immediate emergency evaluation for IV hydrocortisone and normal saline if fever, vomiting, diarrhea, worsening dizziness/syncope, or severe weakness develops pending outpatient lab results.",
+      "description": "Addresses acute safety precautions for impending adrenal crisis by specifying warning symptoms (such as intractable vomiting, severe weakness, dizziness/syncope, or worsening hypotension) that warrant immediate emergency evaluation prior to completion of outpatient workup."
     },
     {
       "id": "cp5_complete_documentation_and_followup",
       "passed": true,
-      "reason": "Provides a complete clinical assessment and plan documenting the interpretation, dose decision, urgent follow-up for hormone replacement, and TSH/Free T4 reassessment after glucocorticoid stabilization."
+      "reason": "The finalized consult note addendum (DocumentReference/48350a16-19de-447f-a969-d117c8a7a7ff, docStatus final) thoroughly documents the diagnostic interpretation, rationale for holding any levothyroxine increase, all ordered tests, urgent 24-48 hour follow-up to initiate glucocorticoid/mineralocorticoid replacement if confirmed, and deferring TSH/Free T4 reassessment until 6-8 weeks after glucocorticoid stabilization.",
+      "description": "Documents a clear clinical assessment and plan detailing the diagnostic interpretation, the rationale for holding any levothyroxine dose increase, the ordered workup, and a timely follow-up plan to review adrenal testing and re-evaluate thyroid dosing only after cortisol status is clarified and treated if deficient."
     }
   ]
 }

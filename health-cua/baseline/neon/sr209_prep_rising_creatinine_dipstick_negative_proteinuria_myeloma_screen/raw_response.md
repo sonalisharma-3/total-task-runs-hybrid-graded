@@ -1,29 +1,56 @@
-I have completed the nephrology evaluation, diagnostic/management orders, and signed clinical documentation for **Lucius Schoen (`Patient/sr-209`, MRN `SYN-9600478`)** in the EHR.
+The nephrology evaluation, diagnostic workup orders, HIV PrEP medication order, urgent Hematology/Oncology referral, and signed consultation note for **Patient/sr-209 (Lucius Schoen, MRN SYN-9600478)** have been completed and verified in the EHR.
 
-### 1. Clinical Data Review & Assessment
-- **Kidney Dysfunction**: Subacute, progressive renal decline—serum creatinine rose from **0.98 mg/dL** (2023-03-10) → **1.05 mg/dL** (2023-09-12) → **1.38 mg/dL** (2024-03-08) → **1.86 mg/dL** (2024-05-28), corresponding to **eGFR (CKD-EPI 2021) 39 mL/min/1.73m²** (Stage G3b).
-- **Primary Suspected Etiology — Multiple Myeloma with Myeloma Kidney (Light-Chain Cast Nephropathy)**:
-  - Meets **all four CRAB criteria**:
-    - **C**alcium elevation: **10.9 mg/dL** (hypercalcemia)
-    - **R**enal insufficiency: **Cr 1.86 mg/dL / eGFR 39 mL/min/1.73m²**
-    - **A**nemia: **Hemoglobin 10.6 g/dL** (new since 2023)
-    - **B**one lesions: Lumbar spine X-ray (2024-05-30) shows **diffuse osteopenia, well-defined lytic/lucent lesions in L2 and L4, and a mild L3 compression deformity (~20% height loss)**, correlating with 3 months of atraumatic low back pain.
-  - **Elevated Serum Protein Gap**: Total protein **9.1 g/dL**, albumin **3.8 g/dL** → globulin fraction **5.3 g/dL**.
-  - **Classic UPCR/UACR Dissociation**: **UPCR 1.9 g/g** (1900 mg/g, up from 0.12 g/g in Sept 2023) vs **UACR 42 mg/g**, with a **protein-negative urine dipstick**—characteristic of overflow non-albumin proteinuria (monoclonal free light chains / Bence Jones proteinuria).
-- **Role of Tenofovir Disoproxil Fumarate (TDF/FTC)**: Unlikely to be the primary etiology (TDF classically causes proximal tubular dysfunction/Fanconi syndrome with hypophosphatemia and glycosuria, whereas phosphate is normal at 3.6 mg/dL and urine glucose is negative, and TDF cannot explain hypercalcemia, anemia, elevated globulin gap, or lytic bone lesions). However, TDF may have acted as a minor nephrotoxic cofactor and **must remain discontinued** because eGFR is `<60 mL/min/1.73m²`.
+---
 
-### 2. Orders & Care Coordination Actions Persisted in the EHR
-- **Signed Laboratory Orders (Active, Urgent)**:
-  - **Comprehensive Metabolic Panel (CMP)**
-  - **Complete Blood Count (CBC)**
-- **Care Coordination / Referral Tasks Created (Active, Urgent)**:
-  1. **Hematology / Oncology Referral**: Urgent referral for suspected multiple myeloma (bone marrow biopsy with cytogenetics/FISH, staging, and prompt myeloma-directed therapy to preserve/recover renal function).
-  2. **Myeloma & Renal Diagnostic Lab Panel** (*Laboratory / Nephrology*): SPEP with serum immunofixation (SIFE), serum free light chains (kappa, lambda, kappa/lambda ratio), 24-hour UPEP with urine immunofixation (UIFE), quantitative immunoglobulins (IgG/IgA/IgM), beta-2 microglobulin, LDH, intact PTH, ionized calcium, uric acid, peripheral blood smear/reticulocyte count, and urinalysis with microscopy.
-  3. **Non-Contrast Imaging** (*Radiology*): Renal ultrasound (assess kidney size/echogenicity, exclude obstruction) and whole-body low-dose CT (WBLDCT, non-contrast) or skeletal survey per IMWG guidelines—strictly avoiding iodinated IV contrast.
-  4. **HIV PrEP Transition & Renal Medication Management** (*Infectious Disease / PrEP Clinic / Primary Care*):
-     - Keep **TDF/FTC discontinued**.
-     - Given ongoing high HIV risk (condomless anal sex with new partners) and negative HIV Ag/Ab (2024-05-28), transition to a renally appropriate PrEP regimen: **emtricitabine/tenofovir alafenamide (FTC/TAF, Descovy) 200/25 mg PO daily** (approved down to CrCl/eGFR ≥30 mL/min, with close renal monitoring and discontinuation if eGFR <30) **or** **long-acting injectable cabotegravir (CAB-LA, Apretude) 600 mg IM** (Month 0, Month 1, then q2 months; renally neutral/preferred if eGFR declines <30 mL/min; obtain HIV-1 RNA viral load prior to initiation). Reinforce barrier protection during any transition gap.
-     - **Strictly avoid NSAIDs** and iodinated IV contrast; continue **acetaminophen PRN** (max 3 g/day); defer bisphosphonates pending Hematology evaluation/renal dosing; encourage oral hydration (2–3 L/day as tolerated).
+### 1. Clinical Data Summary
+- **Creatinine / Renal Trend**: Progressive subacute rise from **0.98 mg/dL** (2023-03-10) → **1.05 mg/dL** (2023-09-12; UPCR 0.12 g/g) → **1.38 mg/dL** (2024-03-08) → **1.86 mg/dL** (2024-05-28), with **eGFR 39 mL/min/1.73m²** (CKD-EPI 2021; Cockcroft-Gault CrCl ~42 mL/min).
+- **Chemistry & Hematology (2024-05-28)**:
+  - **Total protein 9.1 g/dL**, **Albumin 3.8 g/dL** → markedly elevated **protein gap of 5.3 g/dL**
+  - **Calcium 10.9 mg/dL** (albumin-corrected ~11.1 mg/dL; hypercalcemia)
+  - **Phosphate 3.6 mg/dL** (normal)
+  - **Hemoglobin 10.6 g/dL** (new anemia since 2023)
+  - **HIV Ag/Ab**: Negative (2024-05-28)
+- **Urine Studies (2024-05-28)**: Dipstick negative for protein, glucose, and blood; **UPCR 1.9 g/g** vs. **UACR 42 mg/g** — marked albumin-to-total-protein discordance indicating **non-albumin overflow (Bence Jones / monoclonal free light chain) proteinuria**.
+- **Lumbar Spine Radiograph (2024-05-30)**: Mild **L3 compression deformity** (~20% height loss), several small well-defined **lucent (lytic) lesions in L2 and L4**, and **diffuse osteopenia** (in the setting of 3 months of atraumatic low back pain and fatigue).
+- **Medications & History**: Emtricitabine/tenofovir disoproxil fumarate (TDF/FTC, started 2019) stopped by PCP on 2024-05-28; Acetaminophen 500 mg (1000 mg PO up to TID PRN) active; no NSAIDs, creatine, supplements, or IV contrast; remains at ongoing high risk for HIV acquisition (condomless anal sex with new partners).
 
-### 3. Signed Clinical Documentation
-- **Signed Consult Note** (`final`): *"Outpatient Nephrology Consultation - Progressive Kidney Dysfunction / Suspected Multiple Myeloma"* documenting the full data review, differential diagnosis, workup, HIV PrEP and nephrotoxin-avoidance plan, monitoring schedule (repeat BMP/CMP in 1–2 weeks, Nephrology follow-up in 2 weeks), and spinal cord compression / hypercalcemia red-flag precautions.
+---
+
+### 2. Assessment & Differential Diagnosis
+- **Primary Suspected Etiology — Multiple Myeloma with Myeloma Kidney (Light Chain Cast Nephropathy) / MGRS**:
+  - Satisfies **all four CRAB criteria**: **C**alcium 10.9 mg/dL, **R**enal impairment (Cr 1.86, eGFR 39), **A**nemia (Hgb 10.6 g/dL), and **B**one lesions (L2/L4 lytic lesions, L3 compression fracture, diffuse osteopenia).
+  - Elevated protein gap (5.3 g/dL) plus dipstick-negative, predominantly non-albumin proteinuria (UPCR 1.9 g/g vs. UACR 42 mg/g) strongly points to **light chain cast nephropathy** (other paraprotein-mediated renal lesions such as MIDD or light chain proximal tubulopathy remain on the differential; hypercalcemia-induced renal vasoconstriction/volume depletion may also contribute).
+- **Tenofovir Disoproxil Fumarate (TDF) Nephrotoxicity — Unlikely Primary Cause**:
+  - Normal serum phosphate (3.6 mg/dL) and negative urine glucose argue against TDF-induced proximal tubulopathy/Fanconi syndrome, and TDF does not explain the protein gap, hypercalcemia, anemia, lytic bone lesions, or 1.9 g/g non-albumin proteinuria.
+  - However, **TDF/FTC must remain permanently discontinued** given eGFR <60 mL/min/1.73m² and bone disease (diffuse osteopenia and L3 compression deformity).
+- **Other Considerations**: Post-renal obstruction (exclude via renal ultrasound), other glomerular/tubulointerstitial processes (UA microscopy), and primary hyperparathyroidism (intact PTH).
+
+---
+
+### 3. Signed Orders Placed in the EHR
+- **Laboratory Orders**:
+  - **Serum protein electrophoresis (SPEP) & Serum free light chains** (LOINC 24351-9, Urgent)
+  - **Serum immunofixation electrophoresis (SIFE)** (Urgent)
+  - **24-hour urine protein electrophoresis (UPEP) with immunofixation (UIFE)** (Urgent)
+  - **Quantitative immunoglobulins (IgG, IgA, IgM)** (LOINC 2465-3, Urgent)
+  - **Beta-2 microglobulin** (Urgent)
+  - **Lactate dehydrogenase (LDH)** (Urgent)
+  - **Comprehensive metabolic panel (CMP)**
+  - **Complete blood count (CBC)**
+  - **Urinalysis with microscopy** (LOINC 24356-8, Urgent)
+  - **Parathyroid hormone (PTH), intact** (Urgent)
+  - **Uric acid, serum** (Urgent)
+- **Imaging Orders (No IV Contrast)**:
+  - **Renal ultrasound (bilateral kidneys and bladder)** (Urgent)
+  - **Whole-body low-dose CT without contrast (multiple myeloma skeletal survey)** (Urgent; explicitly no IV iodinated contrast)
+- **Referral Order**:
+  - **Hematology/Oncology consultation (urgent)** — for bone marrow biopsy with cytogenetics/FISH and rapid initiation of anti-myeloma therapy.
+- **Medication Order**:
+  - **Emtricitabine / Tenofovir alafenamide (Descovy)** (RxNorm 1741736), **1 tablet PO once daily** — appropriate for cisgender MSM PrEP with negative HIV Ag/Ab (2024-05-28) and eGFR 39 mL/min/1.73m² (CrCl ~42 mL/min, ≥30 mL/min threshold), avoiding TDF's renal and bone toxicity.
+  - **Acetaminophen 500 mg** continued active; **TDF/FTC** remains stopped.
+
+---
+
+### 4. Documentation & Verification
+- **Signed Consultation Note**: Saved and finalized (`Consult note`, status `final`, 0 unsigned notes) summarizing the renal trajectory, differential diagnosis, ordered diagnostic workup, medication/PrEP management (including switching to long-acting injectable cabotegravir after HIV-1 RNA testing if CrCl/eGFR falls <30 mL/min, strict NSAID/IV contrast avoidance, and oral hydration 2.5–3 L/day), monitoring schedule (BMP/CMP in 1 week and every 1–2 weeks; quarterly HIV/STI testing), and ED return precautions (cord compression, worsening hypercalcemia, oliguria).
+- **Inbox & Persistence**: Verified `Inbox: 0` (no open inbox tasks) and refreshed the chart confirming all 14 active diagnostic/imaging/referral orders, the Descovy prescription, and the signed consultation note are persisted on branch `hcua-v5-gui-neon-5fa3e03d`.

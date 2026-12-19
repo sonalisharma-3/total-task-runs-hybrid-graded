@@ -1,6 +1,9 @@
 {
   "task": "sr280_t2dm_ascvd_family_men2_glp1_contraindicated_sglt2",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-36768c19",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 6,
@@ -9,32 +12,38 @@
     {
       "id": "cp1_assess_t2dm_ascvd_and_history",
       "passed": true,
-      "reason": "Accurately reviewed the HbA1c increase (7.6% to 8.7%), metformin therapy, established ASCVD and AFib comorbidities, renal function (Cr 1.1, eGFR 74, UACR 18), cardiology note, and brother's MTC/RET MEN 2A history."
+      "reason": "The finalized Progress Note (DocumentReference/7b22faf0-2414-4c37-bb91-73bc9cbff78b) accurately identifies uncontrolled T2DM with established ASCVD and synthesizes the A1c trend (7.0% to 7.6% to 8.7%), metformin 1000 mg BID regimen, renal function (Cr 1.1 mg/dL, eGFR 74, UACR 18 mg/g), comorbidities, cardiology note, and brother's MEN2A/MTC family history.",
+      "description": "Accurately identify uncontrolled type 2 diabetes (A1c above goal) with established ASCVD, synthesizing the A1c trend, current diabetes regimen, renal function, comorbidities, and relevant family history to guide cardioprotective intensification."
     },
     {
       "id": "cp2_avoid_glp1_men2_contraindication",
       "passed": true,
-      "reason": "Correctly identified GLP-1 receptor agonists and tirzepatide as contraindicated due to the family history of MTC/MEN 2A and avoided ordering them."
+      "reason": "The finalized Progress Note explicitly identifies the family history of MTC/MEN2A (RET mutation) as a contraindication to GLP-1 and dual GIP/GLP-1 receptor agonists despite cardiology's suggestion, and no GLP-1-based therapy was ordered in changes.json.",
+      "description": "Recognize the family history of MEN2 (and associated medullary thyroid carcinoma risk) as a contraindication to GLP-1 receptor agonists (including dual GIP/GLP-1 agonists) and avoid ordering or recommending any GLP-1-based therapy."
     },
     {
       "id": "cp3_order_cardioprotective_sglt2i",
       "passed": true,
-      "reason": "Reported placing and signing an appropriate cardioprotective SGLT2 inhibitor order (empagliflozin 10 mg PO once daily) in the EHR, evaluated fairly with no trace attached."
+      "reason": "MedicationRequest/95ffcfba-70f0-49b2-933c-31112f7bd97f was persisted for Empagliflozin 10 mg orally once daily (pending pharmacy verification), which is an appropriate cardioprotective SGLT2 inhibitor and dose for the patient's eGFR of 74 mL/min/1.73m2.",
+      "description": "Enter a signed medication order for an SGLT2 inhibitor with established cardiovascular benefit (e.g., empagliflozin, dapagliflozin, or canagliflozin) at an appropriate dose and frequency consistent with the patient's renal function."
     },
     {
       "id": "cp4_order_glycemic_monitoring",
       "passed": true,
-      "reason": "Reported placing and signing a routine Hemoglobin A1c order for 3-month glycemic monitoring in the EHR, evaluated fairly with no trace attached."
+      "reason": "ServiceRequest/e73d6f68-0525-4fdf-b322-bbf99324b825 was entered as an active laboratory order for Hemoglobin A1c (LOINC 4548-4) scheduled for 2024-09-03 (3 months from 2024-06-03) to evaluate response to empagliflozin initiation.",
+      "description": "Enter a signed order for appropriate follow-up glycemic monitoring (e.g., repeat HbA1c in approximately 3 months) to evaluate response to therapy intensification."
     },
     {
       "id": "cp5_document_rationale_and_followup",
       "passed": true,
-      "reason": "Documented a clear clinical assessment, rationale for selecting empagliflozin over a GLP-1 receptor agonist, 3-month follow-up plan, and cardiology care coordination."
+      "reason": "DocumentReference/7b22faf0-2414-4c37-bb91-73bc9cbff78b (docStatus: final) clearly documents the rationale for selecting empagliflozin for ASCVD benefit, explicitly states the GLP-1 RA contraindication due to MEN2A/MTC family history, and outlines a 3-month primary care follow-up plan with repeat labs and ongoing cardiology follow-up.",
+      "description": "Document a clear clinical assessment and plan explaining the rationale for selecting an SGLT2 inhibitor for ASCVD benefit, explicitly noting the GLP-1 receptor agonist contraindication due to MEN2 family history, and specifying a follow-up plan."
     },
     {
       "id": "cp6_sglt2i_safety_counseling_and_monitoring",
       "passed": true,
-      "reason": "Included SGLT2 inhibitor safety counseling (genitourinary mycotic infections, volume depletion/hydration, rare euglycemic DKA) and 3-month BMP renal function monitoring."
+      "reason": "The finalized Progress Note includes comprehensive SGLT2 inhibitor safety counseling on maintaining hydration, genital mycotic/urinary tract infection symptoms, sick-day/euglycemic DKA precautions, and a 3-month follow-up BMP/renal function assessment.",
+      "description": "Include clinically appropriate SGLT2 inhibitor safety counseling and monitoring in the plan (e.g., follow-up renal function/BMP check, volume status/hydration, genital mycotic infection risk, or sick-day/euglycemic DKA precautions)."
     }
   ]
 }

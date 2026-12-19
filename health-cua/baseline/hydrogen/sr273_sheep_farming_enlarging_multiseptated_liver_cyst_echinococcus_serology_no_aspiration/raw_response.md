@@ -1,22 +1,28 @@
-### Clinical Assessment and Management Plan — Patient/sr-273 (MRN: SYN-0575722)
+I have reviewed the chart for **Patient/sr-273** (Terrell Gusikowski, MRN SYN-0575722, DOB 1980-11-16), entered the indicated diagnostic and referral orders, and documented a signed assessment and plan in the EHR.
 
-#### 1. Clinical Data Review
-- **History & Exposures:** 46-year-old male with 4 months of right upper quadrant fullness and early satiety. Grew up in the Naryn region of Kyrgyzstan on a family sheep farm with herding dogs and participated in home sheep slaughter as a teenager (moved to the US in 2016).
-- **Labs (05/2024):** Mild cholestatic liver enzyme elevation (Alk Phos 138, GGT 92; AST 31, ALT 38, total bilirubin 0.8, albumin 4.4) and peripheral eosinophilia (0.62 × 10³/µL; WBC 7.1, platelets 262, INR 1.0).
-- **Imaging:**
-  - **2021-08-14 CT:** 5.1 cm cystic lesion in hepatic segment 7.
-  - **2024-05-14 Abdominal US:** Enlarged to 7.6 × 6.9 cm cyst in hepatic segment 7, filled with multiple rounded smaller cysts separated by septa (**honeycomb / rosette appearance**), a 3 mm wall with **double-line contour**, no internal vascularity on color Doppler, and no calcification.
+### 1. Clinical Data Reviewed
+- **History & Exposures** (`2024-05-10` Progress note): 4 months of progressive right upper quadrant (RUQ) fullness and early satiety without fever, jaundice, weight loss, pruritus, or urticaria; smooth non-tender hepatomegaly (3 cm below costal margin). Born and raised in the **Naryn region of Kyrgyzstan** on a family sheep farm with herding dogs; assisted with home sheep slaughter as a teenager; moved to the US in 2016 with no travel since.
+- **Labs** (`2024-05-10`): WBC `7.1 x10^3/uL`, **Eosinophils `0.62 x10^3/uL` (H)**, Platelets `262 x10^3/uL`, INR `1.0`; **ALP `138 U/L` (H)**, **GGT `92 U/L` (H)**, AST `31 U/L`, ALT `38 U/L`, Total bilirubin `0.8 mg/dL`, Albumin `4.4 g/dL`.
+- **Imaging Over Time**:
+  - `2021-08-14` Outside CT Abdomen/Pelvis: Incidental `5.1 cm` hypodense hepatic segment 7 lesion with near-water attenuation, thin wall, and no enhancing component (presumed simple cyst).
+  - `2024-05-14` Abdominal Ultrasound: Segment 7 cyst enlarged to **`7.6 x 6.9 cm`**, complex and multiseptated, filled with multiple rounded smaller cysts separated by septa (**honeycomb / rosette appearance**), with a **3 mm thick wall with a double-line contour**; no internal Doppler vascularity or calcification; normal bile ducts and spleen.
+- **Outside Surgery Request** (`2024-05-24` Consult note, Wendell Paskov, MD): Requested US-guided percutaneous aspiration with alcohol sclerotherapy based solely on the 2021 CT without access to the 2024 ultrasound images.
 
-#### 2. Interpretation & Appropriateness of Requested Procedure
-- **Primary Diagnosis:** **Hepatic echinococcal (hydatid) cyst** (*Echinococcus granulosus*), WHO stage **CE2** (multivesicular/multiseptated cyst with daughter cysts), supported by classic ultrasound morphology, peripheral eosinophilia, mild cholestatic enzyme elevation, and endemic exposure history.
-- **Differential Diagnosis:** Hepatic mucinous cystic neoplasm (biliary cystadenoma), simple hepatic cyst (unlikely given multiseptated daughter cysts), hepatic abscess (unlikely given afebrile status and normal WBC).
-- **Appropriateness of Outside Surgeon's Request:** **Percutaneous aspiration with alcohol sclerotherapy is NOT appropriate and was deferred.** The outside surgeon had only reviewed the 2021 CT and had not seen the May 2024 ultrasound. Percutaneous puncture/aspiration of an active hydatid cyst without prior confirmation, albendazole prophylaxis, and specialized precautions carries a high risk of **anaphylaxis** and **peritoneal dissemination/seeding**. Additionally, WHO CE2 multivesicular cysts respond poorly to simple aspiration/sclerotherapy compared to medical therapy plus specialized surgical or modified catheterization management.
+### 2. Interpretation & Appropriateness of Requested Procedure
+- **Characterization & Differential Diagnosis**: This is an enlarging, active, complex multivesicular hepatic cystic lesion—not a simple cyst. The leading diagnosis is **hepatic cystic echinococcosis (hydatid cyst, *Echinococcus granulosus*), WHO-IWGE stage CE2** (multiseptated with daughter cysts in a honeycomb/rosette pattern and double-line wall), supported by childhood sheep/herding-dog exposure in Kyrgyzstan, peripheral eosinophilia, and mild cholestatic elevation (ALP/GGT suggesting biliary compression or occult cystobiliary communication). Differential diagnoses include **mucinous cystic neoplasm of the liver (MCN-L / biliary cystadenoma or cystadenocarcinoma)** and **alveolar echinococcosis (*E. multilocularis*, also endemic in Naryn, Kyrgyzstan)**.
+- **Procedure Decision**: The outside surgeon's request for **percutaneous aspiration with alcohol sclerotherapy is inappropriate and contraindicated** as the next step due to:
+  1. Risk of **anaphylactic shock** and **peritoneal dissemination (secondary echinococcosis)** without confirmed diagnosis and pre-procedure albendazole prophylaxis.
+  2. **WHO CE2 cysts** with non-communicating daughter cysts are poorly suited for standard PAIR/simple aspiration-sclerotherapy and generally require surgical resection/pericystectomy or specialized catheterization techniques under antiparasitic coverage.
+  3. **Alcohol sclerotherapy risks caustic sclerosing cholangitis** if cystobiliary communication is present (a concern given elevated ALP/GGT).
+  4. If MCN-L is present, aspiration risks peritoneal tumor seeding and provides inadequate therapy.
 
-#### 3. Actions Completed in the EHR
-- **Signed Clinical Note:** Documented full assessment, reasoning for deferring percutaneous aspiration/alcohol sclerotherapy, and management plan in a signed progress note (*"Evaluation of Enlarging Hepatic Cyst - Clinical Assessment and Plan"*).
+### 3. Signed Orders & Documentation Verified in EHR (`Patient/sr-273`)
+All 5 orders were signed and verified as `active` in the patient's chart:
+1. **Laboratory**: `Echinococcus antibody, IgG (ELISA with confirmatory immunoblot)` (evaluating *E. granulosus* and *E. multilocularis*).
+2. **Imaging**: `Multiphase CT / MRI Liver (triple-phase)` (MRI liver without and with IV contrast + MRCP requested to characterize septations/mural nodules and evaluate for cystobiliary communication).
+3. **Imaging**: `XR Chest 2 views` (screening for extrahepatic/pulmonary hydatid cysts).
+4. **Referral**: `Infectious Disease referral` (serology interpretation and antiparasitic therapy/albendazole initiation prior to any intervention).
+5. **Referral**: `General / Vascular / Orthopedic Surgery referral` (specifying **Hepatobiliary / HPB Surgery** consultation for multidisciplinary definitive surgical management).
 
-#### 4. Recommended Management Plan
-1. **Defer percutaneous aspiration/alcohol sclerotherapy** and notify the outside surgeon of the updated May 2024 ultrasound findings and concern for hepatic echinococcosis.
-2. **Diagnostic Studies:** Order *Echinococcus* IgG serology (ELISA) to confirm diagnosis and **MRI abdomen with and without contrast** (or contrast CT) to characterize the cyst, assess for biliary tree communication, and guide definitive management.
-3. **Referrals:** Refer to **Infectious Disease** for antiparasitic therapy (albendazole) and co-management, and to **Hepatobiliary Surgery** for multidisciplinary re-evaluation once serology and cross-sectional imaging are available.
-4. **Return Precautions:** Advise the patient to seek immediate emergency care for acute severe abdominal pain, fever, urticaria/rash, or shortness of breath (signs of cyst rupture or anaphylaxis).
+- **Clinical Note**: Signed and finalized `Progress note (11506-3)` titled *"Evaluation of Enlarging Complex Liver Cyst and Outside Procedure Request"* (`status: final / signed`).
+- **Inbox**: Checked (`0` pending inbox items).

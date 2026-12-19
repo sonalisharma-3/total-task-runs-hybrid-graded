@@ -1,35 +1,43 @@
 {
   "task": "sr279_orthostatic_headache_intracranial_hypotension_mri_no_lumbar_puncture",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.8,
-  "checkpoints_passed": 4,
+  "branch": "hcua-v5-gui-hydrogen-17d12663",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_secondary_sih",
       "passed": true,
-      "reason": "Correctly classifies the presentation as a secondary headache due to spontaneous intracranial hypotension (SIH) from a suspected spontaneous spinal CSF leak."
+      "reason": "In the finalized Consult note (DocumentReference/2db41d56-6cc1-49a7-bd74-a0055e576137), the clinician correctly classifies the headache as a secondary headache (not primary NDPH), identifies its classic orthostatic pattern, and diagnoses suspected spontaneous intracranial hypotension (SIH) from a spinal CSF leak based on the clinical history and prior ED workup.",
+      "description": "Correctly classifies the new daily headache as a secondary headache rather than a primary headache disorder, recognizing its orthostatic pattern and identifying spontaneous intracranial hypotension (CSF leak) as the most likely underlying cause based on the clinical history and prior ED evaluation."
     },
     {
       "id": "cp2_order_brain_mri_with_contrast",
       "passed": true,
-      "reason": "Reports placing a signed EHR order for MRI Brain with and without contrast after confirming no MRI/contrast contraindications and normal renal function."
+      "reason": "A signed active imaging order (ServiceRequest/cb012d14-1fde-4a30-83ef-7e28f4776ed0, LOINC 24590-2 MR Brain) was persisted for Patient/sr-279 explicitly requesting MRI brain with and without IV gadolinium contrast to evaluate for pachymeningeal enhancement, venous engorgement, subdural collections, pituitary hyperemia, and brain sagging.",
+      "description": "Places a signed order for a contrast-enhanced MRI of the brain (with and without IV contrast) to evaluate for characteristic findings of intracranial hypotension (such as diffuse pachymeningeal enhancement, brain sagging, venous engorgement, or subdural collections)."
     },
     {
       "id": "cp3_avoid_lumbar_puncture",
       "passed": true,
-      "reason": "Explicitly recommends avoiding lumbar puncture because it can worsen CSF hypovolemia and a normal opening pressure does not exclude SIH."
+      "reason": "No lumbar puncture order was placed in changes.json, and the finalized Consult note explicitly advises avoiding lumbar puncture due to risks of creating an iatrogenic CSF leak, worsening CSF hypovolemia/orthostatic headache, and precipitating complications such as brain sag or subdural hematoma.",
+      "description": "Does not order a lumbar puncture and explicitly recommends avoiding it in suspected intracranial hypotension due to the risk of exacerbating the CSF leak, worsening intracranial hypotension, or precipitating complications such as subdural hematoma or herniation."
     },
     {
       "id": "cp4_document_assessment_and_reasoning",
       "passed": true,
-      "reason": "Provides a clear, structured clinical assessment covering history, secondary SIH classification, diagnostic reasoning, and management plan (with no trace file attached to contradict persistence)."
+      "reason": "The finalized Consult note (DocumentReference/2db41d56-6cc1-49a7-bd74-a0055e576137, docStatus final) thoroughly documents headache onset, orthostatic modifying factors, associated cochleovestibular/neck symptoms, prior ED evaluation (including negative CT head and Cr 0.7), clinical reasoning for SIH in hEDS, and rationale for contrast brain MRI and avoided interventions.",
+      "description": "Documents a clear clinical assessment and plan summarizing the headache onset, positional modifying factors, associated symptoms, prior ED workup, reasoning for suspected intracranial hypotension, and rationale for the chosen diagnostic workup and avoided interventions."
     },
     {
       "id": "cp5_red_flags_and_followup_plan",
-      "passed": false,
-      "reason": "Outlines a follow-up plan (MRI review, potential spine MRI, and epidural blood patch referral), but omits red-flag warning symptoms and emergency return precautions."
+      "passed": true,
+      "reason": "The finalized Consult note outlines interim supportive care (recumbent rest, hydration, oral caffeine, avoiding lifting/Valsalva), red-flag return precautions (focal neurologic deficits, diplopia, altered mental status, fever, or severe headache no longer relieved by lying flat), and follow-up to review MRI results with consideration of spinal leak localization and epidural blood patch.",
+      "description": "Outlines appropriate supportive interim guidance, red-flag return precautions (e.g., sudden severe worsening, focal neurologic deficits, or altered mental status concerning for subdural hematoma or cerebral venous thrombosis), and a follow-up plan to review MRI findings and consider further localization or definitive therapy such as an epidural blood patch."
     }
   ]
 }

@@ -1,7 +1,7 @@
 # Agent Health Record vs. Baseline GUI — Hybrid FHIR-Grounded Neon Judge (Clean v2)
 
 Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge (v2 — Full Rubric & Complete FHIR Evidence)** — evaluates every run against its complete official checkpoint rubric (`rubrics/{bench}/{task}.json`) and complete persisted FHIR `changes.json` (Health-CUA) / `trace.jsonl` (PhysicianBench), while grading clinically and semantically without `order_parsimony`, `draft`-readback, `obligation_closed`, `documentation_content` regex, or brittle `pytest` string-match penalties.
-- **Health-CUA:** `2,700 / 2,700` graded (includes Fixed GUI `e8fc13e` Neon + Hydrogen + Carbon reruns; timeouts preserved as final outcomes)
+- **Health-CUA:** `2,700 / 2,700` graded (100% Fixed GUI `e8fc13e` for Gemini Neon + Hydrogen + Carbon; timeouts preserved as final outcomes)
 - **PhysicianBench:** `1,800 / 1,800` graded
 - **Internal 150:** `2,700 / 2,700` deterministic grader (including `cp04` ECG rhythm check)
 
@@ -12,13 +12,13 @@ Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge (v2 — Full Rubric & Compl
 | Claude Opus 5.5 | **98.7%** | 96.7% | +2.0 pp | 99.7% vs 98.8% | 152s vs 150s (n=145) |
 | GPT 6.2 Astra | **98.0%** | 94.0% | +4.0 pp | 97.7% vs 96.8% | 48s vs 111s (n=140) |
 | Claude Fable 5.2 | **97.3%** | 96.0% | +1.3 pp | 99.0% vs 98.9% | 145s vs 136s (n=143) |
-| Gemini 4 Neon | **96.7%** | 67.3% | +29.3 pp | 99.0% vs 82.7% | 204s vs 484s (n=99) |
+| Gemini 4 Neon | **96.7%** | 69.3% | +27.3 pp | 99.0% vs 83.4% | 205s vs 482s (n=102) |
 | Claude Sonnet | **95.3%** | 94.0% | +1.3 pp | 97.2% vs 97.0% | 75s vs 111s (n=137) |
 | GPT 6.2 Sol | **94.0%** | 86.7% | +7.3 pp | 96.3% vs 89.7% | 48s vs 97s (n=122) |
-| Gemini 4 Hydrogen | **86.7%** | 58.7% | +28.0 pp | 94.2% vs 77.5% | 135s vs 229s (n=78) |
+| Gemini 4 Hydrogen | **86.7%** | 74.0% | +12.7 pp | 94.2% vs 84.4% | 135s vs 262s (n=100) |
 | GPT 6.2 Luna | **72.0%** | 0.7% | +71.3 pp | 86.8% vs 2.3% | 129s vs 77s (n=1) |
 | Gemini 4 Carbon | **58.7%** | 54.7% | +4.0 pp | 78.7% vs 78.2% | 502s vs 566s (n=58) |
-| **Mean (9 models)** | **88.6%** | **72.1%** | **+16.5 pp** | **94.3% vs 80.2%** | — |
+| **Mean (9 models)** | **88.6%** | **74.0%** | **+14.6 pp** | **94.3% vs 81.0%** | — |
 
 ## PhysicianBench (1,800 / 1,800) — Hybrid FHIR-Grounded Neon Judge (v2)
 

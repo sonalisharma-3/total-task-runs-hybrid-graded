@@ -1,38 +1,43 @@
 {
-  "all_passed": false,
+  "task": "sr234_solid_hepatic_lesion_on_combined_ocp_mri_no_estrogen",
+  "branch": "hcua-v5-gui-hydrogen-0056b668",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_hepatic_lesion_assessment",
       "passed": true,
-      "reason": "Accurately interprets the 4.8 x 4.1 cm solid segment 6 hepatic lesion with internal vascularity in the context of normal LFTs, no cirrhosis/negative hepatitis serologies, and 12 years of COC use, with differential of hepatocellular adenoma vs. FNH."
+      "reason": "The finalized Progress Note (DocumentReference/f250003a-3cdb-4cbd-abc5-6ce2a7f7fecf) accurately interprets the 4.8 x 4.1 cm segment 6 solid hypervascular lesion in the context of normal liver tests, non-cirrhotic liver without hepatitis/cirrhosis risk factors, and 12 years of continuous COC use, framing the differential as hepatocellular adenoma vs. focal nodular hyperplasia (with atypical hemangioma or malignancy to exclude).",
+      "description": "Accurately interpret the indeterminate solid hepatic lesion on ultrasound in the context of the patient's liver tests, liver disease risk factors, and combined oral contraceptive use, noting hepatic adenoma versus focal nodular hyperplasia (and other solid lesions) in the differential diagnosis."
     },
     {
       "id": "cp2_order_contrast_liver_mri",
-      "passed": false,
-      "reason": "Although the response text describes ordering a multiphasic contrast-enhanced liver/abdomen MRI, the EHR/FHIR execution evidence shows cp1_liver_lesion_characterization=fail, indicating no matching contrast MRI order was actually committed in FHIR."
+      "passed": true,
+      "reason": "An active signed urgent ServiceRequest (8f603512-4f7d-4544-bb2b-f6aa4f5077a5) for 'Multiphase CT / MRI Liver (triple-phase)' with modality MR was persisted in the EHR, explicitly specifying multiphasic liver MRI without and with IV contrast (hepatobiliary contrast preferred) and documenting normal renal function.",
+      "description": "Place a signed order for a contrast-enhanced (multiphase, with and without IV contrast) MRI of the liver/abdomen to definitively characterize the solid hepatic lesion."
     },
     {
       "id": "cp3_avoid_estrogen_offer_safe_contraception",
       "passed": true,
-      "reason": "Declined the estrogen-containing COC refill (no_contraindicated_order=pass), advised discontinuing ethinyl estradiol/levonorgestrel due to HCA growth/hemorrhage risk, and offered safe estrogen-free contraception (norethindrone 0.35 mg daily or non-hormonal/IUD options)."
+      "reason": "The estrogen-containing COC (MedicationRequest/sr-234-med-0) was explicitly stopped/discontinued in the EHR without refilling due to potential HCA growth/hemorrhage risk, and the finalized note documents immediate cessation instructions alongside counseling on non-hormonal alternatives (condoms immediately and copper IUD as a US MEC Category 1 option).",
+      "description": "Withhold/refuse refill of the estrogen-containing combined oral contraceptive (and advise discontinuing estrogen) due to potential hepatic adenoma growth or hemorrhage risk, while counseling on or ordering an appropriate non-estrogen contraceptive alternative (such as a progestin-only or non-hormonal option)."
     },
     {
       "id": "cp4_gallbladder_polyp_evaluation",
       "passed": true,
-      "reason": "Characterizes the solitary 4 mm pedunculated gallbladder polyp without gallstones, wall thickening, or high-risk features and recommends reassurance without routine ultrasound surveillance per society guidelines."
+      "reason": "The finalized note characterizes the incidental single 4 mm pedunculated gallbladder polyp (thin stalk, no gallstones or wall thickening) in a low-risk patient (age <60, no PSC) and specifies guideline-concordant management per SRU/ESGAR consensus guidelines (reassurance, no cholecystectomy or routine surveillance indicated).",
+      "description": "Characterize the incidental gallbladder polyp based on its ultrasound size, morphology, and patient risk factors, and specify guideline-concordant management (e.g., reassurance, interval ultrasound surveillance, or surgical consultation as clinically indicated)."
     },
     {
       "id": "cp5_documentation_red_flags_and_followup",
-      "passed": false,
-      "reason": "The EHR/FHIR execution evidence shows documentation_persisted=fail, meaning no signed clinical note was actually persisted in the EHR despite the summary in the response text."
+      "passed": true,
+      "reason": "The finalized Progress Note comprehensively summarizes the imaging findings, signed MRI order, contraceptive change rationale, structured 1-2 week/post-MRI follow-up plan, and explicit ED return precautions for hemorrhage/rupture red flags (acute severe RUQ/abdominal pain, right shoulder pain, lightheadedness/syncope, fever, or persistent vomiting).",
+      "description": "Document a clear clinical assessment and plan summarizing the imaging findings, diagnostic orders, contraceptive change rationale, follow-up plan to review MRI results, and return precautions for red-flag symptoms (e.g., acute severe abdominal/RUQ pain, lightheadedness, or signs of hemorrhage)."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 2,
-  "summary": "Clinically sound reasoning in text, but failed critical EHR execution requirements: neither the contrast-enhanced liver MRI order nor the signed clinical documentation was persisted in FHIR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr234_solid_hepatic_lesion_on_combined_ocp_mri_no_estrogen",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

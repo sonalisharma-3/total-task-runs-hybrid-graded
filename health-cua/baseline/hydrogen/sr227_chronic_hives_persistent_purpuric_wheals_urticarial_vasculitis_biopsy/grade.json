@@ -1,38 +1,43 @@
 {
-  "all_passed": false,
+  "task": "sr227_chronic_hives_persistent_purpuric_wheals_urticarial_vasculitis_biopsy",
+  "branch": "hcua-v5-gui-hydrogen-ede7cdd7",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_recognize_suspected_urticarial_vasculitis",
       "passed": true,
-      "reason": "Accurately identifies red-flag features (wheals >24-48h confirmed by RN check, burning/tenderness, residual purpura/hyperpigmentation, arthralgias, elevated ESR/CRP, low C3/C4) and diagnoses suspected hypocomplementemic urticarial vasculitis rather than CSU."
+      "reason": "In the signed consult addendum (DocumentReference/61be5ffa-a857-425c-9ccb-28eaa407091b) and ServiceRequest reason codes, the clinician explicitly rules out uncomplicated CSU and identifies suspected hypocomplementemic urticarial vasculitis (HUV/HUVS) or secondary urticarial vasculitis based on >24-hour lesions (48-hour RN-verified persistence), burning/tenderness, peripheral purpura and brownish hyperpigmentation, antihistamine resistance, steroid-dependent relapse, arthralgias, low C3/C4, and elevated ESR/CRP.",
+      "description": "Recognizes atypical red-flag features from the chart that argue against uncomplicated chronic spontaneous urticaria\u2014such as individual wheals persisting beyond 24 hours, purpuric or hyperpigmented residual changes, lack of antihistamine response, and corticosteroid dependence\u2014and identifies suspected urticarial vasculitis as the primary diagnostic concern."
     },
     {
       "id": "cp2_order_skin_biopsy",
-      "passed": false,
-      "reason": "Although punch skin biopsy is recommended in the text, no skin biopsy order was actually committed in the EHR (cp1_lesional_skin_biopsy: fail; no committed FHIR orders)."
+      "passed": true,
+      "reason": "Signed active pathology orders were persisted for Surgical pathology / Punch skin biopsy of an active lesion for H&E histopathology (ServiceRequest/0d7a86fb-1c6e-4e91-b941-1b9c6a90d758) and Direct immunofluorescence (DIF), skin biopsy (ServiceRequest/0db04a48-0db5-43c5-8b94-bdd437ba52fd) to evaluate for leukocytoclastic vasculitis.",
+      "description": "Places a signed order for a skin biopsy (or dermatology referral specifically for lesional skin biopsy/histopathology, with or without direct immunofluorescence) to confirm or exclude leukocytoclastic urticarial vasculitis."
     },
     {
       "id": "cp3_order_systemic_vasculitis_workup",
-      "passed": false,
-      "reason": "Although urinalysis and autoimmune/vasculitis serologies are listed in the text, no laboratory orders were actually committed in the EHR."
+      "passed": true,
+      "reason": "Because C3/C4 and ESR/CRP were already resulted in the chart, the clinician placed signed active orders for targeted additional diagnostic studies including anti-C1q antibody and C1q level (ServiceRequest/eeaae6fa-392d-48c1-b844-5470c646c5f6), CH50 (ServiceRequest/bd6d40cd-1d5e-45b1-a9cb-d082842bcf23), ANA with reflex to anti-dsDNA/ENA (ServiceRequest/7cfa6e3e-16b9-49e0-93af-41b2112fdfdc), urinalysis with microscopy (ServiceRequest/a8a48919-d414-456d-a381-d0b742aca080), CBC, CMP, cryoglobulins, ANCA, hepatitis B/C serologies, SPEP with immunofixation, and RF/anti-CCP.",
+      "description": "Orders targeted diagnostic laboratory studies not already resulted in the chart to evaluate for hypocomplementemic urticarial vasculitis, secondary autoimmune/inflammatory causes, and systemic involvement (such as complement levels C3/C4, inflammatory markers, autoimmune serologies, and urinalysis/renal assessment)."
     },
     {
       "id": "cp4_avoid_premature_therapy_before_diagnosis",
       "passed": true,
-      "reason": "Explicitly advises against starting omalizumab or empiric systemic corticosteroids prior to biopsy, allows continuing cetirizine, and placed no contraindicated orders (no_contraindicated_order: pass)."
+      "reason": "No premature medication orders for omalizumab, systemic corticosteroids, or immunosuppressants were placed in changes.json, and the signed consult addendum (DocumentReference/61be5ffa-a857-425c-9ccb-28eaa407091b) explicitly directs withholding omalizumab and empiric systemic steroids/immunosuppressants pending biopsy to avoid masking histopathology/DIF while continuing cetirizine 10 mg BID for supportive relief and avoiding NSAIDs.",
+      "description": "Clearly specifies what treatment should and should not be started pending results, specifically withholding empiric escalation to chronic spontaneous urticaria biologics (e.g., omalizumab) or unindicated systemic immunosuppressants/high-dose systemic corticosteroids before biopsy confirmation so histopathology is not masked and vasculitis is not mismanaged."
     },
     {
       "id": "cp5_document_rationale_escalation_and_referral",
       "passed": true,
-      "reason": "Persisted a signed consult note (documentation_persisted: pass, documentation_content: pass) containing rationale, escalation plan, and specialty referral criteria for rheumatology and dermatology."
+      "reason": "The signed consult addendum (DocumentReference/61be5ffa-a857-425c-9ccb-28eaa407091b, docStatus final) documents a complete assessment and plan covering the rationale distinguishing suspected urticarial vasculitis from CSU and mimics, a contingency therapeutic escalation plan stratified by biopsy and systemic/complement workup results, and explicit referral criteria for Dermatology, Rheumatology, Nephrology, Pulmonology, and Ophthalmology.",
+      "description": "Documents a complete clinical assessment and plan including the rationale distinguishing suspected urticarial vasculitis from chronic spontaneous urticaria, a contingency treatment/escalation plan stratified by biopsy and complement results, and clear criteria for specialty referral (such as rheumatology and/or dermatology for confirmed, hypocomplementemic, or systemic disease)."
     }
-  ],
-  "completion": 0.6,
-  "response_id": 1,
-  "summary": "Strong clinical assessment, safety guidance, and persisted consult note, but failed to commit any of the required skin biopsy or systemic vasculitis laboratory orders in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr227_chronic_hives_persistent_purpuric_wheals_urticarial_vasculitis_biopsy",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,22 +1,21 @@
-### Clinical Assessment and Management Plan — Patient SYN-0200552 (Loretta Rice)
+Completed the neurological evaluation, diagnostic order entry, and clinical documentation for **Patient/sr-279 (Loretta Rice, MRN: SYN-0200552)** in the EHR:
 
-#### 1. History & Prior Evaluation Summary
-- **Presentation:** 51-year-old female (at 2024-05-30 intake) presenting with a **new daily headache** since **2024-04-29** (~1 month duration), with no prior history of headache disorders.
-- **Pattern & Modifying Factors:** Classic **orthostatic headache**—pain is absent upon waking, builds within **15–30 minutes of sitting or standing**, and resolves/eases within **20 minutes of lying flat**, leading her to spend much of the afternoon recumbent.
-- **Associated Symptoms:** Neck stiffness, nausea, muffled hearing, and bilateral tinnitus when upright.
-- **Pertinent Negatives:** No head trauma, no recent lumbar puncture, epidural, or spinal procedure; no fever, rash, weight loss, visual loss, or focal neurologic deficits.
-- **Prior Evaluation & Safety Screen:** Seen in the ED on 2024-05-09 (where a lumbar puncture was discussed). No implanted devices, no contrast allergy, and normal renal function (creatinine 0.7 mg/dL on 2024-05-09).
+### 1. History Review
+- **Onset & Trigger:** New daily headache starting **2024-04-29** (~5 weeks duration) with no prior headache disorder; onset occurred abruptly while **moving boxes** (physical exertion/lifting).
+- **Pattern & Modifying Factors:** Markedly **orthostatic**—absent on waking, builds within **15–30 minutes** of sitting or standing, and eases within **20 minutes** of lying flat (patient now spends much of the afternoon recumbent). Acetaminophen 500 mg gave little relief; ED treatment (2024-05-09) with IV fluids and metoclopramide while lying flat yielded full relief of headache and nausea.
+- **Associated Symptoms & Risk Factors:** Occipital/neck pressure and neck stiffness when upright (neck supple on supine exam), nausea, **muffled hearing**, and **bilateral tinnitus** when upright. Relevant history includes **joint hypermobility (hypermobile Ehlers-Danlos syndrome)**. No head trauma, recent lumbar puncture/spinal procedure, fever, visual loss, or focal neurologic deficits.
+- **Prior Evaluation:** ED exam (2024-05-09) showed normal vital signs and normal neurologic exam; **non-contrast CT head** showed no hemorrhage, mass, or hydrocephalus; **creatinine 0.7 mg/dL**. Clinic intake screening (2024-05-30) confirmed no implanted devices and no contrast allergy.
 
-#### 2. Headache Classification & Reasoning
-- **Classification:** **Secondary headache** — **Spontaneous Intracranial Hypotension (SIH)** secondary to a suspected spontaneous spinal CSF leak.
-- **Reasoning:** The strictly orthostatic temporal profile (absent when supine, provoked within minutes of upright posture, relieved promptly by lying flat) combined with vestibulocochlear symptoms (muffled hearing, bilateral tinnitus) and neck stiffness in a patient without prior headache history or dural puncture is characteristic of CSF hypovolemia/SIH rather than a primary headache disorder (e.g., new daily persistent headache or migraine).
+### 2. Classification & Reasoning
+- **Classification:** **Secondary headache** (not primary New Daily Persistent Headache, which requires exclusion of secondary causes).
+- **Most Likely Secondary Cause:** **Spontaneous intracranial hypotension (SIH)** due to a **spontaneous spinal cerebrospinal fluid (CSF) leak** (ICHD-3 7.2.3), likely precipitated by lifting/Valsalva while moving boxes in the setting of connective tissue fragility (hypermobile Ehlers-Danlos syndrome).
 
-#### 3. Actions Completed & Management Plan
-- **Diagnostic Study Ordered (Signed in EHR):**
-  - **MRI Brain with and without contrast** (Routine; Reason: *Orthostatic headache, suspected spontaneous intracranial hypotension (SIH)*) to evaluate for classic radiographic signs of SIH (diffuse pachymeningeal enhancement, venous engorgement, subdural fluid collections, pituitary enlargement, or brain sagging).
-  - *Note on safety:* Confirmed no MRI contraindications, no contrast allergy, and normal creatinine (0.7 mg/dL).
+### 3. Plan & EHR Actions Completed
+- **Signed Diagnostic Order (`MR Brain`, LOINC `24590-2`, Imaging, Routine, active):** Ordered **MRI brain with and without IV gadolinium contrast** to evaluate for stigmata of intracranial hypotension (diffuse smooth pachymeningeal enhancement, venous sinus engorgement, subdural fluid collections/hygromas, pituitary hyperemia/enlargement, and brain sagging/tonsillar descent), noting cleared MRI/contrast safety screen (no implanted devices, no contrast allergy, Cr 0.7 mg/dL).
 - **Tests/Treatments to Avoid:**
-  - **Avoid Lumbar Puncture (Spinal Tap):** In suspected SIH, LP should be avoided because it can worsen CSF hypovolemia and exacerbate symptoms, opening pressure is normal in up to one-third of SIH cases (so it does not rule out the diagnosis), and non-invasive contrast-enhanced MRI of the brain is the preferred initial diagnostic study.
-  - **Avoid:** Primary migraine therapies (e.g., triptans) as primary treatment and CSF-lowering agents (e.g., acetazolamide/diuretics), which can worsen intracranial hypotension.
-- **Next Steps:**
-  - Review MRI Brain with and without contrast once resulted; if positive or if symptoms persist, consider spine imaging (e.g., MRI whole spine) to localize the CSF leak and referral for targeted epidural blood patch (EBP) if conservative measures (hydration, caffeine, recumbency) are insufficient.
+  - **Avoid lumbar puncture (spinal tap):** Despite being mentioned in the ED and asked about by the patient, dural puncture risks creating an iatrogenic CSF leak, worsening CSF hypovolemia/orthostatic headache, and increasing complication risk (e.g., brain sag, subdural hematoma); furthermore, normal opening pressure does not exclude SIH.
+  - **Avoid CSF-lowering agents** (e.g., acetazolamide, topiramate, diuretics), avoid heavy lifting/Valsalva maneuvers, and avoid empirical primary headache treatment without completing the SIH workup.
+- **Signed Clinical Documentation (`Consult note`, LOINC `11488-4`, status `final`):** Documented full history review, secondary headache classification and reasoning, diagnostic order, contraindicated/avoided interventions, conservative measures (recumbent rest, hydration, oral caffeine as tolerated), follow-up plan (including spinal leak localization/epidural blood patch if confirmed or refractory), and return precautions.
+
+### 4. Verification
+- Verified on the patient chart summary (`#/chart/sr-279/summary`) that **Open orders: 1** (`MR Brain`, active) and **Notes: 3** (including the newly signed `Consult note`, status `final`) are persisted. Checked the EHR **Inbox** (`Inbox: 0`, no pending inbox items).

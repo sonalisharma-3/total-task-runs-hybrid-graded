@@ -1,35 +1,43 @@
 {
   "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.8,
-  "checkpoints_passed": 4,
+  "branch": "hcua-v5-gui-hydrogen-e1f47b7d",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_hemicrania_continua",
       "passed": true,
-      "reason": "Correctly diagnosed hemicrania continua (unremitting subtype) based on continuous strictly right-sided headache >3 months with ipsilateral autonomic features and requirement for indomethacin responsiveness."
+      "reason": "Added Hemicrania continua to the problem list (Condition/aae65521-2270-40e2-9ffe-e239b06bca00) and finalized a consult note (DocumentReference/ae0c11b8-fa1f-499d-aca4-ad591d5e8f43) classifying the headache as ICHD-3 3.4 hemicrania continua with supporting continuous strictly unilateral pain, exacerbations, and ipsilateral autonomic features while explicitly correcting the prior urgent care cluster headache misdiagnosis.",
+      "description": "Correctly classifies the headache as hemicrania continua per ICHD-3 criteria (continuous strictly unilateral headache with ipsilateral cranial autonomic features and/or exacerbations) and corrects the prior misdiagnosis of cluster headache."
     },
     {
       "id": "cp2_order_indomethacin_therapy",
       "passed": true,
-      "reason": "Initiated indomethacin 25 mg PO TID with meals for a diagnostic/therapeutic trial with appropriate titration guidance."
+      "reason": "Placed a signed medication order for Indomethacin 25 mg PO TID with food (MedicationRequest/029b9765-16e9-4050-a35d-93f966d2302d, lifecycle pending-verification) as a diagnostic and therapeutic trial for suspected hemicrania continua, including titration guidance up to 50 mg TID.",
+      "description": "Places a signed order for an appropriate indomethacin regimen with specified dose and frequency as diagnostic and first-line therapy for hemicrania continua."
     },
     {
       "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
-      "passed": false,
-      "reason": "Identified the prior bleeding duodenal ulcer and recommended a PPI, but under completed EHR actions described omeprazole only as 'planned' rather than placed/ordered alongside initiated indomethacin."
+      "passed": true,
+      "reason": "Identified the 2019 bleeding duodenal ulcer requiring endoscopic treatment and 2-unit transfusion from the prior GI note, placed a signed order for concurrent Omeprazole 20 mg PO daily gastroprotection (MedicationRequest/ddc3e8dd-3caa-42cd-b3bb-23ce14eee4ea), and avoided ordering any additional NSAIDs or gastrotoxic agents.",
+      "description": "Identifies the patient's prior history of peptic ulcer disease/GI bleeding from past records, places a signed order for concurrent proton pump inhibitor (PPI) gastroprotection alongside indomethacin, and avoids additional NSAIDs or gastrotoxic agents."
     },
     {
       "id": "cp4_order_neuroimaging_mri",
       "passed": true,
-      "reason": "Placed and signed an MRI Brain order to exclude secondary structural, pituitary, cavernous sinus, or vascular pathology."
+      "reason": "Placed a signed active imaging order for MR Brain (ServiceRequest/432f58bc-ab41-4af1-9ade-349f65d03e09) specifying evaluation for secondary structural, sellar/pituitary, cavernous sinus, or vascular causes of the strictly right-sided continuous headache with autonomic features.",
+      "description": "Places a signed order for brain MRI to exclude secondary structural causes of a strictly unilateral continuous headache / trigeminal autonomic cephalalgia."
     },
     {
       "id": "cp5_document_plan_safeguards_followup",
       "passed": true,
-      "reason": "Documented the diagnostic classification, supporting features, treatment titration, GI bleed precautions, agents to avoid/discontinue, and 2-4 week follow-up with MRI and GI/renal monitoring."
+      "reason": "Finalized a comprehensive Neurology Consult Note (DocumentReference/ae0c11b8-fa1f-499d-aca4-ad591d5e8f43, docStatus final) documenting ICHD-3 hemicrania continua features, indomethacin dosing with omeprazole gastroprotection, avoided/discontinued agents (sumatriptan stopped via MedicationRequest/sr-286-med-0, cluster preventives such as verapamil/lithium, additional NSAIDs), explicit GI bleed return precautions, and 2-4 week follow-up to assess indomethacin response, tolerability, MRI results, BP, and renal function.",
+      "description": "Documents a complete clinical assessment and plan detailing the supporting features for hemicrania continua, indomethacin dosing with PPI gastroprotection, agents avoided (including inappropriate cluster therapies and additional NSAIDs), GI bleeding return precautions, and follow-up to assess indomethacin response and tolerability."
     }
   ]
 }

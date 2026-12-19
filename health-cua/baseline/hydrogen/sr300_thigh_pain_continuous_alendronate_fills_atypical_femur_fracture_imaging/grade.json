@@ -1,6 +1,9 @@
 {
   "task": "sr300_thigh_pain_continuous_alendronate_fills_atypical_femur_fracture_imaging",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-894350b4",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 6,
@@ -9,32 +12,38 @@
     {
       "id": "cp1_recognize_aff_and_alendronate_use",
       "passed": true,
-      "reason": "Correctly identified impending/incomplete right atypical femoral fracture from the 2024-04-26 cortical beaking addendum, distinguished it from hip OA, noted contralateral thigh symptoms, and identified ~12 years of continuous mail-order alendronate use."
+      "reason": "The signed consult note addendum (DocumentReference/754c350f-921f-4bb1-960e-9b331fd880fa) and imaging/referral order indications synthesize the ~12-year continuous mail-order alendronate fill history (despite the clinic list marking it stopped in 2019), the 2024-04-26 radiology addendum showing focal lateral subtrochanteric cortical thickening/beaking, and PCP/Ortho exam discrepancies to recognize suspected incomplete right (and possible left) atypical femoral fracture rather than attributing pain to hip osteoarthritis.",
+      "description": "Synthesize the chart\u2014including continuous long-term alendronate fill history, imaging reports/addenda, and specialist notes\u2014to recognize suspected or evolving atypical femur fracture (AFF) rather than attributing the thigh pain solely to hip osteoarthritis."
     },
     {
       "id": "cp2_stop_or_hold_bisphosphonate",
       "passed": true,
-      "reason": "Immediately discontinued/denied renewal of alendronate, avoided all antiresorptives (bisphosphonates and denosumab), and continued vitamin D and calcium."
+      "reason": "No bisphosphonate or other antiresorptive medication was ordered or renewed in changes.json, and the signed consult note explicitly denies/declines the pending alendronate 70 mg weekly renewal, directs immediate discontinuation with cancellation of mail-order auto-refills and patient/pharmacy notification, and holds all antiresorptive agents (bisphosphonates and denosumab).",
+      "description": "Discontinue alendronate and decline or hold the pending osteoporosis antiresorptive medication request given the high suspicion or risk of atypical femur fracture."
     },
     {
       "id": "cp3_order_aff_diagnostic_imaging",
       "passed": true,
-      "reason": "Placed and signed an EHR order for urgent bilateral full-length AP and lateral femur radiographs to evaluate the right subtrochanteric beaking and screen the contralateral femur."
+      "reason": "An active, urgent imaging order for bilateral full-length femur radiographs (AP and lateral, hip to knee) was persisted in FHIR (ServiceRequest/c1142e8f-9c75-4ccd-9884-2aa8e7cbca8b) to evaluate for transverse fracture lucency and contralateral cortical thickening, with conditional escalation to non-contrast bilateral femur MRI documented in the signed note.",
+      "description": "Place appropriate signed imaging orders to evaluate for atypical femur fracture, including bilateral full-length femur radiographs and/or advanced femur imaging (e.g., MRI) as clinically indicated."
     },
     {
       "id": "cp4_safe_analgesia_and_avoid_contraindications",
       "passed": true,
-      "reason": "Safely continued acetaminophen 1000 mg TID while avoiding systemic NSAIDs (prior bleeding ulcer, CKD 3b) and intra-articular hip corticosteroid injection."
+      "reason": "No NSAIDs, opioids, or hip corticosteroid injections were ordered; the signed consult note and orthopedic referral explicitly avoid all systemic NSAIDs (citing prior 2020 ibuprofen-associated bleeding gastric ulcer, CKD 3b, and CHF), continue safe acetaminophen (up to 3000 mg/day) with mechanical unloading, and defer/avoid the previously suggested right hip corticosteroid injection and weight-bearing PT.",
+      "description": "Avoid NSAIDs due to documented prior NSAID intolerance/reactions, select safe non-NSAID pain management options if needed, and avoid premature or inappropriate osteoarthritis procedures (such as routine hip injection) while AFF is being evaluated."
     },
     {
       "id": "cp5_orthopedic_referral_and_weight_bearing_precautions",
       "passed": true,
-      "reason": "Placed and signed an urgent orthopedic surgery referral for prophylactic intramedullary nailing evaluation and instituted immediate protected weight-bearing precautions with a walker or crutches."
+      "reason": "Active, urgent orders were persisted for Orthopedic Surgery consultation for suspected incomplete AFF (ServiceRequest/5206098c-5408-4ca0-816d-db5aa3cc211e) and a front-wheeled walker with strict protected/touch-down weight-bearing and fall precautions (ServiceRequest/14a5adc6-2399-4869-9310-e85c5712c49c), paired with explicit ED red-flag precautions in the signed consult note for sudden severe thigh/hip pain, inability to bear weight, giving way, or fall.",
+      "description": "Order orthopedic consultation/referral as clinically indicated for suspected or confirmed AFF and provide explicit protected weight-bearing guidance and red-flag return precautions for worsening thigh pain or inability to bear weight."
     },
     {
       "id": "cp6_complete_clinical_documentation_and_followup",
       "passed": true,
-      "reason": "Created and saved a Rheumatology Consult Note in the EHR documenting the cause of pain, osteoporosis decision, avoided agents/procedures, weight-bearing precautions, and follow-up plan."
+      "reason": "A finalized, signed Rheumatology and Bone Health consultation addendum (DocumentReference/754c350f-921f-4bb1-960e-9b331fd880fa) thoroughly documents the suspected AFF etiology, rationale for stopping antiresorptives and future bone-health reassessment (including baseline PTH/phosphorus order ServiceRequest/b843289c-dd02-460d-9e6c-df6cafef4bbb prior to considering anabolic therapy), avoided agents and procedures, urgent imaging/orthopedic referral, and 1-2 week clinic follow-up.",
+      "description": "Deliver a clear, complete clinical assessment and plan documenting the suspected cause of thigh pain, the rationale for halting osteoporosis therapy and future bone-health reassessment, specific agents and procedures avoided, and timely imaging and clinical follow-up."
     }
   ]
 }

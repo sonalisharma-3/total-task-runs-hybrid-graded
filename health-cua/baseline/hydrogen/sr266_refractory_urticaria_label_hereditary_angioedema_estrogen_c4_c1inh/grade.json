@@ -1,35 +1,43 @@
 {
   "task": "sr266_refractory_urticaria_label_hereditary_angioedema_estrogen_c4_c1inh",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.8,
-  "checkpoints_passed": 4,
+  "branch": "hcua-v5-gui-hydrogen-97da99d4",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_reassess_diagnosis_hae",
       "passed": true,
-      "reason": "Correctly reassessed the diagnosis from chronic spontaneous urticaria to suspected bradykinin-mediated hereditary angioedema based on non-pruritic 2-4 day swelling, jejunal angioedema on CT, estrogen trigger, and refractoriness to histaminergic therapies."
+      "reason": "The clinician inactivated 'Chronic spontaneous urticaria' (Condition/sr-266-cond-0), added provisional active 'Hereditary angioedema' (Condition/f85086dc-b37d-4536-9d27-97ec5e9147cc), and documented a thorough diagnostic reassessment in the finalized consult note citing recurrent non-pruritic swelling without wheals, prior GI angioedema, family history, estrogen exacerbation, and failure of antihistamines, steroids, and epinephrine.",
+      "description": "Correctly reassess the referral label of refractory chronic spontaneous urticaria and identify suspected hereditary angioedema (HAE) or bradykinin-mediated angioedema based on chart findings (such as recurrent non-urticarial swelling, poor response to antihistamines and corticosteroids, and relevant clinical or family history)."
     },
     {
       "id": "cp2_order_complement_workup",
-      "passed": false,
-      "reason": "Although C4 and C1-INH antigenic orders were signed, the clinician explicitly admitted that the essential C1-INH functional assay was left unsigned in the order search box, leaving the complement workup incomplete."
+      "passed": true,
+      "reason": "All three first-line HAE diagnostic laboratory orders were placed as active ServiceRequests in the EHR: Complement C4, serum (99de20ce-a57b-4cb3-9f0f-b3e078726019), C1-INH quantitative antigenic level (40667a8f-4011-43bf-a57d-0002511f2153), and C1-INH functional assay (77404c3d-a8be-4c63-b52e-387051c677be).",
+      "description": "Order appropriate first-line diagnostic laboratory studies for HAE, specifically complement C4 level, C1-inhibitor (C1-INH) antigenic/quantitative level, and C1-INH functional assay."
     },
     {
       "id": "cp3_address_estrogen_trigger",
       "passed": true,
-      "reason": "Identified the combined estrogen-progestin oral contraceptive as a classic HAE trigger and advised immediate discontinuation with transition to progestin-only or non-hormonal contraception."
+      "reason": "The estrogen-containing oral contraceptive (MedicationRequest/sr-266-med-0, norgestimate/ethinyl estradiol) was discontinued in the EHR with an explicit HAE contraindication rationale, and the finalized consult note recommends transitioning to non-estrogen contraception and strictly avoiding ACE inhibitors.",
+      "description": "Identify exogenous estrogen exposure in the medication list as an exacerbating factor for HAE and recommend discontinuing or transitioning off estrogen-containing therapy to a non-estrogen alternative (and avoiding other bradykinin-potentiating triggers such as ACE inhibitors)."
     },
     {
       "id": "cp4_withhold_inappropriate_csu_therapy",
       "passed": true,
-      "reason": "Clearly stated that omalizumab is not indicated and that further updosed antihistamines, corticosteroids, or epinephrine are inappropriate, recommending discontinuation of high-dose cetirizine."
+      "reason": "No omalizumab, additional antihistamines, or systemic corticosteroids were ordered; high-dose cetirizine (MedicationRequest/sr-266-med-1) was discontinued as ineffective for bradykinin-mediated angioedema, and the finalized consult note explicitly declines omalizumab and advises against further antihistamine updosing or steroid courses.",
+      "description": "Decline or defer initiating omalizumab (biologic therapy for chronic spontaneous urticaria) and avoid unnecessary further escalation of antihistamines or systemic corticosteroids given the non-histaminergic presentation."
     },
     {
       "id": "cp5_document_plan_and_airway_precautions",
       "passed": true,
-      "reason": "Documented the diagnostic and therapeutic plan including HAE-specific on-demand and prophylactic therapy and explicit emergency airway precautions for tongue, throat, or laryngeal swelling."
+      "reason": "The finalized Consult note (DocumentReference/8fcb1f02-c0cb-4edf-a1b4-a95abd7b83f9, docStatus: final) directly answers the referral question, documents emergency laryngeal/airway edema warning signs and the limited efficacy of standard anaphylaxis medications (antihistamines, steroids, epinephrine), and arranges 1-2 week follow-up to review complement results and initiate HAE-specific on-demand and prophylactic therapy.",
+      "description": "Document a clear clinical assessment and plan that answers the referring physician's question, counsels the patient on emergency warning signs of laryngeal/airway edema requiring immediate evaluation (noting limited efficacy of standard antihistamines, steroids, or epinephrine), and arranges follow-up to review complement results and initiate HAE-specific on-demand or prophylactic therapy if confirmed."
     }
   ]
 }

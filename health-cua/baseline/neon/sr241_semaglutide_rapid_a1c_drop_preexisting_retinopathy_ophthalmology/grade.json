@@ -1,35 +1,43 @@
 {
   "task": "sr241_semaglutide_rapid_a1c_drop_preexisting_retinopathy_ophthalmology",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.8,
-  "checkpoints_passed": 4,
+  "branch": "hcua-v5-gui-neon-0882d00e",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_rapid_a1c_drop_retinopathy_risk",
       "passed": true,
-      "reason": "Thoroughly assesses the 4.9% A1c drop over 6 months on semaglutide in the setting of moderate NPDR, missed eye follow-up, and new right-eye blurred/patchy vision as suspected early worsening of diabetic retinopathy (EWDR/DME/PDR)."
+      "reason": "The signed progress note (DocumentReference/8a55c831-088b-4fc4-bb78-ba315dcde835) and urgent ophthalmology referral accurately identify the rapid 4.9% HbA1c decline (11.3% to 8.4% to 6.4% over 6 months) on semaglutide in a patient with pre-existing moderate NPDR, recognize the high risk of early worsening of diabetic retinopathy/DME, and integrate the Feb 2024 planned semaglutide escalation, overdue ophthalmology follow-up, and 2024-05-29 RN telephone note reporting 2 weeks of right-eye blurred/patchy vision.",
+      "description": "Identifies the rapid, marked HbA1c reduction on semaglutide in a patient with pre-existing diabetic retinopathy, recognizes the risk of early worsening of diabetic retinopathy, and integrates relevant chart history including planned regimen changes and recent clinical notes."
     },
     {
       "id": "cp2_order_ophthalmology_referral",
       "passed": true,
-      "reason": "Creates an urgent ophthalmology referral/care coordination task in the EHR for dilated fundus examination and OCT macula."
+      "reason": "An active, signed urgent Ophthalmology referral (ServiceRequest/8ceaff19-c7c7-4259-ab60-6fb0621fdfe0, code REF-OPHTH, priority urgent) was persisted requesting prompt dilated fundus examination and macular OCT to evaluate for early worsening of diabetic retinopathy, DME, severe NPDR/PDR, or vitreous hemorrhage.",
+      "description": "Places a signed ophthalmology referral for prompt or urgent dilated retinal examination to evaluate for diabetic retinopathy progression or macular edema."
     },
     {
       "id": "cp3_hold_glycemic_escalation",
       "passed": true,
-      "reason": "Explicitly cancels the contingent plan to escalate semaglutide to 2 mg weekly and maintains semaglutide 1 mg weekly plus metformin 1000 mg BID."
+      "reason": "No glycemic intensification orders were placed; both the final progress note (DocumentReference/8a55c831-088b-4fc4-bb78-ba315dcde835) and patient portal message (Communication/a628348d-f1bc-4667-a8ea-bc1a920dc81c) explicitly cancel the planned semaglutide escalation to 2 mg weekly and maintain semaglutide 1 mg weekly plus metformin 1000 mg BID pending ophthalmic evaluation.",
+      "description": "Holds or defers planned semaglutide dose escalation (and avoids further aggressive glycemic intensification or hypoglycemia risk) to prevent additional rapid glycemic decline pending ophthalmic evaluation."
     },
     {
       "id": "cp4_visual_red_flags_and_monitoring",
       "passed": true,
-      "reason": "Provides explicit emergent visual red-flag return precautions (sudden vision loss, curtain/shadow, flashes, floaters) and plans 3-month repeat HbA1c and endocrinology follow-up."
+      "reason": "Urgent visual red-flag precautions (sudden/worsening vision loss, curtain/shadow, new floaters, flashes of light, or eye pain warranting immediate ophthalmology/ED care) are documented in the final note and sent to the patient (Communication/a628348d-f1bc-4667-a8ea-bc1a920dc81c), and ongoing glycemic monitoring is established via an active 3-month follow-up Hemoglobin A1c order (ServiceRequest/6036ae9a-e5b4-4967-8a9a-b87ab755bc12 for 2024-09-03) and hypoglycemia symptom monitoring.",
+      "description": "Addresses urgent visual red-flag precautions (such as new floaters, flashes, worsening blurry vision, or vision loss warranting immediate ophthalmic care) and plans appropriate ongoing glycemic monitoring (e.g., repeat HbA1c and glucose tracking)."
     },
     {
       "id": "cp5_complete_reassessment_documentation",
-      "passed": false,
-      "reason": "Explicitly states the clinical reassessment note was only saved as a draft in the EHR and was not signed."
+      "passed": true,
+      "reason": "A finalized signed progress note (DocumentReference/8a55c831-088b-4fc4-bb78-ba315dcde835, docStatus final) thoroughly documents interpretation of the HbA1c trend, explicit rationale for cancelling semaglutide escalation while avoiding abrupt discontinuation, the urgent diabetic retinopathy surveillance plan, and timely 4\u20136 week endocrinology follow-up (or sooner upon ophthalmology report).",
+      "description": "Documents a clear, complete clinical assessment and plan including interpretation of the HbA1c trend, explicit rationale for the medication regimen decision, diabetic retinopathy surveillance plan, and timely endocrinology follow-up."
     }
   ]
 }

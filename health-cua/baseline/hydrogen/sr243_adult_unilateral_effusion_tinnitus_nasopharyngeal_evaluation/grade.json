@@ -1,35 +1,43 @@
 {
   "task": "sr243_adult_unilateral_effusion_tinnitus_nasopharyngeal_evaluation",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-gui-hydrogen-64ae3a84",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_audiology_and_red_flag_assessment",
       "passed": true,
-      "reason": "Correctly interprets left conductive hearing loss with Type B tympanogram and identifies persistent unilateral adult OME, Guangdong origin, blood-streaked nasal mucus, and firm 1.8 cm left level II lymph node concerning for NPC."
+      "reason": "The signed progress note (DocumentReference/77d5a14a-dff4-4a36-a74b-b44c245b9498) and order indications accurately interpret the audiology findings as mild left conductive hearing loss (25-30 dB air-bone gap, Type B tympanogram) from persistent unilateral middle ear effusion (>=12 weeks) refractory to amoxicillin-clavulanate and intranasal fluticasone, and recognize it along with tinnitus and other high-risk features as a red flag for an obstructing nasopharyngeal malignancy (nasopharyngeal carcinoma).",
+      "description": "Accurately interprets the audiology findings (identifying left-sided conductive hearing loss and persistent unilateral middle ear effusion refractory to prior conservative therapy) and recognizes persistent unilateral adult effusion with tinnitus as a red flag requiring evaluation for an obstructing nasopharyngeal mass or malignancy (e.g., nasopharyngeal carcinoma)."
     },
     {
       "id": "cp2_ent_referral_nasopharyngoscopy",
-      "passed": false,
-      "reason": "Only listed an urgent ENT referral in the text of the clinical note without placing or signing an ENT referral order in the EHR."
+      "passed": true,
+      "reason": "An active urgent referral to ENT (ServiceRequest/35958a2f-a68f-4a2e-a97c-b6c21be5d145) was signed in the EHR specifically requesting flexible nasopharyngoscopy to evaluate the nasopharynx/fossa of Rosenmuller and rule out nasopharyngeal carcinoma.",
+      "description": "Places a signed referral to Otolaryngology (ENT) specifically requesting nasopharyngeal visualization (nasopharyngoscopy / flexible endoscopy) to evaluate for a nasopharyngeal mass or Eustachian tube obstruction."
     },
     {
       "id": "cp3_nasopharyngeal_skull_base_imaging",
-      "passed": false,
-      "reason": "Only mentioned urgent nasopharyngeal/neck MRI or CT in the clinical note without placing or signing an imaging order in the EHR."
+      "passed": true,
+      "reason": "An active urgent imaging order for MRI Nasopharynx, Skull Base, and Neck with and without IV contrast (ServiceRequest/426b472e-f047-480c-8c2b-307835211dde) was signed in the EHR to evaluate for a nasopharyngeal, skull base, or nodal lesion.",
+      "description": "Orders appropriate cross-sectional imaging (such as contrast-enhanced MRI of the nasopharynx, skull base, and internal auditory canals, or contrast-enhanced CT of the neck and nasopharynx) to evaluate for a nasopharyngeal, parapharyngeal, or skull base lesion."
     },
     {
       "id": "cp4_avoid_inappropriate_empiric_therapy",
       "passed": true,
-      "reason": "Appropriately determined that no additional antibiotics or intranasal corticosteroids are indicated and avoided prescribing empiric medical therapy."
+      "reason": "No empiric antibiotics, oral steroids, antihistamines, or decongestants were prescribed in FHIR changes.json; the ineffective intranasal fluticasone was stopped (MedicationRequest/sr-243-med-1, status 'stopped'), and urgent diagnostic evaluation was initiated without watchful waiting.",
+      "description": "Avoids prescribing unnecessary or ineffective empirical pharmacotherapy (such as systemic antibiotics, oral steroids, antihistamines, or decongestants) for persistent non-infectious middle ear effusion, and does not delay diagnostic evaluation with watchful waiting alone."
     },
     {
       "id": "cp5_clinical_documentation_and_followup",
       "passed": true,
-      "reason": "Documented and signed a clinical progress note in the EHR summarizing the history, examination, audiology interpretation, differential diagnosis, and management plan."
+      "reason": "The finalized progress note (DocumentReference/77d5a14a-dff4-4a36-a74b-b44c245b9498, docStatus 'final') clearly documents the audiology interpretation, a prioritized differential explicitly including nasopharyngeal carcinoma/neoplasm and Eustachian tube dysfunction, rationale for diagnostic orders and medication decisions, follow-up plan, and red-flag return precautions (worsening epistaxis, cranial nerve symptoms such as diplopia/facial numbness or weakness, dysphagia, and enlarging neck mass).",
+      "description": "Documents a clear clinical assessment and plan summarizing the audiology interpretation, prioritized differential diagnosis (explicitly including nasopharyngeal neoplasm and Eustachian tube dysfunction), rationale for diagnostic workup and medication decisions, and a follow-up plan with red-flag return precautions (e.g., epistaxis, neck mass, cranial nerve symptoms, or worsening hearing loss)."
     }
   ]
 }

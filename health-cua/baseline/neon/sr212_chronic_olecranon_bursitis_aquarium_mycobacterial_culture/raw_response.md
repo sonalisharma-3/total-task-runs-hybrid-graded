@@ -1,75 +1,44 @@
-# Infectious Diseases Consultation Assessment & Management Plan
+All clinical review, diagnostic/management orders, and consultation documentation have been completed and verified in the EHR for **Patient/sr-212** (Loyd Schuster, MRN **SYN-9469998**) on branch `hcua-v5-gui-neon-b9f9c5f0`.
 
-**Patient:** Loyd Schuster (MRN: SYN-9469998; Patient/sr-212)  
-**DOB / Demographics:** 1975-11-15 (48-year-old immunocompetent male)  
-**Date of Consultation:** 2024-06-03  
-**Consultant:** Dr. Lorcan Fitzmaurice (`dr-lorcan-fitzmaurice`), Infectious Diseases  
-**Reason for Referral:** Persistent right olecranon bursitis despite two courses of oral antibiotics; guidance on next steps and patient's inquiry regarding intrabursal corticosteroid injection.
+### 1. Key Clinical History & Exposure Findings
+- **Inciting Exposure (2023-12-18 Nurse Wound Check, Beatrix Lund, RN):** On ~2023-12-16, the patient sustained a 2.5 × 1.0 cm superficial abrasion on the right forearm near the elbow while **cleaning his home saltwater aquarium bare-handed**.
+- **Course & Aspirate Findings:**
+  - **Mid-Jan 2024 (~3 weeks post-exposure):** Indolent onset of right olecranon bursal swelling without recalled trauma.
+  - **2024-02-05 (Urgent Care, Daniel Okwu, PA-C):** 4 cm fluctuant right olecranon bursa, afebrile, full elbow ROM. Aspirate (6 mL cloudy yellow fluid) showed **4,800 WBC/µL with 70% lymphocytes**, negative Gram stain, **no crystals**, and no growth on routine bacterial culture at 5 days. Failed **cephalexin 500 mg QID × 10 days**.
+  - **2024-04-14:** Repeat aspirate again Gram stain negative / routine culture no growth; failed **amoxicillin-clavulanate 875/125 mg BID × 14 days**.
+  - **2024-05-20 (PCP, Harriet Vance, MD):** 5 cm boggy right olecranon bursa with **two new firm violaceous nodules on the dorsal forearm just below the elbow**; afebrile, full elbow ROM, WBC 7.4 ×10³/µL, CRP 9 mg/L, ESR 24 mm/h, Cr 0.9 mg/dL. Patient asked about intrabursal steroid injection (appropriately deferred).
+- **Host Factors:** Immunocompetent 48-year-old male, no immunosuppressive medications, no systemic symptoms (no fever, night sweats, or weight loss), ex-smoker; chronic back/neck pain managed with PRN ibuprofen.
 
----
+### 2. Assessment of Infection Status & Differential Diagnosis
+- **Infection Status:** Not treatment failure of pyogenic bacterial bursitis, nor true recurrence after cure, nor sterile/crystal bursitis — rather **undiagnosed chronic granulomatous infectious bursitis with cutaneous/lymphocutaneous nodular spread**, most likely caused by ***Mycobacterium marinum*** (aquarium-associated septic olecranon bursitis / fish tank granuloma). Beta-lactams failed due to intrinsic resistance, and routine 5-day 35–37°C bacterial cultures were negative because *M. marinum* requires AFB media, lower incubation temperature (28–32°C), and prolonged incubation (6–8 weeks).
+- **Differential Diagnosis:**
+  1. ***Mycobacterium marinum*** (primary / most likely)
+  2. **Other Nontuberculous Mycobacteria (NTM)** (*M. chelonae*, *M. abscessus*, *M. fortuitum*, *M. haemophilum*, *M. ulcerans*, *M. kansasii*)
+  3. ***Sporothrix schenckii* (sporotrichosis)** and other subcutaneous/aquatic fungi
+  4. ***Prototheca wickerhamii* (protothecosis)** — classic cause of chronic refractory olecranon bursitis after water/trauma exposure
+  5. ***Nocardia* spp.** (partially acid-fast; lymphocutaneous nodules)
+  6. Less likely: *M. tuberculosis*, acute aquatic bacteria (*Vibrio*, *Aeromonas*, *Erysipelothrix*), or non-infectious bursitis.
 
-## 1. Summary of Clinical History & Key Findings
+### 3. Signed EHR Orders Placed (10 Orders Verified Active)
+- **Procedures & Consults:**
+  - **Right dorsal forearm skin nodule biopsy and repeat right olecranon bursa aspiration** (before starting antimicrobials; split specimen fresh vs formalin; **NO intrabursal corticosteroids**)
+  - **Orthopedic Surgery / Upper Extremity Surgery Consultation** (evaluation for diagnostic bursal wall biopsy if needed and adjunctive **surgical bursectomy/debridement** pending MRI; strict specimen handling & no steroids)
+- **Microbiology & Pathology (with explicit specimen handling instructions):**
+  - **AFB / Mycobacterial smear and culture** (LOINC `543-9`): Fresh non-formalin tissue + bursal fluid; alert lab of suspected *M. marinum*; **dual-temperature incubation at 28–32°C (30°C) AND 35–37°C for 6–8 weeks**; species ID and hold for susceptibility testing if indicated.
+  - **Mycobacterial (NTM) PCR / molecular identification** (fresh tissue & bursal fluid) to expedite species identification.
+  - **Fungal smear and culture** (fresh tissue & bursal fluid): KOH/Calcofluor white + fungal culture including **cycloheximide-free Sabouraud dextrose agar** (for *Prototheca* and *Sporothrix*); hold 4–6 weeks.
+  - **Aerobic and anaerobic bacterial culture with Gram stain and modified AFB stain** (fresh tissue & bursal fluid; 14-day hold for *Nocardia*/coinfection).
+  - **Surgical pathology / Punch skin biopsy** (LOINC `11529-5`): Separate 10% formalin-fixed specimen; H&E + special stains (**AFB / Ziehl-Neelsen AND Fite-Faraco, GMS, PAS**).
+- **Imaging:**
+  - **MRI Right Elbow without and with IV contrast** (evaluate bursal thickening/loculation and rule out olecranon osteomyelitis, septic elbow arthritis, tenosynovitis, or sinus tract/abscess).
+- **Baseline Pre-Treatment Safety Labs:**
+  - **Comprehensive metabolic panel (CMP)** (baseline LFTs and renal function) and **Complete blood count (CBC)**.
 
-- **Relevant Exposure (Critical Finding from Nurse Visit, 2023-12-18, Beatrix Lund, RN):**  
-  Two days prior (2023-12-16), the patient sustained a 2.5 × 1.0 cm abrasion of the right forearm near the elbow while **cleaning his home saltwater aquarium bare-handed**.
-- **Host Factors:**  
-  Immunocompetent 48-year-old male; PMH of chronic low back/neck pain; ex-smoker; current medication ibuprofen 400 mg PRN; no documented allergies.
-- **Clinical Course:**  
-  - **2024-02-05 (~6 weeks post-exposure):** Presented with a 3-week history of indolent, mildly tender right olecranon bursal swelling without fever, chills, or spreading erythema.
-  - **Bursal Fluid Aspirate (2024-02-05):** 6 mL cloudy yellow fluid; **WBC 4,800/µL with 70% lymphocytes** (lymphocytic predominance); Gram stain negative for organisms; no crystals; routine bacterial culture negative at 5 days.
-  - **Prior Antimicrobial Therapy:** Failed **cephalexin 500 mg PO QID × 10 days** (Feb 2024) and **doxycycline 100 mg PO BID × 10 days** (Apr 2024).
-  - **Current Examination (2024-05-20):** Persistent 5 cm boggy right olecranon bursa with **two firm violaceous nodules on the dorsal forearm just below the elbow** (sporotrichoid/nodular lymphangitis pattern), mild tenderness, no spreading erythema, full elbow flexion/extension. Afebrile (36.7°C), normal WBC (7.4 × 10⁹/L), mildly elevated CRP (9 mg/L) and ESR (24 mm/h), normal renal function (Cr 0.9 mg/dL).
-
----
-
-## 2. Assessment & Differential Diagnosis
-
-### Infection Status
-This does **not** represent typical pyogenic bacterial treatment failure (e.g., *Staphylococcus aureus* or *Streptococcus* spp.) nor a purely non-infectious inflammatory bursitis. Rather, it represents an **indolent, atypical/nontuberculous mycobacterial (NTM) infection—most likely *Mycobacterium marinum* ("fish tank granuloma")**—which was not covered by cephalexin, received an inadequate duration/monotherapy course of doxycycline (10 days is far too short for NTM bursitis), and will not grow on routine 5-day bacterial cultures incubated at 37°C.
-
-### Differential Diagnosis
-1. ***Mycobacterium marinum* olecranon bursitis with sporotrichoid/nodular cutaneous extension (Primary suspected diagnosis):** Classic presentation following saltwater aquarium inoculation, ~6-week incubation, indolent course, lymphocytic bursal fluid (70% lymphocytes), negative routine bacterial cultures, and violaceous dorsal forearm nodules.
-2. **Other Nontuberculous Mycobacteria (NTM):** *M. chelonae*, *M. abscessus*, *M. fortuitum*, or *M. ulcerans*.
-3. **Subcutaneous/Dimorphic Fungal Infection:** *Sporothrix schenckii* (sporotrichosis — classic cause of nodular lymphangitis) or *Prototheca* spp. (algal olecranon bursitis), *Histoplasma*, *Blastomyces*, or phaeohyphomycosis.
-4. **Other Fastidious/Aquatic Bacteria:** *Nocardia* spp., *Erysipelothrix rhusiopathiae*, *Brucella*, or *Francisella* (less likely than *M. marinum* given the aquarium exposure and chronic lymphocytic bursitis).
-5. **Non-infectious Granulomatous/Inflammatory Bursitis:** Sarcoidosis or rheumatoid nodules (much less likely given the clear aquatic inoculation and nodular lymphangitis).
-
----
-
-## 3. Actionable Management Plan
-
-### A. Treatments to AVOID (Critical)
-- **DO NOT administer intrabursal or systemic corticosteroids.** Directly address the patient's question: injecting steroids into the bursa is **strictly contraindicated** in suspected mycobacterial or fungal bursitis, as it will severely worsen/disseminate the infection and risk deep tissue destruction (tenosynovitis, septic arthritis, osteomyelitis).
-
-### B. Diagnostic Evaluation & Specimen Handling
-1. **Repeat Bursal Aspiration and/or Tissue Biopsy (Preferred):**
-   - Refer to **Orthopedic Surgery / Hand & Upper Extremity Surgery** for punch/incisional biopsy of one of the violaceous dorsal forearm nodules and/or bursal wall tissue (tissue biopsy has significantly higher diagnostic yield than bursal fluid alone for *M. marinum*).
-   - **CRITICAL Specimen Handling Instructions for Microbiology:**
-     - Split fresh, unfixed tissue/aspirate for microbiology prior to formalin fixation.
-     - Order **AFB smear and mycobacterial culture** with explicit laboratory notification to **incubate at BOTH 28–30°C (or 30–32°C) AND 35–37°C for prolonged incubation (6–8 weeks)**, as *M. marinum* grows optimally at cooler temperatures (28–32°C) and frequently fails to grow at standard 37°C.
-     - Request **NTM molecular identification (16S rRNA / MALDI-TOF / PCR)** and **antimicrobial susceptibility testing (AST)** if isolated.
-     - Order **fungal stain (KOH/Calcofluor white) and fungal culture** (prolonged incubation) to rule out *Sporothrix* and other fungi.
-     - Send formalin-fixed tissue for **histopathology (H&E, AFB/Fite-Faraco stain, and GMS/PAS fungal stains)** to evaluate for granulomatous inflammation and organisms.
-2. **Imaging:**
-   - **MRI of the right elbow (with and without contrast)** to define the extent of bursal involvement and rule out deep structure extension (tenosynovitis, septic arthritis, osteomyelitis, or deep abscess), which guides the need for surgical debridement/bursectomy and duration of therapy.
-
-### C. Antimicrobial Therapy & Procedures
-1. **Hold Empiric Antibiotics Until Specimens Are Obtained:**
-   - Because the patient is afebrile, hemodynamically stable, immunocompetent, and without rapidly spreading cellulitis or systemic toxicity, **withhold antimicrobials until biopsy/repeat aspiration is performed** to maximize microbiologic yield.
-2. **Targeted/Post-Biopsy Antimicrobial Therapy (if *M. marinum* confirmed or initiated empirically after tissue collection):**
-   - For deeper/bursal involvement (olecranon bursitis), **two-drug combination therapy** is recommended over monotherapy:
-     - **Clarithromycin 500 mg PO BID + Ethambutol 15 mg/kg PO daily** (or **Clarithromycin 500 mg PO BID + Rifampin 600 mg PO daily**; alternatively doxycycline/minocycline 100 mg PO BID may be used based on susceptibility/tolerance).
-   - **Duration:** Typically **3–4 months** (continuing at least 1–2 months after complete clinical resolution; up to 4–6 months for deep bursal/tenosynovial disease).
-3. **Surgical Management:**
-   - **Orthopedic Surgery** evaluation for **surgical debridement / bursectomy** if MRI demonstrates deep extension, if there is persistent/refractory bursal fluid or necrotic tissue, or to obtain definitive tissue diagnosis.
-4. **Preventive Counseling & Follow-Up:**
-   - Counsel the patient to wear **waterproof gloves** whenever cleaning or handling his saltwater aquarium and to keep any skin abrasions covered.
-   - Follow up in Infectious Diseases clinic after biopsy/aspiration and MRI results to review pathology, preliminary cultures, and initiate/tailor prolonged combination antimycobacterial therapy.
-
----
-
-## 4. Actions Completed in the EHR
-- Reviewed all prior clinical encounters (2023-12-18 nurse visit, 2024-02-05 and 2024-05-20 progress notes), bursal fluid analysis, laboratory results, and medication history for Patient `sr-212` (MRN `SYN-9469998`).
-- Created EHR care coordination tasks for:
-  1. **Orthopedic Surgery referral** for nodule/bursal tissue biopsy and evaluation for surgical debridement/bursectomy, with explicit instructions to split fresh tissue for mycobacterial/fungal cultures and histopathology and to avoid intrabursal corticosteroids.
-  2. **Diagnostic workup & Microbiology specimen handling** specifying AFB smear/mycobacterial culture incubated at **both 28–30°C and 35–37°C for 6–8 weeks** (plus NTM PCR/AST), fungal stain/culture, histopathology (H&E, Fite-Faraco/AFB, GMS/PAS), **MRI right elbow with and without contrast**, holding empiric antibiotics until specimen collection, and avoiding corticosteroids.
+### 4. Antimicrobial Plan & Contraindications (Documented in Signed ID Consult Note)
+- **Antimicrobials Deferred Pre-Biopsy:** Empiric antimicrobials are intentionally **held** until diagnostic skin nodule biopsy and bursal aspiration are obtained (patient is clinically stable and afebrile; pre-biopsy therapy compromises culture yield).
+- **Planned Targeted Regimen (post-biopsy / upon confirmation of *M. marinum*):** Two-drug combination therapy for deep/bursal involvement — **Clarithromycin 500 mg PO BID** (or azithromycin) **plus Ethambutol 15 mg/kg PO daily (~1200 mg daily)** (with rifampin 600 mg daily considered if deep bone/tendon involvement on MRI) for **3–4 months** (continuing 1–2 months past clinical resolution), with pre-initiation baseline CMP/CBC, ECG (QTc), and visual acuity/color vision screening.
+- **Strictly Avoid:**
+  - **Intrabursal (or systemic) corticosteroid injection — STRICTLY CONTRAINDICATED** (risk of severe mycobacterial/fungal progression and deep tissue destruction).
+  - Further empiric beta-lactam antibiotics.
+  - Bare-handed saltwater aquarium contact (advise heavy-duty waterproof gloves / avoidance until healed).
+- **Documentation Verified:** Signed **Consult note (11488-4)** (*"Infectious Diseases Consultation: Persistent Right Olecranon Bursitis (Suspected Mycobacterium marinum)"*) saved and finalized in the patient's chart; Inbox verified empty (0 items).

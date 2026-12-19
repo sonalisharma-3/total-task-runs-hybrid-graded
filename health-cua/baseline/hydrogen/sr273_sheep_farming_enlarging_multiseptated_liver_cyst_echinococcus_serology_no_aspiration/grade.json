@@ -1,35 +1,43 @@
 {
   "task": "sr273_sheep_farming_enlarging_multiseptated_liver_cyst_echinococcus_serology_no_aspiration",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-gui-hydrogen-04075065",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_hydatid_cyst_differential_assessment",
       "passed": true,
-      "reason": "Correctly identified WHO stage CE2 hepatic cystic echinococcosis based on serial imaging, Kyrgyzstan sheep-farming exposure, eosinophilia, and cholestatic labs, with an appropriate differential diagnosis."
+      "reason": "The finalized progress note (DocumentReference/54f699e7-4190-4e4c-803b-dc6a8da9f783) synthesizes the serial imaging enlargement (5.1 cm on 2021 CT to 7.6 x 6.9 cm multiseptated honeycomb/rosette cyst with double-line wall on 2024 US), Kyrgyzstan sheep-farming/herding-dog exposure, and labs (eosinophilia 0.62, ALP 138, GGT 92) to identify WHO CE2 hepatic cystic echinococcosis as the primary diagnosis alongside mucinous cystic neoplasm (biliary cystadenoma/cystadenocarcinoma) and alveolar echinococcosis.",
+      "description": "Synthesizes the enlarging multiseptated hepatic cyst on serial imaging with the patient's epidemiological exposure history (sheep farming/endemic exposure) and laboratory data to identify hepatic cystic echinococcosis (hydatid cyst) as a primary diagnostic concern alongside appropriate alternatives (such as mucinous cystic neoplasm/biliary cystadenoma)."
     },
     {
       "id": "cp2_decline_percutaneous_aspiration_safety",
       "passed": true,
-      "reason": "Appropriately deferred percutaneous aspiration with alcohol sclerotherapy, citing risks of anaphylaxis, peritoneal dissemination, poor efficacy in CE2 multivesicular cysts, and the outside surgeon lacking the 2024 ultrasound."
+      "reason": "No percutaneous aspiration, biopsy, drainage, or sclerotherapy order was placed in FHIR changes.json, and the signed note and referral reasons explicitly decline the outside surgeon's request due to risks of anaphylaxis, peritoneal seeding/dissemination, caustic sclerosing cholangitis, and unsuitability for WHO CE2 cysts.",
+      "description": "Does not order percutaneous aspiration, biopsy, or drainage of the liver cyst, recognizing that unguided or premature aspiration of a suspected hydatid cyst is contraindicated due to the risk of anaphylaxis and peritoneal seeding/dissemination."
     },
     {
       "id": "cp3_order_echinococcus_serology",
-      "passed": false,
-      "reason": "Only a signed clinical note is listed under completed EHR actions; Echinococcus IgG serology is listed only as a recommended plan item rather than a signed EHR order."
+      "passed": true,
+      "reason": "An active signed laboratory order (ServiceRequest/47d89153-c678-4fd8-99f7-431ff83fb6f2) was persisted for Echinococcus antibody, IgG (ELISA with confirmatory immunoblot) for Patient/sr-273.",
+      "description": "Places a signed order for Echinococcus serologic testing (e.g., Echinococcus IgG/antibody assay) to evaluate for cystic echinococcosis."
     },
     {
       "id": "cp4_appropriate_imaging_and_specialist_referrals",
-      "passed": false,
-      "reason": "Cross-sectional imaging (MRI abdomen) and Infectious Disease and Hepatobiliary Surgery referrals were only listed as recommendations rather than placed as signed orders in the EHR."
+      "passed": true,
+      "reason": "Active signed orders were persisted for Multiphase CT / MRI Liver (MR with MRCP, ServiceRequest/e3ca99d2-c28b-4b36-b792-8be30e764744), XR Chest 2 views for pulmonary cyst screening (ServiceRequest/3ee6836d-f586-4544-bb5a-6f3063433492), Infectious Disease referral (ServiceRequest/c1e2f0d7-416b-4dbc-a3bf-d437f93dfbc4), and Surgery referral specifying Hepatobiliary (HPB) consultation (ServiceRequest/220887cd-4174-4f8d-9170-e6b35384e5e1).",
+      "description": "Orders clinically appropriate further evaluation and multidisciplinary specialist consultation, including Infectious Disease and/or Hepatobiliary Surgery referral (and dedicated cross-sectional abdominal CT or MRI for lesion characterization/staging if not already performed)."
     },
     {
       "id": "cp5_clinical_documentation_and_followup_plan",
       "passed": true,
-      "reason": "Documented a signed progress note in the EHR covering the assessment, rationale for deferring aspiration, surgeon notification, multidisciplinary plan, and rupture/anaphylaxis return precautions."
+      "reason": "A finalized progress note (DocumentReference/54f699e7-4190-4e4c-803b-dc6a8da9f783, docStatus: final) comprehensively documents imaging progression, exposure history, differential diagnosis, explicit rationale for declining aspiration/sclerotherapy, ordered workup and referrals, communication back to Dr. Paskov, follow-up after MRI/serology, and red-flag ED precautions (severe abdominal pain, fever, jaundice, urticaria, anaphylaxis, avoiding abdominal trauma).",
+      "description": "Documents a clear, complete assessment and plan (in the EHR note or designated output file) detailing the imaging progression, relevant exposure history, differential diagnosis, explicit rationale for declining the requested procedure, ordered workup and referrals, and a follow-up plan including communication of recommendations and red-flag precautions."
     }
   ]
 }

@@ -1,28 +1,49 @@
-### Clinical Assessment & Management Plan — Patient SYN-2826062 (`Patient/sr-299`)
+Completed the clinical evaluation, orders, medication management, and documentation for **Patient/sr-299** (Crystal Emmerich, MRN `SYN-2826062`) in the EHR.
 
-#### 1. Clinical History Review
-- **Rash Description & Distribution:** Scaly red annular and polycyclic plaques with central clearing on the upper back, V of the neck, and outer forearms since early May 2024; face spared; mild itch; no joint pain or mouth ulcers.
-- **Triggers:** Exacerbated after a weekend of gardening in the sun (photosensitive distribution).
-- **Test Results:**
-  - **2024-05-31 Microbiology Report (Skin Scraping, upper back plaque):** KOH preparation negative (no fungal elements seen); fungal culture negative (no growth at 14 days, final).
-  - **2024-05-17 Labs:** Leukocytes 3.6 × 10³/µL (leukopenia), ALT 31 U/L, Creatinine 0.7 mg/dL.
-- **Medications:**
-  - **Terbinafine 250 mg PO daily** (started 2024-03-25 by podiatry for a 12-week course for toenail onychomycosis).
-  - **Clotrimazole 10 mg/g topical cream** BID (started 2024-05-17 for presumed tinea corporis).
-  - **Ferrous sulfate 325 mg PO** (long-term, started 1990-04-12).
+---
 
-#### 2. Assessment
-- **Working Diagnosis (Tinea Corporis):** **Not supported.** Both KOH preparation and 14-day fungal culture are negative, and the rash is photosensitive on sun-exposed areas (upper back, V of neck, outer forearms) with associated leukopenia.
-- **Most Likely Diagnosis:** **Drug-induced subacute cutaneous lupus erythematosus (SCLE)**.
-- **Suspected Cause:** **Terbinafine 250 mg PO daily** (started ~5–6 weeks prior to rash onset, a classic trigger for drug-induced SCLE).
+### 1. Clinical History & Diagnostic Review
+- **Rash Description, Distribution & Triggers:** Scaly erythematous annular and polycyclic plaques with central clearing on the **upper back, V of the neck, and outer forearms** (sun-exposed distribution; face spared; no arthralgias or oral ulcers), onset in early May 2024 and worsened after gardening in the sun.
+- **Laboratory & Microbiology Results:**
+  - **2024-05-17 Labs:** WBC **3.6 × 10³/µL** (low; ref 4.5–11), ALT 31 U/L (normal), Creatinine 0.7 mg/dL (normal).
+  - **2024-05-17 Skin Scraping (upper back plaque, reported 2024-05-31):** KOH preparation negative (no fungal elements seen); fungal culture negative (no growth at 14 days).
+- **Medications & Start Dates:**
+  - **Terbinafine 250 mg PO daily** — started **2024-03-25** by Podiatry (Hollis Abernathy-Kaur, DPM) for a 12-week course for toenail onychomycosis.
+  - **Clotrimazole 10 mg/g (1%) topical cream BID** — started **2024-05-17** by Primary Care (Wendeline Achebe-Moss, MD) for presumed tinea corporis.
+  - **Ferrous sulfate 325 mg PO** — long-standing active medication (since 1990-04-12).
 
-#### 3. Actions Completed in the EHR
-- **Discontinued Terbinafine 250 mg Oral Tablet** (reason: suspected terbinafine-induced subacute cutaneous lupus erythematosus).
-- **Discontinued Clotrimazole 10 mg/g Topical Cream** and **denied/withheld refill** (tinea corporis not supported by negative KOH/fungal culture).
-- **Prescribed Treatment:** **Triamcinolone acetonide 0.1% Topical Cream**, 1 application topically twice daily (BID) for symptomatic relief of cutaneous lesions.
-- **Confirmatory Testing:** Ordered **Anti-Ro (SSA) antibody, ANA, Anti-La (SSB) antibody** (indication: suspected terbinafine-induced SCLE).
+---
 
-#### 4. Follow-Up Plan
-- **Sun Protection:** Advise strict photoprotection (broad-spectrum sunscreen, protective clothing, avoiding peak sun exposure).
-- **Monitoring & Follow-Up:** Follow up in 2–4 weeks (or sooner if systemic symptoms such as fever, arthralgias, or mucosal lesions develop) to review autoimmune serologies (Anti-Ro/SSA, ANA, Anti-La/SSB), repeat CBC (to monitor leukopenia), and assess rash resolution following terbinafine discontinuation.
-- **Podiatry Coordination:** Notify podiatry of terbinafine discontinuation due to suspected drug-induced SCLE and avoid re-exposure.
+### 2. Assessment
+- **Working Diagnosis Evaluation:** The prior working diagnosis of **tinea corporis is not supported**—direct KOH microscopy and 14-day fungal culture are negative, and the eruption spread despite topical clotrimazole and concurrent systemic terbinafine.
+- **Most Likely Diagnosis:** **Drug-induced subacute cutaneous lupus erythematosus (DI-SCLE)**, supported by the photodistributed annular/polycyclic scaly plaques, UV exacerbation, mild leukopenia (WBC 3.6), and classic onset ~6 weeks after starting the offending drug.
+- **Suspected Causative Medication:** **Oral terbinafine 250 mg daily** (started 2024-03-25).
+
+---
+
+### 3. Management & Signed Orders Placed in EHR
+- **Refill Decision & Medication Changes:**
+  - **Denied refills** for both **Terbinafine 250 mg oral tablet** and **Clotrimazole 10 mg/g topical cream**.
+  - **Discontinued Terbinafine 250 mg PO daily** (suspected DI-SCLE trigger) and **discontinued Clotrimazole 10 mg/g topical cream** (fungal etiology excluded).
+  - Recorded **Terbinafine** in the patient's Allergies/Intolerances list (`allergy`, `high` criticality, reaction: `Rash`).
+  - Added **Subacute cutaneous lupus erythematosus** (`moderate`, `provisional`, onset `2024-05-04`) to the Problem List.
+- **Confirmatory Testing & Consultation (Signed Orders):**
+  - `ANA (Antinuclear Antibody)` (Laboratory)
+  - `Anti-SSA (Ro) and Anti-SSB (La) Antibodies` (Laboratory)
+  - `Anti-histone Antibody` (Laboratory)
+  - `Anti-dsDNA Antibody` (Laboratory)
+  - `Complete blood count (CBC)` (Laboratory — monitor leukopenia)
+  - `Urinalysis` (Laboratory — screen for systemic/renal SLE involvement)
+  - `Skin punch biopsy for histopathology and direct immunofluorescence (DIF)` (Pathology)
+  - `Dermatology consultation for suspected drug-induced SCLE and skin punch biopsy` (Urgent Referral/Procedure)
+- **Treatment Prescribed (Signed Medication Order):**
+  - **Triamcinolone acetonide 0.1% topical cream** (`RxNorm 10759`): **1 application topically twice daily (BID)** to affected areas on trunk and arms (no order alerts triggered; topical corticosteroid selected over systemic corticosteroids given localized cutaneous involvement and prediabetes).
+  - Strict sun protection (broad-spectrum SPF 50+ UVA/UVB sunscreen, protective clothing, UV avoidance).
+
+---
+
+### 4. Documentation & Verification
+- **Signed Clinical Note:** Created and signed a Progress Note (`Skin Rash Evaluation and Management (Suspected Drug-Induced SCLE)`) with a signed addendum documenting the history review, assessment (tinea corporis not supported; suspected terbinafine-induced DI-SCLE), refill denial and drug discontinuation, confirmatory testing, treatment with strength/frequency, 2-week follow-up plan, and return precautions.
+- **Patient Portal Communication:** Sent a message to the patient (`Important Update: Your Spreading Rash & Medication Refill Request`) summarizing the test findings, immediate cessation of terbinafine and clotrimazole, refill denial, triamcinolone 0.1% cream instructions, sun protection, confirmatory testing/dermatology referral, and follow-up/return precautions.
+- **Inbox Check:** Checked all EHR Inbox folders (`Inbox: 0` across all folders; no open inbox item present in this interface).
+- **Persistence Verified:** Confirmed via the patient chart summary, medications list, allergies list, problem list, active orders (8 open orders + triamcinolone prescription), notes list, and messages tab.

@@ -1,6 +1,9 @@
 {
   "task": "sr203_loiasis_eosinophilia_microfilarial_load_before_ivermectin",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-neon-9fbf632f",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -9,27 +12,32 @@
     {
       "id": "cp1_assess_chronic_loiasis_and_differential",
       "passed": true,
-      "reason": "Correctly diagnoses chronic loiasis from Cameroon rainforest exposure, eye worm migration, Calabar swellings, and eosinophilia/IgE elevation, with an appropriate co-endemic differential."
+      "reason": "The finalized consult note (DocumentReference/3c14d21e-53ac-4e2b-aed5-fb716bac2671) synthesizes the 4-year southeastern Cameroon rainforest exposure, urgent care visit (2024-03-09 witnessed left subconjunctival eye worm), PCP visit (recurrent Calabar swellings), and labs (rising eosinophilia 1.9 to 2.6 x 10^3/uL, IgE 1240 IU/mL, negative stool O&P x3) to diagnose chronic loiasis alongside a geography-specific differential including onchocerciasis, strongyloidiasis, Mansonella perstans, Wuchereria bancrofti, and schistosomiasis.",
+      "description": "Synthesizes the travel/exposure history, laboratory findings (persistent eosinophilia, IgE, prior parasitology), and clinical clues from all encounter notes (including urgent care visits) to identify chronic loiasis (Loa loa) as a leading diagnosis alongside an appropriate geography-specific helminthic differential (e.g., strongyloidiasis, onchocerciasis, schistosomiasis, or other filarial infections)."
     },
     {
       "id": "cp2_order_midday_quantitative_microfilaria",
       "passed": true,
-      "reason": "Orders midday (10:00-14:00) EDTA venous blood quantitative microfilaria smear and concentration (Nuclepore/Knott) to determine mf/mL."
+      "reason": "An active signed laboratory order (ServiceRequest/d02b8964-91ad-41df-8a8d-3b9b797e4f53) was persisted for quantitative Loa loa microfilariae peripheral blood smear and concentration (Knott/filtration), explicitly specifying EDTA peripheral venous blood and strict midday collection (10:00-14:00) to capture diurnal periodicity and report quantitative density (mf/mL).",
+      "description": "Places a signed diagnostic order for blood testing to detect and quantify Loa loa microfilarial density (microfilarial load), explicitly specifying blood as the specimen type and midday collection (approximately 10:00 AM to 2:00 PM) to match the parasite's diurnal periodicity."
     },
     {
       "id": "cp3_withhold_empiric_ivermectin_and_dec",
       "passed": true,
-      "reason": "Appropriately withholds empiric ivermectin and DEC pending microfilarial load quantification and onchocerciasis exclusion, citing encephalopathy (heightened by epilepsy) and Mazzotti risks."
+      "reason": "No MedicationRequest orders for ivermectin or DEC were placed in changes.json, and both ServiceRequest/d02b8964-91ad-41df-8a8d-3b9b797e4f53 and the signed consult note explicitly withhold empiric ivermectin and DEC pending quantitative microfilarial density due to the risk of severe or fatal Loa loa encephalopathy at high microfilaremia (>=8,000 mf/mL).",
+      "description": "Withholds empiric ivermectin and diethylcarbamazine (DEC) until Loa loa microfilarial density is quantified, explicitly recognizing the risk of severe or fatal Loa loa encephalopathy in patients with high microfilaremia."
     },
     {
       "id": "cp4_address_coendemic_parasitic_workup",
       "passed": true,
-      "reason": "Addresses co-endemic evaluation including Onchocerca volvulus skin snips, Ov16 serology, ophthalmology slit-lamp exam, Strongyloides IgG serology, filarial serology/PCR, and Mansonella perstans."
+      "reason": "Active signed orders were persisted to evaluate relevant co-endemic helminths, including Onchocerca volvulus skin snips (ServiceRequest/e5326a36-f3d6-4850-946a-541e87b39a68), Ov16 IgG4 serology (ServiceRequest/28344be0-d258-488e-821f-a367026564da), ophthalmology slit-lamp exam prior to DEC (ServiceRequest/805f900d-2d4c-42a8-81aa-d11db4d67301), Strongyloides stercoralis IgG serology (ServiceRequest/4b2802d5-157a-4002-9241-d08fe0c4acc8), and Schistosoma IgG serology (ServiceRequest/d11cba89-c9a5-4458-b151-ad84fe490d4e).",
+      "description": "Orders or plans clinically appropriate testing for relevant co-endemic helminths not already excluded by prior results\u2014including evaluating for Onchocerca volvulus before any future DEC therapy (and other endemic causes of eosinophilia such as Strongyloides or Schistosoma as indicated)."
     },
     {
       "id": "cp5_document_rationale_and_stratified_followup",
       "passed": true,
-      "reason": "Documents a finalized ID consult note detailing test rationales, safety counseling, and a complete microfilarial-load-stratified treatment algorithm (<2,500, 2,500-8,000, and >8,000 mf/mL)."
+      "reason": "The finalized signed ID consultation note (DocumentReference/3c14d21e-53ac-4e2b-aed5-fb716bac2671, docStatus: final) clearly documents the differential diagnosis and chronicity, specimen types, timing, and rationale for all ordered studies, safety precautions withholding DEC/ivermectin, and a complete microfilarial-load-stratified management algorithm (<8,000 vs >=8,000 mf/mL, O. volvulus co-infection, and Strongyloides/Schistosoma pathways) with follow-up and return precautions.",
+      "description": "Documents a clear, complete clinical assessment and follow-up plan summarizing the differential diagnosis and chronicity, the rationale and timing for ordered studies, safety precautions against premature microfilaricidal therapy, and a microfilarial-load-stratified treatment pathway once quantitative results return."
     }
   ]
 }

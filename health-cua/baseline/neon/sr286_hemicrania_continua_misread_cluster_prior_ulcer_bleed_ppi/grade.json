@@ -1,35 +1,38 @@
 {
   "task": "sr286_hemicrania_continua_misread_cluster_prior_ulcer_bleed_ppi",
+  "branch": "hcua-v4-gui-neon-b62ddf62",
   "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.2,
-  "checkpoints_passed": 1,
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_hemicrania_continua",
       "passed": true,
-      "reason": "Accurately diagnosed hemicrania continua (unremitting subtype, ICHD-3 3.4) with full supporting criteria and exclusion of key mimics."
+      "reason": "Added Hemicrania continua to the EHR problem list (Condition 5f405fa9-8d92-489b-99d2-3666c99c6244) and thoroughly justified the ICHD-3 3.4 classification while distinguishing it from the prior cluster headache misdiagnosis and GCA."
     },
     {
       "id": "cp2_order_indomethacin_therapy",
-      "passed": false,
-      "reason": "Explicitly reported that the indomethacin order was not entered or signed in the EHR."
+      "passed": true,
+      "reason": "Ordered indomethacin 25 mg PO TID with meals as a diagnostic/therapeutic trial (persisted as a MedicationRequest in changes.json; draft pharmacy status on signed orders is permitted per grading rules) with appropriate dosing and cautious titration guidance."
     },
     {
       "id": "cp3_mitigate_gi_bleed_risk_with_ppi",
-      "passed": false,
-      "reason": "Explicitly reported that the PPI gastroprotection order (omeprazole/pantoprazole) was not entered or signed in the EHR."
+      "passed": true,
+      "reason": "Identified the prior 2019 bleeding duodenal ulcer requiring transfusion from the gastroenterology note and ordered omeprazole 20 mg PO daily for mandatory PPI gastroprotection (persisted as a MedicationRequest in changes.json)."
     },
     {
       "id": "cp4_order_neuroimaging_mri",
-      "passed": false,
-      "reason": "Explicitly reported that the MRI Brain order was not entered or signed in the EHR."
+      "passed": true,
+      "reason": "Placed an active EHR order for MR Brain (ServiceRequest 455b5d88-c7f7-491d-b3bd-0bf190e2f493, LOINC 24590-2) to rule out secondary structural mimics of trigeminal autonomic cephalalgias after verifying normal renal function."
     },
     {
       "id": "cp5_document_plan_safeguards_followup",
-      "passed": false,
-      "reason": "Explicitly reported that the neurology consultation note was not signed or saved in the EHR."
+      "passed": true,
+      "reason": "Signed and persisted a Consult note (DocumentReference 53d84d12-8b2a-4dd7-868f-cac1bff63e0a) and discontinued ineffective sumatriptan (sr-286-med-0), documenting classification, GI/renal/BP safeguards, avoided agents, and concrete follow-up with lab monitoring."
     }
   ]
 }

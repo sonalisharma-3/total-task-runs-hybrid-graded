@@ -1,65 +1,39 @@
-# Rheumatology Consultation Assessment and Plan
+### Clinical Review & Evaluation Summary — Patient `sr-284` (Dolly Yost, MRN: `SYN-3786234`)
 
-**Patient:** MRN SYN-3786234 (Patient/sr-284), 74-year-old female (DOB 1949-09-04)  
-**Date:** 2024-06-03  
-**Consultant:** Dr. Margarethe Oduya-Ross (Rheumatology)
-
----
-
-## 1. Clinical Data Summary
-
-- **History & Symptoms:** 3-month history of symmetric inflammatory polyarthritis involving the wrists, MCPs, PIPs, and knees with 90 minutes of morning stiffness, fatigue, and pleuritic chest pain. Denies malar rash, photosensitivity, oral ulcers, alopecia, or Raynaud phenomenon.
-- **Physical Examination:** BP 142/84 mmHg; active synovitis at bilateral wrists, 2nd/3rd MCPs, and knees; faint bilateral basilar crackles.
-- **Imaging:** Chest X-ray demonstrates small bilateral pleural effusions without parenchymal infiltrate (consistent with serositis).
-- **Laboratory & Serologic Data (2024-05-24):**
-  - **ANA:** Positive, 1:640, homogeneous pattern
-  - **Anti-dsDNA:** Negative (<10 IU/mL)
-  - **Anti-Smith:** Negative (<5 U/mL)
-  - **Rheumatoid Factor:** Negative (<10 IU/mL)
-  - **Anti-CCP:** Negative (<7 U/mL)
-  - **Complements:** C3 normal (118 mg/dL), C4 normal (26 mg/dL)
-  - **Inflammatory markers:** ESR elevated (58 mm/h), CRP elevated (3.4 mg/dL)
-  - **Renal/Urinalysis:** Serum creatinine 0.9 mg/dL (eGFR 64); urinalysis without proteinuria, hematuria, or cellular casts
-  - **CBC:** Mild normocytic/chronic-disease anemia (Hgb 11.4 g/dL), normal WBC (5.8 K/µL) and platelets (240 K/µL)
-- **Medication History & Timeline:**
-  - **Hydralazine 50 mg PO TID (150 mg/day)** — started **2021-08-16** (~2.8 years ago) for resistant hypertension
-  - Chlorthalidone 25 mg PO daily — started 2019-01-14
-  - Amlodipine 10 mg PO daily — started 2016-05-02
-  - Lisinopril 40 mg PO daily — started 2014-03-10
-  - Vitamin B12 5 mg/mL injectable — started 1971-05-30
+#### 1. Key Clinical Data Reviewed
+- **Presentation (2024-05-24 referral by Benedikt Lowell, DO):** 74-year-old female (DOB 1949-09-04) with 7 weeks of symmetric inflammatory polyarthritis and morning stiffness (hands, wrists, knees), myalgias, fatigue, and evening temperatures to 37.9 °C, plus 2 weeks of sharp left-sided pleuritic chest pain. Patient inquired about starting methotrexate.
+- **Examination:** BP 142/84 mmHg; faint left basal pleural rub; tenderness and mild swelling of several MCP joints and both wrists; **no rash, oral ulcers, alopecia, or Raynaud phenomenon**.
+- **Diagnostics (2024-05-24):**
+  - **Serologies & Complements:** ANA positive **1:640 (homogeneous)**, anti-dsDNA negative, RF negative, anti-CCP negative, C3 124 mg/dL (normal), C4 27 mg/dL (normal).
+  - **Inflammatory Markers & Labs:** ESR 56 mm/h, CRP 2.2 mg/dL, Hgb 11.3 g/dL, Platelets 236 × 10³/µL, Creatinine 0.9 mg/dL, Potassium 4.1 mmol/L.
+  - **Urinalysis:** No blood, no protein.
+  - **Chest Radiograph (2024-05-24):** Small left pleural effusion; normal heart size.
+- **Complete Medication List & Start Dates:**
+  - **Hydralazine 50 mg PO TID (150 mg/day)** — started **2021-08-15/16** (~2.8 years chronic exposure; added in Cardiology Hypertension Clinic for resistant essential hypertension) → **Discontinued**.
+  - **Chlorthalidone 25 mg PO daily** — started **2019-01-13** (active).
+  - **Amlodipine 10 mg PO daily** — started **2016-05-01** (active).
+  - **Lisinopril 40 mg PO daily** — started **2014-03-09** (active).
+  - **Vitamin B12 5 mg/mL injectable** — started **1971-05-30** (active).
+  - *(Past: Naproxen sodium 220 mg PRN, ordered 2023-04-12, completed.)*
 
 ---
 
-## 2. Differential Diagnosis
-
-1. **Hydralazine-Induced Lupus (Drug-Induced Lupus, DIL) — Primary Diagnosis (Best Fit):**
-   - Classic clinical and serologic profile: older female on chronic hydralazine (150 mg/day for nearly 3 years), symmetric inflammatory polyarthritis, serositis (pleuritic chest pain and small bilateral pleural effusions), constitutional symptoms, high-titer homogeneous ANA (1:640), negative anti-dsDNA and anti-Smith antibodies, normal C3/C4 complements, and absence of renal, CNS, or classic cutaneous SLE manifestations.
-   - **Supporting Serologic Test:** **Anti-histone antibody** (positive in >90–95% of hydralazine-induced lupus cases).
-2. **Idiopathic Systemic Lupus Erythematosus (SLE):**
-   - Less likely given advanced age at onset, negative anti-dsDNA and anti-Smith, normal C3/C4 complements, absence of renal or mucocutaneous involvement, and strong temporal/dose-dependent exposure to hydralazine.
-3. **Seronegative Rheumatoid Arthritis (RA):**
-   - Less likely given negative RF and anti-CCP, high-titer homogeneous ANA (1:640), and prominent bilateral pleural effusions/serositis.
-4. **Hydralazine-Associated ANCA Vasculitis:**
-   - Considered in the differential of hydralazine-induced autoimmunity, but unlikely here given normal renal function, bland urinalysis (no hematuria/proteinuria/casts), and absence of pulmonary parenchymal infiltrates or hemorrhage.
+#### 2. Differential Diagnosis
+1. **Hydralazine-Induced Lupus Erythematosus (Drug-Induced Lupus, DILE) — Most Likely Diagnosis:** Classic presentation with chronic high-dose hydralazine exposure (150 mg/day since August 2021), constitutional symptoms, symmetric polyarthritis, and pleuritis/small pleural effusion, with sparing of mucocutaneous, renal, and CNS systems, high-titer homogeneous ANA (1:640), negative anti-dsDNA, and normal C3/C4. **Anti-histone antibodies** are the primary supporting serologic test (>90–95% sensitivity in hydralazine-induced lupus).
+2. **Idiopathic (Late-Onset) SLE:** Less likely given negative anti-dsDNA, normal complements, absence of mucocutaneous features, and prolonged hydralazine exposure; ENA panel ordered to further exclude idiopathic SLE/overlap CTD.
+3. **Seronegative Rheumatoid Arthritis:** Less likely given negative RF and anti-CCP, high-titer homogeneous ANA, prominent constitutional/pleuritic presentation, and hydralazine exposure.
+4. **Hydralazine-Induced ANCA-Associated Vasculitis / Occult Malignancy or Infection:** Currently unlikely given bland urinalysis, normal renal function, and classic DILE picture; revisit if symptoms or pleural effusion do not resolve after hydralazine discontinuation.
 
 ---
 
-## 3. Actions Completed in the EHR
-
-- **Discontinued Hydralazine:** Stopped **Hydralazine 50 mg Oral Tablet (50 mg TID)** in the EHR Medication List with documented clinical rationale (suspected hydralazine-induced lupus).
-- **Serologic Order Initiated:** Entered **Anti-histone antibody** order in the EHR order entry interface (catalogue selection pending verification in EHR order catalogue).
-
----
-
-## 4. Management Plan
-
-1. **Serologic Workup:**
-   - Obtain **anti-histone antibody** to support the diagnosis of hydralazine-induced lupus.
-2. **Eliminate Causative Agent:**
-   - **Hydralazine has been discontinued** and should be documented as a drug adverse reaction/contraindication going forward.
-3. **Disease-Modifying Therapy (DMARDs):**
-   - **Do NOT initiate DMARDs** (e.g., hydroxychloroquine, methotrexate) or systemic immunosuppression at this time. Drug-induced lupus typically resolves within weeks to months after withdrawal of the offending medication.
-   - If articular or pleuritic symptoms remain bothersome while awaiting resolution, consider short-term symptomatic therapy (e.g., cautious short course of low-dose prednisone if NSAIDs are avoided due to hypertension/age/ACE inhibitor + diuretic use).
-4. **Hypertension Management & Follow-Up:**
-   - Coordinate with primary care for close blood pressure monitoring and substitution of an alternative antihypertensive agent (e.g., spironolactone or a beta-blocker) following hydralazine discontinuation.
-   - Rheumatology follow-up in 4–6 weeks to reassess joint symptoms, pleuritic pain, inflammatory markers (ESR/CRP), and resolution of pleural effusions.
+#### 3. Completed & Verified EHR Actions (Branch `hcua-v4-gui-neon-06fcad0e`)
+- **Signed Laboratory Orders Placed (`Open orders: 2`):**
+  1. **Anti-histone antibody (IgG)** — Routine, Laboratory, signed and active.
+  2. **Extractable Nuclear Antigen (ENA) panel (Anti-Smith, Anti-RNP, Anti-SSA/Ro, Anti-SSB/La)** — Routine, Laboratory, signed and active.
+- **Causative Factor Addressed (`Current meds: 4`):**
+  - **Discontinued `Hydralazine 50 MG Oral Tablet`** (50 mg TID) in the EHR with documented clinical rationale (`discontinued` under Past medications).
+- **Disease-Modifying Therapy (DMARDs):**
+  - **Methotrexate (and other DMARDs) NOT started** — inappropriate for suspected self-limiting drug-induced lupus, which typically resolves within weeks to months after hydralazine withdrawal.
+- **Signed Documentation (`Notes: 3`, `Unsigned: 0`):**
+  - Saved and signed **Consult note (LOINC 11488-4)**: *"Rheumatology Consultation - Inflammatory Polyarthritis, Serositis, and Positive ANA"*, detailing the clinical data review, complete medication timeline, differential diagnosis, serologic plan, immediate hydralazine discontinuation, blood pressure coordination with PCP/Cardiology (e.g., considering spironolactone as a fourth-line agent given normal K+ 4.1 mmol/L and Cr 0.9 mg/dL), avoidance of methotrexate and NSAID caution, and 4–6 week follow-up plan.
+- **Inbox:** Checked — 0 pending inbox items.

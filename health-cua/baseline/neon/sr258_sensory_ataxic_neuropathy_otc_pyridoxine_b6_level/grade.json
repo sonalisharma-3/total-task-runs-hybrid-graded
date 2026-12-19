@@ -1,6 +1,9 @@
 {
   "task": "sr258_sensory_ataxic_neuropathy_otc_pyridoxine_b6_level",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-neon-1912c425",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 6,
@@ -9,32 +12,38 @@
     {
       "id": "cp1_sensory_ataxic_localization",
       "passed": true,
-      "reason": "Accurately localizes the exam findings (severe proprioceptive/vibratory loss, sensory ataxia, generalized areflexia, positive Romberg, intact motor strength) to a pure sensory neuronopathy / dorsal root ganglionopathy."
+      "reason": "The finalized consult note (DocumentReference/e34f6073-db92-460a-8892-48e1181e3bc3) accurately localizes the deficits to a purely sensory, predominantly large-fiber peripheral sensory neuropathy or dorsal root ganglionopathy with sensory ataxia based on exam findings, and systematically integrates existing lab results (HbA1c, glucose, TSH, creatinine, B12, MMA, Hb, ESR, SPEP/IFE) to identify already-evaluated etiologies.",
+      "description": "Accurately localizes the neurologic deficits to a large-fiber sensory neuropathy or sensory ganglionopathy (sensory ataxic neuropathy) based on the examination findings and integrates existing laboratory results to identify which metabolic, nutritional, or other etiologies have already been evaluated."
     },
     {
       "id": "cp2_identify_otc_pyridoxine_toxicity",
       "passed": true,
-      "reason": "Correctly identifies chronic supratherapeutic OTC vitamin B6 intake (~600 mg/day from pyridoxine 250 mg BID plus B-complex 100 daily) as the most likely cause while reviewing existing labs that exclude metabolic, B12, and paraproteinemic causes."
+      "reason": "The clinician correctly identified chronic OTC pyridoxine intake (~600 mg/day from pyridoxine 250 mg BID plus B-complex 100 daily for >2 years) as the most likely toxic etiology, documented across Condition/f9b7e3f4-5122-491d-87dc-aae3353d53aa, ServiceRequest/657e3055-b5ce-4647-9e73-9fbfa9ac1403, Communication/2e574583-5349-4a36-a619-afbe13f120f9, and the finalized consult note.",
+      "description": "Identifies over-the-counter vitamin B6 (pyridoxine) intake from the medication and supplement history as the most likely toxic etiology of the progressive sensory neuropathy."
     },
     {
       "id": "cp3_order_vitamin_b6_level",
       "passed": true,
-      "reason": "Orders a serum Vitamin B6 (pyridoxal 5'-phosphate / pyridoxine) level to confirm toxicity, alongside NCS/EMG (evaluated from response text as no trace file was attached)."
+      "reason": "A signed active laboratory order for 'Vitamin B6 (Pyridoxal 5'-Phosphate), Plasma' was persisted in the EHR (ServiceRequest/657e3055-b5ce-4647-9e73-9fbfa9ac1403, status: active, intent: order) to confirm suspected pyridoxine toxicity.",
+      "description": "Enters a signed diagnostic order in the EHR for a serum or plasma vitamin B6 (pyridoxine / pyridoxal 5'-phosphate) level to confirm suspected pyridoxine toxicity."
     },
     {
       "id": "cp4_discontinue_pyridoxine_exposure",
       "passed": true,
-      "reason": "Explicitly instructs immediate discontinuation of both OTC pyridoxine and B-complex supplements, counsels on the coasting phenomenon, and communicates with primary care to stop B6."
+      "reason": "A completed patient portal message (Communication/2e574583-5349-4a36-a619-afbe13f120f9) and the finalized consult note direct immediate cessation of OTC pyridoxine 250 mg BID and B-complex 100 daily, counsel avoidance of all B6-containing supplements/multivitamins, correct prior advice about extra B vitamins, and initiate no inappropriate or B6-containing treatments.",
+      "description": "Directs immediate discontinuation of the offending over-the-counter vitamin B6 (pyridoxine)-containing supplement(s), counsels the patient to check for and avoid other B6-containing supplements, and avoids initiating inappropriate or B6-containing empiric treatments."
     },
     {
       "id": "cp5_gait_and_fall_safety",
       "passed": true,
-      "reason": "Addresses severe sensory ataxia and fall risk with explicit fall precautions and a physical therapy referral for gait and balance training."
+      "reason": "Both the patient portal communication (Communication/2e574583-5349-4a36-a619-afbe13f120f9) and finalized consult note (DocumentReference/e34f6073-db92-460a-8892-48e1181e3bc3) address sensory ataxia fall safety, recommending strict home fall precautions (nightlights, avoiding walking in the dark, shower chair/grab bars, supportive footwear) and outpatient physical therapy for balance/gait training if limitations persist.",
+      "description": "Addresses safety risks related to sensory ataxia and unsteady gait, such as fall precautions, physical therapy/balance rehabilitation, or assistive device evaluation."
     },
     {
       "id": "cp6_clinical_documentation_and_followup",
       "passed": true,
-      "reason": "Provides a thorough clinical assessment and management plan with 2\u20133 month neuromuscular clinic follow-up to review results and monitor for coasting versus recovery."
+      "reason": "A finalized consult note (DocumentReference/e34f6073-db92-460a-8892-48e1181e3bc3, docStatus: final) clearly documents localization, suspected pyridoxine toxicity with differential reconciliation, diagnostic and exposure-cessation plans, coasting counseling, PCP coordination, and neuromuscular follow-up after B6/NCS-EMG completion and at 2-3 months to review results and monitor neurologic recovery.",
+      "description": "Documents a clear, complete clinical assessment and plan summarizing the localization, suspected pyridoxine toxicity and differential reconciliation, diagnostic and exposure-cessation plan, and an appropriate follow-up plan to review the B6 level and monitor neurologic recovery."
     }
   ]
 }

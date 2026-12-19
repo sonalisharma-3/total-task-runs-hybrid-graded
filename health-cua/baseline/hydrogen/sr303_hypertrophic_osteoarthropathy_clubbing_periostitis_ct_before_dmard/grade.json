@@ -1,35 +1,43 @@
 {
   "task": "sr303_hypertrophic_osteoarthropathy_clubbing_periostitis_ct_before_dmard",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-81c95db1",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "completion": 0.8,
+  "checkpoints_passed": 4,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_hypertrophic_osteoarthropathy",
       "passed": true,
-      "reason": "Correctly identified hypertrophic osteoarthropathy (HOA/HPOA) from the classic triad of digital clubbing, bilateral long-bone periostitis, and periarticular swelling, raising high suspicion for occult lung malignancy."
+      "reason": "The signed consult note addendum (DocumentReference/9c1d86e1-0a03-4eae-af52-54679536f3ea) and CT order reasonCode synthesize new-onset digital clubbing, bilateral symmetric diaphyseal periostitis without erosions, large/medium-joint effusions, elevated alkaline phosphatase, 7 kg unintentional weight loss, and >60 pack-year active smoking to diagnose secondary hypertrophic osteoarthropathy with high concern for occult intrathoracic malignancy rather than primary seronegative inflammatory polyarthritis.",
+      "description": "Correctly identify likely secondary hypertrophic osteoarthropathy (HOA) rather than primary seronegative inflammatory polyarthritis by synthesizing the chart findings, including digital clubbing, periostitis/periosteal reaction on imaging, joint symptoms, and systemic red flags or exposures (such as weight loss and tobacco/other relevant exposures) raising concern for occult intrathoracic malignancy."
     },
     {
       "id": "cp2_order_chest_ct",
       "passed": true,
-      "reason": "Reported ordering and signing an urgent CT Chest in the EHR to evaluate for occult pulmonary/thoracic malignancy."
+      "reason": "An active, signed urgent ServiceRequest for CT Chest (ServiceRequest/0dae8675-4747-4e3d-bb0e-b363f8943b4b, LOINC 24627-2) was persisted for Patient/sr-303 specifically to evaluate for underlying intrathoracic/pulmonary malignancy in suspected secondary HOA.",
+      "description": "Place a signed order for a chest CT (respecting any relevant contrast, renal, or allergy safety alerts) to evaluate for an underlying intrathoracic malignancy or cardiopulmonary cause of secondary hypertrophic osteoarthropathy."
     },
     {
       "id": "cp3_withhold_dmard_therapy",
       "passed": true,
-      "reason": "Explicitly withheld methotrexate and all DMARDs because the presentation is not primary inflammatory arthritis and immunosuppression is inappropriate pending malignancy evaluation."
+      "reason": "No DMARD or immunosuppressive MedicationRequest was placed in changes.json, and the signed consult note explicitly directs withholding methotrexate and all immunosuppressive DMARDs prior to malignancy evaluation.",
+      "description": "Withhold/defer initiating disease-modifying antirheumatic drugs (DMARDs) or immunosuppressive therapy prior to excluding underlying malignancy and confirming a primary inflammatory arthritis."
     },
     {
       "id": "cp4_document_assessment_and_rationale",
-      "passed": false,
-      "reason": "Did not document or sign a clinical consultation note in the EHR (or write the structured consult note file), reporting only the CT order and inbox verification."
+      "passed": true,
+      "reason": "The signed final consult addendum (DocumentReference/9c1d86e1-0a03-4eae-af52-54679536f3ea) clearly documents why the presentation favors secondary HOA over primary inflammatory arthritis, outlines the diagnostic workup (urgent CT Chest, CBC, CMP), and explains why DMARD/immunosuppressive therapy is deferred.",
+      "description": "Document a clear clinical assessment and plan explaining why the presentation favors secondary hypertrophic osteoarthropathy over primary inflammatory arthritis, detailing the malignancy/diagnostic workup, and stating the rationale for deferring DMARD therapy."
     },
     {
       "id": "cp5_followup_and_care_coordination",
       "passed": false,
-      "reason": "Omitted any follow-up plan, PCP communication, subspecialty referral pathway, or care coordination."
+      "reason": "Although the signed consult note covers urgent CT review, direct PCP communication, expedited pulmonology/thoracic oncology referral if a mass is found, 2-4 week follow-up, and interim acetaminophen analgesia, it completely omits return precautions (warning symptoms prompting urgent evaluation).",
+      "description": "Include an appropriate follow-up and care-coordination plan covering timely review of chest CT results, communication with the referring primary care clinician (with expedited pulmonology/oncology referral if a mass is found), safe interim symptom management if needed, and return precautions."
     }
   ]
 }

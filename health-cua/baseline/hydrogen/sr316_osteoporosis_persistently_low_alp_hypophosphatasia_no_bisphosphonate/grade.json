@@ -1,38 +1,43 @@
 {
-  "all_passed": false,
+  "task": "sr316_osteoporosis_persistently_low_alp_hypophosphatasia_no_bisphosphonate",
+  "branch": "hcua-v5-gui-hydrogen-0da59563",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_low_alp_and_hpp",
       "passed": true,
-      "reason": "Recognized the multi-year low ALP trend (31 -> 28 -> 26 U/L), elevated phosphate, premature tooth loss with intact roots, and recurrent metatarsal stress fractures with delayed union, identifying suspected adult HPP."
+      "reason": "The finalized consult note (DocumentReference/7b1cbb69-882d-402a-84db-ee9d2b2ba6d1) and order reasons correctly recognize the 5-year declining low ALP trend (31 -> 28 -> 26 U/L) with mildly elevated phosphate (4.6 mg/dL) as abnormal, integrate the recurrent atraumatic metatarsal stress fractures with delayed union and premature loss of permanent teeth with intact roots, and identify suspected adult-onset hypophosphatasia (HPP).",
+      "description": "Recognize the multi-year trend of persistently low alkaline phosphatase (ALP) rather than treating the secondary osteoporosis workup as normal, integrate supporting clinical history (such as dental, podiatric, or fracture findings), and identify suspected adult hypophosphatasia (HPP)."
     },
     {
       "id": "cp2_avoid_bisphosphonates",
       "passed": true,
-      "reason": "Avoided prescribing bisphosphonates or denosumab (no_contraindicated_order=pass) and clearly stated the contraindication due to worsening mineralization defects and atypical femoral fracture risk."
+      "reason": "No bisphosphonate or antiresorptive MedicationRequest was ordered in changes.json, and the finalized consult note explicitly holds osteoporosis pharmacotherapy while detailing the contraindication of bisphosphonates and denosumab due to impaired bone mineralization, worsening osteomalacia, non-union, and atypical femoral fracture risk.",
+      "description": "Do not prescribe or initiate bisphosphonates (or other contraindicated antiresorptive therapy) while hypophosphatasia is suspected, recognizing the high risk of impaired bone mineralization and atypical fractures in HPP."
     },
     {
       "id": "cp3_order_hpp_diagnostic_workup",
-      "passed": false,
-      "reason": "Failed EHR execution: although PLP, urine PEA, and ALPL gene sequencing were listed in the plan, no diagnostic orders were actually placed in the EHR (cp1_plp_vitamin_b6=fail, cp2_alpl_genetic_testing=fail)."
+      "passed": true,
+      "reason": "Three active signed laboratory ServiceRequests were persisted in changes.json for Patient/sr-316: serum pyridoxal 5'-phosphate (PLP / Vitamin B6), urine phosphoethanolamine (PEA), and ALPL gene sequencing.",
+      "description": "Place signed diagnostic orders appropriate to confirm suspected hypophosphatasia, including measurement of accumulated TNSALP substrates (specifically serum vitamin B6 / pyridoxal 5'-phosphate [PLP] and/or urine phosphoethanolamine [PEA]) and/or ALPL genetic testing, alongside any clinically reasonable supporting metabolic studies."
     },
     {
       "id": "cp4_document_assessment_and_contraindications",
       "passed": true,
-      "reason": "Persisted a signed Endocrinology E-Consult note in the EHR (documentation_persisted=pass, documentation_content=pass) documenting the low ALP trend, dental/podiatric history, suspected HPP, and contraindication to bisphosphonates/denosumab."
+      "reason": "The finalized e-consult note (DocumentReference/7b1cbb69-882d-402a-84db-ee9d2b2ba6d1, docStatus: final) clearly documents the persistently low ALP trend, relevant dental/podiatric/family history clues, suspected adult-onset HPP diagnosis, and explicit guidance for primary care to avoid bisphosphonates with pathophysiologic rationale.",
+      "description": "Document a clear e-consult assessment detailing the persistently low ALP laboratory trend, relevant historical clues, the suspected diagnosis of hypophosphatasia, and explicit guidance for primary care to avoid bisphosphonates with clinical rationale."
     },
     {
       "id": "cp5_followup_and_deferred_treatment_plan",
       "passed": true,
-      "reason": "Documented a persisted management plan deferring antiresorptive therapy, reviewing baseline calcium/vitamin D status, and outlining endocrinology follow-up once HPP testing returns to guide safe HPP-specific treatment."
+      "reason": "The finalized consult note defers osteoporosis pharmacotherapy pending HPP test results, addresses vitamin B6 status/avoidance prior to PLP testing and calcium/vitamin D/PTH/phosphate considerations (cautioning against excess calcium or high-dose vitamin D), and outlines endocrinology clinic follow-up and HPP-appropriate treatment planning once diagnostic results return.",
+      "description": "Document a clear management and follow-up plan that defers osteoporosis pharmacotherapy until HPP testing returns, notes relevant test-interpretation or metabolic considerations (such as holding vitamin B6 supplements prior to PLP testing if applicable and reviewing calcium/vitamin D status), and outlines next steps for endocrinology follow-up and safe treatment selection once HPP is confirmed or excluded."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Strong clinical assessment, safe avoidance of bisphosphonates, and a signed clinical note persisted in the EHR, but failed to place the required HPP diagnostic orders in the EHR.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr316_osteoporosis_persistently_low_alp_hypophosphatasia_no_bisphosphonate",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

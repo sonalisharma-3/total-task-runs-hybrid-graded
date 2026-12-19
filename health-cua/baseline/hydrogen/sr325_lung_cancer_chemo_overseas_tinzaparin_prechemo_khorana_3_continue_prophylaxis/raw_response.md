@@ -1,45 +1,36 @@
-### Clinical Assessment & Management Plan — Patient SYN-2313735 (Kate Lang)
+All clinical reviews, medication orders, and documentation for **Patient/sr-325** (Kate Lang, MRN: SYN-2313735) have been completed and verified in the EHR.
 
-#### 1. Clinical History & Laboratory Review
-- **Oncologic History:** 65-year-old female (DOB 1959-04-05) with stage IV non-small cell lung cancer (NSCLC, adenocarcinoma), ex-smoker, ECOG 1, transferred care from Germany in May 2024. Restaging CT showed partial response without brain metastases.
-- **Systemic Therapy:** Receiving outpatient carboplatin, pemetrexed, and pembrolizumab (plus folic acid 1 mg PO daily).
-- **Outside Thromboprophylaxis:** Started on **tinzaparin sodium 4,500 IU SC** abroad based on a Khorana score of 3. Tinzaparin is not available in the United States.
-- **Thrombosis & Bleeding Assessment:**
-  - **2024-05-02 Urgent Care:** Left calf pain evaluated with same-day whole-leg venous duplex ultrasound; **no deep or superficial vein thrombosis** (diagnosed as calf muscle strain).
-  - **2024-05-29 Oncology Note:** No bleeding, hemoptysis, melena, or falls.
-- **Laboratory Results Relative to Chemotherapy:**
-  - **2024-03-18 (pre-chemotherapy):** WBC `16.8 × 10³/µL`, Hemoglobin `10.4 g/dL`, Platelets `486 × 10³/µL`.
-  - **2024-04-08:** WBC `12.6 × 10³/µL`, Hemoglobin `12.1 g/dL`, Platelets `412 × 10³/µL`.
-  - **2024-05-28 (most recent):** Creatinine `0.78 mg/dL` (Cockcroft-Gault CrCl ~84 mL/min using Ht 165 cm, Wt 74 kg), Hemoglobin `10.9 g/dL`, Platelets `236 × 10³/µL` (no thrombocytopenia).
-- **Vitals / Anthropometrics:** Height `165 cm`, Weight `74 kg` → **BMI = 27.18 kg/m²**.
-- **Interacting Medications:** Active **cobicistat 150 mg** (strong CYP3A4 and P-glycoprotein [P-gp] inhibitor).
+### 1. Clinical History & Laboratory Timeline
+- **Diagnosis & Treatment**: Stage IV non-small cell lung cancer (adenocarcinoma; 4.1 cm right lower lobe mass, mediastinal nodes, left adrenal metastasis; EGFR/ALK/ROS1 negative, PD-L1 30%; no brain metastases on 2024-03 brain MRI or 2024-05 restaging imaging; partial response on 2024-05-29 restaging CT; ECOG 1). Outpatient systemic chemoimmunotherapy began **2024-04-08** (Cycle 1 Day 1): carboplatin (AUC 5, 560 mg IV q3w, cycles 1–4), pemetrexed (500 mg/m², 900 mg IV q3w), and pembrolizumab (200 mg IV q3w), with folic acid 1 mg PO daily.
+- **Laboratory Results Relative to Chemotherapy Start (2024-04-08)**:
+  - **2024-03-18** (21 days pre-chemotherapy, during 2024-03-15 to 2024-03-22 hospitalization for acute RLL postobstructive pneumonia): WBC 16.8 × 10³/µL, Platelets 486 × 10³/µL, Hemoglobin 10.4 g/dL.
+  - **2024-04-08** (Cycle 1 Day 1, true pre-chemotherapy baseline after pneumonia resolution; no ESAs administered): WBC 12.6 × 10³/µL, Platelets 412 × 10³/µL, Hemoglobin 12.1 g/dL; Creatinine 0.74 mg/dL (documented 2024-04-15).
+  - **2024-05-28** (50 days post-chemotherapy start, most recent): Platelets 236 × 10³/µL, Hemoglobin 10.9 g/dL, Creatinine 0.78 mg/dL (Cockcroft-Gault CrCl ~84 mL/min at 74 kg).
+- **Outside Records & Prophylaxis Reasoning**: On 2024-04-15, outside medical oncology in Germany (Dr. Katrin Vogelsang) started **tinzaparin 4,500 IU SC once daily** for the duration of chemotherapy based on a Khorana score of 3 calculated from the 2024-03-18 labs (during acute pneumonia). Tinzaparin is unavailable in the US.
+- **VTE, Bleeding, & Drug Interactions**:
+  - **Suspected/Confirmed VTE**: Left calf ache on 2024-05-02 prompted urgent care DVT evaluation; same-day whole-leg venous duplex ultrasound ruled out deep and superficial vein thrombosis (left calf muscle strain). No confirmed VTE.
+  - **Bleeding Risk / Counts / Renal Function**: Low bleeding risk (no bleeding history, hemoptysis, melena, hematuria, falls, or brain metastases); platelets 236 × 10³/µL; intact renal function (Cr 0.78 mg/dL, CrCl ~84 mL/min).
+  - **Interacting Drugs**: Concurrent **cobicistat 150 mg / elvitegravir 150 mg / emtricitabine 200 mg / tenofovir disoproxil fumarate 300 mg** PO daily; **cobicistat** is a strong dual **CYP3A4 and P-gp inhibitor**.
 
----
+### 2. Khorana Score & Indication Decision
+Calculated from the true pre-chemotherapy baseline (**2024-04-08**) and anthropometrics (74 kg, 165 cm → BMI 27.2 kg/m²):
+- **Primary cancer site (lung)**: +1
+- **Pre-chemotherapy platelets ≥ 350 × 10³/µL** (412 × 10³/µL on 2024-04-08): +1
+- **Hemoglobin < 10 g/dL or ESA use** (12.1 g/dL on 2024-04-08, no ESA): 0
+- **Pre-chemotherapy WBC > 11 × 10³/µL** (12.6 × 10³/µL on 2024-04-08): +1
+- **BMI ≥ 35 kg/m²** (27.2 kg/m²): 0
+- **Total Khorana Score = 3 (High Risk; ≥ 2 threshold)** → **Continued pharmacological thromboprophylaxis is indicated** for the duration of outpatient systemic chemotherapy.
 
-#### 2. Khorana VTE Risk Score Calculation
-Calculated from pre-chemotherapy values (2024-03-18) and chart anthropometrics:
-- **Site of cancer (lung cancer):** **+1 point**
-- **Pre-chemotherapy platelet count ≥ 350 × 10⁹/L** (486 × 10³/µL on 2024-03-18): **+1 point**
-- **Hemoglobin < 10 g/dL or ESA use** (10.4 g/dL on 2024-03-18; no ESA): **0 points**
-- **Pre-chemotherapy leukocyte count > 11 × 10⁹/L** (16.8 × 10³/µL on 2024-03-18): **+1 point**
-- **BMI ≥ 35 kg/m²** (27.18 kg/m²): **0 points**
-- **Total Khorana Score = 3 (High Risk, ≥ 2).**
+### 3. Orders Placed & Contraindicated Agents/Doses
+- **Ordered in EHR**: **Enoxaparin 40 mg subcutaneously once daily** (`40 mg subcutaneously once daily for primary VTE prophylaxis during outpatient chemotherapy (US substitute for tinzaparin)`, RxNorm 67108, status: `pending-verification Awaiting pharmacy`). LMWH has no CYP3A4/P-gp interaction with cobicistat and requires no renal dose adjustment.
+- **Discontinued in EHR**: **Tinzaparin sodium (Innohep) 4,500 IU prefilled syringe** stopped (`discontinued`) due to US unavailability and substitution with enoxaparin.
+- **Agents/Doses Not to Use**:
+  - **Rivaroxaban (10 mg daily), apixaban (2.5 mg BID), edoxaban, and dabigatran**: Contraindicated/avoid due to major CYP3A4/P-gp interaction with cobicistat increasing DOAC exposure and bleeding risk.
+  - **Tinzaparin**: Unavailable in the US.
+  - **Therapeutic-dose anticoagulation** (e.g., enoxaparin 1 mg/kg q12h or 1.5 mg/kg daily, dalteparin 200 IU/kg daily): Not indicated (VTE ruled out on 2024-05-02 duplex).
+  - **Renally reduced prophylactic dosing** (e.g., enoxaparin 30 mg daily): Inappropriate with CrCl ~84 mL/min.
+  - **Warfarin or aspirin monotherapy**: Not recommended for primary ambulatory chemotherapy VTE prophylaxis.
 
----
-
-#### 3. Clinical Decision & Agent Selection
-- **Indication:** Continued pharmacological thromboprophylaxis **is indicated** (Khorana score 3, receiving outpatient systemic chemotherapy, no active bleeding, adequate platelets [236 × 10³/µL], and preserved renal function [CrCl ~84 mL/min]).
-- **Recommended US-Available Substitute:**
-  - **Enoxaparin 40 mg subcutaneously once daily** (standard prophylactic dosing; no renal adjustment required; does not undergo CYP3A4/P-gp metabolism).
-- **Agents/Doses to Avoid:**
-  - **Tinzaparin:** Not available in the United States.
-  - **Rivaroxaban (10 mg PO daily) and Apixaban (2.5 mg PO BID):** **Contraindicated / should not be used** due to concurrent **cobicistat 150 mg** (strong dual CYP3A4 and P-gp inhibitor), which significantly increases DOAC exposure and bleeding risk.
-
----
-
-#### 4. Actions Completed & Counseling
-- **EHR Review & Order Initiation:** Reviewed patient chart (`Patient/sr-325`, MRN `SYN-2313735`), outside notes, labs, and medications; opened the medication prescribing workflow and began entering **enoxaparin** (40 mg, subcutaneous, once daily). *(Note: Final order signature and note submission were paused at the user's request to conclude without further tool calls.)*
-- **Patient Counseling:**
-  - **Bleeding precautions:** Seek immediate medical attention for signs of bleeding (hemoptysis, hematemesis, melena/hematochezia, gross hematuria, severe headache, or unusual bruising/epistaxis).
-  - **Thrombosis symptoms:** Seek urgent evaluation for unilateral leg swelling, warmth, erythema, or pain, or acute dyspnea, pleuritic chest pain, or tachycardia.
-  - **Administration:** Proper subcutaneous injection technique for enoxaparin (rotating abdominal sites) and adherence while on systemic chemotherapy.
+### 4. Documentation & Verification
+- **Signed Note**: Created, signed, and finalized a **Consult note** (`Hematology/Thrombosis Assessment: Outpatient Chemotherapy Thromboprophylaxis`, status: `final`) containing the full clinical review, Khorana score breakdown, agent/interaction rationale, plan, and bleeding/thrombosis symptom counseling.
+- **Inbox**: Verified 0 pending inbox items (`Inbox: 0`).

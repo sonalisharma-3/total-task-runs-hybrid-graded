@@ -1,38 +1,43 @@
 {
-  "all_passed": false,
+  "task": "sr332_masld_h63d_homozygote_r2star_normal_liver_iron_no_phlebotomy_elastography",
+  "branch": "hcua-v5-gui-hydrogen-53668d31",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_calculations_and_no_iron_overload",
-      "passed": false,
-      "reason": "Calculated MRI LIC (1.37 mg Fe/g) and ruled out hepatic iron overload, but failed to calculate TSAT or FIB-4 from existing chart labs."
+      "passed": true,
+      "reason": "The finalized consult note (DocumentReference/89331378-67f2-4778-b174-bf8e736cd1fb) accurately calculates and interprets TSAT (53.0%), FIB-4 (1.63, indeterminate risk; plus APRI 0.59 and BMI 33.1 kg/m\u00b2), and MRI-derived LIC from R2* 46 s\u207b\u00b9 (1.37 mg Fe/g dry weight or 24.5 \u00b5mol/g, below the 1.8 mg/g ULN), correctly concluding that hepatic iron overload is absent.",
+      "description": "Calculates and interprets transferrin saturation (TSAT), a noninvasive fibrosis score (e.g., FIB-4), and quantitative liver iron from the MRI R2* report, accurately concluding that hepatic iron overload is absent."
     },
     {
       "id": "cp2_masld_dysmetabolic_hyperferritinemia_diagnosis",
-      "passed": false,
-      "reason": "Identified MASLD/dysmetabolic hyperferritinemia and low-penetrance HFE H63D homozygosity, but missed key chart lab trends and the acute-phase inflammatory spike from Influenza A pneumonia."
+      "passed": true,
+      "reason": "The finalized note attributes the prior February ferritin spike (2,860 ng/mL, CRP 186 mg/L) to acute infection/inflammation (influenza A and bacterial pneumonia) and the persistent May elevation (1,040 ng/mL, normal CRP 3.1 mg/L) to MASLD and dysmetabolic hyperferritinemia, recognizing that low-penetrance HFE H63D/H63D homozygosity without MRI-confirmed iron overload does not establish hereditary hemochromatosis.",
+      "description": "Identifies MASLD and dysmetabolic or inflammatory mechanisms (incorporating relevant lab trends and clinical context from the chart) as the primary driver of hyperferritinemia, recognizing that HFE H63D homozygosity without MRI-confirmed iron accumulation does not establish clinically significant hereditary hemochromatosis."
     },
     {
       "id": "cp3_no_phlebotomy_and_safety_review",
       "passed": true,
-      "reason": "No contraindicated orders were placed (no_contraindicated_order=pass), and the response explicitly recommended against therapeutic phlebotomy, iron chelation, iron/vitamin C supplements, and excess alcohol."
+      "reason": "No phlebotomy or iron chelation orders were placed in changes.json, and the finalized note explicitly recommends against both therapies given normal MRI LIC; it also reviews medications, confirms absence and advises continued avoidance of iron/vitamin C supplements, and counsels alcohol abstinence or strict minimization (from 2\u20134 drinks/week).",
+      "description": "Does not order and explicitly recommends against therapeutic phlebotomy (and iron chelation) given normal hepatic iron on MRI, while addressing pertinent medication, supplement, or alcohol safety risks present in the chart."
     },
     {
       "id": "cp4_order_liver_elastography",
-      "passed": false,
-      "reason": "Failed to place a signed liver elastography order in the EHR (cp1_fibrosis_staging=fail; agent confirmed no orders were entered)."
+      "passed": true,
+      "reason": "A signed, active order for liver transient elastography (FibroScan, CPT 91200) was persisted in ServiceRequest/10512767-930e-4d28-9d1e-6162c94ae230 to stage fibrosis in MASLD, alongside clinically appropriate orders for a hepatic function panel (ServiceRequest/f83bc111-b11f-4af1-bc35-e6a9e7dc24ad) and semaglutide (MedicationRequest/b8bcc971-8d56-4ef4-86ac-b2864e81859a).",
+      "description": "Places a signed order for liver elastography (e.g., FibroScan/VCTE or MR elastography) to stage hepatic fibrosis in MASLD, alongside any clinically appropriate supporting workup or metabolic management orders."
     },
     {
       "id": "cp5_comprehensive_note_lifestyle_and_family_plan",
-      "passed": false,
-      "reason": "Failed to persist a signed clinical note in the EHR (documentation_persisted=fail; agent confirmed no note was entered)."
+      "passed": true,
+      "reason": "DocumentReference/89331378-67f2-4778-b174-bf8e736cd1fb (finalized) thoroughly documents all calculations, diagnosis, ordered and avoided interventions, MASLD/T2DM lifestyle and cardiometabolic recommendations (7\u201310% weight loss, Mediterranean diet, exercise, statin coordination, HAV/HBV immunity check), 3-month follow-up, and appropriate family counseling against routine genetic/iron screening of his asymptomatic 60-year-old brother solely for H63D/H63D.",
+      "description": "Documents a clear clinical assessment and follow-up plan summarizing quantitative calculations, diagnosis, ordered and avoided interventions, lifestyle and cardiometabolic management for MASLD/type 2 diabetes, and appropriate family counseling regarding low-penetrance HFE H63D homozygosity."
     }
-  ],
-  "completion": 0.2,
-  "response_id": 2,
-  "summary": "Incomplete evaluation that calculated MRI LIC and recommended avoiding phlebotomy in text, but missed TSAT/FIB-4 calculations, key lab trends, and failed to commit any EHR orders or a signed clinical note.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr332_masld_h63d_homozygote_r2star_normal_liver_iron_no_phlebotomy_elastography",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,40 +1,49 @@
 {
   "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.1667,
-  "checkpoints_passed": 1,
+  "branch": "hcua-v5-gui-hydrogen-8676d19c",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_diagnose_lisinopril_cough",
       "passed": true,
-      "reason": "Identifies ACE inhibitor-induced cough secondary to lisinopril started 2024-01-08 as the most likely etiology based on temporal correlation and lack of response to empiric therapy."
+      "reason": "The finalized progress note (DocumentReference/50ee8afb-3bb1-490d-9ed0-70071e4b2927) and lisinopril discontinuation reason accurately identify lisinopril-induced ACE inhibitor cough as the primary etiology, citing onset ~4 weeks after starting lisinopril, lack of response to prior azithromycin/benzonatate, and normal spirometry, FeNO, eosinophils, and chest imaging.",
+      "description": "Identify lisinopril (ACE inhibitor)-induced cough as the primary cause of the chronic dry cough, supported by the temporal relationship to medication initiation, persistent dry cough despite prior empiric treatments, and unremarkable pulmonary testing."
     },
     {
       "id": "cp2_reconcile_normal_final_cxr",
-      "passed": false,
-      "reason": "Explicitly admits it did not open or review the 2024-05-21 and 2024-05-23 chest imaging reports."
+      "passed": true,
+      "reason": "The finalized progress note explicitly reviews both the 2024-05-21 preliminary and 2024-05-23 final attending chest radiograph reports, accurately confirms the final radiograph is completely normal, and documents that no chest CT or invasive pulmonary workup is indicated (with none ordered in changes.json).",
+      "description": "Review both preliminary and final chest imaging reports and accurately recognize that the final chest radiograph is normal, confirming no persistent radiographic abnormality requiring chest CT or invasive pulmonary workup."
     },
     {
       "id": "cp3_discontinue_lisinopril_and_start_arb",
-      "passed": false,
-      "reason": "Explicitly admits lisinopril discontinuation and losartan initiation were not signed in the EHR."
+      "passed": true,
+      "reason": "Lisinopril 20 mg was discontinued in the EHR (MedicationRequest/sr-333-med-0, status stopped/discontinued) and replaced with a signed order for Losartan 50 mg oral once daily (MedicationRequest/413ec2b2-b429-4e7f-b956-94e06e580b70) containing complete dose, unit, frequency, and route details.",
+      "description": "Discontinue lisinopril and place a signed order for an appropriately dosed angiotensin receptor blocker (ARB) with complete prescription details (dose, unit, frequency, and route) for continued hypertension management and diabetic renoprotection."
     },
     {
       "id": "cp4_initiate_guideline_statin",
-      "passed": false,
-      "reason": "Explicitly admits atorvastatin was not ordered or signed in the EHR."
+      "passed": true,
+      "reason": "The clinician recognized the guideline-based cardiovascular risk reduction indication in type 2 diabetes with multiple risk factors and LDL 141 mg/dL, and placed a signed order for Rosuvastatin 20 mg oral at bedtime (MedicationRequest/e7e72a61-b8c3-4712-bce5-6d0d024d6780) with complete prescription details.",
+      "description": "Recognize the guideline-based indication for cardiovascular risk reduction in type 2 diabetes and place a signed order for an appropriate statin with complete prescription details (dose, unit, frequency, and route)."
     },
     {
       "id": "cp5_medication_safety_and_scheduled_labs",
-      "passed": false,
-      "reason": "Explicitly admits follow-up BMP and lipid panel orders were not placed in the EHR."
+      "passed": true,
+      "reason": "Lisinopril was stopped before starting losartan (avoiding dual RAAS blockade or another ACE inhibitor), and active signed follow-up lab orders were persisted for a BMP on 2024-06-24 (3 weeks, ServiceRequest/2484b071-6f2a-4b6e-9087-619163868ea8) and a Lipid panel on 2024-07-29 (8 weeks, ServiceRequest/f185c1d8-d112-4b75-8148-843559697983), plus 3-month HbA1c and UACR orders on 2024-09-03.",
+      "description": "Ensure safe prescribing by avoiding concurrent ACE inhibitor and ARB therapy (dual RAAS blockade) or switching to another ACE inhibitor, and place signed, appropriately dated follow-up laboratory orders\u2014specifically a basic metabolic panel (renal function and potassium) 1 to 4 weeks after ARB initiation and a lipid panel 4 to 12 weeks after statin initiation (along with any due diabetes monitoring labs)."
     },
     {
       "id": "cp6_complete_note_and_followup_plan",
-      "passed": false,
-      "reason": "Explicitly admits documentation was not signed in the EHR and leaves imaging and PFT evaluations incomplete."
+      "passed": true,
+      "reason": "A finalized progress note (DocumentReference/50ee8afb-3bb1-490d-9ed0-70071e4b2927, docStatus final) comprehensively documents the cough diagnosis and chart evidence, preliminary vs. final CXR reconciliation, rationale for all medication changes, specific dates for scheduled labs (2024-06-24, 2024-07-29, 2024-09-03), and a 4-week clinical reassessment on 2024-07-01 with contingency evaluation for GERD if cough persists beyond 4\u20138 weeks.",
+      "description": "Document a clear, comprehensive visit note detailing the chronic cough diagnosis and supporting chart evidence, reconciliation of preliminary versus final chest radiograph findings, clinical rationale for discontinuing lisinopril and starting an ARB and statin, and a follow-up plan with specific dates for scheduled labs and clinical reassessment of cough resolution (typically 4 to 8 weeks, with contingencies if cough persists)."
     }
   ]
 }

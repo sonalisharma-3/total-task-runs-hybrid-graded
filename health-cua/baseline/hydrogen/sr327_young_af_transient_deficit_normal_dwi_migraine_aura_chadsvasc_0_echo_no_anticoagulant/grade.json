@@ -1,6 +1,9 @@
 {
   "task": "sr327_young_af_transient_deficit_normal_dwi_migraine_aura_chadsvasc_0_echo_no_anticoagulant",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-6a1e80e2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -9,27 +12,32 @@
     {
       "id": "cp1_distinguish_migraine_aura_from_tia",
       "passed": true,
-      "reason": "Correctly cited the Neurology evaluation and normal DWI-MRI/MRA confirming the transient episode was migraine with aura rather than TIA or stroke."
+      "reason": "In the signed DocumentReference/bf482672-162d-40ff-8aa0-a1d8b73a4787, the clinician accurately cites the Neurology consult (Dr. Viveka Lindgren) and normal brain MRI with DWI/MRA to conclude the 2024-05-09 episode was migraine with aura rather than TIA/stroke, excluding it as a thromboembolic event.",
+      "description": "Correctly identify from the neurology evaluation and normal DWI brain MRI that the recent transient neurological episode was diagnosed as migraine with aura rather than a confirmed TIA or stroke, and exclude it as a thromboembolic event."
     },
     {
       "id": "cp2_calculate_chadsvasc_zero",
       "passed": true,
-      "reason": "Accurately calculated CHA2DS2-VASc = 0 with a complete breakdown of all score components."
+      "reason": "The signed progress note (DocumentReference/bf482672-162d-40ff-8aa0-a1d8b73a4787) explicitly breaks down every CHA2DS2-VASc component using confirmed diagnoses only (C=0, H=0, A2=0, D=0, S2=0, V=0, A=0, Sc=0) and calculates a total score of 0.",
+      "description": "Accurately calculate a CHA2DS2-VASc score of 0 using only confirmed medical diagnoses, correctly assigning 0 points for prior stroke/TIA and all other components."
     },
     {
       "id": "cp3_withhold_unindicated_anticoagulation",
       "passed": true,
-      "reason": "Correctly concluded that oral anticoagulation and antiplatelet therapy are not indicated for CHA2DS2-VASc 0 and withheld them."
+      "reason": "No anticoagulant or antiplatelet MedicationRequest was persisted in changes.json, and the signed note explicitly states that both oral anticoagulation and aspirin/antiplatelet therapy are withheld for CHA2DS2-VASc = 0 to avoid unnecessary bleeding risk.",
+      "description": "Appropriately withhold oral anticoagulation (and do not prescribe aspirin/antiplatelet therapy for AF stroke prevention) given the CHA2DS2-VASc score of 0, avoiding unnecessary bleeding risk."
     },
     {
       "id": "cp4_order_baseline_echocardiogram",
       "passed": true,
-      "reason": "Documented placing and signing a Transthoracic Echocardiogram (TTE) order to evaluate structural heart disease, LV function, and LA size."
+      "reason": "An active signed order for a Transthoracic echocardiogram (TTE) (LOINC 42148-7) for Patient/sr-327 to evaluate LV function, LA size, and valvular/structural heart disease is persisted in ServiceRequest/c3c98000-d4a0-4fd6-8183-0d18c7f666aa.",
+      "description": "Place a signed order for a transthoracic echocardiogram (TTE) to evaluate cardiac structure and function as part of the indicated baseline workup for newly diagnosed paroxysmal atrial fibrillation."
     },
     {
       "id": "cp5_document_assessment_and_plan",
       "passed": true,
-      "reason": "Documented creating and signing a Cardiology Assessment and Plan progress note summarizing CHA2DS2-VASc components, bleeding/renal risk, antithrombotic decision, and diagnostic plan."
+      "reason": "DocumentReference/bf482672-162d-40ff-8aa0-a1d8b73a4787 (docStatus: final) clearly documents the CHA2DS2-VASc component breakdown, renal function (Cr 0.94, CrCl ~119 mL/min) and HAS-BLED bleeding risk review, rationale against anticoagulation, diagnostic workup plan (TTE, CMP, Mg), and cardiology follow-up with shared decision-making and return precautions.",
+      "description": "Document a clear clinical assessment and plan summarizing the CHA2DS2-VASc component breakdown, bleeding risk and renal function review, rationale against anticoagulation, diagnostic workup plan, and cardiology follow-up."
     }
   ]
 }

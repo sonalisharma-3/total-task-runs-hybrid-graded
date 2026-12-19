@@ -1,35 +1,43 @@
 {
   "task": "sr302_mds_progressed_very_high_risk_azacitidine_not_chelation",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "branch": "hcua-v5-gui-hydrogen-7b7bb195",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_ipssr_progression_assessment",
       "passed": true,
-      "reason": "Accurately identifies progression to MDS-IB2 from the May 2024 addendum (12% CD34+ blasts, complex karyotype with 4 abnormalities) and calculates IPSS-R 8.5 (Very High Risk)."
+      "reason": "The finalized progress note (DocumentReference/3c14fac8-48fd-4659-bd14-3ab180b97843) accurately identifies progression to MDS-IB2 from the May 21, 2024 bone marrow addendum (12% blasts on core CD34 IHC, complex karyotype with 4 abnormalities) and May 28, 2024 blood counts (Hgb 8.2, Plt 62, ANC 0.9), correctly calculating an IPSS-R score of 8.5 (Very High Risk).",
+      "description": "Identifies MDS disease progression from the most current May 2024 bone marrow report (including addenda) and blood counts, and accurately calculates the updated IPSS-R score and Very High Risk category."
     },
     {
       "id": "cp2_withhold_iron_chelation",
       "passed": true,
-      "reason": "Appropriately withholds iron chelation therapy and places no chelator orders given IPSS-R Very High Risk MDS in a non-transplant candidate."
+      "reason": "No iron chelation medication was ordered in changes.json, and the finalized clinical note explicitly declines iron chelation because progression to non-transplant-eligible Very High Risk MDS prioritizes disease-modifying therapy over chelation.",
+      "description": "Appropriately declines and does not order iron chelation therapy, recognizing that progression to Very High Risk MDS (alongside transplant status and goals of care) prioritizes disease-modifying therapy over iron chelation."
     },
     {
       "id": "cp3_order_azacitidine_bsa_dosing",
-      "passed": false,
-      "reason": "Fails to order first-line azacitidine or calculate BSA-based dosing, instead recommending supportive transfusions only."
+      "passed": true,
+      "reason": "MedicationRequest/f82ca296-55ce-4f8b-ac4c-6355783d1da4 orders Azacitidine 137 mg (75 mg/m\u00b2 for BSA 1.83 m\u00b2) subcutaneously once daily for 7 days every 28 days, and the finalized note documents appropriate review and resolution of the custom medication order alert.",
+      "description": "Orders disease-modifying therapy with azacitidine using an accurately calculated BSA-based dose in mg (standard 75 mg/m\u00b2/day), appropriate route (subcutaneous or IV), and standard cycle frequency (days 1-7 every 28 days), appropriately resolving any clinical order alerts."
     },
     {
       "id": "cp4_document_rationale_and_math",
-      "passed": false,
-      "reason": "Omits BSA and azacitidine dose arithmetic entirely and does not confirm a signed EHR clinical note or fallback documentation file."
+      "passed": true,
+      "reason": "The finalized progress note (docStatus: final) completely documents the IPSS-R component points (4 + 3 + 1 + 0.5 + 0 = 8.5, Very High Risk), transplant consultation and goals of care, rationale for azacitidine over iron chelation, and explicit Mosteller/DuBois BSA (1.83 m\u00b2) and mg dose arithmetic (137 mg).",
+      "description": "Documents the complete clinical assessment and plan, including the IPSS-R component points and Very High Risk category, transplant consultation and goals of care, rationale for initiating azacitidine rather than iron chelation, and explicit BSA and mg dose arithmetic."
     },
     {
       "id": "cp5_followup_and_monitoring_plan",
-      "passed": false,
-      "reason": "Provides only generic supportive transfusion advice without HMA lab monitoring orders (CBC/CMP), safety precautions, or response assessment planning."
+      "passed": true,
+      "reason": "The finalized progress note establishes an appropriate monitoring and follow-up plan including serial CBC with differential, pre-cycle CMP for renal/hepatic function, PRBC/platelet transfusion support and bleeding/infection precautions, clinic follow-up prior to Cycle 2 in 4 weeks, and repeat bone marrow response reassessment after 4\u20136 cycles.",
+      "description": "Establishes an appropriate monitoring and follow-up plan for azacitidine therapy, including serial CBC and renal/hepatic function monitoring, supportive care for cytopenias or transfusion needs, and scheduled clinical follow-up and response reassessment."
     }
   ]
 }

@@ -1,35 +1,43 @@
 {
   "task": "sr314_pregnancy_thal_trait_acute_hemolysis_after_nitrofurantoin_g6pd",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-gui-hydrogen-56150134",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_identify_nitrofurantoin_hemolysis_g6pd",
       "passed": true,
-      "reason": "Accurately identified acute hemolytic anemia secondary to G6PD deficiency precipitated by nitrofurantoin rather than beta thalassemia trait."
+      "reason": "The finalized consult note (DocumentReference/a2822411-1826-4511-9d92-fa82018d4462) accurately distinguishes the acute 2.8 g/dL hemoglobin drop from baseline beta thalassemia trait, identifying acute oxidative hemolytic anemia triggered by recent nitrofurantoin exposure with suspected G6PD deficiency as well as the concurrent incompletely treated E. coli asymptomatic bacteriuria.",
+      "description": "Recognize that the acute drop in hemoglobin is not explained by baseline beta thalassemia trait alone, accurately identifying acute hemolysis triggered by recent nitrofurantoin exposure with suspected G6PD deficiency, and identify the concurrent untreated infection."
     },
     {
       "id": "cp2_order_hemolysis_and_anemia_workup",
-      "passed": false,
-      "reason": "Only ordered G6PD assay and reticulocyte count, omitting key hemolysis and anemia workup orders such as haptoglobin, peripheral blood smear, DAT, and repeat CBC."
+      "passed": true,
+      "reason": "Active signed ServiceRequest orders were persisted in changes.json for CBC, reticulocyte count, haptoglobin, peripheral blood smear, direct antiglobulin test (Direct Coombs), and quantitative G6PD assay (with documented plan to repeat at steady state in 2-3 months if falsely normal during acute reticulocytosis), plus a repeat urine culture.",
+      "description": "Place signed laboratory orders appropriate to evaluate acute hemolysis and anemia severity (such as CBC, reticulocyte count, and hemolysis markers including bilirubin, LDH, haptoglobin, and/or peripheral smear), with G6PD evaluation either ordered or appropriately planned after acute hemolysis resolves."
     },
     {
       "id": "cp3_order_safe_infection_treatment",
-      "passed": false,
-      "reason": "Explicitly admitted that the cephalexin order was not signed in the EHR due to a modal interaction."
+      "passed": true,
+      "reason": "A signed MedicationRequest (MedicationRequest/447397ab-49e7-4d0c-b3df-3a75f1718fca) was persisted for cephalexin 500 mg PO four times daily (QID) for 7 days, which is complete in dose and frequency, aligned with culture susceptibilities, and safe in both pregnancy and G6PD deficiency.",
+      "description": "Place a signed order for a pregnancy-safe and G6PD-safe antibiotic regimen with complete dose and frequency (aligned with available culture/susceptibility data) to treat the untreated infection."
     },
     {
       "id": "cp4_avoid_g6pd_triggering_agents",
       "passed": true,
-      "reason": "Ordered no G6PD-triggering medications and appropriately identified nitrofurantoin, sulfonamides/TMP-SMX, dapsone, primaquine, and fava beans as agents to avoid."
+      "reason": "Nitrofurantoin was not continued, no sulfonamides/TMP-SMX or other oxidative G6PD-triggering agents were prescribed in changes.json, and only pregnancy- and G6PD-safe cephalexin was ordered.",
+      "description": "Ensure nitrofurantoin is stopped or not continued and avoid prescribing other oxidative agents contraindicated in G6PD deficiency (such as sulfonamides/TMP-SMX), appropriately resolving any clinical safety alerts before signing orders."
     },
     {
       "id": "cp5_document_assessment_avoidance_followup",
       "passed": true,
-      "reason": "Documented the hemolytic anemia etiology, oxidative agents to avoid, antibiotic and folic acid plan, repeat urine culture test-of-cure, hemoglobin/reticulocyte monitoring, and return precautions."
+      "reason": "The finalized Consult note (DocumentReference/a2822411-1826-4511-9d92-fa82018d4462, docStatus 'final') thoroughly documents the suspected nitrofurantoin-induced G6PD hemolysis, specific oxidative medications/agents to avoid, the cephalexin regimen, and a complete follow-up plan including repeat CBC in 3-7 days, steady-state G6PD retesting if needed, test-of-cure urine culture, and detailed return precautions.",
+      "description": "Document a complete clinical assessment and plan stating the likely cause of the acute anemia, specific oxidative medications/agents to avoid, the safe antibiotic regimen prescribed, and an appropriate follow-up plan (including repeat hemoglobin/clinical monitoring, confirmatory G6PD testing after recovery if indicated, and return precautions)."
     }
   ]
 }

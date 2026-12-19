@@ -1,34 +1,23 @@
-### Clinical Assessment & Management Summary
+All clinical review, orders, and documentation for **Patient/sr-314** (Misti Heathcote, MRN SYN-2974234) have been completed and verified in the EHR.
 
-**Patient:** Misti Heathcote (MRN: `SYN-2974234`, `Patient/sr-314`), 27-year-old female at 26 weeks gestation with known **beta thalassemia trait**.
+### 1. Clinical History & Assessment
+- **Baseline & Ancestry:** 27-year-old G1 female (~26–27 weeks gestation) of **Sardinian (Italian)** ancestry with known **beta thalassemia minor/trait** (HbA2 5.1% in 2015; normal partner screening). Baseline labs on `2024-04-15` showed **Hb 10.6 g/dL**, **MCV 64 fL**, and **ferritin 46 ng/mL** (adequate iron stores).
+- **Recent Triage & Labs:** On `2024-05-21`, routine prenatal urine culture grew ***Escherichia coli* >100,000 CFU/mL** (asymptomatic bacteriuria; susceptible to nitrofurantoin, cephalexin, and amoxicillin-clavulanate; resistant to ampicillin and trimethoprim-sulfamethoxazole). She was prescribed **nitrofurantoin 100 mg PO BID × 5 days**, which she stopped after 3 days due to dark cola-colored urine starting `2024-05-24`. On `2024-05-30`, she had fatigue, exertional dyspnea, pallor, scleral icterus, **Hb 7.8 g/dL**, **MCV 69 fL**, **total bilirubin 3.1 mg/dL (direct 0.3 mg/dL)**, **LDH 538 U/L**, normal platelets (`228 × 10³/µL`), normal creatinine (`0.6 mg/dL`), and normal ALT (`18 U/L`).
+- **Etiology of New Anemia:** The acute 2.8 g/dL drop in hemoglobin with unconjugated hyperbilirubinemia, elevated LDH, scleral icterus, and hemoglobinuria is **not explained by beta thalassemia trait**. It represents **acute oxidative hemolytic anemia** triggered by **nitrofurantoin** in the setting of **suspected G6PD deficiency** (consistent with her Sardinian/Mediterranean ancestry).
+- **Untreated Infection & Safe Regimen:** Her ***E. coli* asymptomatic bacteriuria** remains potentially untreated/incompletely treated after premature discontinuation of nitrofurantoin without a repeat urine culture. **Cephalexin** is susceptible on culture and safe in both pregnancy and G6PD deficiency.
 
-#### 1. Cause of Acute Anemia
-- **Diagnosis:** **Acute hemolytic anemia secondary to G6PD deficiency**, precipitated by **nitrofurantoin** (an oxidative agent), rather than her baseline beta thalassemia trait.
-- **Supporting Evidence:**
-  - **Baseline (2024-04-15):** Hemoglobin 10.6 g/dL, MCV 64 fL, ferritin 46 ng/mL (consistent with stable beta thalassemia minor).
-  - **Acute Presentation (2024-05-30):** Hemoglobin fell to 7.8 g/dL (MCV 69 fL), with elevated total bilirubin 3.1 mg/dL (direct 0.3 mg/dL), elevated LDH 538 U/L, scleral icterus, and dark cola-colored urine (hemoglobinuria) starting 2024-05-24—three days after starting nitrofurantoin 100 mg PO BID (prescribed 2024-05-21 for asymptomatic bacteriuria).
+### 2. Signed Orders Placed in EHR
+- **Medication Order (no order alerts triggered):**
+  - **Cephalexin (RxNorm 2231):** `500 mg by mouth four times daily for 7 days` for *E. coli* asymptomatic bacteriuria in pregnancy (status: `pending-verification` / awaiting pharmacy).
+- **Laboratory Orders (all `ROUTINE active`):**
+  1. **Complete blood count (CBC)** — monitor hemoglobin/hematocrit trajectory
+  2. **Reticulocyte count** — evaluate erythropoietic response and aid G6PD assay interpretation
+  3. **Haptoglobin** — confirm intravascular hemolysis
+  4. **Peripheral blood smear** — evaluate for bite/blister cells and polychromasia
+  5. **Direct antiglobulin test (Direct Coombs)** — exclude autoimmune hemolytic anemia
+  6. **Glucose-6-phosphate dehydrogenase (G6PD) quantitative assay** — evaluate for G6PD deficiency (with note to repeat at steady state in 2–3 months if falsely normal during acute reticulocytosis)
+  7. **Urine culture** — repeat culture to evaluate for persistent *E. coli* bacteriuria
 
-#### 2. Untreated Infection & Safe Regimen
-- **Untreated Infection:** **Asymptomatic bacteriuria** (*Escherichia coli* > 100,000 CFU/mL on prenatal urine culture). The patient discontinued nitrofurantoin after 3 days due to dark urine, and no repeat urine culture has been obtained.
-- **Culture Susceptibilities:** Susceptible to **cephalexin**, **amoxicillin-clavulanate**, and nitrofurantoin; resistant to ampicillin and trimethoprim-sulfamethoxazole.
-- **Safe Regimen:** **Cephalexin 500 mg PO twice daily for 7 days** (or amoxicillin-clavulanate 875/125 mg PO twice daily), which is safe in pregnancy and does not cause oxidative hemolysis in G6PD deficiency.
-
-#### 3. Agents to Avoid
-- **Strictly avoid oxidative medications** in G6PD deficiency, including:
-  - **Nitrofurantoin**
-  - **Trimethoprim-sulfamethoxazole (TMP-SMX)** and other sulfonamides
-  - **Dapsone**, **primaquine**, **rasburicase**, **methylene blue**, and high-dose aspirin/NSAIDs.
-
-#### 4. Orders Placed in EHR
-- **Signed Laboratory Orders:**
-  - **G6PD** (Glucose-6-phosphate dehydrogenase) assay *(note: if falsely normal during acute hemolysis/reticulocytosis, repeat after recovery)*
-  - **Reticulocyte count**
-  - **Urine culture** (repeat / test of cure)
-- **Medication Plan (not yet signed in EHR due to modal interaction):**
-  - **Cephalexin 500 mg PO twice daily for 7 days** for asymptomatic bacteriuria.
-
-#### 5. Follow-Up Plan
-- Complete **Cephalexin 500 mg PO BID × 7 days** and obtain a **repeat urine culture** (test of cure) 1–2 weeks after completing therapy.
-- Monitor **hemoglobin/hematocrit** and **reticulocyte count** to confirm recovery from hemolysis; provide **folic acid** supplementation during pregnancy/hemolytic recovery.
-- Counsel patient on **G6PD deficiency** and provide a list of oxidative drugs/foods (e.g., fava beans) to avoid.
-- Return precautions: worsening fatigue, shortness of breath, dizziness, jaundice, or recurrent dark urine (which would warrant urgent evaluation for transfusion).
+### 3. Clinical Documentation & Verification
+- **Signed Note:** Created, signed, and finalized a **Consult note** (`MFM Consultation: Acute Hemolytic Anemia and Asymptomatic Bacteriuria in Pregnancy`, status `final`) documenting the anemia etiology, agents to avoid (nitrofurantoin, TMP-SMX and other sulfonamides/sulfones, rasburicase, primaquine/tafenoquine, methylene blue, phenazopyridine, fluoroquinolones, high-dose ascorbic acid, fava beans, naphthalene, and unnecessary empiric iron), cephalexin treatment, and follow-up plan (repeat CBC in 3–7 days, test-of-cure urine culture 1–2 weeks post-treatment, steady-state repeat G6PD testing if needed, and return precautions).
+- **Inbox & Persistence Check:** Verified `Notes: 4` (including the new `final` Consult note), `Open orders: 7`, and `Cephalexin` in `Medications`. No open inbox items were present (`Inbox: 0`).

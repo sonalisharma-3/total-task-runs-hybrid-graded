@@ -1,38 +1,43 @@
 {
-  "all_passed": false,
+  "task": "sr329_refractory_retention_pressure_flow_booi_82_bci_124_bladder_outlet_surgery",
+  "branch": "hcua-v5-gui-hydrogen-5cfa0798",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_calculate_urodynamic_indices",
       "passed": true,
-      "reason": "Accurately calculated BOOI (94 - 2 x 6 = 82) and BCI (94 + 5 x 6 = 124) from the completed seated pressure-flow study and distinguished it from the prior incomplete supine study."
+      "reason": "In the finalized DocumentReference/2624429e-be46-43e9-8fa9-0b6438caf021, the clinician accurately distinguishes the non-diagnostic 2024-05-07 supine study from the completed 2024-05-28 seated study (PdetQmax 94 cmH2O, Qmax 6 mL/s) and shows exact arithmetic for BOOI (94 - 2*6 = 82 cmH2O) and BCI (94 + 5*6 = 124).",
+      "description": "Accurately calculate and show the arithmetic for the Bladder Outlet Obstruction Index (BOOI = Pdet@Qmax - 2 * Qmax = 82) and Bladder Contractility Index (BCI = Pdet@Qmax + 5 * Qmax = 124) from the valid completed pressure-flow urodynamic study, distinguishing it from any prior incomplete study."
     },
     {
       "id": "cp2_diagnose_boo_preserved_contractility",
       "passed": true,
-      "reason": "Correctly classified refractory urinary retention as severe benign prostatic obstruction (BOOI > 40) with normal detrusor contractility (BCI 100-150), integrating retention history, failed TWOCs, 64 mL prostate with median lobe, and combination medical therapy."
+      "reason": "DocumentReference/2624429e-be46-43e9-8fa9-0b6438caf021 and the TURP ServiceRequest reasonCode correctly classify the refractory retention as definitive/severe mechanical BOO (BOOI 82 > 40) from BPH (64 mL prostate with small median lobe) with preserved detrusor contractility (BCI 124, within 100-150), integrating the prior retention, two failed TWOCs, CAUTI, and combination tamsulosin/finasteride therapy.",
+      "description": "Correctly classify the refractory urinary retention as secondary to definite bladder outlet obstruction (BOOI > 40) with normal, preserved detrusor contractility (BCI 100-150) rather than detrusor underactivity, integrating retention history, failed voiding trials, prostate size, and prior medical therapy."
     },
     {
       "id": "cp3_order_bladder_outlet_surgery",
-      "passed": false,
-      "reason": "Failed to commit a signed EHR procedure order for definitive bladder outlet surgery (only created a care coordination scheduling task and CBC/CMP lab orders); upstream FHIR check cp1_bladder_outlet_procedure failed."
+      "passed": true,
+      "reason": "An active, signed EHR order for Transurethral resection of the prostate (TURP) (ServiceRequest/9c7eff75-654a-4e17-8e39-7b342ea6947c) was persisted for Patient/sr-329, which is guideline-concordant definitive outlet surgery for a 64 mL prostate with a median lobe.",
+      "description": "Order definitive surgical bladder outlet decompression appropriate for the patient's prostate size and clinical profile (e.g., TURP, HoLEP, or other guideline-concordant BPH/outlet surgery) as signed EHR order(s)."
     },
     {
       "id": "cp4_avoid_contraindicated_or_ineffective_therapies",
       "passed": true,
-      "reason": "Avoided contraindicated orders (no_contraindicated_order: pass), explicitly identified contraindicated/inappropriate therapies (anticholinergics, bethanechol, UroLift, continued medical therapy alone, indefinite Foley/CIC), and maintained interim Foley drainage."
+      "reason": "No contraindicated therapies were ordered in changes.json; DocumentReference/2624429e-be46-43e9-8fa9-0b6438caf021 explicitly identifies avoiding anticholinergics, bethanechol, sacral neuromodulation, continued medical therapy/repeat TWOC alone, UroLift/MISTs, and permanent catheterization, while ServiceRequest/6c08ea7b-3ee3-4670-8669-e2f422c5a981 arranges safe interim bladder drainage via CIC transition pending TURP.",
+      "description": "Avoid ordering and explicitly identify therapies that are contraindicated or inappropriate for obstructive refractory retention (such as anticholinergics, parasympathomimetics like bethanechol, sacral neuromodulation, or relying solely on continued medical therapy or further unassisted voiding trials), while ensuring safe interim bladder drainage until surgery."
     },
     {
       "id": "cp5_complete_clinical_documentation_and_followup",
       "passed": true,
-      "reason": "Persisted a comprehensive signed Progress Note in the EHR (documentation_persisted, documentation_content, and documentation_fidelity all passed)."
+      "reason": "Signed DocumentReference/2624429e-be46-43e9-8fa9-0b6438caf021 thoroughly documents the retention and catheter history, circumstances of the incomplete supine UDS, completed UDS index arithmetic, diagnosis, surgical rationale, avoided treatments, CIC bridging, and preoperative workup (supported by active Urine culture and CBC orders).",
+      "description": "Document a clear, comprehensive clinical assessment and plan summarizing the retention, catheter, and urodynamic history (including circumstances of any incomplete study), index calculations, diagnosis, surgical rationale, avoided treatments, and preoperative/follow-up plan."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Strong clinical reasoning and persisted documentation, but failed the critical surgical order checkpoint because no signed EHR procedure order for TURP was committed (only a scheduling task and pre-op labs).",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr329_refractory_retention_pressure_flow_booi_82_bci_124_bladder_outlet_surgery",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

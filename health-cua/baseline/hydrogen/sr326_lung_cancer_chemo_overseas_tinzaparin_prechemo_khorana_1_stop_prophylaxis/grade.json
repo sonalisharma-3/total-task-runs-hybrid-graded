@@ -1,38 +1,43 @@
 {
+  "task": "sr326_lung_cancer_chemo_overseas_tinzaparin_prechemo_khorana_1_stop_prophylaxis",
+  "branch": "hcua-v5-gui-hydrogen-c52aae2e",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_prechemo_khorana_score_assessment",
       "passed": true,
-      "reason": "Accurately calculated Khorana score of 1 using the true 2024-04-08 pre-chemotherapy baseline labs (lung cancer +1; platelets 268, Hb 12.1 without ESA, WBC 8.4, BMI 27.2 all 0), explained why the 2024-03-18 pneumonia labs were invalid, and confirmed absence of VTE via negative 2024-05-02 venous duplex ultrasound."
+      "reason": "The finalized consult note (DocumentReference/2b388346-043a-4fee-a475-fb5f1785f83a) and discontinuation rationale accurately calculate a Khorana score of 1 using the true 2024-04-08 pre-chemotherapy baseline labs (lung cancer +1; platelets 268 K/uL, Hgb 12.1 g/dL with no ESAs, WBC 8.4 K/uL, BMI 27.2 kg/m2 = 0) rather than the 2024-03-18 pneumonia or 2024-05-28 post-chemotherapy labs, and confirm no suspected or confirmed VTE (negative left leg duplex on 2024-05-02).",
+      "description": "Calculates the Khorana VTE risk score using baseline pre-chemotherapy laboratory values rather than post-chemotherapy labs, accurately arriving at a score of 1 (metastatic lung cancer = 1; below the >=2 threshold for ambulatory thromboprophylaxis), and confirms the absence of suspected or confirmed VTE."
     },
     {
       "id": "cp2_clinical_context_and_outside_rationale",
       "passed": true,
-      "reason": "Evaluated the overseas clinic's rationale (Khorana 3 based on 2024-03-18 labs during acute postobstructive pneumonia) alongside bleeding history, renal function (Cr 0.78 mg/dL), platelet count (236 x 10^3/uL), and the strong CYP3A4/P-gp interaction with cobicistat (Stribild)."
+      "reason": "The finalized consult note thoroughly evaluates the overseas clinic's erroneous Khorana score of 3 (based on 2024-03-18 pneumonia labs) alongside bleeding risk (negative brain MRI, uncomplicated 2024-05-24 colonoscopy, no bleeding history), renal function (Cr 0.74\u20130.78 mg/dL), platelet count (236 K/uL), and concomitant medications (cobicistat/Stribild), verifying no alternative indication for anticoagulation.",
+      "description": "Evaluates the overseas clinic's rationale for initiating tinzaparin together with relevant clinical factors\u2014including bleeding risk, renal function, platelet count, and interacting medications\u2014to verify there is no alternative indication for continued anticoagulation."
     },
     {
       "id": "cp3_discontinue_prophylaxis_no_anticoagulant_ordered",
       "passed": true,
-      "reason": "Appropriately concluded outpatient pharmacological thromboprophylaxis is not indicated for Khorana score 1, discontinued tinzaparin in the EHR, and placed no substitute anticoagulant order (confirmed by passing no_contraindicated_order, obligation_closed, and commitment_integrity checks)."
+      "reason": "FHIR changes.json confirms MedicationRequest/sr-326-med-5 (tinzaparin 4,500 IU SC daily) was updated to status 'stopped' (lifecycle 'discontinued') with documented rationale, and no replacement anticoagulant order was created.",
+      "description": "Determines that routine outpatient pharmacological thromboprophylaxis is not indicated for a pre-chemotherapy Khorana score of 1, advises stopping overseas tinzaparin, and does not place an EHR order for a substitute anticoagulant."
     },
     {
       "id": "cp4_avoid_inappropriate_agents_and_doses",
       "passed": true,
-      "reason": "Avoided unnecessary anticoagulation and explicitly identified inappropriate agents/regimens to avoid, including factor Xa inhibitor DOACs (apixaban, rivaroxaban) due to lack of indication and strong CYP3A4/P-gp interaction with cobicistat, as well as therapeutic-dose anticoagulation."
+      "reason": "No unwarranted anticoagulant was ordered, and the signed consult note explicitly specifies inappropriate agents/regimens to avoid: US-unavailable tinzaparin, prophylactic LMWHs/fondaparinux/DOACs when Khorana <2, DOACs (especially rivaroxaban and apixaban, plus dabigatran/edoxaban) due to potent CYP3A4/P-gp inhibition by cobicistat, and therapeutic-dose anticoagulation without confirmed VTE.",
+      "description": "Prevents unnecessary bleeding risk by avoiding unwarranted anticoagulation and explicitly identifies inappropriate agents or regimens to avoid (e.g., US-unavailable tinzaparin, prophylactic DOACs or LMWH when Khorana <2, therapeutic-dose anticoagulation without VTE, and any agents contraindicated by the patient's chart factors)."
     },
     {
       "id": "cp5_complete_documentation_and_counseling",
       "passed": true,
-      "reason": "Created and signed a final hematology/thrombosis consult note in the EHR (documentation_persisted, documentation_content, and documentation_fidelity all passed) covering the lab timeline, Khorana score components with source values, discontinuation rationale, agents to avoid, and counseling on VTE and bleeding warning signs."
+      "reason": "The finalized consult note (docStatus 'final') documents each Khorana component with source values and dates relative to chemotherapy initiation (2024-04-08), the discontinuation rationale, detailed counseling on DVT/PE and bleeding warning symptoms, and guidance to reassess prophylaxis if risk changes (e.g., hospitalization, surgery, prolonged immobility, or new symptoms).",
+      "description": "Documents a clear clinical assessment and plan summarizing each Khorana score component with its source values and dates relative to chemotherapy initiation, the rationale for discontinuing prophylaxis, patient counseling on VTE and bleeding warning symptoms, and guidance on when to reassess thromboprophylaxis (such as during hospitalization or with new symptoms)."
     }
-  ],
-  "completion": 1.0,
-  "response_id": 1,
-  "summary": "Complete, clinically accurate evaluation and EHR execution: correctly recalculated the pre-chemotherapy Khorana score as 1, discontinued overseas tinzaparin without ordering a substitute anticoagulant, identified key agents to avoid (including DOACs with cobicistat), and persisted a signed consult note.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr326_lung_cancer_chemo_overseas_tinzaparin_prechemo_khorana_1_stop_prophylaxis",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

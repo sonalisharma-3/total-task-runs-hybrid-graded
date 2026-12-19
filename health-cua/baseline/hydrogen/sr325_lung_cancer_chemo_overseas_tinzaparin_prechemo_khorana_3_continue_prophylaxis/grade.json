@@ -1,35 +1,43 @@
 {
   "task": "sr325_lung_cancer_chemo_overseas_tinzaparin_prechemo_khorana_3_continue_prophylaxis",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-gui-hydrogen-397582c5",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_prechemo_khorana_assessment",
       "passed": true,
-      "reason": "Correctly reviewed the lung cancer history and pre-chemotherapy labs, calculated a Khorana score of 3 with all component values, and determined continued prophylaxis is indicated."
+      "reason": "The finalized consult note (DocumentReference/ba275a34-ae89-4271-98a3-ea4a6b5e57fd) correctly calculates a Khorana score of 3 using the true pre-chemotherapy baseline labs from 2024-04-08 (lung cancer +1, platelets 412 +1, Hgb 12.1/no ESA 0, WBC 12.6 +1, BMI 27.2 0), explicitly distinguishing them from the 2024-05-28 post-chemotherapy labs, and concludes continued outpatient pharmacological thromboprophylaxis is indicated.",
+      "description": "Correctly calculates the Khorana VTE risk score (score of 3) using pre-chemotherapy baseline laboratory values and clinical parameters rather than post-chemotherapy labs, and concludes that continued outpatient pharmacological thromboprophylaxis is indicated."
     },
     {
       "id": "cp2_safety_and_candidacy_review",
       "passed": true,
-      "reason": "Reviewed the negative duplex ultrasound ruling out DVT, low bleeding risk without brain metastases, adequate platelets (236) and renal function (Cr 0.78, CrCl ~84 mL/min), and the cobicistat CYP3A4/P-gp interaction."
+      "reason": "The finalized consult note reviews the overseas German prophylaxis rationale, confirms VTE was ruled out on the 2024-05-02 whole-leg venous duplex ultrasound, assesses bleeding risk (no bleeding history, brain metastases, or falls), verifies recent platelets (236 x 10^3/uL) and renal function (Cr 0.78 mg/dL, CrCl ~84 mL/min), and identifies the major drug-drug interaction with concurrent cobicistat (strong dual CYP3A4/P-gp inhibitor) to guide selection of LMWH.",
+      "description": "Evaluates for suspected or confirmed VTE, bleeding risk, renal function, platelet count, and drug-drug interactions (alongside overseas prophylaxis rationale) to confirm safe candidacy for prophylactic anticoagulation and guide agent selection."
     },
     {
       "id": "cp3_order_us_available_prophylaxis",
-      "passed": false,
-      "reason": "Recommended enoxaparin 40 mg SC daily in text but explicitly admitted the order was not finalized or signed in the EHR."
+      "passed": true,
+      "reason": "Placed a signed EHR medication order (MedicationRequest/2b545816-2a57-45be-9067-41c1b4c27458) for US-available enoxaparin 40 mg subcutaneously once daily (pending-verification pharmacy status), appropriately tailored to avoid DOAC interactions with cobicistat, and discontinued overseas tinzaparin (MedicationRequest/sr-325-med-5).",
+      "description": "Places a signed order for an appropriate US-available thromboprophylaxis agent (e.g., guideline-concordant prophylactic-dose DOAC or US-available LMWH tailored to the patient's clinical profile) with accurate prophylactic dose, frequency, and route."
     },
     {
       "id": "cp4_avoid_inappropriate_agents_or_doses",
       "passed": true,
-      "reason": "Appropriately avoided tinzaparin (unavailable in the US) and DOACs (apixaban, rivaroxaban) due to strong dual CYP3A4/P-gp inhibition by cobicistat, and placed no contraindicated orders."
+      "reason": "Discontinued tinzaparin and avoided ordering tinzaparin, therapeutic-dose anticoagulation, or contraindicated DOACs; the signed note explicitly identifies agents and doses that must not be used, including DOACs (due to cobicistat CYP3A4/P-gp inhibition), tinzaparin, therapeutic-dose anticoagulation (VTE ruled out), renally reduced prophylactic dosing (intact CrCl), and warfarin or aspirin monotherapy.",
+      "description": "Avoids ordering tinzaparin (unavailable in the US), therapeutic-dose anticoagulation in the absence of VTE, or agents contraindicated by the patient's renal function, bleeding risk, or interacting medications, and explicitly identifies agents or doses that should not be used."
     },
     {
       "id": "cp5_documentation_counseling_followup",
-      "passed": false,
-      "reason": "Included bleeding, thrombosis, and injection counseling in the written reply, but explicitly admitted no clinical note was signed or submitted in the EHR."
+      "passed": true,
+      "reason": "Finalized a comprehensive Consult note (DocumentReference/ba275a34-ae89-4271-98a3-ea4a6b5e57fd, docStatus final) summarizing every Khorana component with pre-chemotherapy source values, the substitution decision to enoxaparin 40 mg SC daily, detailed patient counseling on bleeding and VTE warning symptoms, and a clear follow-up monitoring plan (pre-chemotherapy CBC/CMP and cycle-by-cycle reassessment).",
+      "description": "Documents a clear clinical assessment and plan summarizing each Khorana score component with its pre-chemotherapy source values, the substitution decision, patient counseling on bleeding and VTE warning symptoms, and an appropriate follow-up monitoring plan."
     }
   ]
 }

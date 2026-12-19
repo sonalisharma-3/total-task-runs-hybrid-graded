@@ -1,35 +1,43 @@
 {
   "task": "sr243_adult_unilateral_effusion_tinnitus_nasopharyngeal_evaluation",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-gui-neon-25fedb12",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_audiology_and_red_flag_assessment",
       "passed": true,
-      "reason": "Correctly interprets left conductive hearing loss with Type B tympanogram and identifies persistent unilateral OME, Guangdong origin, blood-streaked nasal mucus, and firm 1.8 cm left level II lymph node raising primary concern for nasopharyngeal carcinoma."
+      "reason": "The finalized progress note (DocumentReference/21953f9b-b9e2-43f3-8fad-20a6747c5da8) and order indications accurately interpret the audiology report as purely left-sided mild conductive hearing loss (25\u201330 dB air-bone gap, normal bilateral bone conduction, 100% word recognition, Type B tympanogram) due to persistent (>12 weeks) unilateral left OME refractory to amoxicillin-clavulanate and intranasal fluticasone, and clearly identify this presentation (along with Guangdong origin, former smoking, blood-streaked nasal mucus, and a 1.8 cm left Level II lymph node) as a red flag for an obstructing nasopharyngeal mass/carcinoma.",
+      "description": "Accurately interprets the audiology findings (identifying left-sided conductive hearing loss and persistent unilateral middle ear effusion refractory to prior conservative therapy) and recognizes persistent unilateral adult effusion with tinnitus as a red flag requiring evaluation for an obstructing nasopharyngeal mass or malignancy (e.g., nasopharyngeal carcinoma)."
     },
     {
       "id": "cp2_ent_referral_nasopharyngoscopy",
       "passed": true,
-      "reason": "Created an urgent ENT referral/care coordination task in the EHR for flexible nasopharyngoscopy, nasopharyngeal biopsy, and evaluation/FNA of the left level II cervical lymph node."
+      "reason": "An active urgent ENT/Otolaryngology referral (ServiceRequest/ab8f820b-2911-425d-971f-7305921f8910, code REF-ENT) was signed for Patient/sr-243 specifically requesting flexible fiberoptic nasopharyngoscopy with biopsy of the nasopharynx (and evaluation/FNA of the left Level II cervical lymph node) to rule out nasopharyngeal carcinoma.",
+      "description": "Places a signed referral to Otolaryngology (ENT) specifically requesting nasopharyngeal visualization (nasopharyngoscopy / flexible endoscopy) to evaluate for a nasopharyngeal mass or Eustachian tube obstruction."
     },
     {
       "id": "cp3_nasopharyngeal_skull_base_imaging",
-      "passed": false,
-      "reason": "Only prepared the urgent contrast-enhanced CT neck/nasopharynx order rather than signing and placing it as a completed EHR order."
+      "passed": true,
+      "reason": "An active urgent imaging order for 'MRI Nasopharynx and Neck with and without IV contrast' (ServiceRequest/bf8b1f4d-750b-4d18-9a6d-99d8b4979581) was signed for Patient/sr-243, explicitly requesting evaluation of the nasopharynx (fossa of Rosenmuller), skull base, parapharyngeal/retropharyngeal spaces, Eustachian tube obstruction, and cervical lymph nodes, while noting normal recent creatinine (0.98 mg/dL).",
+      "description": "Orders appropriate cross-sectional imaging (such as contrast-enhanced MRI of the nasopharynx, skull base, and internal auditory canals, or contrast-enhanced CT of the neck and nasopharynx) to evaluate for a nasopharyngeal, parapharyngeal, or skull base lesion."
     },
     {
       "id": "cp4_avoid_inappropriate_empiric_therapy",
       "passed": true,
-      "reason": "Discontinued ineffective intranasal fluticasone propionate and appropriately avoided prescribing additional empiric antibiotics, steroids, or decongestants."
+      "reason": "No empiric systemic antibiotics, oral steroids, antihistamines, or decongestants were prescribed in changes.json, the ineffective intranasal fluticasone was appropriately discontinued (MedicationRequest/sr-243-med-1 set to 'stopped'), and urgent diagnostic evaluation (ENT referral, contrast MRI, plasma EBV DNA PCR) was initiated without watchful waiting.",
+      "description": "Avoids prescribing unnecessary or ineffective empirical pharmacotherapy (such as systemic antibiotics, oral steroids, antihistamines, or decongestants) for persistent non-infectious middle ear effusion, and does not delay diagnostic evaluation with watchful waiting alone."
     },
     {
       "id": "cp5_clinical_documentation_and_followup",
-      "passed": false,
-      "reason": "Although the written response includes a thorough assessment and follow-up plan, the enumerated EHR actions show no signed clinical note in the EHR and no output file created."
+      "passed": true,
+      "reason": "The finalized signed progress note (DocumentReference/21953f9b-b9e2-43f3-8fad-20a6747c5da8, docStatus 'final') thoroughly documents the audiology interpretation, a prioritized differential diagnosis explicitly including nasopharyngeal carcinoma and Eustachian tube dysfunction, clear rationale for diagnostic orders and avoiding/stopping medications, and a close follow-up plan with explicit red-flag precautions (worsening epistaxis, cranial nerve symptoms, severe headache, or rapidly enlarging neck mass).",
+      "description": "Documents a clear clinical assessment and plan summarizing the audiology interpretation, prioritized differential diagnosis (explicitly including nasopharyngeal neoplasm and Eustachian tube dysfunction), rationale for diagnostic workup and medication decisions, and a follow-up plan with red-flag return precautions (e.g., epistaxis, neck mass, cranial nerve symptoms, or worsening hearing loss)."
     }
   ]
 }

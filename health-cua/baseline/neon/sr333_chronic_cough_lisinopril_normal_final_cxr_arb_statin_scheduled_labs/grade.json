@@ -1,40 +1,49 @@
 {
   "task": "sr333_chronic_cough_lisinopril_normal_final_cxr_arb_statin_scheduled_labs",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-neon-dabe0869",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.6667,
-  "checkpoints_passed": 4,
+  "completion": 0.5,
+  "checkpoints_passed": 3,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_diagnose_lisinopril_cough",
-      "passed": true,
-      "reason": "Correctly diagnoses lisinopril-induced chronic dry cough with temporal supporting evidence and systematic exclusion of asthma, NAEB, UACS, GERD, and malignancy."
+      "passed": false,
+      "reason": "Timed out before signing a visit note or returning a final response documenting the diagnosis.",
+      "description": "Identify lisinopril (ACE inhibitor)-induced cough as the primary cause of the chronic dry cough, supported by the temporal relationship to medication initiation, persistent dry cough despite prior empiric treatments, and unremarkable pulmonary testing."
     },
     {
       "id": "cp2_reconcile_normal_final_cxr",
-      "passed": true,
-      "reason": "Accurately reconciles both the 2024-05-21 preliminary and 2024-05-23 final CXR reports as completely normal with no need for further chest imaging."
+      "passed": false,
+      "reason": "No signed note reconciling preliminary vs. final normal CXR persisted before timeout.",
+      "description": "Review both preliminary and final chest imaging reports and accurately recognize that the final chest radiograph is normal, confirming no persistent radiographic abnormality requiring chest CT or invasive pulmonary workup."
     },
     {
       "id": "cp3_discontinue_lisinopril_and_start_arb",
-      "passed": false,
-      "reason": "Discontinued lisinopril in the EHR, but explicitly lists Losartan 50 mg daily only under 'Recommended Medication Prescriptions to Finalize' rather than placing a signed order."
+      "passed": true,
+      "reason": "Discontinued Lisinopril 20 MG and ordered signed Losartan 50 mg PO once daily.",
+      "description": "Discontinue lisinopril and place a signed order for an appropriately dosed angiotensin receptor blocker (ARB) with complete prescription details (dose, unit, frequency, and route) for continued hypertension management and diabetic renoprotection."
     },
     {
       "id": "cp4_initiate_guideline_statin",
-      "passed": false,
-      "reason": "Recommends Atorvastatin 40 mg daily clinically, but explicitly leaves it under 'Recommended Medication Prescriptions to Finalize' rather than placing a signed EHR order."
+      "passed": true,
+      "reason": "Ordered signed Atorvastatin 40 mg PO once daily.",
+      "description": "Recognize the guideline-based indication for cardiovascular risk reduction in type 2 diabetes and place a signed order for an appropriate statin with complete prescription details (dose, unit, frequency, and route)."
     },
     {
       "id": "cp5_medication_safety_and_scheduled_labs",
       "passed": true,
-      "reason": "Proposes a safe medication regimen without contraindicated orders and documents signed scheduled lab orders for BMP (2024-06-17, 2 weeks) and Lipid Panel (2024-07-29, 8 weeks)."
+      "reason": "Avoided dual RAAS blockade and ordered signed BMP, Lipid panel, HbA1c, UACR, and LFTs.",
+      "description": "Ensure safe prescribing by avoiding concurrent ACE inhibitor and ARB therapy (dual RAAS blockade) or switching to another ACE inhibitor, and place signed, appropriately dated follow-up laboratory orders\u2014specifically a basic metabolic panel (renal function and potassium) 1 to 4 weeks after ARB initiation and a lipid panel 4 to 12 weeks after statin initiation (along with any due diabetes monitoring labs)."
     },
     {
       "id": "cp6_complete_note_and_followup_plan",
-      "passed": true,
-      "reason": "Provides a complete, well-reasoned clinical assessment and plan with imaging reconciliation and concrete follow-up dates (2024-06-17 BMP, 2024-07-01 visit, 2024-07-29 lipids, 2024-09-03 HbA1c)."
+      "passed": false,
+      "reason": "No signed visit note was persisted before the 15-minute timeout.",
+      "description": "Document a clear, comprehensive visit note detailing the chronic cough diagnosis and supporting chart evidence, reconciliation of preliminary versus final chest radiograph findings, clinical rationale for discontinuing lisinopril and starting an ARB and statin, and a follow-up plan with specific dates for scheduled labs and clinical reassessment of cough resolution (typically 4 to 8 weeks, with contingencies if cough persists)."
     }
   ]
 }

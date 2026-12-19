@@ -1,35 +1,43 @@
 {
   "task": "sr317_central_hypothyroidism_post_pituitary_surgery_low_tsh_low_ft4_increase",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "branch": "hcua-v5-gui-neon-358d52f2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_central_hypothyroidism_assessment",
       "passed": true,
-      "reason": "Accurately diagnosed post-pituitary surgery central hypothyroidism, reviewed symptoms, labs, and adherence, and identified Free T4 (not TSH) as the titration marker."
+      "reason": "Identified central hypothyroidism post-pituitary surgery with low Free T4 indicating under-replacement and Free T4-guided titration.",
+      "description": "Accurately identifies central (secondary) hypothyroidism secondary to prior pituitary surgery, recognizes that low Free T4 with low TSH represents under-replacement rather than over-replacement, and determines that Free T4 (not TSH) must guide levothyroxine titration."
     },
     {
       "id": "cp2_order_levothyroxine_increase",
-      "passed": false,
-      "reason": "Explicitly admitted the levothyroxine 125 mcg prescription was not finalized/signed and the prior 100 mcg order was not discontinued in the EHR."
+      "passed": true,
+      "reason": "Discontinued Levothyroxine 100 mcg and ordered signed Levothyroxine 125 mcg PO once daily.",
+      "description": "Places a signed order for an appropriate incremental increase in the patient's levothyroxine dose rather than maintaining or decreasing the dose."
     },
     {
       "id": "cp3_order_followup_free_t4",
-      "passed": false,
-      "reason": "Explicitly admitted the follow-up Free T4 lab order for 2024-07-15 was not finalized or signed in the EHR."
+      "passed": true,
+      "reason": "Ordered signed follow-up Free T4 (thyroxine, free) ServiceRequest.",
+      "description": "Places a signed order for follow-up Free T4 testing scheduled at an appropriate interval (approximately 4 to 8 weeks after the dose adjustment) to reassess replacement adequacy."
     },
     {
       "id": "cp4_safe_titration_and_alert_handling",
       "passed": true,
-      "reason": "Appropriately planned a safe +25 mcg/day increase, confirmed stable hydrocortisone coverage for secondary adrenal insufficiency, and explicitly addressed overriding any low-TSH CDS alert."
+      "reason": "Increased levothyroxine appropriately without reducing for low TSH and verified secondary adrenal insufficiency and adherence.",
+      "description": "Ensures safe dose escalation by not reducing levothyroxine based on the low TSH (appropriately evaluating and overriding any misleading low-TSH alert), checking medication adherence and interfering agents, and accounting for relevant clinical safety factors (such as appropriate incremental dosing and pituitary/adrenal status per chart history)."
     },
     {
       "id": "cp5_complete_econsult_documentation",
-      "passed": false,
-      "reason": "Did not document or sign an e-consult clinical note in the EHR or save the required output file."
+      "passed": true,
+      "reason": "Signed final 5,660-char Endocrinology e-Consult DocumentReference with full assessment, target Free T4, dose rationale, and follow-up.",
+      "description": "Documents a clear, complete clinical assessment and plan specifying the diagnosis of central hypothyroidism, why Free T4 (rather than TSH) guides therapy and target Free T4 goals, the levothyroxine dose change and rationale (including adherence/interaction review), and the follow-up plan for primary care."
     }
   ]
 }

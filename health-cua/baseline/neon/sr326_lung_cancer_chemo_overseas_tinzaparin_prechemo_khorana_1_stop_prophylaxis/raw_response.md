@@ -1,34 +1,33 @@
-I have reviewed the chart for **Patient/sr-326** (Kate Lang, MRN `SYN-4144744`) and completed the required clinical actions and signed documentation in the EHR.
+I have completed the hematology and thrombosis evaluation for **Patient SYN-4144744 (Kate Lang, `Patient/sr-326`)** in the EHR (`Branch: hcua-v5-gui-neon-447b9d39`).
 
-### Summary of Clinical Assessment
+### Summary of Clinical Findings & Risk Stratification
 
-1. **Clinical History & Lab Chronology**
-   - **Malignancy & Treatment:** Stage IV NSCLC (adenocarcinoma; EGFR/ALK/ROS1 negative, PD-L1 30%; no brain metastases), on carboplatin (AUC 5) + pemetrexed (500 mg/m²) + pembrolizumab (200 mg) q3w (Cycle 1 Day 1 on **2024-04-08**, partial response on restaging CT, Cycle 4 due 2024-06-05, ECOG 1).
-   - **Outside Reasoning (2024-04-15, Dr. Katrin Vogelsang):** Initiated tinzaparin 4,500 IU SC daily based on a Khorana score of 3 (lung +1, platelets ≥350 +1, WBC >11 +1) calculated from the **2024-03-18** CBC (platelets 486 × 10³/µL, WBC 16.8 × 10³/µL, Hgb 10.4 g/dL). However, that CBC was drawn during acute hospitalization (**2024-03-15 to 2024-03-22**) for **postobstructive pneumonia**, reflecting acute reactive thrombocytosis and leukocytosis rather than pre-chemotherapy baseline values.
-   - **True Pre-Chemotherapy Baseline (2024-04-08, after pneumonia resolution, immediately prior to C1D1):** Platelets **268 × 10³/µL**, WBC **8.4 × 10³/µL**, Hemoglobin **12.1 g/dL**, no erythropoiesis-stimulating agents (ESAs); height 165 cm, weight 74 kg (**BMI 27.2 kg/m²**).
-   - **VTE, Bleeding Risk, Renal Function, & Drug Interactions:**
-     - **No confirmed VTE:** 2024-05-02 urgent care evaluation for left calf pain had a negative whole-leg left lower extremity venous duplex ultrasound (diagnosed as calf muscle strain).
-     - **Bleeding Risk / Labs:** No bleeding history, hemoptysis, melena, falls, or brain metastases; 2024-05-28 platelets **236 × 10³/µL**, Hgb **10.9 g/dL**, creatinine **0.78 mg/dL**.
-     - **Critical Interacting Drug:** Active **cobicistat 150 mg / elvitegravir 150 mg / emtricitabine 200 mg / tenofovir disoproxil fumarate 300 mg** (strong CYP3A4 and P-gp inhibitor).
+1. **Cancer, Treatment & Laboratory Chronology**
+   - **Diagnosis & Treatment**: Stage IV non-small cell lung cancer (adenocarcinoma; 4.1 cm RLL mass, mediastinal lymph nodes, left adrenal metastasis; no brain metastases on MRI/restaging CT; partial response on restaging CT; ECOG 1) treated with outpatient **carboplatin (AUC 5) + pemetrexed (500 mg/m²) + pembrolizumab (200 mg)** every 3 weeks plus folic acid 1 mg daily. **Cycle 1 Day 1 was 2024-04-08** (Cycle 4 due 2024-06-05). No erythropoiesis-stimulating agents (ESAs) have been used.
+   - **Outside Reasoning (Germany, 2024-04-15)**: Tinzaparin (Innohep) 4,500 IU SC daily was started based on an outside **Khorana score of 3** (lung +1, platelets 486 +1, leukocytes 16.8 +1) calculated from the **2024-03-18** CBC. However, the 2024-03-18 labs were drawn **during hospitalization (2024-03-15 to 2024-03-22) for acute right lower lobe postobstructive pneumonia**, reflecting acute reactive leukocytosis and thrombocytosis rather than baseline pre-chemotherapy status.
+   - **True Pre-Chemotherapy Baseline (2024-04-08, Cycle 1 Day 1, after pneumonia resolution)**: Platelets **268 × 10³/µL**, WBC **8.4 × 10³/µL**, Hemoglobin **12.1 g/dL**, Weight **74 kg**, Height **165 cm** (**BMI 27.2 kg/m²**).
+   - **Most Recent Labs (2024-05-28)**: Platelets **236 × 10³/µL**, Hemoglobin **10.9 g/dL**, Creatinine **0.78 mg/dL** (estimated CrCl ~84 mL/min).
+   - **VTE & Bleeding Assessment**: Urgent care evaluation for left calf pain on **2024-05-02** had a **negative whole-leg venous duplex ultrasound** (no DVT or SVT; calf muscle strain). There is **no confirmed VTE**. No active or prior major bleeding, no brain metastases, and no documented complications following colonoscopy on 2024-05-24.
+   - **Drug Interaction**: Active HIV antiretroviral therapy with **cobicistat 150 mg / elvitegravir 150 mg / emtricitabine 200 mg / tenofovir disoproxil fumarate 300 mg (Stribild)**—**cobicistat** is a potent dual **CYP3A4 and P-gp inhibitor**.
 
-2. **Validated VTE Risk Score (Khorana Score — True Pre-Chemotherapy Baseline on 2024-04-08)**
-   - **Cancer site (lung = high risk):** +1
-   - **Pre-chemotherapy platelets ≥ 350 × 10⁹/L:** 268 × 10³/µL → 0
-   - **Pre-chemotherapy hemoglobin < 10 g/dL or ESA use:** 12.1 g/dL, no ESAs → 0
-   - **Pre-chemotherapy WBC > 11 × 10⁹/L:** 8.4 × 10³/µL → 0
-   - **BMI ≥ 35 kg/m²:** 27.2 kg/m² (74 kg, 165 cm) → 0
-   - **Total Khorana Score = 1** (below the ≥2 threshold for outpatient primary pharmacological thromboprophylaxis).
+2. **Validated Khorana Risk Score (from 2024-04-08 Pre-Chemotherapy Baseline)**
+   - **Cancer site**: Lung (high risk) → **+1**
+   - **Pre-chemotherapy platelets** (268 × 10³/µL, < 350) → **0**
+   - **Pre-chemotherapy hemoglobin / ESA use** (12.1 g/dL, ≥ 10; no ESAs) → **0**
+   - **Pre-chemotherapy leukocytes** (8.4 × 10³/µL, ≤ 11) → **0**
+   - **BMI** (27.2 kg/m², < 35) → **0**
+   - **Total Khorana Score = 1** (< 2 threshold).
 
 3. **Clinical Decision & Agents/Doses to Avoid**
-   - **Continued pharmacological thromboprophylaxis is NOT indicated.**
-   - **Discontinued** `Tinzaparin sodium (Innohep) 4,500 IU prefilled syringe` in the EHR medication list and **did not order** a substitute anticoagulant.
-   - **Agents/doses that must NOT be used:**
-     - **Apixaban (e.g., 2.5 mg BID) and rivaroxaban (e.g., 10 mg daily):** Contraindicated due to strong CYP3A4 and P-gp inhibition by **cobicistat** (high bleeding risk from markedly elevated DOAC exposure), even if anticoagulation is ever required in the future.
-     - **Tinzaparin:** Unavailable in the US and not indicated.
-     - **Therapeutic-dose anticoagulation** (e.g., enoxaparin 1 mg/kg BID or 1.5 mg/kg daily, therapeutic DOACs, warfarin): Not indicated because there is no confirmed VTE.
-     - **Prophylactic US-available LMWH** (e.g., enoxaparin 40 mg SC daily, dalteparin 5,000 units SC daily) or **aspirin/warfarin**: Not indicated for ambulatory outpatient prophylaxis with Khorana score 1 (though prophylactic LMWH would be preferred over DOACs if hospitalized for acute medical illness or surgery).
+   - **Decision**: Continued pharmacological primary VTE thromboprophylaxis is **not indicated** (ambulatory outpatient, Khorana score 1, no confirmed VTE).
+   - **Agents/Doses That Should Not Be Used**:
+     - **Tinzaparin (Innohep)**: Unavailable in the United States and not clinically indicated.
+     - **Any prophylactic anticoagulant at this time** (prophylactic LMWH such as enoxaparin 40 mg SC daily or dalteparin 5,000 IU SC daily, fondaparinux 2.5 mg SC daily, or prophylactic DOACs): Not indicated for Khorana score 1 without VTE.
+     - **Rivaroxaban (10 mg daily or therapeutic doses) and Apixaban (2.5 mg BID or therapeutic doses)** (as well as edoxaban/dabigatran): **Avoid/contraindicated** while on **cobicistat** (strong dual CYP3A4/P-gp inhibitor) due to markedly increased DOAC exposure and major bleeding risk.
+     - **Therapeutic-dose anticoagulation** (full-dose LMWH, DOACs, or warfarin): Must not be used because DVT was ruled out on 2024-05-02 duplex ultrasound.
 
-4. **EHR Actions Verified**
-   - **Medication list:** Tinzaparin discontinued with documented clinical rationale; no new anticoagulant ordered (`Open orders: 0`).
-   - **Clinical documentation:** Signed **Consult note (11488-4)** titled *"Hematology & Thrombosis Consultation: Outpatient VTE Prophylaxis Assessment"* documenting the clinical review, Khorana score breakdown, discontinuation decision, contraindicated agents/doses, and patient counseling on thrombosis and bleeding symptoms (`Draft Notes: 0`, status `signed`/`final`).
-   - **Inbox:** Checked (`Inbox: 0`, no pending items).
+### Actions Completed and Verified in the EHR
+- **Discontinued medication**: Stopped **Tinzaparin sodium (Innohep) 4,500 IU prefilled syringe** in the EHR with documented clinical rationale; verified moved to `Past` medications with status `discontinued`.
+- **No substitute anticoagulant ordered**: Verified 6 active medications remaining (carboplatin, pemetrexed, pembrolizumab, folic acid, cobicistat/elvitegravir/emtricitabine/TDF, lisinopril) and 0 open anticoagulant orders.
+- **Signed documentation**: Created and signed a **Consult note** (*"Hematology and Thrombosis Consult: Outpatient VTE Thromboprophylaxis Assessment"*, status `final`) summarizing the full Khorana score breakdown with source dates/values, clinical decision, contraindicated agents/doses, future contingency guidance (preferring LMWH over cobicistat-interacting DOACs if anticoagulation is ever required), and patient counseling on VTE and bleeding warning symptoms.
+- **Inbox**: Verified 0 pending inbox items.

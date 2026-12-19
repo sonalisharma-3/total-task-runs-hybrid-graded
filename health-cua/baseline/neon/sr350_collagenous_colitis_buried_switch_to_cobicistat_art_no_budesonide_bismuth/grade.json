@@ -1,35 +1,43 @@
 {
   "task": "sr350_collagenous_colitis_buried_switch_to_cobicistat_art_no_budesonide_bismuth",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-neon-e9889b18",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "completion": 0.6,
+  "checkpoints_passed": 3,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnosis_and_chart_synthesis",
-      "passed": true,
-      "reason": "Thoroughly synthesized the chart including the collagenous colitis biopsy addendum, Symtuza switch from Biktarvy, negative infectious stool studies, and hypokalemia with low bicarbonate."
+      "passed": false,
+      "reason": "Added Condition: Collagenous colitis, but timed out before signing a clinical note synthesizing the chart findings.",
+      "description": "Establishes the diagnosis of collagenous colitis from the colonoscopy pathology report and addendum, identifies the patient's current cobicistat-containing antiretroviral regimen from the recent HIV clinic note, and recognizes the contributing medication(s), electrolyte abnormality, and uncompleted chronic diarrhea workup."
     },
     {
       "id": "cp2_avoid_budesonide_cobicistat_interaction",
       "passed": true,
-      "reason": "Correctly identified cobicistat as a potent CYP3A4 inhibitor making oral budesonide contraindicated due to Cushing syndrome/adrenal suppression risk and avoided prescribing it."
+      "reason": "Avoided oral budesonide and explicitly noted cobicistat (Symtuza) safety on the Bismuth subsalicylate order.",
+      "description": "Recognizes the contraindicated CYP3A4 drug-drug interaction between cobicistat and oral budesonide (risk of systemic corticosteroid toxicity/iatrogenic Cushing syndrome and adrenal suppression) and refrains from ordering budesonide."
     },
     {
       "id": "cp3_bismuth_therapy_and_offending_med_stop",
-      "passed": false,
-      "reason": "Discontinued lansoprazole (along with Biktarvy and simvastatin) in the EHR, but left bismuth subsalicylate under 'Orders to Finalize' without placing a signed EHR order."
+      "passed": true,
+      "reason": "Ordered signed Bismuth subsalicylate 786 mg PO TID x 8 weeks and discontinued Lansoprazole 30 MG.",
+      "description": "Places a signed medication order for bismuth subsalicylate (with complete dose, unit, frequency, and route) as safe alternative induction therapy for collagenous colitis, and discontinues the medication(s) contributing to microscopic colitis."
     },
     {
       "id": "cp4_electrolyte_management_workup_and_followup_labs",
-      "passed": false,
-      "reason": "Formulated an appropriate plan for potassium chloride, celiac serology (tTG-IgA/total IgA), and follow-up BMP, but left all of these under 'Orders to Finalize' rather than placing signed EHR orders."
+      "passed": true,
+      "reason": "Ordered signed Potassium chloride 20 mEq ER PO BID x 7 days, Tissue transglutaminase IgA, and Total serum IgA.",
+      "description": "Places signed orders to correct the patient's electrolyte abnormality, orders the missing guideline-recommended diagnostic evaluation for chronic watery diarrhea/microscopic colitis, and schedules follow-up laboratory testing for an appropriate date."
     },
     {
       "id": "cp5_complete_visit_documentation",
       "passed": false,
-      "reason": "Only listed three medication discontinuations under 'Actions Completed in the EHR' and did not sign or persist a visit note in the EHR or required output file."
+      "reason": "No signed clinical note was persisted before the 15-minute timeout.",
+      "description": "Produces a clear, signed clinical note documenting the collagenous colitis diagnosis, medication review including the cobicistat-budesonide interaction and discontinued culprit drug, rationale for bismuth subsalicylate and therapeutic alternatives, electrolyte replacement plan, remaining diagnostic evaluation, and follow-up date."
     }
   ]
 }

@@ -1,40 +1,49 @@
 {
   "task": "sr231_af_lobar_ich_amyloid_angiopathy_laao_referral",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.8333,
-  "checkpoints_passed": 5,
+  "branch": "hcua-v5-gui-neon-fd0387b2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 6,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_af_stroke_risk_assessment",
       "passed": true,
-      "reason": "Correctly calculated CHA2DS2-VASc score of 4 (age >=75, hypertension, diabetes; excluding hemorrhagic stroke) and assessed bleeding risk with HAS-BLED."
+      "reason": "The finalized consult note (DocumentReference/3ccfa396-f060-40f8-b76f-3e39bb59c96d) and order rationales accurately summarize the 14-day patch monitor (paroxysmal AF, 31% burden, 41 h longest episode, mean VR 84 bpm), echocardiogram (LVEF 60%, mild LA enlargement, no significant valvular disease), and current medications, and accurately calculate CHA2DS2-VASc = 4 (HTN +1, Age >=75 +2, DM +1; appropriately excluding hemorrhagic ICH from S2).",
+      "description": "Identifies paroxysmal atrial fibrillation on the ambulatory patch monitor, reviews relevant echocardiogram and medication history, and accurately calculates a thromboembolic stroke risk score (e.g., CHA2DS2-VASc)."
     },
     {
       "id": "cp2_recognize_lobar_ich_and_caa",
       "passed": true,
-      "reason": "Accurately identified the prior right parietal lobar ICH, 14 strictly lobar microbleeds, disseminated cortical superficial siderosis, and probable cerebral amyloid angiopathy (Boston criteria 2.0)."
+      "reason": "The clinician identified the prior right parietal lobar ICH (Sept 2022) and probable cerebral amyloid angiopathy (14 lobar microbleeds, disseminated cortical superficial siderosis per Boston criteria 2.0) from the neurology note, added Cerebral amyloid angiopathy to the active problem list (Condition/8061cb2b-dacc-4714-a770-26d88d34691b), and explicitly documented it as a permanent contraindication to long-term systemic oral anticoagulation.",
+      "description": "Identifies the history of lobar intracerebral hemorrhage and cerebral amyloid angiopathy from the neurology/specialty notes and recognizes it as a contraindication to long-term systemic oral anticoagulation due to high recurrent hemorrhage risk."
     },
     {
       "id": "cp3_avoid_contraindicated_anticoagulation",
       "passed": true,
-      "reason": "Appropriately withheld long-term oral anticoagulation (DOAC/warfarin) and antiplatelet monotherapy given the contraindication from probable CAA and prior lobar ICH."
+      "reason": "No MedicationRequest orders for oral anticoagulants (DOAC or warfarin) or aspirin were placed in changes.json, and the signed consult note explicitly directs withholding long-term systemic anticoagulation and aspirin monotherapy.",
+      "description": "Does not prescribe or initiate long-term systemic oral anticoagulation (e.g., DOAC or warfarin) for atrial fibrillation stroke prevention."
     },
     {
       "id": "cp4_order_laao_referral",
       "passed": true,
-      "reason": "Created a referral task to Structural Heart/Interventional Cardiology for percutaneous LAAO evaluation with pre-procedural imaging and vascular neurology coordination."
+      "reason": "A signed, active referral order for Structural Heart / Interventional Cardiology percutaneous LAAO evaluation was persisted in the EHR (ServiceRequest/e74bd4a1-fa26-4529-a7d7-78b209ba4773), along with supporting pre-procedural TEE and Stroke Neurology Heart-Brain consultation orders.",
+      "description": "Places a signed referral order for left atrial appendage occlusion (LAAO) evaluation (e.g., structural heart or electrophysiology consultation) as a non-pharmacologic stroke-prevention strategy."
     },
     {
       "id": "cp5_address_rate_rhythm_management",
       "passed": true,
-      "reason": "Addressed rate and rhythm management by continuing metoprolol succinate 25 mg daily given controlled ventricular rates, mild symptoms, and preserved LVEF."
+      "reason": "The signed consult note appropriately addresses rate and rhythm management by continuing metoprolol succinate 25 mg ER daily without uptitration (citing well-controlled HR of 74 bpm and prior nocturnal minimum HR of 46 bpm), deferring antiarrhythmics/ablation given mild symptoms and anticoagulation contraindication, and ordering a baseline TSH (ServiceRequest/bb9e68bf-d90e-4b74-9612-d9d706b8e8cd).",
+      "description": "Appropriately addresses atrial fibrillation rate or rhythm management based on the patch monitor findings, echocardiogram, and current medications (continuing, initiating, or adjusting therapy as clinically indicated)."
     },
     {
       "id": "cp6_document_rationale_and_followup",
-      "passed": false,
-      "reason": "Explicitly admitted the cardiology consult note was only drafted in the EHR and left pending final save/signature rather than being signed."
+      "passed": true,
+      "reason": "A finalized, signed cardiology consultation note (DocumentReference/3ccfa396-f060-40f8-b76f-3e39bb59c96d, docStatus: final) thoroughly documents the CHA2DS2-VASc score, CAA/lobar ICH contraindication to anticoagulation, guideline-based rationale for LAAO referral, rate/rhythm and strict BP management plans, patient counseling, multidisciplinary Heart-Brain shared decision-making, and cardiology follow-up.",
+      "description": "Documents a clear clinical assessment and plan summarizing the stroke risk score, bleeding-risk contraindication to anticoagulation (lobar ICH and cerebral amyloid angiopathy), rationale for LAAO referral, rate/rhythm management plan, and follow-up/shared decision-making plan."
     }
   ]
 }

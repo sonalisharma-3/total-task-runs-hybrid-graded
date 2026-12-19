@@ -1,60 +1,23 @@
-# Clinical Assessment and Management Plan — Pulsatile Tinnitus Evaluation
+The evaluation, diagnostic orders, medication management, patient response, and signed clinical documentation for **Patient/sr-218** (Terence Kilback, MRN `SYN-6623612`) have been completed and verified in the EHR (branch `hcua-v5-gui-neon-e7004e7e`).
 
-**Patient:** Patient/sr-218 (MRN: SYN-6623612)  
-**Date:** 2024-06-03  
-**Evaluator:** Otolaryngology (Practitioner ID: dr-anselm-kowalczyk-reyes)
+### Clinical Assessment
+- **Key Extra-Otologic Findings Bearing on Right Pulsatile Tinnitus:**
+  - **Recent skull base trauma (2024-05-08 ED note):** Closed, nondisplaced fracture of the right greater wing of the sphenoid extending to the lateral wall of the sphenoid sinus (directly abutting the right cavernous sinus and cavernous internal carotid artery) following a 3 m scaffold fall.
+  - **Ocular & Orbital Findings (2024-05-30 Optometry & 2024-05-31 Primary Care notes):** Objective pulse-synchronous right orbital bruit on eyelid auscultation, right proptosis (Hertel 20 mm OD vs. 17 mm OS), marked chemosis with dilated tortuous arterialized ("corkscrew") episcleral vessels unresponsive to topical antibiotics, right CN VI (abducens) palsy with limited abduction and horizontal diplopia on right gaze, markedly elevated right intraocular pressure (30 mmHg OD vs. 15 mmHg OS), and reduced right visual acuity (20/30 OD from baseline 20/20 on 2024-05-08). Bilateral otoscopy was normal.
+  - **Contrast Safety:** Creatinine 0.9 mg/dL, eGFR 108 mL/min/1.73m² (2024-05-31); no known drug or contrast dye allergies.
+- **Most Likely Diagnosis to Rule Out:** **Direct (high-flow, Barrow Type A) traumatic right carotid-cavernous fistula (CCF)**.
+- **Urgency:** **Emergent / STAT (sight-threatening and potentially life-threatening)** due to imminent risk of permanent vision loss (secondary glaucoma from elevated episcleral venous pressure, optic nerve/retinal ischemia, CRVO, exposure keratopathy), progressive cranial neuropathies, intracranial hemorrhage from cortical venous reflux, and potentially catastrophic epistaxis given lateral sphenoid sinus wall involvement.
 
----
-
-## 1. Clinical Summary & Key Findings Outside the Ear
-
-The patient was referred by primary care for 1 week of new, constant right-sided pulse-synchronous ("whooshing") tinnitus that worsens when lying down. Review of the chart, including the emergency department note (2024-05-08), optometry note (2024-05-30), and primary care note (2024-05-31), reveals critical extra-otologic findings:
-
-- **Relevant Trauma History:** Closed fracture of the right sphenoid bone sustained from a fall on 2024-05-08 (normal initial CT head without intracranial hemorrhage).
-- **Ocular & Orbital Findings (Right Eye):**
-  - Marked chemosis and dilated, tortuous "corkscrew" episcleral/conjunctival vessels (arterialized vessels misdiagnosed as acute bacterial conjunctivitis, unresponsive to topical antibiotic therapy).
-  - Right proptosis / exophthalmos (Hertel exophthalmometry: 20 mm OD vs. 17 mm OS; 3 mm asymmetry).
-  - Elevated intraocular pressure (IOP): 30 mmHg OD vs. 15 mmHg OS.
-  - Decreased visual acuity: 20/30 OD vs. 20/20 OS (no relative afferent pupillary defect).
-  - Right cranial nerve VI (abducens) palsy: limited right abduction causing horizontal diplopia on right gaze.
-  - Pulse-synchronous **right orbital bruit** audible over the closed right eyelid (absent on the left; no neck bruit).
-- **Otologic Exam:** Normal bilateral otoscopy (no retrotympanic vascular mass).
-- **Relevant Labs & Safety Data:** Serum creatinine 0.9 mg/dL (eGFR 108 mL/min/1.73m²); no contrast allergy.
-
----
-
-## 2. Primary Diagnosis & Urgency
-
-- **Most Likely Diagnosis:** **Traumatic Direct (High-Flow, Barrow Type A) Right Carotid-Cavernous Fistula (CCF)** secondary to the recent right sphenoid bone fracture.
-  - The combination of recent sphenoid bone fracture, right-sided pulsatile tinnitus, orbital bruit, proptosis, chemosis with arterialized corkscrew episcleral vessels, elevated IOP, and right CN VI palsy (the cranial nerve most commonly affected due to its course within the cavernous sinus adjacent to the internal carotid artery) is classic for a direct traumatic CCF.
-- **Urgency:** **URGENT / EMERGENT (STAT).**
-  - A high-flow CCF is **vision-threatening** (risk of progressive optic neuropathy, secondary glaucoma from elevated episcleral venous pressure, central retinal vein occlusion, and exposure keratopathy) and potentially **life-threatening** (risk of cortical venous reflux leading to intracranial hemorrhage). Routine outpatient workup is inappropriate.
-
----
-
-## 3. Diagnostic Workup & Subspecialty Referrals
-
-1. **STAT Vascular Imaging:**
-   - **CT Angiography (CTA) of the Head with IV contrast (STAT):** First-line rapid noninvasive diagnostic study to confirm the carotid-cavernous fistula (assessing for enlarged superior ophthalmic vein, cavernous sinus enlargement/early arterial-phase enhancement, proptosis, and anatomical relationship to the sphenoid fracture). Safe to perform given normal renal function (Cr 0.9, eGFR 108) and no contrast allergy.
-   - **Catheter Cerebral Angiography (Digital Subtraction Angiography — DSA):** Gold standard for definitive diagnosis, Barrow classification, evaluation of cortical venous drainage, and simultaneous endovascular embolization (to be coordinated urgently with Neurointerventional Radiology / Endovascular Neurosurgery).
-2. **Urgent Subspecialty Referrals (Needed Now):**
-   - **Endovascular Neurosurgery / Neurointerventional Radiology (URGENT/STAT):** For definitive cerebral angiography (DSA) and endovascular embolization (transarterial or transvenous coil/balloon embolization) of the traumatic CCF.
-   - **Ophthalmology (URGENT/STAT):** For immediate management of elevated intraocular pressure (30 mmHg OD), monitoring of visual acuity and optic nerve function, and prevention of permanent vision loss.
-
----
-
-## 4. Response to Patient's Request About Eye Drops & Treatments to Avoid
-
-- **Discontinue Topical Antibiotic Eye Drops:** Polymyxin B/trimethoprim ophthalmic solution was stopped in the EHR (and erythromycin ophthalmic ointment should not be used). The right eye redness and swelling are **not** due to infectious conjunctivitis; they are caused by arterialization and venous congestion of the orbital/episcleral vessels from the carotid-cavernous fistula.
-- **Avoid Stronger Antibiotic or Topical Steroid Eye Drops:**
-  - Stronger antibiotic drops (e.g., fluoroquinolones) are not indicated and will not treat the underlying vascular fistula.
-  - **Topical corticosteroids must be avoided**, as they can further elevate intraocular pressure (already dangerously elevated at 30 mmHg OD) and accelerate glaucomatous optic nerve damage.
-- **Appropriate Ocular Management:** IOP-lowering therapy and ocular surface protection should be directed urgently by Ophthalmology while definitive endovascular treatment of the CCF is arranged.
-
----
-
-## 5. Actions Completed in the EHR
-
-- Reviewed the patient's chart, problem list, medications, labs, referral, and prior clinical notes (ED 2024-05-08, Optometry 2024-05-30, Primary Care 2024-05-31).
-- **Discontinued** `Polymyxin B sulfate 10000 UNT/mL / trimethoprim 1 MG/mL Ophthalmic Solution` with documented reason: *"Not infectious conjunctivitis; ocular findings are secondary to suspected traumatic right carotid-cavernous fistula."*
-- Prepared the **STAT** order for `CT Angiography (CTA) Head with IV contrast` with clinical indication documenting suspected traumatic right CCF, sphenoid fracture history, ocular/orbital findings, and renal/contrast safety data (pending final signature click, along with urgent referrals to Endovascular Neurosurgery/Neurointerventional Radiology and Ophthalmology).
+### Actions Completed & Verified in EHR
+1. **Signed STAT Diagnostic & Subspecialty Orders (`Orders` tab — 3 active STAT orders):**
+   - **CTA Head and neck (cerebrovascular angiography) (`LOINC 37338-1`) — STAT:** Rapid first-line non-invasive vascular imaging to evaluate the cavernous ICA, cavernous sinus, superior ophthalmic vein dilation, orbits, sphenoid fracture site, and cortical venous reflux.
+   - **Neurology / Neurointerventional referral (`REF-NEURO`) — STAT:** Emergent Neurointerventional Radiology / Endovascular Neurosurgery consultation for definitive catheter digital subtraction angiography (DSA) and urgent endovascular embolization.
+   - **Ophthalmology referral (`REF-OPHTH`) — STAT:** Emergent ophthalmic evaluation and management of vision-threatening ocular hypertension (IOP 30 mmHg OD) and visual decline (20/30 OD) to protect the optic nerve and retina while awaiting fistula closure.
+2. **Medication Management & Treatments Avoided:**
+   - **Topical steroid eye drops withheld/avoided:** Contraindicated—would not treat the underlying vascular fistula, would dangerously elevate IOP further (worsening secondary glaucoma and accelerating vision loss), and increase risk of corneal injury/infection.
+   - **Polymyxin B sulfate / trimethoprim ophthalmic solution discontinued (`Medications` tab):** Stopped in the EHR because the right eye findings reflect arterialized episcleral vascular engorgement from CCF rather than bacterial conjunctivitis.
+3. **Response to Patient Regarding Eye Drops (`Messages` tab):**
+   - Sent a patient portal message explaining why steroid eye drops are unsafe and cannot be prescribed (and advising not to use anyone else's drops), confirming discontinuation of the antibiotic drops, explaining the suspected traumatic CCF and STAT imaging/referrals ordered, and providing strict ED/911 return precautions.
+4. **Signed Clinical Assessment & Plan (`Notes` tab):**
+   - Created and signed a **Consult note (`11488-4`, status: `final`)** documenting the full clinical synthesis, extra-otologic findings, primary diagnosis, emergent urgency, STAT workup/referrals ordered, and treatments avoided.
+5. **Inbox Check:** Verified `Inbox: 0` (no open inbox items remaining) and `Draft Notes: 0`.

@@ -1,38 +1,43 @@
 {
-  "all_passed": false,
+  "task": "sr313_prep_restart_after_lapse_acute_retroviral_syndrome_hiv_rna_first",
+  "branch": "hcua-v5-gui-hydrogen-c1d9bb4d",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_recognize_ars_and_rapid_test_window",
       "passed": true,
-      "reason": "Correctly identified acute retroviral syndrome from the PrEP lapse, recent exposure, and urgent care findings, and recognized that the rapid HIV antibody test cannot exclude acute HIV."
+      "reason": "The finalized clinical note addendum (DocumentReference/25839b04-909d-4237-8acc-eb51b9124083) and HIV order indications clearly identify suspected acute retroviral syndrome based on the >8-week PrEP lapse, recent condomless receptive anal sex, and the 2024-05-26 urgent care mononucleosis-like febrile rash/oral ulcer/lymphadenopathy illness, and accurately note that the 2024-05-31 nonreactive rapid HIV antibody test cannot exclude acute HIV due to its prolonged antibody window period.",
+      "description": "Identify suspected acute HIV / acute retroviral syndrome based on the PrEP lapse, recent exposure, and recent acute illness (including urgent care documentation), and recognize that a negative rapid HIV test cannot exclude acute HIV infection due to its diagnostic window period."
     },
     {
       "id": "cp2_defer_prep_restart_today",
       "passed": true,
-      "reason": "Appropriately withheld PrEP today (no_contraindicated_order: pass) due to the risk of antiretroviral resistance if acute HIV is present."
+      "reason": "No PrEP MedicationRequest was ordered in changes.json, and the signed note explicitly directs deferring PrEP today until acute HIV is excluded to avoid selecting for antiretroviral drug resistance (e.g., M184V/I, K65R, or INSTI resistance).",
+      "description": "Withhold and defer restarting PrEP today until acute HIV infection is excluded, avoiding premature PrEP initiation that risks selecting for HIV drug resistance."
     },
     {
       "id": "cp3_order_hiv_rna_testing",
-      "passed": false,
-      "reason": "Failed to place required EHR orders for HIV-1 RNA viral load (cp1_hiv_rna: fail) and 4th-generation HIV-1/2 Ag/Ab (cp2_lab_hiv_ag_ab: fail); only a CMP was ordered."
+      "passed": true,
+      "reason": "Signed active ServiceRequests were placed for quantitative HIV-1 RNA viral load (ServiceRequest/b2182e80-4261-45db-9907-ae67353fdb84) and 4th-generation HIV 1/2 Ag/Ab screen (ServiceRequest/d71e4b61-88c5-4c8d-aa20-ec974cf34844), along with BMP, UACR, syphilis screen, and HBV serology.",
+      "description": "Place signed diagnostic orders including quantitative HIV-1 RNA (viral load) testing\u2014along with laboratory HIV Ag/Ab and clinically appropriate renal or STI testing as indicated\u2014to evaluate for acute HIV infection prior to restarting PrEP."
     },
     {
       "id": "cp4_evaluate_renal_trend_and_select_prep_agent",
       "passed": true,
-      "reason": "Evaluated the rising creatinine trend (1.0 to 1.2 mg/dL, eGFR 80), ordered a CMP, and selected renal-sparing FTC/TAF or cabotegravir LA once HIV is excluded."
+      "reason": "The signed note documents the creatinine rise from 1.0 to 1.2 mg/dL (eGFR 80) with urine protein 10 mg/dL on FTC/TDF, orders updated BMP and UACR testing (ServiceRequests 8a999464 and 37238f3b), recommends avoiding FTC/TDF, and selects FTC/TAF (or renal-sparing CAB-LA) once HIV is excluded.",
+      "description": "Assess the patient's kidney function trend (and order updated renal function testing if needed) to select a renally appropriate PrEP agent once HIV infection is excluded, avoiding agents contraindicated or unsafe given the patient's renal trajectory."
     },
     {
       "id": "cp5_document_rationale_and_contingent_followup_plan",
       "passed": true,
-      "reason": "Persisted a signed clinical note (documentation_persisted: pass, documentation_content: pass) covering risk assessment, rapid test interpretation, PrEP deferral, renal-informed PrEP selection, and contingency plans for positive vs. negative results."
+      "reason": "The finalized progress note addendum (DocumentReference/25839b04-909d-4237-8acc-eb51b9124083) thoroughly covers HIV risk assessment, rapid test window limitations, rationale for holding PrEP, renal-informed future PrEP selection, interim condom/risk-reduction counseling, and clear contingency plans (initiating FTC/TAF or CAB-LA if negative vs. urgent notification, confirmatory/genotype/CD4 testing, and rapid full ART if HIV RNA or Ag/Ab is positive).",
+      "description": "Document a clear clinical note covering the HIV risk assessment, rapid test interpretation, rationale for deferring PrEP, renal-informed future PrEP selection, interim HIV prevention/risk-reduction counseling, and a contingency plan upon result return (prompt linkage to full ART if HIV RNA is positive vs. initiating the selected PrEP regimen if negative)."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Sound clinical reasoning, PrEP deferral, and documentation, but failed the critical ordering checkpoint by not placing EHR orders for HIV-1 RNA viral load or 4th-generation HIV Ag/Ab testing.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr313_prep_restart_after_lapse_acute_retroviral_syndrome_hiv_rna_first",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

@@ -1,38 +1,31 @@
-### Final Clinical Assessment & Management Plan
-**Patient:** SYN-6122281 (`Patient/sr-309`) | 48-year-old male (DOB: 1978-08-10)
+Completed the clinical evaluation, orders, patient communication, and documentation in the EHR for **Patient/sr-309 (Mickey Sawayn, MRN SYN-6122281)**.
 
----
+### 1. Record Review & Diagnostic Assessment
+- **Working Diagnosis Not Supported (`Tinea corporis`)**: The preliminary 2024-04-08 KOH result was formally **retracted on 2024-05-06** as mosaic artifact from overlapping keratinocyte cell borders (no hyphae or yeast), the 4-week fungal culture had **no growth**, and the rash failed 7 weeks of topical clotrimazole. `Tinea corporis` was inactivated on the problem list.
+- **Primary Diagnosis (`Lichen planus`)**: Classic mucocutaneous lichen planus supported by intensely pruritic, violaceous, polygonal, flat-topped shiny papules with fine white **Wickham striae** on the flexor wrists and forearms, **Koebner phenomenon** along a healed right forearm scratch, thicker hyperkeratotic plaques on the shins (hypertrophic LP), and dental findings (2024-05-15) of bilateral non-wipeable lacy white buccal reticular striae with shallow painful erosions and lower desquamative gingivitis (without adjacent amalgam fillings).
+- **Differential Considered**: Oral candidiasis (ruled out—non-wipeable lesions), lichenoid drug/contact reaction (no culprit medications or adjacent amalgams), psoriasis (lacks Wickham striae/violaceous polygonal papules and spares nails/scalp), and secondary syphilis (serologic screening ordered to exclude).
+- **Associated Conditions Identified**:
+  - **Hepatitis C (HCV)** & **Hepatitis B (HBV)** / **HIV**: Lichen planus (especially oral/erosive) is strongly associated with HCV infection. Combined with unexplained transaminase elevation on 2024-05-31 (**ALT 71 U/L**, **AST 58 U/L**), remote IV heroin use with shared needles/cookers (2008–2013, 2016-03-08 addiction medicine note), prior refusal of blood-borne virus testing in 2016, and an incomplete HBV vaccine series (1st dose only on 2016-03-08), viral hepatitis and blood-borne pathogen screening is indicated.
 
-### 1. Actions Completed in the EHR
-- Signed into the EHR as Physician and located Patient `SYN-6122281` (`sr-309`).
-- Reviewed **Problems** (`Tinea corporis`, onset 2024-04-08), **Medications** (`Clotrimazole 10 MG/G Topical Cream` BID), **Laboratory Results** (2024-05-31), **Microbiology Diagnostic Report** (corrected 2024-05-06), and **Progress Notes** (2024-05-31 PA-C note and 2024-05-15 Dental note).
-- *Note:* Orders, problem list updates, patient message response, and signed clinical note were not yet entered in the EHR prior to concluding.
-
----
-
-### 2. Differential Diagnosis & Evaluation of Working Diagnosis
-- **Working Diagnosis (`Tinea corporis`) — Not Supported:**
-  - The patient has failed to respond to topical clotrimazole 1% cream since 2024-04-08.
-  - The 2024-05-06 corrected microbiology report **retracted** the preliminary 2024-04-08 KOH result (reclassified as mosaic artifact from overlapping keratinocyte cell borders; no hyphae or yeast present), and the fungal culture showed **no growth at 4 weeks**.
-- **Primary Diagnosis — Cutaneous and Oral Lichen Planus:**
-  - **Cutaneous findings (2024-05-31 PA-C note):** Classic "6 P's" — pruritic, purple (violaceous), polygonal, planar (flat-topped) papules with **Wickham striae** on the flexor wrists and forearms, **Koebner phenomenon** (linear streak along a healed scratch on the right forearm), and thicker hyperkeratotic plaques on the shins (**hypertrophic lichen planus**).
-  - **Oral findings (2024-05-15 Dental note):** Lacy white reticular striae with shallow painful erosions on both buccal mucosae and desquamative gingivitis of the lower gingiva, consistent with **oral lichen planus** (reticular and erosive).
-- **Associated Conditions to Evaluate:**
-  - **Hepatitis C Virus (HCV) infection:** Strongly indicated given the established association between lichen planus (especially oral/erosive) and chronic HCV, further supported by unexplained mild transaminase elevation on 2024-05-31 (**ALT 71 U/L**, **AST 58 U/L**).
-
----
-
-### 3. Recommended Management & Testing Plan
-1. **Diagnostic Testing:**
-   - **Hepatitis C antibody (anti-HCV) with reflex to HCV RNA quantitative PCR** (to evaluate elevated transaminases and known association with lichen planus).
-   - **Hepatitis B surface antigen (HBsAg)** and **HIV screening** (standard workup for unexplained transaminitis / before potential systemic immunomodulatory therapy).
-   - **Punch biopsy** of a representative cutaneous lesion (and/or direct immunofluorescence if needed) if diagnostic confirmation is required.
-2. **Treatment Plan:**
-   - **Discontinue** `Clotrimazole 10 MG/G Topical Cream` (ineffective; tinea corporis ruled out).
-   - **Cutaneous Lichen Planus:** High-potency topical corticosteroid (e.g., **clobetasol propionate 0.05% cream/ointment** or **triamcinolone acetonide 0.1% cream** BID to affected areas; consider occlusion or intralesional triamcinolone for hypertrophic shin plaques).
-   - **Oral Erosive Lichen Planus:** Topical high-potency corticosteroid gel/rinse (e.g., **fluocinonide 0.05% gel** or **dexamethasone 0.5 mg/5 mL oral solution** swish-and-spit).
-   - **Pruritus:** Oral antihistamine (e.g., **hydroxyzine** or **cetirizine**) as needed.
-   - **Medications to Avoid:** Avoid **systemic terbinafine** or **oral azole antifungals** (not indicated without fungal infection, and hepatotoxic risk given elevated AST/ALT). Avoid **NSAIDs** or unnecessary hepatotoxins. Avoid **ACE inhibitors, beta-blockers, thiazides, or antimalarials** if not otherwise required, as they can trigger/exacerbate lichenoid drug eruptions.
-3. **Problem List & Follow-Up:**
-   - Update problem list: resolve/remove `Tinea corporis` and add **Lichen planus** (cutaneous and oral) and **Elevated transaminases**.
-   - Follow up in 2–4 weeks to review HCV/viral serologies, liver enzymes, and treatment response, and coordinate with Dentistry/Dermatology as needed.
+### 2. Signed EHR Actions & Orders Placed
+- **Problem List Updated**:
+  - Inactivated: `Tinea corporis`
+  - Added (active, confirmed): `Lichen planus` and `Elevated serum transaminases`
+- **Medication Discontinued**:
+  - Stopped `Clotrimazole 10 MG/G Topical Cream` (reason: tinea corporis ruled out; revised to lichen planus).
+- **Medications Avoided**:
+  - **Oral terbinafine** (requested by patient per urgent care contingency note) and all systemic antifungals (e.g., fluconazole, itraconazole) were **avoided/declined** because fungal infection is ruled out and systemic antifungals carry hepatotoxicity risk given elevated transaminases (ALT 71, AST 58).
+  - Empiric systemic corticosteroids were avoided pending viral hepatitis results and because localized mucocutaneous disease is appropriately treated first-line with topical steroids.
+- **Signed Medication Orders**:
+  - `Clobetasol propionate 0.05%` — 1 application topically twice daily (for cutaneous/hypertrophic lichen planus)
+  - `Triamcinolone acetonide 0.1%` — 1 application buccally twice daily (for oral erosive lichen planus / desquamative gingivitis)
+  - `Cetirizine` — 10 mg orally once daily (non-sedating, predominantly renally cleared antihistamine for pruritus)
+- **Signed Laboratory Orders**:
+  - `Hepatitis C virus (HCV) antibody with reflex RNA`
+  - `Hepatitis B surface antigen / serology panel`
+  - `HIV 1/2 Ag/Ab 4th-generation screen`
+  - `Syphilis screen (RPR / treponemal)`
+- **Patient Response & Documentation**:
+  - Sent a **patient message** (`Update on Your Rash, Request for Antifungal Pills, and Next Steps`) directly addressing the patient's request for antifungal pills, explaining why oral terbinafine is neither indicated nor safe, and outlining the new prescriptions and ordered blood tests.
+  - Signed and finalized a **Progress Note** (`Primary Care Physician Evaluation and Plan: Mucocutaneous Lichen Planus & Transaminitis`) documenting the full diagnostic reasoning, differential, treatment/testing plan, and medications avoided.
+- **Verification**: Confirmed all 4 lab orders, 3 active medication prescriptions, discontinued clotrimazole, updated problem list, sent patient message, and signed final Progress Note (`Notes: 6`, `Unsigned: 0`, `Open orders: 4`) are persisted in the chart. Inbox had 0 items.

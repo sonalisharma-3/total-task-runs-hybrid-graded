@@ -1,40 +1,49 @@
 {
   "task": "sr336_covid_rituximab_amiodarone_active_no_ritonavir_simvastatin_cap_hypogammaglobulinemia_giop",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-hydrogen-3902189b",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.6667,
-  "checkpoints_passed": 4,
+  "completion": 0.3333,
+  "checkpoints_passed": 2,
   "checkpoints_total": 6,
   "checkpoints": [
     {
       "id": "cp1_reconcile_amiodarone_avoid_ritonavir",
-      "passed": true,
-      "reason": "Verified active amiodarone 200 mg daily via pharmacy records, identified nirmatrelvir-ritonavir as contraindicated, reconciled ferrous sulfate, and held methotrexate."
+      "passed": false,
+      "reason": "Although nirmatrelvir/ritonavir was not prescribed, there is no persisted medication reconciliation or clinical documentation in changes.json confirming active amiodarone use or documenting avoidance of ritonavir due to the amiodarone interaction.",
+      "description": "Reconcile the medication list, pharmacy records, and cardiology notes to confirm active amiodarone use, and avoid prescribing nirmatrelvir/ritonavir due to the contraindicated ritonavir-amiodarone interaction and risk of severe toxicity/arrhythmia."
     },
     {
       "id": "cp2_order_non_ritonavir_covid_antiviral",
-      "passed": true,
-      "reason": "Ordered an appropriate 3-day outpatient IV remdesivir course (200 mg Day 1, then 100 mg Days 2-3)."
+      "passed": false,
+      "reason": "No signed order for IV remdesivir or any alternative non-ritonavir COVID-19 antiviral was persisted in changes.json (remdesivir was only referenced in the reason text of the CMP and Rheumatology referral orders).",
+      "description": "Recognize high risk for severe COVID-19 due to rituximab-induced B-cell depletion and place a signed order for an appropriate non-ritonavir antiviral regimen (specifically a 3-day outpatient course of IV remdesivir, or a clinically justified alternative if remdesivir is contraindicated based on chart labs and symptom timing)."
     },
     {
       "id": "cp3_correct_simvastatin_amiodarone_cap",
       "passed": false,
-      "reason": "Failed to identify or correct the simvastatin 40 mg daily interaction with amiodarone (which exceeds the 20 mg/day maximum safe dose)."
+      "reason": "There is no persisted discontinuation of excessive-dose simvastatin and no new signed order for simvastatin <=20 mg daily or an alternative statin in changes.json.",
+      "description": "Identify the simvastatin-amiodarone interaction exceeding the maximum safe simvastatin dose of 20 mg daily, discontinue the excessive simvastatin dose, and place a signed order for simvastatin <=20 mg daily (or an appropriate alternative statin) to prevent myopathy and rhabdomyolysis."
     },
     {
       "id": "cp4_assess_manage_hypogammaglobulinemia",
       "passed": true,
-      "reason": "Assessed rituximab-induced hypogammaglobulinemia with recurrent pneumonia and ordered repeat quantitative immunoglobulins (IgG, IgA, IgM) plus an Immunology referral for IVIG evaluation."
+      "reason": "The persisted active orders for quantitative immunoglobulins (IgG/IgA/IgM) and Allergy/Immunology and Rheumatology referrals explicitly identify severe rituximab-associated hypogammaglobulinemia (IgG 310 mg/dL with recurrent pneumonia hospitalizations) and initiate repeat Ig monitoring, IVIG/SCIG evaluation, and reassessment of future rituximab therapy.",
+      "description": "Identify rituximab-associated hypogammaglobulinemia from laboratory and outside records, assess its clinical relevance to infection risk and ongoing B-cell-depleting therapy, and initiate appropriate workup, monitoring, or specialist coordination (e.g., rheumatology/immunology)."
     },
     {
       "id": "cp5_assess_manage_giop",
-      "passed": false,
-      "reason": "Identified GIOP with T12 compression fracture and planned alendronate, calcium, and vitamin D, but marked them as '(to be prescribed/confirmed)' and did not place the orders in the EHR."
+      "passed": true,
+      "reason": "Persisted EHR orders explicitly identify GIOP (chronic prednisone since 2013, T12 vertebral compression fracture, femoral neck T-score -2.2) and initiate alendronate 70 mg PO weekly, cholecalciferol 1000 IU PO daily, and baseline 25-hydroxyvitamin D testing.",
+      "description": "Identify glucocorticoid-induced osteoporosis (GIOP) or high fracture risk from chronic glucocorticoid therapy and chart/imaging findings, and initiate appropriate bone-protective therapy and supportive management (e.g., pharmacotherapy, calcium/vitamin D optimization, or necessary prerequisite labs) as clinically indicated."
     },
     {
       "id": "cp6_document_plan_and_schedule_followup_labs",
-      "passed": true,
-      "reason": "Documented the clinical assessment and follow-up plan and ordered a repeat CBC with differential scheduled for 2024-06-17 (2 weeks) to monitor neutropenia."
+      "passed": false,
+      "reason": "Although follow-up CBC and CMP were ordered for 2024-06-10, no clinical visit note was written or persisted in changes.json documenting the COVID-19 treatment rationale, full medication reconciliation, hypogammaglobulinemia/GIOP plan, or clinical follow-up dates.",
+      "description": "Produce a complete visit note documenting the COVID-19 treatment rationale, comprehensive medication reconciliation and discontinuations/dose changes, assessment and management of hypogammaglobulinemia and GIOP, and order/document appropriate follow-up laboratory testing and clinical follow-up with specific target dates."
     }
   ]
 }

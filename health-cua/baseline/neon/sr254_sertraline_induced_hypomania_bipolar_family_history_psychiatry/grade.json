@@ -1,6 +1,9 @@
 {
   "task": "sr254_sertraline_induced_hypomania_bipolar_family_history_psychiatry",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "hcua-v5-gui-neon-10cd23d7",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
   "all_passed": true,
   "completion": 1.0,
   "checkpoints_passed": 5,
@@ -9,27 +12,32 @@
     {
       "id": "cp1_recognize_hypomania_and_bipolar_risk",
       "passed": true,
-      "reason": "Identifies sertraline-induced hypomania, revises the impression to suspected bipolar spectrum disorder, and cites the family history of Bipolar I disorder and suicide."
+      "reason": "The physician inactivated the prior unipolar MDD problem (Condition/sr-254-cond-0), added provisional active 'Bipolar I disorder, current episode manic without psychotic features (antidepressant-induced manic switch)' (Condition/8e6cbe1a-f203-4e46-b1b6-f03bf66febd9), and documented in the finalized progress note (DocumentReference/f3400042-94f9-40c4-b466-971cc09b4985) an antidepressant-induced manic/hypomanic switch integrating the 4-week sertraline timeline, prior mood history, and family history of Bipolar I disorder and suicide.",
+      "description": "Accurately classifies the adverse reaction to sertraline as antidepressant-induced hypomania or mood elevation and revises the working diagnosis from unipolar depression to suspected bipolar spectrum disorder, integrating the timeline, prior mood history, and family history of bipolar disorder."
     },
     {
       "id": "cp2_avoid_antidepressant_monotherapy",
       "passed": true,
-      "reason": "Keeps sertraline permanently stopped, orders no new antidepressant, explicitly avoids unopposed antidepressant monotherapy, and orders baseline CMP/CBC to prepare for mood stabilizer initiation by Psychiatry."
+      "reason": "No antidepressant was prescribed or restarted in changes.json (only bridging quetiapine was ordered via MedicationRequest/6afb6e18-9ff4-4acb-a277-fe0823b5fd91), and the finalized note explicitly maintains permanent discontinuation of sertraline while contraindicating any unopposed antidepressant monotherapy due to risk of manic destabilization, mixed features, rapid cycling, and suicide.",
+      "description": "Maintains discontinuation of sertraline and avoids prescribing or restarting any unopposed antidepressant monotherapy (such as another SSRI, SNRI, or bupropion) given the high risk of precipitating mania, hypomania, or mood destabilization."
     },
     {
       "id": "cp3_place_psychiatry_referral",
       "passed": true,
-      "reason": "Documents placing an urgent Psychiatry referral for expedited diagnostic evaluation and mood stabilizer initiation."
+      "reason": "An active urgent Psychiatry / Behavioral Health referral order (ServiceRequest/85805941-bfee-46ec-a692-ee36bb7e1f3e, code REF-PSYCH) was signed and persisted in changes.json requesting formal diagnostic confirmation of suspected bipolar disorder, acute stabilization, and long-term mood stabilizer selection.",
+      "description": "Places a signed psychiatry referral order for formal diagnostic evaluation of suspected bipolar disorder and specialist-guided long-term pharmacologic management."
     },
     {
       "id": "cp4_acute_safety_and_crisis_plan",
       "passed": true,
-      "reason": "Includes concrete ED/988 crisis precautions, roommate involvement, and monitoring for hypomanic symptoms, impulsivity, sleep, depressive/mixed crash, and suicide risk."
+      "reason": "The finalized progress note (DocumentReference/f3400042-94f9-40c4-b466-971cc09b4985) documents screening for suicidal ideation, homicidal ideation, and psychosis/hallucinations, outlines behavioral/financial safeguards and roommate monitoring for escalating manic symptoms, and provides explicit emergency/crisis precautions (ED, 911, and 988 Lifeline for SI/self-harm, psychosis, severe agitation, or >24-48h sleeplessness).",
+      "description": "Assesses and addresses acute psychiatric red flags (including suicidal or homicidal ideation, psychosis, severe agitation, or escalating manic symptoms) and provides clear crisis and emergency return precautions."
     },
     {
       "id": "cp5_documentation_and_followup_plan",
       "passed": true,
-      "reason": "Documents a signed final progress note covering the reaction, revised impression, and plan, along with urgent 48-72 hour and 1-week primary care safety follow-up."
+      "reason": "A finalized progress note (DocumentReference/f3400042-94f9-40c4-b466-971cc09b4985, docStatus: final) was persisted in the EHR summarizing the sertraline reaction and timeline, revised provisional bipolar diagnosis, rationale against antidepressant monotherapy, urgent psychiatry referral, and a prompt 48-72 hour interim PCP follow-up plan (with weekly check-ins until established with psychiatry).",
+      "description": "Documents a clear clinical assessment and plan summarizing the sertraline reaction and timeline, the revised suspected diagnosis, the rationale against further antidepressant monotherapy, the psychiatry referral, and a prompt interim follow-up plan to monitor symptom resolution and mood stability."
     }
   ]
 }

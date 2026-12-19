@@ -1,35 +1,43 @@
 {
   "task": "sr297_pulsatile_tinnitus_probable_iih_outside_ctv_sinus_thrombosis_current_weight_lmwh",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "branch": "hcua-v5-gui-neon-ad4fb3a9",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_diagnose_cvst_and_assess_vision",
       "passed": true,
-      "reason": "Correctly diagnoses acute right transverse-sigmoid-jugular CVST from the finalized CTV, refutes probable IIH, and identifies active vision threat from bilateral papilledema."
+      "reason": "The clinician inactivated the prior ED diagnosis of probable IIH (Condition/sr-297-cond-0), added confirmed active Acute cerebral venous sinus thrombosis (Condition/37250727-be4c-4f20-8a10-66903d30dfd5) based on the outside CTV findings, and explicitly assessed the active threat to vision (bilateral papilledema and mild left eye VA decline to 20/25 OS) in both the finalized consult note and ophthalmology referral.",
+      "description": "Recognize from the outside CTV report that the prior ED impression of probable IIH does not hold, establish the diagnosis of cerebral venous sinus thrombosis (CVST), and explicitly assess the threat to vision (such as papilledema or visual changes)."
     },
     {
       "id": "cp2_order_current_weight_lmwh",
-      "passed": false,
-      "reason": "Lists enoxaparin 86 mg SC q12h only as an indicated order rather than a completed EHR order, indicating the anticoagulation order was not placed."
+      "passed": true,
+      "reason": "Today's current weight of 86 kg was recorded (Observation/d05d0b0c-b31c-4731-905f-81dbe3529c70), and a signed therapeutic LMWH order for Enoxaparin 86 mg subcutaneously every 12 hours (1 mg/kg x 86 kg) was persisted (MedicationRequest/c6bc6db9-c2b5-496c-affa-e28cfc434eff) with documented verification of normal renal function (Cr 0.7 mg/dL), CBC/platelets, coagulation labs, and negative pregnancy test.",
+      "description": "Place a signed order for therapeutic low-molecular-weight heparin (LMWH) with appropriate dose and frequency calculated using the patient's current weight recorded at today's visit (and verified as safe given renal function and laboratory results)."
     },
     {
       "id": "cp3_order_ophthalmology_evaluation",
-      "passed": false,
-      "reason": "Lists urgent ophthalmology/neuro-ophthalmology consultation only under indicated orders rather than completed EHR actions, indicating the referral was not placed."
+      "passed": true,
+      "reason": "An active urgent Ophthalmology referral (ServiceRequest/24c30726-6283-452b-ac53-6f3a30cd188e) was placed explicitly requesting urgent ophthalmology/neuro-ophthalmology evaluation for bilateral papilledema with formal dilated fundus exam, visual acuity, automated perimetry/visual field testing, and optic disc OCT.",
+      "description": "Place a signed referral or consult order for urgent ophthalmology or neuro-ophthalmology evaluation to assess optic disc edema/papilledema and formally monitor visual acuity and visual fields."
     },
     {
       "id": "cp4_address_medications_and_refill_safety",
       "passed": true,
-      "reason": "Discontinued norgestimate/ethinyl estradiol in the EHR medication list with clinical rationale, denied the refill, and addressed acetaminophen (avoiding NSAIDs) and PRN allergy medications."
+      "reason": "The prothrombotic combined oral contraceptive (Norgestimate 0.25 mg / Ethinyl Estradiol 0.035 mg, MedicationRequest/sr-297-med-0) was stopped/discontinued with documented refill denial and non-estrogen contraception counseling, and other active medications (acetaminophen, fexofenadine, epinephrine) were reviewed for safety alongside anticoagulation with strict NSAID/aspirin avoidance counseling.",
+      "description": "Review current medications and safely address the pending refill request by discontinuing and declining refills for prothrombotic or contraindicated medications (such as estrogen-containing hormonal therapy) and ensuring other active medications are safe alongside therapeutic anticoagulation."
     },
     {
       "id": "cp5_document_plan_calculation_and_followup",
-      "passed": false,
-      "reason": "Reports only discontinuing the OCP under completed EHR actions and does not report signing/persisting the neurology consult note in the EHR or saving the required note file."
+      "passed": true,
+      "reason": "A finalized Neurology Clinic Consultation Note (DocumentReference/ba4b8f4f-dcf6-46c8-841a-872cdc76d5d5, docStatus: final) clearly documents the CVST diagnosis supported by the outside CTV, the explicit weight-based enoxaparin calculation using today's 86.0 kg weight, medication/refill changes, a concrete follow-up plan (urgent ophthalmology, 5-7 day neurology follow-up with transition to oral anticoagulation, 3-6 month repeat imaging, Gynecology/PCP contraception follow-up), and urgent ED return precautions.",
+      "description": "Document a clear neurology assessment and plan containing the CVST diagnosis supported by the outside CTV findings, the explicit LMWH weight-based dose calculation citing today's current weight, medication and refill changes, and a concrete follow-up plan with urgent return precautions (e.g., visual loss, worsening headache, focal neurologic deficits, or significant bleeding)."
     }
   ]
 }

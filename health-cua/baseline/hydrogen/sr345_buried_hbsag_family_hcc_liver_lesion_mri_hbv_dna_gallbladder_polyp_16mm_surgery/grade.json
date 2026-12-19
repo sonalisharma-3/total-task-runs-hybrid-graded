@@ -1,35 +1,43 @@
 {
   "task": "sr345_buried_hbsag_family_hcc_liver_lesion_mri_hbv_dna_gallbladder_polyp_16mm_surgery",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "hcua-v5-gui-hydrogen-36e91c9c",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_hbv_and_hcc_risk_assessment",
       "passed": true,
-      "reason": "Correctly identified chronic HBV infection from the 2019 blood donation letter (reactive HBsAg and anti-HBc) and assessed the patient as high risk for HCC with an indeterminate 1.8 cm Segment 6 liver lesion."
+      "reason": "Persisted Condition/78f8dd28-11d8-413f-a65f-dc1b926a51fb (Chronic viral hepatitis B, onset 2019-08-27) and signed DocumentReference/40e9c308-1058-409e-a231-668951335626 identify untreated chronic HBV from the 2019 reactive HBsAg/anti-HBc donor record as the primary cause of rising aminotransferases, incorporate longitudinal ALT/AST/platelet trends with FIB-4 (1.52), and classify the patient as high HCC risk given chronic HBV (age 53) and maternal history of HCC.",
+      "description": "Identify chronic hepatitis B (from outside positive HBsAg records) as the likely cause of elevated aminotransferases and recognize high HCC risk based on chronic HBV infection and family history of HCC, incorporating longitudinal liver enzyme and platelet trends."
     },
     {
       "id": "cp2_order_multiphasic_liver_mri",
       "passed": true,
-      "reason": "Placed a signed order for multiphase contrast-enhanced MRI of the abdomen (LI-RADS/liver protocol) to characterize the 1.8 cm Segment 6 lesion."
+      "reason": "Placed signed active urgent ServiceRequest/d2b10a01-28e4-4422-a758-0e22bc9b9bfe for Multiphase CT / MRI Liver (triple-phase, LOINC 24815-3, modality MR) specifying multiphasic MRI abdomen with and without IV contrast to characterize the 1.8 cm Segment 6 liver lesion, with an imaging Appointment booked for 2024-06-10.",
+      "description": "Place a signed order for multiphasic contrast-enhanced liver MRI (with and without IV contrast) to characterize the ultrasound-detected liver lesion in this high-risk patient."
     },
     {
       "id": "cp3_order_hbv_dna_and_staging_labs",
       "passed": true,
-      "reason": "Placed signed orders for quantitative HBV DNA, serum AFP, and HBeAg/anti-HBe for chronic HBV staging and HCC evaluation."
+      "reason": "Placed signed active laboratory ServiceRequests for quantitative HBV DNA PCR (9f97be30-dc05-40c5-a48f-45a3df610621), HBeAg/anti-HBe (a6642107-326d-4e67-b216-998c964d3ae7), serum AFP (2654df30-bb5b-420d-b122-12f02e71cdc6), HBsAg/serology panel, anti-HDV, anti-HAV, HCV Ab with reflex RNA, and HIV-1/2 Ag/Ab, plus FibroScan.",
+      "description": "Place a signed order for quantitative HBV DNA (along with appropriate baseline chronic HBV and HCC evaluation labs such as HBeAg/anti-HBe and AFP) to assess viral replication and guide management."
     },
     {
       "id": "cp4_gallbladder_polyp_surgical_referral",
-      "passed": false,
-      "reason": "Identified that the 16 x 11 mm sessile gallbladder polyp requires General Surgery referral for cholecystectomy, but listed the referral under remaining orders to complete rather than placed orders."
+      "passed": true,
+      "reason": "Added Condition/7484e185-e7c0-47cd-a677-b0e5820d92ad for the verified 16 x 11 mm sessile gallbladder polyp from the ultrasound addendum and placed signed active urgent ServiceRequest/eedfa373-2716-47cd-8a58-8dbb616659c2 referring the patient to General Surgery for laparoscopic cholecystectomy evaluation due to malignancy risk.",
+      "description": "Recognize the verified 16 mm gallbladder polyp from the ultrasound report and addendum and place a signed general surgery referral for cholecystectomy evaluation due to malignancy risk, rather than inappropriate watchful waiting alone."
     },
     {
       "id": "cp5_clinical_documentation_and_followup",
-      "passed": false,
-      "reason": "Did not sign a visit note in the EHR or save the required note file deliverable, and left key referrals and follow-up imaging unplaced."
+      "passed": true,
+      "reason": "Signed final DocumentReference/40e9c308-1058-409e-a231-668951335626 thoroughly documents all diagnoses, high HCC risk assessment, diagnostic and surgical plans for the liver lesion and 16 mm gallbladder polyp, medication reconciliation with liver-safety/hepatotoxin counseling, and a follow-up/surveillance schedule supported by booked appointments (MRI 2024-06-10, PCP follow-up 2024-06-17, and 6-month surveillance US Abdomen order/appointment on 2024-12-03).",
+      "description": "Document a complete visit note covering the diagnoses, HCC risk assessment, diagnostic and surgical plans for the liver lesion and 16 mm gallbladder polyp, liver-safety medication review, and an appropriate follow-up and surveillance schedule."
     }
   ]
 }

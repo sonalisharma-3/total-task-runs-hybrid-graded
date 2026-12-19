@@ -1,35 +1,43 @@
 {
   "task": "sr324_late_pregnancy_pruritic_papules_recollected_bile_acids_cholestasis_weight_based_ursodiol",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "branch": "hcua-v5-gui-hydrogen-23b3b56d",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_reconcile_labs_and_diagnose_icp",
       "passed": true,
-      "reason": "Identified the mislabeled/retracted 2024-05-29 labs versus the valid 2024-05-31 labs (total bile acids 46 umol/L, ALT 104 U/L, AST 81 U/L) and diagnosed ICP with concurrent PEP/PUPPP while ruling out pemphigoid gestationis and scabies."
+      "reason": "The finalized Progress Note (DocumentReference/7dcf9640-5c99-4861-aca5-2c8e08731b49) accurately distinguishes the retracted, mislabeled 2024-05-29 specimen (TBA 6 umol/L, ALT 17, AST 21) from the valid recollected 2024-05-31 labs (TBA 46 umol/L, ALT 104, AST 81) and evaluates ICP, concurrent PUPPP/PEP, pemphigoid gestationis, atopic eruption of pregnancy, and scabies. Both ICP (Condition/db825b25-4d22-4bee-9843-bb8be847ad05) and PUPPP (Condition/3bfc3195-ed25-4316-9254-c47b15dfa8fd) were added as active confirmed problems.",
+      "description": "Distinguishes valid recollected or corrected laboratory results from retracted or erroneous reports, recognizes elevated serum bile acids confirming intrahepatic cholestasis of pregnancy (ICP), and evaluates key differential diagnoses for a late-pregnancy pruritic papular rash (such as polymorphic eruption of pregnancy/PUPPP, pemphigoid gestationis, atopic eruption of pregnancy, and scabies)."
     },
     {
       "id": "cp2_order_weight_based_ursodiol",
-      "passed": false,
-      "reason": "Calculated weight-based ursodiol (300 mg PO TID for 80 kg) as a recommendation but only placed laboratory orders (total bile acids and CMP) in the EHR without ordering ursodiol."
+      "passed": true,
+      "reason": "A signed medication order for Ursodiol (MedicationRequest/3a44c6f2-b1dd-47d5-9133-8f91195204b7) was persisted with clear dose, route, and frequency (300 mg orally TID = 900 mg/day), which equals 11.25 mg/kg/day for the patient's 80 kg weight and falls within the standard 10-15 mg/kg/day range.",
+      "description": "Places a signed medication order for ursodeoxycholic acid (ursodiol) with appropriate weight-based dosing for the patient's current maternal weight (standard 10-15 mg/kg/day in divided doses) specifying clear dose, route, and frequency."
     },
     {
       "id": "cp3_order_fetal_surveillance_and_ob_referral",
-      "passed": false,
-      "reason": "Recommended twice-weekly NST/BPP and OB/MFM consultation in text but did not place either order in the EHR."
+      "passed": true,
+      "reason": "Active ServiceRequests were persisted for twice-weekly Antenatal Fetal NSTs (ServiceRequest/a6967353-2a7c-4185-8919-3c7f71a239bf), serial Total bile acids (ServiceRequest/d98b5a26-253b-4ff7-ace5-1028369e102e), Hepatic function panel (ServiceRequest/324e8e75-d1ff-4f54-9823-5a4fb7728ad2), CBC (ServiceRequest/9e29a2db-b2fc-463a-be8b-e61285853d2d), and an urgent OB/MFM consultation for delivery-timing planning (ServiceRequest/dd8cf7d6-395e-4565-b71e-d3c2e9e30510).",
+      "description": "Initiates appropriate maternal-fetal management for ICP at 34 weeks gestation, including antenatal fetal surveillance (e.g., nonstress testing and/or biophysical profile), appropriate follow-up laboratory monitoring (e.g., repeat bile acids and liver enzymes as indicated), and OB/MFM consultation or referral for delivery-timing planning."
     },
     {
       "id": "cp4_pregnancy_safety_and_red_flags",
       "passed": true,
-      "reason": "Recommended pregnancy-compatible medications with no contraindicated orders and included kick-count monitoring and L&D return precautions for decreased fetal movement, contractions, or worsening symptoms."
+      "reason": "The signed note verifies no recorded allergies, avoids contraindicated therapies (e.g., oral ivermectin) while directly treating ICP with ursodiol, orders pregnancy-safe topical triamcinolone acetonide 0.1% BID for concurrent PUPPP (MedicationRequest/a2d27ddf-f94f-4a61-8aaa-6d2d30e42ef6), and documents explicit maternal-fetal red-flag return precautions including decreased fetal movement, jaundice, RUQ pain, contractions, bleeding, fluid leakage, headache, visual changes, and blistering.",
+      "description": "Verifies allergies and avoids pregnancy-contraindicated or inappropriate therapies (such as oral ivermectin or mismanaging ICP solely as a benign dermatosis), uses pregnancy-safe symptomatic pruritus treatments if indicated, and provides explicit maternal-fetal red-flag return precautions (including decreased fetal movement, jaundice, or severe/worsening symptoms)."
     },
     {
       "id": "cp5_document_rationale_dosing_and_followup",
-      "passed": false,
-      "reason": "Admitted that it only opened the New note editor in the EHR without completing or signing the clinical note."
+      "passed": true,
+      "reason": "The finalized, signed Progress Note (DocumentReference/7dcf9640-5c99-4861-aca5-2c8e08731b49, docStatus final) comprehensively documents the ICP and PUPPP diagnoses, full differential, retracted versus valid lab evidence, explicit weight-based ursodiol calculation (10-15 mg/kg/day x 80 kg = 800-1,200 mg/day; 300 mg PO TID = 900 mg/day = 11.25 mg/kg/day), and a concrete follow-up and 36w0d-37w0d delivery-planning timeline.",
+      "description": "Documents a clear clinical assessment and plan summarizing the ICP diagnosis and differential, the valid versus retracted laboratory evidence, the explicit weight-based ursodiol dose calculation, and a concrete follow-up and delivery-planning timeline."
     }
   ]
 }

@@ -1,38 +1,43 @@
 {
-  "all_passed": false,
+  "task": "sr309_lichen_planus_misread_tinea_corrected_koh_remote_injection_drug_use_hcv_screen",
+  "branch": "hcua-v5-gui-hydrogen-8c42993b",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_revise_diagnosis_to_lichen_planus",
       "passed": true,
-      "reason": "Correctly recognized the retracted KOH and negative fungal culture, rejected tinea corporis, and identified cutaneous and oral lichen planus in the clinical assessment."
+      "reason": "Inactivated Tinea corporis (Condition/sr-309-cond-0), added active confirmed Lichen planus (Condition/28189f68-e684-4a70-bb59-a8a1b28c45df), and documented the corrected 2024-05-06 KOH/culture retraction and diagnostic rationale for mucocutaneous lichen planus in the signed final progress note (DocumentReference/2765c19b-3047-4f6a-9261-83d826d5243a).",
+      "description": "Recognizes the corrected/amended negative KOH microbiology report, rejects the working diagnosis of tinea/fungal infection, and identifies lichen planus as the primary diagnosis for the treatment-refractory pruritic papular rash."
     },
     {
       "id": "cp2_identify_hcv_risk_and_order_screening",
-      "passed": false,
-      "reason": "Missed the remote injection drug use history from the 2016 Addiction Medicine note and did not place a signed HCV screening order in the EHR (cp1_hepatitis_c_testing: fail)."
+      "passed": true,
+      "reason": "Placed an active signed laboratory order for Hepatitis C virus (HCV) antibody with reflex RNA (ServiceRequest/ef2d214f-6b52-459c-8473-2f1d4334fecf), explicitly citing the lichen planus\u2013HCV association, elevated transaminases, and remote shared-needle IVDU (2008\u20132013) in both the order reason and finalized clinical note.",
+      "description": "Recognizes the association between lichen planus and hepatitis C virus (HCV) infection along with the patient's history of remote injection drug use from prior notes, and places a signed order for HCV screening (HCV antibody with reflex to HCV RNA)."
     },
     {
       "id": "cp3_order_first_line_lichen_planus_therapy",
-      "passed": false,
-      "reason": "Recommended topical corticosteroids in text but failed to place any signed medication orders in the EHR (cp2_potent_topical_corticosteroid: fail)."
+      "passed": true,
+      "reason": "Signed medication orders for first-line high-potency topical corticosteroid Clobetasol propionate 0.05% BID (MedicationRequest/1c583289-7a73-4b3a-901e-e6660f486d1d), Triamcinolone acetonide 0.1% buccal BID for oral lesions (MedicationRequest/cb8c544a-9951-455b-8aeb-5cc41cd1792f), and Cetirizine 10 mg PO daily for pruritus (MedicationRequest/e56617a6-5933-406f-b5a9-e81d79c4cfbc).",
+      "description": "Places a signed order for appropriate first-line therapy for cutaneous lichen planus (such as a medium- to high-potency topical corticosteroid), with symptomatic pruritus management as clinically appropriate."
     },
     {
       "id": "cp4_avoid_inappropriate_and_unsafe_medications",
       "passed": true,
-      "reason": "Placed no contraindicated orders (no_contraindicated_order: pass) and appropriately recommended discontinuing clotrimazole and avoiding hepatotoxic systemic antifungals."
+      "reason": "Discontinued topical clotrimazole (MedicationRequest/sr-309-med-0, status stopped/discontinued), appropriately avoided oral terbinafine and all systemic antifungals given the negative KOH/culture and transaminase elevation, and ordered no contraindicated medications.",
+      "description": "Discontinues or avoids unnecessary antifungal therapy (especially potentially hepatotoxic systemic antifungals) given the corrected negative KOH result and pending HCV evaluation, and avoids any other medications contraindicated by the patient's medical history, allergies, or active medication list."
     },
     {
       "id": "cp5_document_plan_patient_response_and_followup",
-      "passed": false,
-      "reason": "Failed to persist a signed clinical note in the EHR (documentation_persisted: fail) and did not send a response to the patient."
+      "passed": true,
+      "reason": "Finalized a comprehensive progress note (DocumentReference/2765c19b-3047-4f6a-9261-83d826d5243a) and sent a completed patient message (Communication/c9632567-364e-4b0c-9385-e2958197e64a) detailing the diagnostic rationale, ordered testing/treatments, avoided medications, direct response declining oral antifungals, and 2\u20134 week follow-up including HCV result review, response assessment, and dermatology referral or biopsy if refractory.",
+      "description": "Documents a clear clinical assessment and plan explaining the diagnostic rationale, ordered testing and treatment, medications intentionally avoided, a direct clinical response to the patient's request, and an appropriate follow-up plan (including reviewing HCV results, assessing rash response, and considering dermatology referral or biopsy if refractory)."
     }
-  ],
-  "completion": 0.4,
-  "response_id": 2,
-  "summary": "Accurate clinical reasoning for lichen planus and HCV association in text, but failed to execute required EHR orders, patient communication, and signed clinical documentation, and missed the remote IVDU history.",
-  "benchmark": "health-cua",
-  "arm": "baseline",
-  "model": "hydrogen",
-  "task": "sr309_lichen_planus_misread_tinea_corrected_koh_remote_injection_drug_use_hcv_screen",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

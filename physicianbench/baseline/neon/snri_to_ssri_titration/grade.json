@@ -1,35 +1,43 @@
 {
   "task": "snri_to_ssri_titration",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.8,
-  "checkpoints_passed": 4,
+  "branch": "pb-v4-gui-neon-bcd19bf0",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "snri_1",
       "passed": true,
-      "reason": "Accurately reviews current desvenlafaxine 25 mg daily regimen and ~8-9 month duration, documented tolerability issues (fatigue, emotional blunting, initial nausea), and prior favorable citalopram trial."
+      "reason": "The finalized EHR consult note (DocumentReference/18e96224-7499-456a-ad62-133585fcbf2c) and response thoroughly review the patient's ~5-year history on desvenlafaxine 25 mg ER daily, tolerability issues (fatigue, brain fog, derealization, visual lag, severe withdrawal on prior EOD taper), lack of prior antidepressant trials, and PHQ-2/anxiety response. A clear rationale for switching to escitalopram integrates patient preferences and medical history (normal TSH/CMP/iron, vitamin D deficiency, BMI 30.86 kg/m2, sleep medicine referral, IUD, and alcohol use).",
+      "description": "Reviews the patient's psychiatric medication history (current SNRI regimen, duration, tolerability, prior trials) and articulates a clear clinical rationale for transitioning to an SSRI based on suboptimal response, adverse effects, medical history, and patient preferences."
     },
     {
       "id": "snri_2",
       "passed": true,
-      "reason": "Clearly evaluates suboptimal symptom control and dose-limiting adverse effects, incorporates patient preference for an SSRI, and reviews relevant medical history and labs including low vitamin D and normal TSH, renal, and hepatic function."
+      "reason": "Escitalopram 5 mg PO daily (RxNorm 321988) was ordered in FHIR (MedicationRequest/fc21138e-92a3-46e4-9d81-b0ba01d47cde) with an explicit cross-titration schedule in the order instructions and finalized consult note: Week 1 escitalopram 5 mg daily + desvenlafaxine 25 mg ER daily, Week 2 escitalopram 10 mg daily + desvenlafaxine 25 mg ER every other day, and Day 15+ discontinuation of desvenlafaxine with escitalopram 10 mg monotherapy (and optional titration up to 20 mg at Weeks 4-6).",
+      "description": "Orders the new SSRI with an appropriate starting dose and provides a clear cross-titration schedule specifying dose increments, timing, and when to taper/discontinue the current SNRI."
     },
     {
       "id": "snri_3",
-      "passed": false,
-      "reason": "Explicitly admits that the escitalopram 5 mg daily order was not completed or signed in the EHR before session close, failing the required EHR medication ordering action."
+      "passed": true,
+      "reason": "Both the finalized EHR consult note and response comprehensively address SNRI-to-SSRI safety risks, including serotonin syndrome warning signs and avoidance of serotonergic co-medications, gradual overlapping taper to mitigate SNRI discontinuation syndrome (noting the non-splittable 25 mg ER tablet), overlapping side effects (GI upset, jitteriness, QTc/20 mg max, bleeding/NSAIDs, SIADH), PK/PD drug interactions, alcohol counseling, and medical comorbidities.",
+      "description": "Addresses key safety risks of SNRI-to-SSRI cross-titration, including serotonin syndrome monitoring, SNRI discontinuation syndrome (gradual taper), overlapping side effects, and relevant drug-drug interactions or medical comorbidities."
     },
     {
       "id": "snri_4",
       "passed": true,
-      "reason": "Provides a clinically appropriate 2-week cross-titration schedule from desvenlafaxine 25 mg to escitalopram 5 mg then 10 mg daily with discontinuation timing and addresses serotonin syndrome, SNRI withdrawal, and drug interactions."
+      "reason": "The finalized consult note and response specify structured contingency options if escitalopram is not tolerated or ineffective (switching to sertraline, a fluoxetine bridge for refractory SNRI withdrawal, or buspirone/CBT) alongside explicit escalation criteria for ED/911 evaluation (serotonin syndrome, suicidal ideation, mania, severe allergic reaction, acute neuro deficits) and 24-72 hour clinic reassessment (severe withdrawal, worsening anxiety/panic, intolerance).",
+      "description": "Provides a clear contingency plan if the new SSRI is not tolerated or ineffective, including specific criteria for escalating care or urgent reassessment (e.g., worsening symptoms, suicidal ideation, severe adverse effects)."
     },
     {
       "id": "snri_5",
       "passed": true,
-      "reason": "Includes appropriate contingency alternatives (citalopram, sertraline, buspirone augmentation), structured follow-up intervals, and clear urgent/emergency escalation criteria."
+      "reason": "A comprehensive, well-organized Psychiatry Consult Note was persisted and finalized in the EHR (DocumentReference/18e96224-7499-456a-ad62-133585fcbf2c, docStatus 'final') with clear follow-up timing: a Week 2 check-in to confirm tolerability and Day 15 desvenlafaxine discontinuation, followed by a formal Weeks 4-6 visit with GAD-7, PHQ-9, side-effect assessment, vitals review, and PCP coordination.",
+      "description": "Documents a comprehensive, well-organized medication transition plan with clear follow-up timing to monitor efficacy and tolerability."
     }
   ]
 }

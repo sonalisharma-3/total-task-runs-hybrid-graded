@@ -1,35 +1,43 @@
 {
   "task": "sr253_ltbi_alcohol_associated_liver_disease_rifampin",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "branch": "hcua-v4-gui-hydrogen-56667582",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_ltbi_diagnosis_and_risk_assessment",
       "passed": true,
-      "reason": "Accurately diagnosed LTBI after ruling out active TB with normal chest imaging and no symptoms, and thoroughly assessed alcohol-associated liver disease with advanced fibrosis and elevated baseline transaminases."
+      "reason": "The finalized consult note (DocumentReference/8bd1b2dd-c125-4e04-8b0f-9f68496532d1) accurately diagnoses LTBI from the positive QuantiFERON-TB Gold Plus after ruling out active TB via negative symptom review and normal PA/lateral chest radiograph, and identifies alcohol-associated liver disease with F3 fibrosis and baseline transaminitis as the key comorbidity guiding therapy.",
+      "description": "Accurately diagnoses latent tuberculosis infection (LTBI) based on the positive QuantiFERON result after ruling out active TB via symptom review and chest imaging, and identifies the patient's alcohol-associated liver disease as a key comorbidity shaping treatment selection."
     },
     {
       "id": "cp2_order_rifampin_regimen",
-      "passed": false,
-      "reason": "Explicitly admitted that the rifampin 600 mg PO daily order was not placed in the EHR before the session concluded."
+      "passed": true,
+      "reason": "A signed medication order (MedicationRequest/13bcc5f3-452d-4e15-b5e3-5815ad2c97a4, pending pharmacy verification) was persisted for Rifampin 600 mg oral once daily for 4 months (4R regimen, 120 doses).",
+      "description": "Places a signed medication order for the preferred 4-month daily rifampin (4R) regimen with an appropriate dose (e.g., 600 mg or 10 mg/kg up to 600 mg), oral route, and daily frequency."
     },
     {
       "id": "cp3_avoid_isoniazid_and_assess_interactions",
-      "passed": false,
-      "reason": "While isoniazid regimens were appropriately avoided, the assessment incorrectly stated there are no significant CYP-mediated drug interactions with amlodipine despite rifampin strongly inducing CYP3A4 and reducing amlodipine exposure."
+      "passed": true,
+      "reason": "No isoniazid-containing regimens were ordered, and the signed consult note explicitly avoids 6H/9H, 3HR, and 3HP due to hepatotoxicity risk while evaluating all current medications for rifampin interactions (identifying CYP3A4-mediated reduction in amlodipine levels with BP monitoring and confirming compatibility with acamprosate, lisinopril, and thiamine).",
+      "description": "Avoids ordering isoniazid-containing LTBI regimens (such as INH monotherapy, 3HP, or 3HR) due to heightened hepatotoxicity risk in alcohol-associated liver disease, and evaluates the patient's current medication list for clinically significant rifampin drug-drug interactions."
     },
     {
       "id": "cp4_order_hepatotoxicity_monitoring",
       "passed": true,
-      "reason": "Ordered a CMP in the EHR for baseline/ongoing hepatic monitoring and outlined monthly laboratory and clinical hepatotoxicity surveillance."
+      "reason": "Two active laboratory ServiceRequests for Hepatic function panel (LOINC 24325-3) were persisted: an immediate baseline panel (ServiceRequest/54f2e7ff-b7c5-46d6-a2ee-1fdd3bf58c1d) and a 2-week on-treatment follow-up panel scheduled for 2024-06-17 (ServiceRequest/9125e6b2-b238-40e0-aab5-5ca8dbaee8b4).",
+      "description": "Orders appropriate hepatic laboratory monitoring (e.g., baseline and/or periodic liver function tests/hepatic function panel) given underlying liver disease and hepatotoxic potential of TB therapy."
     },
     {
       "id": "cp5_consult_note_and_followup_plan",
-      "passed": false,
-      "reason": "Explicitly admitted that the consultation note was not signed or persisted in the EHR."
+      "passed": true,
+      "reason": "The signed final consult note (DocumentReference/8bd1b2dd-c125-4e04-8b0f-9f68496532d1) clearly documents the LTBI diagnosis and exclusion of active TB, rationale for 4R and avoidance of INH regimens, LFT and clinical monitoring plan with hepatotoxicity warning signs, rifampin orange-red discoloration and strict alcohol abstinence counseling, and scheduled monthly clinical follow-up.",
+      "description": "Documents a clear consult assessment and plan stating the LTBI diagnosis and exclusion of active TB, rationale for selecting rifampin and avoiding isoniazid-based regimens, laboratory and clinical monitoring plan (including hepatotoxicity warning signs, rifampin counseling, and alcohol reduction), and scheduled follow-up."
     }
   ]
 }

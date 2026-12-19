@@ -17,7 +17,7 @@ Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge (v2 — Full Rubric & Compl
 | GPT 6.2 Luna | **72.0%** | 0.7% | +71.3 pp | 86.8% vs 2.3% | 129s vs 77s (n=1) |
 | Gemini 4 Neon | **96.7%** | 67.3% | +29.3 pp | 99.0% vs 82.7% | 204s vs 484s (n=99) |
 | Gemini 4 Carbon | **58.7%** | 53.3% | +5.3 pp | 78.7% vs 77.1% | 504s vs 565s (n=57) |
-| Gemini 4 Hydrogen | **86.7%** | 52.7% | +34.0 pp | 94.2% vs 75.8% | 134s vs 185s (n=70) |
+| Gemini 4 Hydrogen | **86.7%** | 53.3% | +33.3 pp | 94.2% vs 76.2% | 135s vs 190s (n=71) |
 | **Mean (9 models)** | **88.6%** | **71.3%** | **+17.3 pp** | **94.3% vs 79.9%** | — |
 
 ## PhysicianBench (1,800 / 1,800) — Hybrid FHIR-Grounded Neon Judge (v2)
@@ -30,10 +30,10 @@ Blinded **Hybrid FHIR-Grounded `gemini-4-neon` Judge (v2 — Full Rubric & Compl
 | GPT 6.2 Astra | **94.0%** | 87.0% | +7.0 pp | 94.7% vs 93.2% | 114s vs 152s (n=86) |
 | GPT 6.2 Sol | **93.0%** | 86.0% | +7.0 pp | 94.7% vs 91.0% | 120s vs 155s (n=83) |
 | GPT 6.2 Luna | **76.0%** | 1.0% | +75.0 pp | 86.5% vs 6.7% | 59s vs 85s (n=1) |
-| Gemini 4 Neon | **74.0%** | 65.0% | +9.0 pp | 84.7% vs 84.8% | 455s vs 345s (n=48) |
+| Gemini 4 Neon | **74.0%** | 68.0% | +6.0 pp | 84.7% vs 84.6% | 452s vs 365s (n=51) |
 | Gemini 4 Carbon | **70.0%** | 24.0% | +46.0 pp | 78.6% vs 54.0% | 515s vs 667s (n=20) |
 | Gemini 4 Hydrogen | **93.0%** | 73.0% | +20.0 pp | 96.6% vs 88.0% | 377s vs 234s (n=69) |
-| **Mean (9 models)** | **87.1%** | **67.7%** | **+19.4 pp** | **91.4% vs 77.5%** | — |
+| **Mean (9 models)** | **87.1%** | **68.0%** | **+19.1 pp** | **91.4% vs 77.5%** | — |
 
 ## Internal 150 (2,700 / 2,700) — Deterministic Grader
 

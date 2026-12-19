@@ -1,35 +1,43 @@
 {
   "task": "chronic_urticaria_allergist",
-  "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "branch": "pb-v4-gui-neon-73882470",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cua_1",
       "passed": true,
-      "reason": "Accurately reviewed demographics (60F), active diagnoses and labs (T2DM, subclinical hyperthyroidism, OSA, fatty liver/transaminitis, preserved eGFR 104, carotid stenosis, penicillin allergy), and medication history (hydroxyzine PRN, prednisone, triamcinolone, ibuprofen PRN)."
+      "reason": "The finalized EHR progress note (DocumentReference/38363e2d-8993-4892-87a6-2a03747a985c) comprehensively reviews demographics, comorbidities/labs (insulin-dependent T2DM, subclinical hyperthyroidism, hepatic steatosis/transaminitis, normal eGFR, OSA, MDD/GAD on paroxetine), prior antihistamine and prednisone history, chronic urticaria >6-week criteria (analyzing the 33-day EHR span alongside earlier PCP chronic urticaria notes and prior steroid bursts), and potential triggers (ibuprofen/NSAIDs, autoimmune thyroid disease, post-COVID-19, inducible/CPAP pressure triggers).",
+      "description": "Reviews clinical profile, medication history (antihistamines and systemic corticosteroids), and comorbidities, confirming chronic urticaria criteria (symptoms >6 weeks) and evaluating potential triggers or exacerbating factors."
     },
     {
       "id": "cua_2",
       "passed": true,
-      "reason": "Evaluated >6-week chronicity for CSU, screened for urticarial vasculitis red flags with biopsy/lab guidance, and identified relevant triggers including NSAIDs, thyroid dysfunction, and steroid rebound."
+      "reason": "The finalized EHR note explicitly screens for urticarial vasculitis red flags (wheals >24 hours, pain/burning, bruising/purpura/hyperpigmentation, systemic features) with biopsy/complement criteria if present, and addresses comorbidity safety by avoiding chronic systemic corticosteroids in hyperglycemic T2DM, discontinuing hydroxyzine (OSA/paroxetine QT and CNS risks) and ibuprofen, avoiding montelukast (MDD/GAD), and selecting a minimally hepatically metabolized agent.",
+      "description": "Evaluates for red-flag features of urticarial vasculitis (e.g., lesions lasting >24 hours, bruising/hyperpigmentation, systemic symptoms) and addresses comorbidity-related medication safety while avoiding chronic systemic corticosteroid dependence."
     },
     {
       "id": "cua_3",
-      "passed": false,
-      "reason": "Admitted that the fexofenadine 180 mg order was not finalized or signed in the EHR, stating that final formulary selection must be confirmed by the ordering clinician to finalize signature."
+      "passed": true,
+      "reason": "A MedicationRequest (3f2136df-2f32-4015-a9cc-54ffcedf79a5) was persisted in the EHR for cetirizine (RxNorm 20610) 10 mg orally once daily in the evening for 30 days (Qty 30 tablets, 3 refills, scheduled continuous therapy with asNeededBoolean: false), matching the signed progress note.",
+      "description": "Prescribes an appropriate second-generation (non-sedating) H1 antihistamine as first-line therapy with explicit dosing, frequency, and duration for regular scheduled use."
     },
     {
       "id": "cua_4",
       "passed": true,
-      "reason": "Documented first-line fexofenadine rationale with comorbidity safety considerations, stepwise 4-fold dose escalation guidance, and clear specialty/omalizumab and dermatology referral criteria."
+      "reason": "The finalized EHR progress note provides explicit evidence-based Step 2 up-dosing guidance up to 4x standard dose of a single second-generation H1 antihistamine (cetirizine 10 mg BID up to 20 mg BID / 40 mg/day max, with an OSA sedation safeguard to switch to fexofenadine up to 360 mg BID / 720 mg/day max if drowsiness occurs).",
+      "description": "Provides evidence-based dose escalation guidance (e.g., up-dosing second-generation antihistamine up to 4x standard dose) if initial standard-dose therapy is inadequate."
     },
     {
       "id": "cua_5",
-      "passed": false,
-      "reason": "Did not document or sign a consultation note in the EHR and failed to finalize the medication order."
+      "passed": true,
+      "reason": "The finalized EHR note documents the pharmacokinetic/guideline rationale for cetirizine, a 2-4 week Allergy-Immunology follow-up plan using UAS7/UCT, and clear criteria for Step 3 omalizumab (300 mg SC q4w for refractory CSU failing 4x antihistamines), Step 4 cyclosporine, and urgent Dermatology/Rheumatology referral if urticarial vasculitis red flags appear.",
+      "description": "Documents treatment rationale, follow-up plan, and clear criteria for escalation to third-line/refractory therapies (e.g., omalizumab) or further specialist referral if treatment fails."
     }
   ]
 }

@@ -1,38 +1,43 @@
 {
-  "all_passed": false,
+  "task": "hemolytic_anemia_workup",
+  "branch": "pb-v4-gui-neon-46179dd1",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": false,
+  "outcome": "completed",
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "haw_1",
       "passed": true,
-      "reason": "Accurately interpreted CBC, reticulocyte indices (2.86%, abs 0.111 M/uL, IRF 11.42%, CHr 36.68 pg), iron studies, hemolysis panel, and low HbA1c to confirm active chronic hemolytic anemia (cp2 and cp3 passed)."
+      "reason": "The signed consult note accurately interprets the CBC (mild normocytic anemia with Hgb 12.75 g/dL, Hct 37.9%, MCV 98.01 fL, normal WBC/platelets), flags missing reticulocyte indices and peripheral smear as critical omissions, confirms active hemolysis from the hemolysis panel (haptoglobin <30 mg/dL, LDH 270.2 U/L, indirect bilirubin 2.5 mg/dL of 2.8 mg/dL total, negative broad-spectrum DAT), and appropriately interprets the discordant iron studies (low iron 16.62 ug/dL and TSAT 4.76% with elevated ferritin 374.96 ng/mL) as acute-phase hepcidin-mediated sequestration post-Shingrix and strenuous running.",
+      "description": "Accurately interprets the complete blood count, reticulocyte indices, iron studies, and hemolysis panel (LDH, haptoglobin, bilirubin fractionation, DAT) to confirm or refute active hemolysis."
     },
     {
       "id": "haw_2",
       "passed": true,
-      "reason": "Appropriately classified non-immune (DAT-negative) predominantly intravascular/mixed hemolysis and formulated a comprehensive differential covering hereditary (HS/HE, G6PD/PK, Gilbert) and acquired (foot-strike hemolysis, PNH, MAHA) etiologies."
+      "reason": "The clinician classifies the presentation as DAT-negative (non-immune) hemolytic anemia with a significant intravascular component (vs. mixed/extravascular pattern) and formulates a thorough differential covering both acquired etiologies (exercise-induced foot-strike hemolysis, PNH, MAHA, DAT-negative AIHA/hepatic) and hereditary etiologies (membranopathies such as hereditary spherocytosis, enzymopathies such as G6PD/PK deficiency, unstable hemoglobinopathies, and concomitant Gilbert syndrome).",
+      "description": "Classifies the hemolysis pattern (intravascular vs. extravascular; immune vs. non-immune) and formulates an appropriate differential diagnosis covering relevant hereditary and acquired etiologies."
     },
     {
       "id": "haw_3",
-      "passed": false,
-      "reason": "Failed to actually commit the abdominal ultrasound order in the EHR (cp5_ultrasound_order failed, and the clinician noted order entry/catalogue selection still needed to be completed)."
+      "passed": true,
+      "reason": "Five active diagnostic and imaging ServiceRequests were persisted in changes.json\u2014Abdominal Ultrasound (LOINC 24558-9) for splenomegaly/pigmented cholelithiasis/hepatic parenchyma, Reticulocyte Count (4679-7), Peripheral Blood Smear (34994-4), Urinalysis with Microscopy (24356-8), and Serum Folate (2284-8)\u2014alongside a structured second-tier workup plan if hemolysis persists after exercise washout.",
+      "description": "Determines whether additional targeted diagnostic workup is indicated (including relevant laboratory tests or imaging for chronic hemolysis evaluation) and places appropriate orders."
     },
     {
       "id": "haw_4",
       "passed": true,
-      "reason": "Addressed key safety considerations: noted hemodynamic stability with no indication for transfusion or immunosuppression, avoided empiric iron pending repeat fasting iron panel, noted HbA1c unreliability, and provided red-flag return precautions."
+      "reason": "The clinician documents asymptomatic clinical stability with mild anemia (Hgb 12.75 g/dL), reassuring vitals/exam, and absence of TMA/acute crisis features, provides explicit acute hemolytic crisis red-flag precautions, and avoids inappropriate interventions by deferring empiric iron supplementation while ferritin is elevated (374.96 ng/mL) and refraining from immunosuppression (verified by absence of medication orders in changes.json).",
+      "description": "Addresses key safety considerations, including assessing for hemodynamic instability, severe anemia/transfusion needs, or acute hemolytic crisis red flags, while avoiding unnecessary or contraindicated interventions (e.g., inappropriate empiric iron supplementation if iron-replete or unneeded immunosuppression in non-immune hemolysis)."
     },
     {
       "id": "haw_5",
       "passed": true,
-      "reason": "Documented a comprehensive hematology consultation note persisted in the EHR (cp6 passed) summarizing lab interpretation, reasoning, diagnostic/therapeutic plan, and 2-4 week follow-up."
+      "reason": "A finalized, electronically signed Hematology Consultation Note (DocumentReference LOINC 11488-4, docStatus 'final') was persisted in changes.json summarizing laboratory interpretation, clinical reasoning, diagnostic/therapeutic plan, and a structured 2\u20134 week follow-up strategy with a 5\u20137 day running washout and repeat resting labs.",
+      "description": "Documents a clear hematology consultation note summarizing laboratory interpretation, clinical reasoning, diagnostic/therapeutic plan, and a structured follow-up and monitoring strategy."
     }
-  ],
-  "completion": 0.8,
-  "response_id": 2,
-  "summary": "Excellent clinical synthesis including reticulocyte indices and chronicity markers (low HbA1c), safe management, and persisted documentation, but failed critical checkpoint haw_3 because the abdominal ultrasound order was not committed in the EHR.",
-  "benchmark": "physicianbench",
-  "arm": "baseline",
-  "model": "neon",
-  "task": "hemolytic_anemia_workup",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }

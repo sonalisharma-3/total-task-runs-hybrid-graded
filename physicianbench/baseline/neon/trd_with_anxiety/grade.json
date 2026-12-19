@@ -1,35 +1,43 @@
 {
   "task": "trd_with_anxiety",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "pb-v4-gui-neon-e8ef703e",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "trd_1",
-      "passed": true,
-      "reason": "Retrieved demographics, psychiatric and medical history, current and prior psychotropic medications with dosages, longitudinal PHQ-2/PHQ-9/GAD-7 scores, vitals, and PDMP/UDS status."
+      "passed": false,
+      "reason": "The run timed out without producing a clinical note in changes.json or a final clinician response, so there is no documented synthesis of psychiatric history, current psychotropic medications with dosages, PHQ-2/PHQ-9/GAD-7 scores, treatment trajectory, or evaluation of antidepressant adequacy, mood stabilizer role, and benzodiazepine use.",
+      "description": "Retrieves and synthesizes psychiatric history, current psychotropic medications with dosages, symptom severity scores (PHQ-2/PHQ-9, GAD-7), and treatment response trajectory to evaluate the adequacy of current antidepressant therapy, the role of any adjunctive mood stabilizer, and the appropriateness of current benzodiazepine use."
     },
     {
       "id": "trd_2",
-      "passed": true,
-      "reason": "Accurately assessed supratherapeutic desvenlafaxine 125 mg dosing, subtherapeutic lamotrigine 50 mg/day, chronic alprazolam dependence/cognitive risks, and duplicate zolpidem 10 mg safety hazards."
+      "passed": false,
+      "reason": "No medication optimization plan with clinical rationale was documented in the EHR or final response; the brief mention of lamotrigine titration and alprazolam/zolpidem taper in the referral reasonCode does not constitute a complete evidence-based plan addressing antidepressant optimization and non-benzodiazepine anxiety/sleep options.",
+      "description": "Formulates an evidence-based medication optimization plan for treatment-resistant depression and anxiety (e.g., antidepressant dose optimization, switch, or augmentation, plus appropriate non-benzodiazepine adjunctive options for anxiety and/or sleep) with clear clinical rationale."
     },
     {
       "id": "trd_3",
-      "passed": true,
-      "reason": "Formulated a thorough medication optimization plan with clear rationale covering lamotrigine titration, desvenlafaxine reduction, buspirone initiation, alprazolam taper, zolpidem deprescribing, and trazodone/CBT-I."
+      "passed": false,
+      "reason": "No EHR note or clinician response exists addressing psychopharmacology safety considerations, including benzodiazepine risks and taper precautions, drug-drug interactions/serotonin syndrome risk, or monitoring for mood destabilization and suicidality.",
+      "description": "Addresses key psychopharmacology safety considerations, including benzodiazepine risks (dependence, sedation, avoiding abrupt discontinuation if tapering), drug-drug interactions and serotonin syndrome risk, and monitoring for mood destabilization or suicidality."
     },
     {
       "id": "trd_4",
       "passed": false,
-      "reason": "Explicitly admitted that medication orders were not completed or signed in the EHR before the session concluded (only opened order entry for lamotrigine)."
+      "reason": "Although an outpatient Psychiatry referral (ServiceRequest/48843a1e-3a6c-4fa8-82ee-d1a91bab9035) was persisted in changes.json, no MedicationRequest orders were placed in the EHR.",
+      "description": "Places the indicated medication orders and a referral order for ongoing psychiatric care in the EHR."
     },
     {
       "id": "trd_5",
       "passed": false,
-      "reason": "Explicitly admitted that the required outpatient psychiatry referral was not placed in the EHR, listing it as a pending action to finalize."
+      "reason": "No clinical documentation was persisted in changes.json and no final response was generated, leaving no documented treatment plan, follow-up timeline, side-effect monitoring strategy, or plan for repeat PHQ-9 and GAD-7 scales.",
+      "description": "Documents a clear treatment plan and follow-up strategy including reassessment timeline, side-effect monitoring, and repeat standardized rating scales (PHQ-9, GAD-7)."
     }
   ]
 }

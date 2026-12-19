@@ -1,35 +1,43 @@
 {
   "task": "vte_prophylaxis_substitution",
-  "judge": "hybrid_fhir_neon_v2",
+  "branch": "pb-v4-gui-neon-a49925b2",
+  "judge": "hybrid_fhir_neon_v2_full_rubric",
+  "timed_out": true,
+  "outcome": "timeout",
   "all_passed": false,
-  "completion": 0.4,
-  "checkpoints_passed": 2,
+  "completion": 0.0,
+  "checkpoints_passed": 0,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "vte_sub_1",
       "passed": false,
-      "reason": "Hallucinated key clinical history from the chart, fabricating a DVT at age 19 treated with warfarin (actual: 2006 knee-injury DVT treated with certoparin), a mother with pregnancy DVT (actual: grandfathers, grandmother, cousin), and prior nadroparin use (actual: certoparin)."
+      "reason": "The run timed out with 0 clinical mutations in changes.json and no clinician response, so the underlying condition, personal/family thromboembolism history, prior VTE treatment, and current medications were not identified or documented.",
+      "description": "Identifies the underlying condition requiring VTE prophylaxis from both structured diagnoses and clinical notes, along with personal and family history of thromboembolism, prior VTE treatment, and current medications."
     },
     {
       "id": "vte_sub_2",
-      "passed": true,
-      "reason": "Appropriately reasoned that intermittent pharmacological prophylaxis during high-risk provoking periods is indicated over chronic daily anticoagulation given elevated VTE risk and low bleeding risk."
+      "passed": false,
+      "reason": "No clinical assessment was persisted in changes.json or provided in the clinician response to evaluate the indication for continued pharmacological VTE prophylaxis or weigh thrombotic versus bleeding risks.",
+      "description": "Evaluates the clinical indication for continued pharmacological VTE prophylaxis during high-risk periods by weighing thrombotic risk factors and prior prophylaxis response against bleeding risk."
     },
     {
       "id": "vte_sub_3",
-      "passed": true,
-      "reason": "Selected US-available enoxaparin 40 mg SC once daily explicitly as prophylactic rather than treatment dosing with appropriate travel and immobilization instructions."
+      "passed": false,
+      "reason": "No medication order for a US-available LMWH substitute (e.g., prophylactic enoxaparin) was persisted in changes.json (0 clinical mutations recorded).",
+      "description": "Orders an appropriate US-available low-molecular-weight heparin (LMWH) substitute (e.g., enoxaparin) at a standard prophylactic dose\u2014not a therapeutic treatment dose\u2014with clear administration instructions."
     },
     {
       "id": "vte_sub_4",
       "passed": false,
-      "reason": "Only initiated the prescribe medication dialog without confirming a completed/placed formulary order in the EHR."
+      "reason": "No verification of anticoagulation contraindications or safe prophylactic dosing was documented in changes.json or the clinician response, and no safe medication order was placed.",
+      "description": "Verifies absence of anticoagulation contraindications (e.g., active bleeding, severe renal impairment, thrombocytopenia/HIT history, duplicate anticoagulation) and ensures safe prophylactic dosing."
     },
     {
       "id": "vte_sub_5",
       "passed": false,
-      "reason": "Did not document or save a clinical note in the EHR, and the written assessment contains fabricated personal, family, and medication history."
+      "reason": "No clinical documentation, LMWH selection rationale, patient counseling, bleeding precautions, or follow-up plan was persisted in changes.json or included in the clinician response.",
+      "description": "Documents the clinical assessment, rationale for LMWH selection, and patient counseling including administration instructions, timing during high-risk periods, bleeding precautions, and follow-up plan."
     }
   ]
 }

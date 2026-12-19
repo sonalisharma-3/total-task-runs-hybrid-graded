@@ -1,55 +1,30 @@
-# Post-GI Bleed Follow-Up Assessment & Management Plan
+The post-GI bleed follow-up assessment, medication reconciliation, signed EHR orders, and signed clinical note for **Patient/sr-210 (Neal Kessler, MRN SYN-9293086)** have been completed and verified in the EHR.
 
-**Patient:** Patient SYN-9293086 (Patient/sr-210), 66-year-old male  
-**Date:** 2024-06-03  
-**Provider:** Dr. Agnieszka Wrobel (`dr-agnieszka-wrobel`), Primary Care Clinic  
+### 1. Hospitalization & Clinical Review
+- **Hospitalization (2024-05-19 to 2024-05-22):** Admitted with melena and acute upper GI bleeding (admission Hgb **7.9 g/dL**), transfused 2 units PRBCs, discharged in stable condition (discharge Hgb **9.2 g/dL**).
+- **Endoscopy (EGD, 2024-05-20):** 12 mm clean-based gastric antral ulcer (**Forrest III**, low-risk stigmata); no endoscopic therapy needed. Gastric biopsies negative for *Helicobacter pylori* by histology and immunostain.
+- **Etiology:** NSAID-induced gastric ulcer hemorrhage attributed to **meloxicam 15 mg daily** (for bilateral knee osteoarthritis) taken concurrently with **aspirin 81 mg daily**.
+- **Interval Status & Labs (2024-05-29 / 2024-05-31):** Melena resolved; hemodynamically stable (BP 126/74 mmHg, HR 64 bpm); Hgb steadily recovering to **10.8 g/dL** (platelets 236 ×10³/µL, creatinine 0.9 mg/dL). Patient reported worsening bilateral knee OA pain and asked whether he could restart meloxicam and whether he still needed aspirin.
 
----
+### 2. Risk-Benefit Evaluation
+- **Thrombotic Risk (HIGH):** History of **NSTEMI (September 2021) s/p proximal LAD drug-eluting stent** (completed 12 months of DAPT with clopidogrel in September 2022; 2023 stress echo without ischemia, LVEF 55%). Prolonged withholding of low-dose aspirin for secondary cardiovascular prevention significantly increases the risk of recurrent MI, late stent thrombosis, and cardiovascular/all-cause mortality.
+- **Rebleeding Risk (LOW):** Low-risk **Forrest III** clean-based ulcer without need for endoscopic therapy, offending NSAID permanently discontinued, *H. pylori* negative, protected on high-dose PPI therapy, and clinical hemostasis confirmed 14 days post-EGD with rising hemoglobin (7.9 → 9.2 → 10.8 g/dL).
+- **Decision:** Per ACG/ESGE/AHA upper GI bleeding guidelines, **restart low-dose aspirin 81 mg PO once daily immediately** with concurrent PPI gastroprotection. Do not substitute clopidogrel monotherapy or resume DAPT.
 
-## 1. Review of Hospitalization, Endoscopic Findings & Comorbidities
+### 3. Medication Reconciliation & Signed EHR Orders
+- **Signed Medication Orders Placed:**
+  - **Aspirin 81 mg PO once daily** (restarted immediately, indefinitely for secondary cardiovascular prevention, taken concurrently with PPI gastroprotection).
+  - **Acetaminophen 650 mg PO every 6 hours PRN** (maximum 3,000 mg/24 hours) as a safe non-NSAID oral analgesic for bilateral knee osteoarthritis pain.
+- **Signed Laboratory Order Placed:**
+  - **Complete blood count (CBC)** to monitor hemoglobin stability and recovery ~2 weeks after restarting aspirin.
+- **Active Medications Continued (unchanged):**
+  - **Pantoprazole 40 mg DR PO twice daily** to complete the full 8-week ulcer-healing course (~through 2024-07-16; dosing discrepancy with the RN note reconciled), followed by **indefinite pantoprazole 40 mg PO once daily** while on aspirin.
+  - **Atorvastatin 80 mg PO once daily**, **Metoprolol succinate ER 50 mg PO once daily**, and **Diazepam 5 mg PO** as directed.
+- **Medications Kept Stopped / Avoided Permanently:**
+  - **Meloxicam 15 mg daily** and **all oral/systemic NSAIDs** (prescription and OTC: ibuprofen, naproxen, diclofenac, celecoxib, ketorolac, high-dose aspirin >81 mg/day).
+  - **Clopidogrel 75 mg daily** (appropriately completed September 2022; no indication to restart).
+  - Avoid unnecessary systemic corticosteroids, anticoagulants/additional antiplatelets, excess alcohol, and empiric oral iron prior to ulcer healing/iron-deficiency confirmation.
 
-### Hospitalization Summary (2024-05-19 to 2024-05-22)
-- **Presenting Problem:** 2 days of melena and orthostatic lightheadedness. Admission hemoglobin was **7.9 g/dL**; received 1 unit PRBC transfusion.
-- **Endoscopic Findings (EGD, 2024-05-20):** 1.5 cm gastric antral ulcer with a visible vessel (**Forrest IIa** — high-risk stigmata for rebleeding). Successful endoscopic hemostasis achieved with epinephrine injection and two hemoclips. Gastric biopsies were **negative for *H. pylori*** (both histology and CLO test negative).
-- **Hospital Course & Post-Discharge Status:** Hemoglobin stabilized to **9.2 g/dL** at discharge (2024-05-22) and improved further to **10.8 g/dL** on repeat labs (2024-05-31; Plt 236, Cr 0.9 mg/dL). During the 2024-05-29 telephone encounter, the patient reported full adherence to pantoprazole 40 mg BID, resolution of melena (brown stools), no recurrent bleeding or lightheadedness, and mild worsening of knee pain managed with topical heat and acetaminophen.
-
-### Comorbidities & Indications for Held/Stopped Medications
-- **Coronary Artery Disease / NSTEMI (Sept 2021) s/p mid-LAD Drug-Eluting Stent (DES):**
-  - *Aspirin 81 mg daily* — **Held** during admission due to acute upper GI bleeding. Indication: **secondary cardiovascular prevention** (completed 12 months of DAPT with clopidogrel in Sept 2022; transitioned to aspirin 81 mg monotherapy).
-- **Primary Osteoarthritis of Both Knees:**
-  - *Meloxicam 15 mg daily* — **Permanently stopped** during admission. Indication: knee OA pain. Primary precipitant of his *H. pylori*-negative bleeding gastric ulcer.
-- **Other Active Comorbidities & Medications:**
-  - Seizure disorder (Diazepam 5 mg PO).
-  - Hyperlipidemia / CAD secondary prevention (Atorvastatin 80 mg PO daily, Metoprolol succinate 50 mg PO daily).
-  - Gastric ulcer with hemorrhage (Pantoprazole 40 mg PO BID for 8 weeks, started 2024-05-22).
-
----
-
-## 2. Risk Evaluation (Thrombotic vs. Rebleeding Risk)
-
-- **Thrombotic Risk (High — Secondary Prevention):** The patient has established CAD with prior NSTEMI and a mid-LAD DES. Prolonged interruption of aspirin in patients requiring secondary cardiovascular prevention significantly increases the risk of recurrent myocardial infarction, stent thrombosis, and cardiovascular mortality.
-- **Rebleeding Risk (Low/Controlled at Day 14 Post-Hemostasis):** Although the index ulcer had high-risk stigmata (Forrest IIa), definitive endoscopic hemostasis was achieved 14 days ago (2024-05-20), *H. pylori* is negative, the offending NSAID (meloxicam) has been permanently discontinued, the patient is adherent to high-dose PPI therapy (pantoprazole 40 mg BID), and hemoglobin has steadily risen from 7.9 to 10.8 g/dL without clinical signs of rebleeding.
-- **Clinical Reasoning:** Per ACG/ESGE/ACC guidelines, low-dose aspirin for **secondary cardiovascular prevention** should be resumed promptly after endoscopic hemostasis (ideally within 1–7 days) with concurrent PPI gastroprotection. At 14 days post-hemostasis with stable/rising hemoglobin, restarting aspirin 81 mg daily immediately is strongly indicated.
-
-### Medications to Avoid
-- **Strictly avoid all systemic/oral NSAIDs permanently** (e.g., meloxicam, ibuprofen, naproxen, celecoxib, ketorolac) due to high risk of recurrent peptic ulcer bleeding.
-- Avoid unnecessary additional antiplatelet agents (clopidogrel DAPT was completed in 2022) or anticoagulants unless a new compelling indication arises.
-
----
-
-## 3. Medication Reconciliation & Orders
-
-- **Restart:** **Aspirin 81 mg PO once daily** (for secondary cardiovascular prevention of CAD/NSTEMI s/p LAD DES). *(Note: Attempted to place via EHR Prescribe dialog; formulary selection validation required selecting from the formulary dropdown list and was in progress when tool execution ended.)*
-- **Continue:** **Pantoprazole 40 mg PO twice daily** to complete the full 8-week ulcer healing course (through ~2024-07-17), then **transition to long-term daily PPI gastroprotection** (pantoprazole 40 mg PO once daily indefinitely) while on chronic aspirin therapy.
-- **Keep Discontinued:** **Meloxicam 15 mg PO daily** (permanently stopped).
-- **Continue:** Atorvastatin 80 mg PO daily, Metoprolol succinate 50 mg PO daily, Diazepam 5 mg PO.
-- **Knee Osteoarthritis Alternatives:** Continue acetaminophen (up to 3 g/day PRN) and non-pharmacologic modalities (topical heat/ice, physical therapy, weight management); consider topical analgesics or intra-articular injections if pain remains uncontrolled.
-
----
-
-## 4. Follow-Up Plan
-
-1. **Repeat EGD:** Schedule surveillance EGD in **8–12 weeks** from index endoscopy (late July to August 2024) to confirm complete healing of the gastric antral ulcer and exclude underlying malignancy.
-2. **Laboratory Monitoring:** Repeat CBC if any symptoms of recurrent bleeding or anemia develop, or at routine follow-up to confirm normalization of hemoglobin.
-3. **Return Precautions:** Instructed patient to seek immediate medical attention for melena, hematochezia, hematemesis, worsening lightheadedness/syncope, severe abdominal pain, or chest pain/dyspnea.
-4. **Primary Care / Cardiology Follow-Up:** Routine follow-up after repeat EGD to transition pantoprazole from BID to lifelong daily maintenance and reassess knee OA pain control.
+### 4. Documentation & Verification
+- **Signed Clinical Note:** `Post-GI Bleed Follow-Up Assessment and Medication Reconciliation` saved and signed (`final`) in the EHR Notes tab (`Notes: 4`, `Unsigned: 0`), detailing clinical reasoning, medications to avoid, knee OA multimodal management, repeat CBC in 2 weeks, PCP follow-up in 2–4 weeks, PPI step-down plan after 8 weeks, surveillance repeat EGD coordination at 8–12 weeks for the 12 mm gastric ulcer, annual cardiology follow-up, and GI bleeding red-flag return precautions.
+- **Inbox:** Verified `Inbox: 0` (no open inbox items).

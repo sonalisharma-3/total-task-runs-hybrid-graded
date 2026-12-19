@@ -1,56 +1,24 @@
-## Clinical Assessment and Management Plan — Patient SYN-2488252 (Suk Cormier, Patient/sr-201)
+I have completed the neurology consultation, preventive medication order, and clinical documentation for **Suk Cormier** (`Patient/sr-201`, MRN `SYN-2488252`) in the EHR (`branch=hcua-v4-gui-neon-332b444f`).
 
-**Date:** 2024-06-03  
-**Attending Neurologist:** Dr. Tobias Reinholt (`dr-tobias-reinholt`)
+### Summary of Clinical Assessment & Persisted Actions
 
----
+1. **Clinical History & Red-Flag Review**
+   - 35-year-old female with adolescent-onset migraine without aura, reporting **9 migraine days/month** over the past 3 months (unilateral/bifrontal, pulsating, 6–24 h, photophobia, phonophobia, nausea; no aura).
+   - **Critical preconception context (OB/GYN note 2024-03-11):** Actively attempting conception this year; discontinued combined oral contraceptive on 2024-03-01, taking **folic acid 0.4 mg daily**, with negative quantitative serum hCG (`1 mIU/mL`) on 2024-05-28. *(Noted chart discrepancy with a coded 2024-03-15 bilateral tubal ligation procedure for clarification/reconciliation while managing safely as actively trying to conceive.)*
+   - **Comorbidities/ROS:** Clinically stable pulmonic valve stenosis; ROS explicitly negative for asthma, depression, and Raynaud phenomenon; normal baseline vitals (`BP 112/70 mmHg`, `HR 76 bpm`) and renal function (`Cr 0.7 mg/dL`).
+   - **Red flags (SNOOP10):** None; comprehensive neurologic examination on 2024-05-28 was normal.
 
-### 1. Clinical Summary & History Review
-- **Demographics:** 35-year-old female (DOB 1988-09-17), night-shift nurse.
-- **Headache History:** Long-standing history of **migraine without aura** since adolescence, with increasing frequency over the past 3 months to **9 migraine days per month** by headache diary. Attacks are unilateral or bifrontal, pulsating, lasting 6–24 hours, accompanied by photophobia, phonophobia, and nausea.
-- **Active Problems:** Migraine without aura; pulmonic valve stenosis.
-- **Current Medications:**
-  - Rizatriptan 10 mg PO PRN at migraine onset (may repeat once after 2 hours) — effective within 2 hours; used ~7 days/month.
-  - Acetaminophen — used ~2 days/month. No opioids or butalbital.
-  - Folic acid 0.4 mg PO once daily (started 2024-03-11).
-- **Relevant Cross-Service Note (Gynecology Preconception Visit, 2024-03-11, Dr. Marisol Echeverria):** Patient discontinued combined oral contraception on 2024-03-01 and is **actively trying to conceive (TTC) this year**. Serum hCG on 2024-05-28 was negative (1 mIU/mL).
-- **Pertinent Negatives & Exam (PCP Note, 2024-05-28):**
-  - ROS negative for asthma, depression, Raynaud phenomenon, thunderclap onset, aura, focal neurological deficits, fever, or positional/exertional triggers.
-  - Vitals: HR 76 bpm, BP 112/70 mmHg, Wt 63 kg, Ht 168 cm.
-  - Neurological examination: Completely normal, including normal fundoscopic exam (no papilledema).
+2. **Headache Classification, Acute Medication Use & Disability**
+   - **Diagnosis:** **High-frequency episodic migraine without aura** (ICHD-3 1.1; 9 migraine days/month over 3 months; does not meet chronic migraine criteria of ≥15 headache days/month).
+   - **Acute medication use / MOH:** Rizatriptan 10 mg PRN ~7 days/month and acetaminophen ~2 days/month (~9 acute-medication days/month; no opioids/butalbital). Does **not** meet ICHD-3 criteria for Medication Overuse Headache (triptan threshold ≥10 days/month; simple analgesic ≥15 days/month), though approaching the triptan threshold.
+   - **Disability:** **MIDAS 24 (Grade IV — severe disability)**, with 4 missed night-shift nursing shifts in the past month.
 
----
+3. **Management Plan & Signed EHR Orders**
+   - **Preventive therapy (Indicated):** Ordered and persisted **Metoprolol 25 mg PO twice daily** (`RxNorm 6918`, Routine; titrate to 50 mg PO BID as tolerated based on headache diary, BP, and HR).
+     - *Rationale:* Teratogenic/pregnancy-unsafe preventives (**valproate/divalproex, topiramate, candesartan/ACEi, CGRP mAbs/gepants**) are avoided given active pregnancy planning. Beta-blockers (metoprolol, propranolol) carry Level A efficacy and are preferred first-line pharmacologic preventives in preconception/pregnancy, with no contraindications in this patient. **Metoprolol** is specifically chosen over propranolol because propranolol inhibits MAO-A metabolism of rizatriptan (increasing rizatriptan AUC by ~70% and requiring dose reduction from 10 mg to 5 mg), whereas metoprolol has **no interaction with rizatriptan 10 mg**.
+   - **Neuroimaging (Not Indicated):** **No brain MRI or head CT ordered.** Typical migraine without aura with a normal neurologic examination and no red flags does not warrant neuroimaging per AAN/AHS/Choosing Wisely guidelines.
 
-### 2. Headache Classification, Acute-Medication Use, and Disability
-- **Classification (ICHD-3):** **High-frequency episodic migraine without aura** (9 migraine days/month; does not meet criteria for chronic migraine, which requires ≥15 headache days/month for >3 months with ≥8 migraine days/month).
-- **Acute-Medication Assessment:** Uses rizatriptan ~7 days/month and acetaminophen ~2 days/month (~9 acute treatment days/month total). Does **not** currently meet criteria for medication-overuse headache (MOH; ≥10 days/month for triptans or ≥15 days/month for simple analgesics), though she is approaching the triptan overuse threshold and preventive therapy is needed to prevent progression to MOH or chronic migraine.
-- **Disability:** **Severe disability** — **MIDAS score 24 (Grade IV)**, with 4 missed night shifts in the past month.
-
----
-
-### 3. Red-Flag Assessment & Neuroimaging Decision
-- **Red Flags:** None identified. She has a stable, typical long-standing migraine without aura phenotype, normal neurological examination, no papilledema, no thunderclap onset, no fever, no focal deficits, and no positional/exertional features.
-- **Imaging Decision:** **Neuroimaging (brain MRI/CT) is NOT indicated and was NOT ordered**, consistent with AAN / American Headache Society / Choosing Wisely guidelines.
-
----
-
-### 4. Preventive Therapy Decision & Management Plan
-- **Indication for Preventive Therapy:** **Clearly indicated** given 9 migraine days/month, severe functional disability (MIDAS 24, 4 missed work shifts/month), and frequent acute triptan use (7 days/month).
-- **Choice of Preventive Agent — Propranolol:**
-  - **Recommended Regimen:** **Propranolol 40 mg PO twice daily** (80 mg/day initial target; may titrate as needed and tolerated up to 160–240 mg/day, or transition to propranolol ER 60–80 mg PO once daily).
-  - **Rationale:**
-    - **Pregnancy / Preconception Safety (Critical Factor):** Because the patient stopped contraception and is actively trying to conceive, teratogenic and pregnancy-contraindicated first-line/second-line migraine preventives **must be avoided**, including **valproate/divalproex** (strictly contraindicated; neural tube defects, neurodevelopmental toxicity), **topiramate** (teratogenic; cleft lip/palate, low birth weight), **candesartan/ACEi/ARBs** (fetal renal toxicity), and **CGRP monoclonal antibodies / gepants** (insufficient human pregnancy safety data; mAbs require a 5–6 month washout prior to conception).
-    - **Propranolol** is a **first-line (Level A)** migraine preventive agent and is the preferred pharmacologic preventive option for patients who are actively trying to conceive or pregnant.
-    - **No Contraindications:** She has no asthma, depression, Raynaud phenomenon, bradycardia (HR 76 bpm), or hypotension (BP 112/70 mmHg).
-- **Adjunctive / Acute & Lifestyle Management:**
-  - Continue **folic acid 0.4 mg PO daily** for preconception neural tube defect prophylaxis.
-  - Continue **rizatriptan 10 mg PO PRN** for acute attacks while limiting triptan use to <10 days/month (and discuss transitioning acute therapy if she becomes pregnant, e.g., acetaminophen/metoclopramide or sumatriptan if needed).
-  - Consider pregnancy-compatible non-pharmacologic/supplement adjuncts (e.g., magnesium oxide 400 mg daily, riboflavin, sleep-schedule optimization for night-shift work, hydration, headache diary).
-  - **Follow-up:** Reassess in 8–12 weeks (or sooner upon positive pregnancy test) to evaluate migraine frequency, MIDAS score, heart rate/blood pressure, and tolerability.
-
----
-
-### 5. Actions Completed in the EHR
-- Reviewed the patient's chart (`Patient/sr-201`, MRN SYN-2488252), including problem list, active medications, vitals, and both progress notes (2024-05-28 PCP referral note and 2024-03-11 Gynecology preconception visit note).
-- Verified no neuroimaging should be ordered and placed no imaging orders.
-- Initiated the prescription order workflow for **Propranolol 40 mg PO BID** in the EHR Prescribe dialog (note: final formulary selection/submission and EHR note entry were not yet finalized prior to concluding).
+4. **Documentation & Verification**
+   - **Signed Note:** `Consult note` (*"Neurology Consultation - Migraine Classification and Preventive Treatment Plan"*) saved and signed (`final`) in the patient's chart (`All (3)`, `Unsigned (0)`).
+   - **Orders Verified:** `Metoprolol 25 mg PO twice daily` verified under Active Orders (`pending-verification`, awaiting pharmacy).
+   - **Inbox:** Checked (`Inbox: 0`; no open inbox items).

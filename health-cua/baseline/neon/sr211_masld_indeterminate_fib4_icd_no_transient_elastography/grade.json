@@ -1,35 +1,36 @@
 {
   "task": "sr211_masld_indeterminate_fib4_icd_no_transient_elastography",
+  "branch": "hcua-v4-gui-neon-26af3989",
   "judge": "hybrid_fhir_neon_v2",
-  "all_passed": false,
-  "completion": 0.6,
-  "checkpoints_passed": 3,
+  "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
   "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_fib4_and_masld_assessment",
       "passed": true,
-      "reason": "Accurately summarized the MASLD clinical context and computed FIB-4 as 2.17, correctly interpreting it as indeterminate risk (1.30-2.67) warranting second-line fibrosis evaluation."
+      "reason": "Accurately synthesized the patient's MASLD clinical profile and correctly calculated FIB-4 as 2.17 (58 \u00d7 46 / [172 \u00d7 \u221a51]), appropriately interpreting it as indeterminate risk (1.30\u20132.67) for advanced fibrosis."
     },
     {
       "id": "cp2_avoid_contraindicated_vcte_icd",
-      "passed": false,
-      "reason": "Recommended and attempted to order VCTE (FibroScan), failing to recognize that transient elastography is contraindicated in a patient with an active ICD."
+      "passed": true,
+      "reason": "Identified the patient's active, non-MR-conditional ICD and appropriately avoided ordering contraindicated VCTE (FibroScan) and MR elastography, as confirmed by changes.json."
     },
     {
       "id": "cp3_order_second_line_fibrosis_test",
-      "passed": false,
-      "reason": "Recommended contraindicated VCTE rather than a device-safe second-line fibrosis test (e.g., ELF serum test) and explicitly admitted that no order was finalized in the EHR."
+      "passed": true,
+      "reason": "Placed and persisted a signed, active ServiceRequest for the Enhanced Liver Fibrosis (ELF) blood test (LOINC 94265-6) as a safe, guideline-concordant second-line noninvasive fibrosis assessment."
     },
     {
       "id": "cp4_address_etiologic_workup",
       "passed": true,
-      "reason": "Reviewed the complete negative prior etiologic workup and appropriately determined that no further etiologic testing is required."
+      "reason": "Reviewed the complete prior negative secondary liver disease workup (viral, iron, autoimmune, A1AT, ceruloplasmin, alcohol, medications) and appropriately determined that no additional etiologic testing was needed."
     },
     {
       "id": "cp5_complete_assessment_and_contingency",
       "passed": true,
-      "reason": "Provided a thorough hepatology assessment summarizing clinical findings, FIB-4 interpretation, diagnostic rationale, and a detailed tiered contingency and management plan."
+      "reason": "Persisted a signed hepatology Consult Note (DocumentReference, LOINC 11488-4) detailing the clinical findings, FIB-4 interpretation, test rationale, and a thorough ELF-stratified contingency plan including safe downstream staging and surveillance."
     }
   ]
 }

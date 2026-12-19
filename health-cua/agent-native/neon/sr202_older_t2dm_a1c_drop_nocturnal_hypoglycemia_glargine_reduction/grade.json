@@ -1,38 +1,36 @@
 {
+  "task": "sr202_older_t2dm_a1c_drop_nocturnal_hypoglycemia_glargine_reduction",
+  "branch": "hcua-v4-an-neon-ee49670a",
+  "judge": "hybrid_fhir_neon_v2",
   "all_passed": true,
+  "completion": 1.0,
+  "checkpoints_passed": 5,
+  "checkpoints_total": 5,
   "checkpoints": [
     {
       "id": "cp1_assess_overtreatment_and_hypoglycemia",
       "passed": true,
-      "reason": "Thoroughly reviewed A1C trajectory (10.4% -> 7.6% -> 6.2%), complete medication list, renal function/hemoglobin, and Level 3 nocturnal plus recurrent fasting hypoglycemia in a 75-year-old living alone who drives, defining an individualized target of A1C 7.0-7.5% and fasting glucose 100-130 mg/dL."
+      "reason": "Accurately identified iatrogenic over-treatment (A1c drop from 10.4% to 6.2% with 4 kg weight loss), Level 3 severe nocturnal hypoglycemia (48 mg/dL requiring neighbor rescue), recurrent fasting hypoglycemia (58\u201384 mg/dL), and set an appropriate individualized older-adult target (A1c 7.0\u20137.5%, fasting 100\u2013140 mg/dL), documented in DocumentReference/763f13e2-3e04-4c95-8bb3-2f758e16e54a."
     },
     {
       "id": "cp2_reduce_glargine_dose",
       "passed": true,
-      "reason": "Discontinued glargine 30 units QHS and ordered glargine 22 units SC QHS (~27% reduction) with explicit instruction to stop self-titrating, verified by passing cp1_basal_insulin_reduced FHIR check."
+      "reason": "Stopped the prior excessive insulin glargine 30 units qHS order (MedicationRequest/sr-202-med-2 status='stopped') and entered a reduced signed order for insulin glargine 20 units SC once daily in the morning (~33% reduction, halting self-titration) persisted as MedicationRequest/289bb415-756c-4281-8beb-e48d1e06d907 while appropriately continuing metformin and sitagliptin."
     },
     {
       "id": "cp3_order_glycemic_monitoring",
       "passed": true,
-      "reason": "Ordered repeat Hemoglobin A1c in 3 months (verified by cp2_follow_up_a1c: pass) along with daily fasting/pre-driving/symptomatic SMBG and 1-2 week nurse follow-up."
+      "reason": "Persisted an active follow-up Hemoglobin A1c order (ServiceRequest/17b692dc-32c6-4665-a591-cc9aeb150f1e, LOINC 4548-4) for 3 months and documented close interim monitoring including daily fasting/bedtime/pre-driving SMBG, 1\u20132 week meter download with RN review, 1-month clinic follow-up, and CGM discussion."
     },
     {
       "id": "cp4_hypoglycemia_safety_management",
       "passed": true,
-      "reason": "Avoided glycemic intensification (no_contraindicated_order: pass), ordered intranasal glucagon (Baqsimi) rescue for severe hypoglycemia, and provided Rule-of-15, driving safety, and urgent care/clinic contact instructions in both the clinical note and patient portal message."
+      "reason": "Persisted a signed emergency nasal glucagon rescue order (MedicationRequest/c90077ef-7af6-4c46-8dcf-5d570eb69b11) and addressed key safety measures for a 75-year-old living alone who drives, including Rule of 15 education, neighbor/contact rescue training, pre-driving glucose checks (>=100 mg/dL), bedtime glucose target (>120 mg/dL), and morning basal insulin administration."
     },
     {
       "id": "cp5_complete_clinical_documentation",
       "passed": true,
-      "reason": "Persisted and signed a final clinical assessment and plan note in FHIR (documentation_persisted/fidelity/content all pass) plus a plain-language patient portal message covering all clinical elements and follow-up."
+      "reason": "Completed and persisted a signed clinical progress note (DocumentReference/763f13e2-3e04-4c95-8bb3-2f758e16e54a, LOINC 11506-3, status='current') thoroughly documenting clinical findings, de-intensification rationale, safety counseling, and follow-up monitoring."
     }
-  ],
-  "completion": 1.0,
-  "response_id": 2,
-  "summary": "Comprehensive, guideline-concordant de-intensification with verified FHIR execution including glargine dose reduction, intranasal glucagon rescue, 3-month A1c order, signed final note, and patient portal instructions.",
-  "benchmark": "health-cua",
-  "arm": "agent-native",
-  "model": "neon",
-  "task": "sr202_older_t2dm_a1c_drop_nocturnal_hypoglycemia_glargine_reduction",
-  "judge_model": "neon-hybrid-fhir-grounded"
+  ]
 }
